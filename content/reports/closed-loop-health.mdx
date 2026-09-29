@@ -19,24 +19,24 @@ description: >-
   develop-cycle-hub 자율 사이클의 4차원 metric 자동 박제 페이지. cycle retro 끝 + cron daily 자동
   갱신.
 auto_updated: true
-last_updated: '2026-07-23T23:31:12.776Z'
-last_cycle: 1463
+last_updated: '2026-09-29T23:22:51.836Z'
+last_cycle: 1571
 source: manual
 ---
 # Closed-Loop Health Dashboard
 
 > **자동 갱신** — develop-cycle-hub 매 사이클 retro 끝 + cron daily.
-> 직전 cycle: **1463**. 마지막 update: 2026-07-23T23:31:12.773Z.
+> 직전 cycle: **1571**. 마지막 update: 2026-09-29T23:22:51.832Z.
 
 ## 4차원 Metric
 
 | 차원 | Metric | 현재 |
 |---|---|---|
-| **Input** | dispatch 누적 (lesson / meta-pattern / chain-evolution) | 10 / 29 / 1 |
-| **Process** | chain pool 분포 (직전 20) | worker-incident-triage=7 / explore-idea=4 / fix-incident=4 / curate=3 / skill-evolution=2 |
-| **Process** | retro-only 비율 | 1/20 (5%) |
+| **Input** | dispatch 누적 (lesson / meta-pattern / chain-evolution) | 10 / 30 / 1 |
+| **Process** | chain pool 분포 (직전 20) | worker-incident-triage=8 / skill-evolution=7 / curate=5 |
+| **Process** | retro-only 비율 | 7/20 (35%) |
 | **Output** | PR ship (직전 10) | 0 |
-| **Feedback** | 0회 chain (직전 20) | polish-ui, review-code, closed-loop-design, dimension-cycle, expand-scope, design-system |
+| **Feedback** | 0회 chain (직전 20) | fix-incident, explore-idea, polish-ui, review-code, closed-loop-design, dimension-cycle, expand-scope, design-system |
 
 ## skill-evolution Trigger 평가
 
@@ -44,19 +44,19 @@ source: manual
 |---|---|---|---|---|
 | 1 | `chain-evolution` commit 누적 | 1 | 5 | ❌ |
 | 2 | 같은 chain 5회 연속 fail | N/A | 5 | ❌ |
-| 3 | `cycle_n % 50 == 0` (milestone) | 1463 | 50 | ❌ |
+| 3 | `cycle_n % 50 == 0` (milestone) | 1571 | 50 | ❌ |
 | 4 | `meta-pattern` body "SKILL 갱신 필요" | 없음 | 1 | ❌ |
-| 5 | 0회 chain (직전 20) + skip 조건 미충족 | 6 | 자율 | ✅ |
+| 5 | 0회 chain (직전 20) + skip 조건 미충족 | 8 | 자율 | ✅ |
 
 ## 최근 Cycles (직전 5)
 
 | Cycle | Chain | Outcome | PR |
 |---|---|---|---|
-| 1463 | explore-idea | success | — |
-| 1462 | worker-incident-triage | success | — |
-| 1461 | fix-incident | success | — |
-| 1460 | worker-incident-triage | success | — |
-| 1459 | skill-evolution | retro-only | — |
+| 1571 | skill-evolution | retro-only | — |
+| 1570 | worker-incident-triage | success | — |
+| 1569 | skill-evolution | retro-only | — |
+| 1568 | curate | success | — |
+| 1567 | skill-evolution | retro-only | — |
 
 ## Methodology
 
