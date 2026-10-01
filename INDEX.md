@@ -1,5 +1,5 @@
 # Playbook Wiki Index
-Updated: 2026-09-29T21:08:23.641Z
+Updated: 2026-10-01T23:23:31.406Z
 
 ## 엔트리 (907개)
 
@@ -656,8 +656,8 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [LLM 기반 자율 에이전트: 실용적인 아키텍처 설계 가이드](wiki/agents/practical-llm-autonomous-agent-architecture) — confidence: 1, status: draft
 - [Prime Agent Architecture: RLM and Continual Harness for Autonomous Agents](wiki/agents/prime-agent-rlm-continual-harness-playbook-advancement) — confidence: 1, status: draft
 - [Production Multi-AI Agent Collaboration — Architecting for Reliability and Complex Interactions](wiki/agents/production-multi-ai-agent-collaboration-system-design) — confidence: 1, status: draft
-- [Qwen3.6-Max-Preview LLM — 에이전틱 코딩 및 지시 이행 성능 평가](wiki/agents/qwen3-6-max-preview-llm-agentic-coding-evaluation) — confidence: 1, status: draft
-- [Qwen3.7-Max Evaluation: Agent Model Performance and Integration Strategies](wiki/agents/qwen3-7-max-agent-model-evaluation-integration) — confidence: 1, status: draft
+- [Qwen3.6-Max-Preview LLM — 에이전틱 코딩 및 지시 이행 성능 평가](wiki/agents/qwen3-6-max-preview-llm-agentic-coding-evaluation) — confidence: 1, status: archived
+- [Qwen3.7-Max Evaluation: Agent Model Performance and Integration Strategies](wiki/agents/qwen3-7-max-agent-model-evaluation-integration) — confidence: 1, status: archived
 - [RAG 에이전트 — 로컬 데이터 소스 통합 및 지식 허브 확장](wiki/agents/rag-agent-local-data-source-integration-extension) — confidence: 1, status: draft
 - [RAG Agent Optimization — 성능 및 신뢰성 향상 전략](wiki/agents/rag-agent-performance-reliability-optimization) — confidence: 1, status: draft
 - [RAG 기반 AI 에이전트 — 환각 감소 및 정보 검색 최적화 패턴](wiki/agents/rag-ai-agent-building-hallucination-retrieval-patterns) — confidence: 1, status: draft
@@ -670,7 +670,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Ruflo Platform — Claude Code 기반 멀티 에이전트 오케스트레이션 강화](wiki/agents/ruflo-multi-agent-orchestration-claude-code-playbooks) — confidence: 1, status: draft
 - [Autonomous Agent Self-Correction — Implementing Adaptive Learning Loops](wiki/agents/self-correction-adaptive-learning-loops-implementation) — confidence: 1, status: draft
 - [자율주행 기업 모델 — AI 에이전트 워크플로우 재정의 및 인간-AI 협업 최적화](wiki/agents/self-driving-company-ai-agent-workflow-redefinition) — confidence: 1, status: draft
-- [자기 진화 LLM 통합: Qwen3.8-Max를 활용한 에이전트 하네스 고도화](wiki/agents/self-evolving-llm-qwen3-8-max-agent-harness-enhancement) — confidence: 1, status: draft
+- [자기 진화 LLM 통합: Qwen3.8-Max를 활용한 에이전트 하네스 고도화](wiki/agents/self-evolving-llm-qwen3-8-max-agent-harness-enhancement) — confidence: 1, status: archived
 - [SuperAgent Harness Architecture — Long-Running Task Orchestration with Sub-Agents](wiki/agents/superagent-harness-architecture-long-running-task-orchestrat) — confidence: 1, status: draft
 - [Vercel AI SDK 에이전트 어댑터 — 로컬 및 외부 코딩 에이전트 통합](wiki/agents/vercel-ai-sdk-adapter-local-external-coding-agents) — confidence: 1, status: draft
 

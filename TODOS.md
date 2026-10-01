@@ -1,5 +1,14 @@
 # TODOS
 
+## [P0] git 히스토리 유실 발견 — curate 22개 배치 (cycle 1568까지) + 다수 content 커밋 orphan 상태 (cycle 1574 진단, 2026-10-02)
+
+**상태**: 🔴 OPEN — 사용자 확인/복구 전략 결정 필요.
+**What**: `main`(local+origin 둘 다)에 `git merge-base f55a67b1 HEAD` = `30373381` (2026-08-10 Daily Ingest #3175). 그 이후 분기된 `f55a67b1` 쪽 182 커밋(content 49 / policy 70 / data 55 / fix 4 / feat 3 / memory 1) 은 local main 에도 origin/main 에도 없음 — 오직 `pre-r6-20260926-0823` 안전 태그(cycle 1514 이후 도입된 diverged 자동 안전망)로만 보존됨. 실제 origin/main 최신(`9858b051`)·local main 최신(`25d9f02c`, cycle 1573) 양쪽 다 이 커밋들을 조상으로 갖지 않음 — 즉 어느 시점에 `reset --hard` 류로 history 가 되감긴 뒤 그 상태가 origin 에도 push 된 것으로 추정 (cycle 1496/1514 당시 발견된 사고와 같은 패턴, 발생 시점은 미상 — 2026-09-26 이후 ~ 현재 사이).
+**유실 content (예시, 전체는 `git log --oneline 30373381..f55a67b1` 로 확인)**: curate archived-status batch 1~22 전부(cycle 1496~1568, 에이전트/하네스/프롬프트 중복·추측성 엔트리 아카이브), worker-incident-triage 문서화 다수, CHANGELOG 0.9.163~0.9.168 + "cycles 1499-1531 backfill" catch-up, isolated-node 정리(cycle 1496), duplicate 엔트리 정리 다수.
+**영향**: 현재 `content/` 트리의 `status: archived` 엔트리 수 = 0 (이번 cycle 1574 에서 qwen 3건 추가해 3건 — 사실상 "1st batch" 부터 재시작 상태). 위키 lint stale(609)/JIT-unused(540) 수치가 실제보다 부풀려져 있을 가능성 높음 (유실된 22개 배치 분량 약 80~100여 건이 원래는 archived 였어야 함).
+**Action (사용자 영역)**: (1) `pre-r6-20260926-0823` 태그에서 49건 content 커밋 cherry-pick 복구 여부 결정 — 현재 main 과 같은 파일 건드린 경우 충돌 가능성 있어 자동화 X. (2) 재발 방지책 (reset --hard 전 안전 태그 확인 습관화는 이미 cycle 1514 이후 SKILL 에 반영됨 — 이번 건은 그 안전망이 실제로 유실 자체는 못 막고 '증거 보존'만 한 사례).
+**관련**: `~/.claude/skills/develop-cycle-hub/SKILL.md` "diverged 감지 시 안전 태그 자동 박제" 섹션 (cycle 1514 evidence) — 동일 메커니즘이 이번 발견의 유일한 복구 단서였음.
+
 ## [DONE 2026-07-15] R6 push — BRANCHED stale 해소 (cycle 1454 triage)
 
 **상태**: ✅ DONE — cycle 1454 진단 시 `git rev-list --left-right --count origin/main...main` = `56 0` (pull 전) → `0 0` (pull 후). 완전 동기화.

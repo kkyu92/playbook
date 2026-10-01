@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1137,
+  "totalInvocations": 1138,
   "skipped": 29,
-  "searched": 1108,
-  "hit": 507,
+  "searched": 1109,
+  "hit": 508,
   "noMatch": 601,
-  "lastUpdated": "2026-07-27T23:23:09.794Z",
+  "lastUpdated": "2026-09-30T23:24:54.076Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 3,
@@ -41,7 +41,7 @@
     "context-engineering/silent-drift-family-pattern": 1,
     "retros/2026-05-12-cycles-293-298": 2,
     "evaluation/prediction-model-calibration-inversion-detection": 5,
-    "solutions/ci-github-actions/2026-05-08-moneyball-silent-drift-mockresult-type": 14,
+    "solutions/ci-github-actions/2026-05-08-moneyball-silent-drift-mockresult-type": 15,
     "harness-engineering/develop-cycle-positive-streak-recognition": 4,
     "retros/2026-05-12-cycles-308-311": 5,
     "journal/playbook-journal-027-cycle-59-sfr-h2h-prod-30-bias-bootstrap-ci-systema": 1,
@@ -129,7 +129,7 @@
     "context-engineering/agentic-skill-evolution-convergence-maturity-signal": 4,
     "context-engineering/jit-embedding-retrieval-context-cost-scale-invariant": 8,
     "harness-engineering/agentic-se-burst-length-window-rate-deficit-recovery": 2,
-    "journal/playbook-journal-013-vercel-webhook-rapid-iteration-revert-cascade": 3,
+    "journal/playbook-journal-013-vercel-webhook-rapid-iteration-revert-cascade": 4,
     "context-engineering/agentic-supervisor-session-liveness-contract": 5,
     "context-engineering/agentic-knowledge-system-chain-economics-creation-vs-maintenance": 7,
     "harness-engineering/llm-agent-tool-call-reliability-forge-guardrails": 2,
@@ -222,7 +222,7 @@
     "context-engineering/agentic-wiki-connection-graph-health-metrics": 5,
     "context-engineering/agentic-explore-idea-topic-discovery-friction-coverage-signal": 10,
     "context-engineering/embedding-index-staleness-detection-after-slug-migration": 4,
-    "journal/playbook-journal-014-sentry-webhook-sub-path-3-no-relay-fp-vercel-deplo": 1,
+    "journal/playbook-journal-014-sentry-webhook-sub-path-3-no-relay-fp-vercel-deplo": 2,
     "reports/week-2026-27": 1,
     "reports/week-2026-24": 1,
     "reports/week-2026-26": 1,
@@ -1256,5 +1256,5 @@
     "CSS Container Queries responsive component design": 1,
     "Web Vitals INP Interaction Next Paint optimization": 1
   },
-  "totalQueries": 1181
+  "totalQueries": 1182
 }

@@ -4,6 +4,15 @@
 
 형식: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 기반.
 
+## [0.9.161] — 2026-10-02
+
+### Changed
+- wiki: agents/ "Qwen 에이전틱 코딩 평가" 클러스터 draft 엔트리 3건 archived (cycle 1574). 대상: agents/qwen3-6-max-preview-llm-agentic-coding-evaluation / agents/qwen3-7-max-agent-model-evaluation-integration / agents/self-evolving-llm-qwen3-8-max-agent-harness-enhancement. 전부 confidence 1, JIT unused 30일+, 모델 버전명만 바꾼 동일 "신규 LLM 모델 평가/하네스 통합" auto-ingest boilerplate 변주. JIT search "qwen agentic coding model evaluation integration" top-3 결과 클러스터 밖 무관 항목만 반환 (신규 정보 없음).
+- TODOS.md [P0]: git 히스토리 유실 발견 — curate 1~22번 배치(cycle 1496~1568) 포함 182개 커밋이 local/origin main 양쪽 모두에서 orphan 상태로 확인됨 (`pre-r6-20260926-0823` 태그로만 보존). 상세는 TODOS.md 참조.
+
+### Note
+- 본 CHANGELOG 는 2026-07-10 (entry #354, 0.9.160) 이후 장기간 미갱신 상태였음 — 그 사이 0.9.161~0.9.173 대역 커밋들도 위 유실 사고의 일부로 orphan 처리된 것으로 추정. 버전 번호를 0.9.161 로 재시작.
+
 ## [0.9.160] — 2026-07-10
 
 ### Added
