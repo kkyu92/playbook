@@ -9,6 +9,25 @@
 **Action (사용자 영역)**: (1) `pre-r6-20260926-0823` 태그에서 49건 content 커밋 cherry-pick 복구 여부 결정 — 현재 main 과 같은 파일 건드린 경우 충돌 가능성 있어 자동화 X. (2) 재발 방지책 (reset --hard 전 안전 태그 확인 습관화는 이미 cycle 1514 이후 SKILL 에 반영됨 — 이번 건은 그 안전망이 실제로 유실 자체는 못 막고 '증거 보존'만 한 사례).
 **관련**: `~/.claude/skills/develop-cycle-hub/SKILL.md` "diverged 감지 시 안전 태그 자동 박제" 섹션 (cycle 1514 evidence) — 동일 메커니즘이 이번 발견의 유일한 복구 단서였음.
 
+## [P2] 워커 보안 — PII 스크러빙/접근키/OAuth 토큰 관리 재점검 (scout-idea 4건 누적, cycle 1576)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (워커 리포 `moneyballscore`/`blog-autopilot` 코드 변경, hub 권한 밖).
+**What**: 2026-09-07~09-14 사이 8일간 보안 관련 scout-idea 4건 연속 생성 — #4181(Sentry PII 스크러빙), #4190(PII 보안 정책 재점검), #4195(내부 통제/접근키 관리), #4203(Blogger API OAuth 토큰 관리). 전부 실제 외부 유출 사고 기사(강남언니/티빙/Revolut) 를 트리거로 삼은 패턴 — 추측성이 아니라 "유사 사고가 우리 워커에도 날 수 있다" 류 반복 경보.
+**Action**: moneyballscore(PII/접근키) + blog-autopilot(OAuth 토큰) 양쪽 워커에서 현재 secrets/PII 핸들링 실태 점검 — Sentry breadcrumb에 raw PII 포함 여부, GH Actions secrets 로테이션 주기, Blogger OAuth refresh token 저장 위치 확인.
+**JIT search 확인**: 기존 위키에 XPIA/공급망 보안 엔트리는 있으나 워커 운영 PII/토큰 관리 전용 엔트리 없음 — 신규 영역.
+
+## [P3] 워커 DB 백업/복구 검증 체계 부재 (scout-idea 2건, cycle 1576)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역.
+**What**: #4186(moneyballscore KBO 분석 DB) + #4187(blog-autopilot SQLite 발행추적 DB) — 둘 다 같은 원본 기사(Databasus, 실제 복원까지 검증하는 백업 도구) 트리거. 현재 두 워커 모두 "복구 가능 여부가 검증된" 백업 체계 존재 확인 안 됨.
+**Action**: 두 워커 DB 백업 스크립트 존재 여부 + 복구 리허설(실제 restore 테스트) 수행 이력 확인. 없으면 최소 월 1회 restore 드릴 추가 검토.
+
+## [P2] 자동 발행 스팸방지법 준수 점검 — 2026-10 시행 (scout-idea #4196, cycle 1576)
+
+**상태**: 🟡 OPEN — 시한 임박 (원본 기사: 불법스팸 발송/방치 사업자 매출액 최대 6% 과징금, 2026년 10월 시행 예정 — 오늘 2026-10-04 이미 시행월 진입).
+**What**: blog-autopilot 자동 발행 콘텐츠가 스팸성 분류 기준(과도한 SEO 키워드 반복, 자동 발행 빈도 등)에 저촉 소지 있는지 미점검.
+**Action**: blog-autopilot 발행 정책 — 발행 빈도/콘텐츠 품질 기준이 신규 규제 기준 대비 안전한지 사용자 확인. 과징금 리스크 실존 사업(실명 운영) 이면 우선순위 상향 검토.
+
 ## [DONE 2026-07-15] R6 push — BRANCHED stale 해소 (cycle 1454 triage)
 
 **상태**: ✅ DONE — cycle 1454 진단 시 `git rev-list --left-right --count origin/main...main` = `56 0` (pull 전) → `0 0` (pull 후). 완전 동기화.
