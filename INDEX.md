@@ -1,5 +1,5 @@
 # Playbook Wiki Index
-Updated: 2026-10-06T23:24:05.941Z
+Updated: 2026-10-07T23:29:10.081Z
 
 ## 엔트리 (907개)
 
@@ -767,7 +767,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [CSS Container Queries — 컴포넌트 기반 반응형 디자인](wiki/infrastructure/css-container-queries-component-responsive-design) — confidence: 2, status: complete
 - [DB 쿼리 타입 안전성 강제 — assertSelectOk 패턴으로 silent drift 방지](wiki/infrastructure/db-query-type-safety-assert-select-ok-pattern) — confidence: 2, status: complete
 - [LLM Backend Integration: 비용 최적화 에이전틱 워크플로우를 위한 DeepSeek V4 Pro 활용](wiki/infrastructure/deepseek-v4-pro-llm-backend-integration) — confidence: 1, status: draft
-- [Develop-Cycle Feature Branch Vercel/CI Dispatch Noise — 중간 단계 실패 허브 인입 패턴](wiki/infrastructure/develop-cycle-feature-branch-vercel-dispatch-noise) — confidence: 3, status: complete
+- [Develop-Cycle Feature Branch Vercel/CI Dispatch Noise — 중간 단계 실패 허브 인입 패턴](wiki/infrastructure/develop-cycle-feature-branch-vercel-dispatch-noise) — confidence: 4, status: complete
 - [eslint 메이저 버전 업 — 플러그인 호환성 충돌 (eslint@9→10)](wiki/infrastructure/eslint-major-bump-plugin-compatibility-crash) — confidence: 2, status: complete
 - [Fail-Loud 패턴 부분 적용 함정 — try/catch escape hatch 미제거로 보호막 무력화](wiki/infrastructure/fail-loud-partial-adoption-escape-hatch-trap) — confidence: 2, status: complete
 - [Feature Flag 수명 주기 — 비활성 플래그 dead code 감지 및 정리 타이밍](wiki/infrastructure/feature-flag-dead-code-cleanup-timing) — confidence: 2, status: complete
@@ -4184,6 +4184,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - infrastructure/db-query-type-safety-assert-select-ok-pattern ↔ infrastructure/nextjs-instrumentation-location
 - infrastructure/db-query-type-safety-assert-select-ok-pattern ↔ infrastructure/fail-loud-partial-adoption-escape-hatch-trap
 - infrastructure/db-query-type-safety-assert-select-ok-pattern ↔ infrastructure/recurring-file-bug-accumulator-pattern
+- infrastructure/develop-cycle-feature-branch-vercel-dispatch-noise ↔ infrastructure/vercel-deploy-rate-limit-auto-merge-blocked
 - infrastructure/eslint-major-bump-plugin-compatibility-crash ↔ infrastructure/pnpm-devdep-override-dual-source-lockfile-mismatch
 - infrastructure/eslint-major-bump-plugin-compatibility-crash ↔ infrastructure/pnpm-transitive-cve-audit-gate-fix-pattern
 - infrastructure/fail-loud-partial-adoption-escape-hatch-trap ↔ project-ops/question-own-defaults

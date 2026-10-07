@@ -12,14 +12,15 @@ tags:
   - hub-worker
 workers:
   - all
-confidence: 3
-last_verified: "2026-05-26"
+confidence: 4
+last_verified: "2026-10-08"
 connections:
   - context-engineering/hub-worker-compounding-pattern
   - context-engineering/agentic-branched-state-jit-search-accuracy-degradation
   - context-engineering/agentic-parallel-ecosystem-integration-lag-commit-density-asymmetry
+  - infrastructure/vercel-deploy-rate-limit-auto-merge-blocked
 status: complete
-description: "develop-cycle feature branch push → Vercel auto-preview/CI 실패 → repository_dispatch → 허브 inbound issue 생성 구조. 중간 단계 실패는 plan 완료 시 자동 superseded — batch triage 가능."
+description: "develop-cycle feature branch push → Vercel auto-preview/CI 실패 → repository_dispatch → 허브 inbound issue 생성 구조. 중간 단계 실패는 plan 완료 시 자동 superseded — batch triage 가능. main 브랜치 직접 push storm 변종도 동일 메커니즘(cycle 1580)."
 type: entry
 source: manual
 ---
@@ -89,8 +90,33 @@ if: |
 - **cycle 1020 (2026-05-26)**: moneyball develop-cycle plan #9 steps 1-4 (cycle 889-896) 실행 중 13개 Vercel failure + 1 CI failure → 허브 issues #1177-#1197. 모두 batch-close (moneyball 이미 cycle 907, plan #11 진행). 실제 재발 pattern 아님.
 - **Fingerprint 패턴**: `vercel-deploy-2fa9f80`, `vercel-deploy-379b239` 등 = plan #9 단계별 commit SHA
 
+## 변종: main 브랜치 직접 push 자가-치유 storm (cycle 1580, 2026-10-08 진단)
+
+feature branch 가 아니라 **moneyball 자신의 zero-touch develop-cycle 이 main 에 직접 push**할 때도 동일 노이즈 구조 발생 — 이 경우는 "의도적 실험"이 아니라 **실제 production 버그**가 원인이라 더 위험해 보이지만, 결론은 동일 (batch close 가능).
+
+**사례 (cycle 2938~2947, 2026-10-07 05:02~06:54 KST, 70분)**:
+```
+05:10 cycle 2939 fix-incident FAIL (Supabase egress quota exceeded) → deploy 실패
+06:01 cycle 2944 fix: cookies() in generateStaticParams 전체 build 깨짐 → deploy 실패
+06:10 cycle 2945 fix: insights/series DB fetch crash → deploy 실패
+06:10~06:54 c75b328/9050015/a0ccf0b 로 전부 수정 완료 → 이후 deploy 재실패 0건
+```
+→ 17개 연속 commit 전부 Vercel Production 배포 실패 → 허브 inbound issue 17건 생성 (#4311~#4336). **전수 git log 대조 결과 moneyball 자신의 후속 cycle-retro(SUCCESS) 가 전부 해소 확인** — 허브 쪽 개별 root cause 조사 불필요, batch close.
+
+**feature-branch 변종과의 차이**:
+| | feature-branch 변종 | main-storm 변종 |
+|---|---|---|
+| 브랜치 | develop-cycle/cycle-NNN | main (직접 push) |
+| 환경 | Preview | Production |
+| 원인 | 의도적 중간 단계 | 실제 버그 |
+| 해소 확인법 | branch superseded 여부 | 후속 commit 의 cycle-retro SUCCESS 여부 |
+| 위험도 (허브 입장) | 낮음 | 겉보기엔 높아 보이나 self-heal 확인되면 동일하게 낮음 |
+
+**탐지 기준 추가**: main-storm 의심 시 `gh api repos/<worker>/commits?since=<storm 시작>&until=<storm 끝>` 로 해당 윈도우 commit 나열 → 마지막 commit 이후 동일 fingerprint 재발 없고 뒤이은 `policy: cycle-retro NNN ... SUCCESS` 커밋이 있으면 self-heal 확정 → batch close.
+
 ## 관련
 
 - [Hub-Worker Compounding Pattern](/wiki/context-engineering/hub-worker-compounding-pattern): dispatch 파이프라인 전체 구조
 - [BRANCHED State JIT Search Degradation](/wiki/context-engineering/agentic-branched-state-jit-search-accuracy-degradation): feature branch 누적의 다른 side effect
 - [Commit Density Asymmetry](/wiki/context-engineering/agentic-parallel-ecosystem-integration-lag-commit-density-asymmetry): develop-cycle commit density 패턴
+- [Vercel 배포 한도 초과 → PR auto-merge 영구 차단 패턴](/wiki/infrastructure/vercel-deploy-rate-limit-auto-merge-blocked): 같은 "Vercel 배포 실패" 증상이지만 원인이 quota(rate-limit)인 별도 변종 — 구분 필요
