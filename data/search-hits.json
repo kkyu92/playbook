@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1143,
+  "totalInvocations": 1145,
   "skipped": 29,
-  "searched": 1114,
-  "hit": 513,
+  "searched": 1116,
+  "hit": 515,
   "noMatch": 601,
-  "lastUpdated": "2026-10-03T23:23:37.301Z",
+  "lastUpdated": "2026-10-07T23:25:33.932Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 3,
@@ -104,7 +104,7 @@
     "retros/2026-05-12-cycles-342-346": 5,
     "infrastructure/agentic-lite-first-scan-gate-execution-pattern": 3,
     "journal/playbook-journal-005-moneyballscore-playbook-e2e": 4,
-    "infrastructure/vercel-ignore-command-preview-skip": 4,
+    "infrastructure/vercel-ignore-command-preview-skip": 6,
     "journal/playbook-journal-041-silent-drift-family-prevention-spec-cycle-471": 2,
     "context-engineering/agentic-hub-worker-diverged-commit-flow-design-signal-vs-debt": 2,
     "retros/2026-05-12-cycles-299-301": 2,
@@ -129,7 +129,7 @@
     "context-engineering/agentic-skill-evolution-convergence-maturity-signal": 4,
     "context-engineering/jit-embedding-retrieval-context-cost-scale-invariant": 8,
     "harness-engineering/agentic-se-burst-length-window-rate-deficit-recovery": 2,
-    "journal/playbook-journal-013-vercel-webhook-rapid-iteration-revert-cascade": 5,
+    "journal/playbook-journal-013-vercel-webhook-rapid-iteration-revert-cascade": 6,
     "context-engineering/agentic-supervisor-session-liveness-contract": 5,
     "context-engineering/agentic-knowledge-system-chain-economics-creation-vs-maintenance": 7,
     "harness-engineering/llm-agent-tool-call-reliability-forge-guardrails": 2,
@@ -215,14 +215,14 @@
     "journal/playbook-journal-003-drift-silent-bugs": 1,
     "context-engineering/agentic-closed-loop-self-repair-workflow-bug-discovery-fix": 4,
     "infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern": 6,
-    "infrastructure/vercel-deploy-rate-limit-auto-merge-blocked": 3,
+    "infrastructure/vercel-deploy-rate-limit-auto-merge-blocked": 4,
     "infrastructure/github-actions-monitoring-smoke-alert-isolation": 3,
     "journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958": 2,
     "journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig": 1,
     "context-engineering/agentic-wiki-connection-graph-health-metrics": 5,
     "context-engineering/agentic-explore-idea-topic-discovery-friction-coverage-signal": 10,
     "context-engineering/embedding-index-staleness-detection-after-slug-migration": 4,
-    "journal/playbook-journal-014-sentry-webhook-sub-path-3-no-relay-fp-vercel-deplo": 2,
+    "journal/playbook-journal-014-sentry-webhook-sub-path-3-no-relay-fp-vercel-deplo": 3,
     "reports/week-2026-27": 1,
     "reports/week-2026-24": 1,
     "reports/week-2026-26": 1,
@@ -1264,5 +1264,5 @@
     "CSS Container Queries responsive component design": 1,
     "Web Vitals INP Interaction Next Paint optimization": 1
   },
-  "totalQueries": 1187
+  "totalQueries": 1189
 }
