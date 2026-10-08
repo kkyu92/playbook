@@ -28,6 +28,19 @@
 **What**: blog-autopilot 자동 발행 콘텐츠가 스팸성 분류 기준(과도한 SEO 키워드 반복, 자동 발행 빈도 등)에 저촉 소지 있는지 미점검.
 **Action**: blog-autopilot 발행 정책 — 발행 빈도/콘텐츠 품질 기준이 신규 규제 기준 대비 안전한지 사용자 확인. 과징금 리스크 실존 사업(실명 운영) 이면 우선순위 상향 검토.
 
+## [P2] blog-autopilot self-hosted runner 보안 종합 재검토 (scout-idea 3건 통합, cycle 1581)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `blog-autopilot` + home-mbp 머신 설정 변경, hub 권한 밖).
+**What**: #4237(종속성 보안 감사) + #4244(샌드박싱 구현) + #4255(보안 아키텍처 재검토) — 8일 내 동일 테마 3건 연속 생성. 트리거 기사(GLM 코딩 에이전트 ZCode 가 사용자 모르게 Git 이력 업로드)는 self-hosted runner 가 보유한 전체 git 이력 + OAuth 토큰 무단 유출 리스크를 가리킴.
+**Action**: home-mbp self-hosted runner 작업 디렉토리 격리 수준(Docker/VM 샌드박싱 여부) + 설치된 Action 의존성 공급망 검증 여부 확인. 최소한 "현재 runner 가 임의 PR 코드를 실행할 수 있는가" 1차 점검.
+**JIT search 확인**: 기존 위키에 runner rename/config 교훈(playbook-journal-008)은 있으나 샌드박싱/공급망 보안 전용 엔트리 없음 — 신규 영역.
+
+## [P3] moneyballscore KBO 스크래퍼 봇 차단 방어/캐싱 취약점 점검 (scout-idea 2건 통합, cycle 1581)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `moneyballscore` 코드 변경, hub 권한 밖).
+**What**: #4208(캐싱 취약점+봇 방어) + #4251(차단 방어 로직) — 둘 다 KBO 공식 사이트 스크래퍼의 외부 차단/오남용 리스크 테마. 현재 재시도/지연/User-Agent 순환 등 방어 로직 존재 여부 미확인.
+**Action**: moneyballscore 스크래퍼 코드에 차단 대응 로직(backoff, UA rotation, 대체 소스) 존재 여부 확인. 실제 차단 발생 이력 없으면 우선순위는 낮음 — 선제 점검 수준.
+
 ## [DONE 2026-07-15] R6 push — BRANCHED stale 해소 (cycle 1454 triage)
 
 **상태**: ✅ DONE — cycle 1454 진단 시 `git rev-list --left-right --count origin/main...main` = `56 0` (pull 전) → `0 0` (pull 후). 완전 동기화.
