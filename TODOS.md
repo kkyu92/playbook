@@ -15,6 +15,7 @@
 **What**: 2026-09-07~09-14 사이 8일간 보안 관련 scout-idea 4건 연속 생성 — #4181(Sentry PII 스크러빙), #4190(PII 보안 정책 재점검), #4195(내부 통제/접근키 관리), #4203(Blogger API OAuth 토큰 관리). 전부 실제 외부 유출 사고 기사(강남언니/티빙/Revolut) 를 트리거로 삼은 패턴 — 추측성이 아니라 "유사 사고가 우리 워커에도 날 수 있다" 류 반복 경보.
 **Action**: moneyballscore(PII/접근키) + blog-autopilot(OAuth 토큰) 양쪽 워커에서 현재 secrets/PII 핸들링 실태 점검 — Sentry breadcrumb에 raw PII 포함 여부, GH Actions secrets 로테이션 주기, Blogger OAuth refresh token 저장 위치 확인.
 **JIT search 확인**: 기존 위키에 XPIA/공급망 보안 엔트리는 있으나 워커 운영 PII/토큰 관리 전용 엔트리 없음 — 신규 영역.
+**추가 누적 (cycle 1582)**: #4290(LLM 연동 대화 데이터 유출 방지, moneyballscore) + #4307(Sentry PII 스크러빙, moneyballscore — #4181 과 동일 테마 재발) 2건 추가 — 동일 보안 경보 patttern 지속 재발 중. 누적 6건.
 
 ## [P3] 워커 DB 백업/복구 검증 체계 부재 (scout-idea 2건, cycle 1576)
 
@@ -34,12 +35,38 @@
 **What**: #4237(종속성 보안 감사) + #4244(샌드박싱 구현) + #4255(보안 아키텍처 재검토) — 8일 내 동일 테마 3건 연속 생성. 트리거 기사(GLM 코딩 에이전트 ZCode 가 사용자 모르게 Git 이력 업로드)는 self-hosted runner 가 보유한 전체 git 이력 + OAuth 토큰 무단 유출 리스크를 가리킴.
 **Action**: home-mbp self-hosted runner 작업 디렉토리 격리 수준(Docker/VM 샌드박싱 여부) + 설치된 Action 의존성 공급망 검증 여부 확인. 최소한 "현재 runner 가 임의 PR 코드를 실행할 수 있는가" 1차 점검.
 **JIT search 확인**: 기존 위키에 runner rename/config 교훈(playbook-journal-008)은 있으나 샌드박싱/공급망 보안 전용 엔트리 없음 — 신규 영역.
+**추가 (cycle 1582)**: #4308(워크트리 임시 파일 자동 정리) — 같은 self-hosted runner 영역 경미한 위생 이슈, 본 종합 재검토 항목에 통합.
 
 ## [P3] moneyballscore KBO 스크래퍼 봇 차단 방어/캐싱 취약점 점검 (scout-idea 2건 통합, cycle 1581)
 
 **상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `moneyballscore` 코드 변경, hub 권한 밖).
 **What**: #4208(캐싱 취약점+봇 방어) + #4251(차단 방어 로직) — 둘 다 KBO 공식 사이트 스크래퍼의 외부 차단/오남용 리스크 테마. 현재 재시도/지연/User-Agent 순환 등 방어 로직 존재 여부 미확인.
 **Action**: moneyballscore 스크래퍼 코드에 차단 대응 로직(backoff, UA rotation, 대체 소스) 존재 여부 확인. 실제 차단 발생 이력 없으면 우선순위는 낮음 — 선제 점검 수준.
+
+## [P2] 양쪽 워커 Git Post-Checkout Hook 보안 감사 (scout-idea 2건 통합, cycle 1582)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `moneyballscore`/`blog-autopilot` 코드 변경, hub 권한 밖).
+**What**: #4301(moneyballscore) + #4302(blog-autopilot) — 같은 날 양쪽 워커에 동일 테마 동시 생성. post-checkout hook 이 임의 코드 실행 지점이 될 수 있다는 공급망 리스크 경보로 추정.
+**Action**: 양쪽 리포의 `.git/hooks/post-checkout` 또는 관리 스크립트가 외부 입력 없이 신뢰 가능한 고정 명령만 실행하는지 확인. self-hosted runner 보안 재검토 항목(위)과 연계 점검 권장.
+**JIT search 확인**: 기존 위키/solution 에 git hook 보안 전용 엔트리 없음 — 신규 영역.
+
+## [P3] moneyballscore KBO 데이터 파이프라인 품질/시계열 처리 종합 재검토 (scout-idea 5건 통합, cycle 1582)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `moneyballscore` 코드 변경, hub 권한 밖).
+**What**: #4260(오류 데이터 방어 강화) + #4269(DB 타임존 처리) + #4400(타임스탬프 정교화/드리프트 방지) + #4404(패턴 탐지/예측 모델 고도화) + #4405(파이프라인 견고성/시계열 분석 강화) — 2026-09-26~10-09 2주 동안 KBO 데이터 품질/시계열 테마로 scout-idea 5건 연속 생성. 서로 상당 부분 중복(타임존/타임스탬프/드리프트 = 사실상 한 주제의 변주) — scout 자체가 같은 영역을 반복 재생성 중.
+**Action**: 1회 종합 점검으로 처리 권장 — DB 타임존 일관성 + 결측/이상치 방어 로직 + 예측 모델 입력 데이터 품질을 한 번에 감사. 개별 이슈 5건 각각 대응 X.
+
+## [P3] 신규 인프라 기술 도입 평가 — Cloudflare 이벤트 스트림 (scout-idea 2건 통합, cycle 1582)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (탐색적, 긴급성 없음).
+**What**: #4294(moneyballscore) + #4295(blog-autopilot) — 같은 날 양쪽 워커에 Cloudflare K2 이벤트 스트림 도입 검토 제안. 실제 장애/필요 신호 없이 신기술 소개 기사 트리거로 추정.
+**Action**: 현재 두 워커 모두 이벤트 스트리밍 필요성(실시간 처리 요구) 낮음 — 우선순위 낮게 보류, 실제 병목 발생 시 재검토.
+
+## [P3] blog-autopilot AI 생성 콘텐츠 품질/슬롭 방지 (scout-idea 2건 통합, cycle 1582)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `blog-autopilot` 코드 변경, hub 권한 밖).
+**What**: #4263('너무 AI 같은' 콘텐츠 방지) + #4297(AI 생성 콘텐츠 슬롭 방지) — 거의 동일 주제 중복 생성. 프롬프트/후처리 단계에서 AI 티 나는 문체 완화 필요성 제기.
+**Action**: blog-autopilot 콘텐츠 생성 프롬프트에 후처리(사람 톤 보정) 단계 존재 여부 확인, 없으면 추가 검토.
 
 ## [DONE 2026-07-15] R6 push — BRANCHED stale 해소 (cycle 1454 triage)
 
