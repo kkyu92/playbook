@@ -4,6 +4,12 @@
 
 형식: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 기반.
 
+## [0.9.162] — 2026-10-11
+
+### Changed
+- wiki: prompt-engineering/dynamic-prompt-routing-multi-llm-cost-performance archived (cycle 1583, curate). multi-llm-routing-design-patterns-cost-performance 와 동일 주제(요청 특성 기반 동적 LLM 라우팅으로 비용/성능 최적화) — 두 엔트리 모두 gap-pull 생성, status:draft, confidence:1, 이미 서로 connections 상호 참조 중. 본문 구조/내용 거의 동일(요청 분석 → 모델 선택 → 폴백) 확인 후 2026-05-13 작성(connections 15개, 선 통합도 높음) 쪽을 canonical 로 유지, 2026-05-25 작성 쪽 archived. RAG/prompt-injection-defense/multimodal 3개 유사-제목 후보 쌍도 검토했으나 헤더 구조 비교 결과 서로 다른 레이어/각도(시스템 하네스 vs 프롬프트 레벨 등) 다뤄 중복 아님으로 판단, 보존.
+- data: public/embeddings.json 재생성 (907 entries, 6053 chunks, embed-content 365.8s) — 위 archived 반영.
+
 ## [0.9.161] — 2026-10-02
 
 ### Changed

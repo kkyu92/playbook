@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1158,
+  "totalInvocations": 1161,
   "skipped": 29,
-  "searched": 1129,
-  "hit": 528,
+  "searched": 1132,
+  "hit": 531,
   "noMatch": 601,
-  "lastUpdated": "2026-10-09T23:23:21.501Z",
+  "lastUpdated": "2026-10-10T23:25:36.772Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 3,
@@ -64,7 +64,7 @@
     "prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation": 1,
     "retros/2026-05-12-cycles-334-341": 7,
     "retros/2026-05-12-cycles-331-332": 6,
-    "infrastructure/zero-touch-develop-cycle-session-management": 18,
+    "infrastructure/zero-touch-develop-cycle-session-management": 19,
     "infrastructure/claude-code-cost-optimization-strategies": 4,
     "retros/2026-05-13-cycles-441-442": 4,
     "retros/2026-05-13-cycles-457-458": 1,
@@ -170,11 +170,11 @@
     "agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti": 1,
     "solutions/ci-github-actions/2026-05-13-knip-cleanup-lockfile-drift": 8,
     "evaluation/llm-output-hallucination-detection-pipeline-enhancement": 1,
-    "solutions/blog-autopilot/2026-06-02-silent-fail-cron-cancelled": 4,
+    "solutions/blog-autopilot/2026-06-02-silent-fail-cron-cancelled": 5,
     "context-engineering/agentic-branched-state-jit-search-accuracy-degradation": 10,
     "agents/autonomous-agent-long-term-memory-management": 1,
     "retros/2026-05-22-cycles-1005-1008": 34,
-    "retros/2026-05-22-cycles-1006-1012": 60,
+    "retros/2026-05-22-cycles-1006-1012": 61,
     "harness-engineering/agentic-wiki-connection-graph-health-metrics": 1,
     "retros/2026-05-13-cycles-421-423": 3,
     "context-engineering/agentic-wiki-confidence-lifecycle": 8,
@@ -200,7 +200,7 @@
     "data-engineering/rag-embedding-update-pipeline-realtime-strategies": 3,
     "retros/2026-05-20-cycles-928-929": 2,
     "solutions/llm-generation/2026-04-23-model-tier-quota-per-account": 4,
-    "infrastructure/github-token-anti-recursion-ghat-pat-workflow-trigger": 12,
+    "infrastructure/github-token-anti-recursion-ghat-pat-workflow-trigger": 13,
     "retros/2026-05-21-cycles-937-945": 4,
     "agents/concurrent-fault-tolerant-ai-workflow-design-patterns": 2,
     "infrastructure/cross-fork-feedback-sync": 3,
@@ -318,7 +318,9 @@
     "harness-engineering/claude-code-harness-session-cache-leakage-prevention": 1,
     "prompt-engineering/llm-prompt-injection-defense-rules-implementation": 1,
     "agents/distributed-ai-harness-design": 1,
-    "harness-engineering/hub-worker-automation-loop-resilience-external-control": 1
+    "harness-engineering/hub-worker-automation-loop-resilience-external-control": 1,
+    "harness-engineering/monitoring-window-lag-false-positive-detection": 1,
+    "prompt-engineering/dynamic-prompt-routing-multi-llm-cost-performance": 1
   },
   "noMatchQueries": [
     {
@@ -1278,5 +1280,5 @@
     "CSS Container Queries responsive component design": 1,
     "Web Vitals INP Interaction Next Paint optimization": 1
   },
-  "totalQueries": 1202
+  "totalQueries": 1205
 }
