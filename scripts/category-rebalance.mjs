@@ -39,7 +39,7 @@ function argVal(name, fallback) {
 
 const GATE_TOTAL = argVal("--gate-total", 30);
 const GATE_CLUSTER = argVal("--gate-cluster", 10);
-const OUTLIER_MARGIN = argVal("--outlier-margin", 0.03);
+const OUTLIER_MARGIN = argVal("--outlier-margin", 0.05);
 const IMBALANCE_RATIO = argVal("--imbalance-ratio", 3.0);
 
 function cosine(a, b) {

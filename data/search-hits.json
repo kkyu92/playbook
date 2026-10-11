@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1161,
+  "totalInvocations": 1162,
   "skipped": 29,
-  "searched": 1132,
-  "hit": 531,
+  "searched": 1133,
+  "hit": 532,
   "noMatch": 601,
-  "lastUpdated": "2026-10-10T23:25:36.772Z",
+  "lastUpdated": "2026-10-11T23:24:58.420Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 3,
@@ -171,7 +171,7 @@
     "solutions/ci-github-actions/2026-05-13-knip-cleanup-lockfile-drift": 8,
     "evaluation/llm-output-hallucination-detection-pipeline-enhancement": 1,
     "solutions/blog-autopilot/2026-06-02-silent-fail-cron-cancelled": 5,
-    "context-engineering/agentic-branched-state-jit-search-accuracy-degradation": 10,
+    "context-engineering/agentic-branched-state-jit-search-accuracy-degradation": 11,
     "agents/autonomous-agent-long-term-memory-management": 1,
     "retros/2026-05-22-cycles-1005-1008": 34,
     "retros/2026-05-22-cycles-1006-1012": 61,
@@ -228,7 +228,7 @@
     "reports/week-2026-26": 1,
     "retros/2026-05-20-cycles-930-932": 9,
     "evaluation/llm-judgment-code-verification-separation-architecture": 1,
-    "context-engineering/wiki-category-migration-execution-runbook": 2,
+    "context-engineering/wiki-category-migration-execution-runbook": 3,
     "agents/ai-agent-context-window-optimization-session-longevity": 1,
     "context-engineering/agentic-context-compaction-commit-density-survival": 4,
     "agents/ai-agent-self-correction-design-principles": 1,
@@ -320,7 +320,8 @@
     "agents/distributed-ai-harness-design": 1,
     "harness-engineering/hub-worker-automation-loop-resilience-external-control": 1,
     "harness-engineering/monitoring-window-lag-false-positive-detection": 1,
-    "prompt-engineering/dynamic-prompt-routing-multi-llm-cost-performance": 1
+    "prompt-engineering/dynamic-prompt-routing-multi-llm-cost-performance": 1,
+    "retros/2026-05-20-cycles-923-924": 1
   },
   "noMatchQueries": [
     {
@@ -1280,5 +1281,5 @@
     "CSS Container Queries responsive component design": 1,
     "Web Vitals INP Interaction Next Paint optimization": 1
   },
-  "totalQueries": 1205
+  "totalQueries": 1206
 }

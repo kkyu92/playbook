@@ -8,6 +8,14 @@
 **영향**: 현재 `content/` 트리의 `status: archived` 엔트리 수 = 0 (이번 cycle 1574 에서 qwen 3건 추가해 3건 — 사실상 "1st batch" 부터 재시작 상태). 위키 lint stale(609)/JIT-unused(540) 수치가 실제보다 부풀려져 있을 가능성 높음 (유실된 22개 배치 분량 약 80~100여 건이 원래는 archived 였어야 함).
 **Action (사용자 영역)**: (1) `pre-r6-20260926-0823` 태그에서 49건 content 커밋 cherry-pick 복구 여부 결정 — 현재 main 과 같은 파일 건드린 경우 충돌 가능성 있어 자동화 X. (2) 재발 방지책 (reset --hard 전 안전 태그 확인 습관화는 이미 cycle 1514 이후 SKILL 에 반영됨 — 이번 건은 그 안전망이 실제로 유실 자체는 못 막고 '증거 보존'만 한 사례).
 **관련**: `~/.claude/skills/develop-cycle-hub/SKILL.md` "diverged 감지 시 안전 태그 자동 박제" 섹션 (cycle 1514 evidence) — 동일 메커니즘이 이번 발견의 유일한 복구 단서였음.
+**추가 증거 (cycle 1584, curate)**: issue #3129 (cycle 1469, 2026-08-01 close)가 "OUTLIER_MARGIN 0.03→0.05 상향 적용" + "`infrastructure/*` 4건 → `frontend-ai/*` 재분류 완료"를 주장했으나, issue #4001 (2026-10-02 report)에서 동일 4개 엔트리가 다시 `infrastructure` 아래 출현 + `scripts/category-rebalance.mjs` 의 `OUTLIER_MARGIN` 기본값이 여전히 `0.03`으로 확인 — git blame 상 0.05로 바뀐 커밋 자체가 존재한 적 없음. cycle 1469 는 Aug 10 merge-base(`30373381`) **이전** 시점이라 본 P0 가 설명하는 1496~1568 유실 구간과 별개 — 더 이른 시점(또는 별도) reset 사고로 추정, 정확한 발생 시점 미상. **cycle 1584 조치**: 두 항목 모두 복구 완료 (margin 0.05 재설정 + 4개 엔트리 frontend-ai 재이동 + connections 참조 갱신 + manifest/embeddings 재생성). "완료" 주장은 git log/실제 상태 대조 없이는 신뢰 금지 재확인 (SKILL.md 실패모드 표 "SE 완료 주장이 실제로 커밋 안 됨" 패턴과 동일 구조, curate 영역에서도 재발 확인).
+
+## [P2] 카테고리 taxonomy 통합 여부 — harness-engineering/context-engineering/infrastructure 경계 불명확 (cycle 1469 최초 제기, cycle 1584 재확인)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (대량 재분류는 가치 파괴 리스크, taxonomy 레벨 결정 필요).
+**What**: `wiki-category-health-rebalance-decision-framework` 기준 cross-category similarity — `harness-engineering`↔`context-engineering` 0.993, `infrastructure`↔`harness-engineering` 0.991~0.996 (cycle 1469/943/2026-06-02 N=268 측정부터 지속). issue #4001 (827 entries, 2026-10-02) 재측정에서도 동일 패턴 — outlier 532건 중 대다수가 개별 오분류가 아니라 이 3개 카테고리의 의미적 중첩(코퍼스 성장에 따른 자연 침식)으로 확인.
+**Action**: 3개 카테고리 머지(하나를 다른 것의 하위로 통합) 여부 — taxonomy 설계 결정이라 자동화 범위 밖. 보류 시 OUTLIER_MARGIN 상향(cycle 1584: 0.03→0.05)으로 노이즈만 축소 유지.
+**cycle 1584 조치**: 명백한 오분류 4건만 개별 이동 (`infrastructure/*` → `frontend-ai/*`: react-useoptimistic, css-container-queries, typescript-satisfies, zod-v4-runtime) + issue #4001 close.
 
 ## [P2] 워커 보안 — PII 스크러빙/접근키/OAuth 토큰 관리 재점검 (scout-idea 4건 누적, cycle 1576)
 

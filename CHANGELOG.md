@@ -4,6 +4,13 @@
 
 형식: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 기반.
 
+## [0.9.163] — 2026-10-12
+
+### Changed
+- fix: `scripts/category-rebalance.mjs` OUTLIER_MARGIN 0.03 → 0.05 복구 (cycle 1584, curate). cycle 1469(issue #3129)가 이미 적용했다고 주장했으나 git blame 상 해당 변경 커밋 자체가 존재한 적 없음 — 별도 reset 사고로 유실 추정. 복구하지 않으면 코퍼스 성장(588→827 entries)에 따라 outlier 노이즈가 선형 증가(385→532건)하는 상태 지속.
+- content: `infrastructure/*` 4건 → `frontend-ai/*` 재분류 복구 (react-useoptimistic-optimistic-ui-update-pattern, css-container-queries-component-responsive-design, typescript-satisfies-operator-type-narrowing-without-widening, zod-v4-runtime-schema-validation-nextjs-api) — 동일하게 cycle 1469 가 완료 주장했으나 유실되어 issue #4001 재측정에서 재발견. connections 참조 전체 갱신.
+- data: manifest + embeddings 재생성 (907 entries, 995 nodes, 6941 edges, 6053 chunks, embed-content 366.1s).
+
 ## [0.9.162] — 2026-10-11
 
 ### Changed

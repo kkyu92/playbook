@@ -10,7 +10,7 @@ tags:
   - app-router
   - progressive-enhancement
 confidence: 2
-connections: [infrastructure/zod-v4-runtime-schema-validation-nextjs-api, infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization, infrastructure/nextjs-turbopack-dev-production-build-migration]
+connections: [frontend-ai/zod-v4-runtime-schema-validation-nextjs-api, infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization, infrastructure/nextjs-turbopack-dev-production-build-migration]
 status: complete
 description: Next.js Server Actions로 API Route 없이 Server에서 직접 폼 제출과 데이터 변경을 처리하는 패턴. Progressive Enhancement, useActionState 훅, revalidatePath로 캐시 무효화.
 type: entry
@@ -140,5 +140,5 @@ redirect('/todos');  // try/catch 밖에서 호출 필수 (내부적으로 throw
 
 ## Related
 
-- [Zod v4 런타임 스키마 검증](/wiki/infrastructure/zod-v4-runtime-schema-validation-nextjs-api) — Server Actions 입력 검증 조합
+- [Zod v4 런타임 스키마 검증](/wiki/frontend-ai/zod-v4-runtime-schema-validation-nextjs-api) — Server Actions 입력 검증 조합
 - [Core Web Vitals INP 최적화](/wiki/infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization) — useActionState의 isPending으로 인터랙션 피드백 제공
