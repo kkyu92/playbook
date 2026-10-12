@@ -12,7 +12,7 @@ tags:
 workers:
   - all
 confidence: 2
-last_verified: "2026-05-07"
+last_verified: "2026-10-13"
 connections: [infrastructure/nextjs-instrumentation-location, infrastructure/fail-loud-partial-adoption-escape-hatch-trap, infrastructure/recurring-file-bug-accumulator-pattern]
 status: complete
 description: Server Component page의 DB select 쿼리가 타입 없이 any를 반환할 때 런타임에서 silent null/undefined — assertSelectOk 헬퍼로 쿼리 결과를 타입 강제 + 빈 결과를 즉시 에러로 표면화.
@@ -148,6 +148,33 @@ if (error) throw new Error(`[recentFinalGames] DB error: ${error.message}`);
 |---|---|---|
 | 빈 결과 | row 0개, 페이지 빈 UI | assertSelectOk (allowEmpty=false) |
 | 쿼리 실패 | error 무시, fallback 발생 | `.error` 체크 + throw |
+| `.single()` cardinality 위반 | row 0개 또는 2개+ 매치 시 throw (Supabase `PGRST116`) | `.maybeSingle()` + null 분기, 또는 unique 제약 추가 |
+
+## 동반 패턴 — `.single()` cardinality 위반 (row 0건 또는 2건+)
+
+Supabase `.single()` 은 정확히 1 row 를 가정. 매치가 0건이거나 2건+ 이면 `JSON object requested, multiple (or no) rows returned` (`PGRST116`) throw — try/catch 없으면 그대로 Sentry 로 전파.
+
+```typescript
+// ❌ 정확히 1 row 가정 — 예측 미생성(0건) 또는 중복 레코드(2건+) 시 unhandled throw
+const { data } = await supabase
+  .from('predictions')
+  .select('*')
+  .eq('game_id', gameId)
+  .single();
+
+// ✅ maybeSingle + null 분기 — "없음"과 "오류"를 구분
+const { data, error } = await supabase
+  .from('predictions')
+  .select('*')
+  .eq('game_id', gameId)
+  .maybeSingle();
+if (error) throw new Error(`[predictions] DB error: ${error.message}`);
+if (!data) {
+  // 예측 미생성 — 정상 상태로 처리 (throw 아님)
+}
+```
+
+**사례** (moneyballscore, 2026-10-03, hub inbound issue #4299): `MlbGameDetail` 페이지의 prediction select 가 `.single()` 사용 → 경기 예측이 아직 생성 안 됐거나(0건) 중복 생성된 경우(2건+) production 에서 unhandled error → Sentry 캡처. row 유일성이 보장 안 되는 쿼리에 `.single()` 쓰면 재발하는 클래스 — unique 제약이 DB 레벨에서 보장되지 않는 한 `.maybeSingle()` 기본 선택 권장.
 
 ## 도입 효과 (moneyball, 2026-05-06)
 

@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1162,
+  "totalInvocations": 1165,
   "skipped": 29,
-  "searched": 1133,
-  "hit": 532,
+  "searched": 1136,
+  "hit": 535,
   "noMatch": 601,
-  "lastUpdated": "2026-10-11T23:24:58.420Z",
+  "lastUpdated": "2026-10-12T23:25:34.455Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 3,
@@ -71,7 +71,7 @@
     "infrastructure/sentry-pii-scrubbing-beforesend": 2,
     "retros/2026-05-12-cycles-327-330": 5,
     "retros/2026-05-12-cycles-377-378": 3,
-    "infrastructure/sentry-serverless-flush": 1,
+    "infrastructure/sentry-serverless-flush": 2,
     "retros/2026-05-12-cycles-320-322": 4,
     "retros/2026-05-12-cycles-314-319": 8,
     "solutions/ci-github-actions/2026-05-12-pr-branch-old-base-audit-failure": 9,
@@ -99,12 +99,12 @@
     "harness-engineering/agent-multi-frequency-knowledge-pipeline": 2,
     "reports/week-2026-21": 1,
     "harness-engineering/agentic-trigger-skip-dual-condition-homeostasis": 13,
-    "infrastructure/recurring-file-bug-accumulator-pattern": 1,
+    "infrastructure/recurring-file-bug-accumulator-pattern": 2,
     "retros/2026-05-08-cycles-265-280": 1,
     "retros/2026-05-12-cycles-342-346": 5,
     "infrastructure/agentic-lite-first-scan-gate-execution-pattern": 3,
     "journal/playbook-journal-005-moneyballscore-playbook-e2e": 4,
-    "infrastructure/vercel-ignore-command-preview-skip": 6,
+    "infrastructure/vercel-ignore-command-preview-skip": 7,
     "journal/playbook-journal-041-silent-drift-family-prevention-spec-cycle-471": 2,
     "context-engineering/agentic-hub-worker-diverged-commit-flow-design-signal-vs-debt": 2,
     "retros/2026-05-12-cycles-299-301": 2,
@@ -215,7 +215,7 @@
     "journal/playbook-journal-003-drift-silent-bugs": 1,
     "context-engineering/agentic-closed-loop-self-repair-workflow-bug-discovery-fix": 4,
     "infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern": 6,
-    "infrastructure/vercel-deploy-rate-limit-auto-merge-blocked": 4,
+    "infrastructure/vercel-deploy-rate-limit-auto-merge-blocked": 5,
     "infrastructure/github-actions-monitoring-smoke-alert-isolation": 3,
     "journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958": 2,
     "journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig": 1,
@@ -302,7 +302,7 @@
     "frontend-ai/realtime-ai-interaction-frontend-patterns": 1,
     "infrastructure/claude-code-security-compliance-risk-alternatives": 1,
     "infrastructure/claude-code-harness-cost-optimization-reassessment": 1,
-    "infrastructure/guard-test-pattern": 1,
+    "infrastructure/guard-test-pattern": 2,
     "prompt-engineering/llm-output-xpia-defense-pipeline-strengthening": 1,
     "evaluation/llm-output-validation-automation-failure-prevention": 2,
     "evaluation/llm-output-validation-operational-discipline-enhancement": 1,
@@ -312,7 +312,7 @@
     "harness-engineering/llm-api-dependency-reassessment-model-diversification": 1,
     "solutions/llm-generation/2026-05-19-agent-seed-connection-path-doubling": 1,
     "evaluation/ai-agent-prompt-injection-gitlost-defense-strategy": 1,
-    "solutions/monitoring/2026-07-23-supabase-cloudflare-gateway-timeout-sentry-noise": 1,
+    "solutions/monitoring/2026-07-23-supabase-cloudflare-gateway-timeout-sentry-noise": 2,
     "infrastructure/claude-api-openclaw-keyword-guard-behavior-drift-detection": 1,
     "prompt-engineering/claude-api-guard-test-data-leakage-prompt-injection-defense": 1,
     "harness-engineering/claude-code-harness-session-cache-leakage-prevention": 1,
@@ -321,7 +321,8 @@
     "harness-engineering/hub-worker-automation-loop-resilience-external-control": 1,
     "harness-engineering/monitoring-window-lag-false-positive-detection": 1,
     "prompt-engineering/dynamic-prompt-routing-multi-llm-cost-performance": 1,
-    "retros/2026-05-20-cycles-923-924": 1
+    "retros/2026-05-20-cycles-923-924": 1,
+    "journal/playbook-journal-076-29-vercel-100-quota-main-push-3": 1
   },
   "noMatchQueries": [
     {
@@ -1281,5 +1282,5 @@
     "CSS Container Queries responsive component design": 1,
     "Web Vitals INP Interaction Next Paint optimization": 1
   },
-  "totalQueries": 1206
+  "totalQueries": 1209
 }
