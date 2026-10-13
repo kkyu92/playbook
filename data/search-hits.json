@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1165,
+  "totalInvocations": 1170,
   "skipped": 29,
-  "searched": 1136,
-  "hit": 535,
+  "searched": 1141,
+  "hit": 540,
   "noMatch": 601,
-  "lastUpdated": "2026-10-12T23:25:34.455Z",
+  "lastUpdated": "2026-10-13T23:23:14.548Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 3,
@@ -13,7 +13,7 @@
     "prompt-engineering/llm-prompt-optimization-role-definition-constraint-design": 2,
     "agents/qwen3-6-max-preview-llm-agentic-coding-evaluation": 1,
     "evaluation/llm-output-validation-quality-metrics-design": 5,
-    "infrastructure/vercel-breach-third-party-ai-oauth-supply-chain-security": 3,
+    "infrastructure/vercel-breach-third-party-ai-oauth-supply-chain-security": 4,
     "project-ops/question-own-defaults": 6,
     "agents/gstack-framework-ai-agent-collaboration-architecture": 1,
     "evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth": 1,
@@ -46,7 +46,7 @@
     "retros/2026-05-12-cycles-308-311": 5,
     "journal/playbook-journal-027-cycle-59-sfr-h2h-prod-30-bias-bootstrap-ci-systema": 1,
     "retros/2026-05-08-cycles-291-292": 4,
-    "retros/2026-05-08-cycles-286-290": 8,
+    "retros/2026-05-08-cycles-286-290": 9,
     "solutions/ci-github-actions/_compiled-truth": 2,
     "retros/2026-05-12-cycles-305-307": 8,
     "solutions/ci-github-actions/2026-05-07-billing-block-all-workflows-blocked": 9,
@@ -59,7 +59,7 @@
     "retros/2026-05-13-cycles-410-411": 2,
     "retros/2026-05-12-cycles-302-303": 4,
     "context-engineering/drift-detection-methodology": 6,
-    "journal/playbook-journal-008-github-repo-rename-self-hosted-runner": 5,
+    "journal/playbook-journal-008-github-repo-rename-self-hosted-runner": 6,
     "infrastructure/fail-loud-partial-adoption-escape-hatch-trap": 3,
     "prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation": 1,
     "retros/2026-05-12-cycles-334-341": 7,
@@ -99,7 +99,7 @@
     "harness-engineering/agent-multi-frequency-knowledge-pipeline": 2,
     "reports/week-2026-21": 1,
     "harness-engineering/agentic-trigger-skip-dual-condition-homeostasis": 13,
-    "infrastructure/recurring-file-bug-accumulator-pattern": 2,
+    "infrastructure/recurring-file-bug-accumulator-pattern": 3,
     "retros/2026-05-08-cycles-265-280": 1,
     "retros/2026-05-12-cycles-342-346": 5,
     "infrastructure/agentic-lite-first-scan-gate-execution-pattern": 3,
@@ -190,7 +190,7 @@
     "harness-engineering/skill-evolution-oscillation-skip-condition-steady-state": 2,
     "harness-engineering/skill-evolution-skip-condition-mode-dependency": 2,
     "harness-engineering/e5-multilingual-embedding-query-passage-prefix-requirement": 1,
-    "infrastructure/cross-fork-ci-failure-fix-propagation-boundary": 4,
+    "infrastructure/cross-fork-ci-failure-fix-propagation-boundary": 5,
     "solutions/develop-cycle-hub/2026-06-11-index-md-rebase-conflict-auto-regenerate": 1,
     "retros/2026-05-13-cycle-456": 2,
     "journal/playbook-journal-052-5-21-ci-silent-drift-feat-test-push-7": 1,
@@ -322,7 +322,15 @@
     "harness-engineering/monitoring-window-lag-false-positive-detection": 1,
     "prompt-engineering/dynamic-prompt-routing-multi-llm-cost-performance": 1,
     "retros/2026-05-20-cycles-923-924": 1,
-    "journal/playbook-journal-076-29-vercel-100-quota-main-push-3": 1
+    "journal/playbook-journal-076-29-vercel-100-quota-main-push-3": 1,
+    "infrastructure/operational-resilience-emergency-management-tooling": 1,
+    "journal/playbook-journal-070-22-mlb-matchup-team-fk-gap": 1,
+    "agents/dynamic-codebase-wiki-with-ai-agents": 1,
+    "project-ops/ci-cd-log-xss-vulnerability-hardening": 1,
+    "harness-engineering/cross-fork-ci-failure-fix-propagation-boundary": 1,
+    "agents/ai-agent-code-refactoring-migration-workflow-design": 1,
+    "prompt-engineering/rag-prompt-optimization-techniques": 1,
+    "harness-engineering/claude-sonnet-5-5-performance-efficiency-transition": 1
   },
   "noMatchQueries": [
     {
@@ -1282,5 +1290,5 @@
     "CSS Container Queries responsive component design": 1,
     "Web Vitals INP Interaction Next Paint optimization": 1
   },
-  "totalQueries": 1209
+  "totalQueries": 1214
 }
