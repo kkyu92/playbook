@@ -24,6 +24,7 @@
 **Action**: moneyballscore(PII/접근키) + blog-autopilot(OAuth 토큰) 양쪽 워커에서 현재 secrets/PII 핸들링 실태 점검 — Sentry breadcrumb에 raw PII 포함 여부, GH Actions secrets 로테이션 주기, Blogger OAuth refresh token 저장 위치 확인.
 **JIT search 확인**: 기존 위키에 XPIA/공급망 보안 엔트리는 있으나 워커 운영 PII/토큰 관리 전용 엔트리 없음 — 신규 영역.
 **추가 누적 (cycle 1582)**: #4290(LLM 연동 대화 데이터 유출 방지, moneyballscore) + #4307(Sentry PII 스크러빙, moneyballscore — #4181 과 동일 테마 재발) 2건 추가 — 동일 보안 경보 patttern 지속 재발 중. 누적 6건.
+**추가 (cycle 1586)**: #4419(blog-autopilot 계정 비밀번호/OAuth 토큰 관리 전반 재검토) — 동일 테마 재발, 누적 7건. 보안 scout-idea 가 2주+ 간격으로 계속 재생성되는 패턴 확정 — 실제 점검 완료 전까진 재발 지속 예상.
 
 ## [P3] 워커 DB 백업/복구 검증 체계 부재 (scout-idea 2건, cycle 1576)
 
@@ -50,6 +51,7 @@
 **상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `moneyballscore` 코드 변경, hub 권한 밖).
 **What**: #4208(캐싱 취약점+봇 방어) + #4251(차단 방어 로직) — 둘 다 KBO 공식 사이트 스크래퍼의 외부 차단/오남용 리스크 테마. 현재 재시도/지연/User-Agent 순환 등 방어 로직 존재 여부 미확인.
 **Action**: moneyballscore 스크래퍼 코드에 차단 대응 로직(backoff, UA rotation, 대체 소스) 존재 여부 확인. 실제 차단 발생 이력 없으면 우선순위는 낮음 — 선제 점검 수준.
+**추가 (cycle 1586)**: #4520(KBO 데이터 수집 파이프라인 외부 서비스 장애 대응 강화) — 같은 "외부 데이터 소스 비가용" 테마(차단 vs 다운이지만 재시도/대체소스/알림 대응 로직은 동일 영역). 본 항목에 통합. 점검 시 함께 확인: 재시도 로직 + Sentry 알림 강화 + silent failure 방어.
 
 ## [P2] 양쪽 워커 Git Post-Checkout Hook 보안 감사 (scout-idea 2건 통합, cycle 1582)
 
@@ -75,6 +77,19 @@
 **상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `blog-autopilot` 코드 변경, hub 권한 밖).
 **What**: #4263('너무 AI 같은' 콘텐츠 방지) + #4297(AI 생성 콘텐츠 슬롭 방지) — 거의 동일 주제 중복 생성. 프롬프트/후처리 단계에서 AI 티 나는 문체 완화 필요성 제기.
 **Action**: blog-autopilot 콘텐츠 생성 프롬프트에 후처리(사람 톤 보정) 단계 존재 여부 확인, 없으면 추가 검토.
+
+## [P3] 양쪽 워커 CI/CD PATH 틸드(~) 확장 버그 점검 (scout-idea 2건 통합, cycle 1586)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `moneyballscore`/`blog-autopilot` 코드 변경, hub 권한 밖).
+**What**: #4464(blog-autopilot self-hosted runner) + #4463(moneyballscore CI/CD) — 같은 원본 기사(따옴표 안 `~` 가 HOME 으로 확장 안 될 수 있음) 트리거로 동시 생성. `export PATH="$PATH:~/.local/bin/"` 같은 패턴이면 `~` 가 literal 문자로 남아 PATH 에 존재하지 않는 디렉토리 추가 = silent 하게 해당 경로 못 찾음.
+**Action**: 양쪽 리포 워크플로/스크립트에서 따옴표 안 `~` 사용 패턴 grep (`grep -rn '"\$PATH.*~' .github/ scripts/` 류). 발견 시 `$HOME` 치환 또는 따옴표 밖으로 이동.
+**JIT search 확인**: 기존 위키에 self-hosted runner 설정 교훈(playbook-journal-008)은 있으나 PATH 틸드 확장 전용 엔트리 없음 — 신규 영역, 실제 재발 증거는 없는 선제 점검 수준.
+
+## [P3] moneyballscore Bun AOT 컴파일 성능 최적화 검토 (scout-idea #4418, cycle 1586)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `moneyballscore` 코드 변경, hub 권한 밖).
+**What**: Bun 의 TypeScript→네이티브 AOT 컴파일 실험 공개 기사 트리거. moneyballscore 성능 병목 지점을 Bun AOT 로 빌드 시 개선 가능성 탐색 제안.
+**Action**: 실측 병목 지점(프로파일링) 없이는 우선순위 낮음 — moneyballscore 에 실제 성능 이슈 보고 있을 때 재검토. 현재는 탐색적 기술 소개 수준.
 
 ## [DONE 2026-07-15] R6 push — BRANCHED stale 해소 (cycle 1454 triage)
 
