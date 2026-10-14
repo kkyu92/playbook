@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1170,
+  "totalInvocations": 1174,
   "skipped": 29,
-  "searched": 1141,
-  "hit": 540,
+  "searched": 1145,
+  "hit": 544,
   "noMatch": 601,
-  "lastUpdated": "2026-10-13T23:23:14.548Z",
+  "lastUpdated": "2026-10-14T23:24:18.696Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 3,
@@ -101,7 +101,7 @@
     "harness-engineering/agentic-trigger-skip-dual-condition-homeostasis": 13,
     "infrastructure/recurring-file-bug-accumulator-pattern": 3,
     "retros/2026-05-08-cycles-265-280": 1,
-    "retros/2026-05-12-cycles-342-346": 5,
+    "retros/2026-05-12-cycles-342-346": 6,
     "infrastructure/agentic-lite-first-scan-gate-execution-pattern": 3,
     "journal/playbook-journal-005-moneyballscore-playbook-e2e": 4,
     "infrastructure/vercel-ignore-command-preview-skip": 7,
@@ -158,7 +158,7 @@
     "retros/2026-05-22-cycles-977-979": 4,
     "context-engineering/agentic-auto-update-contract-drift-frontmatter-skill-mismatch": 4,
     "evaluation/agentic-precommit-prediction-oos-track-record": 1,
-    "infrastructure/agentic-worker-3layer-silent-drift-alert-coverage-architecture": 9,
+    "infrastructure/agentic-worker-3layer-silent-drift-alert-coverage-architecture": 10,
     "context-engineering/agentic-develop-cycle-1000-cycle-milestone-learnings": 6,
     "context-engineering/agentic-manual-batch-vs-zero-touch-session-tradeoffs": 3,
     "context-engineering/agentic-multi-agent-chain-pool-ecosystem-specialization": 2,
@@ -171,7 +171,7 @@
     "solutions/ci-github-actions/2026-05-13-knip-cleanup-lockfile-drift": 8,
     "evaluation/llm-output-hallucination-detection-pipeline-enhancement": 1,
     "solutions/blog-autopilot/2026-06-02-silent-fail-cron-cancelled": 5,
-    "context-engineering/agentic-branched-state-jit-search-accuracy-degradation": 11,
+    "context-engineering/agentic-branched-state-jit-search-accuracy-degradation": 12,
     "agents/autonomous-agent-long-term-memory-management": 1,
     "retros/2026-05-22-cycles-1005-1008": 34,
     "retros/2026-05-22-cycles-1006-1012": 61,
@@ -271,7 +271,7 @@
     "retros/2026-05-21-cycles-946-947": 1,
     "context-engineering/agentic-stale-entry-survival-vs-deletion-zero-jit-threshold": 1,
     "journal/playbook-journal-028-cycle-60-fancy-stats-ts-silent-fallback-risk-sfr-0": 4,
-    "harness-engineering/agentic-gap-trigger-chain-health-check": 2,
+    "harness-engineering/agentic-gap-trigger-chain-health-check": 3,
     "journal/playbook-journal-036-extract-pattern-3-cjk-og-prediction-type-filter-pe": 1,
     "infrastructure/eslint-major-bump-plugin-compatibility-crash": 1,
     "harness-engineering/inbound-incident-accumulation-r6-root-cause-persistence-signal": 2,
@@ -312,7 +312,7 @@
     "harness-engineering/llm-api-dependency-reassessment-model-diversification": 1,
     "solutions/llm-generation/2026-05-19-agent-seed-connection-path-doubling": 1,
     "evaluation/ai-agent-prompt-injection-gitlost-defense-strategy": 1,
-    "solutions/monitoring/2026-07-23-supabase-cloudflare-gateway-timeout-sentry-noise": 2,
+    "solutions/monitoring/2026-07-23-supabase-cloudflare-gateway-timeout-sentry-noise": 4,
     "infrastructure/claude-api-openclaw-keyword-guard-behavior-drift-detection": 1,
     "prompt-engineering/claude-api-guard-test-data-leakage-prompt-injection-defense": 1,
     "harness-engineering/claude-code-harness-session-cache-leakage-prevention": 1,
@@ -330,7 +330,9 @@
     "harness-engineering/cross-fork-ci-failure-fix-propagation-boundary": 1,
     "agents/ai-agent-code-refactoring-migration-workflow-design": 1,
     "prompt-engineering/rag-prompt-optimization-techniques": 1,
-    "harness-engineering/claude-sonnet-5-5-performance-efficiency-transition": 1
+    "harness-engineering/claude-sonnet-5-5-performance-efficiency-transition": 1,
+    "infrastructure/vercel-env-oauth-security-enhancement": 1,
+    "journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver": 1
   },
   "noMatchQueries": [
     {
@@ -1290,5 +1292,5 @@
     "CSS Container Queries responsive component design": 1,
     "Web Vitals INP Interaction Next Paint optimization": 1
   },
-  "totalQueries": 1214
+  "totalQueries": 1218
 }
