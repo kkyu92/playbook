@@ -6,6 +6,7 @@
 **What**: inbound issue #4617(health-alert) / #4626(heartbeat-stale) / #4632(deploy-drift-alert) 3건 전부 동일 근본 증상 fan-out. 2026-10-14 07:47 KST 부터 최소 15h+ cron 매 실행(1-2h 주기) 전부 실패. 실시간 확인(2026-10-15 cycle 1587): `/api/health` 응답 `{"supabase":"error: health.leagues select failed: TypeError: fetch failed","pipeline":"error: health.pipeline_runs select failed: TypeError: fetch failed","kbo_api":"ok","deploy_alias":"ok"}`. 일반 페이지(`/`, `/mlb`) 는 200 정상 — 이 2개 health 전용 쿼리만 특정적으로 영향받음. 기존 2026-07-23 solution(Cloudflare 게이트웨이 HTML 502/522, 수 분 내 자연 해소) 과 증상 다름(네트워크 레벨 fetch 실패, 15h+ 미해소) — 신규 sub-pattern으로 별도 기록.
 **Action**: Supabase 프로젝트 대시보드에서 `health` schema PostgREST 노출 설정 / connection pool 사용량 확인 필요 — hub 세션은 moneyballscore 코드·Supabase 자격 증명 접근 불가. moneyballscore 자체 develop-cycle(cycle 2189+ 자율 운영 확인됨) 이 다음 사이클에 자체 CI 실패로 포착할 가능성 있음.
 **관련**: `docs/solutions/monitoring/2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase.md`. 3개 inbound issue 는 미해결 상태라 닫지 않음 — `incident-auto-close.yml` 이 moneyballscore fix 머지 + 3일 grace 후 자동 처리.
+**추가 (cycle 1588)**: 같은 fp 로 #4635/#4636/#4637 중복 재생성 — 근본 원인은 `auto-ingest.yml` dedup 의 24h age cutoff 버그 (재발 주기 ~25-27h 가 cutoff 직후라 매칭 실패). cutoff 제거해 open 이면 나이 무관 매칭하도록 수정, 중복 3건은 원본(#4617/#4626/#4632) 참조 코멘트 남기고 close. 장애 자체는 여전히 미해결(29h+ 지속) — 원본 3건은 OPEN 유지.
 
 ## [P0] git 히스토리 유실 발견 — curate 22개 배치 (cycle 1568까지) + 다수 content 커밋 orphan 상태 (cycle 1574 진단, 2026-10-02)
 

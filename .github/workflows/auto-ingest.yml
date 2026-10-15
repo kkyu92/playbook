@@ -354,22 +354,24 @@ jobs:
               EXTRA_LABEL=""
             fi
 
-            # 4a. 진짜 24h dedup (GNU date — Ubuntu runner) + fingerprint 우선 매칭
-            CUTOFF=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
-
-            # Issue title 에 [fp:xxxx] 박아 검색 가능하게
+            # 4a. fingerprint 매칭 dedup — age cutoff 제거 (cycle 1588 fix)
+            # 이전: 24h cutoff 적용 → 장기 미해결 incident (재발 주기 ~25h+) 는
+            # 직전 issue 가 cutoff 밖으로 밀려나 매칭 실패 → 중복 issue 생성
+            # (evidence: #4617→#4635 24h53m, #4626→#4636 26h10m, #4632→#4637 27h16m,
+            # 전부 24h 직후 재발해 dedup 누락). --state open 이 이미 미해결만
+            # 필터링하므로 age cutoff 는 불필요 — open 인 한 나이 무관 매칭.
             FP_TAG="[fp:${FP_SHORT}]"
             ISSUE_TITLE="${ISSUE_PREFIX}: ${TITLE} (from ${SOURCE_SHORT}) ${FP_TAG}"
 
-            # dedup 검색: fingerprint 우선, fallback 으로 title prefix
+            # dedup 검색: fingerprint 매칭, open 상태면 나이 무관
             DEDUP_KEY="$FP_TAG"
             EXISTING_ISSUE=$(gh issue list \
               --state open \
               --label "inbound" \
               --limit 50 \
               --json number,title,createdAt \
-              | jq -r --arg key "$DEDUP_KEY" --arg cutoff "$CUTOFF" '
-                  [.[] | select(.title | contains($key)) | select(.createdAt > $cutoff)]
+              | jq -r --arg key "$DEDUP_KEY" '
+                  [.[] | select(.title | contains($key))]
                   | sort_by(.createdAt) | reverse | .[0].number // empty
                 ')
 
