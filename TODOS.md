@@ -60,6 +60,7 @@
 **What**: #4208(캐싱 취약점+봇 방어) + #4251(차단 방어 로직) — 둘 다 KBO 공식 사이트 스크래퍼의 외부 차단/오남용 리스크 테마. 현재 재시도/지연/User-Agent 순환 등 방어 로직 존재 여부 미확인.
 **Action**: moneyballscore 스크래퍼 코드에 차단 대응 로직(backoff, UA rotation, 대체 소스) 존재 여부 확인. 실제 차단 발생 이력 없으면 우선순위는 낮음 — 선제 점검 수준.
 **추가 (cycle 1586)**: #4520(KBO 데이터 수집 파이프라인 외부 서비스 장애 대응 강화) — 같은 "외부 데이터 소스 비가용" 테마(차단 vs 다운이지만 재시도/대체소스/알림 대응 로직은 동일 영역). 본 항목에 통합. 점검 시 함께 확인: 재시도 로직 + Sentry 알림 강화 + silent failure 방어.
+**추가 (cycle 1589)**: #4728(웹사이트 AI 에이전트 차단 보편화 기사 트리거 — KBO 공식 사이트 스크래퍼 블록 가능성 재점검) — 동일 "외부 사이트 접근 차단 방어" 테마 재확인, 본 항목에 통합 (누적 3건).
 
 ## [P2] 양쪽 워커 Git Post-Checkout Hook 보안 감사 (scout-idea 2건 통합, cycle 1582)
 
@@ -85,6 +86,7 @@
 **상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `blog-autopilot` 코드 변경, hub 권한 밖).
 **What**: #4263('너무 AI 같은' 콘텐츠 방지) + #4297(AI 생성 콘텐츠 슬롭 방지) — 거의 동일 주제 중복 생성. 프롬프트/후처리 단계에서 AI 티 나는 문체 완화 필요성 제기.
 **Action**: blog-autopilot 콘텐츠 생성 프롬프트에 후처리(사람 톤 보정) 단계 존재 여부 확인, 없으면 추가 검토.
+**추가 (cycle 1589)**: #4726(Suno 작사 스킬 사례 — '부를 수 있는 가사+Style 입력' 프롬프트 구조를 'SEO 친화적 가독성+일관 스타일'로 치환 제안) + #4633(Second Look CLI 로 생성 콘텐츠 포맷/회귀/스크린샷 비교 검증 도입 제안) — 둘 다 "생성물 품질 보장" 테마로 본 항목에 통합 (누적 4건). 전자는 프롬프트 설계 개선, 후자는 발행 전 자동 검증 레이어 — 같은 점검 시 함께 검토 권장.
 
 ## [P3] 양쪽 워커 CI/CD PATH 틸드(~) 확장 버그 점검 (scout-idea 2건 통합, cycle 1586)
 
@@ -98,6 +100,34 @@
 **상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `moneyballscore` 코드 변경, hub 권한 밖).
 **What**: Bun 의 TypeScript→네이티브 AOT 컴파일 실험 공개 기사 트리거. moneyballscore 성능 병목 지점을 Bun AOT 로 빌드 시 개선 가능성 탐색 제안.
 **Action**: 실측 병목 지점(프로파일링) 없이는 우선순위 낮음 — moneyballscore 에 실제 성능 이슈 보고 있을 때 재검토. 현재는 탐색적 기술 소개 수준.
+
+## [P3] blog-autopilot 트렌드 수집 파이프라인 AI 에이전트 차단 방어 (scout-idea #4729, cycle 1589)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `blog-autopilot` 코드 변경, hub 권한 밖).
+**What**: "웹사이트들이 AI 에이전트에 문을 닫고 있음" 기사 트리거 — Google Trends + 4-source AS aggregator 기반 트렌드 수집이 AI 에이전트 차단 로직에 막힐 가능성 선제 경보. 같은 기사로 moneyballscore 쪽은 #4728(위 KBO 스크래퍼 항목에 통합)로 별도 발행.
+**Action**: User-Agent 관리, 요청 간격 조절 등 회피/방어 전략 존재 여부 점검. 실제 차단 발생 이력 없으면 우선순위 낮게 — 선제 점검 수준.
+**JIT search 확인**: 기존 위키에 AI 에이전트 VM 격리/데이터 유출 방지 엔트리는 있으나 "외부 사이트의 AI 에이전트 차단 대응" 전용 엔트리 없음 — 신규 영역.
+
+## [P3] moneyballscore LLM 기반 분석 엔진 고도화 — 코드 계산 데이터 + 질문형 에이전트 (scout-idea #4730, cycle 1589)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `moneyballscore` 코드 변경 + 제품 방향 결정, hub 권한 밖).
+**What**: SIGLENS(코드로 계산한 시장 데이터를 LLM이 해석하는 분석 서비스) 벤치마킹 제안 — KBO 데이터 기반 코드 지표 생성 → LLM 해석 → 예측 고도화, 장기적으로 질문형 AI 에이전트 도입까지 탐색하자는 내용. 버그/보안성 triage 가 아니라 제품 기능 확장 아이디어.
+**Action**: moneyballscore 현재 예측 파이프라인에서 "코드 계산 지표 + LLM 해석"을 얼마나 이미 쓰고 있는지 먼저 확인 후, 질문형 에이전트는 별도 feature spec (office-hours 류) 필요 — 탐색 단계, 즉시 구현 대상 아님.
+**JIT search 확인**: 기존 위키에 LLM 에이전트 의사결정/구조화 출력 관련 일반 엔트리는 있으나 moneyballscore 분석 엔진 결합 전용 엔트리 없음 — 신규 영역.
+
+## [P3] blog-autopilot self-hosted runner MLX 로컬 추론 성능 최적화 검토 (scout-idea #4722, cycle 1589)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `blog-autopilot` + home-mbp 머신 설정, hub 권한 밖).
+**What**: Apple ML Research MLX/Mac Studio 사례 트리거 — 현재 Xenova multilingual-e5-small 로컬 임베딩을 MLX 로 전환 시 속도 향상 가능성 탐색 제안.
+**Action**: 실측 임베딩 생성 병목(프로파일링) 없이는 우선순위 낮음 — 현재 파이프라인 처리 시간이 실제 문제로 보고될 때 재검토. 현재는 탐색적 PoC 수준.
+**JIT search 확인**: on-device LLM 추론 최적화 일반 엔트리는 있으나 blog-autopilot 임베딩 파이프라인 결합 사례 없음 — 신규 영역.
+
+## [P3] blog-autopilot semantic dedup 고도화 — Weft 의미 검색 인덱스 도입 검토 (scout-idea #4638, cycle 1589)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `blog-autopilot` 코드 변경, hub 권한 밖).
+**What**: 맥OS용 의미론적 검색 인덱스 Weft 소개 기사 트리거 — 현재 Xenova 기반 semantic dedup 로직에 Weft 파일 인덱싱/검색 기능 결합해 중복 감지 정확도/속도 개선 가능성 탐색.
+**Action**: 현재 semantic dedup 정확도에 실측 문제(오탐/누락 사례)가 보고된 바 없으면 우선순위 낮음 — 신기술 소개성 제안으로 분류, 실제 dedup 실패 사례 발생 시 재검토.
+**JIT search 확인**: JIT 의미 검색/벡터DB 일반 엔트리는 있으나 blog-autopilot dedup 파이프라인 결합 전용 엔트리 없음 — 신규 영역.
 
 ## [DONE 2026-07-15] R6 push — BRANCHED stale 해소 (cycle 1454 triage)
 
