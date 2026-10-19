@@ -60,8 +60,12 @@ function checkOrphans(entries) {
 }
 
 function checkIsolated(entries) {
+  // journal(append-only 로그) + reports(주간 스냅샷)는 구조적으로 그래프 노드가 아니라
+  // 순차 읽기 대상 — connections 없음이 정상. 가짜 isolated 경보 방지 (checkInProgressOldEntries,
+  // checkUnusedEntries 와 동일한 journal 제외 관례를 reports 까지 확장)
   return entries
     .filter((e) => !e.frontmatter.connections || e.frontmatter.connections.length === 0)
+    .filter((e) => !e.slug.startsWith("journal/") && !e.slug.startsWith("reports/"))
     .map((e) => e.slug);
 }
 
@@ -124,7 +128,7 @@ function checkUnusedEntries(entries) {
 
   const hits = hitsData.hits || {};
   return entries
-    .filter((e) => !e.frontmatter.series)  // journal/series entries are series-read, not JIT-retrieved
+    .filter((e) => !e.frontmatter.series && !e.slug.startsWith("reports/"))  // journal/reports entries are series-read, not JIT-retrieved
     .map((e) => ({ slug: e.slug, days: daysSince(e.frontmatter.date), count: hits[e.slug] || 0 }))
     .filter((e) => e.days >= UNUSED_WARN_DAYS && e.count === 0)
     .map(({ slug, days }) => ({ slug, days }));

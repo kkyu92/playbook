@@ -4,6 +4,12 @@
 
 형식: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 기반.
 
+## [0.9.164] — 2026-10-20
+
+### Changed
+- fix: `scripts/lint-content.mjs` isolated-node 체크가 journal(append-only 로그)/reports(주간 스냅샷) 엔트리를 구조적 그래프 노드로 오판 — 24건(journal 13 + reports/week-* 11) 전부 가짜 isolated 경보였음 (연결 없음이 정상 구조). checkIsolated + checkUnusedEntries 양쪽에 journal/reports 제외 적용 (기존 checkInProgressOldEntries 의 journal 제외 관례 확장). Isolated Nodes 24→0건, JIT Unused 576→551건 (cycle 1590, curate).
+- memory: 허브 프로젝트 메모리 인덱스(MEMORY.md)에서 7건 누락 발견(artifact-first-diagnosis / db-column-vs-ts-field / dry-run-apply-dichotomy / infra-direct-execution / long-running-batch-token-refresh / question-own-defaults-diagnosis / verify-handoff-claims) — evidence rot, 인덱스에 추가.
+
 ## [0.9.163] — 2026-10-12
 
 ### Changed
