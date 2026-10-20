@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1180,
+  "totalInvocations": 1181,
   "skipped": 29,
-  "searched": 1151,
-  "hit": 549,
+  "searched": 1152,
+  "hit": 550,
   "noMatch": 602,
-  "lastUpdated": "2026-10-19T23:23:11.715Z",
+  "lastUpdated": "2026-10-20T23:22:45.262Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 3,
@@ -41,7 +41,7 @@
     "context-engineering/silent-drift-family-pattern": 1,
     "retros/2026-05-12-cycles-293-298": 2,
     "evaluation/prediction-model-calibration-inversion-detection": 5,
-    "solutions/ci-github-actions/2026-05-08-moneyball-silent-drift-mockresult-type": 15,
+    "solutions/ci-github-actions/2026-05-08-moneyball-silent-drift-mockresult-type": 16,
     "harness-engineering/develop-cycle-positive-streak-recognition": 4,
     "retros/2026-05-12-cycles-308-311": 5,
     "journal/playbook-journal-027-cycle-59-sfr-h2h-prod-30-bias-bootstrap-ci-systema": 1,
@@ -158,7 +158,7 @@
     "retros/2026-05-22-cycles-977-979": 4,
     "context-engineering/agentic-auto-update-contract-drift-frontmatter-skill-mismatch": 4,
     "evaluation/agentic-precommit-prediction-oos-track-record": 1,
-    "infrastructure/agentic-worker-3layer-silent-drift-alert-coverage-architecture": 11,
+    "infrastructure/agentic-worker-3layer-silent-drift-alert-coverage-architecture": 12,
     "context-engineering/agentic-develop-cycle-1000-cycle-milestone-learnings": 6,
     "context-engineering/agentic-manual-batch-vs-zero-touch-session-tradeoffs": 3,
     "context-engineering/agentic-multi-agent-chain-pool-ecosystem-specialization": 2,
@@ -168,7 +168,7 @@
     "harness-engineering/claude-max-subscription-github-actions-self-hosted-runner-pattern": 1,
     "agents/autonomous-ai-agent-decision-logic-implementation-patterns": 3,
     "agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti": 1,
-    "solutions/ci-github-actions/2026-05-13-knip-cleanup-lockfile-drift": 9,
+    "solutions/ci-github-actions/2026-05-13-knip-cleanup-lockfile-drift": 10,
     "evaluation/llm-output-hallucination-detection-pipeline-enhancement": 1,
     "solutions/blog-autopilot/2026-06-02-silent-fail-cron-cancelled": 5,
     "context-engineering/agentic-branched-state-jit-search-accuracy-degradation": 13,
@@ -1308,5 +1308,5 @@
     "Web Vitals INP Interaction Next Paint optimization": 1,
     "journal weekly report isolated nodes no connections exempt": 1
   },
-  "totalQueries": 1224
+  "totalQueries": 1225
 }
