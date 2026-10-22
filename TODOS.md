@@ -86,6 +86,35 @@
 **What**: #4263('너무 AI 같은' 콘텐츠 방지) + #4297(AI 생성 콘텐츠 슬롭 방지) — 거의 동일 주제 중복 생성. 프롬프트/후처리 단계에서 AI 티 나는 문체 완화 필요성 제기.
 **Action**: blog-autopilot 콘텐츠 생성 프롬프트에 후처리(사람 톤 보정) 단계 존재 여부 확인, 없으면 추가 검토.
 **추가 (cycle 1589)**: #4726(Suno 작사 스킬 사례 — '부를 수 있는 가사+Style 입력' 프롬프트 구조를 'SEO 친화적 가독성+일관 스타일'로 치환 제안) + #4633(Second Look CLI 로 생성 콘텐츠 포맷/회귀/스크린샷 비교 검증 도입 제안) — 둘 다 "생성물 품질 보장" 테마로 본 항목에 통합 (누적 4건). 전자는 프롬프트 설계 개선, 후자는 발행 전 자동 검증 레이어 — 같은 점검 시 함께 검토 권장.
+**추가 (cycle 1593)**: #4812(Qwen3-4B-Instruct deslop 모델 적용 — AI 특유 문체 제거 학습 모델, 로컬 추론 후처리로 적용 가능성) — 같은 "AI 티 제거" 테마 재발, 누적 5건.
+
+## [P2] 워커 Node.js 런타임/공급망 보안 패치 모니터링 체계 (scout-idea 4건 통합, cycle 1593)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `moneyballscore`/`blog-autopilot` 코드 변경, hub 권한 밖).
+**What**: #5029(moneyballscore — pwn.watch 통한 Node.js 보안 취약점 상시 모니터링) + #5027(moneyballscore — 2026-10-21 공개 Node.js 런타임 긴급 보안 패치 적용) + #4983(moneyballscore — Node.js/패키지 보안 동향 반영) + #4982(blog-autopilot — 변조된 PyPI LiteLLM 1.107.0 백도어 사례 트리거, self-hosted runner + 의존성 보안 강화) — 2026-10-21~23 3일 내 4건 연속 생성, 전부 "런타임/공급망 보안 패치 즉시 반영" 동일 테마.
+**JIT search 확인**: 위키에 이미 상세 엔트리 존재 — `/wiki/infrastructure/npm-pnpm-supply-chain-security-enhancement` (pnpm audit 통합, lockfile integrity 검증, SCA 도구, `--ignore-scripts` 체크리스트 전부 수록). 신규 리서치 불필요, 기존 체크리스트를 두 워커에 실제 적용했는지만 확인하면 됨.
+**Action**: 두 워커 CI 에 `npm/pnpm audit --audit-level=high` 게이트 존재 여부 + Node.js 런타임 버전이 2026-10-21 보안 패치 이후 버전인지 확인. 기존 wiki 체크리스트 그대로 적용 가능.
+
+## [P3] blog-autopilot Claude API 콘텐츠 생성 비용 최적화 — Brello Scan 방법론 (scout-idea #5028, cycle 1593)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `blog-autopilot` 코드 변경, hub 권한 밖).
+**What**: Show GN "Brello Scan" (AI API 비용 누수 탐지 무료 스캐너) 트리거 — blog-autopilot Claude API 호출 패턴에 비용 누수(중복 호출/불필요 컨텍스트) 있는지 점검 제안.
+**JIT search 확인**: 관련 기존 엔트리 다수 (`claude-api-cost-optimization-context-hub`, `claude-code-cost-optimization-strategies`) — 일반 비용 최적화 원칙은 이미 문서화. Brello Scan 자체 도구 적용은 신규.
+**Action**: blog-autopilot 파이프라인에 Brello Scan 또는 동등 분석 1회 실행해 실제 누수 존재 여부 확인 후 우선순위 재평가.
+
+## [P2] blog-autopilot LLM 생성 콘텐츠 사실성 검증 강화 (scout-idea #4917, cycle 1593)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `blog-autopilot` 코드 변경, hub 권한 밖).
+**What**: "가짜 통계를 게시해 LLM의 인용을 얻다" 기사 트리거 — blog-autopilot 이 LLM 생성 콘텐츠를 사실 검증 없이 발행 시 허위 정보 유포 리스크. 핵심 가치(신뢰성) 직결이라 P2.
+**JIT search 확인**: `/wiki/agents/long-term-agent-behavior-anomaly-detection-response` 에 "사실 검증(Factual Verification)" 레이어 일반론 존재, blog-autopilot 전용 적용 사례는 없음.
+**Action**: 현재 발행 파이프라인에 사실성 검증 단계(예: 생성 직후 claim 추출 + 외부 근거 대조) 존재 여부 확인, 없으면 최소 "통계/수치 claim 플래깅" 수준부터 검토.
+
+## [P3] Mercury 3 (확산 기반 LLM) 콘텐츠/분석 엔진 도입 평가 (scout-idea 2건 통합, cycle 1593)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `moneyballscore`/`blog-autopilot` 코드 변경, hub 권한 밖).
+**What**: #4811(blog-autopilot — Mercury 3 로 콘텐츠 생성 파이프라인 처리량 개선) + #4810(moneyballscore — Mercury 3 로 KBO 예측 분석 엔진 고도화) — 같은 원본 기사(Mercury 3, 확산 기반 LLM 고속화) 트리거로 양쪽 워커 동시 생성.
+**JIT search 확인**: 관련 엔트리(`llm-output-content-quality-validation-extension`, `llm-call-orchestration-reliability-enhancement`) 존재하나 Mercury 3 자체 평가는 신규.
+**Action**: Mercury 3 API 공개 여부/가격/Claude API 대비 실익 우선 확인 후 실제 마이그레이션 검토는 그다음 단계 (현 시점은 탐색 수준, 실행 우선순위 낮음).
 
 ## [P3] 양쪽 워커 CI/CD PATH 틸드(~) 확장 버그 점검 (scout-idea 2건 통합, cycle 1586)
 
