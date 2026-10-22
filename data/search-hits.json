@@ -1,14 +1,14 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1181,
+  "totalInvocations": 1185,
   "skipped": 29,
-  "searched": 1152,
-  "hit": 550,
+  "searched": 1156,
+  "hit": 554,
   "noMatch": 602,
-  "lastUpdated": "2026-10-20T23:22:45.262Z",
+  "lastUpdated": "2026-10-22T23:23:38.187Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
-    "context-engineering/ambient-knowledge-injection": 3,
+    "context-engineering/ambient-knowledge-injection": 4,
     "prompt-engineering/prompt-versioning-and-testing": 2,
     "prompt-engineering/llm-prompt-optimization-role-definition-constraint-design": 2,
     "agents/qwen3-6-max-preview-llm-agentic-coding-evaluation": 1,
@@ -65,7 +65,7 @@
     "retros/2026-05-12-cycles-334-341": 7,
     "retros/2026-05-12-cycles-331-332": 6,
     "infrastructure/zero-touch-develop-cycle-session-management": 19,
-    "infrastructure/claude-code-cost-optimization-strategies": 4,
+    "infrastructure/claude-code-cost-optimization-strategies": 5,
     "retros/2026-05-13-cycles-441-442": 4,
     "retros/2026-05-13-cycles-457-458": 1,
     "infrastructure/sentry-pii-scrubbing-beforesend": 2,
@@ -85,8 +85,8 @@
     "context-engineering/debug-page-silent-drift-trap": 12,
     "journal/playbook-journal-029-lesson-pending-false-positive-batch-close": 4,
     "retros/2026-05-12-cycles-350-355": 11,
-    "frontend-ai/nextjs-security-patching-defense-logic-reinforcement": 6,
-    "infrastructure/npm-pnpm-supply-chain-security-enhancement": 2,
+    "frontend-ai/nextjs-security-patching-defense-logic-reinforcement": 7,
+    "infrastructure/npm-pnpm-supply-chain-security-enhancement": 3,
     "infrastructure/llm-agent-artifact-first-diagnosis": 1,
     "harness-engineering/deepseek-v4-pro-llm-backend-integration": 1,
     "infrastructure/post-ship-meta-documentation-drift": 4,
@@ -286,7 +286,7 @@
     "frontend-ai/generative-ai-ui-ux-design-patterns": 3,
     "project-ops/prompt-model-version-management-large-scale-ai": 1,
     "infrastructure/nextjs-dynamic-route-param-validation-bot-literal-url-guard": 3,
-    "context-engineering/enriching-local-data-with-description-md-sidecars": 1,
+    "context-engineering/enriching-local-data-with-description-md-sidecars": 2,
     "android-ai/gomodel-llm-gateway-introduction-strategy": 1,
     "prompt-engineering/llm-prompt-caching-cost-optimization-patterns": 1,
     "frontend-ai/claude-code-html-output-ux-enhancement": 1,
@@ -342,7 +342,13 @@
     "harness-engineering/on-device-llm-agent-harness-efficiency-maximization": 1,
     "harness-engineering/llm-inference-dynamic-load-balancing-resource-management": 1,
     "harness-engineering/realtime-llm-inference-deployment-monitoring-patterns": 1,
-    "context-engineering/ai-agent-context-layer-data-warehousing": 1
+    "context-engineering/ai-agent-context-layer-data-warehousing": 1,
+    "evaluation/llm-output-content-quality-validation-extension": 2,
+    "prompt-engineering/llm-call-orchestration-reliability-enhancement": 1,
+    "prompt-engineering/llm-output-authenticity-validation-prompt-refinement": 1,
+    "agents/long-term-agent-behavior-anomaly-detection-response": 1,
+    "prompt-engineering/claude-api-cost-optimization-context-hub": 1,
+    "harness-engineering/claude-code-harness-cost-optimization-via-pxpipe": 1
   },
   "noMatchQueries": [
     {
@@ -1308,5 +1314,5 @@
     "Web Vitals INP Interaction Next Paint optimization": 1,
     "journal weekly report isolated nodes no connections exempt": 1
   },
-  "totalQueries": 1225
+  "totalQueries": 1229
 }
