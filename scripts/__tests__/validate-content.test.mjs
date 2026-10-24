@@ -106,13 +106,13 @@ describe("fixAndValidateMermaid — 정규식 단위 동작", () => {
     expect(fixed).toBe(code);
   });
 
-  it("Case 8: auto-fix + 남은 validation error 동시 — errors 누락 X", () => {
-    // auto-fix(괄호 라벨) + 미수정 에러(화살표 라벨 괄호) 동시 존재 시 둘 다 반환해야 함
-    const code = `graph LR\n  A --> B[label (with parens)]\n  X-->|bad (parens)| Y\n`;
+  it("Case 8: auto-fix + 남은 validation error(subgraph 형식) 동시 — errors 누락 X", () => {
+    // auto-fix(노드 라벨 괄호) + 미수정 에러(subgraph invalid id, 공백+특수문자) 동시 존재 시 둘 다 반환해야 함
+    const code = `graph LR\n  subgraph a & b [bad]\n  A --> B[label (with parens)]\n  end\n`;
     const { fixed, autoFixed, errors } = fixAndValidateMermaid(code, "x");
     expect(autoFixed).toBe(true);
     expect(fixed).toContain('B["label (with parens)"]');
-    expect(errors.length).toBeGreaterThan(0); // 화살표 라벨 에러 누락 X
+    expect(errors.length).toBeGreaterThan(0); // subgraph 에러 누락 X
   });
 
   it("Case 1 (unit): 괄호 포함 라벨은 따옴표로 감싸짐", () => {
@@ -124,6 +124,35 @@ describe("fixAndValidateMermaid — 정규식 단위 동작", () => {
     const second = fixAndValidateMermaid(fixed, "x");
     expect(second.autoFixed).toBe(false);
     expect(second.fixed).toBe(fixed);
+  });
+
+  it("Case 9: 화살표 라벨 괄호 — auto-fix 되어 따옴표로 감싸짐 (2026-10-24 gap-pull 사고)", () => {
+    const code = `graph LR\n  X-->|bad (parens)| Y\n`;
+    const { fixed, autoFixed, errors } = fixAndValidateMermaid(code, "x");
+    expect(autoFixed).toBe(true);
+    expect(fixed).toContain('|"bad (parens)"|');
+    expect(errors).toHaveLength(0);
+    // idempotent
+    const second = fixAndValidateMermaid(fixed, "x");
+    expect(second.autoFixed).toBe(false);
+    expect(second.fixed).toBe(fixed);
+  });
+
+  it("Case 10: 이미 quoted 화살표 라벨은 에러로 재플래그되지 않음 (validation 영구 실패 버그)", () => {
+    const code = `graph LR\n  A -->|"3. Route to Baseline (e.g., 90%)"| B\n`;
+    const { fixed, autoFixed, errors } = fixAndValidateMermaid(code, "x");
+    expect(autoFixed).toBe(false);
+    expect(errors).toHaveLength(0);
+    expect(fixed).toBe(code);
+  });
+
+  it("Case 11: 화살표 라벨 + 노드 라벨 둘 다 괄호 포함 — 둘 다 auto-fix", () => {
+    const code = `graph LR\n  A[node (label)] -->|edge (label)| B\n`;
+    const { fixed, autoFixed, errors } = fixAndValidateMermaid(code, "x");
+    expect(autoFixed).toBe(true);
+    expect(fixed).toContain('A["node (label)"]');
+    expect(fixed).toContain('|"edge (label)"|');
+    expect(errors).toHaveLength(0);
   });
 });
 

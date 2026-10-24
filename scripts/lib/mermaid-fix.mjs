@@ -83,6 +83,17 @@ export function fixAndValidateMermaid(code, _filename) {
     })
     .join("\n");
 
+  // AUTO-FIX #3: 화살표(엣지) 라벨의 괄호를 따옴표로 감싸기
+  // 패턴: A -->|label (with parens)| B → A -->|"label (with parens)"| B
+  // AUTO-FIX #1(노드 라벨)과 동일한 문제가 화살표 라벨에도 존재 — LLM 이 validation
+  // 피드백 받고 재시도해도 괄호 제거 대신 괄호 유지인 채 재생성하는 패턴 재발
+  // (2026-10-24 daily-ingest gap-pull 3/3 validation 실패 — harness-engineering 엔트리 생성 불가).
+  // ⚠️ 이미 따옴표로 감싼 라벨은 건너뜀 (negative lookahead `(?!")`).
+  fixed = fixed.replace(
+    /\|(?!")([^|"]*\([^|"]*\)[^|"]*)\|/g,
+    '|"$1"|',
+  );
+
   const fixedLines = fixed.split("\n");
   const fixedContent = fixed;
 
@@ -126,9 +137,14 @@ export function fixAndValidateMermaid(code, _filename) {
       }
     }
 
-    // 3. 화살표 라벨 검증
+    // 3. 화살표 라벨 검증 (이미 quoted 된 라벨은 유효 — AUTO-FIX #3 반영 전 버그:
+    //    quote 여부 무관하게 괄호만 보고 에러 처리 → 3회 재시도 후에도 영구 실패)
     const arrowLabelMatch = trimmed.match(/\|([^|]+)\|/);
-    if (arrowLabelMatch && /[()]/.test(arrowLabelMatch[1])) {
+    if (
+      arrowLabelMatch &&
+      /[()]/.test(arrowLabelMatch[1]) &&
+      !(arrowLabelMatch[1].startsWith('"') && arrowLabelMatch[1].endsWith('"'))
+    ) {
       errors.push({
         line: lineNum,
         message: `화살표 라벨에 괄호: "${arrowLabelMatch[1]}". 괄호 제거하거나 따옴표 사용`,
