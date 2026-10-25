@@ -94,6 +94,7 @@
 **What**: #5029(moneyballscore — pwn.watch 통한 Node.js 보안 취약점 상시 모니터링) + #5027(moneyballscore — 2026-10-21 공개 Node.js 런타임 긴급 보안 패치 적용) + #4983(moneyballscore — Node.js/패키지 보안 동향 반영) + #4982(blog-autopilot — 변조된 PyPI LiteLLM 1.107.0 백도어 사례 트리거, self-hosted runner + 의존성 보안 강화) — 2026-10-21~23 3일 내 4건 연속 생성, 전부 "런타임/공급망 보안 패치 즉시 반영" 동일 테마.
 **JIT search 확인**: 위키에 이미 상세 엔트리 존재 — `/wiki/infrastructure/npm-pnpm-supply-chain-security-enhancement` (pnpm audit 통합, lockfile integrity 검증, SCA 도구, `--ignore-scripts` 체크리스트 전부 수록). 신규 리서치 불필요, 기존 체크리스트를 두 워커에 실제 적용했는지만 확인하면 됨.
 **Action**: 두 워커 CI 에 `npm/pnpm audit --audit-level=high` 게이트 존재 여부 + Node.js 런타임 버전이 2026-10-21 보안 패치 이후 버전인지 확인. 기존 wiki 체크리스트 그대로 적용 가능.
+**추가 (cycle 1596)**: #5086(moneyballscore — Node.js HTTP2Shell/Brotli 디코더 취약점 CVE-2026-111497, scout-idea) — 동일 "런타임 보안 패치" 테마 재발, 누적 5건. 실측: 로컬 moneyballscore 클론 Node 버전 = v24.14.1 (engines 필드 미지정, package.json/lockfile 에 별도 brotli npm 의존성 없음 — Node.js 내장 http2/zlib 레벨 이슈로 추정). **Action 보강**: 실제 Vercel 배포/CI 런타임의 Node 버전이 CVE-2026-111497 패치 버전 이상인지 확인 필요 (로컬 버전만으로 배포 환경 보장 안 됨).
 
 ## [P3] blog-autopilot Claude API 콘텐츠 생성 비용 최적화 — Brello Scan 방법론 (scout-idea #5028, cycle 1593)
 
@@ -115,6 +116,27 @@
 **What**: #4811(blog-autopilot — Mercury 3 로 콘텐츠 생성 파이프라인 처리량 개선) + #4810(moneyballscore — Mercury 3 로 KBO 예측 분석 엔진 고도화) — 같은 원본 기사(Mercury 3, 확산 기반 LLM 고속화) 트리거로 양쪽 워커 동시 생성.
 **JIT search 확인**: 관련 엔트리(`llm-output-content-quality-validation-extension`, `llm-call-orchestration-reliability-enhancement`) 존재하나 Mercury 3 자체 평가는 신규.
 **Action**: Mercury 3 API 공개 여부/가격/Claude API 대비 실익 우선 확인 후 실제 마이그레이션 검토는 그다음 단계 (현 시점은 탐색 수준, 실행 우선순위 낮음).
+
+## [P3] blog-autopilot self-hosted runner 절전 방지 도구 적용 (scout-idea #5091, cycle 1596)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `blog-autopilot` + home-mbp 머신 설정 변경, hub 권한 밖).
+**What**: "맥 잠자기 방지·화면 끄기·잠금을 한곳에서 제어" 도구 기사 트리거 — blog-autopilot self-hosted runner(home-mbp) 가 장시간 워크플로우 중 시스템 절전 진입 시 중단 리스크.
+**JIT search 확인**: 기존 "self-hosted runner 보안 종합 재검토" 항목(위 cycle 1581)은 샌드박싱/공급망 보안 테마라 범위 다름 — 절전 방지 전용 엔트리 없음, 신규 영역이나 보안 아님 (가용성 이슈).
+**Action**: home-mbp 에 `caffeinate` 등 기존 macOS 내장 도구로 충분한지 우선 확인 (신규 서드파티 도구 설치 전에 `caffeinate -dims` 같은 표준 옵션 검토 — 본 허브 자체도 zero-touch watch.sh 에서 `caffeinate` 이미 사용 중, 동일 패턴 적용 가능성 높음).
+
+## [P3] blog-autopilot Kimi K3.1 (Pro) 콘텐츠 생성 파일럿 도입 검토 (scout-idea 2건 통합, cycle 1596)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `blog-autopilot` 코드 변경, hub 권한 밖).
+**What**: #5090(Kimi K3.1 — Artificial Analysis 55점, 파레토 선 위치, Claude API 비교 평가 제안) + #5083(Kimi K3.1 Pro — 100만 토큰 문맥, 3T급 모델, 콘텐츠 생성 고도화) — 같은 모델 계열(Kimi K3.1) 트리거로 3일 내 2건 연속 생성.
+**JIT search 확인**: 위키에 허브 자체 harness 용 "Kimi K3" 통합 엔트리는 존재(API 연동/컨텍스트 관리/출력 검증 지표 설계 상세) — 단 대상이 hub Claude Code harness 지, blog-autopilot 콘텐츠 생성 파이프라인 적용 사례는 아님. 아키텍처 원칙(어댑터 계층, 비용/성능 평가 기준)은 재사용 가능.
+**Action**: blog-autopilot 콘텐츠 생성 태스크 일부에 Kimi K3.1(Pro) API 시범 적용 — 기존 위키 엔트리의 비용/성능/환각률 평가 기준 그대로 적용해 Claude API 대비 비교. 가격/가용성 우선 확인 후 파일럿 범위 결정.
+
+## [P4] blog-autopilot 분산 SQLite 도입 가능성 검토 (scout-idea #5087, cycle 1596)
+
+**상태**: 🟡 OPEN — 낮은 우선순위, 탐색 수준.
+**What**: "분산 SQLite의 12년" 기사 트리거 — 현재 단일 SQLite(발행 추적 + semantic dedup) 의 SPOF/병목 대비 rqlite 등 분산 솔루션 선제 검토 제안.
+**JIT search 확인**: 위 "워커 DB 백업/복구 검증 체계 부재" 항목(cycle 1576)은 복구 리허설 테마 — 본 건(분산/확장성)은 다른 축, 관련 엔트리로만 교차 참조.
+**Action**: blog-autopilot 현재 규모(6 niches, 단일 self-hosted runner)에서 SQLite 병목/SPOF 가 실제로 관측된 적 있는지 먼저 확인 — 선제적 아키텍처 변경보다 실측 문제 발생 시 재검토 권장 (현 시점 투기성 높음, P4).
 
 ## [P3] 양쪽 워커 CI/CD PATH 틸드(~) 확장 버그 점검 (scout-idea 2건 통합, cycle 1586)
 
