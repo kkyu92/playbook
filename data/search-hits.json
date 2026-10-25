@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1187,
+  "totalInvocations": 1190,
   "skipped": 29,
-  "searched": 1158,
-  "hit": 556,
+  "searched": 1161,
+  "hit": 559,
   "noMatch": 602,
-  "lastUpdated": "2026-10-24T23:23:42.105Z",
+  "lastUpdated": "2026-10-25T23:22:44.815Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -39,7 +39,7 @@
     "harness-engineering/agentic-chain-saturation-detection": 7,
     "context-engineering/stale-temporal-comment-cleanup-policy": 7,
     "context-engineering/silent-drift-family-pattern": 1,
-    "retros/2026-05-12-cycles-293-298": 2,
+    "retros/2026-05-12-cycles-293-298": 3,
     "evaluation/prediction-model-calibration-inversion-detection": 5,
     "solutions/ci-github-actions/2026-05-08-moneyball-silent-drift-mockresult-type": 16,
     "harness-engineering/develop-cycle-positive-streak-recognition": 4,
@@ -66,7 +66,7 @@
     "retros/2026-05-12-cycles-331-332": 6,
     "infrastructure/zero-touch-develop-cycle-session-management": 19,
     "infrastructure/claude-code-cost-optimization-strategies": 5,
-    "retros/2026-05-13-cycles-441-442": 4,
+    "retros/2026-05-13-cycles-441-442": 5,
     "retros/2026-05-13-cycles-457-458": 1,
     "infrastructure/sentry-pii-scrubbing-beforesend": 2,
     "retros/2026-05-12-cycles-327-330": 5,
@@ -85,8 +85,8 @@
     "context-engineering/debug-page-silent-drift-trap": 12,
     "journal/playbook-journal-029-lesson-pending-false-positive-batch-close": 4,
     "retros/2026-05-12-cycles-350-355": 11,
-    "frontend-ai/nextjs-security-patching-defense-logic-reinforcement": 7,
-    "infrastructure/npm-pnpm-supply-chain-security-enhancement": 3,
+    "frontend-ai/nextjs-security-patching-defense-logic-reinforcement": 8,
+    "infrastructure/npm-pnpm-supply-chain-security-enhancement": 4,
     "infrastructure/llm-agent-artifact-first-diagnosis": 1,
     "harness-engineering/deepseek-v4-pro-llm-backend-integration": 1,
     "infrastructure/post-ship-meta-documentation-drift": 4,
@@ -348,7 +348,9 @@
     "prompt-engineering/llm-output-authenticity-validation-prompt-refinement": 1,
     "agents/long-term-agent-behavior-anomaly-detection-response": 1,
     "prompt-engineering/claude-api-cost-optimization-context-hub": 1,
-    "harness-engineering/claude-code-harness-cost-optimization-via-pxpipe": 1
+    "harness-engineering/claude-code-harness-cost-optimization-via-pxpipe": 1,
+    "retros/2026-05-20-cycle-905": 1,
+    "harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration": 1
   },
   "noMatchQueries": [
     {
@@ -1314,5 +1316,5 @@
     "Web Vitals INP Interaction Next Paint optimization": 1,
     "journal weekly report isolated nodes no connections exempt": 1
   },
-  "totalQueries": 1231
+  "totalQueries": 1234
 }
