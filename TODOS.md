@@ -1,5 +1,13 @@
 # TODOS
 
+## [P0] moneyballscore 프로덕션 전체 배포 차단 — Vercel 결제 문제 (cycle 1598 진단, 2026-10-27~)
+
+**상태**: 🔴 OPEN — 사용자 결제/billing 확인 필요 (hub 자율 해결 불가 영역).
+**실측**: `curl https://moneyballscore.vercel.app/api/version` → `HTTP 402 Payment required / DEPLOYMENT_DISABLED`. 루트(`/`)도 동일. 2026-10-27 13:22 KST 경 시작 추정, cycle 1598(2026-10-28 08:23 KST) 재확인 시점까지 19h+ 미해소.
+**영향**: `health-alert`/`deploy-drift-alert`/`runtime-error-alert`/`heartbeat-stale` 4개 cron 전부 반복 실패 → inbound issue 7건 fan-out (#5184, #5186, #5187, #5233~#5236, 전부 close 처리 — 본 문서로 수렴).
+**Action (사용자 영역)**: Vercel 대시보드 `moneyballscore` 프로젝트 billing 탭에서 결제 수단 실패 또는 사용량 한도 초과 여부 확인 + 해소. hub 는 외부 SaaS 결제 자율 처리 금지 (비용 가드 룰).
+**관련**: `docs/solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required.md`
+
 ## [DONE 2026-10-21 cycle 1591] moneyballscore `/api/health` 지속 장애 — RESOLVED
 
 **상태**: ✅ DONE — cycle 1591 실측 재확인: `/api/health` = `{"status":"healthy","overall":"ok"}`, supabase/pipeline/kbo_api/deploy_alias 4개 체크 전부 ok (2026-10-20T23:23:59Z). 2026-10-14 07:47 KST 부터 시작된 장애 (최대 ~7일 지속) 자연 해소 확인.
