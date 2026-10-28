@@ -35,9 +35,9 @@ source: scout
 ```mermaid
 graph TD
     User[사용자 질의] --> Agent[RAG 에이전트]
-    Agent --> |질의 해석 및 도구 호출| Orchestrator(에이전트 오케스트레이터)
+    Agent --> |질의 해석 및 도구 호출|" Orchestrator(에이전트 오케스트레이터)
 
-    Orchestrator --> |검색 요청| LocalVectorDB[로컬 벡터 데이터베이스]
+    Orchestrator --> "|검색 요청| LocalVectorDB[로컬 벡터 데이터베이스]
     LocalVectorDB --> |의미 검색 결과| Orchestrator
     Orchestrator --> |컨텍스트 주입| Agent
 

@@ -121,11 +121,11 @@ def validate_llm_code_output(code: str, expected_lang: str) -> Dict[str, Any]:
 
 ```mermaid
 graph TD
-    A[Playbook Orchestrator] -->|Defines Task| B(AI Agent)
-    B -->|Consults| C(AGENTS.md - Agent Definitions)
-    B -->|Retrieves Context| D(Knowledge Base - Wiki, Docs, Past Incidents)
-    B -->|Generates Output| E(LLM Output - Code, Docs, Plan)
-    E -->|Triggers| F{Validation Pipeline}
+    A[Playbook Orchestrator] -->|Defines Task|" B(AI Agent)
+    B -->"|Consults|" C(AGENTS.md - Agent Definitions)
+    B -->"|Retrieves Context|" D(Knowledge Base - Wiki, Docs, Past Incidents)
+    B -->"|Generates Output|" E(LLM Output - Code, Docs, Plan)
+    E -->"|Triggers| F{Validation Pipeline}
     F -->|Syntax & Format Check| F1[Linter/Formatter]
     F -->|Semantic & Logic Check| F2[Type Checker/Static Analyzer]
     F -->|Behavioral Check| F3[Unit/Integration Tests]

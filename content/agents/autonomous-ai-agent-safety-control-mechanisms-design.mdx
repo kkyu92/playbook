@@ -38,9 +38,9 @@ source: gap-pull
 
 ```mermaid
 graph TD
-    A[Supervisor Agent] -->|Sets Goals & Constraints| B(Worker Agent 1)
-    A -->|Monitors & Intervenes| C(Worker Agent 2)
-    B -->|Executes Tasks| D{Environment}
+    A[Supervisor Agent] -->|Sets Goals & Constraints|" B(Worker Agent 1)
+    A -->"|Monitors & Intervenes|" C(Worker Agent 2)
+    B -->"|Executes Tasks| D{Environment}
     C -->|Executes Tasks| D
     D -->|Provides Feedback| B
     D -->|Provides Feedback| C

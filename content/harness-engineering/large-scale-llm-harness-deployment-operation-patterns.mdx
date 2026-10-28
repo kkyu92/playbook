@@ -142,9 +142,9 @@ print(router.process_request("Write a detailed report on quarterly earnings, foc
 graph TD
     A[Client Application] --> B(API Gateway)
     B --> C{Harness Layer: Request Router & Orchestrator}
-    C --> |Routing Rules: Quality, Cost, Latency| D(LLM Service A - GPT-4o)
-    C --> |Routing Rules: Cost Efficiency| E(LLM Service B - Claude-3.5)
-    C --> |Routing Rules: On-prem/Cost-opt| F(LLM Service C - Llama-3-70B)
+    C --> |Routing Rules: Quality, Cost, Latency|" D(LLM Service A - GPT-4o)
+    C --> "|Routing Rules: Cost Efficiency|" E(LLM Service B - Claude-3.5)
+    C --> "|Routing Rules: On-prem/Cost-opt| F(LLM Service C - Llama-3-70B)
     D --> G[Inference Result]
     E --> G
     F --> G

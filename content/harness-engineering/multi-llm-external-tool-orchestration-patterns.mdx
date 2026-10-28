@@ -112,16 +112,16 @@ print(orchestrator.orchestrate("I need to calculate 123 + 456. Then summarize th
 graph TD
     A[사용자 요청 User Request] --> B{요청 분석 Intent Analysis};
 
-    B -->|창의적 요구 Creative Need| C(CreativeLLM);
-    B -->|분석적 요구 Analytical Need| D(AnalyticalLLM);
-    B -->|도구 필요 Tool Required| E[툴 게이트웨이 Tool Gateway];
+    B -->|창의적 요구 Creative Need|" C(CreativeLLM);
+    B -->"|분석적 요구 Analytical Need|" D(AnalyticalLLM);
+    B -->"|도구 필요 Tool Required| E[툴 게이트웨이 Tool Gateway];
 
     C --> F{응답 생성 Response Generation};
     D --> F;
 
-    E -->|데이터 조회 Data Query| G(데이터베이스 Database);
-    E -->|계산 Calculation| H(계산기 Calculator);
-    E -->|외부 API External API| I(외부 시스템 External System);
+    E -->|데이터 조회 Data Query|" G(데이터베이스 Database);
+    E -->"|계산 Calculation|" H(계산기 Calculator);
+    E -->"|외부 API External API| I(외부 시스템 External System);
 
     G --> D;
     H --> D;

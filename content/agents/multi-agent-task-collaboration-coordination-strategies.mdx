@@ -90,9 +90,9 @@ orchestrator.distribute_tasks()
 ```mermaid
 graph TD
     subgraph "System Orchestration"
-        A[Orchestrator] -->|Assigns Task 1| B(Agent A)
-        A -->|Assigns Task 2| C(Agent B)
-        A -->|Monitors Progress| D{Shared State}
+        A[Orchestrator] -->|Assigns Task 1|" B(Agent A)
+        A -->"|Assigns Task 2|" C(Agent B)
+        A -->"|Monitors Progress| D{Shared State}
     end
 
     subgraph "Agent Interaction"
@@ -103,8 +103,8 @@ graph TD
     end
 
     subgraph "Task Flow"
-        T1(Task 1) -->|Performed by| B
-        T2(Task 2) -->|Performed by| C
+        T1(Task 1) -->|Performed by|" B
+        T2(Task 2) -->"|Performed by| C
         B -->|Sub-Task Request| C
         C -->|Sub-Task Result| B
     end

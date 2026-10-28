@@ -134,19 +134,19 @@ LLM 사용의 주요 운영 과제 중 하나는 비용 최적화이다. Cookboo
 
 ```mermaid
 graph TD
-    UserRequest[사용자 요청] --> |초기 프롬프트| AgentOrchestrator(에이전트 오케스트레이터)
-    AgentOrchestrator --> |결정| ToolExecutor{도구 실행}
+    UserRequest[사용자 요청] --> |초기 프롬프트|" AgentOrchestrator(에이전트 오케스트레이터)
+    AgentOrchestrator --> "|결정| ToolExecutor{도구 실행}
     ToolExecutor --> |도구 호출| ExternalTool[외부 API/DB/검색 엔진]
     ExternalTool --> |결과| ToolExecutor
     ToolExecutor --> |실패 시 재시도/폴백| AgentOrchestrator
     
-    AgentOrchestrator --> |검색 쿼리 생성| RAG_System(RAG 시스템)
-    RAG_System --> |검색| VectorDB[벡터 데이터베이스]
+    AgentOrchestrator --> |검색 쿼리 생성|" RAG_System(RAG 시스템)
+    RAG_System --> "|검색| VectorDB[벡터 데이터베이스]
     VectorDB --> |문서 반환| RAG_System
     RAG_System --> |증강된 컨텍스트| AgentOrchestrator
     
-    AgentOrchestrator --> |세션 관리 및 장기 기억| MemoryManager(기억 관리자)
-    MemoryManager --> |과거 대화 요약/저장| PersistentStorage[영구 저장소]
+    AgentOrchestrator --> |세션 관리 및 장기 기억|" MemoryManager(기억 관리자)
+    MemoryManager --> "|과거 대화 요약/저장| PersistentStorage[영구 저장소]
     PersistentStorage --> |기억 로드| MemoryManager
     MemoryManager --> |컨텍스트 주입| AgentOrchestrator
 

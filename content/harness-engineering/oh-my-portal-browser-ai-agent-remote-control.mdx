@@ -40,8 +40,8 @@ Oh My Portal은 기존 AI 에이전트 하네스(harness)와 통합될 때 진�
 
 ```mermaid
 graph TD
-    A[사용자 브라우저] -->|HTTP/HTTPS| B(OMP Portal Tunnel)
-    B -->|WebSocket/gRPC| C(OMP CLI 인스턴스)
+    A[사용자 브라우저] -->|HTTP/HTTPS|" B(OMP Portal Tunnel)
+    B -->"|WebSocket/gRPC| C(OMP CLI 인스턴스)
     C --> D{OMP Skills Layer}
     D --> E[Claude CLI 에이전트]
     D --> F[Gemini CLI 에이전트]

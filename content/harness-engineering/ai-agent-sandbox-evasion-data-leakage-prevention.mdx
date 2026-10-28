@@ -128,14 +128,14 @@ graph TD
     C -->|Egress Control| F{Allowed Target Systems Whitelist}
     D -->|Valid?|
     E -->|Clean?|
-    F -->|Authorized?|
+    F -->|Authorized?|"
     D -- No --> G((Alert/Block))
     E -- No --> G
     F -- No --> G
     D -- Yes --> H[Approved Output]
     E -- Yes --> H
     F -- Yes --> H
-    H -->|To External System|
+    H -->"|To External System|
     I[Secure Logging & Monitoring]
     G --> I
     H --> J[Ambient Deployment/External Service]

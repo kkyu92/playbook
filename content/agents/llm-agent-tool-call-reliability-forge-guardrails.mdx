@@ -40,8 +40,8 @@ Forge를 기존 LLM 출력 검증 파이프라인 및 AI 에이전트 하네스�
 
 ```mermaid
 graph TD
-    A[LLM Agent] -->|Tool Call Request| B(LLM Inference)
-    B -->|Raw Tool Call Output| C{Forge Reliability Layer}
+    A[LLM Agent] -->|Tool Call Request|" B(LLM Inference)
+    B -->"|Raw Tool Call Output| C{Forge Reliability Layer}
 
     subgraph "Forge Guardrails"
         C -->|1. Rescue Parsing| D{Parsed & Validated?}

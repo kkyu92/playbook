@@ -144,9 +144,9 @@ graph TD
 
     D --> |Failed Retrieval| G[Memory Failure Detected];
     G --> H{Categorize Failure Type?};
-    H --> |Episodic Error| H1(Stale/Repeated Context);
-    H --> |Semantic Error| H2(Ignored Rules/Missing Facts);
-    H --> |Working Error| H3(Inconsistent State/Abandoned Task);
+    H --> |Episodic Error|" H1(Stale/Repeated Context);
+    H --> "|Semantic Error|" H2(Ignored Rules/Missing Facts);
+    H --> "|Working Error| H3(Inconsistent State/Abandoned Task);
 
     subgraph "Brain-AI Diagnostics Pipeline"
         H1 --> I[Trigger Episodic Debugger];

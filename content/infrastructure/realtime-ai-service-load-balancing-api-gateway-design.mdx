@@ -37,8 +37,8 @@ API 게이트웨이는 클라이언트 요청에 대한 단일 진입점(Single 
 ```mermaid
 graph TD
     A[Client] --> B(API Gateway)
-    B --> |1. AuthN/AuthZ| C(IAM Service)
-    B --> |2. Service Discovery| D(Service Registry)
+    B --> |1. AuthN/AuthZ|" C(IAM Service)
+    B --> "|2. Service Discovery| D(Service Registry)
     B --> E{3. Intelligent Load Balancer}
     E --> F["AI Model Instance 1 (GPU A)"]
     E --> G["AI Model Instance 2 (GPU B)"]

@@ -84,9 +84,9 @@ graph TD
     AgentController --> |Task Plan| AgentOrchestrator
     AgentOrchestrator --> |Tool Calls| SecurityGateway
     SecurityGateway -- Authorization --> ToolAccessControl
-    ToolAccessControl --> |Secure Tool Invocation| ExternalTools(External Tools/APIs)
-    ToolAccessControl --> |Sandboxed FS Access| IsolatedFilesystem(Isolated File System)
-    ExternalTools --> |Tool Response| SecurityGateway
+    ToolAccessControl --> |Secure Tool Invocation|" ExternalTools(External Tools/APIs)
+    ToolAccessControl --> "|Sandboxed FS Access|" IsolatedFilesystem(Isolated File System)
+    ExternalTools --> "|Tool Response| SecurityGateway
     IsolatedFilesystem --> |Data| SecurityGateway
     SecurityGateway --> |Sanitized Output| AgentOrchestrator
     AgentOrchestrator --> |Agent Response| OutputValidationPipeline

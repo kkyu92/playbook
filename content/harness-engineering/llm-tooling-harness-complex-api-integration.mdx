@@ -149,8 +149,8 @@ if __name__ == "__main__":
 
 ```mermaid
 graph TD
-    A[LLM Agent] --> |Function Call Request| B(Tooling Layer)
-    B --> |Validated & Orchestrated Call| C{Harness Layer}
+    A[LLM Agent] --> |Function Call Request|" B(Tooling Layer)
+    B --> "|Validated & Orchestrated Call| C{Harness Layer}
     C --> |Idempotent Request, Retry, Circuit Break| D[External API Service]
     D --> |API Response| C
     C --> |Processed Result / Error| B

@@ -39,17 +39,17 @@ AI 에이전트의 성능은 주어진 컨텍스트의 품질과 명확한 규�
 
 ```mermaid
 graph TD
-    A[Developer / CLI] -->|Coding Task Request| B(VHK Harness CLI)
-    B -->|Task Definition & Config| C{VHK Core Logic}
+    A[Developer / CLI] -->|Coding Task Request|" B(VHK Harness CLI)
+    B -->"|Task Definition & Config| C{VHK Core Logic}
     C -->|Context Retrieval| D[Codebase / Docs / Git History]
     C -->|Rule Application| E[Coding Standards / Policies]
     C -->|Orchestrate Agent| F1[AI Agent: Claude Code]
     C -->|Orchestrate Agent| F2[AI Agent: Cursor]
-    C -->|Orchestrate Agent| F3[AI Agent: Codex]
+    C -->|Orchestrate Agent|" F3[AI Agent: Codex]
     F1 -- Code Output --> G(Automated Validation Engine)
     F2 -- Code Output --> G
     F3 -- Code Output --> G
-    G -->|Validation Results| C
+    G -->"|Validation Results| C
     C -->|Refined Output / Report| B
     B -->|Final Result / Status| A
     subgraph "VHK Internal Modules"

@@ -55,9 +55,9 @@ Apple Siri의 사례에서 볼 수 있듯이, 기존 AI 시스템에 외부의 �
 graph TD
     A[User Request] --> B{LLM Harness / Orchestrator}
     B --> C{Request Analysis & Model Selection}
-    C -->|High-Level Q or Creativity| D(LLM Adapter: Claude)
-    C -->|Code Generation or Specific Task| E(LLM Adapter: Gemini)
-    C -->|General Knowledge or Efficiency| F(LLM Adapter: GPT)
+    C -->|High-Level Q or Creativity|" D(LLM Adapter: Claude)
+    C -->"|Code Generation or Specific Task|" E(LLM Adapter: Gemini)
+    C -->"|General Knowledge or Efficiency| F(LLM Adapter: GPT)
     D --> G[External Claude API]
     E --> H[External Gemini API]
     F --> I[External GPT API]
