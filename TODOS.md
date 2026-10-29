@@ -8,6 +8,8 @@
 **Action (사용자 영역)**: Vercel 대시보드 `moneyballscore` 프로젝트 billing 탭에서 결제 수단 실패 또는 사용량 한도 초과 여부 확인 + 해소. hub 는 외부 SaaS 결제 자율 처리 금지 (비용 가드 룰).
 **관련**: `docs/solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required.md`
 
+**업데이트 (cycle 1600, 2026-10-30)**: 여전히 미해소, inbound+incident OPEN 11건으로 재증가(cycle 1598 close 처리 후 health-alert/deploy-drift-alert/heartbeat-stale/runtime-error-alert 각 재발 #5352/#5353/#5354/#5356/#5357 등). 다음 사이클 worker-incident-triage 권장 (backlog guard 1차조건 ≥10건 충족).
+
 ## [DONE 2026-10-21 cycle 1591] moneyballscore `/api/health` 지속 장애 — RESOLVED
 
 **상태**: ✅ DONE — cycle 1591 실측 재확인: `/api/health` = `{"status":"healthy","overall":"ok"}`, supabase/pipeline/kbo_api/deploy_alias 4개 체크 전부 ok (2026-10-20T23:23:59Z). 2026-10-14 07:47 KST 부터 시작된 장애 (최대 ~7일 지속) 자연 해소 확인.
