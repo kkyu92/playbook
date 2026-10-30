@@ -10,6 +10,8 @@
 
 **업데이트 (cycle 1600, 2026-10-30)**: 여전히 미해소, inbound+incident OPEN 11건으로 재증가(cycle 1598 close 처리 후 health-alert/deploy-drift-alert/heartbeat-stale/runtime-error-alert 각 재발 #5352/#5353/#5354/#5356/#5357 등). 다음 사이클 worker-incident-triage 권장 (backlog guard 1차조건 ≥10건 충족).
 
+**업데이트 (cycle 1601, 2026-10-31)**: 계속 미해소, inbound+incident OPEN 15건으로 추가 재증가(#5360/#5363/#5364/#5365 등 신규). 4일+ 지속 중 — 본 사이클은 skill-evolution 마커 강제 발화로 처리 보류, next_recommended_chain=worker-incident-triage 재차 carry-over.
+
 ## [DONE 2026-10-21 cycle 1591] moneyballscore `/api/health` 지속 장애 — RESOLVED
 
 **상태**: ✅ DONE — cycle 1591 실측 재확인: `/api/health` = `{"status":"healthy","overall":"ok"}`, supabase/pipeline/kbo_api/deploy_alias 4개 체크 전부 ok (2026-10-20T23:23:59Z). 2026-10-14 07:47 KST 부터 시작된 장애 (최대 ~7일 지속) 자연 해소 확인.
