@@ -1,14 +1,16 @@
 # TODOS
 
-## [P0] moneyballscore 프로덕션 전체 배포 차단 — Vercel 결제 문제 (cycle 1598 진단, 2026-10-27~)
+## [P0] 🔴🔴 Vercel 계정 전체 배포 차단 (moneyball + 허브 동시) — 6일째 미해소 (cycle 1598 진단, 2026-10-27~)
 
-**상태**: 🔴 OPEN — 사용자 결제/billing 확인 필요 (hub 자율 해결 불가 영역).
-**실측**: `curl https://moneyballscore.vercel.app/api/version` → `HTTP 402 Payment required / DEPLOYMENT_DISABLED`. 루트(`/`)도 동일. 2026-10-27 13:22 KST 경 시작 추정, cycle 1598(2026-10-28 08:23 KST) 재확인 시점까지 19h+ 미해소.
-**영향**: `health-alert`/`deploy-drift-alert`/`runtime-error-alert`/`heartbeat-stale` 4개 cron 전부 반복 실패 → inbound issue 7건 fan-out (#5184, #5186, #5187, #5233~#5236, 전부 close 처리 — 본 문서로 수렴).
-**Action (사용자 영역)**: Vercel 대시보드 `moneyballscore` 프로젝트 billing 탭에서 결제 수단 실패 또는 사용량 한도 초과 여부 확인 + 해소. hub 는 외부 SaaS 결제 자율 처리 금지 (비용 가드 룰).
-**관련**: `docs/solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required.md`
+**상태**: 🔴 OPEN — 사용자 결제/billing 확인 긴급 필요 (hub 자율 해결 불가 영역).
+**실측**: `curl https://moneyballscore.vercel.app/api/version` → `HTTP 402 Payment required / DEPLOYMENT_DISABLED`. 루트(`/`)도 동일. 2026-10-27 13:22 KST 경 시작, cycle 1602(2026-11-02 08:22 KST) 재확인 시점까지 **6일 이상 미해소**.
+**영향**: `health-alert`/`deploy-drift-alert`/`runtime-error-alert`/`heartbeat-stale`/`mlb-schedule-status-backfill` cron 전부 반복 실패 → inbound issue 누적 32건 fan-out, 전부 close 처리 (본 문서로 수렴): cycle 1598 7건(#5184,#5186,#5187,#5233~#5236) + cycle 1602 25건(#5185,#5240,#5241,#5292,#5293,#5348,#5352~5354,#5356,#5357,#5360,#5363~#5365,#5409~5413,#5416~5420).
+**🔴 신규 확인 (cycle 1602, 2026-11-02): 허브 자신도 영향권** — 허브 레포 PR #5424(`🔭 Daily Ingest`) CI 의 Vercel check 가 `Account is blocked` (링크: vercel.com/knowledge/why-is-my-account-deployment-blocked) 로 FAIL. moneyball 프로젝트 단독 billing 문제가 아니라 **Vercel 계정 전체**가 차단된 것으로 범위 확대 확인. 허브 자체 배포/PR 머지 파이프라인도 영향받을 수 있음.
+**Action (사용자 영역, 긴급)**: Vercel 계정 대시보드(프로젝트 단위 아님 — Account/Billing 전체) 에서 결제 수단 실패 또는 사용량 한도 초과 확인 + 해소. hub 는 외부 SaaS 결제 자율 처리 금지 (비용 가드 룰).
+**관련**: `docs/solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required.md`, `docs/solutions/ci-github-actions/2026-05-07-billing-block-all-workflows-blocked.md` (유사 account-wide 차단 패턴, 5개월 전 1건 선례)
 
 **업데이트 (cycle 1600, 2026-10-30)**: 여전히 미해소, inbound+incident OPEN 11건으로 재증가(cycle 1598 close 처리 후 health-alert/deploy-drift-alert/heartbeat-stale/runtime-error-alert 각 재발 #5352/#5353/#5354/#5356/#5357 등). 다음 사이클 worker-incident-triage 권장 (backlog guard 1차조건 ≥10건 충족).
+**업데이트 (cycle 1602, 2026-11-02)**: inbound+incident OPEN 20건까지 재증가 후 25건 close 처리. 6일째 미해소 + 허브 자체 영향 확인으로 심각도 상향. 자동화 루프는 fan-out 억제만 가능 — 근본 해소는 전적으로 사용자 billing action 대기.
 
 **업데이트 (cycle 1601, 2026-10-31)**: 계속 미해소, inbound+incident OPEN 15건으로 추가 재증가(#5360/#5363/#5364/#5365 등 신규). 4일+ 지속 중 — 본 사이클은 skill-evolution 마커 강제 발화로 처리 보류, next_recommended_chain=worker-incident-triage 재차 carry-over.
 

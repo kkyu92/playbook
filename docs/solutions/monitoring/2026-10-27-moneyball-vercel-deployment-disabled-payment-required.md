@@ -1,9 +1,9 @@
-# [monitoring] moneyballscore Vercel 프로덕션 전체 — HTTP 402 `DEPLOYMENT_DISABLED` (결제 문제)
+# [monitoring] Vercel 계정 전체 — HTTP 402 `DEPLOYMENT_DISABLED` (결제 문제, moneyball+허브 동시 영향)
 
-**날짜**: 2026-10-27 ~ (진행 중, cycle 1598 기준 2026-10-28 08:23 KST 에도 미해소)
-**발생 범위**: `moneyballscore.vercel.app` 전체 (루트 `/`, `/api/health`, `/api/version` 전부 동일 증상)
-**관련 PR/커밋**: hub inbound issue #5184, #5186, #5187, #5233, #5234, #5235, #5236 — 전부 동일 근본 원인 fan-out
-**재발 여부**: 신규 증상 — `2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase.md` (`TypeError: fetch failed`, Supabase 쿼리 레벨 장애) 와 에러 시그니처 전혀 다름. 이번 건은 **Vercel 플랫폼 레벨에서 배포 자체를 차단**.
+**날짜**: 2026-10-27 ~ (진행 중, cycle 1602 기준 2026-11-02 08:22 KST 에도 미해소 — **6일 이상 지속**)
+**발생 범위**: `moneyballscore.vercel.app` 전체 (루트 `/`, `/api/health`, `/api/version` 전부 동일 증상) + **허브(playbook) 레포 PR CI 의 Vercel check 도 `Account is blocked` 로 FAIL (cycle 1602 신규 확인)** — 프로젝트 단위가 아니라 Vercel 계정 전체 차단으로 범위 확대
+**관련 PR/커밋**: hub inbound issue #5184,#5186,#5187,#5233~#5236 (cycle 1598, 7건) + #5185,#5240,#5241,#5292,#5293,#5348,#5352~5354,#5356,#5357,#5360,#5363~#5365,#5409~5413,#5416~5420 (cycle 1602, 25건) — 전부 동일 근본 원인 fan-out. 허브 PR #5424 도 동일 원인으로 Vercel check FAIL.
+**재발 여부**: 신규 증상 — `2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase.md` (`TypeError: fetch failed`, Supabase 쿼리 레벨 장애) 와 에러 시그니처 전혀 다름. 이번 건은 **Vercel 플랫폼/계정 레벨에서 배포 자체를 차단**.
 
 ## 문제
 
@@ -22,18 +22,19 @@ DEPLOYMENT_DISABLED
 
 ## 원인
 
-**미확정 — hub 는 Vercel billing 대시보드 접근 권한 없음**. 유력 가설:
+**미확정 — hub 는 Vercel billing 대시보드 접근 권한 없음**. cycle 1602 확인으로 가설 3(계정 단위)이 유력해짐 — moneyball 단일 프로젝트가 아니라 허브까지 같은 Vercel 계정에서 차단됨.
 
 1. moneyballscore Vercel 프로젝트가 **free tier 한도 초과** (대역폭/함수 실행시간 등) → 자동 배포 비활성화
 2. 결제 수단(카드) 만료/실패로 **유료 플랜 청구 실패** → Vercel 이 배포 suspend
-3. 조직/팀 단위 Vercel billing 이슈 (다른 프로젝트와 공유 계정일 경우 연쇄 영향)
+3. **[cycle 1602 확인] 조직/팀 단위 Vercel billing 이슈** — moneyball+허브가 같은 Vercel 계정 아래 있어 한쪽 결제 실패가 전체 프로젝트에 연쇄 영향. 허브 PR #5424 Vercel check 링크(`vercel.com/knowledge/why-is-my-account-deployment-blocked`)가 "계정" 단위 차단 문서를 직접 가리킴 — 프로젝트 단위 한도초과가 아니라 계정 레벨 결제 실패로 사실상 확정.
 
 ## 해결
 
 **미해결 — 사용자 결정 영역 (R6, 외부 SaaS 결제)**. 본 SKILL "비용 가드" 룰에 따라 hub 는 자율 결제/플랜 변경 절대 금지. hub 가 한 것:
 
-- 7개 중복 inbound issue → 본 문서 참조 comment 후 전부 close (중복 조사 비용 절감, `incident-auto-close.yml` 패턴과 동일 — 근본원인 fan-out 1건으로 수렴)
-- TODOS.md P0 승격 — 사용자가 Vercel 대시보드(`vercel.com/<team>/moneyballscore/settings/billing`)에서 직접 확인 필요
+- cycle 1598: 7개 중복 inbound issue → 본 문서 참조 comment 후 전부 close
+- cycle 1602: 추가 25개 중복 inbound issue (6일간 재발 누적) → 동일 방식 close + 허브 자체 영향 확인 사실 추가
+- TODOS.md P0 승격 + 2차 갱신 (범위: moneyball 단독 → Vercel 계정 전체로 확대 기재) — 사용자가 **계정 레벨** Vercel 대시보드 billing 확인 필요
 - moneyballscore 자체 develop-cycle (자율 운영 중으로 확인됨)이 이미 알고 있을 가능성 있으나, **결제는 moneyballscore 세션도 자율 해결 불가 영역** — 사용자 개입 필수
 
 ## 사전 탐지 방법
