@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1193,
+  "totalInvocations": 1194,
   "skipped": 29,
-  "searched": 1164,
-  "hit": 562,
+  "searched": 1165,
+  "hit": 563,
   "noMatch": 602,
-  "lastUpdated": "2026-11-01T23:23:10.676Z",
+  "lastUpdated": "2026-11-02T23:22:55.137Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -136,7 +136,7 @@
     "evaluation/llm-document-integrity-validation-pipeline-enhancement": 2,
     "context-engineering/agentic-commit-body-subtype-dispatch-transport": 6,
     "context-engineering/agentic-worker-incident-triage-transient-vs-structural-ci-failure-classification": 3,
-    "solutions/ci-github-actions/2026-05-21-worker-unconditional-inject-test-mismatch": 9,
+    "solutions/ci-github-actions/2026-05-21-worker-unconditional-inject-test-mismatch": 10,
     "context-engineering/agentic-post-feature-drift-sweep-gap1-cadence": 4,
     "infrastructure/agentic-cron-zero-output-silent-success-detection": 2,
     "retros/2026-05-12-cycles-323-326": 6,
@@ -183,7 +183,7 @@
     "infrastructure/agentic-wiki-entry-deletion-orphan-cascade": 2,
     "retros/2026-05-19-cycle-785": 2,
     "retros/2026-05-20-cycle-912": 1,
-    "solutions/ci-github-actions/2026-05-13-refactor-const-rename-test-sync-gap": 1,
+    "solutions/ci-github-actions/2026-05-13-refactor-const-rename-test-sync-gap": 2,
     "journal/playbook-journal-016-submit-lesson-workflow-pr-commit-fix-100-27": 1,
     "context-engineering/agentic-parallel-ecosystem-integration-lag-commit-density-asymmetry": 2,
     "harness-engineering/github-token-anti-recursion-ghat-pat-workflow-trigger": 2,
@@ -350,7 +350,8 @@
     "prompt-engineering/claude-api-cost-optimization-context-hub": 1,
     "harness-engineering/claude-code-harness-cost-optimization-via-pxpipe": 1,
     "retros/2026-05-20-cycle-905": 1,
-    "harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration": 1
+    "harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration": 1,
+    "project-ops/ai-code-accountability-platform-regulation-guardrails": 1
   },
   "noMatchQueries": [
     {
@@ -1316,5 +1317,5 @@
     "Web Vitals INP Interaction Next Paint optimization": 1,
     "journal weekly report isolated nodes no connections exempt": 1
   },
-  "totalQueries": 1237
+  "totalQueries": 1238
 }
