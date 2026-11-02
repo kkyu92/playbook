@@ -6,7 +6,9 @@ import {
   TARGET_FLOOR,
 } from "../coverage-analyzer.mjs";
 
-function makeEntry(category, confidence = 3, date = "2026-04-01", source = "manual", last_verified = null) {
+const TODAY = new Date().toISOString().slice(0, 10);
+
+function makeEntry(category, confidence = 3, date = TODAY, source = "manual", last_verified = null) {
   return {
     slug: `${category}/test-${Math.random().toString(36).slice(2, 8)}`,
     frontmatter: {
