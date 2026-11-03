@@ -34,6 +34,7 @@ DEPLOYMENT_DISABLED
 
 - cycle 1598: 7개 중복 inbound issue → 본 문서 참조 comment 후 전부 close
 - cycle 1602: 추가 25개 중복 inbound issue (6일간 재발 누적) → 동일 방식 close + 허브 자체 영향 확인 사실 추가
+- cycle 1604 (2026-11-04, 8일+ 지속): `/api/version` 재확인 여전히 402 → 추가 9개 중복 inbound issue(#5481/#5482/#5483/#5484/#5474/#5425/#5426/#5427/#5428) close. 재발 주기 2~3일 간격으로 고착화 확인.
 - TODOS.md P0 승격 + 2차 갱신 (범위: moneyball 단독 → Vercel 계정 전체로 확대 기재) — 사용자가 **계정 레벨** Vercel 대시보드 billing 확인 필요
 - moneyballscore 자체 develop-cycle (자율 운영 중으로 확인됨)이 이미 알고 있을 가능성 있으나, **결제는 moneyballscore 세션도 자율 해결 불가 영역** — 사용자 개입 필수
 

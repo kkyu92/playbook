@@ -13,6 +13,7 @@
 **업데이트 (cycle 1602, 2026-11-02)**: inbound+incident OPEN 20건까지 재증가 후 25건 close 처리. 6일째 미해소 + 허브 자체 영향 확인으로 심각도 상향. 자동화 루프는 fan-out 억제만 가능 — 근본 해소는 전적으로 사용자 billing action 대기.
 
 **업데이트 (cycle 1601, 2026-10-31)**: 계속 미해소, inbound+incident OPEN 15건으로 추가 재증가(#5360/#5363/#5364/#5365 등 신규). 4일+ 지속 중 — 본 사이클은 skill-evolution 마커 강제 발화로 처리 보류, next_recommended_chain=worker-incident-triage 재차 carry-over.
+**업데이트 (cycle 1604, 2026-11-04)**: `curl /api/version` 재확인 → 여전히 402 DEPLOYMENT_DISABLED, **8일+ 미해소**. inbound+incident 11건 재누적 → 전부 close 처리(#5481/#5482/#5483/#5484 incident 4종 + #5474 raw + #5425~5428 동일 4종 재재발분). 별도로 CI 플레이크 중복 3건(#5441/#5442/#5453, combo-check-data flake — moneyball fix 8906d3b3 기해소)도 close. 패턴 완전 고착화 — 사용자 billing 조치 전까지 매 사이클 자연 재누적 예상.
 
 ## [DONE 2026-10-21 cycle 1591] moneyballscore `/api/health` 지속 장애 — RESOLVED
 
