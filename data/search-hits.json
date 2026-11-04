@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1194,
+  "totalInvocations": 1195,
   "skipped": 29,
-  "searched": 1165,
-  "hit": 563,
+  "searched": 1166,
+  "hit": 564,
   "noMatch": 602,
-  "lastUpdated": "2026-11-02T23:22:55.137Z",
+  "lastUpdated": "2026-11-04T23:22:38.722Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -351,7 +351,8 @@
     "harness-engineering/claude-code-harness-cost-optimization-via-pxpipe": 1,
     "retros/2026-05-20-cycle-905": 1,
     "harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration": 1,
-    "project-ops/ai-code-accountability-platform-regulation-guardrails": 1
+    "project-ops/ai-code-accountability-platform-regulation-guardrails": 1,
+    "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 1
   },
   "noMatchQueries": [
     {
@@ -1317,5 +1318,5 @@
     "Web Vitals INP Interaction Next Paint optimization": 1,
     "journal weekly report isolated nodes no connections exempt": 1
   },
-  "totalQueries": 1238
+  "totalQueries": 1239
 }
