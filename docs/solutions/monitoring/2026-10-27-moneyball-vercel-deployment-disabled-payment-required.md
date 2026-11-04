@@ -1,6 +1,6 @@
 # [monitoring] Vercel 계정 전체 — HTTP 402 `DEPLOYMENT_DISABLED` (결제 문제, moneyball+허브 동시 영향)
 
-**날짜**: 2026-10-27 ~ (진행 중, cycle 1602 기준 2026-11-02 08:22 KST 에도 미해소 — **6일 이상 지속**)
+**날짜**: 2026-10-27 ~ (진행 중, cycle 1605 기준 2026-11-04 18:52~22:29 KST 에도 미해소 — **9일 이상 지속**)
 **발생 범위**: `moneyballscore.vercel.app` 전체 (루트 `/`, `/api/health`, `/api/version` 전부 동일 증상) + **허브(playbook) 레포 PR CI 의 Vercel check 도 `Account is blocked` 로 FAIL (cycle 1602 신규 확인)** — 프로젝트 단위가 아니라 Vercel 계정 전체 차단으로 범위 확대
 **관련 PR/커밋**: hub inbound issue #5184,#5186,#5187,#5233~#5236 (cycle 1598, 7건) + #5185,#5240,#5241,#5292,#5293,#5348,#5352~5354,#5356,#5357,#5360,#5363~#5365,#5409~5413,#5416~5420 (cycle 1602, 25건) — 전부 동일 근본 원인 fan-out. 허브 PR #5424 도 동일 원인으로 Vercel check FAIL.
 **재발 여부**: 신규 증상 — `2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase.md` (`TypeError: fetch failed`, Supabase 쿼리 레벨 장애) 와 에러 시그니처 전혀 다름. 이번 건은 **Vercel 플랫폼/계정 레벨에서 배포 자체를 차단**.
@@ -35,6 +35,7 @@ DEPLOYMENT_DISABLED
 - cycle 1598: 7개 중복 inbound issue → 본 문서 참조 comment 후 전부 close
 - cycle 1602: 추가 25개 중복 inbound issue (6일간 재발 누적) → 동일 방식 close + 허브 자체 영향 확인 사실 추가
 - cycle 1604 (2026-11-04, 8일+ 지속): `/api/version` 재확인 여전히 402 → 추가 9개 중복 inbound issue(#5481/#5482/#5483/#5484/#5474/#5425/#5426/#5427/#5428) close. 재발 주기 2~3일 간격으로 고착화 확인.
+- cycle 1605 (2026-11-04~05, 9일+ 지속): 4개 cron(health-alert/heartbeat-stale/runtime-error-alert/deploy-drift-alert) 추가 fan-out + mlb-schedule-status-backfill 신규 워크플로까지 동일 402 영향 확산 확인(#5497/#5498/#5499/#5500/#5509 close). GH Actions 로그 직접 확인: `status=402 body=Payment required` / `DEPLOYMENT_DISABLED` — billing 미해소 그대로.
 - TODOS.md P0 승격 + 2차 갱신 (범위: moneyball 단독 → Vercel 계정 전체로 확대 기재) — 사용자가 **계정 레벨** Vercel 대시보드 billing 확인 필요
 - moneyballscore 자체 develop-cycle (자율 운영 중으로 확인됨)이 이미 알고 있을 가능성 있으나, **결제는 moneyballscore 세션도 자율 해결 불가 영역** — 사용자 개입 필수
 
