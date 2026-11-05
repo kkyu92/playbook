@@ -1,7 +1,7 @@
 # Playbook Wiki Index
-Updated: 2026-10-27T23:25:32.431Z
+Updated: 2026-11-05T23:25:33.151Z
 
-## 엔트리 (907개)
+## 엔트리 (908개)
 
 ### Prompt Engineering
 - [Agent Autonomy Enhancement - Moving Beyond Plan Mode with Goal-Based Directives](wiki/prompt-engineering/agent-goal-based-directives-autonomy) — confidence: 1, status: draft
@@ -798,6 +798,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [Post-Ship 메타 문서화 Drift — LLM 에이전트 구현 완료 후 CLAUDE.md 박제 누락 패턴](wiki/infrastructure/post-ship-meta-documentation-drift) — confidence: 2, status: complete
 - [Real-time AI Service Load Balancing: API Gateway Design for Scalable Inference](wiki/infrastructure/realtime-ai-service-load-balancing-api-gateway-design) — confidence: 1, status: draft
 - [서비스 파일 반복 진입 패턴 — 같은 파일 같은 버그 유형 누적 = 설계 부채 신호](wiki/infrastructure/recurring-file-bug-accumulator-pattern) — confidence: 2, status: complete
+- [Self-Hosted Runner 보안 하드닝 체크리스트 — 샌드박싱/OS 패치/SSH/Git Cert](wiki/infrastructure/self-hosted-runner-security-hardening-checklist) — confidence: 2, status: complete
 - [Sentry PII Scrubbing — beforeSend 훅 vs 대시보드 Sensitive Fields](wiki/infrastructure/sentry-pii-scrubbing-beforesend) — confidence: 3, status: complete
 - [Sentry on Vercel Serverless — captureException 후 flush() await 필수](wiki/infrastructure/sentry-serverless-flush) — confidence: 3, status: complete
 - [Tailwind Typography prose + MDX 컴포넌트 오버라이드 — 위키 스타일 통합 패턴](wiki/infrastructure/tailwind-prose-mdx-component-override) — confidence: 2, status: complete
@@ -4179,6 +4180,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern ↔ journal/playbook-journal-051-issue-agent-401-rc-claude-code-oauth-token
 - infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern ↔ infrastructure/claude-plan-rate-limit-cron-automation-resilience
 - infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern ↔ infrastructure/github-token-anti-recursion-ghat-pat-workflow-trigger
+- infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern ↔ infrastructure/self-hosted-runner-security-hardening-checklist
 - infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization ↔ infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary
 - infrastructure/critical-database-backup-recovery-validation-system ↔ infrastructure/high-availability-llm-disaster-recovery-retry-patterns
 - infrastructure/critical-database-backup-recovery-validation-system ↔ infrastructure/operational-resilience-emergency-management-tooling
@@ -4254,6 +4256,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - infrastructure/npm-pnpm-supply-chain-security-enhancement ↔ project-ops/open-source-supply-chain-security-llm-tools-hardening
 - infrastructure/npm-pnpm-supply-chain-security-enhancement ↔ infrastructure/pnpm-transitive-cve-audit-gate-fix-pattern
 - infrastructure/npm-pnpm-supply-chain-security-enhancement ↔ project-ops/ci-cd-log-xss-vulnerability-hardening
+- infrastructure/npm-pnpm-supply-chain-security-enhancement ↔ infrastructure/self-hosted-runner-security-hardening-checklist
 - infrastructure/operational-resilience-emergency-management-tooling ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
 - infrastructure/operational-resilience-emergency-management-tooling ↔ project-ops/playbook-ai-integrated-logging-system
 - infrastructure/operational-resilience-emergency-management-tooling ↔ project-ops/realtime-ai-model-deployment-monitoring-patterns
@@ -4270,6 +4273,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - infrastructure/realtime-ai-service-load-balancing-api-gateway-design ↔ project-ops/large-scale-ai-serving-harness-caching-strategies
 - infrastructure/recurring-file-bug-accumulator-pattern ↔ project-ops/question-own-defaults
 - infrastructure/recurring-file-bug-accumulator-pattern ↔ journal/playbook-journal-029-lesson-pending-false-positive-batch-close
+- infrastructure/self-hosted-runner-security-hardening-checklist ↔ journal/playbook-journal-008-github-repo-rename-self-hosted-runner
 - infrastructure/sentry-pii-scrubbing-beforesend ↔ journal/playbook-journal-003-drift-silent-bugs
 - infrastructure/sentry-pii-scrubbing-beforesend ↔ infrastructure/sentry-serverless-flush
 - infrastructure/sentry-pii-scrubbing-beforesend ↔ journal/playbook-journal-007-sentry-sensitive-fields-beforesend

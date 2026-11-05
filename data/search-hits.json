@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1195,
+  "totalInvocations": 1196,
   "skipped": 29,
-  "searched": 1166,
-  "hit": 564,
+  "searched": 1167,
+  "hit": 565,
   "noMatch": 602,
-  "lastUpdated": "2026-11-04T23:22:38.722Z",
+  "lastUpdated": "2026-11-05T23:23:13.581Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -59,7 +59,7 @@
     "retros/2026-05-13-cycles-410-411": 2,
     "retros/2026-05-12-cycles-302-303": 4,
     "context-engineering/drift-detection-methodology": 6,
-    "journal/playbook-journal-008-github-repo-rename-self-hosted-runner": 6,
+    "journal/playbook-journal-008-github-repo-rename-self-hosted-runner": 7,
     "infrastructure/fail-loud-partial-adoption-escape-hatch-trap": 3,
     "prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation": 1,
     "retros/2026-05-12-cycles-334-341": 7,
@@ -214,7 +214,7 @@
     "journal/playbook-journal-004-drift-half-working": 1,
     "journal/playbook-journal-003-drift-silent-bugs": 1,
     "context-engineering/agentic-closed-loop-self-repair-workflow-bug-discovery-fix": 4,
-    "infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern": 6,
+    "infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern": 7,
     "infrastructure/vercel-deploy-rate-limit-auto-merge-blocked": 5,
     "infrastructure/github-actions-monitoring-smoke-alert-isolation": 3,
     "journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958": 2,
@@ -1318,5 +1318,5 @@
     "Web Vitals INP Interaction Next Paint optimization": 1,
     "journal weekly report isolated nodes no connections exempt": 1
   },
-  "totalQueries": 1239
+  "totalQueries": 1240
 }

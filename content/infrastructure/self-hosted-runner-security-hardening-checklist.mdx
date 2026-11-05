@@ -1,0 +1,72 @@
+---
+title: Self-Hosted Runner 보안 하드닝 체크리스트 — 샌드박싱/OS 패치/SSH/Git Cert
+category: infrastructure
+date: "2026-11-06"
+tags:
+  - self-hosted-runner
+  - security-hardening
+  - sandboxing
+  - os-patching
+  - ssh
+  - git-config
+  - github-actions
+workers:
+  - blog-autopilot
+  - moneyball
+confidence: 2
+last_verified: "2026-11-06"
+connections: [infrastructure/npm-pnpm-supply-chain-security-enhancement, infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern, journal/playbook-journal-008-github-repo-rename-self-hosted-runner]
+status: complete
+description: self-hosted GH Actions runner (home-mbp) 보안 점검 4개 축 — 작업 디렉토리 샌드박싱, OS/커널 패치 모니터링, SSH 설정, git cert trust — scout-idea 반복 경보를 1회성 개별 대응이 아니라 재사용 체크리스트로 통합.
+type: entry
+source: manual
+---
+
+## 배경
+
+scout-idea 가 2026-10~11 동안 self-hosted runner 보안 테마를 9건+ 연속 생성 (#4237/#4244/#4255/#4308/#5588/#5510/#5476/#5475/#5350). 외부 보안 사고 기사(GLM 코딩 에이전트 git 이력 업로드, OpenSSH CVE, Linux kernel CVE-2026-98432 등)를 트리거로 매번 개별 이슈가 생성되지만, 근본적으로는 같은 네 가지 축의 변주 — 이번에 1회 통합 체크리스트로 승격.
+
+**왜 self-hosted runner 가 특히 위험한가**: GitHub-hosted runner 는 매 job 마다 격리된 ephemeral VM. self-hosted(`home-mbp`)는 로컬 머신을 영구 재사용 — 임의 PR 코드 실행 시 로컬 전체 git 이력, SSH key, OAuth token, 다른 프로젝트 파일까지 노출 범위에 들어감.
+
+## 체크리스트
+
+### 1. 작업 디렉토리 샌드박싱
+
+- [ ] runner 작업 디렉토리(`_work/`)가 Docker/VM 격리 없이 호스트 파일시스템에 직접 노출되는지 확인
+- [ ] fork 된 PR 에서 온 workflow 가 `pull_request_target` 등 상승 권한 트리거를 쓰지 않는지 확인 (secrets 탈취 경로)
+- [ ] 최소한 `_work/` 밖 경로(`~/.ssh`, `~/.claude`, 타 프로젝트) 에 대한 쓰기 권한이 job 프로세스에 없는지 OS 레벨 권한 확인
+
+### 2. OS/커널 패치 모니터링
+
+- [ ] macOS 버전 + 보안 패치 최신 여부 (`sw_vers`, `softwareupdate -l`)
+- [ ] 공개 CVE 발표 시 영향 범위 확인 루틴 — Linux kernel/TCP 류 CVE 는 macOS 비영향인 경우 많음, 영향 플랫폼 먼저 확인 후 패치 여부 판단 (CVE-2026-98432 사례처럼 "Linux TCP" 한정이면 macOS self-hosted runner 는 비해당일 수 있음 — scout 가 플랫폼 구분 없이 경보하는 패턴 주의)
+- [ ] Node.js/런타임 패치는 별도 체크리스트 — [npm-pnpm-supply-chain-security-enhancement](/wiki/infrastructure/npm-pnpm-supply-chain-security-enhancement) 참조 (`pnpm audit`, lockfile integrity, `--ignore-scripts`)
+
+### 3. SSH 설정
+
+- [ ] `~/.ssh/config` 의 host key 검증 비활성화(`StrictHostKeyChecking no`) 여부 — CI 스크립트에 흔한 패턴이나 MITM 노출
+- [ ] runner 가 사용하는 SSH key 가 다른 민감 레포/서버와 공유되지 않는지 (key 분리 원칙)
+- [ ] OpenSSH 버전 자체 CVE 는 `ssh -V` 로 1차 확인 후 OS 패치 경로로 처리
+
+### 4. Git 설정/cert trust
+
+- [ ] `git config --global http.sslVerify` 가 임의로 `false` 처리된 적 없는지 (playbook-journal-008 의 rename 사고처럼 설정 재작성 시 실수로 보안 설정 풀릴 수 있음)
+- [ ] post-checkout/post-merge 등 git hook 이 외부 입력 없이 고정 명령만 실행하는지 (공급망 리스크 — 별도 테마지만 같은 "runner 가 신뢰 경계 밖 코드를 실행" 축)
+
+## 적용 범위
+
+**해당**: `blog-autopilot`, `moneyballscore` 양쪽 워커의 `home-mbp` self-hosted runner. 두 워커 모두 레포가 달라 hub 가 직접 코드 변경 불가 — 본 체크리스트는 hub 자산으로 보관, 실제 적용 확인/실행은 각 워커 세션에서 수행.
+
+**비해당**: `ubuntu-latest` 등 GitHub-hosted runner 사용 workflow (매 job ephemeral, 샌드박싱 이미 보장).
+
+## 실측 상태 (2026-11-06 기준)
+
+- 실제 4개 축 점검 수행 여부 **미확인** — 본 엔트리는 체크리스트 작성까지만 완료, 적용/실측은 다음 워커 세션 action item (TODOS.md P2 "blog-autopilot self-hosted runner 보안 종합 재검토" 참조)
+- confidence 2 유지 — 실제 점검 1회 수행 후 3으로 상향 검토
+
+## 관련
+
+- 공급망(의존성 레벨) 보안: [npm-pnpm-supply-chain-security-enhancement](/wiki/infrastructure/npm-pnpm-supply-chain-security-enhancement)
+- runner 운영 패턴 전반: [Claude Max 구독 GH Actions 패턴](/wiki/infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern)
+- runner 설정 변경 시 사고 사례: [Playbook Journal 008](/wiki/journal/playbook-journal-008-github-repo-rename-self-hosted-runner)
+- 추적: `TODOS.md` "[P2] blog-autopilot self-hosted runner 보안 종합 재검토"

@@ -47,6 +47,7 @@
 **JIT search 확인**: 기존 위키에 XPIA/공급망 보안 엔트리는 있으나 워커 운영 PII/토큰 관리 전용 엔트리 없음 — 신규 영역.
 **추가 누적 (cycle 1582)**: #4290(LLM 연동 대화 데이터 유출 방지, moneyballscore) + #4307(Sentry PII 스크러빙, moneyballscore — #4181 과 동일 테마 재발) 2건 추가 — 동일 보안 경보 patttern 지속 재발 중. 누적 6건.
 **추가 (cycle 1586)**: #4419(blog-autopilot 계정 비밀번호/OAuth 토큰 관리 전반 재검토) — 동일 테마 재발, 누적 7건. 보안 scout-idea 가 2주+ 간격으로 계속 재생성되는 패턴 확정 — 실제 점검 완료 전까진 재발 지속 예상.
+**추가 (cycle 1606)**: #5478(blog-autopilot OAuth 토큰/환경변수 보안 저장 강화) + #5477(moneyballscore 환경변수/PII 관리 보안 강화) — 동일 테마 재발, 누적 9건. 10일+ 간격으로도 계속 재생성 — 패턴 고착.
 
 ## [P3] 워커 DB 백업/복구 검증 체계 부재 (scout-idea 2건, cycle 1576)
 
@@ -67,6 +68,7 @@
 **Action**: home-mbp self-hosted runner 작업 디렉토리 격리 수준(Docker/VM 샌드박싱 여부) + 설치된 Action 의존성 공급망 검증 여부 확인. 최소한 "현재 runner 가 임의 PR 코드를 실행할 수 있는가" 1차 점검.
 **JIT search 확인**: 기존 위키에 runner rename/config 교훈(playbook-journal-008)은 있으나 샌드박싱/공급망 보안 전용 엔트리 없음 — 신규 영역.
 **추가 (cycle 1582)**: #4308(워크트리 임시 파일 자동 정리) — 같은 self-hosted runner 영역 경미한 위생 이슈, 본 종합 재검토 항목에 통합.
+**추가 (cycle 1606)**: #5588(blog-autopilot SSH 취약점 긴급 점검) + #5510(blog-autopilot 셀프 호스팅 러너+종속성 보안 강화 — #4237/#4244/#4255 재탕) + #5476(blog-autopilot OS 커널 취약점 CVE-2026-98432 긴급 패치) + #5475(moneyballscore 동일 CVE-2026-98432 Linux TCP 패치 — 양쪽 워커 동시 영향) + #5350(blog-autopilot macOS self-hosted runner Git 인증서 신뢰 문제) 5건 추가, 누적 9건. **신규 wiki 엔트리 작성**: `/wiki/infrastructure/self-hosted-runner-security-hardening-checklist` — 샌드박싱/OS 패치 모니터링/SSH 설정/git cert trust 4개 축 재사용 체크리스트로 통합 (cycle 1606, explore-idea). 실제 적용 여부 확인은 여전히 워커 리포 작업이라 hub 권한 밖, 체크리스트 자체는 hub 자산으로 즉시 사용 가능.
 
 ## [P3] moneyballscore KBO 스크래퍼 봇 차단 방어/캐싱 취약점 점검 (scout-idea 2건 통합, cycle 1581)
 
