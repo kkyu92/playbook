@@ -4,6 +4,12 @@
 
 형식: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 기반.
 
+## [0.9.165] — 2026-11-07
+
+### Changed
+- fix: wiki Orphan Links 291건(94개 파일) 전수 복구 — `scripts/category-rebalance.mjs` 제안으로 entry 를 다른 카테고리로 옮긴 뒤, 그 entry 를 가리키던 다른 entry들의 `connections` 가 옛 카테고리 접두사(대부분 `harness-engineering/`)로 남아 orphan 화 되는 패턴. basename 전체 코퍼스 교차검증 결과 291건 전부 "true dangling 0건, category 불일치 291건" — 유일 매칭(ambiguous 0건)이라 결정론적 자동 교정 가능. Orphan Links 291→0건 (cycle 1607, curate).
+- feat: `scripts/lint-content.mjs --fix-orphans` 플래그 추가 — 위 패턴 재발 시 수동 분석 스크립트 재작성 없이 반복 적용 가능. basename 유일 매칭만 교정, 모호/true-dangling 은 skip (리포트만).
+
 ## [0.9.164] — 2026-10-20
 
 ### Changed

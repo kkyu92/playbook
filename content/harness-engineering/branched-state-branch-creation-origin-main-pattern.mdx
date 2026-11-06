@@ -11,7 +11,7 @@ tags:
   - automation
   - harness-engineering
 confidence: 4
-connections: [harness-engineering/agentic-push-defer-divergence-concurrent-writes, harness-engineering/agentic-branched-state-jit-search-accuracy-degradation, harness-engineering/auto-ingest-parallel-squash-merge-race-condition-recovery]
+connections: [context-engineering/agentic-push-defer-divergence-concurrent-writes, context-engineering/agentic-branched-state-jit-search-accuracy-degradation, harness-engineering/auto-ingest-parallel-squash-merge-race-condition-recovery]
 status: complete
 description: 허브가 BRANCHED 상태(local 200+ ahead, origin N ahead)일 때 로컬 main에서 브랜치를 만들면 GHA ai-review.yml이 squash-merge할 수 없는 상태가 된다. origin/main을 직접 기반으로 브랜치를 만들면 rebase 오버헤드 없이 즉시 CI 통과 가능. 900+ 사이클 운영에서 반복 확인.
 type: entry

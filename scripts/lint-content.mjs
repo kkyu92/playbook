@@ -53,10 +53,67 @@ function checkOrphans(entries) {
   const out = [];
   for (const e of entries) {
     for (const t of e.frontmatter.connections || []) {
-      if (!slugs.has(t)) out.push({ from: e.slug, to: t });
+      if (!slugs.has(t)) out.push({ from: e.slug, to: t, fromFile: e.filePath });
     }
   }
   return out;
+}
+
+// category-rebalance.mjs 제안으로 entry 를 다른 카테고리로 옮긴 뒤, 그 entry 를 가리키던
+// 다른 entry들의 connections 가 옛 카테고리 접두사로 남아 orphan 화 되는 패턴 (cycle 1607 분석,
+// 291건 전부 이 패턴 — true dangling 0건). basename 이 content/ 전체에서 유일하게 매칭되는
+// 경우만 결정론적으로 자동 수정 — 모호하면 손대지 않음.
+function escapeRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function fixOrphans(entries, orphans) {
+  const basenameToSlugs = new Map();
+  for (const e of entries) {
+    const base = e.slug.split("/").pop();
+    if (!basenameToSlugs.has(base)) basenameToSlugs.set(base, []);
+    basenameToSlugs.get(base).push(e.slug);
+  }
+
+  const byFile = new Map();
+  for (const o of orphans) {
+    const base = o.to.split("/").pop();
+    const candidates = (basenameToSlugs.get(base) || []).filter((s) => s !== o.to);
+    if (candidates.length !== 1) continue; // 모호하거나 true dangling — skip
+    if (!byFile.has(o.fromFile)) byFile.set(o.fromFile, []);
+    byFile.get(o.fromFile).push({ to: o.to, correctSlug: candidates[0] });
+  }
+
+  let filesFixed = 0;
+  let replacements = 0;
+  const skipped = [];
+  for (const [file, fixes] of byFile) {
+    const raw = fs.readFileSync(file, "utf-8");
+    const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!fmMatch) {
+      skipped.push({ file, reason: "no-frontmatter-block" });
+      continue;
+    }
+    const fm = fmMatch[1];
+    const fmStart = fmMatch.index + fmMatch[0].indexOf(fm);
+    let fmFixed = fm;
+    for (const fix of fixes) {
+      // inline `[a, b]` 와 block style (`- value`) connections 둘 다 — frontmatter 블록 안에서만 치환
+      const pattern = new RegExp(`(^\\s*-\\s*|[\\[,]\\s*)${escapeRegex(fix.to)}(\\s*[,\\]]|\\s*$)`, "gm");
+      let count = 0;
+      fmFixed = fmFixed.replace(pattern, (match, p1, p2) => {
+        count++;
+        return `${p1}${fix.correctSlug}${p2}`;
+      });
+      if (count === 1) replacements++;
+      else skipped.push({ file, to: fix.to, reason: count === 0 ? "no-match-in-frontmatter" : `multi-match(${count})` });
+    }
+    if (fmFixed !== fm) {
+      fs.writeFileSync(file, raw.slice(0, fmStart) + fmFixed + raw.slice(fmStart + fm.length), "utf-8");
+      filesFixed++;
+    }
+  }
+  return { filesFixed, replacements, skipped };
 }
 
 function checkIsolated(entries) {
@@ -145,6 +202,17 @@ function printSection(title, items, formatItem, footer) {
 function main() {
   const entries = loadEntries();
   const orphans = checkOrphans(entries);
+
+  if (process.argv.includes("--fix-orphans")) {
+    const result = fixOrphans(entries, orphans);
+    console.log(`🔧 fix-orphans: ${result.filesFixed}개 파일, ${result.replacements}건 category 접두사 교정`);
+    if (result.skipped.length > 0) {
+      console.log(`   skip (모호하거나 true dangling): ${result.skipped.length}건`);
+      console.log(JSON.stringify(result.skipped, null, 2));
+    }
+    return;
+  }
+
   const connPrefixWarnings = checkConnectionPrefix(entries);
   const isolated = checkIsolated(entries);
   const stale = checkStale(entries);
