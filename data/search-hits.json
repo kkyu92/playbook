@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1197,
+  "totalInvocations": 1198,
   "skipped": 29,
-  "searched": 1168,
-  "hit": 566,
+  "searched": 1169,
+  "hit": 567,
   "noMatch": 602,
-  "lastUpdated": "2026-11-07T23:24:54.261Z",
+  "lastUpdated": "2026-11-08T23:24:30.853Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -136,7 +136,7 @@
     "evaluation/llm-document-integrity-validation-pipeline-enhancement": 2,
     "context-engineering/agentic-commit-body-subtype-dispatch-transport": 6,
     "context-engineering/agentic-worker-incident-triage-transient-vs-structural-ci-failure-classification": 3,
-    "solutions/ci-github-actions/2026-05-21-worker-unconditional-inject-test-mismatch": 10,
+    "solutions/ci-github-actions/2026-05-21-worker-unconditional-inject-test-mismatch": 11,
     "context-engineering/agentic-post-feature-drift-sweep-gap1-cadence": 4,
     "infrastructure/agentic-cron-zero-output-silent-success-detection": 2,
     "retros/2026-05-12-cycles-323-326": 6,
@@ -183,7 +183,7 @@
     "infrastructure/agentic-wiki-entry-deletion-orphan-cascade": 2,
     "retros/2026-05-19-cycle-785": 2,
     "retros/2026-05-20-cycle-912": 1,
-    "solutions/ci-github-actions/2026-05-13-refactor-const-rename-test-sync-gap": 2,
+    "solutions/ci-github-actions/2026-05-13-refactor-const-rename-test-sync-gap": 3,
     "journal/playbook-journal-016-submit-lesson-workflow-pr-commit-fix-100-27": 1,
     "context-engineering/agentic-parallel-ecosystem-integration-lag-commit-density-asymmetry": 2,
     "harness-engineering/github-token-anti-recursion-ghat-pat-workflow-trigger": 2,
@@ -212,7 +212,7 @@
     "context-engineering/agentic-batch-session-context-budget": 5,
     "context-engineering/ephemeral-credentials-session-llm-harness": 1,
     "journal/playbook-journal-004-drift-half-working": 1,
-    "journal/playbook-journal-003-drift-silent-bugs": 1,
+    "journal/playbook-journal-003-drift-silent-bugs": 2,
     "context-engineering/agentic-closed-loop-self-repair-workflow-bug-discovery-fix": 4,
     "infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern": 7,
     "infrastructure/vercel-deploy-rate-limit-auto-merge-blocked": 5,
@@ -1318,5 +1318,5 @@
     "Web Vitals INP Interaction Next Paint optimization": 1,
     "journal weekly report isolated nodes no connections exempt": 1
   },
-  "totalQueries": 1241
+  "totalQueries": 1242
 }
