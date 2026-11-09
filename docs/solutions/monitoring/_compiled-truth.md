@@ -1,0 +1,36 @@
+# [monitoring] Compiled Truth
+
+## 종합 (3건, 최종 갱신 2026-11-10)
+
+- **재발 횟수**: 3개 패턴, 합계 3건 (개별 fan-out inbound 는 60건+ — 패턴당 중복 다수)
+- **현재 최선 해결책**: 에러 시그니처 문자열로 즉시 분류 → 기존 solution 참조 close (아래 분류표)
+- **코드 게이트 승격**: 🚧 진행 중 — `scripts/lib/monitoring-check.mjs` warning-only detector (2026-11-10, cycle 1610 신규)
+- **마지막 발생**: 2026-11-09 (402 DEPLOYMENT_DISABLED family, 진행 중)
+
+### 주요 교훈 요약
+
+| # | 문제 | 핵심 해결 | 반복? |
+|---|------|-----------|-------|
+| 1 | Supabase/Cloudflare 게이트웨이 502/522 → `select failed: <!DOCTYPE html>` Sentry noise | 외부 인프라 blip — HTML 본문 + `SentryUptimeBot` 조합이면 조사 없이 solution 참조 close | 4건 (2026-05-29×2, 07-21, 07-23) |
+| 2 | `/api/health` `TypeError: fetch failed` — health 전용 2개 쿼리만 15h+ 지속 실패 | 미해결 (moneyball 코드 영역). 단일 쿼리 경로 vs 광역 blip 구분이 핵심 | 2건째 sub-pattern (2026-10-14) |
+| 3 | Vercel 계정 402 `DEPLOYMENT_DISABLED` — 결제 차단, moneyball+허브 동시 영향 | R6 사용자 결제 영역 — hub 는 중복 inbound close 만. 12일+ 지속 중 | 60건+ fan-out (2026-10-27~, 2~3일 주기 고착) |
+
+### 에러 시그니처 즉시 분류표 (fast-triage)
+
+| 시그니처 (본문 매칭) | 패턴 | 대응 |
+|---|---|---|
+| `DEPLOYMENT_DISABLED` 또는 `Payment required` | #3 플랫폼 결제 차단 | solution 참조 close, R6 대기 |
+| `TypeError: fetch failed` | #2 health 쿼리 경로 장애 | 미해결 — close 하지 않고 solution 참조 comment |
+| `select failed:` + `<!DOCTYPE html>`/`<html>` | #1 게이트웨이 blip | solution 참조 close |
+
+### 메타 패턴
+
+1. **1 근본 원인 → N cron fan-out**: health-alert / deploy-drift-alert / runtime-error-alert / heartbeat-stale 4개 cron 이 같은 근본 원인을 각각 별도 inbound issue 로 쪼갬. 4개 cron 이 **동시 전부** 실패 시작 = 코드 버그보다 플랫폼 레벨 의심 우선.
+2. **에러 시그니처 문자열 = 가장 싼 분류기**: 3개 패턴 전부 본문 문자열 1개로 즉시 구분 가능. 조사 비용은 분류 실패 시에만 지불.
+3. **외부 영역 (R6/타 레포) 패턴은 close 정책이 갈림**: 자연 해소형(#1)은 즉시 close, 미해결 지속형(#2)은 참조 comment 만, 사용자 대기형(#3)은 참조 close + TODOS P0 유지.
+
+## 개별 솔루션 목록
+
+1. [supabase-cloudflare-gateway-timeout-sentry-noise](2026-07-23-supabase-cloudflare-gateway-timeout-sentry-noise.md) — 게이트웨이 HTML noise
+2. [moneyball-health-api-sustained-fetch-failed-supabase](2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase.md) — health 쿼리 fetch failed
+3. [moneyball-vercel-deployment-disabled-payment-required](2026-10-27-moneyball-vercel-deployment-disabled-payment-required.md) — Vercel 402 결제 차단
