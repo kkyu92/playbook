@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1198,
+  "totalInvocations": 1199,
   "skipped": 29,
-  "searched": 1169,
-  "hit": 567,
+  "searched": 1170,
+  "hit": 568,
   "noMatch": 602,
-  "lastUpdated": "2026-11-08T23:24:30.853Z",
+  "lastUpdated": "2026-11-09T23:22:39.055Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -20,7 +20,7 @@
     "project-ops/generative-ai-mlops-pipeline-design-patterns": 1,
     "agents/gpt-5-5-agent-model-evaluation-integration-strategies": 1,
     "solutions/llm-generation/2026-04-20-post-gen-validation-loop": 2,
-    "solutions/README.md/README": 5,
+    "solutions/README.md/README": 6,
     "solutions/mdx/2026-04-20-llm-curly-brace-jsx-trap": 6,
     "solutions/llm-generation/2026-04-26-mermaid-subgraph-invalid-id-bracket-label": 3,
     "journal/playbook-journal-012-agent-loop-carry-over-6-cycles-main-push-drift-cas": 7,
@@ -47,7 +47,7 @@
     "journal/playbook-journal-027-cycle-59-sfr-h2h-prod-30-bias-bootstrap-ci-systema": 1,
     "retros/2026-05-08-cycles-291-292": 4,
     "retros/2026-05-08-cycles-286-290": 9,
-    "solutions/ci-github-actions/_compiled-truth": 2,
+    "solutions/ci-github-actions/_compiled-truth": 3,
     "retros/2026-05-12-cycles-305-307": 8,
     "solutions/ci-github-actions/2026-05-07-billing-block-all-workflows-blocked": 10,
     "journal/playbook-journal-009-claude-cli-hang-paperclip-4-step": 8,
@@ -170,7 +170,7 @@
     "agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti": 1,
     "solutions/ci-github-actions/2026-05-13-knip-cleanup-lockfile-drift": 10,
     "evaluation/llm-output-hallucination-detection-pipeline-enhancement": 1,
-    "solutions/blog-autopilot/2026-06-02-silent-fail-cron-cancelled": 5,
+    "solutions/blog-autopilot/2026-06-02-silent-fail-cron-cancelled": 6,
     "context-engineering/agentic-branched-state-jit-search-accuracy-degradation": 13,
     "agents/autonomous-agent-long-term-memory-management": 1,
     "retros/2026-05-22-cycles-1005-1008": 34,
@@ -1318,5 +1318,5 @@
     "Web Vitals INP Interaction Next Paint optimization": 1,
     "journal weekly report isolated nodes no connections exempt": 1
   },
-  "totalQueries": 1242
+  "totalQueries": 1243
 }
