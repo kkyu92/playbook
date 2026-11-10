@@ -3,7 +3,9 @@ import { describe, it, expect } from "vitest";
 import {
   classifyMonitoringSignature,
   triageInbound,
+  extractFingerprint,
   MONITORING_PATTERNS,
+  FANOUT_FINGERPRINTS,
 } from "../scripts/lib/monitoring-check.mjs";
 
 describe("classifyMonitoringSignature — compiled-truth 분류표 정합", () => {
@@ -57,5 +59,62 @@ describe("triageInbound — 일괄 분류", () => {
     ]);
     expect(classified.map((c) => c.number)).toEqual([1]);
     expect(unknown.map((u) => u.number)).toEqual([2]);
+  });
+});
+
+describe("fingerprint fan-out 분류 (cycle 1611 — inbound body 에 에러 원문 부재)", () => {
+  const fpBody = (fp: string) => `**Fingerprint:** \`${fp}\`\n**Environment:** \`production\``;
+
+  it("extractFingerprint — inbound 메타에서 fingerprint 추출", () => {
+    expect(extractFingerprint(fpBody("health-alert-failure"))).toBe(
+      "health-alert-failure",
+    );
+    expect(extractFingerprint("no meta here")).toBeNull();
+    expect(extractFingerprint("")).toBeNull();
+  });
+
+  it("3종+ fan-out fingerprint 동시 존재 → vercel-402 family 분류", () => {
+    const { classified, unknown } = triageInbound([
+      { number: 1, body: fpBody("health-alert-failure") },
+      { number: 2, body: fpBody("runtime-error-alert-failure") },
+      { number: 3, body: fpBody("deploy-drift-alert-failure") },
+      { number: 4, body: "totally new error" },
+    ]);
+    expect(classified.map((c) => c.number)).toEqual([1, 2, 3]);
+    expect(classified.every((c) => c.id === "vercel-402-deployment-disabled")).toBe(true);
+    expect(classified.every((c) => c.basis === "fingerprint-fanout")).toBe(true);
+    expect(unknown.map((u) => u.number)).toEqual([4]);
+  });
+
+  it("fan-out 2종 이하 + live402 미확인 → unknown 유지 (개별 버그 가능성)", () => {
+    const { classified, unknown } = triageInbound([
+      { number: 1, body: fpBody("health-alert-failure") },
+      { number: 2, body: fpBody("runtime-error-alert-failure") },
+    ]);
+    expect(classified).toEqual([]);
+    expect(unknown.map((u) => u.number)).toEqual([1, 2]);
+  });
+
+  it("live402 확인 시 fan-out 1종이어도 분류", () => {
+    const { classified } = triageInbound(
+      [{ number: 1, body: fpBody("mlb-schedule-status-backfill-failure") }],
+      { live402: true },
+    );
+    expect(classified.map((c) => c.number)).toEqual([1]);
+    expect(classified[0].basis).toBe("fingerprint-fanout");
+  });
+
+  it("body 시그니처 매칭은 basis=signature 로 fan-out 경로보다 우선", () => {
+    const { classified } = triageInbound([
+      { number: 1, body: "DEPLOYMENT_DISABLED " + fpBody("health-alert-failure") },
+      { number: 2, body: fpBody("runtime-error-alert-failure") },
+      { number: 3, body: fpBody("deploy-drift-alert-failure") },
+      { number: 4, body: fpBody("heartbeat-stale-failure") },
+    ]);
+    expect(classified.find((c) => c.number === 1)?.basis).toBe("signature");
+  });
+
+  it("FANOUT_FINGERPRINTS — moneyball 4 alert + backfill 5종", () => {
+    expect(FANOUT_FINGERPRINTS.size).toBe(5);
   });
 });

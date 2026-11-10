@@ -31,6 +31,34 @@ export const MONITORING_PATTERNS = [
   },
 ];
 
+// inbound issue body 는 에러 원문 없이 fingerprint 메타만 담김 (cycle 1611 dogfood:
+// 실전 inbound 14건 전부 시그니처 분류 miss). fingerprint 기반 2차 분류 경로.
+//
+// fan-out 휴리스틱 (solution doc 룰 코드화): 아래 fingerprint 들이 한 batch 에
+// 3종+ 동시 존재하면 개별 코드 버그가 아니라 플랫폼 레벨(배포/결제) 장애.
+export const FANOUT_FINGERPRINTS = new Set([
+  "health-alert-failure",
+  "runtime-error-alert-failure",
+  "deploy-drift-alert-failure",
+  "heartbeat-stale-failure",
+  "mlb-schedule-status-backfill-failure", // prod API 의존 — 402 시 동반 실패 (journal 094)
+]);
+
+const FANOUT_PATTERN = MONITORING_PATTERNS.find(
+  (p) => p.id === "vercel-402-deployment-disabled",
+);
+
+/**
+ * inbound issue body 에서 `**Fingerprint:** \`xxx\`` 메타 추출.
+ *
+ * @param {string} text
+ * @returns {string|null}
+ */
+export function extractFingerprint(text) {
+  const m = /\*\*Fingerprint:\*\*\s*`([\w-]+)`/.exec(text ?? "");
+  return m ? m[1] : null;
+}
+
 /**
  * inbound incident/raw 본문을 알려진 monitoring 패턴으로 분류.
  *
@@ -51,16 +79,41 @@ export function classifyMonitoringSignature(text) {
 /**
  * 여러 inbound 본문을 한 번에 분류 — triage 사이클용 요약.
  *
+ * 1차: body 에러 시그니처 (classifyMonitoringSignature).
+ * 2차: fingerprint fan-out 휴리스틱 — batch 안에 FANOUT_FINGERPRINTS 가
+ * 3종+ 동시 존재 (또는 opts.live402 로 실시간 402 확인됨) 시 해당 fingerprint
+ * 건들을 vercel-402 family 로 분류. basis 필드로 분류 근거 구분.
+ *
  * @param {Array<{number?: number, body: string}>} items
- * @returns {{classified: Array<{number?: number, id: string, solution: string, action: string}>, unknown: Array<{number?: number}>}}
+ * @param {{live402?: boolean}} [opts] - live402: 세션이 curl 로 402 직접 확인한 경우
+ * @returns {{classified: Array<{number?: number, id: string, solution: string, action: string, basis: string}>, unknown: Array<{number?: number}>}}
  */
-export function triageInbound(items) {
+export function triageInbound(items, opts = {}) {
   const classified = [];
-  const unknown = [];
+  const pending = [];
   for (const item of items ?? []) {
     const match = classifyMonitoringSignature(item.body);
-    if (match) classified.push({ number: item.number, ...match });
-    else unknown.push({ number: item.number });
+    if (match) classified.push({ number: item.number, ...match, basis: "signature" });
+    else pending.push(item);
+  }
+
+  const unknown = [];
+  const distinctFanout = new Set(
+    pending
+      .map((item) => extractFingerprint(item.body))
+      .filter((fp) => fp && FANOUT_FINGERPRINTS.has(fp)),
+  );
+  const fanoutConfirmed =
+    opts.live402 === true || distinctFanout.size >= 3;
+
+  for (const item of pending) {
+    const fp = extractFingerprint(item.body);
+    if (fanoutConfirmed && fp && FANOUT_FINGERPRINTS.has(fp) && FANOUT_PATTERN) {
+      const { id, solution, action } = FANOUT_PATTERN;
+      classified.push({ number: item.number, id, solution, action, basis: "fingerprint-fanout" });
+    } else {
+      unknown.push({ number: item.number });
+    }
   }
   return { classified, unknown };
 }
