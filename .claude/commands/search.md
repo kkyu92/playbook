@@ -12,7 +12,7 @@
 
 ## 동작
 
-실제로는 Bash 로 `pnpm search "<query>" <topK> --inject` 실행.
+실제로는 Bash 로 `pnpm run search "<query>" <topK> --inject` 실행 (pnpm 12+ 는 built-in `pnpm search` 커맨드가 스크립트를 shadow 하므로 `run` 필수).
 
 ### 쿼리 라우터 (자동 판단)
 

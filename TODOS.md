@@ -1,5 +1,12 @@
 # TODOS
 
+## [P1] pnpm 12 정식 마이그레이션 — overrides/onlyBuiltDependencies 를 pnpm-workspace.yaml 로 이전 + CI pnpm 10→12 bump + lockfile 재생성 (cycle 1612 진단, 2026-11-12)
+
+**상태**: 🟡 OPEN — 임시 unblock 완료, 정식 이전은 R6 해소 후.
+**What**: 로컬 pnpm 이 12.18.0 으로 올라가며 (1) `package.json` "pnpm" field 무시 → `ERR_PNPM_VERIFY_DEPS_BEFORE_RUN` 으로 모든 `pnpm <script>` 차단, (2) built-in `pnpm search` 커맨드가 repo `search` 스크립트 shadow → JIT 검색 계약 깨짐.
+**임시 조치 (cycle 1612)**: `pnpm-workspace.yaml` 에 `verifyDepsBeforeRun: false` 만 박제 (lockfile 무변경 — CI pnpm 10 `--frozen-lockfile` 보호). JIT 검색은 `pnpm run search` 로 호출.
+**정식 이전 (R6 해소 후)**: overrides + onlyBuiltDependencies 를 pnpm-workspace.yaml 로 이동 → `ci.yml` 등 workflow pnpm `version: 10` → 12 bump → `pnpm install` 로 lockfile 재생성 → package.json "pnpm" field 제거. R6 diverged 상태에서 lockfile churn 은 충돌 표면만 키우므로 보류.
+
 ## [P0] 🔴 batch push 지연으로 로컬 fix 가 origin 기준 자동화에 미반영 — daily-ingest CI 매일 재발 (cycle 1609 fix-incident 진단, 2026-11-09)
 
 **상태**: 🔴 OPEN — 사용자 batch push 필요 (hub 자율 push 금지, Push 정책 R6 영역).

@@ -1,0 +1,8 @@
+# pnpm 12 (local machine) ignores the "pnpm" field in package.json and refuses
+# to run scripts when node_modules looks out of sync with its (overrides-less)
+# view of the lockfile. CI still pins pnpm 10 (ci.yml), which reads the
+# package.json "pnpm" field and lockfileVersion 9.0 — so install-time settings
+# (overrides / onlyBuiltDependencies) stay in package.json until CI migrates.
+# This file only disables the pre-run dependency check so local scripts
+# (lint, search, build helpers) run without rewriting the lockfile.
+verifyDepsBeforeRun: false
