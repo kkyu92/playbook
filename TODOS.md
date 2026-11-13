@@ -31,6 +31,7 @@
 **업데이트 (cycle 1604, 2026-11-04)**: `curl /api/version` 재확인 → 여전히 402 DEPLOYMENT_DISABLED, **8일+ 미해소**. inbound+incident 11건 재누적 → 전부 close 처리(#5481/#5482/#5483/#5484 incident 4종 + #5474 raw + #5425~5428 동일 4종 재재발분). 별도로 CI 플레이크 중복 3건(#5441/#5442/#5453, combo-check-data flake — moneyball fix 8906d3b3 기해소)도 close. 패턴 완전 고착화 — 사용자 billing 조치 전까지 매 사이클 자연 재누적 예상.
 **업데이트 (cycle 1608, 2026-11-08)**: 여전히 미해소, **12일+ 미해소**. inbound+incident+raw 14건 재누적(3~4일간) → 전부 close 처리(incident #5512/#5513/#5514/#5515/#5590/#5591/#5592/#5633/#5636/#5637/#5638/#5640 + raw mlb-schedule-status-backfill #5586/#5641). 재발 주기 2~3일 간격 그대로 고착. `docs/solutions/monitoring/` 카테고리 3건 누적 — `_compiled-truth.md` 승격 검토 다음 curate 사이클로 carry-over.
 **업데이트 (cycle 1611, 2026-11-11)**: 여전히 미해소, **15일+ 미해소**. inbound 14건 재누적(11/08~11/10) → 전부 close(#5645~5648/#5689/#5694~5696/#5715/#5731/#5732/#5736/#5747/#5748). monitoring-check.mjs 에 fingerprint fan-out 분류 경로 추가 — 다음 triage 부터 `triageInbound(items, {live402})` 로 14/14 자동 분류.
+**업데이트 (cycle 1614, 2026-11-14)**: 여전히 미해소, **18일+ 미해소**. inbound 14건 재누적(11/11~11/13) → 전부 close(#5750~5753/#5794/#5798~5803/#5809~5812). fan-out 분류 경로 첫 full dogfood — `triageInbound({live402:true})` 14/14 자동 분류 성공 (수동 0건). 재발 주기 2~3일 고착 그대로 — 사용자 billing 조치 전까지 계속 재누적 예상.
 
 ## [DONE 2026-10-21 cycle 1591] moneyballscore `/api/health` 지속 장애 — RESOLVED
 
