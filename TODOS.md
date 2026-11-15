@@ -33,6 +33,8 @@
 **업데이트 (cycle 1611, 2026-11-11)**: 여전히 미해소, **15일+ 미해소**. inbound 14건 재누적(11/08~11/10) → 전부 close(#5645~5648/#5689/#5694~5696/#5715/#5731/#5732/#5736/#5747/#5748). monitoring-check.mjs 에 fingerprint fan-out 분류 경로 추가 — 다음 triage 부터 `triageInbound(items, {live402})` 로 14/14 자동 분류.
 **업데이트 (cycle 1614, 2026-11-14)**: 여전히 미해소, **18일+ 미해소**. inbound 14건 재누적(11/11~11/13) → 전부 close(#5750~5753/#5794/#5798~5803/#5809~5812). fan-out 분류 경로 첫 full dogfood — `triageInbound({live402:true})` 14/14 자동 분류 성공 (수동 0건). 재발 주기 2~3일 고착 그대로 — 사용자 billing 조치 전까지 계속 재누적 예상.
 
+**업데이트 (cycle 1615, 2026-11-16)**: 여전히 미해소, **20일+ 미해소**. inbound 5건 재누적(11/15) → 전부 close(#5827/#5828/#5829/#5830 incident 4종 + #5834 backfill raw). `triageInbound({live402:true})` 5/5 자동 분류. 사용자 Vercel billing 조치 전까지 매 2~3일 재누적 지속.
+
 ## [DONE 2026-10-21 cycle 1591] moneyballscore `/api/health` 지속 장애 — RESOLVED
 
 **상태**: ✅ DONE — cycle 1591 실측 재확인: `/api/health` = `{"status":"healthy","overall":"ok"}`, supabase/pipeline/kbo_api/deploy_alias 4개 체크 전부 ok (2026-10-20T23:23:59Z). 2026-10-14 07:47 KST 부터 시작된 장애 (최대 ~7일 지속) 자연 해소 확인.
