@@ -40,6 +40,7 @@ DEPLOYMENT_DISABLED
 - cycle 1611 (2026-11-11, 15일+ 지속): 3일간 재누적 14건 close — incident 4종×3일(#5645~5648, #5694~5696, #5715, #5732, #5736, #5747, #5748) + backfill raw 2건(#5689/#5731). **분류 자동화 진전**: inbound body 에 에러 원문 부재로 시그니처 분류 실전 hit 0% 확인 → `monitoring-check.mjs` 에 fingerprint fan-out 경로 추가 (5종 fingerprint 3종+ 동시 = 플랫폼 레벨, `live402` 확인 옵션). 14/14 자동 분류 성공.
 - cycle 1614 (2026-11-14, 18일+ 지속): 3일간 재누적 14건 close — incident 4종×3일(#5750~5753, #5798~5802, #5809~5812) + backfill raw 2건(#5794/#5803). **fan-out 분류 경로 첫 full dogfood 성공**: `triageInbound(items, {live402: true})` 로 14/14 자동 분류 (basis 전건 `fingerprint-fanout`), 수동 분류 0건. cycle 1611 의 시그니처 hit 0% gap 이 fan-out 경로로 완전 해소 확인.
 - cycle 1615 (2026-11-16, 20일+ 지속): 2일간 재누적 5건 close — incident 4종(#5827/#5828/#5829/#5830) + backfill raw 1건(#5834). `triageInbound({live402: true})` 5/5 자동 분류 (basis 전건 `fingerprint-fanout`, unknown 0). 실측: `/` · `/api/health` · `/api/version` 전부 402 DEPLOYMENT_DISABLED. 재발 주기 2~3일 고착 그대로 — 사용자 billing 조치 전까지 계속 재누적.
+- cycle 1616 (2026-11-17, 21일+ 지속): 1일간 재누적 5건 close — incident 4종(#5837/#5838/#5839/#5840) + backfill raw 1건(#5847). `triageInbound({live402: true})` 5/5 자동 분류 (basis 전건 `fingerprint-fanout`, unknown 0) — fan-out 경로 3번째 full dogfood. 실측: `/` · `/api/health` · `/api/version` 전부 402. 체크리스트 "`_compiled-truth.md` 승격 검토" 항목 — cycle 1610 에 `monitoring/_compiled-truth.md` 패턴 #3 으로 이미 반영 확인, 완료 처리.
 - TODOS.md P0 승격 + 2차 갱신 (범위: moneyball 단독 → Vercel 계정 전체로 확대 기재) — 사용자가 **계정 레벨** Vercel 대시보드 billing 확인 필요
 - moneyballscore 자체 develop-cycle (자율 운영 중으로 확인됨)이 이미 알고 있을 가능성 있으나, **결제는 moneyballscore 세션도 자율 해결 불가 영역** — 사용자 개입 필수
 
@@ -52,7 +53,7 @@ DEPLOYMENT_DISABLED
 
 - [ ] 사용자가 Vercel billing 대시보드 확인 후 해소 — hub 는 다음 사이클 `/api/version` 재확인으로 해소 여부만 검증 가능
 - [ ] 해소 확인되면 본 문서에 해소 일시 + 원인(한도초과 vs 결제실패) 추가
-- [ ] 3번째 이상 재발 시 (플랫폼 레벨 배포 차단 유형) `_compiled-truth.md` 승격 검토
+- [x] 3번째 이상 재발 시 (플랫폼 레벨 배포 차단 유형) `_compiled-truth.md` 승격 검토 — ✅ `monitoring/_compiled-truth.md` 패턴 #3 반영 완료 (cycle 1610 작성, cycle 1616 확인)
 
 ## 관련
 
