@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1206,
+  "totalInvocations": 1207,
   "skipped": 29,
-  "searched": 1177,
-  "hit": 572,
+  "searched": 1178,
+  "hit": 573,
   "noMatch": 605,
-  "lastUpdated": "2026-11-16T23:22:35.772Z",
+  "lastUpdated": "2026-11-17T23:23:34.096Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -138,7 +138,7 @@
     "context-engineering/agentic-worker-incident-triage-transient-vs-structural-ci-failure-classification": 3,
     "solutions/ci-github-actions/2026-05-21-worker-unconditional-inject-test-mismatch": 11,
     "context-engineering/agentic-post-feature-drift-sweep-gap1-cadence": 4,
-    "infrastructure/agentic-cron-zero-output-silent-success-detection": 2,
+    "infrastructure/agentic-cron-zero-output-silent-success-detection": 3,
     "retros/2026-05-12-cycles-323-326": 6,
     "harness-engineering/agentic-explore-idea-topic-discovery-friction-coverage-signal": 3,
     "project-ops/agile-sprint-planning-execution-ai-projects": 1,
@@ -216,7 +216,7 @@
     "context-engineering/agentic-closed-loop-self-repair-workflow-bug-discovery-fix": 4,
     "infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern": 7,
     "infrastructure/vercel-deploy-rate-limit-auto-merge-blocked": 5,
-    "infrastructure/github-actions-monitoring-smoke-alert-isolation": 3,
+    "infrastructure/github-actions-monitoring-smoke-alert-isolation": 4,
     "journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958": 2,
     "journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig": 1,
     "context-engineering/agentic-wiki-connection-graph-health-metrics": 5,
@@ -1337,5 +1337,5 @@
     "pnpm regression": 1,
     "health-alert heartbeat-stale production incident": 1
   },
-  "totalQueries": 1250
+  "totalQueries": 1251
 }

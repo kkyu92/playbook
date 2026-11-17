@@ -4,8 +4,8 @@
 
 - **재발 횟수**: 3개 패턴, 합계 3건 (개별 fan-out inbound 는 60건+ — 패턴당 중복 다수)
 - **현재 최선 해결책**: 에러 시그니처 문자열로 즉시 분류 → 기존 solution 참조 close (아래 분류표)
-- **코드 게이트 승격**: 🚧 진행 중 — `scripts/lib/monitoring-check.mjs` warning-only detector (2026-11-10, cycle 1610 신규)
-- **마지막 발생**: 2026-11-16 (402 DEPLOYMENT_DISABLED family, 진행 중 — 21일+)
+- **코드 게이트 승격**: ✅ 완료 — `scripts/lib/monitoring-check.mjs` warning-only detector (2026-11-10 cycle 1610 ship, tests 13건 green). dogfood 3회 full 성공: cycle 1614 (14/14), 1615 (5/5), 1616 (5/5) — 합계 24/24 자동 분류, 수동 0건. auto-fix 전환은 billing(R6) 해소 후 비-402 분포 재확인 시 검토
+- **마지막 발생**: 2026-11-17 (402 DEPLOYMENT_DISABLED family, 진행 중 — 22일+, inbound 4건 재누적)
 
 ### 주요 교훈 요약
 
