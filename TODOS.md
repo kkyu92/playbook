@@ -37,6 +37,8 @@
 
 **업데이트 (cycle 1616, 2026-11-17)**: 여전히 미해소, **21일+ 미해소**. inbound 5건 재누적(11/16) → 전부 close(#5837/#5838/#5839/#5840 incident 4종 + #5847 backfill raw). `triageInbound({live402:true})` 5/5 자동 분류 — fan-out 경로 3번째 full dogfood. solution 체크리스트 `_compiled-truth.md` 승격 항목 완료 처리 (cycle 1610 패턴 #3 기반영 확인).
 
+**업데이트 (cycle 1618, 2026-11-19)**: 여전히 미해소, **23일+ 미해소**. inbound 9건 재누적(11/17~11/18) → 전부 close(#5848~5851/#5861/#5862/#5870/#5871 incident 8건 + #5857 backfill raw). `triageInbound({live402:true})` 9/9 자동 분류 — fan-out 경로 4번째 full dogfood. 사용자 Vercel billing 조치 전까지 매 2~3일 재누적 지속.
+
 ## [DONE 2026-10-21 cycle 1591] moneyballscore `/api/health` 지속 장애 — RESOLVED
 
 **상태**: ✅ DONE — cycle 1591 실측 재확인: `/api/health` = `{"status":"healthy","overall":"ok"}`, supabase/pipeline/kbo_api/deploy_alias 4개 체크 전부 ok (2026-10-20T23:23:59Z). 2026-10-14 07:47 KST 부터 시작된 장애 (최대 ~7일 지속) 자연 해소 확인.
