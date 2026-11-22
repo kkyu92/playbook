@@ -39,6 +39,8 @@
 
 **업데이트 (cycle 1618, 2026-11-19)**: 여전히 미해소, **23일+ 미해소**. inbound 9건 재누적(11/17~11/18) → 전부 close(#5848~5851/#5861/#5862/#5870/#5871 incident 8건 + #5857 backfill raw). `triageInbound({live402:true})` 9/9 자동 분류 — fan-out 경로 4번째 full dogfood. 사용자 Vercel billing 조치 전까지 매 2~3일 재누적 지속.
 
+**업데이트 (cycle 1619, 2026-11-23)**: 여전히 미해소, **27일+ 미해소** (`curl /api/version` → 402 재확인). 사이클 공백 5일간 inbound 19건 재누적(11/19~11/22) → 전부 close(incident 4종×4일 #5874~5877/#5891~5894/#5903/#5904/#5906/#5907/#5917/#5921~5923 + backfill raw #5884/#5905/#5918). `triageInbound()` 19/19 자동 분류 — fan-out 경로 5번째 full dogfood (누적 52/52 수동 0건). 별도: claude-cli-token-dead 2건(#5883/#5902)은 #4725 선례로 close (Auto-publish 11/19~11/22 4회 연속 success 확인).
+
 ## [DONE 2026-10-21 cycle 1591] moneyballscore `/api/health` 지속 장애 — RESOLVED
 
 **상태**: ✅ DONE — cycle 1591 실측 재확인: `/api/health` = `{"status":"healthy","overall":"ok"}`, supabase/pipeline/kbo_api/deploy_alias 4개 체크 전부 ok (2026-10-20T23:23:59Z). 2026-10-14 07:47 KST 부터 시작된 장애 (최대 ~7일 지속) 자연 해소 확인.
