@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1209,
+  "totalInvocations": 1210,
   "skipped": 29,
-  "searched": 1180,
-  "hit": 575,
+  "searched": 1181,
+  "hit": 576,
   "noMatch": 605,
-  "lastUpdated": "2026-11-22T23:22:49.592Z",
+  "lastUpdated": "2026-11-23T23:23:11.106Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -352,7 +352,7 @@
     "retros/2026-05-20-cycle-905": 1,
     "harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration": 1,
     "project-ops/ai-code-accountability-platform-regulation-guardrails": 1,
-    "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 3,
+    "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 4,
     "solutions/monitoring/2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase": 3,
     "solutions/monitoring/_compiled-truth": 2
   },
@@ -1338,5 +1338,5 @@
     "pnpm regression": 1,
     "health-alert heartbeat-stale production incident": 1
   },
-  "totalQueries": 1253
+  "totalQueries": 1254
 }
