@@ -4,8 +4,8 @@
 
 - **재발 횟수**: 3개 패턴, 합계 3건 (개별 fan-out inbound 는 80건+ — 패턴당 중복 다수)
 - **현재 최선 해결책**: 에러 시그니처 문자열로 즉시 분류 → 기존 solution 참조 close (아래 분류표)
-- **코드 게이트 승격**: ✅ 완료 — `scripts/lib/monitoring-check.mjs` warning-only detector (2026-11-10 cycle 1610 ship, tests 13건 green). dogfood 5회 full 성공: cycle 1614 (14/14), 1615 (5/5), 1616 (5/5), 1618 (9/9), 1619 (19/19) — 합계 52/52 자동 분류, 수동 0건. auto-fix 전환은 billing(R6) 해소 후 비-402 분포 재확인 시 검토
-- **마지막 발생**: 2026-11-22 (402 DEPLOYMENT_DISABLED family, 진행 중 — 27일+, cycle 1619 에 19건 close)
+- **코드 게이트 승격**: ✅ 완료 — `scripts/lib/monitoring-check.mjs` warning-only detector (2026-11-10 cycle 1610 ship, tests 13건 green). dogfood 6회 full 성공: cycle 1614 (14/14), 1615 (5/5), 1616 (5/5), 1618 (9/9), 1619 (19/19), 1620 (5/5) — 합계 57/57 자동 분류, 수동 0건. auto-fix 전환은 billing(R6) 해소 후 비-402 분포 재확인 시 검토
+- **마지막 발생**: 2026-11-23 (402 DEPLOYMENT_DISABLED family, 진행 중 — 28일+, cycle 1620 에 5건 close)
 
 ### 주요 교훈 요약
 
@@ -13,7 +13,7 @@
 |---|------|-----------|-------|
 | 1 | Supabase/Cloudflare 게이트웨이 502/522 → `select failed: <!DOCTYPE html>` Sentry noise | 외부 인프라 blip — HTML 본문 + `SentryUptimeBot` 조합이면 조사 없이 solution 참조 close | 4건 (2026-05-29×2, 07-21, 07-23) |
 | 2 | `/api/health` `TypeError: fetch failed` — health 전용 2개 쿼리만 15h+ 지속 실패 | 미해결 (moneyball 코드 영역). 단일 쿼리 경로 vs 광역 blip 구분이 핵심 | 2건째 sub-pattern (2026-10-14) |
-| 3 | Vercel 계정 402 `DEPLOYMENT_DISABLED` — 결제 차단, moneyball+허브 동시 영향 | R6 사용자 결제 영역 — hub 는 중복 inbound close 만. 27일+ 지속 중 (fan-out 분류기 자동화 완료) | 80건+ fan-out (2026-10-27~, 2~3일 주기 고착) |
+| 3 | Vercel 계정 402 `DEPLOYMENT_DISABLED` — 결제 차단, moneyball+허브 동시 영향 | R6 사용자 결제 영역 — hub 는 중복 inbound close 만. 28일+ 지속 중 (fan-out 분류기 자동화 완료) | 85건+ fan-out (2026-10-27~, 2~3일 주기 고착) |
 
 ### 에러 시그니처 즉시 분류표 (fast-triage)
 
