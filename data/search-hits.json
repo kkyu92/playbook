@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1210,
+  "totalInvocations": 1211,
   "skipped": 29,
-  "searched": 1181,
-  "hit": 576,
+  "searched": 1182,
+  "hit": 577,
   "noMatch": 605,
-  "lastUpdated": "2026-11-23T23:23:11.106Z",
+  "lastUpdated": "2026-11-24T23:22:23.039Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -354,7 +354,9 @@
     "project-ops/ai-code-accountability-platform-regulation-guardrails": 1,
     "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 4,
     "solutions/monitoring/2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase": 3,
-    "solutions/monitoring/_compiled-truth": 2
+    "solutions/monitoring/_compiled-truth": 2,
+    "journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy": 1,
+    "journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final": 1
   },
   "noMatchQueries": [
     {
@@ -1338,5 +1340,5 @@
     "pnpm regression": 1,
     "health-alert heartbeat-stale production incident": 1
   },
-  "totalQueries": 1254
+  "totalQueries": 1255
 }
