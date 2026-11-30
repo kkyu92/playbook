@@ -1,0 +1,209 @@
+---
+title: "복잡한 다단계 작업 자동화: 에이전트 스택 디자인 패턴"
+category: agents
+date: "2026-11-30"
+tags:
+  - Agent Orchestration
+  - Multi-stage Tasks
+  - Agent Architecture
+  - Design Patterns
+  - LLM Agents
+  - Task Automation
+  - agents
+confidence: 1
+connections: [agents/multi-agent-collaboration-complex-problem-solving, agents/llm-agent-multi-stage-task-orchestration-patterns, agents/autonomous-agent-multi-stage-decision-making-patterns, agents/multi-agent-task-orchestration-delegation-patterns, agents/llm-agent-complex-task-planning-orchestration, harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications, agents/ai-agent-persistent-memory-automated-context-management]
+status: draft
+description: 복잡한 비즈니스 로직과 다단계 작업을 효율적으로 처리하기 위한 Agent 스택 아키텍처 디자인 패턴과 실전 가이드를 제공합니다.
+type: entry
+source: gap-pull
+---
+
+복잡한 비즈니스 로직을 처리하는 AI Agent 시스템을 개발할 때, 단일 Agent로는 한계가 명확합니다. 다단계로 이루어진 작업을 효과적으로 수행하고, 각 단계의 성공과 실패를 관리하며, 최종 목표 달성을 위한 일관된 흐름을 유지하는 것은 Agent 스택 디자인의 핵심 과제입니다. 본 엔트리에서는 이러한 복잡한 시나리오를 위한 Agent 스택 디자인 패턴을 소개하고, 실제 시스템 구축에 필요한 아키텍처 가이드를 제시합니다.
+
+## Agent 스택 디자인의 필요성
+전통적인 소프트웨어 개발과 달리, LLM 기반 Agent는 예측 불가능성과 비결정성이라는 고유한 특성을 가집니다. 특히 복잡한 비즈니스 로직은 여러 하위 작업으로 분해되고, 각 하위 작업은 특정 도구(Tool) 사용, 외부 시스템과의 연동, 혹은 다른 Agent와의 협업을 요구할 수 있습니다. 이러한 다단계 작업을 효과적으로 처리하기 위해서는 다음과 같은 문제들을 해결해야 합니다:
+
+*   **상태 관리 (State Management)**: 작업 진행 상황, 중간 결과, 에이전트의 현재 목표 등을 지속적으로 추적하고 관리해야 합니다.
+*   **오류 처리 및 복구 (Error Handling & Recovery)**: 특정 단계에서 발생한 오류를 감지하고, 적절히 처리하며, 필요한 경우 이전 상태로 롤백하거나 다른 전략을 시도해야 합니다.
+*   **동적 태스크 분해 (Dynamic Task Decomposition)**: 초기 목표를 달성하기 위해 실시간으로 하위 태스크를 생성하고 우선순위를 조정할 수 있어야 합니다.
+*   **컨텍스트 일관성 유지 (Context Consistency)**: 각 단계에서 생성된 정보가 다음 단계로 정확하고 효율적으로 전달되어 전체 작업의 일관성을 유지해야 합니다.
+
+이러한 요구사항을 충족하기 위해, 단일 Agent가 모든 것을 처리하는 대신, 여러 Agent가 특정 역할을 맡아 협력하는 스택 구조를 설계하는 것이 필수적입니다. 2026년 현재, 이러한 Agent 시스템은 단순히 자동화를 넘어 비즈니스 프로세스 전체의 혁신을 이끌고 있습니다.
+
+## 핵심 Agent 스택 디자인 패턴
+
+### 1. Orchestrator-Worker Pattern (오케스트레이터-워커 패턴)
+가장 보편적이고 효과적인 패턴 중 하나입니다. 중앙의 `TaskOrchestrator` Agent가 전체 작업의 흐름을 관리하고, 세부적인 하위 작업을 전문 `Worker Agent`들에게 위임(Delegate)합니다. Worker Agent는 특정 도메인 지식이나 도구 사용 능력을 가지고 태스크를 수행하며, 결과를 Orchestrator에게 반환합니다. Orchestrator는 이 결과들을 종합하여 다음 단계를 결정하거나 최종 결과물을 만듭니다.
+
+*   **Orchestrator**: 목표 정의, 태스크 분해, Worker 할당, 진행 상황 모니터링, 결과 통합, 오류 복구 전략 수립.
+*   **Worker Agents**: 특정 태스크(예: 코드 생성, 데이터 분석, 외부 API 호출, 문서 요약) 실행, 도구 사용, 부분 결과 반환.
+
+이 패턴은 역할 분담이 명확하여 시스템의 모듈성과 확장성을 높입니다.
+
+### 2. Hierarchical Agent Systems (계층적 에이전트 시스템)
+Orchestrator-Worker 패턴의 확장 형태로, Agent들이 여러 계층으로 구성됩니다. 상위 계층의 Agent는 광범위한 목표를 관리하고, 이를 하위 계층 Agent들의 중간 목표로 분해하여 전달합니다. 하위 계층 Agent는 더 구체적인 작업을 수행하거나, 또 다른 하위 Agent에게 위임할 수 있습니다. 이는 특히 매우 복잡하고 추상적인 목표를 다룰 때 유용하며, 각 계층에서 추상화 수준이 다른 의사결정을 가능하게 합니다.
+
+### 3. State Machine-Driven Agents (상태 머신 기반 에이전트)
+미리 정의된 상태와 상태 전이 규칙을 따르는 Agent 시스템입니다. 복잡한 비즈니스 로직이 명확한 단계별 흐름을 가질 때 효과적입니다. 각 상태는 특정 Agent나 Agent 그룹이 담당하며, 태스크가 완료되거나 특정 조건이 충족되면 다음 상태로 전이됩니다. 이는 시스템의 예측 가능성을 높이고, 디버깅 및 오류 처리를 용이하게 합니다.
+
+## Orchestrator-Worker 패턴 구현 예시 (Python)
+
+다음은 간단한 `TaskOrchestrator`와 `WorkerAgent`의 구조를 보여주는 Python 예시입니다. 실제 시스템에서는 메시지 큐, 공유 메모리, LLM 호출 로직 등이 추가됩니다.
+
+```python
+import time
+from typing import Dict, Any, List
+
+class WorkerAgent:
+    def __init__(self, name: str, skills: List[str]):
+        self.name = name
+        self.skills = skills
+
+    def execute_task(self, task: str, context: Dict[str, Any]) -> Dict[str, Any]:
+        print(f"[{self.name}] Executing task: '{task}' with context: {context}")
+        time.sleep(1) # Simulate work
+        result = {"status": "completed", "output": f"Result from {self.name} for '{task}'"}
+        if "error_simulate" in context and context["error_simulate"] == self.name:
+            result["status"] = "failed"
+            result["error"] = f"Simulated error in {self.name}"
+            print(f"[{self.name}] Task failed.")
+        else:
+            print(f"[{self.name}] Task completed.")
+        return result
+
+class TaskOrchestrator:
+    def __init__(self):
+        self.workers: Dict[str, WorkerAgent] = {}
+        self.global_context: Dict[str, Any] = {}
+        self.task_queue: List[Dict[str, Any]] = []
+
+    def register_worker(self, worker: WorkerAgent):
+        self.workers[worker.name] = worker
+        print(f"Orchestrator: Worker '{worker.name}' registered with skills: {worker.skills}")
+
+    def add_task(self, task_description: str, assigned_worker: str, context: Dict[str, Any] = None):
+        if assigned_worker not in self.workers:
+            raise ValueError(f"Worker '{assigned_worker}' not found.")
+        self.task_queue.append({"description": task_description, "worker": assigned_worker, "context": context or {}})
+        print(f"Orchestrator: Task '{task_description}' added for '{assigned_worker}'.")
+
+    def run_workflow(self):
+        print("Orchestrator: Starting workflow...")
+        while self.task_queue:
+            current_task = self.task_queue.pop(0)
+            worker_name = current_task["worker"]
+            worker = self.workers[worker_name]
+
+            # Update worker context with global context if needed
+            task_context = {**self.global_context, **current_task["context"]}
+
+            task_result = worker.execute_task(current_task["description"], task_context)
+
+            if task_result["status"] == "completed":
+                self.global_context[f"{worker_name}_{current_task['description'].replace(' ', '_')}_output"] = task_result["output"]
+                print(f"Orchestrator: Task '{current_task['description']}' completed by {worker_name}.")
+            elif task_result["status"] == "failed":
+                print(f"Orchestrator: Task '{current_task['description']}' FAILED by {worker_name}. Handling error...")
+                # Implement robust error handling (retry, escalate, alternative path)
+                self.global_context["last_error"] = task_result["error"]
+                # For simplicity, we just stop here or re-add to queue for retry
+                print("Orchestrator: Workflow aborted due to error.")
+                return False
+        print("Orchestrator: Workflow completed.")
+        return True
+
+# Example Usage
+orchestrator = TaskOrchestrator()
+worker1 = WorkerAgent("DataProcessor", ["analyze_data", "clean_data"])
+worker2 = WorkerAgent("CodeGenerator", ["generate_python", "refactor_code"])
+
+orchestrator.register_worker(worker1)
+orchestrator.register_worker(worker2)
+
+orchestrator.add_task("Clean input dataset", "DataProcessor", {"data_source": "raw_log.csv"})
+orchestrator.add_task("Generate Python script", "CodeGenerator", {"schema": "user_data"})
+
+# Simulate an error in DataProcessor
+# orchestrator.add_task("Process final report", "DataProcessor", {"error_simulate": "DataProcessor"})
+
+orchestrator.run_workflow()
+
+print("Final Global Context:", orchestrator.global_context)
+```
+
+## Agent 스택 흐름 다이어그램
+
+아래 Mermaid 다이어그램은 Orchestrator-Worker 패턴의 일반적인 작업 흐름을 시각화합니다.
+
+```mermaid
+graph TD
+    A[사용자 요청/Goal] --> B(TaskOrchestrator);
+    B --> C{태스크 분해/계획};
+    C -- 서브태스크 1 --> D1[Worker Agent A];
+    C -- 서브태스크 2 --> D2[Worker Agent B];
+    C -- 서브태스크 N --> DN[Worker Agent N];
+
+    D1 -- 도구 A 사용 --> E1[외부 시스템/API];
+    D2 -- 도구 B 사용 --> E2[외부 시스템/API];
+
+    D1 -- 공유 컨텍스트 업데이트 --> F(공유 메모리/Knowledge Base);
+    D2 -- 공유 컨텍스트 업데이트 --> F;
+    DN -- 공유 컨텍스트 업데이트 --> F;
+
+    E1 --> D1;
+    E2 --> D2;
+
+    D1 --> B;
+    D2 --> B;
+    DN --> B;
+    F --> B;
+
+    B --> G[최종 결과 합성];
+    G --> H[사용자 응답];
+
+    subgraph "Agent Layer"
+        D1
+        D2
+        DN
+    end
+
+    subgraph "Knowledge & Tools"
+        E1
+        E2
+        F
+    end
+
+    style A fill:#f9f,stroke:#333,stroke-width:2px;
+    style B fill:#bbf,stroke:#333,stroke-width:2px;
+    style G fill:#f9f,stroke:#333,stroke-width:2px;
+    style H fill:#f9f,stroke:#333,stroke-width:2px;
+    style F fill:#add8e6,stroke:#333,stroke-width:2px;
+```
+
+## 트레이드오프
+
+Agent 스택 디자인 패턴은 복잡한 문제를 해결하지만, 각 패턴에는 고유한 장단점이 있습니다. 이를 이해하고 프로젝트의 특성에 맞게 선택해야 합니다.
+
+*   **Orchestrator-Worker 패턴**: 높은 모듈성과 재사용성
+    *   **언제 좋은가**: 역할 분담이 명확하여 Agent의 독립적인 개발 및 테스트가 용이합니다. 각 Worker는 특정 기능에 집중하므로 재사용성이 높습니다. 시스템 확장 시 Worker만 추가/교체하면 됩니다.
+    *   **언제 나쁜가**: Orchestrator가 단일 실패 지점(Single Point of Failure)이 될 수 있으며, Orchestrator의 복잡도가 증가하면 병목 현상이 발생할 수 있습니다. 각 Worker 호출마다 오버헤드가 발생하여 성능에 영향을 줄 수 있습니다.
+
+*   **Hierarchical Agent Systems**: 복잡하고 추상적인 문제 해결 능력
+    *   **언제 좋은가**: 매우 복잡하고 다층적인 목표를 효율적으로 관리할 수 있습니다. 각 계층에서 적절한 추상화 수준으로 문제를 해결하므로, 전체 시스템의 복잡도를 낮출 수 있습니다. 예를 들어, '프로젝트 관리' Agent가 '코드 개발' Agent에게 위임하고, '코드 개발' Agent는 다시 '단위 테스트 작성' Agent에게 위임하는 방식입니다.
+    *   **언제 나쁜가**: 시스템 설계 자체가 복잡해지며, 계층 간의 통신 프로토콜 및 컨텍스트 전달 메커니즘을 정교하게 설계해야 합니다. 잘못된 계층 구조는 오히려 의사결정 지연을 초래할 수 있습니다.
+
+*   **State Machine-Driven Agents**: 예측 가능성과 안정성
+    *   **언제 좋은가**: 비즈니스 프로세스가 명확하고 순차적인 흐름을 가질 때, 시스템의 동작을 예측하고 검증하기 쉽습니다. 오류 발생 시 특정 상태로 돌아가거나 정의된 복구 로직을 따르기 용이하여 안정성이 높습니다.
+    *   **언제 나쁜가**: 동적이고 유연한 태스크 분해나 새로운 상황에 대한 즉각적인 적응이 어렵습니다. 상태 전이가 미리 정의되어야 하므로, 예측 불가능한 시나리오에 대한 대응력이 떨어질 수 있습니다.
+
+## 실전 체크리스트
+
+복잡한 다단계 작업을 위한 Agent 스택을 프로젝트에 적용할 때 다음 항목들을 검토하고 구현했는지 확인해야 합니다.
+
+- [ ] **역할 및 책임 정의**: 각 Agent (Orchestrator, Worker)의 역할과 책임을 명확히 정의하고 문서화했는가?
+- [ ] **태스크 분해 및 계획 메커니즘**: 상위 목표를 하위 태스크로 자동 분해하고, 이를 Agent에 할당하는 동적인 계획 메커니즘을 구현했는가?
+- [ ] **강력한 오류 처리 및 복구 로직**: 각 단계에서 발생할 수 있는 오류 시나리오를 식별하고, 재시도, 대체 경로, 사용자 개입 등 복구 전략을 구현했는가?
+- [ ] **공유 컨텍스트/메모리 시스템**: Agent 간에 필요한 정보를 효율적으로 공유하고, 컨텍스트 일관성을 유지하기 위한 중앙 집중식 또는 분산식 메모리 시스템을 설계했는가?
+- [ ] **관측 가능성 (Observability) 구현**: 각 Agent의 동작, 태스크 진행 상황, 도구 사용, LLM 호출 등을 추적하고 모니터링할 수 있는 로깅 및 시각화 시스템을 구축했는가?
+- [ ] **보안 및 접근 제어**: Agent가 외부 시스템이나 민감한 데이터에 접근할 때, 적절한 인증, 권한 부여 및 샌드박싱(Sandboxing) 메커니즘을 적용했는가?
+- [ ] **지속적인 개선 및 학습 루프**: Agent의 성능 데이터를 수집하고 분석하여, 태스크 분해 전략, 도구 사용 방식, 오류 복구 로직 등을 개선할 수 있는 피드백 루프를 마련했는가?
