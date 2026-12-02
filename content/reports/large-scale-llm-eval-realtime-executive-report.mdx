@@ -1,0 +1,28 @@
+---
+title: 대규모 LLM 평가 자동화 — 실시간 경영진 리포트 파이프라인 구축
+category: reports
+date: "2026-12-02"
+tags:
+  - llm-evaluation
+  - executive-reporting
+  - automated-pipeline
+  - mlops
+  - data-engineering
+  - reports
+confidence: 1
+connections: [reports/ai-model-performance-cost-efficiency-reporting, reports/automated-ai-performance-reports, reports/llm-app-performance-cost-automated-reporting, reports/ai-project-kpi-dashboard-building-strategy, evaluation/llm-ops-pipeline-design-patterns-production-strategy]
+status: draft
+description: 대규모 언어 모델(LLM) 평가 결과를 실시간으로 수집하고, 경영진 의사결정을 위한 요약 리포트로 자동 생성하는 아키텍처 패턴과 실전 구축 가이드
+type: entry
+source: gap-pull
+---
+
+대규모 LLM(Large Language Model) 도입 조직에서 모델의 성능, 비용 효율성, 그리고 안전성(Safety & Guardrails) 지표는 비즈니스 성패를 좌우하는 핵심 데이터이다. 그러나 원천 평가 데이터(Raw Evaluation Data)는 복잡하고 방대하여 경영진(Executive)이 직관적으로 파악하기 어렵다. 본 문서는 대규모 LLM 평가 결과물(Evaluation Results)을 실시간으로 수집·가공하여, 경영진이 요구하는 핵심 지표(KPI) 중심의 리포트로 자동 변환 및 배포하는 아키텍처를 정의한다.
+
+## 아키텍처 개요 및 데이터 흐름
+
+LLM 평가 자동화 리포트 파이프라인은 3단계(Collector, Aggregator, Synthesizer)로 구성된다. 평가 하니스(Evaluation Harness)에서 발생한 메트릭을 실시간 스트리밍 방식으로 수집하고, 시계열 및 비용 집계 모델을 거쳐 최종 리포트 문서(Markdown/PDF) 및 대시보드 페이로드로 변환한다.
+
+```mermaid
+graph TD
+    A[
