@@ -1,0 +1,80 @@
+---
+title: 멀티 에이전트 도구 호출 충돌 방지 — 라우팅 패턴 설계 가이드
+category: agents
+date: "2026-12-03"
+tags:
+  - multi-agent
+  - tool-routing
+  - conflict-prevention
+  - orchestration
+  - llm-architecture
+  - agents
+confidence: 1
+connections: [agents/multi-agent-reliability-conflict-resolution-patterns, agents/llm-agent-dynamic-tool-selection-optimization, agents/multi-agent-task-delegation-coordination-patterns, agents/multi-agent-collaboration-coordination-patterns, agents/multi-agent-system-error-minimization-patterns]
+status: draft
+description: 멀티 에이전트 시스템에서 발생하기 쉬운 동시 도구 호출 충돌을 예방하고, 효율적인 자원 분배를 달성하기 위한 라우팅 패턴 설계 방법을 다룹니다.
+type: entry
+source: gap-pull
+---
+
+멀티 에이전트 시스템(Multi-Agent System)에서 각 에이전트가 독자적인 판단에 따라 외부 도구(External Tool)를 호출할 때, 동일한 자원에 대한 동시 접근이나 상태 불일치로 인한 도구 호출 충돌(Tool-Call Collision)이 발생합니다. 이는 시스템 전체의 일관성을 훼손하고, 런타임 에러나 불필요한 비용 낭비를 초래합니다. 따라서 에이전트 간의 의도(Intent)를 조율하고, 최적의 워커(Worker)에게 안전하게 요청을 분배하는 중앙 집중형 또는 분산형 라우팅 패턴(Routing Pattern) 설계가 필수적입니다.
+
+## 도구 호출 충돌의 원인과 영향
+
+대규모 에이전트 환경에서 작업이 분할될 때, 독립적인 에이전트들이 동일한 API 엔드포인트나 데이터베이스 테이블을 수정하려고 시도하는 경우 충돌이 발생합니다. 예를 들어, 두 개의 코딩 에이전트가 동시에 같은 파일을 리팩토링하려고 하면 파일 락(File Lock) 경합이 발생하여 한쪽 작업이 실패하게 됩니다.
+
+```mermaid
+graph TD
+    A[User Request] --> B[Central Router / Orchestrator]
+    B -->|Intent Analysis| C{Tool Registry}
+    C -->|Exclusive Lock| D[Agent Worker 1]
+    C -->|Exclusive Lock| E[Agent Worker 2]
+    D --> F[(Shared Resource / Database)]
+    E --> F
+```
+
+## 라우팅 패턴 설계 아키텍처
+
+충돌 방지를 위한 라우팅 레이어(Routing Layer)는 에이전트가 도구를 직접 호출하는 것을 차단하고, 프록시(Proxy)나 게이트웨이(Gateway)를 경유하도록 설계합니다. 이를 통해 중앙에서 도구 사용 권한을 동적으로 제어할 수 있습니다.
+
+```python
+class ToolRouter:
+    def __init__(self):
+        self.active_locks = set()
+
+    def route_request(self, agent_id: str, tool_name: str, payload: dict) -> bool:
+        resource_key = f{tool_name}:{payload.get('target_id', 'global')}
+        
+        if resource_key in self.active_locks:
+            # 충돌 감지 및 큐잉 또는 대체 라우팅 수행
+            return False
+            
+        self.active_locks.add(resource_key)
+        try:
+            self.execute_tool(tool_name, payload)
+        finally:
+            self.active_locks.remove(resource_key)
+        return True
+
+    def execute_tool(self, tool_name: str, payload: dict):
+        print(f(Executing {tool_name} with {payload}))
+```
+
+## 트레이드오프
+
+- 중앙 집중형 라우팅 (Centralized Routing)
+  - 장점: 모든 에이전트의 도구 호출 가시성이 높고 충돌 제어가 완벽함. 언제 좋고: 리소스 경합이 심한 고위험 프로덕션 환경.
+  - 단점: 라우터 자체가 단일 병목점(Single Point of Failure)이 되며 지연 시간(Latency)이 증가함. 언제 나쁜지: 초저지연이 요구되는 실시간 대화형 에이전트 시스템.
+
+- 분산형 토폴로지 락 (Distributed Topology Locking)
+  - 장점: 중앙 병목 없이 빠른 처리 가능. 언제 좋고: 확장성이 중요한 대규모 에이전트 풀.
+  - 단점: 락 동기화 오버헤드로 인해 분산 레이스 콘디션(Race Condition) 위험이 상존함. 언제 나쁜지: 정밀한 상태 일관성이 필수적인 금융/결제 도메인.
+
+## 실전 체크리스트
+
+- [ ] 모든 에이전트의 도구 호출이 전용 라우팅 게이트웨이를 통과하도록 강제되어 있는가?
+- [ ] 동시성 제어를 위한 리소스별 락(Lock) 또는 세마포어(Semaphore) 메커니즘이 구현되어 있는가?
+- [ ] 충돌 발생 시 에이전트가 자동 재시도(Retry) 대신 대기열(Queue)에 진입하도록 설계되었는가?
+- [ ] 라우터 단에서 에이전트의 도구 사용 권한(Authorization)을 검증하는 정책 필터가 존재하는가?
+- [ ] 도구 호출 실패 및 충돌 빈도를 모니터링할 수 있는 메트릭 수집 파이프라인이 연동되어 있는가?
+- [ ] 데드락(Deadlock) 상황을 감지하고 강제로 세션을 해제하는 타임아웃(Timeout) 정책이 정의되어 있는가?

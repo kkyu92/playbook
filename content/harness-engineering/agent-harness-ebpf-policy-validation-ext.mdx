@@ -1,0 +1,81 @@
+---
+title: 에이전트 하네스 보호를 위한 eBPF식 정책 검증 도입 검토 — ext 모델과 Z3 검증기를 활용한 런타임 제어
+category: harness-engineering
+date: "2026-12-03"
+tags:
+  - ebpf
+  - harness
+  - security
+  - z3
+  - policy-validation
+  - harness-engineering
+confidence: 1
+connections: [harness-engineering/ai-agent-harness-deterministic-control-enhancement, harness-engineering/claude-code-harness-auto-progression-guardrail-strengthening, evaluation/llm-agent-guardrails-access-control-hardening, evaluation/llm-formal-verification-pipeline-strengthening, infrastructure/ai-agent-tool-access-gateway-design, evaluation/ai-agent-sandbox-escape-security-hardening]
+status: draft
+description: 에이전트가 하네스 코드를 직접 수정하는 것을 방지하고 제한된 인터페이스와 Z3 검증기를 통해 실행 정책을 강제하는 eBPF식 보호 모델 도입 전략
+type: entry
+source: scout
+---
+
+에이전트 하네스(Agent Harness)가 복잡한 장기 실행(Long-running) 작업을 처리하는 과정에서, 에이전트가 스스로의 실행 환경이나 하네스 코드를 직접 수정하여 발생하는 비용 폭주 및 제어 상실(Runaway) 현상이 주요 리스크로 대두되고 있다. 이를 해결하기 위해 리눅스 커널의 eBPF(Extended Berkeley Packet Filter) 아키텍처에서 영감을 받은 **ext 모델**과 **Z3 검증기(Z3 Theorem Prover)** 기반의 런타임 정책 검증 시스템 도입 검토가 필수적이다. 에이전트가 직접 코드를 조작하는 대신, 엄격히 제한된 인터페이스를 통해 실행 정책을 작성하고, 하네스 레벨에서 검증을 통과한 정책만 적용하여 시스템의 안정성과 예측 가능성을 보장한다.
+
+## 아키텍처 개요 및 eBPF식 보호 모델
+
+eBPF식 보호 모델은 커널 공간과 유저 공간의 격리 원칙을 에이전트 하네스에 적용한 형태이다. 핵심 메커니즘인 토큰 집계(Token Aggregation), 비용 제한(Cost Limit), 그리고 컨텍스트 압축(Context Compaction) 타이밍 제어는 하네스가 직접 소유하고 관리한다. 반면, 에이전트는 하네스가 제공하는 안전한 인터페이스 내부에서 출력 보존 정책이나 추론 강도(Inference Effort) 파라미터만을 조정할 수 있다.
+
+```mermaid
+flowchart TD
+    A[Agent Runtime] -->|Request Policy Mod| B[Restricted Interface]
+    B -->|Submit Policy DSL| C[Z3 Formal Verification Engine]
+    C -->|Verify Sat / Unsat| D{Pass Validation?}
+    D -->|Yes| E[Harness Runtime State Updated]
+    D -->|No| F[Policy Rejection & Alert]
+    E --> G[Token & Cost Guard Enforced]
+```
+
+이 구조에서 에이전트는 하네스의 핵심 로직을 우회할 수 없으며, 모든 정책 변경 시도 도중 보안 경계(Security Boundary)를 거치도록 강제된다. 이를 통해 에이전트가 무한 루프에 빠지거나 임의로 토큰 예산을 소모하는 것을 원천 차단한다.
+
+## Z3 검증기를 활용한 정형 검증 (Formal Verification)
+
+에이전트가 동적으로 생성하거나 제안한 정책은 적용되기 전 Z3 정형 검증기를 통과해야 한다. Z3는 모델링된 모든 유효 입력(Valid Input) 공간에서 시스템의 기본 규칙(Base Rules)과 운영자 규칙(Operator Rules)을 수학적으로 만족하는지 검사한다.
+
+```python
+from z3 import *
+
+def verify_agent_policy(token_limit, max_cost, compaction_threshold):
+    s = Solver()
+    
+    # 정의된 기본 운영 규칙 모델링
+    s.add(token_limit > 0)
+    s.add(max_cost <= 50.0)
+    s.add(compaction_threshold >= 1000)
+    s.add(compaction_threshold <= token_limit)
+    
+    if s.check() == sat:
+        return True, s.model()
+    else:
+        return False, "Policy violates system invariants"
+```
+
+위의 파이썬 코드 예제와 같이, Z3는 정책 설정값이 시스템의 안전 마진을 벗어나는지 컴파일 타임 혹은 런타임 직전에 엄격하게 계산한다. 실제 Claude Code 기반의 실험적 감사(Audit) 환경에서 556회 이상의 연속 실행 동안 검사 대상 규칙 위반 사례가 단 한 건도 발견되지 않음으로써 이 모델의 실효성이 입증되었다.
+
+## 트레이드오프
+
+- **정형 검증에 따른 지연 시간 (Latency Overhead)**
+  - 언제 좋고: 엄격한 비용 통제와 시스템 무결성이 최우선인 프로덕션 환경에서 잠재적 취약점을 100% 차단해야 할 때.
+  - 언제 나쁜지: 초저지연(Ultra-low latency) 응답이 요구되거나 매 턴마다 수백 건의 정책 변경이 빈번히 발생하는 대화형 에이전트 세션.
+- **정책 표현력의 제약 (Expressiveness Limitation)**
+  - 언제 좋고: 에이전트의 자율성을 의도적으로 제한하여 시스템 탈취나 오동작을 방지해야 하는 엔터프라이즈 가드레일 환경.
+  - 언제 나쁜지: 에이전트가 완전히 독창적인 방식으로 스스로의 아키텍처를 진화시키거나 동적 툴 체이닝을 구성해야 하는 자율 연구 환경.
+- **하네스 복잡도 증가 (Harness Complexity)**
+  - 언제 좋고: 다중 에이전트가 협업하며 전역 토큰 예산을 공유하는 대규모 소프트웨어 팩토리 구조.
+  - 언제 나쁜지: 단일 파일 수정 수준의 단순한 스크립트 기반 에이전트 유틸리티를 구축할 때.
+
+## 실전 체크리스트
+
+- [ ] 에이전트가 직접 수정 가능한 코드 영역과 하네스 내부 소유 영역 간의 인터페이스가 완벽히 분리되어 있는가?
+- [ ] 모든 정책 변경 요청이 하네스 레벨의 Z3 검증 파이프라인을 통과하도록 강제되어 있는가?
+- [ ] 토큰 집계 및 비용 제한 메커니즘이 에이전트의 컨텍스트 윈도우 외부에서 독립적으로 동작하는가?
+- [ ] Z3 검증 실패 시 에이전트에게 명확한 피드백을 전달하고 안전한 기본 상태로 롤백하는 로직이 구현되어 있는가?
+- [ ] 장기 실행 세션 동안 발생한 정책 위반 시도 및 검증 감사(Audit) 로그가 영구 저장되는가?
+- [ ] 시스템 운영자 규칙(Operator Rules) 변경 시 정형 검증 스키마가 자동으로 동기화되는가?
