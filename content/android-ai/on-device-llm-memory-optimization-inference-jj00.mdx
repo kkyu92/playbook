@@ -1,0 +1,32 @@
+---
+title: 온디바이스 LLM 메모리 최적화 및 추론 지연 단축 전략 — Android AI 성능 가이드
+category: android-ai
+date: "2026-12-03"
+tags:
+  - Android
+  - OnDeviceLLM
+  - MemoryOptimization
+  - InferenceLatency
+  - Quantization
+  - android-ai
+confidence: 1
+connections: [android-ai/on-device-llm-memory-optimization-inference, android-ai/on-device-llm-optimization-android-strategies, android-ai/on-device-llm-quantization-android-benchmarking, android-ai/on-device-llm-quantization-gemma-4-qat-application, android-ai/on-device-llm-quantization-patterns-android]
+status: draft
+description: Android 모바일 환경에서 온디바이스 LLM 실행 시 메모리 사용량을 최소화하고 응답 지연을 단축하기 위한 실무 최적화 아키텍처 가이드
+type: entry
+source: gap-pull
+---
+
+## 온디바이스 LLM 메모리 최적화의 핵심 개념과 필요성
+
+Android 모바일 디바이스에서 대형 언어 모델(Large Language Model, LLM)을 구동할 때 가장 큰 병목은 가용 RAM 용량과 메모리 대역폭(Memory Bandwidth)이다. 서버 환경과 달리 모바일 기기는 공유 메모리(Unified Memory) 아키텍처를 사용하여 CPU, GPU, 그리고 NPU(Neural Processing Unit)가 시스템 RAM을 함께 사용한다. 따라서 모델 가중치(Weights)와 KV 캐시(Key-Value Cache)가 RAM을 과도하게 점유하면 시스템 OOM(Out of Memory) 크래시가 발생하거나 UI 스레드가 차단되어 ANR(Application Not Responding)로 이어진다.
+
+응답 지연(Time to First Token, TTFT 및 Token Generation Latency)을 줄이기 위해서는 모델 크기 압축, 메모리 할당 패턴 최적화, 그리고 하드웨어 가속기(Hardware Accelerator) 간의 오버헤드를 최소화해야 한다. 본 문서에서는 MediaPipe 및 AICore 기반의 최신 2026년 Android 온디바이스 AI 런타임 환경에서 적용 가능한 메모리 최적화 및 지연 단축 기법을 다룬다.
+
+## 메모리 최적화 및 추론 아키텍처
+
+온디바이스 LLM의 메모리 구조는 크게 가중치 영역, KV 캐시 영역, 그리고 활성화(Activation) 메모리로 나뉜다. 아래 다이어그램은 Android 런타임에서 각 컴포넌트가 메모리를 점유하고 NPU와 상호작용하는 흐름을 보여준다.
+
+```mermaid
+flowchart TD
+    subgraph Android[
