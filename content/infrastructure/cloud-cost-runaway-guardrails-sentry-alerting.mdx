@@ -1,0 +1,100 @@
+---
+title: 클라우드 비용 폭탄 방어 가드레일 — Sentry 및 텔레그램 연동 실시간 경보 시스템 구축
+category: infrastructure
+date: "2026-12-04"
+tags:
+  - cloud-cost
+  - sentry
+  - guardrails
+  - alerting
+  - infrastructure
+confidence: 1
+connections: [infrastructure/github-actions-billing-block-diagnosis-recovery, infrastructure/sentry-pii-scrubbing-beforesend, project-ops/ai-api-quota-monitoring-integrated-dashboard, harness-engineering/llm-cost-optimization-token-streaming-caching-systems, harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns]
+status: draft
+description: 클라우드 및 LLM API 사용량 급증 시 발생하는 비용 폭탄을 예방하기 위한 선제적 가드레일, Sentry 훅 연동, 그리고 실시간 알림 파이프라인 구축 전략.
+type: entry
+source: scout
+---
+
+클라우드 인프라와 LLM API를 운용하는 환경에서 자원 사용량 제어 실패는 단순한 성능 저하를 넘어 수만 달러 규모의 재정적 타격과 채권 추심 리스크로 직결된다. 지연된 비용 알림(예: 10시간 이상 늦게 울리는 빌링 경보)은 사후약방문이며, 실시간 가드레일(Guardrails)과 즉각적인 예외 전파 체계가 필수적이다. 본 문서는 Sentry 훅과 텔레그램(Telegram) 웹훅을 연동하여 임계치 초과를 실시간 차단하고 비용 폭탄을 방어하는 아키텍처를 다룬다.
+
+## 비용 폭탄 방어 아키텍처 개요
+
+클라우드 및 AI 서비스의 비용 폭탄은 주로 무한 루프 에이전트, 대규모 토큰 소비, 비정상적인 스케일 아웃(Scale-out)으로 발생한다. 이를 방어하기 위해 애플리케이션 레벨의 토큰 제한 미들웨어와 인프라 레벨의 사용량 게이트웨이를 결합해야 한다.
+
+```mermaid
+flowchart TD
+    A[Client / AI Agent Request] --> B[Token & Rate Limit Middleware]
+    B -->|Exceeds Threshold| C[Sentry Exception / Alert Hook]
+    B -->|Normal| D[LLM / Cloud API Backend]
+    C --> E[Telegram Realtime Webhook]
+    C --> F[Emergency Kill Switch Trigger]
+    D --> G[Cost Monitoring Dashboard]
+```
+
+## 실시간 Sentry 알림 및 훅 연동
+
+Sentry는 에러 추적뿐만 아니라 커스텀 메트릭 및 빌링 임계치 초과 이벤트를 수집하는 관측성(Observability) 허브로 활용할 수 있다. API 호출 전후로 예산 소모량을 추적하고, 특정 한계치(Threshold)를 넘는 순간 Sentry SDK를 통해 예외(Exception)를 강제로 발생시켜 실시간 채널로 라우팅한다.
+
+```typescript
+import * as Sentry from '@sentry/node';
+import { trackTokenUsage } from './cost-tracker';
+
+export async function enforceCostGuardrail(userId: string, estimatedTokens: number) {
+  const currentUsage = await trackTokenUsage(userId);
+  const MONTHLY_LIMIT_USD = 500;
+  
+  if (currentUsage > MONTHLY_LIMIT_USD * 0.8) {
+    Sentry.captureMessage(`Cost warning: User {userId} reached 80% of monthly quota`, {
+      level: 'warning',
+      extra: { currentUsage, limit: MONTHLY_LIMIT_USD }
+    });
+  }
+  
+  if (currentUsage >= MONTHLY_LIMIT_USD) {
+    Sentry.captureException(new Error(`Cost limit exceeded: {currentUsage} USD`), {
+      level: 'fatal',
+      tags: { scope: 'billing-guardrail', userId }
+    });
+    throw new Error('Monthly budget exceeded. Request blocked by infrastructure guardrail.');
+  }
+}
+```
+
+## 토큰 제한 미들웨어 구현
+
+LLM 호출 전 요청(Prompt)의 길이를 검사하고, beforeSend 단계에서 불필요한 대규모 페이로드를 필터링하거나 차단하여 토큰 낭비를 원천 차단한다.
+
+```typescript
+export function beforeSendTokenFilter(payload: { prompt: string; maxTokens: number }) {
+  const MAX_ALLOWED_TOKENS = 4000;
+  const estimatedInputTokens = payload.prompt.length / 4;
+  
+  if (estimatedInputTokens + payload.maxTokens > MAX_ALLOWED_TOKENS) {
+    throw new Error(`Payload rejected: Estimated tokens {estimatedInputTokens + payload.maxTokens} exceeds safety limit.`);
+  }
+  
+  return payload;
+}
+```
+
+## 트레이드오프
+
+- 실시간 차단 vs 사용자 경험(UX) 저하
+  - 언제 좋고: 예산 초과로 인한 치명적인 재정 손실을 원천 방어할 때.
+  - 언제 나쁜지: 정상적인 대규모 트랜잭션이나 중요 배치 작업이 오탐(False Positive)으로 인해 중단될 때.
+- Sentry 알림 집중화 vs 알림 피로도(Alert Fatigue)
+  - 언제 좋고: 인프라 이상 징후를 단일 대시보드와 메신저로 즉시 파악할 때.
+  - 언제 나쁜지: 사소한 임계치 경고가 빈발하여 운영자가 실제 긴급 알림을 무시하게 될 때.
+- 엄격한 토큰 미들웨어 vs 기능 제약
+  - 언제 없고: 무한 루프 에이전트나 비정상 프롬프트 폭탄을 즉시 차단할 때.
+  - 언제 나쁜지: 복잡한 멀티모달 컨텍스트나 긴 문서 분석 작업의 유연성이 떨어질 때.
+
+## 실전 체크리스트
+
+- [ ] 월간 예산의 50%, 80%, 100% 구간별 Sentry 경고 레벨(Warning, Error, Fatal)이 올바르게 분기되는가?
+- [ ] Sentry 웹훅이 텔레그램 또는 슬랙(Slack) 채널로 지연 없이 5초 이내에 도달하는지 테스트했는가?
+- [ ] LLM 요청 전 beforeSend 토큰 제한 미들웨어가 비정상적으로 긴 프롬프트를 차단하는가?
+- [ ] API 키 탈취나 무한 루프 에이전트 감지 시 즉시 서비스를 차단할 수 있는 킬 스위치(Kill Switch)가 마련되어 있는가?
+- [ ] 클라우드 제공사(GCP, Vercel 등)의 자체 빌링 알림 주기가 1시간 이상일 때, 자체 애플리케이션 레벨 트래커가 보완 역할을 수행하는가?
+- [ ] 비용 오탐으로 인한 서비스 차단 발생 시 운영자가 수동으로 가드레일을 해제할 수 있는 비상 런북(Runbook)이 존재하는가?
