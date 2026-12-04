@@ -136,6 +136,9 @@ async function main() {
       const raw = fs.readFileSync(file, "utf-8");
       const { data, content } = matter(raw);
 
+      // archived 엔트리는 JIT 검색 대상에서 제외 (중복/통합 산물이 검색 결과를 오염시키는 것 방지)
+      if (data.status === "archived") continue;
+
       const parts = rel.split(path.sep);
       const basename = parts[parts.length - 1].slice(0, -source.ext.length);
       const { category, slug } = deriveSlug(source, parts, basename);

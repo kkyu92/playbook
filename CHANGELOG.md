@@ -4,6 +4,12 @@
 
 형식: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 기반.
 
+## [0.9.166] — 2026-12-05
+
+### Changed
+- wiki: cross-category 중복 9쌍 해소 (cycle 1622, curate). category rebalance (cycle 1276~1278) 가 harness-engineering 등에서 타 카테고리로 이동시킨 entry 들의 구 파일이 commit `91523e81` (ai-review rebase -X ours, 2026-06-29) 에서 rebase-resurrection 으로 부활 — slug 동일 9쌍 전부 부활 copy 를 `status: archived` 처리, canonical = rebalance 목적지 유지. inbound connections/[[links]] 21개 파일 canonical 경로로 rewrite. lint orphan 0 / validate 908 green 유지.
+- scripts: embed-content.mjs 에 `status: archived` 엔트리 제외 필터 추가 — 중복/통합 산물이 JIT 검색 결과 오염 방지. embeddings.json 재생성 반영.
+
 ## [0.9.165] — 2026-11-07
 
 ### Changed
