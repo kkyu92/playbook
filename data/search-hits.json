@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1211,
+  "totalInvocations": 1212,
   "skipped": 29,
-  "searched": 1182,
-  "hit": 577,
+  "searched": 1183,
+  "hit": 578,
   "noMatch": 605,
-  "lastUpdated": "2026-11-24T23:22:23.039Z",
+  "lastUpdated": "2026-12-04T23:23:32.557Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -356,7 +356,9 @@
     "solutions/monitoring/2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase": 3,
     "solutions/monitoring/_compiled-truth": 2,
     "journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy": 1,
-    "journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final": 1
+    "journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final": 1,
+    "harness-engineering/wiki-journal-append-only-lint-false-positive-status": 1,
+    "infrastructure/wiki-journal-append-only-lint-false-positive-status": 1
   },
   "noMatchQueries": [
     {
@@ -1340,5 +1342,5 @@
     "pnpm regression": 1,
     "health-alert heartbeat-stale production incident": 1
   },
-  "totalQueries": 1255
+  "totalQueries": 1256
 }
