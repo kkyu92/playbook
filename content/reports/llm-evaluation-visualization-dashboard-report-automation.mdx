@@ -1,0 +1,53 @@
+---
+title: LLM 평가 결과를 시각화하여 대시보드 리포트로 자동 생성하는 방법
+category: reports
+date: "2026-12-05"
+tags:
+  - llm-evaluation
+  - dashboard
+  - visualization
+  - reporting
+  - automation
+  - reports
+confidence: 1
+connections: [reports/ai-model-performance-metrics-visualization-reporting, reports/ai-model-performance-cost-efficiency-reporting, evaluation/llm-response-quality-automated-evaluation-metrics-design-str, harness-engineering/ai-model-performance-monitoring-ab-testing-harness, project-ops/ai-api-quota-monitoring-integrated-dashboard]
+status: draft
+description: 대규모 언어 모델(LLM) 평가 결과를 실시간으로 집계하고 시각화하여 대시보드 리포트로 자동 생성하는 아키텍처와 구현 패턴
+type: entry
+source: gap-pull
+---
+
+## 개요 및 핵심 개념
+
+대규모 언어 모델(LLM) 기반 애플리케이션의 성능과 품질을 유지하기 위해서는 지속적인 평가(Continuous Evaluation)가 필수적이다. LLM 응답의 정확성, 환각(Hallucination) 지수, 지연 시간(Latency), 그리고 비용(Cost) 데이터를 수집하는 것만큼, 이를 엔지니어링 팀과 비즈니스 이해관계자가 즉시 파악할 수 있도록 시각화하고 대시보드 리포트로 자동 생성하는 체계가 중요하다. 정적 로그 형태의 평가 결과는 이상 징후를 적시에 발견하기 어렵기 때문에 파이프라인과 연동된 자동화 리포팅 아키텍처가 요구된다.
+
+```mermaid
+flowchart TD
+    subgraph Pipeline ["Evaluation Pipeline"]
+        A["LLM Execution"] --> B["Automated Evaluator"]
+        B --> C["Metrics Storage DB"]
+    end
+    subgraph Dashboard ["Visualization & Reporting"]
+        C --> D["Aggregation Engine"]
+        D --> E["Realtime Dashboard UI"]
+        D --> F["Automated PDF/Slack Report Generator"]
+    end
+```
+
+## 평가 데이터 집계 파이프라인 설계
+
+LLM 평가 결과는 시계열 데이터(Time-series Data) 형태로 수집되어야 하며, 메트릭의 종류에 따라 집계 주기가 달라진다. 예를 들어 토큰당 비용은 실시간 트래킹이 필요하며, 응답 품질 점수는 배치(Batch) 단위로 누적되어 대시보드에 반영된다. 다음은 수집된 평가 메트릭을 가공하여 시각화 레이어로 전달하는 파이프라인의 핵심 구조를 나타낸 파이썬 코드 예제이다.
+
+```python
+import time
+import json
+from typing import Dict, Any
+
+class EvaluationReportAggregator:
+    def __init__(self, storage_client: Any):
+        self.storage = storage_client
+
+    def process_evaluation_batch(self, batch_data: list[Dict[str, Any]]) -> Dict[str, Any]:
+        total_records = len(batch_data)
+        if total_records == 0:
+            return {

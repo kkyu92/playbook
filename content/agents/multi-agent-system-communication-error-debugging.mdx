@@ -1,0 +1,87 @@
+---
+title: 멀티 에이전트 시스템 통신 오류 디버깅 — 에이전트 간 메시지 유실 및 형식 불일치 해결 패턴
+category: agents
+date: "2026-12-05"
+tags:
+  - multi-agent
+  - debugging
+  - observability
+  - error-recovery
+  - communication-protocols
+  - agents
+confidence: 1
+connections: [agents/agent-collaboration-pattern-design, agents/multi-agent-collaboration-protocol-design, agents/multi-agent-reliability-conflict-resolution-patterns, agents/multi-agent-system-error-minimization-patterns, evaluation/llm-agent-observability-spanlens-trace-monitoring]
+status: draft
+description: 멀티 에이전트 시스템에서 발생하는 에이전트 간 통신 오류, 메시지 유실, 프로토콜 불일치를 식별하고 추적하기 위한 디버깅 및 관측 가능성 확보 패턴.
+type: entry
+source: gap-pull
+---
+
+멀티 에이전트 시스템(Multi-Agent System, MAS)은 복잡한 작업을 분산 처리하기 위해 여러 개의 독립된 대형 언어 모델(LLM) 에이전트가 상호 작용하는 아키텍처다. 에이전트 간 통신 오류(Inter-agent Communication Error)는 시스템의 전체적인 중단이나 무한 루프, 데이터 유실을 유발하는 주요 원인이다. 통신 채널의 비동기 특성, 프롬프트 파싱 실패, 스키마 불일치로 인해 발생하는 오류를 실시간으로 감지하고 복구하는 체계적인 디버깅 메커니즘이 필수적이다.
+
+## 멀티 에이전트 통신 오류의 원인 분석
+
+에이전트 간 통신에서 발생하는 대표적인 장애는 다음과 같다.첫째, 스키마 드리프트(Schema Drift)로 인해 송신 에이전트가 생성한 JSON 페이로드 구조가 수신 에이전트의 파싱 기대치와 어긋나는 경우다.둘째, 컨텍스트 윈도우(Context Window) 초과로 인한 메시지 절단(Truncation)으로 필수 필드가 누락되는 현상이다.셋째, 비동기 브로커(Message Broker)에서의 메시지 순서 역전 현상이다.
+
+이를 해결하기 위해서는 각 메시지 교환 시점에 엄격한 런타임 스키마 검증(Runtime Schema Validation)과 중앙 집중식 트레이싱(Centralized Tracing) 레이어를 도입해야 한다.
+
+```mermaid
+sequenceDiagram
+    participant AgentA as Agent A (Producer)
+    participant Gateway as Message Gateway & Validator
+    participant AgentB as Agent B (Consumer)
+    
+    AgentA->>Gateway: Send Message (JSON Payload)
+    Note over Gateway: Validate Schema & Types
+    alt Validation Success
+        Gateway->>AgentB: Forward Validated Message
+        AgentB-->>Gateway: Ack Response
+    else Validation Failure
+        Gateway-->>AgentA: Error Feedback & Correction Hint
+    end
+```
+
+## 통신 디버깅을 위한 미들웨어 구현 패턴
+
+에이전트 간 메시지 전달을 가로채어 유효성을 검사하고 로깅하는 미들웨어(Middleware) 컴포넌트 구현 예제다. Zod와 같은 런타임 스키마 검증 도구를 활용해 페이로드 정합성을 보장한다.
+
+```typescript
+import { z } from 'zod';
+
+const AgentMessageSchema = z.object({
+  senderId: z.string(),
+  receiverId: z.string(),
+  intent: z.enum(['QUERY', 'RESPONSE', 'DELEGATE', 'ERROR']),
+  payload: z.record(z.any()),
+  timestamp: z.number(),
+});
+
+type AgentMessage = z.infer<typeof AgentMessageSchema>;
+
+export class AgentCommunicationGateway {
+  public intercept(rawMessage: unknown): AgentMessage {
+    const result = AgentMessageSchema.safeParse(rawMessage);
+    if (!result.success) {
+      console.error('[Communication Error] Invalid payload structure:', result.error.format());
+      throw new Error('Agent communication schema validation failed');
+    }
+    console.info(`[Trace] Routed message from {result.data.senderId} to {result.data.receiverId}`);
+    return result.data;
+  }
+}
+```
+
+## 트레이드오프
+
+- 중앙 집중식 검증 게이트웨이 도입: 메시지 유실과 형식 오류를 조기에 차단할 수 있어 안정성이 높아지나(< 5ms 지연 발생), 시스템 전체의 병목 지점(Single Point of Failure)이 될 수 있으므로 고가용성 설계가 필수적이다.
+- 상세 페이로드 로깅: 디버깅 효율성이 극대화되지만, 에이전트 간 대량 데이터 교환 시 스토리지 비용이 급증하고 민감 정보 유출(PII Leakage) 위험이 커진다.
+- 자동 재시도 및 수정 프롬프트 전송: 일시적인 통신 오류를 스스로 복구하여 자율성이 향상되나, 무한 재시도 루프(Infinite Retry Loop)에 빠질 위험이 있어 최대 재시도 횟수(Max Retries) 제한이 필수적이다.
+
+## 실전 체크리스트
+
+- [ ] 모든 에이전트 간 메시지는 송수신 시점에 런타임 스키마 검증을 거치는가?
+- [ ] 메시지 페이로드에 고유 추적 ID(Trace ID)가 포함되어 분산 추적이 가능한가?
+- [ ] 스키마 검증 실패 시 수신 에이전트가 다운되지 않고 송신 에이전트에 에러 피드백을 반환하는가?
+- [ ] 컨텍스트 절단으로 인한 JSON 파싱 오류를 감지하는 예외 처리 로직이 구현되어 있는가?
+- [ ] 통신 지연 및 메시지 유실율을 모니터링하는 대시보드나 메트릭 수집기가 활성화되어 있는가?
+- [ ] 무한 재시도 루프를 방지하기 위한 최대 재시도 횟수 제한(예: 3회)이 설정되어 있는가?

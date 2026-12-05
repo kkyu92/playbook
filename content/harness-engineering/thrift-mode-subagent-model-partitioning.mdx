@@ -1,0 +1,35 @@
+---
+title: Thrift-Mode Subagent Model Partitioning — Claude Code 토큰 비용 최적화 라우팅
+category: harness-engineering
+date: "2026-12-05"
+tags:
+  - claude-code
+  - subagent
+  - cost-optimization
+  - model-routing
+  - harness-engineering
+confidence: 1
+connections: [harness-engineering/dynamic-ai-model-routing-cost-performance, harness-engineering/llm-cost-optimization-design-patterns, harness-engineering/claude-code-harness-token-efficiency-optimization, harness-engineering/ai-model-router-cost-performance-optimization, agents/claude-code-harness-user-feedback-analysis]
+status: draft
+description: Claude Code 하네스 내에서 읽기 전용 작업과 고비용 모델 호출을 분기하여 토큰 비용을 대폭 절감하는 서브에이전트 모델 분할 아키텍처
+type: entry
+source: scout
+---
+
+## 서브에이전트 모델 분할의 필요성
+
+1인 개발 체제나 자율형 소프트웨어 공장(Software Factory) 환경에서 AI 코딩 에이전트를 장시간 구동할 때 가장 빠르게 직면하는 병목은 API 사용량 한도(Rate Limit)와 토큰 비용 소모이다. 특히 Claude Code와 같은 고도화된 하네스(Harness) 환경에서는 단순한 파일 탐색, 텍스트 검색, 디렉토리 목록 확인 등의 잔일(Chores)에도 최상위 프리미엄 모델이 무분별하게 호출되어 예산을 낭비하는 현상이 발생한다. Thrift-Mode는 이러한 비효율을 해결하기 위해 서브에이전트(Subagent)의 작업 성격에 따라 비용이 저렴한 모델과 고성능 모델을 자동으로 라우팅(Model Routing)하는 경량화 플러그인 아키텍처이다.
+
+### 작업 성격별 모델 분할 매트릭스
+
+모든 프롬프트 요청에 최상위 모델을 할당하는 대신, 작업의 복잡도와 읽기/쓰기 권한에 따라 실행 모델을 삼분화한다.
+
+- 읽기 전용 작업 (파일 찾기, 목록 확인, 개수 세기): `Claude 3 Haiku` 모델로 라우팅하여 고속 처리 및 비용 절감
+- 집계, 서식화, 단순 이름 변경, 파일 이동: `Claude 3.5 Sonnet` 모델로 라우팅하여 적절한 구조화 수행
+- 판단, 설계, 복잡한 구현, 아키텍처 검토: 기존 프리미엄 모델(`Opus` 또는 최신 고성능 모델) 그대로 유지
+
+만약 판단(Judgment)이나 아키텍처 설계와 관련된 키워드가 단 하나라도 프롬프트에 포함될 경우, 안전하게 고비용 모델 쪽으로 강제 디스패치(Dispatch)된다. 이는 토큰 절감을 추구하되 코드 품질 저하를 방지하기 위한 안전장치이다.
+
+```mermaid
+graph TD
+    A[
