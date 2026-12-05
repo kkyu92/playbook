@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1212,
+  "totalInvocations": 1216,
   "skipped": 29,
-  "searched": 1183,
-  "hit": 578,
-  "noMatch": 605,
-  "lastUpdated": "2026-12-04T23:23:32.557Z",
+  "searched": 1187,
+  "hit": 580,
+  "noMatch": 607,
+  "lastUpdated": "2026-12-05T23:23:09.933Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -214,7 +214,7 @@
     "journal/playbook-journal-004-drift-half-working": 1,
     "journal/playbook-journal-003-drift-silent-bugs": 2,
     "context-engineering/agentic-closed-loop-self-repair-workflow-bug-discovery-fix": 4,
-    "infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern": 7,
+    "infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern": 8,
     "infrastructure/vercel-deploy-rate-limit-auto-merge-blocked": 5,
     "infrastructure/github-actions-monitoring-smoke-alert-isolation": 4,
     "journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958": 2,
@@ -352,8 +352,8 @@
     "retros/2026-05-20-cycle-905": 1,
     "harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration": 1,
     "project-ops/ai-code-accountability-platform-regulation-guardrails": 1,
-    "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 4,
-    "solutions/monitoring/2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase": 3,
+    "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 5,
+    "solutions/monitoring/2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase": 4,
     "solutions/monitoring/_compiled-truth": 2,
     "journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy": 1,
     "journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final": 1,
@@ -1190,6 +1190,16 @@
       "query": "health-alert heartbeat-stale production incident",
       "timestamp": "2026-11-14T23:22:24.067Z",
       "topScore": 0.8442
+    },
+    {
+      "query": "health-alert 402 incident close",
+      "timestamp": "2026-12-05T23:22:32.120Z",
+      "topScore": 0.8359
+    },
+    {
+      "query": "worker incident triage 402 family",
+      "timestamp": "2026-12-05T23:22:44.705Z",
+      "topScore": 0.8334
     }
   ],
   "noMatchQueryCounts": {
@@ -1340,7 +1350,9 @@
     "journal weekly report isolated nodes no connections exempt": 1,
     "pnpm 12 upgrade regression": 1,
     "pnpm regression": 1,
-    "health-alert heartbeat-stale production incident": 1
+    "health-alert heartbeat-stale production incident": 1,
+    "health-alert 402 incident close": 1,
+    "worker incident triage 402 family": 1
   },
-  "totalQueries": 1256
+  "totalQueries": 1260
 }

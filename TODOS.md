@@ -39,6 +39,8 @@
 
 **업데이트 (cycle 1618, 2026-11-19)**: 여전히 미해소, **23일+ 미해소**. inbound 9건 재누적(11/17~11/18) → 전부 close(#5848~5851/#5861/#5862/#5870/#5871 incident 8건 + #5857 backfill raw). `triageInbound({live402:true})` 9/9 자동 분류 — fan-out 경로 4번째 full dogfood. 사용자 Vercel billing 조치 전까지 매 2~3일 재누적 지속.
 
+**업데이트 (cycle 1623, 2026-12-06)**: 여전히 미해소, **40일+ 미해소** (`curl /api/version` → 402 DEPLOYMENT_DISABLED 재확인). 사이클 공백 11일간(11/26~12/05) inbound 52건 재누적 → 전부 close: vercel-402 family 44건 (`triageInbound({live402:true})` 44/44 자동 분류 — fan-out 경로 8번째 full dogfood, 누적 106/106 수동 0건) + claude-cli-token 7건 (#5902 선례 — Auto-publish 12/04~12/05 연속 success, monitor false-positive) + #6004 허브 auto-ingest self-report 1건 (GitHub API transient 504, 재발 0). 공백 11일 = 52건 — "사이클 간격 1일 = 4~5건 하한" 선형 비례 3회째 재현.
+
 **업데이트 (cycle 1621, 2026-11-25)**: 여전히 미해소, **29일+ 미해소** (`curl /api/version` → 402 재확인). inbound 5건 재누적(11/24 하루치) → 전부 close(#5937/#5938/#5939/#5940 incident 4종 + #5966 backfill raw). `triageInbound({live402:true})` 5/5 자동 분류 — fan-out 경로 7번째 full dogfood (누적 62/62 수동 0건). "사이클 간격 1일 = 4~5건 하한" 2회 연속 재현.
 
 **업데이트 (cycle 1620, 2026-11-24)**: 여전히 미해소, **28일+ 미해소** (`curl /api/version` → 402 재확인). inbound 5건 재누적(11/23 하루치) → 전부 close(#5924/#5925/#5926/#5927 incident 4종 + #5936 backfill raw). `triageInbound({live402:true})` 5/5 자동 분류 — fan-out 경로 6번째 full dogfood (누적 57/57 수동 0건). 4종 cron 매일 발화 구조라 사이클 간격 1일이면 4~5건 재누적이 하한.
