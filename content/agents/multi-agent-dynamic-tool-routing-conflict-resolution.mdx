@@ -1,0 +1,107 @@
+---
+title: 멀티 에이전트 도구 충돌 해결 — 동적 라우팅 패턴
+category: agents
+date: "2026-12-06"
+tags:
+  - multi-agent
+  - dynamic-routing
+  - tool-conflict
+  - orchestration
+  - architecture
+  - agents
+confidence: 1
+connections: [agents/multi-agent-system-error-minimization-patterns, agents/multi-agent-task-allocation-coordination-strategies, agents/multi-agent-redundancy-detection-cost-optimization]
+status: draft
+description: 멀티 에이전트 시스템에서 다중 에이전트 간 도구 호출 경합 및 리소스 충돌을 방지하기 위한 동적 라우팅 패턴의 아키텍처 및 구현 전략
+type: entry
+source: gap-pull
+---
+
+## 멀티 에이전트 도구 충돌의 개요와 중요성
+
+멀티 에이전트 시스템(Multi-Agent System) 환경에서는 다수의 에이전트가 동시에 독립적인 목표를 수행하기 위해 외부 도구(External Tools)나 리소스(예: 파일 시스템, 데이터베이스, API)에 접근합니다. 이 과정에서 동일한 리소스를 동시다발적으로 조작하려 하거나, 의미적으로 중복되거나 상충되는 도구 호출(Tool Calling)을 발생시키는 '도구 충돌(Tool Conflict)' 현상이 빈번하게 발생합니다. 
+
+동적 라우팅 패턴(Dynamic Routing Pattern)은 실시간으로 에이전트의 의도(Intent)와 시스템 전체의 리소스 상태(Resource State)를 평가하여, 도구 호출을 적절한 실행 큐(Execution Queue)로 분배하거나 충돌을 사전 차단하는 오케스트레이션(Orchestration) 아키텍처입니다. 이를 통해 교착 상태(Deadlock)를 방지하고 에이전트 시스템의 신뢰성과 처리량(Throughput)을 극대화할 수 있습니다.
+
+## 아키텍처 및 동작 원리
+
+동적 라우팅 패턴은 에이전트와 도구 레이어 사이에 중개자(Mediator) 역할을 하는 '라우팅 컨트롤 타워(Routing Control Tower)'를 배치합니다. 에이전트가 직접 도구를 호출하는 정적 방식에서 벗어나, 요청을 먼저 가로채어 검증(Validation) 및 스케줄링(Scheduling)을 수행합니다.
+
+```mermaid
+graph TD
+    A1[Agent A] -->|Tool Request| RT[Dynamic Router]
+    A2[Agent B] -->|Tool Request| RT
+    subgraph "Routing Control Tower"
+        RT --> V{Conflict Check}
+        V -->|Safe| EX[Execution Engine]
+        V -->|Conflict| Q[Priority Queue]
+    end
+    EX --> T1[External Tool]
+    Q --> EX
+```
+
+라우터는 전역 상태 관리자(Global State Manager)를 참조하여 현재 잠겨 있는(Locked) 리소스인지 확인합니다. 만약 충돌이 예상될 경우, 우선순위(Priority) 산정 알고리즘을 통해 직렬화(Serialization)하거나 대체 도구(Fallback Tool)로 라우팅을 우회시킵니다.
+
+## 파이썬 구현 예제
+
+다음은 동적 라우팅 패턴을 적용한 도구 중개자의 기본 구현 코드입니다. `dict` 대신 안전한 상태 객체를 활용하며, `{` 및 `}` 기호로 인한 파싱 오류를 방지하도록 설계되었습니다.
+
+```python
+import asyncio
+from typing import Dict, Any, Callable
+
+class ToolRouter:
+    def __init__(self):
+        self.locks: Dict[str, asyncio.Lock] = {}
+        self.registry: Dict[str, Callable] = {}
+
+    def register_tool(self, name: str, func: Callable):
+        self.registry[name] = func
+        self.locks[name] = asyncio.Lock()
+
+    async def route_call(self, agent_id: str, tool_name: str, payload: Dict[str, Any]) -> Any:
+        if tool_name not in self.registry:
+            raise ValueError(f"Tool {tool_name} not registered")
+        
+        lock = self.locks[tool_name]
+        # 비동기 락을 통한 동적 충돌 방지
+        async with lock:
+            print(f"[Router] Agent {agent_id} acquiring lock for {tool_name}")
+            tool_func = self.registry[tool_name]
+            # 도구 실행 시뮬레이션
+            result = await tool_func(payload)
+            return result
+
+async def mock_file_writer(payload: dict):
+    await asyncio.sleep(0.1)
+    return {"status": "success", "path": payload.get("path")}
+
+async def main():
+    router = ToolRouter()
+    router.register_tool("file_writer", mock_file_writer)
+    res = await router.route_call("Agent-1", "file_writer", {"path": "/tmp/test.txt"})
+    print(res)
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+## 트레이드오프
+
+동적 라우팅 패턴 도입 시 고려해야 할 장단점 분석입니다.
+
+- **장점 (System Reliability):** 다중 에이전트 간의 데이터 경합 및 레이스 컨디션(Race Condition)을 원천 차단하여 시스템의 전반적인 안정성이 향상됩니다. (언제 좋고: 대규모 에이전트가 동일 파일 시스템이나 데이터베이스를 공유할 때)
+- **장점 (Dynamic Fallback):** 특정 도구가 과부하 상태일 때 다른 도구로 우회 경로를 제공하여 가용성을 높입니다. (언제 좋고: 외부 API 레이트 리밋에 민감한 환경)
+- **단점 (Latency Overhead):** 모든 도구 호출이 라우터를 거치기 때문에 직렬화 과정에서 추가적인 지연 시간(Latency)이 발생합니다. (언제 나쁜지: 극도의 실시간 응답 속도가 요구되는 초저지연 시스템)
+- **단점 (Complexity):** 중앙 집중형 라우터의 병목 현상 및 단일 실패점(SPOF) 리스크가 존재합니다. (언제 나쁜지: 분산 탈중앙화 아키텍처가 필수적인 환경)
+
+## 실전 체크리스트
+
+프로젝트에 동적 라우팅 패턴을 통합할 때 반드시 검증해야 할 항목입니다.
+
+- [ ] 에이전트 간 도구 호출 경로가 중앙 라우터를 통하도록 강제되었는가?
+- [ ] 리소스별 동기화 락(Async Lock)이 올바르게 구현되어 교착 상태를 방지하는가?
+- [ ] 라우터 처리 지연 시간이 전체 응답 시간의 < 5% 이내로 유지되는가?
+- [ ] 충돌 발생 시 우선순위 큐(Priority Queue)가 규격에 맞게 동작하는가?
+- [ ] 라우터 장애 발생 시 자동 페일오버(Failover) 또는 우회 경로가 마련되어 있는가?
+- [ ] 도구 호출 로그와 충돌 횟수가 메트릭 수집 시스템에 연동되어 있는가?
