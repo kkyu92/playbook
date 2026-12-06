@@ -1,0 +1,29 @@
+---
+title: 로컬 LLM 한자 섞임 방지 — logit_bias 제어와 정규식 필터링
+category: prompt-engineering
+date: "2026-12-05"
+tags:
+  - logit-bias
+  - local-llm
+  - korean-generation
+  - regex-filtering
+  - prompt-engineering
+confidence: 1
+connections: [prompt-engineering/llm-output-validation-prompt-constraints-robustness, prompt-engineering/on-device-llm-inference-efficiency-patterns, evaluation/llm-output-validation-pipeline-enhancement, evaluation/llm-output-safety-reliability-validation-enhancement, harness-engineering/llm-output-reliability-verification-patterns, android-ai/on-device-llm-optimization-android-strategies]
+status: draft
+description: 로컬 대규모 언어 모델 한국어 출력 시 발생하는 불필요한 한자 혼입 문제를 logit_bias -100 패널티와 사후 정규식 검사로 해결하는 방법
+type: entry
+source: scout
+---
+
+로컬 환경에서 Qwen이나 Llama 같은 오픈 웨이트 모델을 구동하여 한국어 텍스트를 생성할 때, 문맥 중간에 불필요한 중국식 한자나 한문 어휘가 섞여 나오는 현상은 고질적인 문제이다. 다국어 학습 데이터의 비율과 토크나이저(Tokenizer) 구조적 특성으로 인해 순수 한국어 응답을 유도하는 과정에서 토큰 선택 확률 왜곡이 발생하기 때문이다. 이를 근본적으로 차단하기 위해 모델 추론 레이어에서의 `logit_bias` 제어와 후처리 정규식(Regular Expression) 검사를 결합한 2단계 방어 체계를 적용한다.
+
+## 1. 문제 정의 및 원인 분석
+
+오픈 웨이트 모델의 어휘 집합(Vocabulary)에는 수십만 개의 토큰이 존재하며, 이 중 다수가 한자 혹은 한자가 포함된 서브워드(Subword) 조각으로 구성되어 있다. 한국어 프롬프트를 입력하더라도 디코딩 단계에서 확률 값이 미세하게 흔들리면 한자 토큰이 선택될 확률이 높아진다. 특히 llama.cpp나 Ollama 같은 로컬 서빙 엔진에서는 이러한 확률적 유출이 10% 이상의 빈도로 관측된다.
+
+이를 해결하기 위한 직접적인 접근은 모델 내부의 로짓(Logit) 값을 조작하여 특정 토큰의 선택 확률을 영구적으로 낮추는 것이다. 토크나이저가 보유한 전체 어휘 중 한자 유니코드 범주에 속하는 토큰들을 사전에 추출하고, 이들에 대해 `logit_bias` 값을 `-100`으로 설정하면 생성 과정에서 해당 토큰의 등장 확률이 원천적으로 배제된다.
+
+```mermaid
+flowchart TD
+    A[
