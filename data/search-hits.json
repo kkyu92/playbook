@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1216,
+  "totalInvocations": 1217,
   "skipped": 29,
-  "searched": 1187,
-  "hit": 580,
+  "searched": 1188,
+  "hit": 581,
   "noMatch": 607,
-  "lastUpdated": "2026-12-05T23:23:09.933Z",
+  "lastUpdated": "2026-12-06T23:23:23.679Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -358,7 +358,8 @@
     "journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy": 1,
     "journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final": 1,
     "harness-engineering/wiki-journal-append-only-lint-false-positive-status": 1,
-    "infrastructure/wiki-journal-append-only-lint-false-positive-status": 1
+    "infrastructure/wiki-journal-append-only-lint-false-positive-status": 1,
+    "agents/autonomous-agent-long-term-memory-reflection-design": 1
   },
   "noMatchQueries": [
     {
@@ -1354,5 +1355,5 @@
     "health-alert 402 incident close": 1,
     "worker incident triage 402 family": 1
   },
-  "totalQueries": 1260
+  "totalQueries": 1261
 }

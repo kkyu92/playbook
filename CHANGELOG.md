@@ -4,6 +4,11 @@
 
 형식: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 기반.
 
+## [0.9.167] — 2026-12-07
+
+### Changed
+- wiki: 24th archived-status batch — "agent long-term memory" 유사 제목 family 15건 중 생성형 boilerplate 변주 8건 `status: archived` (cycle 1624, curate). 전부 confidence 1 / draft / JIT hit 0 / 82~192일 경과. 유지 7건 = JIT hit 보유 3건 (autonomous-agent-long-term-memory-management / long-term-memory-management-systems-ai-agents / autonomous-agent-long-term-memory-reflection-design) + 각도 뚜렷한 4건 (datalog / tool-use-patterns / claude-code ctx / session-gap persistent memory). embeddings 재생성으로 JIT 검색 대상 886 entries (archived 22 제외 필터 정상 동작 실측). validate 908 green / lint orphan 0.
+
 ## [0.9.166] — 2026-12-05
 
 ### Changed
