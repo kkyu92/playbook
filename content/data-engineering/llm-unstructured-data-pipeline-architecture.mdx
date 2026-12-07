@@ -1,0 +1,31 @@
+---
+title: LLM 파인튜닝 비정형 데이터 파이프라인 — 대규모 전처리 및 정제 아키텍처
+category: data-engineering
+date: "2026-12-07"
+tags:
+  - data-pipeline
+  - llm-fine-tuning
+  - unstructured-data
+  - data-engineering
+  - preprocessing
+confidence: 1
+connections: [data-engineering/llm-fine-tuning-dataset-preparation-strategies, data-engineering/llm-fine-tuning-high-quality-data-construction, data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement, data-engineering/rag-unstructured-data-preprocessing-optimization, evaluation/llm-output-validation-pipeline-enhancement]
+status: draft
+description: 대규모 비정형 데이터를 효율적으로 정제하고 파인튜닝용 학습셋으로 변환하는 데이터 파이프라인 구축 아키텍처와 핵심 설계 패턴
+type: entry
+source: gap-pull
+---
+
+## 개요 및 중요성
+
+대규모 언어 모델(Large Language Model, LLM)의 성능은 모델의 파라미터 규모뿐만 아니라 학습에 투입되는 데이터의 품질(Data Quality)에 의해 결정됩니다. 특히 웹 크롤링, 문서, 소스 코드 등 비정형 데이터(Unstructured Data)는 노이즈, 중복, 독성 콘텐츠를 다량 포함하고 있어, 정제되지 않은 상태로 파인튜닝(Fine-Tuning)에 사용될 경우 모델의 환각(Hallucination) 현상을 심화시키거나 정렬(Alignment) 성능을 저하시킵니다.
+
+효율적인 비정형 데이터 파이프라인은 원천 데이터 수집(Ingestion)부터 중복 제거(Deduplication), 품질 필터링(Quality Filtering), 토큰화(Tokenization) 및 데이터셋 포맷팅까지의 전 과정을 자동화합니다. 2026년 현재 고도화된 오픈웨이트 모델의 학습 비용을 최적화하기 위해서는 분산 처리 프레임워크와 결합된 견고한 파이프라인 아키텍처가 필수적입니다.
+
+## 아키텍처 다이어그램
+
+비정형 데이터 파이프라인은 수집 계층, 정제 및 필터링 계층, 그리고 포맷팅 및 검증 계층으로 분리되어 동작합니다.
+
+```mermaid
+graph TD
+    subgraph Ingestion [
