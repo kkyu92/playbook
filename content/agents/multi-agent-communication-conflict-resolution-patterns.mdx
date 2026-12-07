@@ -1,0 +1,119 @@
+---
+title: 멀티 에이전트 통신 충돌 해결 패턴 — 오케스트레이션 안정성 확보
+category: agents
+date: "2026-12-07"
+tags:
+  - multi-agent
+  - conflict-resolution
+  - orchestration
+  - communication
+  - concurrency
+  - agents
+confidence: 1
+connections: [agents/collaboration-conflict-resolution-multi-agent-systems, agents/multi-agent-reliability-conflict-resolution-patterns, agents/multi-agent-system-efficient-communication-collaboration, agents/multi-agent-collaboration-protocol-design, agents/llm-multi-agent-system-design-orchestration-patterns, agents/concurrent-fault-tolerant-ai-workflow-design-patterns, agents/robust-multi-agent-collaboration-coordination-patterns]
+status: draft
+description: 분산 에이전트 환경에서 발생하는 통신 교착 상태와 데이터 정합성 충돌을 해결하기 위한 오케스트레이션 및 상태 동기화 패턴
+type: entry
+source: gap-pull
+---
+
+## 개요 및 중요성
+
+멀티 에이전트 시스템(Multi-Agent System, MAS)이 복잡한 작업(Complex Task)을 수행하기 위해 대규모로 확장됨에 따라, 에이전트 간의 통신 충돌(Communication Conflict)은 시스템 전체의 중단을 초래하는 주원인이 되고 있습니다. LLM 기반 에이전트들이 비동기(Asynchronous)로 상호작용할 때, 공유 자원에 대한 동시 접근, 상반된 목표(Conflicting Goals) 설정, 메시지 순서 역전(Message Reordering), 그리고 무한 응답 루프(Infinite Loop) 등의 문제가 발생합니다. 본문서는 이러한 통신 충돌을 구조적으로 방지하고 해결하기 위한 최신 오케스트레이션 패턴을 다룹니다.
+
+## 에이전트 간 통신 충돌 아키텍처
+
+에이전트 간의 분산 메시징 레이어에서 발생하는 충돌을 제어하기 위해, 중재자(Mediator) 기반의 통신 허브 패턴과 이벤트 소싱(Event Sourcing)을 결합한 아키텍처가 널리 사용됩니다. 아래는 메시지 교환 시 충돌 감지 및 중재 과정을 나타낸 다이어그램입니다.
+
+```mermaid
+sequenceDiagram
+    participant AgentA as Agent A
+    participant Hub as Central Mediator
+    participant AgentB as Agent B
+    participant Ledger as State Ledger
+
+    AgentA->>Hub: Publish Proposal (Resource: DB)
+    AgentB->>Hub: Publish Proposal (Resource: DB)
+    Note over Hub: Conflict Detection (Lock Collision)
+    Hub->>Ledger: Atomic State Verification
+    Ledger-->>Hub: Conflict Identified
+    Hub->>AgentA: Reject & Request Backoff
+    Hub->>AgentB: Grant Exclusive Lock
+```
+
+## 구현 예제: 상태 동기화 및 락킹 메커니즘
+
+에이전트 간 충돌을 방지하기 위해 분산 락(Distributed Lock)과 버전 관리(Version Control)를 적용한 파이썬 오케스트레이션 구현 예제입니다. 모든 메시지와 상태 변경은 단조 증가하는 버전 번호(`version`)를 포함해야 합니다.
+
+```python
+import asyncio
+import time
+from typing import Dict, Any, Optional
+
+class AgentMessage:
+    def __init__(self, sender: str, receiver: str, payload: Dict[str, Any], version: int):
+        self.sender = sender
+        self.receiver = receiver
+        self.payload = payload
+        self.version = version
+        self.timestamp = time.time()
+
+class CommunicationMediator:
+    def __init__(self):
+        self._locks: Dict[str, str] = {}
+        self._resource_versions: Dict[str, int] = {}
+
+    async def acquire_lock(self, resource_id: str, agent_id: str, timeout: float = 2.0) -> bool:
+        start_time = time.time()
+        while time.time() - start_time < timeout:
+            if resource_id not in self._locks or self._locks[resource_id] == agent_id:
+                self._locks[resource_id] = agent_id
+                return True
+            await asyncio.sleep(0.1)
+        return False
+
+    async def release_lock(self, resource_id: str, agent_id: str):
+        if self._locks.get(resource_id) == agent_id:
+            del self._locks[resource_id]
+
+    async def dispatch(self, message: AgentMessage) -> bool:
+        resource = message.payload.get("resource_id")
+        if not resource:
+            return True  # No resource contention
+        
+        locked = await self.acquire_lock(resource, message.sender)
+        if not locked:
+            return False  # Conflict detected, retry needed
+            
+        try:
+            current_ver = self._resource_versions.get(resource, 0)
+            if message.version <= current_ver:
+                # Stale message conflict
+                return False
+            self._resource_versions[resource] = message.version
+            return True
+        finally:
+            await self.release_lock(resource, message.sender)
+```
+
+## 트레이드오프
+
+- 중앙 집중형 중재자 패턴 (Centralized Mediator)
+  - 장점: 통신 경로가 단순하고 교항 상태(Deadlock) 감지가 용이함. 언제 좋은지: 에이전트 수가 50개 미만이고 엄격한 순서 보장이 필요할 때.
+  - 단점: 중재자 장애 시 전체 시스템 마비(Single Point of Failure). 언제 나쁜지: 고가용성(High Availability)이 절대적으로 요구되는 분산 환경.
+- 분산 낙관적 동시성 제어 (Optimistic Concurrency Control)
+  - 장점: 락 대기 시간이 없어 병렬 처리 효율이 극대화됨. 언제 좋은지: 에이전트 간 자원 충돌 확률이 낮을 때.
+  - 단점: 충돌 발생 시 재시도(Retry)로 인한 토큰 낭비 및 지연 시간 증가. 언제 나쁜지: 복잡한 연산이 빈번하게 충돌을 일으키는 워크로드.
+- 엄격한 토폴로지 제한 (Strict Topology Routing)
+  - 장점: 통신 경로가 고정되어 예기치 않은 루프를 원천 차단함. 언제 좋은지: 계층형(Hierarchical) 워크플로우 자동화.
+  - 단점: 에이전트 간 동적 협업 유연성 저하. 언제 나쁜지: 창의적 문제 해결이 필요한 탐색적 에이전트 시스템.
+
+## 실전 체크리스트
+
+- [ ] 에이전트 간 메시지에 단조 증가하는 버전 번호 또는 타임스탬프가 포함되어 있는가?
+- [ ] 공유 자원 접근 시 분산 락(Distributed Lock) 또는 낙관적 동시성 제어가 구현되어 있는가?
+- [ ] 무한 메시지 루프를 방지하기 위한 최대 홉 수(Max Hops) 제한이 설정되어 있는가?
+- [ ] 통신 충돌 발생 시 자동 백오프(Exponential Backoff) 및 재시도 메커니즘이 동작하는가?
+- [ ] 중앙 중재자 장애 시 페일오버(Failover) 또는 대체 경로가 확보되어 있는가?
+- [ ] 모든 에이전트 통신 로그가 추적 가능하도록 구조화된 로깅(Structured Logging)이 적용되었는가?
+- [ ] 교착 상태(Deadlock) 발생 시 이를 감지하고 강제 해제하는 타임아웃 가드가 존재하는가?
