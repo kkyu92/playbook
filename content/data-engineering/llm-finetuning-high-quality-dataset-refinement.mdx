@@ -1,0 +1,27 @@
+---
+title: LLM 파인튜닝 데이터 정제 파이프라인 — 대규모 고품질 데이터셋 구축 및 검증 방법
+category: data-engineering
+date: "2026-12-08"
+tags:
+  - data-engineering
+  - fine-tuning
+  - dataset-validation
+  - noise-filtering
+  - mlops
+confidence: 1
+connections: [data-engineering/high-quality-dataset-construction-llm-fine-tuning, data-engineering/llm-dataset-construction-versioning-strategies, data-engineering/llm-fine-tuning-high-quality-data-construction-management, data-engineering/llm-fine-tuning-high-quality-data-construction, data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement, data-engineering/llm-unstructured-data-pipeline-architecture]
+status: draft
+description: 대규모 언어 모델(LLM) 파인튜닝을 위한 고품질 데이터셋 정제, 노이즈 필터링, 그리고 검증 파이프라인 설계 방법론.
+type: entry
+source: gap-pull
+---
+
+## LLM 파인튜닝 데이터셋 정제의 중요성
+
+대규모 언어 모델(LLM)의 성능은 파라미터 규모뿐만 아니라 학습에 사용되는 데이터셋의 품질에 의해 결정된다. 저품질 데이터(Low-quality Data)가 포함된 상태로 파인튜닝을 진행하면 모델의 환각(Hallucination) 현상이 심화되거나 치명적인 가중치 오염(Weight Contamination)이 발생한다. 따라서 수집된 원시 데이터(Raw Data)를 자동으로 정제(Refinement), 중복 제거(Deduplication), 그리고 통계적 검증(Validation)을 수행하는 견고한 데이터 엔지니어링 파이프라인이 필수적이다.
+
+데이터 정제 과정은 휴리스틱 기반 필터링(Heuristic-based Filtering)과 모델 기반 평가(Model-based Evaluation)의 하이브리드 형태로 구성된다. 이를 통해 문법적 오류, 반복되는 토큰 패턴, 유해 콘텐츠(Toxic Content), 그리고 문맥 불일치 데이터를 효과적으로 제거한다.
+
+```mermaid
+graph TD
+    A[
