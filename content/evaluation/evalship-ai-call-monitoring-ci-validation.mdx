@@ -1,0 +1,32 @@
+---
+title: Evalship 도입을 통한 AI 호출 모니터링 및 CI 검증 — 프로덕션 LLM 관측성과 파이프라인 통합
+category: evaluation
+date: "2026-12-08"
+tags:
+  - evalship
+  - llm-evaluation
+  - ci-cd
+  - observability
+  - production
+  - evaluation
+confidence: 1
+connections: [evaluation/llm-output-validation-pipeline-enhancement, harness-engineering/llm-app-automated-regression-testing, evaluation/llm-agent-observability-spanlens-trace-monitoring]
+status: draft
+description: Evalship을 연동하여 프로덕션 AI 호출을 모니터링하고 PR마다 CI 환경에서 LLM eval을 자동 검증하는 패턴과 아키텍처
+type: entry
+source: scout
+---
+
+## 개요 및 핵심 개념
+
+프로덕션 환경에서 대규모 언어 모델(LLM)을 활용하는 애플리케이션이 증가함에 따라, AI 호출(AI Call)의 품질 저하, 환각(Hallucination), 비용 급증, 그리고 프롬프트 변경에 따른 예기치 않은 회귀(Regression)를 감지하는 메커니즘의 중요성이 커지고 있다. 전통적인 소프트웨어 엔지니어링에서는 단위 테스트(Unit Test)와 통합 테스트(Integration Test)가 빌드 파이프라인의 무결성을 보장하지만, LLM 기반 시스템은 비정형 출력(Unstructured Output)의 특성 때문에 기존 방식만으로는 품질 검증이 불가능하다.
+
+Evalship은 프로덕션 환경에서 발생하는 AI 호출을 실시간으로 트레이싱(Tracing)하고, 코딩 에이전트(Claude Code, Codex, Cursor 등)와의 연동을 통해 저장소 설정을 자동화하며, Pull Request(PR) 단계에서 LLM 평가(LLM Evaluation)를 CI 파이프라인에 통합하는 도구이다. 본 문서는 Evalship을 프로젝트에 도입하여 프로덕션 모니터링과 CI 기반 검증 체계를 구축하는 아키텍처를 다룬다.
+
+## 아키텍처 및 동작 흐름
+
+Evalship을 활용한 프로덕션 모니터링 및 CI 검증 파이프라인은 런타임 트레이싱과 빌드타임 검증의 두 가지 축으로 구성된다. 애플리케이션 코드는 LLM API 호출 시 텔레메트리 데이터를 Evalship 수집 서버로 비동기 전송하며, 개발자는 코딩 에이전트에 단일 명령어(Set up https://evalship.com/setup.md)를 입력하여 저장소 설정을 간편하게 완료할 수 있다.
+
+```mermaid
+graph TD
+    A[
