@@ -1,0 +1,28 @@
+---
+title: Rust Low-Memory File Search and MCP Integration — Architecture Patterns for Local AI Agents
+category: data-engineering
+date: "2026-12-04"
+tags:
+  - rust
+  - mcp
+  - search
+  - memory-mapping
+  - architecture
+  - data-engineering
+confidence: 1
+connections: [data-engineering/rag-data-preprocessing-embedding-optimization-strategies, data-engineering/rag-search-performance-evaluation-metrics-design, data-engineering/vector-database-optimization-llm-rag-performance, agents/ai-agent-external-tool-integration-patterns, agents/llm-agent-external-tool-integration-control]
+status: draft
+description: Rust와 mmap 기반의 저메모리 로컬 파일 검색 시스템을 구현하고 Model Context Protocol(MCP)을 연동하여 AI 에이전트의 효율적인 인프라를 구축하는 아키텍처 패턴을 설명합니다.
+type: entry
+source: scout
+---
+
+로컬 파일 검색 시스템과 AI 에이전트의 결합은 현대 개발 워크플로우에서 필수적인 요소가 되었습니다. 특히 2026년 기준, 대규모 코드베이스와 문서 저장소를 실시간으로 인덱싱하면서도 시스템 자원을 최소한으로 점유하는 백엔드 아키텍처 설계가 요구됩니다. Rust 기반의 저메모리 로컬 파일 검색 엔진(예: RSeekLite 패턴)과 Model Context Protocol(이하 MCP)을 연동하여 에이전트가 로컬 파일 시스템에 효율적으로 접근하는 구조를 검토합니다.
+
+## 아키텍처 개요
+
+전통적인 파일 검색 및 임베딩 인프라는 대규모 메모리를 상주(resident memory) 시켜 유지하므로, AI 에이전트가 백그라운드에서 동작할 때 리소스 경합(resource contention)을 유발합니다. 이를 해결하기 위해 메모리 맵(Memory-Mapped Files, mmap) 기술과 SQLite 기반의 라이트웨이트 인덱스, 그리고 대기 시 메모리를 해제하는 트레이드오프 전략을 결합합니다.
+
+```mermaid
+flowchart TD
+    A[

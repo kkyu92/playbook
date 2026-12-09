@@ -203,3 +203,27 @@ jobs:
             --body "$BODY" \
             --label "inbound" \
             --assignee kkyu92
+
+      # ─── 미머지 PR 정체 감지 (cycle 1626 fix-incident) ─────────────
+      # 2026-10-23~12-07 auto-ingest PR 41건이 CI 실패로 7주간 open 누적 — 경보 0.
+      # (원인: test fix 가 local-only 상태로 origin/main 미반영 → 분기 PR 전부 test 실패)
+      # 생성 2일 초과 open auto-ingest PR 이 있으면 inbound issue 1건 유지 (중복 시 comment).
+      - name: Stale auto-ingest PR alert
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          CUTOFF=$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          STALE=$(gh pr list --state open --limit 200 --json number,headRefName,createdAt \
+            --jq "[.[] | select(.headRefName | startswith(\"auto-ingest/\")) | select(.createdAt < \"${CUTOFF}\")]")
+          COUNT=$(echo "$STALE" | jq 'length')
+          echo "stale auto-ingest PR: ${COUNT}"
+          [ "$COUNT" -eq 0 ] && exit 0
+          LIST=$(echo "$STALE" | jq -r '.[] | "- #\(.number) \(.headRefName) (\(.createdAt[0:10]))"' | head -20)
+          BODY=$(printf '생성 2일 초과 open auto-ingest PR **%s건** — auto-merge 정체 (CI 실패 / 충돌 의심).\n\n%s\n\n확인: `gh pr checks <num>`. main 반영 필요 시 신규 파일만 구출 (cycle 1626 선례: scout 만 import, gap-pull 은 skip).' "$COUNT" "$LIST")
+          EXISTING=$(gh issue list --state open --search "in:title Auto-ingest PR 정체" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$BODY"
+          else
+            gh issue create --title "⚠️ Auto-ingest PR 정체 — ${COUNT}건 미머지" --body "$BODY" --label "inbound" --assignee kkyu92
+          fi

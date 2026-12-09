@@ -1,0 +1,31 @@
+---
+title: 멀티 에이전트 세션 통합 관리 — session-hub 기반 관제탑 워크플로 연동
+category: project-ops
+date: "2026-12-03"
+tags:
+  - session-hub
+  - multi-agent
+  - terminal-ui
+  - project-ops
+  - workflow-orchestration
+confidence: 1
+connections: [agents/ai-agent-control-tower-credential-session-management, agents/coding-agent-bottleneck-resolution-task-management, project-ops/ai-agent-system-design-control-tower-enhancement, project-ops/ai-coding-agent-worktree-cleanup-automation, agents/ai-agent-persistent-memory-automated-context-management]
+status: draft
+description: OpenCode, Codex, Claude Code 등 다양한 코딩 에이전트 세션을 하나의 터미널 인터페이스에서 검색하고 이어서 실행하는 session-hub 패턴의 프로젝트 옵스 연동 설계
+type: entry
+source: scout
+---
+
+## 개요 및 핵심 개념
+
+최근 소프트웨어 엔지니어링 환경에서는 OpenCode, Codex, Claude Code 등 다양한 코딩 에이전트(Coding Agent)를 혼용하여 사용하는 멀티 에이전트 워크플로가 대세로 자리 잡고 있습니다. 하지만 복수의 에이전트를 번갈아 가며 작업하다 보면 작업 맥락은 명확히 기억나는데, 정작 어떤 도구의 어느 세션에서 해당 작업을 수행했는지 헷갈리는 파편화(Fragmentation) 문제가 빈번하게 발생합니다. 
+
+`session-hub` 패턴은 각 에이전트의 로컬 세션 기록(Local Session History)을 읽기 전용(Read-only)으로 스캔하고, 이를 단일 터미널 인터페이스에서 제목이나 프로젝트명, 마지막 질문(Last Query) 기반으로 통합 검색하여 원격 디렉터리나 새 창으로 즉시 이어서 실행할 수 있도록 지원하는 멀티 에이전트 세션 통합 관리 아키텍처입니다. 이를 통해 개발자는 흩어져 있는 에이전트 세션 탐색 비용을 최소화하고 플레이북(Playbook) 관제탑 워크플로와 유기적으로 연동할 수 있습니다.
+
+## 아키텍처 및 동작 원리
+
+`session-hub`는 파이썬 표준 라이브러리(Standard Library) 중심의 단일 파일 구조로 구현되어 별도의 무거운 의존성 없이 가볍게 동작합니다. 각 코딩 에이전트가 로컬 파일 시스템에 저장하는 JSON 또는 SQLite 기반의 세션 로그 디렉터리를 안전하게 탐색하며, 사용자 인터페이스(TUI)를 통해 대화형 검색을 수행합니다.
+
+```mermaid
+graph TD
+    A[

@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1218,
+  "totalInvocations": 1219,
   "skipped": 29,
-  "searched": 1189,
-  "hit": 582,
+  "searched": 1190,
+  "hit": 583,
   "noMatch": 607,
-  "lastUpdated": "2026-12-09T23:14:12.541Z",
+  "lastUpdated": "2026-12-09T23:19:17.649Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -39,7 +39,7 @@
     "harness-engineering/agentic-chain-saturation-detection": 7,
     "context-engineering/stale-temporal-comment-cleanup-policy": 7,
     "context-engineering/silent-drift-family-pattern": 1,
-    "retros/2026-05-12-cycles-293-298": 3,
+    "retros/2026-05-12-cycles-293-298": 4,
     "evaluation/prediction-model-calibration-inversion-detection": 5,
     "solutions/ci-github-actions/2026-05-08-moneyball-silent-drift-mockresult-type": 17,
     "harness-engineering/develop-cycle-positive-streak-recognition": 4,
@@ -184,7 +184,7 @@
     "retros/2026-05-19-cycle-785": 2,
     "retros/2026-05-20-cycle-912": 1,
     "solutions/ci-github-actions/2026-05-13-refactor-const-rename-test-sync-gap": 3,
-    "journal/playbook-journal-016-submit-lesson-workflow-pr-commit-fix-100-27": 1,
+    "journal/playbook-journal-016-submit-lesson-workflow-pr-commit-fix-100-27": 2,
     "context-engineering/agentic-parallel-ecosystem-integration-lag-commit-density-asymmetry": 2,
     "harness-engineering/github-token-anti-recursion-ghat-pat-workflow-trigger": 2,
     "harness-engineering/skill-evolution-oscillation-skip-condition-steady-state": 2,
@@ -200,7 +200,7 @@
     "data-engineering/rag-embedding-update-pipeline-realtime-strategies": 3,
     "retros/2026-05-20-cycles-928-929": 2,
     "solutions/llm-generation/2026-04-23-model-tier-quota-per-account": 4,
-    "infrastructure/github-token-anti-recursion-ghat-pat-workflow-trigger": 13,
+    "infrastructure/github-token-anti-recursion-ghat-pat-workflow-trigger": 14,
     "retros/2026-05-21-cycles-937-945": 4,
     "agents/concurrent-fault-tolerant-ai-workflow-design-patterns": 2,
     "infrastructure/cross-fork-feedback-sync": 3,
@@ -1355,6 +1355,6 @@
     "health-alert 402 incident close": 1,
     "worker incident triage 402 family": 1
   },
-  "keywordSearched": 1,
-  "totalQueries": 1262
+  "keywordSearched": 2,
+  "totalQueries": 1263
 }

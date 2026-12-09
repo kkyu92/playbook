@@ -7,9 +7,12 @@
 **임시 조치 (cycle 1612)**: `pnpm-workspace.yaml` 에 `verifyDepsBeforeRun: false` 만 박제 (lockfile 무변경 — CI pnpm 10 `--frozen-lockfile` 보호). JIT 검색은 `pnpm run search` 로 호출.
 **정식 이전 (R6 해소 후)**: overrides + onlyBuiltDependencies 를 pnpm-workspace.yaml 로 이동 → `ci.yml` 등 workflow pnpm `version: 10` → 12 bump → `pnpm install` 로 lockfile 재생성 → package.json "pnpm" field 제거. R6 diverged 상태에서 lockfile churn 은 충돌 표면만 키우므로 보류.
 
-## [P0] 🔴 batch push 지연으로 로컬 fix 가 origin 기준 자동화에 미반영 — daily-ingest CI 매일 재발 (cycle 1609 fix-incident 진단, 2026-11-09)
+## [P1] batch push 지연으로 로컬 fix 가 origin 기준 자동화에 미반영 — daily-ingest CI 매일 재발 (cycle 1609 fix-incident 진단, 2026-11-09)
 
-**상태**: 🔴 OPEN — 사용자 batch push 필요 (hub 자율 push 금지, Push 정책 R6 영역).
+**상태**: 🟡 근본 원인 해소 (2026-12-07 `06ccd31b` merge 로 `727642ed` origin 반영 → 12-08 이후 daily-ingest PR 정상 머지). **잔여 = 사용자 batch push 후 PR 41건 close**.
+**후속 (cycle 1626, 2026-12-10)**: 그 사이 auto-ingest PR **41건** (#5030 10-23 ~ #6114 12-07) 이 CI 실패로 open 누적 — 경보 0. update-branch 불가 (cross-update 가 기존 entry 를 수정해 대량 충돌). → 신규 파일만 local main 에 구출: **scout 71 + journal 092~095 4 = 75건 import** (MDX/Mermaid 1131 검증 통과, lint clean). **gap-pull 74건은 skip** — PR 미머지로 coverage 가 안 바뀌어 같은 갭을 매일 재충전한 근사 중복 (예: `multi-agent-system-design-patterns-*` 5종). 브랜치는 origin 에 남아 있어 필요 시 복구 가능. cross-update(역방향 connections) 1191건도 미반영.
+**Action (사용자)**: batch push 후 `gh pr list --state open --json number,headRefName --jq '.[]|select(.headRefName|startswith("auto-ingest/"))|.number' | xargs -I{} gh pr close {} --comment "cycle 1626: scout/journal 신규 파일 main 구출 완료, gap-pull 은 중복으로 skip" --delete-branch`.
+**재발 방지**: `daily-ingest-geeknews.yml` 에 `Stale auto-ingest PR alert` step 추가 — 생성 2일 초과 open auto-ingest PR 존재 시 inbound issue 1건 유지 (중복 시 comment).
 **What**: local main 이 origin/main 대비 151 커밋 ahead(push 미반영, 2026-12-05 cycle 1622 실측) / origin/main 은 local 대비 2029 커밋 ahead(별도 divergence, 기존 P0 "git 히스토리 유실" 항목과 같은 뿌리). 이 106건 중 cycle 1603 fix(`727642ed`, `coverage-analyzer.test.mjs` 날짜 하드코딩 제거)가 포함되어 있으나 origin 에 미도달.
 **영향(실측)**: `daily-ingest-geeknews.yml` 이 매일 origin/main 기준으로 새 브랜치를 생성 → origin 에 없는 fix 때문에 **동일 assertion 으로 매일 CI fail** 확인. 현재 열린 Daily Ingest PR #5693(11-08)/#5644(11-07)/#5635(11-06)/#5589(11-05) 전부 `test-and-build` fail (`coverage-analyzer.test.mjs > empty 카테고리 gapScore 가장 높음` — `expected 1 to be +0`). "고쳤다"는 로컬 git log 만으로는 신뢰 불가 — origin 반영 여부까지 확인해야 실제 해소.
 **Action (사용자 영역)**: batch push 시점에 자동 해소 예정 (추가 코드 수정 불필요). push 전까지는 daily-ingest PR 들의 CI red 는 예상된 noise — 재조사 불필요.

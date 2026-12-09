@@ -1,0 +1,32 @@
+---
+title: 과도한 프롬프트 및 하네스 레이어 제거 — 최신 모델 성능 향상에 따른 파이프라인 간소화
+category: harness-engineering
+date: "2026-12-02"
+tags:
+  - harness
+  - refactoring
+  - autonomy
+  - prompt-optimization
+  - simplification
+  - harness-engineering
+confidence: 1
+connections: [harness-engineering/claude-code-harness-token-efficiency-optimization, prompt-engineering/claude-code-output-conciseness-readability-refinement, harness-engineering/large-scale-llm-harness-architecture-patterns, evaluation/llm-output-validation-automation-failure-prevention, prompt-engineering/llm-prompt-optimization-role-definition-constraint-design]
+status: draft
+description: 최신 고성능 모델 환경에서 불필요하게 복잡해진 프롬프트 지시문, 계획 모드, 검토자 워크플로를 제거하고 간결성과 자율성 중심으로 하네스 레이어를 리팩토링하는 전략
+type: entry
+source: scout
+---
+
+## 개요 및 중요성
+
+초기 대형 언어 모델(LLM)의 제한적인 추론 능력과 할루시네이션(Hallucination)을 보완하기 위해 수많은 프롬프트 제약 조건, 다단계 계획 모드(Planning Mode), 강제 검토자(Reviewer) 워크플로 등 복잡한 하네스(Harness) 레이어가 발전해 왔다. 그러나 최첨단 모델들이 고도화되면서 이러한 과도한 제약과 간섭은 오히려 모델의 자연스러운 추론 자율성을 억제하고 토큰 비용을 증폭시키는 주요 원인으로 작용하고 있다.
+
+지나치게 복잡한 지시 레이어는 모델의 성능을 향상시키기보다 응답의 유연성을 떨어뜨린다. 예를 들어, Zstd 에이전트 구현 실험에서 추가적인 상세 지시가 없는 조건이 평균 이상의 성능을 기록한 반면, 복잡하게 설계된 인기 테스트 스킬들은 오히려 부진한 결과를 보였다. 이에 따라 모델의 발전에 발맞추어 하네스 파이프라인을 단순화하고, 모델 자체의 판단 자율성에 의존하는 아키텍처 재설계가 필수적이다.
+
+## 하네스 간소화 아키텍처 흐름
+
+아래 다이어그램은 기존의 과도한 다단계 검증 및 계획 레이어가 포함된 파이프라인에서, 최적화된 간결한 프롬프트와 자율성 중심의 파이프라인으로 전환되는 구조를 보여준다.
+
+```mermaid
+flowchart TD
+    subgraph Legacy [

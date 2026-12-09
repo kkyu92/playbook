@@ -47,3 +47,11 @@ cycle 1603 에서 이미 "root cause = `makeEntry` 기본 date 하드코딩(`202
 - TODOS.md `[P0] git BRANCHED` 계열 섹션 — 로컬/origin divergence 누적 배경
 - SKILL.md 실패모드 표 — "SE 완료 주장이 실제로 커밋 안 됨" 과 자매 패턴(이번엔 "커밋은 됐지만 push 안 됨")
 - 원 fix: commit `727642ed` (cycle 1603)
+
+## 후속 — 누적 피해 실측 (cycle 1626, 2026-12-10)
+
+"push 전까지 CI red 는 예상된 noise — 재조사 불필요" 판단의 **숨은 비용**: CI red 인 auto-ingest PR 은 auto-merge 되지 않고 **조용히 open 누적**. 해소(12-07 merge)까지 **41건 / 신규 entry 149건 + cross-update 1191건**이 main 밖에 갇혔다. 2차 피해로 gap-pull 이 매일 같은 (미반영) coverage 를 보고 같은 갭을 재충전 → 74건 중 상당수가 근사 중복.
+
+- 구출: update-branch 불가 (cross-update 충돌) → 신규 파일만 `git show <branch>:<path>` 로 import. scout 71 + journal 4 채택, gap-pull 74 skip.
+- 재발 방지: `daily-ingest-geeknews.yml` `Stale auto-ingest PR alert` — 2일 초과 open auto-ingest PR 을 inbound issue 로 fail-loud.
+- 교훈: "red 지만 원인 알고 있음" 은 **산출물이 쌓이는 파이프라인**에서는 noise 가 아니라 backlog. 원인 확정과 별개로 누적량을 세는 경보가 필요.
