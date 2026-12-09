@@ -90,6 +90,7 @@
 **추가 누적 (cycle 1582)**: #4290(LLM 연동 대화 데이터 유출 방지, moneyballscore) + #4307(Sentry PII 스크러빙, moneyballscore — #4181 과 동일 테마 재발) 2건 추가 — 동일 보안 경보 patttern 지속 재발 중. 누적 6건.
 **추가 (cycle 1586)**: #4419(blog-autopilot 계정 비밀번호/OAuth 토큰 관리 전반 재검토) — 동일 테마 재발, 누적 7건. 보안 scout-idea 가 2주+ 간격으로 계속 재생성되는 패턴 확정 — 실제 점검 완료 전까진 재발 지속 예상.
 **추가 (cycle 1606)**: #5478(blog-autopilot OAuth 토큰/환경변수 보안 저장 강화) + #5477(moneyballscore 환경변수/PII 관리 보안 강화) — 동일 테마 재발, 누적 9건. 10일+ 간격으로도 계속 재생성 — 패턴 고착.
+**추가 (cycle 1629)**: moneyballscore #6022/#5919/#5825/#5991/#5479 5건 → 대표 #5835 로 close 통합, 누적 14건. **대표 이슈 앵커 원칙 (cycle 1629)**: scout dedup(cycle 1627)은 **open** 백로그만 참조 → 테마 전부 close 시 앵커 소실로 재생성. 그래서 테마당 대표 1건은 open 유지, 나머지만 `Duplicate of #앵커` 로 close.
 
 ## [P3] 워커 DB 백업/복구 검증 체계 부재 (scout-idea 2건, cycle 1576)
 
@@ -111,6 +112,7 @@
 **JIT search 확인**: 기존 위키에 runner rename/config 교훈(playbook-journal-008)은 있으나 샌드박싱/공급망 보안 전용 엔트리 없음 — 신규 영역.
 **추가 (cycle 1582)**: #4308(워크트리 임시 파일 자동 정리) — 같은 self-hosted runner 영역 경미한 위생 이슈, 본 종합 재검토 항목에 통합.
 **추가 (cycle 1606)**: #5588(blog-autopilot SSH 취약점 긴급 점검) + #5510(blog-autopilot 셀프 호스팅 러너+종속성 보안 강화 — #4237/#4244/#4255 재탕) + #5476(blog-autopilot OS 커널 취약점 CVE-2026-98432 긴급 패치) + #5475(moneyballscore 동일 CVE-2026-98432 Linux TCP 패치 — 양쪽 워커 동시 영향) + #5350(blog-autopilot macOS self-hosted runner Git 인증서 신뢰 문제) 5건 추가, 누적 9건. **신규 wiki 엔트리 작성**: `/wiki/infrastructure/self-hosted-runner-security-hardening-checklist` — 샌드박싱/OS 패치 모니터링/SSH 설정/git cert trust 4개 축 재사용 체크리스트로 통합 (cycle 1606, explore-idea). 실제 적용 여부 확인은 여전히 워커 리포 작업이라 hub 권한 밖, 체크리스트 자체는 hub 자산으로 즉시 사용 가능.
+**추가 (cycle 1629)**: #6023/#6015/#5992/#5908/#5858/#5844/#5691/#5690/#5190 9건 → 대표 #6014(러너 환경 견고화·보안) 로 close 통합, 누적 18건. 보안 외에 TCP 속도/커널/메모리 누수 등 **가용성** 변주 포함. **대표 이슈 앵커 원칙 (cycle 1629)**: scout dedup(cycle 1627)은 **open** 백로그만 참조 → 테마 전부 close 시 앵커 소실로 재생성. 그래서 테마당 대표 1건은 open 유지, 나머지만 `Duplicate of #앵커` 로 close.
 
 ## [P3] moneyballscore KBO 스크래퍼 봇 차단 방어/캐싱 취약점 점검 (scout-idea 2건 통합, cycle 1581)
 
@@ -146,6 +148,7 @@
 **Action**: blog-autopilot 콘텐츠 생성 프롬프트에 후처리(사람 톤 보정) 단계 존재 여부 확인, 없으면 추가 검토.
 **추가 (cycle 1589)**: #4726(Suno 작사 스킬 사례 — '부를 수 있는 가사+Style 입력' 프롬프트 구조를 'SEO 친화적 가독성+일관 스타일'로 치환 제안) + #4633(Second Look CLI 로 생성 콘텐츠 포맷/회귀/스크린샷 비교 검증 도입 제안) — 둘 다 "생성물 품질 보장" 테마로 본 항목에 통합 (누적 4건). 전자는 프롬프트 설계 개선, 후자는 발행 전 자동 검증 레이어 — 같은 점검 시 함께 검토 권장.
 **추가 (cycle 1593)**: #4812(Qwen3-4B-Instruct deslop 모델 적용 — AI 특유 문체 제거 학습 모델, 로컬 추론 후처리로 적용 가능성) — 같은 "AI 티 제거" 테마 재발, 누적 5건.
+**추가 (cycle 1629)**: #6000/#5993/#5964/#5795/#5692/#5634/#5587/#5358/#5349/#5804 10건 → 대표 #5895(품질 자체 개선 로직) 로 close 통합, 누적 16건 — scout 백로그 최다 테마. 사실성(#5494)은 [P2] 사실성 항목 별도 유지. **대표 이슈 앵커 원칙 (cycle 1629)**: scout dedup(cycle 1627)은 **open** 백로그만 참조 → 테마 전부 close 시 앵커 소실로 재생성. 그래서 테마당 대표 1건은 open 유지, 나머지만 `Duplicate of #앵커` 로 close.
 
 ## [P2] 워커 Node.js 런타임/공급망 보안 패치 모니터링 체계 (scout-idea 4건 통합, cycle 1593)
 
@@ -161,6 +164,7 @@
 **What**: Show GN "Brello Scan" (AI API 비용 누수 탐지 무료 스캐너) 트리거 — blog-autopilot Claude API 호출 패턴에 비용 누수(중복 호출/불필요 컨텍스트) 있는지 점검 제안.
 **JIT search 확인**: 관련 기존 엔트리 다수 (`claude-api-cost-optimization-context-hub`, `claude-code-cost-optimization-strategies`) — 일반 비용 최적화 원칙은 이미 문서화. Brello Scan 자체 도구 적용은 신규.
 **Action**: blog-autopilot 파이프라인에 Brello Scan 또는 동등 분석 1회 실행해 실제 누수 존재 여부 확인 후 우선순위 재평가.
+**추가 (cycle 1629)**: #5859/#5238/#5982 3건 → 대표 #5728(프롬프트 최적화·캐싱) 로 close 통합, 누적 5건.
 
 ## [P2] blog-autopilot LLM 생성 콘텐츠 사실성 검증 강화 (scout-idea #4917, cycle 1593)
 
@@ -189,6 +193,7 @@
 **What**: #5090(Kimi K3.1 — Artificial Analysis 55점, 파레토 선 위치, Claude API 비교 평가 제안) + #5083(Kimi K3.1 Pro — 100만 토큰 문맥, 3T급 모델, 콘텐츠 생성 고도화) — 같은 모델 계열(Kimi K3.1) 트리거로 3일 내 2건 연속 생성.
 **JIT search 확인**: 위키에 허브 자체 harness 용 "Kimi K3" 통합 엔트리는 존재(API 연동/컨텍스트 관리/출력 검증 지표 설계 상세) — 단 대상이 hub Claude Code harness 지, blog-autopilot 콘텐츠 생성 파이프라인 적용 사례는 아님. 아키텍처 원칙(어댑터 계층, 비용/성능 평가 기준)은 재사용 가능.
 **Action**: blog-autopilot 콘텐츠 생성 태스크 일부에 Kimi K3.1(Pro) API 시범 적용 — 기존 위키 엔트리의 비용/성능/환각률 평가 기준 그대로 적용해 Claude API 대비 비교. 가격/가용성 우선 확인 후 파일럿 범위 결정.
+**일반화 (cycle 1629)**: 모델명만 바뀌는 "대체/신규 LLM 평가" 변주 지속 — #6024(Hetzner Inference)/#5189(GPT-6.1 Terra)/#5727(Fable 5.2) → 대표 #5805 로, #5974(거부 시 fallback) → 대표 #5813(장애 대응) 으로 close 통합. 본 항목 = blog-autopilot 모델 선택 평가 단일 창구 (Mercury 3 항목 포함 누적 9건). **Action 보강**: 특정 모델 파일럿보다 모델 어댑터 + 평가 셋(비용/품질/거부율) 1회 구축이 재생성 차단에 유효.
 
 ## [P4] blog-autopilot 분산 SQLite 도입 가능성 검토 (scout-idea #5087, cycle 1596)
 

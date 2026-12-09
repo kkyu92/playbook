@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1220,
+  "totalInvocations": 1223,
   "skipped": 29,
-  "searched": 1191,
-  "hit": 584,
+  "searched": 1194,
+  "hit": 587,
   "noMatch": 607,
-  "lastUpdated": "2026-12-09T23:24:24.282Z",
+  "lastUpdated": "2026-12-09T23:29:02.924Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -281,7 +281,7 @@
     "agents/agentic-context-compaction-trigger-heuristics": 1,
     "context-engineering/e5-multilingual-embedding-query-passage-prefix-requirement": 3,
     "project-ops/open-source-supply-chain-security-llm-tools-hardening": 2,
-    "infrastructure/nextjs-instrumentation-location": 2,
+    "infrastructure/nextjs-instrumentation-location": 3,
     "journal/playbook-journal-006-next-js-16-src-app-instrumentation-ts-silent-sentr": 1,
     "frontend-ai/generative-ai-ui-ux-design-patterns": 3,
     "project-ops/prompt-model-version-management-large-scale-ai": 1,
@@ -343,7 +343,7 @@
     "harness-engineering/llm-inference-dynamic-load-balancing-resource-management": 1,
     "harness-engineering/realtime-llm-inference-deployment-monitoring-patterns": 1,
     "context-engineering/ai-agent-context-layer-data-warehousing": 1,
-    "evaluation/llm-output-content-quality-validation-extension": 2,
+    "evaluation/llm-output-content-quality-validation-extension": 3,
     "prompt-engineering/llm-call-orchestration-reliability-enhancement": 1,
     "prompt-engineering/llm-output-authenticity-validation-prompt-refinement": 1,
     "agents/long-term-agent-behavior-anomaly-detection-response": 1,
@@ -360,8 +360,10 @@
     "harness-engineering/wiki-journal-append-only-lint-false-positive-status": 1,
     "infrastructure/wiki-journal-append-only-lint-false-positive-status": 1,
     "agents/autonomous-agent-long-term-memory-reflection-design": 1,
-    "infrastructure/self-hosted-runner-security-hardening-checklist": 1,
-    "harness-engineering/claude-code-harness-maximization-strategy": 1
+    "infrastructure/self-hosted-runner-security-hardening-checklist": 2,
+    "harness-engineering/claude-code-harness-maximization-strategy": 1,
+    "prompt-engineering/zero-few-shot-prompt-design-patterns-llm": 1,
+    "context-engineering/llm-agent-context-sensitive-data-leakage-prevention": 1
   },
   "noMatchQueries": [
     {
@@ -1357,6 +1359,6 @@
     "health-alert 402 incident close": 1,
     "worker incident triage 402 family": 1
   },
-  "keywordSearched": 3,
-  "totalQueries": 1264
+  "keywordSearched": 6,
+  "totalQueries": 1267
 }
