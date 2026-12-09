@@ -15,7 +15,14 @@
 **Action (사용자 영역)**: batch push 시점에 자동 해소 예정 (추가 코드 수정 불필요). push 전까지는 daily-ingest PR 들의 CI red 는 예상된 noise — 재조사 불필요.
 **관련**: `docs/solutions/ci-github-actions/2026-11-09-unpushed-fix-recurs-on-origin-based-branches.md` (신규, 재발 탐지 체크리스트 포함)
 
-## [P0] 🔴🔴 Vercel 계정 전체 배포 차단 (moneyball + 허브 동시) — 6일째 미해소 (cycle 1598 진단, 2026-10-27~)
+## [P0] 🔴 moneyball prod 6주 고정 + 신규 배포 즉시 실패 (cycle 1625 진단, 2026-12-08~) — 402 후속 phase
+
+**상태**: 🔴 OPEN — 사용자 Vercel 확인 필요 (hub 는 vercel 인증 없음).
+**실측 (cycle 1625, 2026-12-10)**: 402 `DEPLOYMENT_DISABLED` 는 **해소** (`curl /api/version` → 200). 그러나 서빙 sha = `48effc5` (2026-10-26, 차단 직전 마지막 성공 배포) — main 대비 **1272 커밋 뒤처짐**. 12-08 부터 배포가 다시 생성되지만 8건 전부 생성과 같은 초에 failure (빌드 미실행, 사람/bot 커밋 무관). 허브 배포는 정상 → moneyball 프로젝트 단위 문제.
+**Action (사용자)**: `npx vercel login && npx vercel inspect dpl_2pAQ1mfgJ5K7sv6JFZ7PY9GCLFm9 --logs` 또는 대시보드 → moneyballscore → 실패 배포 사유 확인 (paused 프로젝트 / 한도 / 설정 추정).
+**관련**: `docs/solutions/monitoring/2026-12-10-moneyball-vercel-deploy-instant-fail-stale-prod.md`. inbound 15건 close (cycle 1625).
+
+## [DONE 2026-12-10 cycle 1625 — 402 해소, 위 P0 로 이관] Vercel 계정 전체 배포 차단 (moneyball + 허브 동시) (cycle 1598 진단, 2026-10-27~)
 
 **상태**: 🔴 OPEN — 사용자 결제/billing 확인 긴급 필요 (hub 자율 해결 불가 영역).
 **실측**: `curl https://moneyballscore.vercel.app/api/version` → `HTTP 402 Payment required / DEPLOYMENT_DISABLED`. 루트(`/`)도 동일. 2026-10-27 13:22 KST 경 시작, cycle 1602(2026-11-02 08:22 KST) 재확인 시점까지 **6일 이상 미해소**.

@@ -118,3 +118,51 @@ describe("fingerprint fan-out 분류 (cycle 1611 — inbound body 에 에러 원
     expect(FANOUT_FINGERPRINTS.size).toBe(5);
   });
 });
+
+describe("stale-prod family (cycle 1625 — 402 해소 후 배포 즉시 실패 phase)", () => {
+  const fpBody = (fp: string) => `**Fingerprint:** \`${fp}\`\n**Environment:** \`Production\``;
+
+  it("vercel-deploy-<sha> fingerprint → stale-prod 패턴 (signature)", () => {
+    const r = classifyMonitoringSignature(fpBody("vercel-deploy-d98b53a"));
+    expect(r?.id).toBe("vercel-deploy-instant-fail-stale-prod");
+    expect(r?.action).toBe("reference-close");
+  });
+
+  it("vercel-deploy 실패가 섞인 batch 의 fan-out 4종 → 402 아닌 stale-prod 귀속", () => {
+    const { classified, unknown } = triageInbound([
+      { number: 1, body: fpBody("vercel-deploy-d98b53a") },
+      { number: 2, body: fpBody("health-alert-failure") },
+      { number: 3, body: fpBody("deploy-drift-alert-failure") },
+    ]);
+    expect(unknown).toEqual([]);
+    expect(classified.every((c) => c.id === "vercel-deploy-instant-fail-stale-prod")).toBe(true);
+    expect(classified.find((c) => c.number === 2)?.basis).toBe("fingerprint-fanout");
+  });
+
+  it("live402:false (curl 200 확인) + fan-out 3종+ → stale-prod 귀속", () => {
+    const { classified } = triageInbound(
+      [
+        { number: 1, body: fpBody("health-alert-failure") },
+        { number: 2, body: fpBody("runtime-error-alert-failure") },
+        { number: 3, body: fpBody("heartbeat-stale-failure") },
+      ],
+      { live402: false },
+    );
+    expect(classified.every((c) => c.id === "vercel-deploy-instant-fail-stale-prod")).toBe(true);
+  });
+
+  it("live402:true 면 vercel-deploy 동반이어도 fan-out 은 402 귀속 유지", () => {
+    const { classified } = triageInbound(
+      [
+        { number: 1, body: fpBody("vercel-deploy-abc1234") },
+        { number: 2, body: fpBody("health-alert-failure") },
+      ],
+      { live402: true },
+    );
+    expect(classified.find((c) => c.number === 2)?.id).toBe("vercel-402-deployment-disabled");
+  });
+
+  it("sha 아닌 vercel-deploy 접두어는 매칭 X", () => {
+    expect(classifyMonitoringSignature(fpBody("vercel-deploy-failure"))).toBeNull();
+  });
+});

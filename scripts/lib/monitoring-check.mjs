@@ -17,6 +17,14 @@ export const MONITORING_PATTERNS = [
       /DEPLOYMENT_DISABLED/i.test(text) || /Payment required/i.test(text),
   },
   {
+    // cycle 1625: 402 해소 후 후속 phase — prod 가 차단 전 마지막 성공 배포(48effc5,
+    // 2026-10-26)에 고정된 채 신규 배포가 생성 즉시(0초) failure. 빌드 로그 없음.
+    id: "vercel-deploy-instant-fail-stale-prod",
+    solution: `${SOLUTIONS_DIR}/2026-12-10-moneyball-vercel-deploy-instant-fail-stale-prod.md`,
+    action: "reference-close", // R6 — Vercel 대시보드/inspect 로그는 사용자 인증 영역
+    test: (text) => /\*\*Fingerprint:\*\*\s*`vercel-deploy-[0-9a-f]{7,}`/i.test(text),
+  },
+  {
     id: "health-query-fetch-failed",
     solution: `${SOLUTIONS_DIR}/2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase.md`,
     action: "reference-comment", // 미해결 지속형 — close 하지 않음
@@ -44,8 +52,11 @@ export const FANOUT_FINGERPRINTS = new Set([
   "mlb-schedule-status-backfill-failure", // prod API 의존 — 402 시 동반 실패 (journal 094)
 ]);
 
-const FANOUT_PATTERN = MONITORING_PATTERNS.find(
+const FANOUT_402 = MONITORING_PATTERNS.find(
   (p) => p.id === "vercel-402-deployment-disabled",
+);
+const FANOUT_STALE = MONITORING_PATTERNS.find(
+  (p) => p.id === "vercel-deploy-instant-fail-stale-prod",
 );
 
 /**
@@ -82,10 +93,15 @@ export function classifyMonitoringSignature(text) {
  * 1차: body 에러 시그니처 (classifyMonitoringSignature).
  * 2차: fingerprint fan-out 휴리스틱 — batch 안에 FANOUT_FINGERPRINTS 가
  * 3종+ 동시 존재 (또는 opts.live402 로 실시간 402 확인됨) 시 해당 fingerprint
- * 건들을 vercel-402 family 로 분류. basis 필드로 분류 근거 구분.
+ * 건들을 플랫폼 family 로 분류. basis 필드로 분류 근거 구분.
+ *
+ * family 귀속 (cycle 1625): 402 해소 후에도 4종 cron 은 deploy drift 로 계속
+ * 실패한다. live402 가 명시적으로 false 이거나 batch 에 vercel-deploy-* 실패가
+ * 섞여 있으면 402 가 아니라 stale-prod family 로 귀속 — 해소된 원인을 계속
+ * 참조하는 오분류 방지.
  *
  * @param {Array<{number?: number, body: string}>} items
- * @param {{live402?: boolean}} [opts] - live402: 세션이 curl 로 402 직접 확인한 경우
+ * @param {{live402?: boolean}} [opts] - live402: 세션이 curl 로 402 직접 확인(true) / 200 확인(false)
  * @returns {{classified: Array<{number?: number, id: string, solution: string, action: string, basis: string}>, unknown: Array<{number?: number}>}}
  */
 export function triageInbound(items, opts = {}) {
@@ -103,13 +119,20 @@ export function triageInbound(items, opts = {}) {
       .map((item) => extractFingerprint(item.body))
       .filter((fp) => fp && FANOUT_FINGERPRINTS.has(fp)),
   );
+  const deployFailSeen = classified.some((c) => c.id === FANOUT_STALE?.id);
   const fanoutConfirmed =
-    opts.live402 === true || distinctFanout.size >= 3;
+    opts.live402 === true || deployFailSeen || distinctFanout.size >= 3;
+  const fanoutPattern =
+    opts.live402 === true
+      ? FANOUT_402
+      : opts.live402 === false || deployFailSeen
+        ? FANOUT_STALE
+        : FANOUT_402;
 
   for (const item of pending) {
     const fp = extractFingerprint(item.body);
-    if (fanoutConfirmed && fp && FANOUT_FINGERPRINTS.has(fp) && FANOUT_PATTERN) {
-      const { id, solution, action } = FANOUT_PATTERN;
+    if (fanoutConfirmed && fp && FANOUT_FINGERPRINTS.has(fp) && fanoutPattern) {
+      const { id, solution, action } = fanoutPattern;
       classified.push({ number: item.number, id, solution, action, basis: "fingerprint-fanout" });
     } else {
       unknown.push({ number: item.number });

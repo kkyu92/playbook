@@ -48,6 +48,8 @@ DEPLOYMENT_DISABLED
 - TODOS.md P0 승격 + 2차 갱신 (범위: moneyball 단독 → Vercel 계정 전체로 확대 기재) — 사용자가 **계정 레벨** Vercel 대시보드 billing 확인 필요
 - moneyballscore 자체 develop-cycle (자율 운영 중으로 확인됨)이 이미 알고 있을 가능성 있으나, **결제는 moneyballscore 세션도 자율 해결 불가 영역** — 사용자 개입 필수
 
+- **cycle 1625 (2026-12-10) — 402 해소 확인, 후속 phase 로 이관**: `curl /api/version` → HTTP 200. 단 prod 가 `48effc5`(2026-10-26, 차단 직전 마지막 성공 배포)에 고정되고 12-08 부터 신규 배포가 생성 즉시 failure. 402 family 는 종료, 이후 inbound 는 [2026-12-10-moneyball-vercel-deploy-instant-fail-stale-prod](2026-12-10-moneyball-vercel-deploy-instant-fail-stale-prod.md) 로 분류 (`monitoring-check.mjs` 귀속 분기 추가).
+
 ## 사전 탐지 방법
 
 - `/api/health` 또는 `/api/version` 응답이 JSON 이 아니라 `Payment required\n\nDEPLOYMENT_DISABLED` plaintext 면 즉시 본 패턴으로 분류 (Supabase/코드 장애와 구분되는 명확한 시그니처)
