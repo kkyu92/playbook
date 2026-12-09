@@ -65,6 +65,48 @@ export function detectJsxTraps(content) {
 }
 
 /**
+ * 본문 줄바꿈 소실 탐지 — LLM 이 body 를 개행 없이 한 줄로 이어붙여 반환하는 실패 모드.
+ * `## 헤딩` 이 문장 뒤에 붙어 ("...입니다.## 다음 섹션") 마크다운 구조·코드 펜스·Mermaid 가 전부 깨진다.
+ * 기존 validator (`body.includes("## ")`) 는 이 상태도 통과시킴 → 2026-05~11 scout/gap-pull 12건 누적 (cycle 1632).
+ *
+ * @param {string} body - frontmatter 제외 본문
+ * @returns {string|null} issue 메시지 (정상이면 null)
+ */
+export function detectCollapsedBody(body) {
+  // 정상 fenced code (개행으로 열고 닫힌 블록) + 인라인 코드 제거 후 판정 — 코드 안 `##` 오탐 차단
+  const prose = body.replace(/^```[^\n]*\n[\s\S]*?^```/gm, "").replace(/`[^`\n]*`/g, "");
+  const midLineHeadings = (prose.match(/[^\s#*]#{2,4} \S/g) || []).length;
+  if (midLineHeadings >= 2) {
+    return `본문 줄바꿈 소실 — 헤딩이 문장 뒤에 붙음 ${midLineHeadings}건 (헤딩/문단/코드 펜스마다 실제 개행 \\n 필수)`;
+  }
+  return null;
+}
+
+/**
+ * 중첩 헤딩 마커 정규화 — LLM 이 prompt 의 `"## 트레이드오프"` 리터럴을 다른 헤딩/볼드로 감싸는 패턴.
+ *   `### ## 트레이드오프`  → `## 트레이드오프`   (cycle 1632 실측 18건)
+ *   `**## 실전 체크리스트**` → `## 실전 체크리스트` (1건)
+ * 렌더 시 "## 트레이드오프" 가 h3 텍스트로 노출 + 섹션 앵커/청크 분할 깨짐. 코드 블록 안은 건드리지 않음.
+ *
+ * @param {string} body
+ * @returns {{ fixed: string, count: number }}
+ */
+export function normalizeNestedHeadings(body) {
+  let count = 0;
+  let inCode = false;
+  const lines = body.split("\n").map((line) => {
+    if (line.trim().startsWith("```")) { inCode = !inCode; return line; }
+    if (inCode) return line;
+    const nested = line.match(/^#{1,4} (#{2,4} .+)$/);
+    if (nested) { count++; return nested[1]; }
+    const bold = line.match(/^\*\*(#{2,4} [^*]+)\*\*$/);
+    if (bold) { count++; return bold[1]; }
+    return line;
+  });
+  return { fixed: lines.join("\n"), count };
+}
+
+/**
  * MDX 콘텐츠 전체 검증 — JSX 함정 탐지 + 실제 컴파일 시도.
  *
  * @param {string} rawOrBody - frontmatter 포함 MDX 또는 본문만. matter() 가 둘 다 처리.

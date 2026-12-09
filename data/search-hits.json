@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1226,
+  "totalInvocations": 1227,
   "skipped": 29,
-  "searched": 1197,
-  "hit": 590,
+  "searched": 1198,
+  "hit": 591,
   "noMatch": 607,
-  "lastUpdated": "2026-12-09T23:37:03.042Z",
+  "lastUpdated": "2026-12-09T23:39:14.625Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -368,7 +368,9 @@
     "infrastructure/llm-supply-chain-security-dependency-hardening": 1,
     "agents/autonomous-agent-error-recovery-resilient-design": 1,
     "harness-engineering/blocked-pr-content-rescue-cherry-pick-local-main": 1,
-    "prompt-engineering/best-of-k-sampling-llm-output-validation-pipeline": 1
+    "prompt-engineering/best-of-k-sampling-llm-output-validation-pipeline": 1,
+    "infrastructure/nextjs-turbopack-dev-production-build-migration": 1,
+    "reports/week-2026-29": 1
   },
   "noMatchQueries": [
     {
@@ -1364,6 +1366,6 @@
     "health-alert 402 incident close": 1,
     "worker incident triage 402 family": 1
   },
-  "keywordSearched": 9,
-  "totalQueries": 1270
+  "keywordSearched": 10,
+  "totalQueries": 1271
 }

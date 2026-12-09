@@ -19,7 +19,7 @@ import { loadMdxEntries } from "./lib/fs-helpers.mjs";
 import { validateConnections, MAX_CONNECTIONS, stringifyPreservingOrder } from "./lib/bidirectional-sync.mjs";
 import { analyzeCoverage } from "./coverage-analyzer.mjs";
 import { CATEGORIES, CATEGORY_LABELS } from "./lib/categories.mjs";
-import { validateMdxContent } from "./lib/mdx-validate.mjs";
+import { validateMdxContent, detectCollapsedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
 import { generateWithValidation } from "./lib/llm-gen-validate.mjs";
 
@@ -281,6 +281,15 @@ ${slugList || "(없음)"}
         },
       }),
     autoFixers: [
+      // 중첩 헤딩 autoFix — `### ## 트레이드오프` / `**## ...**` (prompt 리터럴 감싸기, cycle 1632 실측 19건)
+      (payload) => {
+        const { fixed, count } = normalizeNestedHeadings(payload.body);
+        if (count > 0) {
+          payload.body = fixed;
+          console.log(`   🔧 중첩 헤딩 ${count}건 정규화`);
+        }
+        return { autoFixed: count > 0, issues: [] };
+      },
       // Mermaid 블록 autoFix — validate-content.mjs 의 체크를 생성 루프에 당김
       // (mermaid subgraph 공백 2건이 CI 에서만 잡혀 수동 수정 필요했던 드리프트 차단)
       (payload) => {
@@ -310,6 +319,9 @@ ${slugList || "(없음)"}
           issues.push(`Line ~${w.line}: ${w.message}`);
         }
         if (!payload.body.includes("## ")) issues.push("## 헤딩 누락");
+        // includes("## ") 는 개행 전부 사라진 본문도 통과 → 별도 탐지 (cycle 1632: 6개월간 12건 누적)
+        const collapsed = detectCollapsedBody(payload.body);
+        if (collapsed) issues.push(collapsed);
         if (!payload.body.includes("```")) issues.push("코드 블록 누락");
         if (payload.body.length < 500) issues.push(`본문 길이 부족 (${payload.body.length}자)`);
         return issues;

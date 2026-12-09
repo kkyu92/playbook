@@ -3,6 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 import { findMdxFiles } from "./lib/fs-helpers.mjs";
 import { checkConnectionPrefix } from "./lib/develop-cycle-hub-check.mjs";
+import { detectCollapsedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 
 // /lint 의 결정론적 검사 부분.
 // 의미 판단 (중복 감지, 패턴 → wiki 승격 권장) 은 Claude 가 /lint 호출 시 추가로 수행.
@@ -49,12 +50,12 @@ function loadStatusEnum() {
 function loadEntries() {
   return findMdxFiles(CONTENT_DIR).map((filePath) => {
     const raw = fs.readFileSync(filePath, "utf-8");
-    const { data } = matter(raw);
+    const { data, content } = matter(raw);
     const slug = path
       .relative(CONTENT_DIR, filePath)
       .replace(/\.mdx$/, "")
       .replace(/\\/g, "/");
-    return { slug, frontmatter: data, filePath };
+    return { slug, frontmatter: data, filePath, body: content };
   });
 }
 
@@ -199,6 +200,22 @@ function checkInvalidStatus(entries, allowed) {
     .map((e) => ({ slug: e.slug, status: e.frontmatter.status }));
 }
 
+function checkMalformedBody(entries) {
+  // LLM 생성 본문 구조 결함 — 줄바꿈 소실 (헤딩·코드 펜스가 한 줄에 뭉침) + 중첩 헤딩 (`### ## 트레이드오프`).
+  // generate-lesson 생성 루프에서 차단하지만 (cycle 1632), 수동 편집/다른 경로 유입 회귀 가드.
+  // journal (append-only) + archived (prod 비노출) 제외.
+  return entries
+    .filter((e) => !e.slug.startsWith("journal/") && e.frontmatter.status !== "archived")
+    .flatMap((e) => {
+      const out = [];
+      const collapsed = detectCollapsedBody(e.body || "");
+      if (collapsed) out.push({ slug: e.slug, issue: collapsed });
+      const { count } = normalizeNestedHeadings(e.body || "");
+      if (count > 0) out.push({ slug: e.slug, issue: `중첩 헤딩 ${count}건 (\`### ## X\` / \`**## X**\`)` });
+      return out;
+    });
+}
+
 function checkUnusedEntries(entries) {
   // JIT 검색 hit=0 + UNUSED_WARN_DAYS 경과 → "검색 안 되는" 사각지대 의심
   // totalQueries 가 충분히 쌓였을 때만 (n<10 이면 통계 무의미)
@@ -247,6 +264,7 @@ function main() {
   const inProgress = checkInProgressOldEntries(entries);
   const statusEnum = loadStatusEnum();
   const invalidStatus = checkInvalidStatus(entries, statusEnum);
+  const malformedBody = checkMalformedBody(entries);
   const unused = checkUnusedEntries(entries);
   const patterns = checkPatterns(entries);
   const date = new Date().toISOString().slice(0, 10);
@@ -263,6 +281,7 @@ function main() {
   console.log(`${sym(stale.length)} Stale:               ${stale.length}건 (confidence<3, ${STALE_DAYS}일+)`);
   console.log(`${sym(inProgress.length)} Long In-Progress:    ${inProgress.length}건 (${STALE_DAYS}일+)`);
   console.log(`${sym(invalidStatus.length)} Invalid Status:      ${invalidStatus.length}건 (schema enum 밖, journal 제외)`);
+  console.log(`${sym(malformedBody.length)} Malformed Body:      ${malformedBody.length}건 (줄바꿈 소실 / 중첩 헤딩, journal·archived 제외)`);
   console.log(`${sym(unused.length)} JIT Unused:          ${unused.length}건 (hit=0, ${UNUSED_WARN_DAYS}일+) — search-hits.json 기반`);
   const newPatterns = patterns.filter((p) => !p.promoted);
   console.log(`${newPatterns.length === 0 ? "  " : "💡"} Pattern Candidates:  ${newPatterns.length}건 신규 / ${patterns.length}건 전체 (Journal 태그 ${PATTERN_MIN_COUNT}회+)`);
@@ -274,6 +293,7 @@ function main() {
   printSection("Stale (보강 또는 아카이브)", stale, (s) => `${s.slug} — confidence ${s.confidence}, ${s.days}일 전`);
   printSection("Long In-Progress (status 변경 또는 보강)", inProgress, (s) => `${s.slug} — ${s.days}일 전 작성, 여전히 in-progress`);
   printSection("Invalid Status (schema enum 밖)", invalidStatus, (s) => `${s.slug} — status: ${s.status} (허용: ${[...statusEnum].join("/")})`);
+  printSection("Malformed Body (LLM 본문 구조 결함)", malformedBody, (m) => `${m.slug} — ${m.issue}`);
   printSection("JIT Unused (검색 hit 0, 사각지대 의심)", unused, (s) => `${s.slug} — ${s.days}일 전 작성, JIT 검색 한 번도 안 걸림`, "💡 실 활용 없으면 wiki 에서 archive 또는 connections 재검토 권장");
   printSection("Pattern Promotion Candidates", patterns, (p) =>
     p.promoted
@@ -289,9 +309,9 @@ function main() {
   // A2 Phase 1 진입 base. subagent finding #4 (lint:wiki 통과 강제) 의 진짜 fix.
   // CI/workflow 에서 strict 모드 사용 → LLM hallucination (잘못된 connections) 자동 차단
   const strict = process.argv.includes("--strict");
-  if (strict && (orphans.length > 0 || isolated.length > 0 || connPrefixWarnings.length > 0 || invalidStatus.length > 0)) {
+  if (strict && (orphans.length > 0 || isolated.length > 0 || connPrefixWarnings.length > 0 || invalidStatus.length > 0 || malformedBody.length > 0)) {
     console.error("");
-    console.error(`❌ STRICT MODE FAIL — orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}, invalid-status=${invalidStatus.length}`);
+    console.error(`❌ STRICT MODE FAIL — orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}, invalid-status=${invalidStatus.length}, malformed-body=${malformedBody.length}`);
     console.error("   회귀 가드: connections 변경 후 재검증 필요. orphan/isolated/conn-prefix 0 이어야 통과.");
     process.exit(1);
   }
