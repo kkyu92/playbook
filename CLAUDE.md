@@ -41,7 +41,7 @@
 - /ingest: 새 자료 추가 → 위키 엔트리 자동 변환
 - /lint: 일관성 검사 → orphan, 고립, stale, 중복 감지
 - /lint --fix: 자동 수정 가능한 것만 수정
-- /search: JIT 의미 검색 (embeddings.json 기반) → Top-K 청크 반환
+- /search: JIT 의미 검색 (embeddings.json 기반) → Top-K 청크 반환. index 없음/모델 로드 실패 시 키워드 (BM25) fallback 자동 전환 (`--keyword` 로 강제)
 
 ### JIT 검색 먼저 계약 (에이전트 필수)
 
