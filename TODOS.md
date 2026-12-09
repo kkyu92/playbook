@@ -114,6 +114,14 @@
 **추가 (cycle 1606)**: #5588(blog-autopilot SSH 취약점 긴급 점검) + #5510(blog-autopilot 셀프 호스팅 러너+종속성 보안 강화 — #4237/#4244/#4255 재탕) + #5476(blog-autopilot OS 커널 취약점 CVE-2026-98432 긴급 패치) + #5475(moneyballscore 동일 CVE-2026-98432 Linux TCP 패치 — 양쪽 워커 동시 영향) + #5350(blog-autopilot macOS self-hosted runner Git 인증서 신뢰 문제) 5건 추가, 누적 9건. **신규 wiki 엔트리 작성**: `/wiki/infrastructure/self-hosted-runner-security-hardening-checklist` — 샌드박싱/OS 패치 모니터링/SSH 설정/git cert trust 4개 축 재사용 체크리스트로 통합 (cycle 1606, explore-idea). 실제 적용 여부 확인은 여전히 워커 리포 작업이라 hub 권한 밖, 체크리스트 자체는 hub 자산으로 즉시 사용 가능.
 **추가 (cycle 1629)**: #6023/#6015/#5992/#5908/#5858/#5844/#5691/#5690/#5190 9건 → 대표 #6014(러너 환경 견고화·보안) 로 close 통합, 누적 18건. 보안 외에 TCP 속도/커널/메모리 누수 등 **가용성** 변주 포함. **대표 이슈 앵커 원칙 (cycle 1629)**: scout dedup(cycle 1627)은 **open** 백로그만 참조 → 테마 전부 close 시 앵커 소실로 재생성. 그래서 테마당 대표 1건은 open 유지, 나머지만 `Duplicate of #앵커` 로 close.
 
+**추가 (cycle 1633)**: #6131(Hetzner 의 Better Stack 차단 위협 기사 — 호스팅 업체 일방 차단/모니터링 트래픽 오인 리스크) → 대표 #6014 로 close 통합, 누적 19건. 가용성 변주 연장선.
+
+## [P3] blog-autopilot 발행 추적/로그 정확성 + SEO 데이터 해석 (scout-idea 앵커 2개, cycle 1633)
+
+**What**: #6113(CDN 로그로 실사용자/봇 트래픽 분리) + #6117(발행 내역 서명 영수증·추적 메타데이터) → 대표 #6002(자동 발행 추적 정확성) 로 close 통합. #5845(백링크 데이터 소스 불일치) → 대표 #5872(AI Overviews 시대 콘텐츠 전략) 로 close 통합.
+**Why**: 1629 통합 이후 신규 유입 3건 중 2건이 "발행 추적 SQLite 의 신뢰도" 변주 — 같은 테마가 열흘 간격으로 재생성. 교차-워커 쌍(#5823/#5824, #5642/#5643, #5422/#5423)은 dedup 이 워커별 판정이라 통합 X (각 워커 앵커).
+**Action**: blog-autopilot 세션에서 발행 추적 테이블의 봇/실사용 구분 컬럼 + 발행 이벤트 무결성(해시) 필요 여부 1회 점검 후 #6002 close.
+
 ## [P3] moneyballscore KBO 스크래퍼 봇 차단 방어/캐싱 취약점 점검 (scout-idea 2건 통합, cycle 1581)
 
 **상태**: 🟡 OPEN — 사용자 결정 영역 (worker 리포 `moneyballscore` 코드 변경, hub 권한 밖).
