@@ -89,9 +89,13 @@ export function fixAndValidateMermaid(code, _filename) {
   // 피드백 받고 재시도해도 괄호 제거 대신 괄호 유지인 채 재생성하는 패턴 재발
   // (2026-10-24 daily-ingest gap-pull 3/3 validation 실패 — harness-engineering 엔트리 생성 불가).
   // ⚠️ 이미 따옴표로 감싼 라벨은 건너뜀 (negative lookahead `(?!")`).
+  // ⚠️ 화살표 토큰 바로 뒤의 `|...|` 만 라벨로 본다 + 라벨 문자 클래스에서 개행 제외.
+  //    이전 정규식 `\|(?!")([^|"]*\(...\)[^|"]*)\|` 는 한 라벨의 닫는 `|` 부터 다음 라벨의
+  //    여는 `|` 까지 (개행·노드 `B(...)` 포함) 를 라벨로 오인 → `|" B(...)\n A -->"|` 형태로
+  //    따옴표를 주입했음 (e2fdbe65, 18 파일 33줄 손상).
   fixed = fixed.replace(
-    /\|(?!")([^|"]*\([^|"]*\)[^|"]*)\|/g,
-    '|"$1"|',
+    /((?:-{2,}|={2,}|-\.+-)[>xo]?\s*)\|(?!")([^|"\n]*\([^|"\n]*\)[^|"\n]*)\|/g,
+    '$1|"$2"|',
   );
 
   const fixedLines = fixed.split("\n");
@@ -148,6 +152,15 @@ export function fixAndValidateMermaid(code, _filename) {
       errors.push({
         line: lineNum,
         message: `화살표 라벨에 괄호: "${arrowLabelMatch[1]}". 괄호 제거하거나 따옴표 사용`,
+      });
+    }
+
+    // 4. stray 따옴표 화살표 라벨 (구 AUTO-FIX #3 손상 흔적): `-->"|x|` 또는 `|x|"` (라벨이 따옴표로 시작 안 함)
+    //    정상 quoted 라벨은 `|"x"|` 형태라 둘 다 해당 없음.
+    if (/(?:-{2,}|={2,}|-\.+-)[>xo]?\s*"\|/.test(trimmed) || /(?:-{2,}|={2,}|-\.+-)[>xo]?\s*\|(?!")[^|\n]*\|"/.test(trimmed)) {
+      errors.push({
+        line: lineNum,
+        message: `화살표 라벨 바깥 stray 따옴표: "${trimmed}". 수정: -->|label| 또는 -->|"label"|`,
       });
     }
   });

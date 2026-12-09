@@ -154,6 +154,36 @@ describe("fixAndValidateMermaid — 정규식 단위 동작", () => {
     expect(fixed).toContain('|"edge (label)"|');
     expect(errors).toHaveLength(0);
   });
+
+  it("Case 12: 여러 줄의 화살표 라벨 사이 구간을 라벨로 오인하지 않음 (e2fdbe65 33줄 손상)", () => {
+    // 버그: [^|"] 가 개행을 포함 → 줄1 닫는 | 부터 줄2 여는 | 까지를 라벨로 매치,
+    // 그 사이 노드 B(...) 괄호 때문에 `|" B(...)\n A -->"|` 로 따옴표 주입.
+    const code = `graph TD\n    A[Supervisor] -->|Sets Goals| B(Worker 1)\n    A -->|Monitors| C(Worker 2)\n`;
+    const { fixed, autoFixed, errors } = fixAndValidateMermaid(code, "x");
+    expect(fixed).toBe(code);
+    expect(autoFixed).toBe(false);
+    expect(errors).toHaveLength(0);
+  });
+
+  it("Case 13: 한 줄 체인에서도 라벨 밖 노드 괄호를 감싸지 않음", () => {
+    const code = `graph LR\n  A -->|x| B(node) -->|y| C\n`;
+    const { fixed, autoFixed } = fixAndValidateMermaid(code, "x");
+    expect(fixed).toBe(code);
+    expect(autoFixed).toBe(false);
+  });
+
+  it("Case 14: 이미 손상된 stray 따옴표 화살표 라벨은 validation 에러", () => {
+    const code = `graph TD\n    A -->|Sets Goals|" B(Worker 1)\n    A -->"|Monitors|" C(Worker 2)\n`;
+    const { errors } = fixAndValidateMermaid(code, "x");
+    expect(errors.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("Case 15: 한 줄에 quoted 라벨 2개는 stray 따옴표 오탐 아님", () => {
+    const code = `graph LR\n  A -->|"a (1)"| B -->|"b (2)"| C\n`;
+    const { errors, autoFixed } = fixAndValidateMermaid(code, "x");
+    expect(errors).toHaveLength(0);
+    expect(autoFixed).toBe(false);
+  });
 });
 
 describe("applyMermaidFixesToRaw — 슬라이싱 회귀 (Bug 1)", () => {
