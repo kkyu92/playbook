@@ -66,7 +66,7 @@ interface Frontmatter {
   tags: string[];
   confidence: number;
   connections: string[];
-  status: "draft" | "in-progress" | "complete";
+  status: "draft" | "in-progress" | "complete" | "archived";
   description: string;
   type: "entry" | "til";
 }
@@ -323,7 +323,7 @@ export function EntryEditor({
                 onChange={(e) =>
                   updateFm(
                     "status",
-                    e.target.value as "draft" | "in-progress" | "complete"
+                    e.target.value as Frontmatter["status"]
                   )
                 }
                 className="w-full rounded-[var(--radius-md)] border border-border bg-bg px-3 py-2 text-sm text-text focus:border-accent focus:outline-none"
@@ -331,6 +331,7 @@ export function EntryEditor({
                 <option value="draft">초안</option>
                 <option value="in-progress">작성 중</option>
                 <option value="complete">완료</option>
+                <option value="archived">보관 (중복/통합)</option>
               </select>
             </div>
           </div>

@@ -106,7 +106,7 @@ export const frontmatterSchema = z.object({
   tags: z.array(z.string()),
   confidence: z.number().min(1).max(5).default(1),
   connections: z.array(z.string()).default([]),
-  status: z.enum(["draft", "in-progress", "complete"]).default("draft"),
+  status: z.enum(["draft", "in-progress", "complete", "archived"]).default("draft"), // archived = 중복/통합 산물 — JIT 검색·프로덕션 그래프 제외
   description: z.string(),
   type: z.enum(["entry", "til"]).default("entry"),
   series: z.string().optional(),

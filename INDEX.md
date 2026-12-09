@@ -1,5 +1,5 @@
 # Playbook Wiki Index
-Updated: 2026-12-09T23:21:51.699Z
+Updated: 2026-12-09T23:35:02.047Z
 
 ## 엔트리 (1131개)
 
@@ -425,7 +425,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Realtime LLM Workload Processing 
  Parallel Harness Architecture](wiki/harness-engineering/realtime-llm-parallel-processing-harness-design) — confidence: 1, status: draft
 - [실시간 LLM 파이프라인 — 견고한 오류 복구 패턴](wiki/harness-engineering/realtime-llm-pipeline-robust-error-recovery-patterns) — confidence: 1, status: draft
-- [실시간 LLM 서비스 오류 복구: 예측 불가능성에 대응하는 견고한 시스템 설계](wiki/harness-engineering/realtime-llm-service-error-recovery-system-design) — confidence: 1, status: draft
+- [실시간 LLM 서비스 오류 복구: 예측 불가능성에 대응하는 견고한 시스템 설계](wiki/harness-engineering/realtime-llm-service-error-recovery-system-design) — confidence: 1, status: archived
 - [Real-time LLM Service Performance Optimization: Latency & Throughput Strategies](wiki/harness-engineering/realtime-llm-service-performance-optimization) — confidence: 1, status: draft
 - [AI Harness Engineering: Strengthening Recursive Self-Improvement Strategies](wiki/harness-engineering/recursive-self-improvement-harness-enhancement) — confidence: 1, status: draft
 - [AI Orchestration Layer Patterns — Building Robust and Scalable AI Workflows](wiki/harness-engineering/reliable-ai-orchestration-layer-patterns) — confidence: 1, status: draft
@@ -583,7 +583,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Agent-Native Frameworks — Unified Action Layer for AI & Applications](wiki/agents/agent-native-framework-unified-action-layer) — confidence: 1, status: draft
 - [Agent Plugin Architecture: Modular Design for Extensible AI Systems](wiki/agents/agent-plugin-architecture-design-modularity) — confidence: 1, status: draft
 - [Agent Rationale Storage: Decision Learning System for Enhanced Generalization](wiki/agents/agent-rationale-storage-decision-learning-system) — confidence: 1, status: draft
-- [Agent Self-Correction and Retrospection: Implementing Robust Learning Loops](wiki/agents/agent-self-correction-retrospection-loop-implementation) — confidence: 1, status: draft
+- [Agent Self-Correction and Retrospection: Implementing Robust Learning Loops](wiki/agents/agent-self-correction-retrospection-loop-implementation) — confidence: 1, status: archived
 - [Agentic Context Compaction Trigger Heuristics — 장기 에이전트의 히스토리 압축 시점 결정 패턴](wiki/agents/agentic-context-compaction-trigger-heuristics) — confidence: 2, status: draft
 - [자율 에이전트 장기 carry-over 누적 — 자동화 경계 휴먼 체크포인트 패턴](wiki/agents/agentic-long-running-carryover-human-checkpoint-boundary) — confidence: 2, status: complete
 - [자율 에이전트 R6 경계 누적 추적 — 해소 불가 이슈의 patience ledger 패턴](wiki/agents/agentic-r6-boundary-cumulative-tracking-patience-ledger) — confidence: 3, status: complete
@@ -631,8 +631,8 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [자율 AI 에이전트 — 동적 계획 및 목표 달성 전략 구현 패턴](wiki/agents/autonomous-agent-dynamic-planning-goal-strategies) — confidence: 1, status: draft
 - [Autonomous Agent Error Recovery: Resilient System Design Strategies](wiki/agents/autonomous-agent-error-recovery-resilient-design) — confidence: 1, status: draft
 - [Autonomous Agent Feedback Loops — Design Patterns for Stability and Performance](wiki/agents/autonomous-agent-feedback-loop-design-patterns) — confidence: 1, status: draft
-- [Autonomous Agent Error Handling and Recovery Patterns - Strategies for Robust LLM Systems](wiki/agents/autonomous-agent-llm-error-handling-recovery-patterns) — confidence: 1, status: draft
-- [LLM 기반 자율 에이전트 — 오류 복구 전략 디자인 및 신뢰성 확보](wiki/agents/autonomous-agent-llm-error-recovery-strategies) — confidence: 1, status: draft
+- [Autonomous Agent Error Handling and Recovery Patterns - Strategies for Robust LLM Systems](wiki/agents/autonomous-agent-llm-error-handling-recovery-patterns) — confidence: 1, status: archived
+- [LLM 기반 자율 에이전트 — 오류 복구 전략 디자인 및 신뢰성 확보](wiki/agents/autonomous-agent-llm-error-recovery-strategies) — confidence: 1, status: archived
 - [Autonomous Agent Workflow Design Patterns - LLM 기반 복합 작업 최적화](wiki/agents/autonomous-agent-llm-workflow-design-patterns) — confidence: 1, status: draft
 - [자율 에이전트 장기 운영 단계 전이 패턴](wiki/agents/autonomous-agent-long-run-phase-transition-pattern) — confidence: 3, status: complete
 - [자율 에이전트 장기 기억 구현: 전략 및 시스템 설계](wiki/agents/autonomous-agent-long-term-memory-implementation) — confidence: 1, status: archived
@@ -641,7 +641,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [자율 에이전트 다단계 의사결정 설계 — 복잡한 목표 달성을 위한 아키텍처 패턴](wiki/agents/autonomous-agent-multi-stage-decision-making-patterns) — confidence: 1, status: draft
 - [자율 에이전트 추론 과정 디버깅 및 최적화 — 신뢰성과 성능 향상 기법](wiki/agents/autonomous-agent-reasoning-debugging-optimization) — confidence: 1, status: draft
 - [자율 에이전트 신뢰성과 안정성 — 핵심 확보 패턴](wiki/agents/autonomous-agent-reliability-stability-patterns) — confidence: 1, status: draft
-- [자율 에이전트 도구 사용 - 신뢰성 및 오류 복구 설계 패턴](wiki/agents/autonomous-agent-reliable-tool-use-patterns) — confidence: 1, status: draft
+- [자율 에이전트 도구 사용 - 신뢰성 및 오류 복구 설계 패턴](wiki/agents/autonomous-agent-reliable-tool-use-patterns) — confidence: 1, status: archived
 - [자율 에이전트 불확실성 의사결정 — 견고한 전략 패턴 및 구현 가이드](wiki/agents/autonomous-agent-uncertainty-decision-patterns) — confidence: 1, status: draft
 - [자율 에이전트 장기 기억 아키텍처: 지속적인 지능을 위한 패턴](wiki/agents/autonomous-agents-long-term-memory-architectures-patterns) — confidence: 1, status: archived
 - [Autonomous AI Agent Decision Logic – Implementation Patterns for Complex Environments](wiki/agents/autonomous-ai-agent-decision-logic-implementation-patterns) — confidence: 1, status: draft
@@ -671,7 +671,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Gemini 에이전트 기반 자동 버그 수정 워크플로 – LLM 출력 검증 실패 처리 PoC](wiki/agents/gemini-agent-automated-bug-fix-workflow-poc) — confidence: 1, status: draft
 - [Gemini Agent 장기 추론 및 코딩 능력 — Harness Engineering 최적화](wiki/agents/gemini-agent-long-term-reasoning-coding-harness-optimization) — confidence: 1, status: draft
 - [생성형 AI 에이전트: 자율적 문제 해결 흐름 설계 패턴](wiki/agents/generative-ai-agent-autonomous-problem-solving-patterns) — confidence: 1, status: draft
-- [Generative AI Agents: Error Debugging and Recovery for Stable Operations](wiki/agents/generative-ai-agent-error-debugging-recovery-patterns) — confidence: 1, status: draft
+- [Generative AI Agents: Error Debugging and Recovery for Stable Operations](wiki/agents/generative-ai-agent-error-debugging-recovery-patterns) — confidence: 1, status: archived
 - [Generative AI Agent Long-Term Memory: Architecture, Management, and Utilization Strategies](wiki/agents/generative-ai-agent-long-term-memory-strategies) — confidence: 1, status: archived
 - [GLM 5.2 Integration — Agent Functionality Expansion and Validation Enhancement](wiki/agents/glm-5-2-agent-extension-validation-enhancement) — confidence: 1, status: draft
 - [복합 자율 에이전트의 목표 지향적 행동 제어 — 효율성 및 신뢰성 향상 전략](wiki/agents/goal-oriented-behavior-control-complex-autonomous-agents) — confidence: 1, status: draft
@@ -702,7 +702,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [LLM 에이전트 자율성 — Planning 및 Reflection 패턴으로 문제 해결 강화](wiki/agents/llm-agent-planning-reflection-autonomous-problem-solving) — confidence: 1, status: draft
 - [LLM Autonomous Agent Memory & Decision Systems — Robust Design for Long-Term Learning](wiki/agents/llm-agent-robust-memory-decision-systems-design) — confidence: 1, status: draft
 - [LLM 에이전트 안전성 및 신뢰성 — 디자인 패턴과 실전 전략](wiki/agents/llm-agent-safety-reliability-design-patterns) — confidence: 1, status: draft
-- [LLM Autonomous Agents: Self-Correction & Error Recovery Mechanisms](wiki/agents/llm-agent-self-correction-error-recovery) — confidence: 1, status: draft
+- [LLM Autonomous Agents: Self-Correction & Error Recovery Mechanisms](wiki/agents/llm-agent-self-correction-error-recovery) — confidence: 1, status: archived
 - [LLM Agent Tool Use Reliability: Strategies for Robust Production Environments](wiki/agents/llm-agent-stable-tool-use-production-environments) — confidence: 1, status: draft
 - [LLM Agent 태스크 분해 및 위임 — 복잡한 문제 해결을 위한 패턴](wiki/agents/llm-agent-task-decomposition-delegation-patterns) — confidence: 1, status: draft
 - [LLM Agent Task Planning — Practical Execution Patterns](wiki/agents/llm-agent-task-planning-execution-patterns) — confidence: 1, status: draft
@@ -714,7 +714,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [LLM Agent Tool Use: Advanced Prompt Design Patterns for Enhanced Capability](wiki/agents/llm-agent-tool-use-prompt-design-patterns) — confidence: 1, status: draft
 - [LLM Agent Tool Utilization Optimization — Enhancing Efficiency and Reliability](wiki/agents/llm-agent-tool-utilization-optimization) — confidence: 1, status: draft
 - [LLM 에이전트 워크플로 통합 — 병렬 작업 관리 및 검증 가시성 확보](wiki/agents/llm-agent-workflow-management-validation) — confidence: 1, status: draft
-- [LLM Autonomous Agent Error Recovery — Robustness by Design](wiki/agents/llm-autonomous-agent-error-recovery-strategies) — confidence: 1, status: draft
+- [LLM Autonomous Agent Error Recovery — Robustness by Design](wiki/agents/llm-autonomous-agent-error-recovery-strategies) — confidence: 1, status: archived
 - [LLM 자율 에이전트: 자기 성찰 및 도구 사용 패턴 구현](wiki/agents/llm-autonomous-agent-self-reflection-tool-use-patterns) — confidence: 1, status: draft
 - [LLM Autonomous Agents — Goal Attainment Strategies and Task Decomposition Patterns](wiki/agents/llm-autonomous-agents-goal-attainment-task-decomposition) — confidence: 1, status: draft
 - [LLM 자율 에이전트 — 장기 기억 및 학습 시스템 설계](wiki/agents/llm-autonomous-agents-long-term-memory-learning-system) — confidence: 1, status: draft
@@ -829,7 +829,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Robust Multi-Agent Systems — Collaboration and Coordination Design Patterns](wiki/agents/robust-multi-agent-collaboration-coordination-patterns) — confidence: 1, status: draft
 - [복잡한 비즈니스 워크플로우를 위한 견고한 다중 에이전트 시스템 설계](wiki/agents/robust-multi-agent-system-design-complex-workflows) — confidence: 1, status: draft
 - [Ruflo Platform — Claude Code 기반 멀티 에이전트 오케스트레이션 강화](wiki/agents/ruflo-multi-agent-orchestration-claude-code-playbooks) — confidence: 1, status: draft
-- [Autonomous Agent Self-Correction — Implementing Adaptive Learning Loops](wiki/agents/self-correction-adaptive-learning-loops-implementation) — confidence: 1, status: draft
+- [Autonomous Agent Self-Correction — Implementing Adaptive Learning Loops](wiki/agents/self-correction-adaptive-learning-loops-implementation) — confidence: 1, status: archived
 - [자율주행 기업 모델 — AI 에이전트 워크플로우 재정의 및 인간-AI 협업 최적화](wiki/agents/self-driving-company-ai-agent-workflow-redefinition) — confidence: 1, status: draft
 - [자기 진화 LLM 통합: Qwen3.8-Max를 활용한 에이전트 하네스 고도화](wiki/agents/self-evolving-llm-qwen3-8-max-agent-harness-enhancement) — confidence: 1, status: archived
 - [SuperAgent Harness Architecture — Long-Running Task Orchestration with Sub-Agents](wiki/agents/superagent-harness-architecture-long-running-task-orchestrat) — confidence: 1, status: draft

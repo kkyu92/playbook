@@ -4,6 +4,15 @@
 
 형식: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 기반.
 
+## [0.9.168] — 2026-12-10
+
+### Changed
+- wiki: 25th archived-status batch — "agent error recovery / self-correction" family 13건 중 gap-pull boilerplate 변주 9건 `status: archived` (cycle 1630, curate). 전부 confidence 1 / draft / JIT hit 0. 유지 canonical 4건 = ai-agent-self-correction-design-principles (JIT hit 1, in-link 34) / autonomous-agent-error-recovery-resilient-design / ai-agent-robust-tool-error-recovery (in-link 25) / realtime-llm-pipeline-robust-error-recovery-patterns.
+
+### Fixed
+- `status: archived` 가 schema enum 에 없던 drift — `src/lib/schema.ts` enum + admin `entry-editor` 타입/옵션 추가 (admin 편집 시 safeParse 거부 방지). SE #400 (cycle 1481) 이 완료 주장했으나 미커밋이던 항목.
+- 프로덕션 그래프가 draft 는 숨기고 archived 는 노출하던 비대칭 — `generate-content-manifest.mjs` 필터가 archived 도 제외 (prod node 325 → 294 실측).
+
 ## [0.9.167] — 2026-12-07
 
 ### Changed

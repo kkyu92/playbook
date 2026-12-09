@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1223,
+  "totalInvocations": 1225,
   "skipped": 29,
-  "searched": 1194,
-  "hit": 587,
+  "searched": 1196,
+  "hit": 589,
   "noMatch": 607,
-  "lastUpdated": "2026-12-09T23:29:02.924Z",
+  "lastUpdated": "2026-12-09T23:35:02.709Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -363,7 +363,10 @@
     "infrastructure/self-hosted-runner-security-hardening-checklist": 2,
     "harness-engineering/claude-code-harness-maximization-strategy": 1,
     "prompt-engineering/zero-few-shot-prompt-design-patterns-llm": 1,
-    "context-engineering/llm-agent-context-sensitive-data-leakage-prevention": 1
+    "context-engineering/llm-agent-context-sensitive-data-leakage-prevention": 1,
+    "infrastructure/deployed-site-vulnerability-scan-automation": 1,
+    "infrastructure/llm-supply-chain-security-dependency-hardening": 1,
+    "agents/autonomous-agent-error-recovery-resilient-design": 1
   },
   "noMatchQueries": [
     {
@@ -1359,6 +1362,6 @@
     "health-alert 402 incident close": 1,
     "worker incident triage 402 family": 1
   },
-  "keywordSearched": 6,
-  "totalQueries": 1267
+  "keywordSearched": 8,
+  "totalQueries": 1269
 }

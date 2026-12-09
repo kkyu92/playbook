@@ -146,7 +146,8 @@ function main() {
   // Build graph
   const allSlugs = new Set(entries.map((e) => e.slug));
   const nodes = entries
-    .filter((e) => e.frontmatter.status !== "draft" || process.env.NODE_ENV !== "production")
+    // archived = 중복/통합 산물 → 프로덕션 그래프 제외 (draft 와 동일 취급, JIT 검색 제외 정책과 정합)
+    .filter((e) => !["draft", "archived"].includes(e.frontmatter.status) || process.env.NODE_ENV !== "production")
     .map((e) => ({
       id: e.slug,
       label: e.frontmatter.title,
