@@ -28,6 +28,23 @@ function loadNoiseTags() {
 }
 const NOISE_TAGS = loadNoiseTags();
 
+// status enum SSOT = src/lib/schema.ts 의 frontmatterSchema.status (zod).
+// lint 는 .mjs 라 TS import 불가 → 소스 regex 파싱으로 동기화 (하드코딩 복제 시 drift 재발).
+// 배경: cycle 1630 — "archived" 가 schema 밖 관례로만 존재하며 prod 그래프에 노출되던 drift.
+// frontmatter status 는 admin API (safeParse) 경로에서만 검증되고 LLM curate 직접 편집은 무검증.
+const SCHEMA_FILE = path.join(process.cwd(), "src", "lib", "schema.ts");
+function loadStatusEnum() {
+  try {
+    const src = fs.readFileSync(SCHEMA_FILE, "utf-8");
+    const m = src.match(/status:\s*z\.enum\(\[([^\]]+)\]\)/);
+    if (!m) throw new Error("frontmatterSchema.status z.enum 패턴 미발견");
+    return new Set([...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]));
+  } catch (err) {
+    console.warn(`[lint-content] status enum 로드 실패 — status 검사 skip: ${err.message}`);
+    return null;
+  }
+}
+
 
 function loadEntries() {
   return findMdxFiles(CONTENT_DIR).map((filePath) => {
@@ -171,6 +188,17 @@ function checkInProgressOldEntries(entries) {
   return results;
 }
 
+function checkInvalidStatus(entries, allowed) {
+  // frontmatter status 가 schema enum 밖 → manifest 는 통과시키지만 admin API 편집 시 safeParse 실패 +
+  // prod 필터 (draft/archived 제외) 우회. 미지정은 default "draft" 라 정상.
+  // journal 제외: append-only 정책 — 5월 Gemini 산출 published/stable/done 13건은 동결 유산.
+  if (!allowed) return [];
+  return entries
+    .filter((e) => !e.slug.startsWith("journal/"))
+    .filter((e) => e.frontmatter.status !== undefined && !allowed.has(e.frontmatter.status))
+    .map((e) => ({ slug: e.slug, status: e.frontmatter.status }));
+}
+
 function checkUnusedEntries(entries) {
   // JIT 검색 hit=0 + UNUSED_WARN_DAYS 경과 → "검색 안 되는" 사각지대 의심
   // totalQueries 가 충분히 쌓였을 때만 (n<10 이면 통계 무의미)
@@ -217,6 +245,8 @@ function main() {
   const isolated = checkIsolated(entries);
   const stale = checkStale(entries);
   const inProgress = checkInProgressOldEntries(entries);
+  const statusEnum = loadStatusEnum();
+  const invalidStatus = checkInvalidStatus(entries, statusEnum);
   const unused = checkUnusedEntries(entries);
   const patterns = checkPatterns(entries);
   const date = new Date().toISOString().slice(0, 10);
@@ -232,6 +262,7 @@ function main() {
   console.log(`${sym(isolated.length)} Isolated Nodes:      ${isolated.length}건`);
   console.log(`${sym(stale.length)} Stale:               ${stale.length}건 (confidence<3, ${STALE_DAYS}일+)`);
   console.log(`${sym(inProgress.length)} Long In-Progress:    ${inProgress.length}건 (${STALE_DAYS}일+)`);
+  console.log(`${sym(invalidStatus.length)} Invalid Status:      ${invalidStatus.length}건 (schema enum 밖, journal 제외)`);
   console.log(`${sym(unused.length)} JIT Unused:          ${unused.length}건 (hit=0, ${UNUSED_WARN_DAYS}일+) — search-hits.json 기반`);
   const newPatterns = patterns.filter((p) => !p.promoted);
   console.log(`${newPatterns.length === 0 ? "  " : "💡"} Pattern Candidates:  ${newPatterns.length}건 신규 / ${patterns.length}건 전체 (Journal 태그 ${PATTERN_MIN_COUNT}회+)`);
@@ -242,6 +273,7 @@ function main() {
   printSection("Isolated (connections 없음)", isolated, (s) => s);
   printSection("Stale (보강 또는 아카이브)", stale, (s) => `${s.slug} — confidence ${s.confidence}, ${s.days}일 전`);
   printSection("Long In-Progress (status 변경 또는 보강)", inProgress, (s) => `${s.slug} — ${s.days}일 전 작성, 여전히 in-progress`);
+  printSection("Invalid Status (schema enum 밖)", invalidStatus, (s) => `${s.slug} — status: ${s.status} (허용: ${[...statusEnum].join("/")})`);
   printSection("JIT Unused (검색 hit 0, 사각지대 의심)", unused, (s) => `${s.slug} — ${s.days}일 전 작성, JIT 검색 한 번도 안 걸림`, "💡 실 활용 없으면 wiki 에서 archive 또는 connections 재검토 권장");
   printSection("Pattern Promotion Candidates", patterns, (p) =>
     p.promoted
@@ -257,9 +289,9 @@ function main() {
   // A2 Phase 1 진입 base. subagent finding #4 (lint:wiki 통과 강제) 의 진짜 fix.
   // CI/workflow 에서 strict 모드 사용 → LLM hallucination (잘못된 connections) 자동 차단
   const strict = process.argv.includes("--strict");
-  if (strict && (orphans.length > 0 || isolated.length > 0 || connPrefixWarnings.length > 0)) {
+  if (strict && (orphans.length > 0 || isolated.length > 0 || connPrefixWarnings.length > 0 || invalidStatus.length > 0)) {
     console.error("");
-    console.error(`❌ STRICT MODE FAIL — orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}`);
+    console.error(`❌ STRICT MODE FAIL — orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}, invalid-status=${invalidStatus.length}`);
     console.error("   회귀 가드: connections 변경 후 재검증 필요. orphan/isolated/conn-prefix 0 이어야 통과.");
     process.exit(1);
   }

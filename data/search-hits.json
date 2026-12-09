@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1225,
+  "totalInvocations": 1226,
   "skipped": 29,
-  "searched": 1196,
-  "hit": 589,
+  "searched": 1197,
+  "hit": 590,
   "noMatch": 607,
-  "lastUpdated": "2026-12-09T23:35:02.709Z",
+  "lastUpdated": "2026-12-09T23:37:03.042Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -133,7 +133,7 @@
     "context-engineering/agentic-supervisor-session-liveness-contract": 5,
     "context-engineering/agentic-knowledge-system-chain-economics-creation-vs-maintenance": 7,
     "harness-engineering/llm-agent-tool-call-reliability-forge-guardrails": 2,
-    "evaluation/llm-document-integrity-validation-pipeline-enhancement": 2,
+    "evaluation/llm-document-integrity-validation-pipeline-enhancement": 3,
     "context-engineering/agentic-commit-body-subtype-dispatch-transport": 6,
     "context-engineering/agentic-worker-incident-triage-transient-vs-structural-ci-failure-classification": 3,
     "solutions/ci-github-actions/2026-05-21-worker-unconditional-inject-test-mismatch": 11,
@@ -366,7 +366,9 @@
     "context-engineering/llm-agent-context-sensitive-data-leakage-prevention": 1,
     "infrastructure/deployed-site-vulnerability-scan-automation": 1,
     "infrastructure/llm-supply-chain-security-dependency-hardening": 1,
-    "agents/autonomous-agent-error-recovery-resilient-design": 1
+    "agents/autonomous-agent-error-recovery-resilient-design": 1,
+    "harness-engineering/blocked-pr-content-rescue-cherry-pick-local-main": 1,
+    "prompt-engineering/best-of-k-sampling-llm-output-validation-pipeline": 1
   },
   "noMatchQueries": [
     {
@@ -1362,6 +1364,6 @@
     "health-alert 402 incident close": 1,
     "worker incident triage 402 family": 1
   },
-  "keywordSearched": 8,
-  "totalQueries": 1269
+  "keywordSearched": 9,
+  "totalQueries": 1270
 }
