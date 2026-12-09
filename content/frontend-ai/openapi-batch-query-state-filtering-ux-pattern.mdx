@@ -1,0 +1,30 @@
+---
+title: Open API 기반 목록 일괄 조회 및 상태 필터링 UX 패턴 — 실시간성 한계 극복과 우선순위 정렬 시스템
+category: frontend-ai
+date: "2026-12-09"
+tags:
+  - OpenAPI
+  - BatchQuery
+  - StateFiltering
+  - UserExperience
+  - RealtimeSync
+  - frontend-ai
+confidence: 1
+connections: [frontend-ai/ai-powered-personalized-ux-implementation, frontend-ai/realtime-ai-response-streaming-frontend-implementation, data-engineering/mcp-korean-public-api-data-interpretation-ai-agent, infrastructure/realtime-ai-service-load-balancing-api-gateway-design, evaluation/llm-output-validation-automation-failure-prevention]
+status: draft
+description: 복수의 텍스트 입력을 일괄 파싱하여 공공 Open API로 조회하고, 실시간성 한계를 보완하며 가용 여부에 따라 UX를 최적화하는 패턴 구현 가이드
+type: entry
+source: scout
+---
+
+## 개요
+
+공공 오픈 API(Open API)나 외부 서드파티 서비스를 연동할 때, 사용자가 보유한 복수의 항목(예: 도서 목록, 상품 리스트)을 한 번에 조회하고 상태를 필터링하는 작업은 대규모 데이터 처리에서 흔히 마주하는 과제입니다. 특히 도서관 정보나루 Open API처럼 데이터 갱신 주기가 전일 기준인 경우, 실시간성 부족 문제를 사용자 경험(UX) 차원에서 어떻게 완화할 것인가가 핵심 설계 포인트입니다. 본 엔트리에서는 비정형 텍스트 일괄 파싱, 대량 비동기 API 요청 제어, 그리고 가용 상태에 따른 우선순위 정렬 및 웹 푸시 알림 연계 패턴을 다룹니다.
+
+## 핵심 아키텍처 및 데이터 플로우
+
+사용자가 메모장 등에 적어 둔 복수의 항목명을 입력하면, 프론트엔드와 백엔드가 협력하여 이를 토큰 단위로 파싱하고 일괄 조회(Batch Query) 파이프라인을 구동합니다. 다음은 전체 데이터 흐름을 시각화한 구조입니다.
+
+```mermaid
+flowchart TD
+    subgraph User Input [

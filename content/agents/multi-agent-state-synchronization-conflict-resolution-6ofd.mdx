@@ -1,0 +1,34 @@
+---
+title: 멀티 에이전트 시스템 상태 관리 — 공유 상태와 충돌 해결 패턴
+category: agents
+date: "2026-12-09"
+tags:
+  - multi-agent
+  - state-synchronization
+  - conflict-resolution
+  - distributed-systems
+  - concurrency-control
+  - agents
+confidence: 1
+connections: [agents/multi-agent-state-synchronization-conflict-resolution, agents/multi-agent-communication-conflict-resolution-patterns, agents/multi-agent-reliability-conflict-resolution-patterns, agents/ai-agent-parallel-task-orchestration-and-auto-merge]
+status: draft
+description: 멀티 에이전트 분산 환경에서 발생하는 상태 동기화 지연과 동시성 충돌을 예방하기 위한 분산 제어 및 버전 관리 아키텍처 패턴 설계 가이드.
+type: entry
+source: gap-pull
+---
+
+## 멀티 에이전트 상태 관리의 핵심 개념
+
+멀티 에이전트 시스템(Multi-Agent System, MAS)이 대규모 복잡한 태스크를 분할 처리할 때, 각 에이전트(Agent)는 독립된 컨텍스트(Context)를 기반으로 작동한다. 하지만 개별 에이전트가 생성한 중간 결과물이나 전역 자원(Global State)이 실시간으로 동기화되지 않으면, 데이터 불일치(Data Inconsistency)와 동시성 충돌(Concurrency Conflict)이 발생한다. 이를 방지하기 위해 분산 상태 레지스트리(Distributed State Registry)와 낙관적 동시성 제어(Optimistic Concurrency Control, OCC) 기반의 상태 동기화 아키텍처가 필수적이다.
+
+### 상태 파편화와 충돌의 원인
+
+에이전트들이 비동기적(Asynchronous)으로 작동하면서 동일한 코드베이스나 데이터 조각을 수정할 때, 다음과 같은 문제가 발생한다.
+
+- 읽기-쓰기 레이스 콘디션(Read-Write Race Condition): 이전 에이전트의 커밋 결과가 반영되기 전에 다음 에이전트가 구버전 상태를 읽어 수정하는 현상
+- 컨텍스트 오염(Context Drift): 각 에이전트의 로컬 메모리에 저장된 전역 상태 스냅샷이 서로 어긋나는 현상
+- 암묵적 의존성 충돌(Implicit Dependency Conflict): 상호작용하는 태스크 간의 순서가 무너져 잘못된 머지(Merge)가 일어나는 현상
+
+```mermaid
+graph TD
+    subgraph 

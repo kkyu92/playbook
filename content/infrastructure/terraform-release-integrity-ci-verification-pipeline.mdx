@@ -1,0 +1,32 @@
+---
+title: Terraform 릴리스 무결성 — CI 악성 활동 검증 및 공급망 보안 파이프라인 도입
+category: infrastructure
+date: "2026-12-09"
+tags:
+  - terraform
+  - supply-chain-security
+  - github-actions
+  - ci-cd
+  - integrity-verification
+  - infrastructure
+confidence: 1
+connections: [infrastructure/github-actions-oidc-audience-restriction-security, infrastructure/llm-supply-chain-security-dependency-hardening, infrastructure/npm-pnpm-supply-chain-security-enhancement, project-ops/open-source-supply-chain-security-llm-tools-hardening, infrastructure/github-actions-inline-script-safe-patterns]
+status: draft
+description: 외부 Terraform 프로바이더와 Vault 플러그인 릴리스 무결성을 GitHub Actions 파이프라인에서 검증하여 공급망 공격 위험을 사전 차단하는 설계 패턴
+type: entry
+source: scout
+---
+
+## 개요
+
+최근 소프트웨어 공급망 공격(Supply Chain Attack)이 증가하면서 CI/CD 파이프라인 내부에서의 악성 활동(Malicious Activity) 탐지 및 외부 의존성 무결성 검증의 중요성이 대두되고 있습니다. HashiCorp의 HCP Terraform 무단 접근 사고 및 자체 관리형/온프레미스 인프라 환경에서 확인된 위협은 공식 경로로 배포된 인프라 구성 요소라 할지라도 릴리스 진위 여부(Authenticity)와 체크섬(Checksum) 무결성을 검증하는 자동화된 방어선이 필수적임을 시사합니다.
+
+본 엔트리는 GitHub Actions 워크플로우를 활용하여 외부 Terraform 프로바이더(Terraform Providers) 및 Vault 플러그인 등 주요 인프라 아티팩트의 서명(Signature)과 해시(Hash) 값을 엄격하게 검증하는 파이프라인 구축 패턴을 정의합니다.
+
+## 릴리스 무결성 검증 아키텍처
+
+인프라 배포 전 단계에서 외부에서 다운로드한 바이너리와 설정 파일이 정식 서명되었는지 확인하는 파이프라인 흐름입니다.
+
+```mermaid
+flowchart TD
+    A[
