@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1219,
+  "totalInvocations": 1220,
   "skipped": 29,
-  "searched": 1190,
-  "hit": 583,
+  "searched": 1191,
+  "hit": 584,
   "noMatch": 607,
-  "lastUpdated": "2026-12-09T23:19:17.649Z",
+  "lastUpdated": "2026-12-09T23:24:24.282Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -236,7 +236,7 @@
     "harness-engineering/github-actions-workflow-zero-second-failure-diagnosis": 5,
     "harness-engineering/github-actions-0s-failure-self-report-blind-spot": 5,
     "harness-engineering/branched-state-origin-main-targeted-fix-bypass": 4,
-    "context-engineering/agentic-branched-state-production-content-lag": 5,
+    "context-engineering/agentic-branched-state-production-content-lag": 6,
     "harness-engineering/github-actions-cross-workflow-version-consistency-audit": 2,
     "retros/2026-05-20-cycles-934-935": 6,
     "harness-engineering/agentic-alternation-lock-architectural-audit-mechanism": 3,
@@ -359,7 +359,9 @@
     "journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final": 1,
     "harness-engineering/wiki-journal-append-only-lint-false-positive-status": 1,
     "infrastructure/wiki-journal-append-only-lint-false-positive-status": 1,
-    "agents/autonomous-agent-long-term-memory-reflection-design": 1
+    "agents/autonomous-agent-long-term-memory-reflection-design": 1,
+    "infrastructure/self-hosted-runner-security-hardening-checklist": 1,
+    "harness-engineering/claude-code-harness-maximization-strategy": 1
   },
   "noMatchQueries": [
     {
@@ -1355,6 +1357,6 @@
     "health-alert 402 incident close": 1,
     "worker incident triage 402 family": 1
   },
-  "keywordSearched": 2,
-  "totalQueries": 1263
+  "keywordSearched": 3,
+  "totalQueries": 1264
 }
