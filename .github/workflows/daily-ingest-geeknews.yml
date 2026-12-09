@@ -111,6 +111,7 @@ jobs:
 
           ENTRIES_CREATED="${{ steps.scout.outputs.entries_created || '0' }}"
           DISPATCH_COUNT="${{ steps.scout.outputs.dispatch_count || '0' }}"
+          REAPPEAR_COUNT="${{ steps.scout.outputs.reappear_count || '0' }}"
           NEW_FILES="${{ steps.changes.outputs.new_files }}"
           MODIFIED="${{ steps.changes.outputs.modified }}"
 
@@ -119,7 +120,7 @@ jobs:
 
           ### Scout (Step 1)
           - playbook entries 생성: **${ENTRIES_CREATED}**
-          - moneyballscore Issue dispatch: **${DISPATCH_COUNT}**
+          - 워커 scout-idea 신규 issue: **${DISPATCH_COUNT}** / 기존 백로그 재등장 코멘트: **${REAPPEAR_COUNT}**
 
           ### Daily gap-pull (Step 2)
           - coverage-analyzer 기반 갭 충전 (source=\`gap-pull\`)
@@ -152,7 +153,7 @@ jobs:
             echo "| 단계 | 결과 |"
             echo "|---|---|"
             echo "| Scout (playbook entries) | ${{ steps.scout.outputs.entries_created || '0' }} |"
-            echo "| Scout (moneyballscore dispatch) | ${{ steps.scout.outputs.dispatch_count || '0' }} |"
+            echo "| Scout (워커 신규 issue / 재등장) | ${{ steps.scout.outputs.dispatch_count || '0' }} / ${{ steps.scout.outputs.reappear_count || '0' }} |"
             echo "| Gap-pull entries | (auto mode) |"
             echo "| 변경 감지 | ${{ steps.changes.outputs.has_changes }} |"
             if [ "${{ steps.pr.outputs.pr_url }}" != "" ]; then

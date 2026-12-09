@@ -24,6 +24,7 @@ import { fetchGeekNews, parseAtomFeed } from "./lib/rss-fetch.mjs";
 import { generateStructured, wrapExternalContent } from "./lib/gemini-client.mjs";
 import { generateCustomEntry, appendGithubOutput } from "./generate-lesson.mjs";
 import { CATEGORIES } from "./lib/categories.mjs";
+import { normalizeOpenIssues, resolveDuplicate, formatBacklogForPrompt } from "./lib/scout-dedup.mjs";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -79,7 +80,7 @@ const PROJECTS = [
 // articles 자체를 cap 으로 잘라 prompt 와 dispatch 영역을 1:1 일치시킴.
 const ARTICLES_CAP = 30;
 
-async function scoutArticles(articles) {
+async function scoutArticles(articles, openIssues = []) {
   const articleList = articles
     .map((a, i) => `${i + 1}. [${a.title}] — ${a.description.slice(0, 300)}`)
     .join("\n");
@@ -109,6 +110,9 @@ async function scoutArticles(articles) {
         // 이 필드 없이 inferCategoryFromText 에 맡기면 "이식 액션" 문장이 harness-engineering
         // 키워드와 우연 매칭되어 쏠림 (실 관찰: 2026-04-22 daily-ingest scout 2/2 harness).
         category: { type: "string", enum: CATEGORIES },
+        // 워커 매칭이 "열린 백로그" 이슈와 같은 테마면 그 이슈 번호, 신규면 0.
+        // 스크립트가 같은 워커의 open 목록에 실재하는지 검증 후에만 채택 (lib/scout-dedup.mjs).
+        duplicate_of: { type: "integer" },
       },
       required: ["article_index", "project_id", "relevance", "action_title", "action_plan", "reason"],
     },
@@ -125,6 +129,10 @@ ${projectDescriptions}
 
 ${wrappedArticles}
 
+## 이미 열린 워커 백로그 (scout-idea, 미처리)
+
+${formatBacklogForPrompt(openIssues)}
+
 ## 평가 기준 (모두 AND)
 
 1. **구체적 적용 가능** — 해당 프로젝트 기존 코드/아키텍처에 구체적으로 적용 가능한 변경
@@ -138,6 +146,8 @@ ${wrappedArticles}
 - 한 기사가 여러 프로젝트 매칭 가능
 - 억지 매칭 금지 — 3 조건 AND 엄격 적용
 - 최대 6개, 임팩트 큰 순서
+- **duplicate_of** (워커 매칭만): 위 "열린 워커 백로그" 에 같은 워커 + 같은 테마 이슈가 이미 있으면 그 번호(#없이 정수), 완전히 새 테마면 0.
+  표현만 다른 변주 (예: "셀프 호스팅 러너 보안 강화" vs "Self-hosted runner 권한 최소화") 는 중복으로 본다. 애매하면 중복 쪽으로.
 - **project_id=playbook** 매칭 시 \`category\` 필드에 아래 9개 중 하나 명시:
   ${CATEGORIES.join(", ")}
   (기사 내용이 어느 카테고리에 가장 적합한지 판단. 반복 매칭 시 한 카테고리에 쏠리지 않도록 주의 — 갭 있는 카테고리를 우선 고려)`;
@@ -252,6 +262,62 @@ ${match.action_plan}
   }
 }
 
+// ─── 피드백 루프: 열린 백로그 조회 + 재등장 코멘트 ─────────────────
+//
+// 2026-12-10 cycle 1627: open scout-idea 68건 누적 (같은 테마 변주가 매일 새 이슈).
+// 생성기가 자기 출력을 참조하도록 루프를 닫음 — 중복이면 신규 이슈 대신 기존 이슈에
+// "재등장" 코멘트 (재등장 횟수 = 우선순위 신호로 전환).
+
+function fetchOpenScoutIssues() {
+  try {
+    const out = execFileSync(
+      "gh",
+      [
+        "issue", "list",
+        "--repo", HUB_REPO,
+        "--state", "open",
+        "--label", "scout-idea",
+        "--limit", "300",
+        "--json", "number,title,labels",
+      ],
+      { encoding: "utf-8", timeout: 30000, stdio: ["ignore", "pipe", "pipe"] },
+    );
+    return normalizeOpenIssues(JSON.parse(out));
+  } catch (err) {
+    // fail-soft: 조회 실패 시 dedup 없이 기존 동작 (이슈 생성) 유지 — 경고만
+    console.warn(`   ⚠️ open scout-idea 조회 실패 → dedup 비활성: ${err.message}`);
+    return [];
+  }
+}
+
+function commentReappearance(dup, match, article) {
+  const body = `🔁 **재등장** — 같은 테마가 새 기사에서 다시 감지됨 (${dup.via}${dup.score ? ` ${dup.score.toFixed(2)}` : ""})
+
+- **기사**: ${article.title}
+- **링크**: ${article.link}
+- **이번 액션 제안**: ${match.action_title} (${match.relevance})
+
+${match.action_plan}
+
+> 🤖 scout-geeknews.mjs dedup — 신규 이슈 대신 기존 백로그에 누적. 재등장 횟수 = 우선순위 신호.`;
+
+  if (dryRun) {
+    console.log(`   [DRY] 재등장 코멘트 → #${dup.number} (${dup.via}): ${match.action_title}`);
+    return;
+  }
+  try {
+    execFileSync(
+      "gh",
+      ["issue", "comment", String(dup.number), "--repo", HUB_REPO, "--body", body],
+      { encoding: "utf-8", timeout: 30000, stdio: "pipe" },
+    );
+    console.log(`   🔁 재등장 → #${dup.number} (${dup.via}): ${match.action_title}`);
+  } catch (err) {
+    // 코멘트 실패 시 이슈 생성으로 폴백하지 않음 (중복 재생산 방지) — 로그만
+    console.error(`   ❌ 재등장 코멘트 실패 #${dup.number}: ${err.message}`);
+  }
+}
+
 // ─── Summary ──────────────────────────────────────────────────
 
 function generateSummary(playbookEntriesCreated, workerMatches) {
@@ -292,8 +358,11 @@ async function main() {
     return;
   }
 
+  const openIssues = fetchOpenScoutIssues();
+  console.log(`   열린 scout-idea 백로그: ${openIssues.length}건 (dedup 참조)\n`);
+
   console.log("2️⃣ Gemini 매칭...");
-  const matches = await scoutArticles(articles);
+  const matches = await scoutArticles(articles, openIssues);
   console.log(`   📊 ${matches.length}개 매칭\n`);
 
   // 분기:
@@ -340,18 +409,26 @@ ${m.action_plan}`;
 
   console.log(`\n4️⃣ 워커 Issue dispatch: ${workerMatches.length}개 매칭`);
   let workerDispatched = 0;
+  let workerReappeared = 0;
   for (const m of workerMatches) {
     const article = resolveArticle(articles, m.article_index, "worker dispatch");
     if (!article) continue;
+    const dup = resolveDuplicate(m, openIssues);
+    if (dup) {
+      commentReappearance(dup, m, article);
+      workerReappeared++;
+      continue;
+    }
     createDispatchIssue(m, article);
     workerDispatched++;
   }
-  console.log(`   📤 실 dispatch: ${workerDispatched}/${workerMatches.length}`);
+  console.log(`   📤 신규 issue: ${workerDispatched} / 재등장 코멘트: ${workerReappeared} / 매칭 ${workerMatches.length}`);
 
   // GitHub Actions outputs / summary
   const outputs = {
     entries_created: entriesCreated.length,
-    dispatch_count: workerMatches.length,
+    dispatch_count: workerDispatched,
+    reappear_count: workerReappeared,
   };
   if (entriesCreated.length > 0) {
     outputs.entry_slugs = entriesCreated.map((e) => e.slug).join(",");
