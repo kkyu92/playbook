@@ -24,6 +24,7 @@ import { fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
 import { generateWithValidation } from "./lib/llm-gen-validate.mjs";
 import { findNearDuplicateSlug, formatExistingTitlesForPrompt } from "./lib/entry-dedup.mjs";
 import { activeSlugs } from "./lib/archived-links.mjs";
+import { findUnsourcedIdentifiers } from "./lib/unsourced-identifiers.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 // 프롬프트의 "올해" 는 실행 시점에서 계산 — 상수로 박으면 1월 1일부터 생성 엔트리가 작년 기준으로 쓰인다
@@ -258,6 +259,7 @@ ${slugList || "(없음)"}
    - 1인칭 학습 관점 금지 — "이해했는가?" "공부해보라" 같은 표현 금지. 프로젝트 지식 그래프의 노드 관점으로 작성.
    - 한국어 + 영어 기술 용어 원문
    - 2000-3000자
+   - CVE·GHSA 같은 식별자는 주제나 참고 컨텍스트에 그대로 나온 것만 쓴다. 번호를 지어내지 마라 (생성 후 검사에서 거부됨). 예시가 필요하면 코드 블록 안에서만
    - h2(##), h3(###) 적절히 사용
    - MDX 문법 제약:
      * HTML void 태그는 self-closing (<br />, <hr />, <img />)
@@ -282,6 +284,9 @@ ${slugList || "(없음)"}
           if (!p.body || typeof p.body !== "string") return "body missing";
           if (!Array.isArray(p.connections)) return "connections not array";
           if (!Array.isArray(p.tags)) return "tags not array";
+          // 원문에 없는 CVE/GHSA → 재생성 (cycle 1647 — cycle 1646 의 지어낸 CVE entry 재발 차단)
+          const unsourced = findUnsourcedIdentifiers(p, `${topicText}\n${extraContext || ""}`);
+          if (unsourced.length > 0) return `원문에 없는 식별자: ${unsourced.join(", ")}`;
           return true;
         },
       }),
@@ -335,7 +340,7 @@ ${slugList || "(없음)"}
   });
 }
 
-function buildFrontmatter({ payload, category, connections, source }) {
+function buildFrontmatter({ payload, category, connections, source, sourceUrl }) {
   const today = new Date().toISOString().split("T")[0];
   const tags = [...new Set([...(payload.tags || []), category])];
   return {
@@ -349,6 +354,8 @@ function buildFrontmatter({ payload, category, connections, source }) {
     description: payload.description,
     type: "entry",
     source,
+    // 외부 원문 링크 — 나중에 사실 확인할 근거 (cycle 1646: 출처 없는 scout entry 는 검증 불가였음)
+    ...(sourceUrl ? { source_url: sourceUrl } : {}),
   };
 }
 
@@ -361,9 +368,10 @@ function buildFrontmatter({ payload, category, connections, source }) {
  * @param {string} [opts.category] — 지정 없으면 inferCategoryFromText
  * @param {string} [opts.extraContext] — 스카우트: RSS 기사 링크/요약
  * @param {"scout"|"gap-pull"|"manual"} [opts.source="manual"]
+ * @param {string} [opts.sourceUrl] — 외부 원문 링크 (scout 기사). frontmatter source_url 로 기록
  * @returns {Promise<{slug: string, path: string, evictions: Array}>}
  */
-export async function generateCustomEntry({ topicText, category, extraContext, source = "manual", skipRegen = false }) {
+export async function generateCustomEntry({ topicText, category, extraContext, source = "manual", sourceUrl, skipRegen = false }) {
   if (!skipRegen) regenerateManifest();
   const manifest = loadManifest();
   // 파일명 충돌 검사는 archived 포함 전체, 연결 후보는 활성만 (cycle 1643 — archived 를 후보로 주면
@@ -420,6 +428,7 @@ export async function generateCustomEntry({ topicText, category, extraContext, s
     category: cat,
     connections: validConnections,
     source,
+    sourceUrl,
   });
 
   const newEntry = {

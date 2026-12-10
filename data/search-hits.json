@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1239,
+  "totalInvocations": 1240,
   "skipped": 30,
-  "searched": 1209,
-  "hit": 602,
+  "searched": 1210,
+  "hit": 603,
   "noMatch": 607,
-  "lastUpdated": "2026-12-10T08:06:30.537Z",
+  "lastUpdated": "2026-12-10T08:09:01.671Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -169,7 +169,7 @@
     "agents/autonomous-ai-agent-decision-logic-implementation-patterns": 3,
     "agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti": 1,
     "solutions/ci-github-actions/2026-05-13-knip-cleanup-lockfile-drift": 11,
-    "evaluation/llm-output-hallucination-detection-pipeline-enhancement": 1,
+    "evaluation/llm-output-hallucination-detection-pipeline-enhancement": 2,
     "solutions/blog-autopilot/2026-06-02-silent-fail-cron-cancelled": 6,
     "context-engineering/agentic-branched-state-jit-search-accuracy-degradation": 13,
     "agents/autonomous-agent-long-term-memory-management": 1,
@@ -304,7 +304,7 @@
     "infrastructure/claude-code-harness-cost-optimization-reassessment": 1,
     "infrastructure/guard-test-pattern": 2,
     "prompt-engineering/llm-output-xpia-defense-pipeline-strengthening": 1,
-    "evaluation/llm-output-validation-automation-failure-prevention": 2,
+    "evaluation/llm-output-validation-automation-failure-prevention": 3,
     "evaluation/llm-output-validation-operational-discipline-enhancement": 1,
     "reports/ai-project-value-measurement-performance-reporting": 1,
     "agents/long-term-memory-management-systems-ai-agents": 1,
@@ -1373,6 +1373,6 @@
     "health-alert 402 incident close": 1,
     "worker incident triage 402 family": 1
   },
-  "keywordSearched": 21,
-  "totalQueries": 1283
+  "keywordSearched": 22,
+  "totalQueries": 1284
 }

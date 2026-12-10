@@ -399,6 +399,7 @@ ${m.action_plan}`;
         category: m.category,
         extraContext,
         source: "scout",
+        sourceUrl: article.link,
       });
       entriesCreated.push({ slug: result.slug, topic: m.action_title });
     } catch (err) {
