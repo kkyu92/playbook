@@ -24,7 +24,7 @@ import { fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
 import { generateWithValidation } from "./lib/llm-gen-validate.mjs";
 import { findNearDuplicateSlug, formatExistingTitlesForPrompt } from "./lib/entry-dedup.mjs";
 import { activeSlugs } from "./lib/archived-links.mjs";
-import { findUnsourcedIdentifiers } from "./lib/unsourced-identifiers.mjs";
+import { findUnsourcedIdentifiers, findUnsourcedClaims } from "./lib/unsourced-identifiers.mjs";
 import { stripYearAnchorCliche } from "./lib/year-anchor-cliche.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
@@ -261,6 +261,7 @@ ${slugList || "(없음)"}
    - 한국어 + 영어 기술 용어 원문
    - 2000-3000자
    - CVE·GHSA 같은 식별자는 주제나 참고 컨텍스트에 그대로 나온 것만 쓴다. 번호를 지어내지 마라 (생성 후 검사에서 거부됨). 예시가 필요하면 코드 블록 안에서만
+   - title·description 의 버전 붙은 제품/모델명 (예: "Xxx 5.2", "Xxx-4") 과 퍼센트·금액 수치는 주제나 참고 컨텍스트에 나온 것만 쓴다 (생성 후 검사에서 거부됨). 없으면 수치 없이 서술
    - h2(##), h3(###) 적절히 사용
    - MDX 문법 제약:
      * HTML void 태그는 self-closing (<br />, <hr />, <img />)
@@ -286,8 +287,12 @@ ${slugList || "(없음)"}
           if (!Array.isArray(p.connections)) return "connections not array";
           if (!Array.isArray(p.tags)) return "tags not array";
           // 원문에 없는 CVE/GHSA → 재생성 (cycle 1647 — cycle 1646 의 지어낸 CVE entry 재발 차단)
-          const unsourced = findUnsourcedIdentifiers(p, `${topicText}\n${extraContext || ""}`);
+          const sourceText = `${topicText}\n${extraContext || ""}`;
+          const unsourced = findUnsourcedIdentifiers(p, sourceText);
           if (unsourced.length > 0) return `원문에 없는 식별자: ${unsourced.join(", ")}`;
+          // 제목·설명의 원문에 없는 모델 버전명·수치 → 재생성 (cycle 1650 — cycle 1649 archive 사례)
+          const claims = findUnsourcedClaims(p, sourceText);
+          if (claims.length > 0) return `제목·설명에 원문에 없는 버전명/수치: ${claims.join(", ")} — 빼거나 원문 표기로`;
           return true;
         },
       }),

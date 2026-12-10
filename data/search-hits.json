@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1242,
+  "totalInvocations": 1243,
   "skipped": 30,
-  "searched": 1212,
+  "searched": 1213,
   "hit": 605,
-  "noMatch": 607,
-  "lastUpdated": "2026-12-10T08:15:15.312Z",
+  "noMatch": 608,
+  "lastUpdated": "2026-12-10T08:18:03.452Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -1221,6 +1221,12 @@
       "query": "worker incident triage 402 family",
       "timestamp": "2026-12-05T23:22:44.705Z",
       "topScore": 0.8334
+    },
+    {
+      "query": "생성 entry 원문에 없는 고유명사 수치 환각 검증",
+      "timestamp": "2026-12-10T08:18:03.451Z",
+      "topScore": 0.4545,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1373,8 +1379,9 @@
     "pnpm regression": 1,
     "health-alert heartbeat-stale production incident": 1,
     "health-alert 402 incident close": 1,
-    "worker incident triage 402 family": 1
+    "worker incident triage 402 family": 1,
+    "생성 entry 원문에 없는 고유명사 수치 환각 검증": 1
   },
-  "keywordSearched": 24,
-  "totalQueries": 1286
+  "keywordSearched": 25,
+  "totalQueries": 1287
 }
