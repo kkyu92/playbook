@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1236,
+  "totalInvocations": 1237,
   "skipped": 30,
-  "searched": 1206,
-  "hit": 599,
+  "searched": 1207,
+  "hit": 600,
   "noMatch": 607,
-  "lastUpdated": "2026-12-10T07:47:09.164Z",
+  "lastUpdated": "2026-12-10T07:50:17.492Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -94,7 +94,7 @@
     "agents/ruflo-multi-agent-orchestration-claude-code-playbooks": 1,
     "harness-engineering/agentic-loop-analytical-chain-lite-mode": 9,
     "context-engineering/ai-agent-remote-management-ux-persistent-web-terminals": 1,
-    "infrastructure/wiki-knowledge-roi-3axis-measurement": 20,
+    "infrastructure/wiki-knowledge-roi-3axis-measurement": 21,
     "retros/2026-05-19-cycles-801-804": 6,
     "harness-engineering/agent-multi-frequency-knowledge-pipeline": 2,
     "reports/week-2026-21": 1,
@@ -180,7 +180,7 @@
     "context-engineering/agentic-wiki-confidence-lifecycle": 8,
     "retros/2026-05-22-cycles-971-976": 1,
     "retros/2026-05-19-cycle-789": 1,
-    "infrastructure/agentic-wiki-entry-deletion-orphan-cascade": 2,
+    "infrastructure/agentic-wiki-entry-deletion-orphan-cascade": 3,
     "retros/2026-05-19-cycle-785": 2,
     "retros/2026-05-20-cycle-912": 1,
     "solutions/ci-github-actions/2026-05-13-refactor-const-rename-test-sync-gap": 3,
@@ -1372,6 +1372,6 @@
     "health-alert 402 incident close": 1,
     "worker incident triage 402 family": 1
   },
-  "keywordSearched": 18,
-  "totalQueries": 1280
+  "keywordSearched": 19,
+  "totalQueries": 1281
 }
