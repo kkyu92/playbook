@@ -13,7 +13,7 @@ tags:
 workers:
   - all
 confidence: 4
-last_verified: "2026-10-08"
+last_verified: "2026-12-10"
 connections:
   - context-engineering/hub-worker-compounding-pattern
   - context-engineering/agentic-branched-state-jit-search-accuracy-degradation
@@ -85,9 +85,14 @@ if: |
 
 **단점**: develop-cycle branch 의 production-breaking failure 놓칠 수 있음 (드물지만 가능). 현재 phase 에서는 signal/noise 비율 평가 후 결정.
 
+**평가 결과 (cycle 1636, 2026-12-10) — 필터 도입 보류**: `CI 실패: develop-cycle/` 제목 inbound 의 월별 건수 = 5월 46 / 6월 78 / 7월 40 / 8월 8 / 9~11월 0 / 12월 1. 워커 develop-cycle 이 PR CI 로 먼저 고치는 흐름이 정착하면서 원천 유입이 사실상 소멸. 월 1건 미만이면 필터 인프라 (워커 워크플로 수정 + 놓침 리스크) 보다 건별 triage 가 싸다. **재검토 조건**: 한 달 10건 이상으로 재상승 시.
+
+**확인 절차 (PR 동반 변종, 2분)**: `gh pr list -R <worker> --head <branch>` 로 PR 존재 확인 → `gh run list -R <worker> --branch <branch>` 에서 실패 run 이후 success run 이 있으면 superseded 확정 → close.
+
 ## 증거
 
 - **cycle 1020 (2026-05-26)**: moneyball develop-cycle plan #9 steps 1-4 (cycle 889-896) 실행 중 13개 Vercel failure + 1 CI failure → 허브 issues #1177-#1197. 모두 batch-close (moneyball 이미 cycle 907, plan #11 진행). 실제 재발 pattern 아님.
+- **cycle 1636 (2026-12-10)**: issue #6145 — moneyball `develop-cycle/season-default-offseason` PR #3278 의 b1614aa 가 snapshot-pitchers 테스트 2건 실패 (시즌 연도 자동 판정 도입 후 테스트 기대치 하드코딩 잔존). 2분 뒤 후속 커밋 65d9a24 가 기대치를 `kboSeasonYearAt` 로 동기 → 새 run success. 4개월 만의 첫 유입.
 - **Fingerprint 패턴**: `vercel-deploy-2fa9f80`, `vercel-deploy-379b239` 등 = plan #9 단계별 commit SHA
 
 ## 변종: main 브랜치 직접 push 자가-치유 storm (cycle 1580, 2026-10-08 진단)
