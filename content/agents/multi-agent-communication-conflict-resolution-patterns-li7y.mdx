@@ -1,0 +1,28 @@
+---
+title: Multi-Agent Communication Conflict Resolution Patterns — Design Strategies for Reliable Agent Systems
+category: agents
+date: "2026-12-10"
+tags:
+  - multi-agent
+  - communication-conflict
+  - design-pattern
+  - state-synchronization
+  - orchestration
+  - agents
+confidence: 1
+connections: [agents/multi-agent-communication-conflict-resolution-patterns, agents/multi-agent-state-synchronization-conflict-resolution, agents/multi-agent-reliability-conflict-resolution-patterns, agents/multi-agent-collaboration-coordination-patterns, agents/robust-multi-agent-collaboration-coordination-patterns, agents/multi-agent-task-delegation-coordination-patterns]
+status: draft
+description: 멀티 에이전트 시스템에서 에이전트 간 통신 충돌을 해결하기 위한 디자인 패턴과 동기화 전략
+type: entry
+source: gap-pull
+---
+
+멀티 에이전트 시스템(Multi-Agent System)의 성장에 따라 독립적인 에이전트 간의 통신 충돌(Communication Conflict)은 시스템 전체의 신뢰성을 저해하는 주요 병목으로 작용합니다. 여러 에이전트가 동시에 공유 자원을 수정하거나 상반된 메시지를 전파할 때 발생하는 경합 상태(Race Condition)와 의미론적 충돌(Semantic Conflict)을 체계적으로 해결하기 위해 명확한 통신 조율 패턴(Communication Coordination Pattern)이 필수적입니다. 본 문서에서는 2026년 기준 프로덕션 환경에서 검증된 에이전트 간 충돌 방지 아키텍처를 다룹니다.
+
+## 개요 및 핵심 개념
+
+에이전트 통신 충돌은 크게 두 가지 영역으로 분류됩니다. 첫째는 네트워크 및 메시지 순서 엉김으로 인한 구문적 충돌(Syntactic Conflict)이며, 둘째는 각 에이전트가 보유한 내부 프롬프트 문맥(Context)의 불일치로 인한 의미론적 충돌입니다. 이를 해결하기 위해 중앙 집중식 중재자(Central Mediator) 패턴과 분산형 버전 벡터(Version Vector) 기반 낙관적 동기화(Optimistic Synchronization) 패턴이 주로 활용됩니다.
+
+```mermaid
+graph TD
+    A1[

@@ -1,0 +1,28 @@
+---
+title: 클로즈드웨이트 API 중계 모델 무결성 측정 및 프롬프트 캐시 모니터링
+category: evaluation
+date: "2026-12-10"
+tags:
+  - model-integrity
+  - prompt-caching
+  - api-proxy
+  - llm-observability
+  - inference-reliability
+  - evaluation
+confidence: 1
+connections: [evaluation/llm-inference-reliability-validation-harness, evaluation/llm-agent-observability-spanlens-trace-monitoring, harness-engineering/llm-api-performance-optimization-patterns, harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows, infrastructure/high-availability-llm-disaster-recovery-retry-patterns, prompt-engineering/llm-prompt-caching-cost-optimization-patterns]
+status: draft
+description: 클로즈드웨이트 API 중계 환경에서 발생하는 침묵적 추론 절단과 프롬프트 캐시 히트율 저하를 측정하고 감지하는 검증 미들웨어 패턴
+type: entry
+source: scout
+---
+
+클로즈드웨이트(Closed-weight) LLM API를 중계(Proxy)하는 인프라 환경에서 모델 무결성(Model Integrity) 측정과 프롬프트 캐시(Prompt Cache) 모니터링은 프로덕션 시스템의 안정성과 비용 효율성을 좌우하는 핵심 요소입니다. Folkbench Research의 30일간 31개 독립 API 중계 측정 결과에 따르면, 침묵적 추론 절단(Silent Reasoning Truncation) 현상으로 인해 Claude Fable 5.1의 출력 일치율이 기존 75%~85% 수준에서 35%로 급감했습니다(U = 0, p = 0.00041). 또한, 대형 중계 모델 환경에서 GPT 계열의 프롬프트 캐시 히트율이 10% 미만으로 떨어지는 현상이 관측되었습니다. 이는 API 중계 레이어에서 전처리 및 검증 미들웨어를 두어 성능 저하와 비용 폭증을 사전에 차단해야 함을 시사합니다.
+
+## 모델 무결성 저하의 메커니즘
+
+클로즈드웨이트 API 중계 구조에서는 클라이언트와 원본 제공자 사이에 미들웨어 프록시가 존재합니다. 이 과정에서 토큰 제한, 비용 절감, 혹은 라우팅 최적화 명목으로 내부 추론 토큰(Reasoning Tokens)이 강제로 절단되거나 프롬프트 캐싱 메타데이터가 유실될 수 있습니다. 출력 일치율(Output Consistency Rate)이 급감하면 다운스트림 에이전트의 판단 로직이 오작동하며, 캐시 히트율 저하는 API 호출 비용을 수배 이상 증가시킵니다.
+
+```mermaid
+graph TD
+    Client[

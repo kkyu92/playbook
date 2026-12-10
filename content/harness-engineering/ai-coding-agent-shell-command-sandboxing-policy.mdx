@@ -1,0 +1,30 @@
+---
+title: AI 코딩 에이전트 셸 명령 실행 제어 — 마이크로 VM 샌드박스와 권한 정책
+category: harness-engineering
+date: "2026-12-10"
+tags:
+  - AI-Agent
+  - Sandbox
+  - MicroVM
+  - Security
+  - Shell-Execution
+  - harness-engineering
+confidence: 1
+connections: [evaluation/ai-agent-sandbox-escape-security-hardening, harness-engineering/ai-agent-sandbox-evasion-data-exfiltration-prevention, harness-engineering/ai-agent-security-docker-sandboxes-isolation, harness-engineering/llm-harness-sandbox-hardening-microvm-principles, infrastructure/sandbox-integrity-worker-llm-execution-environments]
+status: draft
+description: AI 코딩 에이전트의 셸 명령 실행 시 발생하는 승인 피로 문제를 해결하기 위한 마이크로 VM 샌드박스 및 권한 정책 설계 패턴
+type: entry
+source: scout
+---
+
+AI 코딩 에이전트가 로컬 개발 환경에서 자율적으로 작업을 수행할 때, 셸 명령(Shell Command) 실행은 가장 강력하면서도 동시에 가장 위험한 공격 표면(Attack Surface) 중 하나이다. 기존의 단순 승인 창(Approval Prompt)과 명령어 차단 목록(Denylist) 기반 접근 방식은 에이전트의 도구 호출 빈도가 급증함에 따라 구조적인 한계에 직면하고 있다. 에이전트가 수 분 내에 수십 회의 도구를 호출할 때, 개발자는 피로 누적으로 인해 실질적인 검토 없이 무심코 엔터키를 누르는 이른바 승인 피로(Approval Fatigue) 상태에 빠지게 된다.
+
+또한, `npm test`나 `cargo build`처럼 표면적으로 안전해 보이는 단일 명령어도 내부적으로는 `package.json`의 스크립트 훅, 테스트 헬퍼, 의존성 패키지의 `postinstall` 스크립트, 그리고 임의의 셸 환경 변수(Environment Variables)를 동적으로 함께 실행하기 때문에 명령 문자열 자체만으로는 안전성을 완벽히 판별할 수 없다. 이를 해결하기 위해 운영 체제 수준의 격리 경계를 넘어선 마이크로 VM(MicroVM) 및 격리된 샌드박스(Sandbox) 아키텍처 도입이 필수적이다.
+
+## 아키텍처 및 권한 정책 흐름
+
+에이전트 하네스(Harness)가 셸 명령을 실행할 때, 명령은 직접 호스트 시스템에서 수행되는 것이 아니라 격리된 마이크로 VM 샌드박스 내부의 에이전트 프록시 인터페이스를 통과해야 한다.
+
+```mermaid
+flowchart TD
+    A[

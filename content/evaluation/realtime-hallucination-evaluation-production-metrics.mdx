@@ -1,0 +1,102 @@
+---
+title: LLM 프로덕션 실시간 할루시네이션 평가 지표 — 아키텍처 및 파이프라인 구현
+category: evaluation
+date: "2026-12-10"
+tags:
+  - hallucination
+  - evaluation
+  - production
+  - observability
+  - pipeline
+confidence: 1
+connections: [evaluation/generative-ai-hallucination-automated-detection-evaluation, evaluation/llm-output-hallucination-detection-pipeline-enhancement, evaluation/llm-output-validation-pipeline-enhancement, evaluation/llm-agent-observability-spanlens-trace-monitoring, evaluation/rag-application-evaluation-retrieval-generation-quality]
+status: draft
+description: LLM 기반 프로덕션 환경에서 실시간으로 할루시네이션을 감지하고 평가하기 위한 지표 구성 전략과 파이프라인 아키텍처 설계 방법.
+type: entry
+source: gap-pull
+---
+
+## 프로덕션 실시간 할루시네이션 평가의 필요성
+
+LLM 기반 애플리케이션이 프로덕션 단계로 진입함에 따라, 정적 데이터셋을 활용한 오프라인 평가(Offline Evaluation)만으로는 실시간 트래픽에서 발생하는 환각(Hallucination) 현상을 차단하기에 한계가 존재한다. 사용자의 동적 입력과 시변(Time-varying) 지식 베이스 변화로 인해 실시간 추론 스트림에서 답변의 신뢰성을 검증하는 실시간 할루시네이션 평가 지표(Real-time Hallucination Evaluation Metrics) 구성은 필수적인 아키텍처 요구사항이 되었다.
+
+프로덕션 환경에서의 평가는 레이턴시(Latency) 제약과 비용 효율성을 동시에 만족해야 한다. 무거운 교차 검증 모델을 모든 요청에 동기식(Synchronous)으로 배치하는 것은 사용자 경험을 저하시키므로, 비동기 파이프라인(Asynchronous Pipeline)과 경량화된 평가 모델(Judge Model)을 조합한 다단계 검증 아키텍처가 요구된다.
+
+```mermaid
+graph TD
+    A[User Request] --> B[LLM Gateway / App Engine]
+    B --> C[LLM Generation Stream]
+    C --> D[Client Response Return]
+    C --> E[Async Telemetry Interceptor]
+    E --> F["Realtime Validation Engine"]
+    F --> G["Context Precision Check"]
+    F --> H["Faithfulness Scoring"]
+    G & H --> I[Observability & Alerting Store]
+```
+
+## 핵심 평가 지표 아키텍처
+
+실시간 프로덕션 환경에서 할루시네이션을 정량화하기 위해 다음 세 가지 핵심 지표를 복합적으로 구성한다. 각 지표는 RAG(Retrieval-Augmented Generation) 시스템의 검색된 컨텍스트와 생성된 응답 간의 일치도를 실시간으로 계산한다.
+
+- **충실도(Faithfulness):** 생성된 답변의 모든 주장이 제공된 컨텍스트에 의해 뒷받침되는지 측정한다. 근거 없는 정보 생성 비율을 파악하는 데 핵심적이다.
+- **답변 관련성(Answer Relevance):** 생성된 답변이 사용자의 원본 질문에 직접적으로 부합하는지 평가하며, 주제 이탈형 환각을 탐지한다.
+- **컨텍스트 정밀도(Context Precision):** 검색된 컨텍스트가 답변 생성에 실제로 기여했는지를 스코어링하여 불필요한 노이즈로 인한 환각 유발 가능성을 차단한다.
+
+아래 코드는 경량 검증 모델을 활용해 비동기로 충실도와 관련성을 평가하는 파이프라인의 파이썬 구현 예제이다.
+
+```python
+import asyncio
+import logging
+from typing import Dict, Any
+
+logger = logging.getLogger("hallucination-evaluator")
+
+async def evaluate_faithfulness(query: str, context: str, response: str) -> float:
+    # 경량화된 Judge 모델을 통한 실시간 충실도 평가 로직
+    # 반환값은 0.0 에서 1.0 사이의 점수
+    prompt = f"Context: {context}\nResponse: {response}\nEvaluate if the response is fully derived from context. Return float score."
+    # 가상의 LLM 호출 및 파싱
+    score = await mock_lightweight_judge_call(prompt)
+    return score
+
+async def realtime_hallucination_guard(telemetry_payload: Dict[str, Any]) -> None:
+    query = telemetry_payload.get("query", "")
+    context = telemetry_payload.get("context", "")
+    response = telemetry_payload.get("response", "")
+    
+    try:
+        faithfulness_score = await evaluate_faithfulness(query, context, response)
+        if faithfulness_score < 0.75:
+            logger.warn(f"Low faithfulness detected: {faithfulness_score}, query: {query}")
+            # 비동기 알람 전송 또는 대시보드 메트릭 기록
+    except Exception as e:
+        logger.error(f"Hallucination evaluation pipeline failed: {str(e)}")
+
+async def dispatch_evaluation_task(payload: Dict[str, Any]) -> None:
+    asyncio.create_task(realtime_hallucination_guard(payload))
+```
+
+## 트레이드오프
+
+실시간 할루시네이션 평가 지표 구성을 설계할 때 고려해야 할 핵심 트레이드오프는 다음과 같다.
+
+- **동기식 차단 vs 비동기 모니터링**
+  - 장점: 동기식 차단은 악성 환각 응답이 사용자에게 도달하는 것을 원천 방지한다.
+  - 단점: API 응답 레이턴시가 수백 밀리초에서 수초 이상 증가하여 사용자 경험이 심각하게 저하된다. 실무에서는 대부분 비동기 모니터링(Async Monitoring)을 채택하고 치명적인 경우에만 서킷 브레이커를 동작시킨다.
+- **경량 저비용 Judge 모델 vs 대형 고정밀 Judge 모델**
+  - 장점: 경량 모델은 높은 처리량과 낮은 비용을 보장하여 대규모 트래픽에 적합하다.
+  - 단점: 미묘한 맥락의 환각이나 복잡한 논리 오류를 포착하는 데 한계가 있어False Negative 비율이 증가할 수 있다.
+- **슬라이딩 윈도우 집계 vs 개별 응답 평가**
+  - 장점: 슬라이딩 윈도우 기반 집계는 누적된 트렌드와 시스템적 드리프트를 감지하기 용이하다.
+  - 단점: 개별 사용자가 겪는 즉각적인 환각 사고에 대한 실시간 대응이 지연될 수 있다.
+
+## 실전 체크리스트
+
+프로덕션 환경에 실시간 할루시네이션 평가 파이프라인을 배포하기 전에 다음 항목을 반드시 검증해야 한다.
+
+- [ ] 실시간 평가 파이프라인의 처리 지연 시간(P99 Latency)이 전체 서비스 응답 시간의 5% 미만으로 유지되는가?
+- [ ] Judge 모델의 호출 실패 및 타임아웃 발생 시 메인 트래픽에 영향을 주지 않도록 논블로킹(Non-blocking) 처리와 서킷 브레이커가 구현되어 있는가?
+- [ ] 충실도 및 관련성 점수 계산을 위한 프롬프트와 파서가 출력 형식 오류(Parsing Error) 없이 안정적으로 동작하는가?
+- [ ] 실시간 평가 결과가 중앙 관측성(Observability) 플랫폼 및 대시보드에 시계열 메트릭으로 수집되는가?
+- [ ] 환각 점수가 임계값(예: 0.75) 이하로 떨어졌을 때 슬랙(Slack)이나 페이저듀티(PagerDuty)로 실시간 경고가 전송되는가?
+- [ ] LLM 프롬프트 또는 백엔드 모델 변경 시 평가 지표의 베이스라인 드리프트(Drift)를 감지할 수 있는 회귀 테스트셋이 마련되어 있는가?
