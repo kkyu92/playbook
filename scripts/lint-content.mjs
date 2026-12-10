@@ -6,6 +6,7 @@ import { checkConnectionPrefix } from "./lib/develop-cycle-hub-check.mjs";
 import { detectCollapsedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { findNearDuplicatePairs, excludeReviewedPairs, NEAR_DUP_THRESHOLD } from "./lib/entry-dedup.mjs";
 import { daysSince, findStale, findUnused, findGraveCandidates } from "./lib/wiki-grave.mjs";
+import { isArchived } from "./lib/entry-status.mjs";
 import { findArchivedLinks, planArchivedLinkRewire, replaceConnectionsLine } from "./lib/archived-links.mjs";
 
 // /lint 의 결정론적 검사 부분.
@@ -218,7 +219,7 @@ function checkMalformedBody(entries) {
   // generate-lesson 생성 루프에서 차단하지만 (cycle 1632), 수동 편집/다른 경로 유입 회귀 가드.
   // journal (append-only) + archived (prod 비노출) 제외.
   return entries
-    .filter((e) => !e.slug.startsWith("journal/") && e.frontmatter.status !== "archived")
+    .filter((e) => !e.slug.startsWith("journal/") && !isArchived(e))
     .flatMap((e) => {
       const out = [];
       const collapsed = detectCollapsedBody(e.body || "");
@@ -234,7 +235,7 @@ function checkNearDuplicates(entries) {
   // 생성 경로 (gap-pull) 는 cycle 1635 부터 차단, 이 섹션은 기존 누적분 + 다른 경로 유입 가시화.
   // journal (series 번호만 다른 정상 유사 slug) + archived (이미 통합됨) 제외. 경고만 (strict 미포함).
   const slugs = entries
-    .filter((e) => !e.slug.startsWith("journal/") && !e.slug.startsWith("reports/") && e.frontmatter.status !== "archived")
+    .filter((e) => !e.slug.startsWith("journal/") && !e.slug.startsWith("reports/") && !isArchived(e))
     .map((e) => e.slug);
   // 본문 비교로 "다른 하위 주제" 판정된 쌍은 제외 (data/near-dup-reviewed.json, cycle 1639)
   const reviewed = fs.existsSync(NEAR_DUP_REVIEWED_FILE)

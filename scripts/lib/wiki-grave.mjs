@@ -12,7 +12,9 @@
  * (cycle 1638 통합 사례). inbound 0 = 바로 archive 해도 그래프가 안 깨지는 집합.
  */
 
-export const isArchived = (e) => e.frontmatter.status === "archived";
+import { isArchived } from "./entry-status.mjs";
+
+export { isArchived };
 export const isSeriesEntry = (e) =>
   e.slug.startsWith("journal/") || e.slug.startsWith("reports/") || Boolean(e.frontmatter.series);
 

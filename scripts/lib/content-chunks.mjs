@@ -7,6 +7,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { findFilesByExt } from "./fs-helpers.mjs";
+import { isArchivedStatus } from "./entry-status.mjs";
 
 // Phase 2 (Journal 025의 발견): docs/solutions, docs/retros 도 인덱싱.
 // "에러 메시지 → 과거 솔루션" JIT 검색의 핵심 high-value 자산.
@@ -119,7 +120,7 @@ export function collectChunks(root = process.cwd()) {
       const { data, content } = matter(raw);
 
       // archived 엔트리는 JIT 검색 대상에서 제외 (중복/통합 산물이 검색 결과를 오염시키는 것 방지)
-      if (data.status === "archived") continue;
+      if (isArchivedStatus(data.status)) continue;
 
       const parts = rel.split(path.sep);
       const basename = parts[parts.length - 1].slice(0, -source.ext.length);

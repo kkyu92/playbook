@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { CATEGORIES, CATEGORY_LABELS } from "./lib/categories.mjs";
 import { loadMdxEntries } from "./lib/fs-helpers.mjs";
+import { isArchived } from "./lib/entry-status.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const OUTPUT_FILE = path.join(
@@ -147,7 +148,7 @@ function main() {
   const allSlugs = new Set(entries.map((e) => e.slug));
   const nodes = entries
     // archived = 중복/통합 산물 → 프로덕션 그래프 제외 (draft 와 동일 취급, JIT 검색 제외 정책과 정합)
-    .filter((e) => !["draft", "archived"].includes(e.frontmatter.status) || process.env.NODE_ENV !== "production")
+    .filter((e) => !(e.frontmatter.status === "draft" || isArchived(e)) || process.env.NODE_ENV !== "production")
     .map((e) => ({
       id: e.slug,
       label: e.frontmatter.title,

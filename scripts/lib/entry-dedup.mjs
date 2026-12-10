@@ -16,6 +16,8 @@
  *   0.7 이하부터 같은 테마의 다른 하위 주제가 섞이기 시작 → 0.8 = 보수적 차단선.
  */
 
+import { isArchived } from "./entry-status.mjs";
+
 export const NEAR_DUP_THRESHOLD = 0.8;
 
 // 거의 모든 slug 에 붙는 범용어 — 남겨두면 서로 다른 주제도 유사도가 부풀려짐
@@ -106,7 +108,7 @@ export function formatExistingTitlesForPrompt(entries, categories, maxPerCategor
   const sections = [];
   for (const cat of categories) {
     const list = entries
-      .filter((e) => e.slug.startsWith(`${cat}/`) && e.frontmatter?.status !== "archived")
+      .filter((e) => e.slug.startsWith(`${cat}/`) && !isArchived(e))
       .sort((x, y) => String(y.frontmatter?.date ?? "").localeCompare(String(x.frontmatter?.date ?? "")))
       .slice(0, maxPerCategory)
       .map((e) => `- ${e.frontmatter?.title ?? e.slug}`);

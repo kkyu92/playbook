@@ -9,7 +9,9 @@
  * 통합 대상 해석은 src/lib/content.ts getMergedInto / resolveMergeTarget 과 같은 규칙.
  */
 
-export const isArchived = (e) => e?.frontmatter?.status === "archived";
+import { isArchived } from "./entry-status.mjs";
+
+export { isArchived };
 
 /** archived description 의 "(중복 — <slug> 로 통합" 표기에서 통합 대상 slug. 없으면 null. */
 export function getMergedInto(description) {
