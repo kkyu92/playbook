@@ -4,7 +4,7 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { rehypeMermaid } from "@/lib/remark-mermaid";
 import rehypeShiki from "@shikijs/rehype";
-import { getEntry, getAllSlugs, getManifest } from "@/lib/content";
+import { getEntry, getAllSlugs, getManifest, resolveMergeTarget, isArchived } from "@/lib/content";
 import { SummaryCard } from "@/components/summary-card";
 import { mdxComponents } from "@/components/mdx-components";
 import { EntryNav } from "@/components/entry-nav";
@@ -48,10 +48,15 @@ export async function generateMetadata({
   ogUrl.searchParams.set("title", entry.frontmatter.title);
   ogUrl.searchParams.set("category", entry.frontmatter.category);
 
+  const archived = isArchived(entry.frontmatter);
+  const mergedInto = archived ? resolveMergeTarget(slug) : null;
+
   return {
     title: entry.frontmatter.title,
     description: entry.frontmatter.description,
-    alternates: { canonical: `/wiki/${slug}` },
+    alternates: { canonical: `/wiki/${mergedInto ?? slug}` },
+    // archived: 통합 대상이 있으면 canonical 로 넘기고, 없으면 색인 제외 (두 신호 혼용 X)
+    ...(archived && !mergedInto && { robots: { index: false, follow: true } }),
     openGraph: {
       title: entry.frontmatter.title,
       description: entry.frontmatter.description,
@@ -85,14 +90,17 @@ export default async function WikiEntryPage({
   const readingTime = Math.max(1, Math.round(charCount / 500));
 
   const manifest = getManifest();
+  const archived = isArchived(entry.frontmatter);
+  const mergedInto = archived ? resolveMergeTarget(slug) : null;
+  const mergedTarget = mergedInto ? getEntry(mergedInto) : null;
 
-  // 이전/다음 엔트리 (같은 카테고리 내)
+  // 이전/다음 엔트리 (같은 카테고리 내) — archived 는 공개 목록 밖이라 네비게이션 없음
   const sameCat = manifest.entries.filter(
     (e) => e.frontmatter.category === entry.frontmatter.category
   );
   const currentIdx = sameCat.findIndex((e) => e.slug === slug);
   const prevEntry = currentIdx > 0 ? { slug: sameCat[currentIdx - 1].slug, title: sameCat[currentIdx - 1].frontmatter.title } : null;
-  const nextEntry = currentIdx < sameCat.length - 1 ? { slug: sameCat[currentIdx + 1].slug, title: sameCat[currentIdx + 1].frontmatter.title } : null;
+  const nextEntry = currentIdx >= 0 && currentIdx < sameCat.length - 1 ? { slug: sameCat[currentIdx + 1].slug, title: sameCat[currentIdx + 1].frontmatter.title } : null;
 
   // Outgoing connections (이 엔트리가 참조하는 것)
   const outgoing = new Set(entry.frontmatter.connections);
@@ -189,6 +197,27 @@ export default async function WikiEntryPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {archived && (
+        <div
+          role="note"
+          className="mb-6 rounded-[var(--radius-md)] border border-warning bg-warning/10 p-4 text-sm"
+        >
+          <p className="font-semibold text-warning">보관된 글입니다</p>
+          {mergedTarget ? (
+            <p className="mt-1 text-muted">
+              중복 정리로 다른 글에 통합되었습니다. 최신 내용은{" "}
+              <Link href={`/wiki/${mergedInto}`} className="text-accent underline underline-offset-2">
+                {mergedTarget.frontmatter.title}
+              </Link>
+              에서 보세요.
+            </p>
+          ) : (
+            <p className="mt-1 text-muted">
+              더 이상 갱신하지 않는 글이라 목록과 검색에서 빠졌습니다. 기록용으로만 남겨 둡니다.
+            </p>
+          )}
+        </div>
+      )}
       <SummaryCard frontmatter={entry.frontmatter} slug={slug} readingTime={readingTime} />
 
       <div className="prose-custom">{content}</div>

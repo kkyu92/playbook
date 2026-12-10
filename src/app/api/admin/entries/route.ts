@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getManifest } from "@/lib/content";
+import { getFullManifest } from "@/lib/content";
 import { frontmatterSchema } from "@/lib/schema";
 import { createFile } from "@/lib/github";
 import matter from "gray-matter";
 
 // GET: 전체 엔트리 목록
 export async function GET() {
-  const manifest = getManifest();
+  const manifest = getFullManifest();
   return NextResponse.json(manifest.entries);
 }
 
