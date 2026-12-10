@@ -7,7 +7,9 @@
 **임시 조치 (cycle 1612)**: `pnpm-workspace.yaml` 에 `verifyDepsBeforeRun: false` 만 박제 (lockfile 무변경 — CI pnpm 10 `--frozen-lockfile` 보호). JIT 검색은 `pnpm run search` 로 호출.
 **정식 이전 (R6 해소 후)**: overrides + onlyBuiltDependencies 를 pnpm-workspace.yaml 로 이동 → `ci.yml` 등 workflow pnpm `version: 10` → 12 bump → `pnpm install` 로 lockfile 재생성 → package.json "pnpm" field 제거. R6 diverged 상태에서 lockfile churn 은 충돌 표면만 키우므로 보류.
 
-## [P1] batch push 지연으로 로컬 fix 가 origin 기준 자동화에 미반영 — daily-ingest CI 매일 재발 (cycle 1609 fix-incident 진단, 2026-11-09)
+## [DONE 2026-12-10] batch push 지연으로 로컬 fix 가 origin 기준 자동화에 미반영 — daily-ingest CI 매일 재발 (cycle 1609 fix-incident 진단, 2026-11-09)
+
+**해소 (2026-12-10, 사용자 세션)**: 로컬 20 커밋 push (`3a8fedff`, CI 5종 green) → stale auto-ingest PR 41건 (#≤6114) close + 브랜치 삭제. 재발 방지: 허브 회전 끝 자동 1회 push (`~/.develop-cycle-hub/batch-push.sh`, watch.sh end-of-batch 호출) — 로컬 커밋이 며칠씩 origin 에 미도달하는 구조 자체를 제거.
 
 **상태**: 🟡 근본 원인 해소 (2026-12-07 `06ccd31b` merge 로 `727642ed` origin 반영 → 12-08 이후 daily-ingest PR 정상 머지). **잔여 = 사용자 batch push 후 PR 41건 close**.
 **후속 (cycle 1626, 2026-12-10)**: 그 사이 auto-ingest PR **41건** (#5030 10-23 ~ #6114 12-07) 이 CI 실패로 open 누적 — 경보 0. update-branch 불가 (cross-update 가 기존 entry 를 수정해 대량 충돌). → 신규 파일만 local main 에 구출: **scout 71 + journal 092~095 4 = 75건 import** (MDX/Mermaid 1131 검증 통과, lint clean). **gap-pull 74건은 skip** — PR 미머지로 coverage 가 안 바뀌어 같은 갭을 매일 재충전한 근사 중복 (예: `multi-agent-system-design-patterns-*` 5종). 브랜치는 origin 에 남아 있어 필요 시 복구 가능. cross-update(역방향 connections) 1191건도 미반영.
@@ -18,7 +20,9 @@
 **Action (사용자 영역)**: batch push 시점에 자동 해소 예정 (추가 코드 수정 불필요). push 전까지는 daily-ingest PR 들의 CI red 는 예상된 noise — 재조사 불필요.
 **관련**: `docs/solutions/ci-github-actions/2026-11-09-unpushed-fix-recurs-on-origin-based-branches.md` (신규, 재발 탐지 체크리스트 포함)
 
-## [P0] 🔴 moneyball prod 6주 고정 + 신규 배포 즉시 실패 (cycle 1625 진단, 2026-12-08~) — 402 후속 phase
+## [DONE 2026-12-10] moneyball prod 6주 고정 + 신규 배포 즉시 실패 (cycle 1625 진단, 2026-12-08~) — 402 후속 phase
+
+**해소 (2026-12-10, 워커 측 확인)**: 원인 2단계. ① `apps/moneyball/vercel.json` `ignoreCommand` 394자 → Vercel schema 256자 제한 위반으로 빌드 시작 전 실패 ("0초 failure" 실체, 402 차단에 가려져 있다가 해제 후 노출) → 로직을 `vercel-ignore.sh` 로 분리 + 256자 guard test (#3265). ② 이후 CANCELED 는 `.deploy-hold` 배치 보류 장치의 설계된 동작 → 워커 cycle 4310 이 hold 해제 (#3272), prod `088b683`→`35400c3`, 라우트 200·캐시 HIT 확인. 허브 측 추가 작업 없음.
 
 **상태**: 🔴 OPEN — 사용자 Vercel 확인 필요 (hub 는 vercel 인증 없음).
 **실측 (cycle 1625, 2026-12-10)**: 402 `DEPLOYMENT_DISABLED` 는 **해소** (`curl /api/version` → 200). 그러나 서빙 sha = `48effc5` (2026-10-26, 차단 직전 마지막 성공 배포) — main 대비 **1272 커밋 뒤처짐**. 12-08 부터 배포가 다시 생성되지만 8건 전부 생성과 같은 초에 failure (빌드 미실행, 사람/bot 커밋 무관). 허브 배포는 정상 → moneyball 프로젝트 단위 문제.
