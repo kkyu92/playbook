@@ -19,24 +19,24 @@ description: >-
   develop-cycle-hub 자율 사이클의 4차원 metric 자동 박제 페이지. cycle retro 끝 + cron daily 자동
   갱신.
 auto_updated: true
-last_updated: '2026-12-10T07:51:19.095Z'
-last_cycle: 1640
+last_updated: '2026-12-10T07:55:57.009Z'
+last_cycle: 1642
 source: manual
 ---
 # Closed-Loop Health Dashboard
 
 > **자동 갱신** — develop-cycle-hub 매 사이클 retro 끝 + cron daily.
-> 직전 cycle: **1640**. 마지막 update: 2026-12-10T07:51:19.092Z.
+> 직전 cycle: **1642**. 마지막 update: 2026-12-10T07:55:57.006Z.
 
 ## 4차원 Metric
 
 | 차원 | Metric | 현재 |
 |---|---|---|
 | **Input** | dispatch 누적 (lesson / meta-pattern / chain-evolution) | 16 / 29 / 1 |
-| **Process** | chain pool 분포 (직전 20) | curate=8 / worker-incident-triage=6 / fix-incident=3 / closed-loop-design=1 / skill-evolution=1 / review-code=1 |
+| **Process** | chain pool 분포 (직전 20) | curate=8 / worker-incident-triage=5 / fix-incident=3 / closed-loop-design=1 / skill-evolution=1 / review-code=1 / polish-ui=1 |
 | **Process** | retro-only 비율 | 0/20 (0%) |
 | **Output** | PR ship (직전 10) | 0 |
-| **Feedback** | 0회 chain (직전 20) | explore-idea, polish-ui, dimension-cycle, expand-scope, design-system |
+| **Feedback** | 0회 chain (직전 20) | explore-idea, dimension-cycle, expand-scope, design-system |
 
 ## skill-evolution Trigger 평가
 
@@ -44,19 +44,19 @@ source: manual
 |---|---|---|---|---|
 | 1 | `chain-evolution` commit 누적 | 1 | 5 | ❌ |
 | 2 | 같은 chain 5회 연속 fail | N/A | 5 | ❌ |
-| 3 | `cycle_n % 50 == 0` (milestone) | 1640 | 50 | ❌ |
+| 3 | `cycle_n % 50 == 0` (milestone) | 1642 | 50 | ❌ |
 | 4 | `meta-pattern` body "SKILL 갱신 필요" | 감지됨 | 1 | ✅ |
-| 5 | 0회 chain (직전 20) + skip 조건 미충족 | 5 | 자율 | ✅ |
+| 5 | 0회 chain (직전 20) + skip 조건 미충족 | 4 | 자율 | ✅ |
 
 ## 최근 Cycles (직전 5)
 
 | Cycle | Chain | Outcome | PR |
 |---|---|---|---|
+| 1642 | polish-ui | success | — |
+| 1641 | curate | success | — |
 | 1640 | review-code | success | — |
 | 1639 | curate | success | — |
 | 1638 | curate | success | — |
-| 1637 | fix-incident | success | — |
-| 1636 | worker-incident-triage | success | — |
 
 ## Methodology
 
