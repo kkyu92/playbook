@@ -26,7 +26,7 @@ LLM 기반 에이전트 워크플로우는 그 복잡성만큼이나 효율적�
 
 `agent-otel-kit`은 경량 Go CLI 도구와 OpenTelemetry Collector 설정을 포함하여 구성됩니다. 로컬 환경에서 `docker compose up` 명령 한 번으로 OpenTelemetry Collector, Prometheus (메트릭), Loki (로그), Tempo (트레이스)와 Grafana 및 Perses 대시보드가 자동으로 배포됩니다. 각 LLM 에이전트(Claude Code, Gemini CLI 등)는 `agent-otel-kit setup <agent_name>` 명령을 통해 OpenTelemetry Collector로 데이터를 전송하도록 설정됩니다.
 
-이러한 구조를 통해 LLM API 요청은 물론, 각 에이전트가 어떤 도구를 언제 호출했는지, 그 결과는 어떠했는지 등의 상세한 트레이스 정보까지 수집할 수 있습니다. 이는 에이전트의 행동을 디버깅하고 최적화하는 데 결정적인 역할을 합니다. 특히 2026년 현재, LLM 기반 시스템의 복잡도가 증가하면서 '블랙박스'와 같았던 에이전트의 내부 동작을 가시화하는 것이 중요한 트렌드로 자리잡고 있습니다.
+이러한 구조를 통해 LLM API 요청은 물론, 각 에이전트가 어떤 도구를 언제 호출했는지, 그 결과는 어떠했는지 등의 상세한 트레이스 정보까지 수집할 수 있습니다. 이는 에이전트의 행동을 디버깅하고 최적화하는 데 결정적인 역할을 합니다. 특히 최근 LLM 기반 시스템의 복잡도가 증가하면서 '블랙박스'와 같았던 에이전트의 내부 동작을 가시화하는 것이 중요한 트렌드로 자리잡고 있습니다.
 
 ```mermaid
 graph TD

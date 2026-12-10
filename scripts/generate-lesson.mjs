@@ -25,6 +25,7 @@ import { generateWithValidation } from "./lib/llm-gen-validate.mjs";
 import { findNearDuplicateSlug, formatExistingTitlesForPrompt } from "./lib/entry-dedup.mjs";
 import { activeSlugs } from "./lib/archived-links.mjs";
 import { findUnsourcedIdentifiers } from "./lib/unsourced-identifiers.mjs";
+import { stripYearAnchorCliche } from "./lib/year-anchor-cliche.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 // 프롬프트의 "올해" 는 실행 시점에서 계산 — 상수로 박으면 1월 1일부터 생성 엔트리가 작년 기준으로 쓰인다
@@ -253,7 +254,7 @@ ${slugList || "(없음)"}
    - 핵심 개념부터 (왜 중요한지)
    - 실제 동작하는 코드 예제 (카테고리에 맞는 언어)
    - Mermaid 다이어그램 1개 이상 (\`\`\`mermaid 코드 블록)
-   - ${CURRENT_YEAR}년 기준 최신 동향 반영. 단 title·description 에는 연도를 넣지 마라 (해가 바뀌면 엔트리가 낡아 보인다 — 작성 시점은 frontmatter date 가 기록한다)
+   - 최신 동향 반영 (지금은 ${CURRENT_YEAR}년). 단 title·description·본문 어디에도 "${CURRENT_YEAR}년 현재," 같은 연도 고정 표현을 쓰지 마라 (해가 바뀌면 엔트리가 낡아 보인다 — 작성 시점은 frontmatter date 가 기록한다). 사건·발표 시점 같은 사실 날짜는 써도 된다
    - 중간에 "## 트레이드오프" 섹션: 이 패턴/접근의 장단점 3~5개. 각 항목에 "언제 좋고/언제 나쁜지" 명시 (다른 엔트리가 이 문서를 참조할 때 판단 근거)
    - 마지막에 "## 실전 체크리스트" 섹션: 이 지식을 프로젝트에 적용할 때 검증할 항목 5~7개 (구체적 / 측정 가능 / 체크박스 형식 "- [ ] ...")
    - 1인칭 학습 관점 금지 — "이해했는가?" "공부해보라" 같은 표현 금지. 프로젝트 지식 그래프의 노드 관점으로 작성.
@@ -291,6 +292,15 @@ ${slugList || "(없음)"}
         },
       }),
     autoFixers: [
+      // "2026년 현재," 류 연도 고정 상투어 → "최근" (cycle 1648 — 프롬프트 지시만으론 신규 12.5% 재발)
+      (payload) => {
+        const { fixed, count } = stripYearAnchorCliche(payload.body);
+        if (count > 0) {
+          payload.body = fixed;
+          console.log(`   🔧 연도 고정 상투어 ${count}건 정리`);
+        }
+        return { autoFixed: count > 0, issues: [] };
+      },
       // 중첩 헤딩 autoFix — `### ## 트레이드오프` / `**## ...**` (prompt 리터럴 감싸기, cycle 1632 실측 19건)
       (payload) => {
         const { fixed, count } = normalizeNestedHeadings(payload.body);

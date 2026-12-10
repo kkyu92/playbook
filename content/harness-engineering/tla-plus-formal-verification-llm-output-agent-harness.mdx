@@ -18,7 +18,7 @@ type: entry
 source: scout
 ---
 
-LLM(Large Language Model)이 생성하는 출력의 신뢰성과 에이전트 하네스(Agent Harness)의 복잡한 제어 로직에 대한 검증은 2026년 현재 가장 중요한 엔지니어링 과제 중 하나입니다. 기존의 런타임 테스트나 스키마 유효성 검사만으로는 시스템의 잠재적인 논리적 결함이나 동시성 문제를 완전히 해결하기 어렵습니다. 이러한 문제를 해결하기 위한 방법론으로 TLA+(Temporal Logic of Actions)를 활용한 형식적 검증(Formal Verification)이 부상하고 있습니다.
+LLM(Large Language Model)이 생성하는 출력의 신뢰성과 에이전트 하네스(Agent Harness)의 복잡한 제어 로직에 대한 검증은 최근 가장 중요한 엔지니어링 과제 중 하나입니다. 기존의 런타임 테스트나 스키마 유효성 검사만으로는 시스템의 잠재적인 논리적 결함이나 동시성 문제를 완전히 해결하기 어렵습니다. 이러한 문제를 해결하기 위한 방법론으로 TLA+(Temporal Logic of Actions)를 활용한 형식적 검증(Formal Verification)이 부상하고 있습니다.
 
 ## TLA+ 개요 및 필요성
 TLA+는 분산 및 동시 시스템의 사양(Specification) 및 검증(Verification)을 위한 수학적 언어입니다. 르네 라부르(Leslie Lamport)에 의해 개발된 TLA+는 시스템의 모든 가능한 상태와 상태 전이(State Transition)를 엄밀하게 정의하고, 시스템이 항상 특정 속성(Property)을 만족하는지 수학적으로 증명할 수 있게 합니다. TLC(TLA+ Checker)와 같은 모델 체커(Model Checker)는 이러한 사양을 기반으로 모든 가능한 실행 경로를 탐색하며 불변성(Invariants)이나 안전성(Safety), 활성(Liveness) 속성이 위반되는지 확인하여 설계 단계에서 오류를 발견하도록 돕습니다.

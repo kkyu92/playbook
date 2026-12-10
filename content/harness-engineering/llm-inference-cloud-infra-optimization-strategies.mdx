@@ -28,7 +28,7 @@ LLM 추론은 모델 크기가 페타바이트(PB)를 넘어서는 경우도 많
 #### 1. GPU 하드웨어 및 소프트웨어 스택 선택
 
 *   **GPU 인스턴스 최적화**: NVIDIA H100, A100과 같은 고성능 GPU는 LLM 추론에 필수적입니다. 클라우드 제공자(AWS, GCP, Azure)별로 다양한 인스턴스 타입이 존재하며, 워크로드 특성(모델 크기, 배치 크기, 레이턴시 요구사항)에 맞춰 적절한 인스턴스를 선택해야 합니다. 예를 들어, Batch 추론에는 대용량 메모리를 가진 인스턴스가 유리하며, 실시간 대화형 서비스에는 저지연성(Low-latency)이 중요합니다.
-*   **인ference 엔진 활용**: `vLLM`, `TensorRT-LLM`과 같은 전용 LLM 인ference 엔진은 커스텀 커널과 최적화된 스케줄링 기법을 통해 GPU 활용률을 극대화합니다. 특히 `vLLM`의 Continuous Batching, PagedAttention과 `TensorRT-LLM`의 높은 최적화 수준은 2026년 현재 대규모 LLM 서빙의 표준으로 자리 잡고 있습니다.
+*   **인ference 엔진 활용**: `vLLM`, `TensorRT-LLM`과 같은 전용 LLM 인ference 엔진은 커스텀 커널과 최적화된 스케줄링 기법을 통해 GPU 활용률을 극대화합니다. 특히 `vLLM`의 Continuous Batching, PagedAttention과 `TensorRT-LLM`의 높은 최적화 수준은 최근 대규모 LLM 서빙의 표준으로 자리 잡고 있습니다.
 
 #### 2. 모델 최적화 기법
 
