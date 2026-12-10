@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1237,
+  "totalInvocations": 1238,
   "skipped": 30,
-  "searched": 1207,
-  "hit": 600,
+  "searched": 1208,
+  "hit": 601,
   "noMatch": 607,
-  "lastUpdated": "2026-12-10T07:50:17.492Z",
+  "lastUpdated": "2026-12-10T07:57:57.366Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -180,7 +180,7 @@
     "context-engineering/agentic-wiki-confidence-lifecycle": 8,
     "retros/2026-05-22-cycles-971-976": 1,
     "retros/2026-05-19-cycle-789": 1,
-    "infrastructure/agentic-wiki-entry-deletion-orphan-cascade": 3,
+    "infrastructure/agentic-wiki-entry-deletion-orphan-cascade": 4,
     "retros/2026-05-19-cycle-785": 2,
     "retros/2026-05-20-cycle-912": 1,
     "solutions/ci-github-actions/2026-05-13-refactor-const-rename-test-sync-gap": 3,
@@ -262,7 +262,7 @@
     "harness-engineering/github-actions-workflow-fix-end-to-end-checklist": 2,
     "solutions/react/2026-05-07-navlinks-setstate-in-useeffect-eslint": 6,
     "harness-engineering/agentic-batch-close-eligibility-decision-tree": 2,
-    "solutions/develop-cycle-hub/2026-05-20-connections-slug-orphan-category-prefix": 1,
+    "solutions/develop-cycle-hub/2026-05-20-connections-slug-orphan-category-prefix": 2,
     "infrastructure/pnpm-devdep-override-dual-source-lockfile-mismatch": 6,
     "harness-engineering/agentic-diagnosis-source-priority-open-issue-first": 1,
     "journal/playbook-journal-035-setstate-in-effect-lesson-pending-false-positive-1": 1,
@@ -1372,6 +1372,6 @@
     "health-alert 402 incident close": 1,
     "worker incident triage 402 family": 1
   },
-  "keywordSearched": 19,
-  "totalQueries": 1281
+  "keywordSearched": 20,
+  "totalQueries": 1282
 }

@@ -6,6 +6,7 @@ import { checkConnectionPrefix } from "./lib/develop-cycle-hub-check.mjs";
 import { detectCollapsedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { findNearDuplicatePairs, excludeReviewedPairs, NEAR_DUP_THRESHOLD } from "./lib/entry-dedup.mjs";
 import { daysSince, findStale, findUnused, findGraveCandidates } from "./lib/wiki-grave.mjs";
+import { findArchivedLinks, planArchivedLinkRewire, replaceConnectionsLine } from "./lib/archived-links.mjs";
 
 // /lint 의 결정론적 검사 부분.
 // 의미 판단 (중복 감지, 패턴 → wiki 승격 권장) 은 Claude 가 /lint 호출 시 추가로 수행.
@@ -128,6 +129,27 @@ function fixOrphans(entries, orphans) {
     }
   }
   return { filesFixed, replacements, skipped };
+}
+
+// 활성 entry → archived entry 연결 (cycle 1643). 공개 화면은 archived 를 빼므로 이 연결은 연결 카드에서
+// 조용히 사라진다. archive 할 때 inbound 를 옮기지 않으면 누적 → --fix-archived-links 로 재배선.
+function fixArchivedLinks(entries) {
+  const bySlug = new Map(entries.map((e) => [e.slug, e]));
+  const plans = planArchivedLinkRewire(entries);
+  let filesFixed = 0, replaced = 0, dropped = 0;
+  const skipped = [];
+  for (const p of plans) {
+    if (p.after.length === 0) { skipped.push({ slug: p.slug, reason: "would-isolate" }); continue; }
+    const file = bySlug.get(p.slug).filePath;
+    const raw = fs.readFileSync(file, "utf-8");
+    const next = replaceConnectionsLine(raw, p.after);
+    if (next === null) { skipped.push({ slug: p.slug, reason: "connections-not-inline" }); continue; }
+    fs.writeFileSync(file, next, "utf-8");
+    filesFixed++;
+    replaced += p.replaced.length;
+    dropped += p.dropped.length;
+  }
+  return { filesFixed, replaced, dropped, skipped };
 }
 
 function checkIsolated(entries) {
@@ -262,7 +284,15 @@ function main() {
     return;
   }
 
+  if (process.argv.includes("--fix-archived-links")) {
+    const r = fixArchivedLinks(entries);
+    console.log(`🔧 fix-archived-links: ${r.filesFixed}개 파일, 통합 대상으로 교체 ${r.replaced}건, 제거 ${r.dropped}건`);
+    if (r.skipped.length > 0) console.log(`   skip: ${r.skipped.length}건\n${JSON.stringify(r.skipped, null, 2)}`);
+    return;
+  }
+
   const connPrefixWarnings = checkConnectionPrefix(entries);
+  const archivedLinks = findArchivedLinks(entries);
   const isolated = checkIsolated(entries);
   const stale = checkStale(entries);
   const inProgress = checkInProgressOldEntries(entries);
@@ -285,6 +315,7 @@ function main() {
   console.log(`${sym(orphans.length)} Orphan Links:        ${orphans.length}건`);
   console.log(`${sym(connPrefixWarnings.length)} Conn Prefix Missing: ${connPrefixWarnings.length}건 (category/ 접두사 없는 connections)`);
   console.log(`${sym(isolated.length)} Isolated Nodes:      ${isolated.length}건`);
+  console.log(`${sym(archivedLinks.length)} Archived Links:      ${archivedLinks.length}건 (활성 → archived 연결 — 공개 화면에서 사라짐)`);
   console.log(`${sym(stale.length)} Stale:               ${stale.length}건 (confidence<3, ${STALE_DAYS}일+)`);
   console.log(`${sym(inProgress.length)} Long In-Progress:    ${inProgress.length}건 (${STALE_DAYS}일+)`);
   console.log(`${sym(invalidStatus.length)} Invalid Status:      ${invalidStatus.length}건 (schema enum 밖, journal 제외)`);
@@ -299,6 +330,7 @@ function main() {
   printSection("Orphans (참조하지만 엔트리 없음)", orphans, (o) => `${o.from} → ${o.to}`);
   printSection("Conn Prefix Missing (category/ 접두사 없는 connections — orphan 원인)", connPrefixWarnings, (w) => `${w.entry}: connections 에 '${w.connection}' — <category>/${w.connection} 형식 필요`);
   printSection("Isolated (connections 없음)", isolated, (s) => s);
+  printSection("Archived Links (활성 entry 가 archived entry 를 가리킴)", archivedLinks, (l) => `${l.from} → ${l.to}`, "💡 pnpm run lint:wiki --fix-archived-links — 통합 대상으로 교체, 없으면 제거");
   printSection("Grave Candidates (curate 우선 대상 — archive 해도 그래프 안 깨짐)", grave, (g) => `${g.slug} — confidence ${g.confidence}, ${g.days}일 전, hit 0, inbound 0`, "💡 본문 훑고 가치 없으면 status: archived. 살릴 가치 있으면 connections 추가 또는 confidence 상향");
   printSection("Stale (보강 또는 아카이브)", stale, (s) => `${s.slug} — confidence ${s.confidence}, ${s.days}일 전`);
   printSection("Long In-Progress (status 변경 또는 보강)", inProgress, (s) => `${s.slug} — ${s.days}일 전 작성, 여전히 in-progress`);
@@ -320,9 +352,9 @@ function main() {
   // A2 Phase 1 진입 base. subagent finding #4 (lint:wiki 통과 강제) 의 진짜 fix.
   // CI/workflow 에서 strict 모드 사용 → LLM hallucination (잘못된 connections) 자동 차단
   const strict = process.argv.includes("--strict");
-  if (strict && (orphans.length > 0 || isolated.length > 0 || connPrefixWarnings.length > 0 || invalidStatus.length > 0 || malformedBody.length > 0)) {
+  if (strict && (orphans.length > 0 || isolated.length > 0 || archivedLinks.length > 0 || connPrefixWarnings.length > 0 || invalidStatus.length > 0 || malformedBody.length > 0)) {
     console.error("");
-    console.error(`❌ STRICT MODE FAIL — orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}, invalid-status=${invalidStatus.length}, malformed-body=${malformedBody.length}`);
+    console.error(`❌ STRICT MODE FAIL — orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}, archived-links=${archivedLinks.length}, invalid-status=${invalidStatus.length}, malformed-body=${malformedBody.length}`);
     console.error("   회귀 가드: connections 변경 후 재검증 필요. orphan/isolated/conn-prefix 0 이어야 통과.");
     process.exit(1);
   }

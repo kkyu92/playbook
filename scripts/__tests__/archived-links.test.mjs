@@ -1,0 +1,78 @@
+import { describe, it, expect } from "vitest";
+import {
+  activeSlugs,
+  findArchivedLinks,
+  getMergedInto,
+  planArchivedLinkRewire,
+  replaceConnectionsLine,
+  resolveMergeTarget,
+} from "../lib/archived-links.mjs";
+
+const merged = (to) => ({ status: "archived", description: `요약 (중복 — ${to} 로 통합, cycle 1638 curate)` });
+const e = (slug, fm = {}) => ({ slug, frontmatter: { connections: [], ...fm } });
+
+describe("archived-links", () => {
+  it("getMergedInto 는 통합 표기에서 slug 를 뽑고, 없으면 null", () => {
+    expect(getMergedInto("x (중복 — agents/foo-bar 로 통합, cycle 1)")).toBe("agents/foo-bar");
+    expect(getMergedInto("생성 변주 퇴역")).toBeNull();
+    expect(getMergedInto(undefined)).toBeNull();
+  });
+
+  it("resolveMergeTarget 은 연쇄 통합을 끝까지 따라가고 순환이면 null", () => {
+    const entries = [
+      e("a/x", merged("a/y")),
+      e("a/y", merged("a/z")),
+      e("a/z"),
+      e("a/p", merged("a/q")),
+      e("a/q", merged("a/p")),
+    ];
+    const bySlug = new Map(entries.map((x) => [x.slug, x]));
+    expect(resolveMergeTarget("a/x", bySlug)).toBe("a/z");
+    expect(resolveMergeTarget("a/p", bySlug)).toBeNull();
+  });
+
+  it("activeSlugs 는 archived 를 연결 후보에서 뺀다", () => {
+    const entries = [e("a/live"), e("a/dead", { status: "archived" })];
+    expect(activeSlugs(entries)).toEqual(["a/live"]);
+  });
+
+  it("findArchivedLinks 는 활성 → archived 연결만 (archived 가 거는 링크는 제외)", () => {
+    const entries = [
+      e("a/live", { connections: ["a/dead", "a/other"] }),
+      e("a/other"),
+      e("a/dead", { status: "archived", connections: ["a/other", "a/dead2"] }),
+      e("a/dead2", { status: "archived" }),
+    ];
+    expect(findArchivedLinks(entries)).toEqual([{ from: "a/live", to: "a/dead" }]);
+  });
+
+  it("planArchivedLinkRewire: 통합 대상 교체(순서 유지) · 표기 없으면 제거 · 중복/자기참조 제거", () => {
+    const entries = [
+      e("a/live", { connections: ["a/m1", "a/keep", "a/retired", "a/target", "a/m2"] }),
+      e("a/self", { connections: ["a/m-self", "a/keep"] }),
+      e("a/keep"),
+      e("a/target"),
+      e("a/m1", merged("a/target")),
+      e("a/m2", merged("a/target")),
+      e("a/m-self", merged("a/self")),
+      e("a/retired", { status: "archived", description: "생성 변주 퇴역" }),
+    ];
+    const plans = planArchivedLinkRewire(entries);
+    const live = plans.find((p) => p.slug === "a/live");
+    expect(live.after).toEqual(["a/target", "a/keep"]);
+    expect(live.dropped).toEqual(["a/retired"]);
+    expect(live.replaced.map((r) => r.from)).toEqual(["a/m1", "a/m2"]);
+    const self = plans.find((p) => p.slug === "a/self");
+    expect(self.after).toEqual(["a/keep"]);
+    expect(self.dropped).toEqual(["a/m-self"]);
+    expect(plans.find((p) => p.slug === "a/keep")).toBeUndefined();
+  });
+
+  it("replaceConnectionsLine 은 한 줄 배열만 교체하고 다른 서식은 보존", () => {
+    const raw = `---\ntitle: "T"\ndate: "2026-01-01"\nconnections: [a/x, a/y]\nstatus: draft\n---\n\n본문 connections: [a/x]\n`;
+    const out = replaceConnectionsLine(raw, ["a/y"]);
+    expect(out).toBe(`---\ntitle: "T"\ndate: "2026-01-01"\nconnections: [a/y]\nstatus: draft\n---\n\n본문 connections: [a/x]\n`);
+    const multi = `---\ntitle: T\nconnections:\n  - a/x\n---\n`;
+    expect(replaceConnectionsLine(multi, ["a/y"])).toBeNull();
+  });
+});

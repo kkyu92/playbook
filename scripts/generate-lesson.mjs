@@ -23,6 +23,7 @@ import { validateMdxContent, detectCollapsedBody, normalizeNestedHeadings } from
 import { fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
 import { generateWithValidation } from "./lib/llm-gen-validate.mjs";
 import { findNearDuplicateSlug, formatExistingTitlesForPrompt } from "./lib/entry-dedup.mjs";
+import { activeSlugs } from "./lib/archived-links.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const MANIFEST_PATH = path.join(process.cwd(), "src", "generated", "content-manifest.json");
@@ -362,7 +363,10 @@ function buildFrontmatter({ payload, category, connections, source }) {
 export async function generateCustomEntry({ topicText, category, extraContext, source = "manual", skipRegen = false }) {
   if (!skipRegen) regenerateManifest();
   const manifest = loadManifest();
+  // 파일명 충돌 검사는 archived 포함 전체, 연결 후보는 활성만 (cycle 1643 — archived 를 후보로 주면
+  // 신규 entry 가 무덤에 연결되고, 공개 화면은 archived 를 빼므로 그 연결이 조용히 사라짐)
   const existingSlugs = manifest.entries.map((e) => e.slug);
+  const connectionPool = activeSlugs(manifest.entries);
   const cat = category || inferCategoryFromText(topicText);
 
   console.log(`\n🎓 생성: ${topicText}`);
@@ -372,12 +376,12 @@ export async function generateCustomEntry({ topicText, category, extraContext, s
   const payload = await generateEntryPayload({
     topicText,
     category: cat,
-    existingSlugs,
+    existingSlugs: connectionPool,
     extraContext,
   });
 
-  // Connections validation — existingSlugs 에 있는 것만 유지
-  const validConnections = validateConnections(payload.connections, existingSlugs);
+  // Connections validation — 활성 entry 에 있는 것만 유지
+  const validConnections = validateConnections(payload.connections, connectionPool);
   if (validConnections.length === 0) {
     throw new Error(`connections validation 후 0개 남음. Gemini 제안: ${payload.connections.join(", ")}`);
   }
@@ -395,10 +399,7 @@ export async function generateCustomEntry({ topicText, category, extraContext, s
   // 붙여 저장하던 경로가 중복 22건 (archived) 의 주 유입로였음. scout/manual 은 외부 기사·사용자
   // 지정이라 기존 동작 유지.
   if (source === "gap-pull") {
-    const activeSlugs = manifest.entries
-      .filter((e) => e.frontmatter?.status !== "archived")
-      .map((e) => e.slug);
-    const dup = findNearDuplicateSlug(`${cat}/${topicSlug}`, activeSlugs);
+    const dup = findNearDuplicateSlug(`${cat}/${topicSlug}`, connectionPool);
     if (dup) {
       console.log(`⏭️  근사 중복 skip: ${cat}/${topicSlug} ≈ ${dup.slug} (score ${dup.score.toFixed(2)})`);
       return { skipped: true, slug: `${cat}/${topicSlug}`, duplicateOf: dup.slug };
