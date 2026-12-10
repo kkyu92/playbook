@@ -13,7 +13,7 @@ tags:
 confidence: 1
 connections: [infrastructure/vercel-breach-third-party-ai-oauth-supply-chain-security, infrastructure/sentry-pii-scrubbing-beforesend, journal/playbook-journal-007-sentry-sensitive-fields-beforesend, infrastructure/nextjs-instrumentation-location, infrastructure/npm-pnpm-supply-chain-security-enhancement, context-engineering/ephemeral-credentials-session-llm-harness, android-ai/firebase-ai-logic-android-client-sdk, infrastructure/jwt-signature-verification-security-hardening]
 status: draft
-description: Vercel 환경 변수와 OAuth 공급망의 보안 취약점을 분석하고, 2026년 최신 보안 트렌드를 반영한 방어 전략 및 실전 체크리스트를 제공합니다.
+description: Vercel 환경 변수와 OAuth 공급망의 보안 취약점을 분석하고, 방어 전략 및 실전 체크리스트를 제공합니다.
 type: entry
 source: scout
 ---
@@ -40,7 +40,7 @@ OAuth는 서비스 간 인증 및 인가를 위한 표준이지만, 구현 방�
 *   **OIDC (OpenID Connect) 활용**: GitHub Actions와 같은 CI/CD 환경에서 OIDC를 사용하여 클라우드 공급자 (AWS, Azure, GCP) 또는 Vercel에 직접 인증하고, Secret 없이 단기 임시 자격 증명을 획득하는 방식을 적극적으로 도입합니다. 이는 정적 토큰을 사용하지 않아 유출 위험을 원천적으로 줄입니다.
 *   **OAuth Application Review**: 조직에서 사용되는 모든 OAuth Application에 대해 정기적으로 권한을 검토하고, 사용하지 않는 앱은 즉시 해지합니다. 서드파티 앱의 보안 수준과 공급망을 평가하는 프로세스를 구축해야 합니다.
 
-## 통합 보안 아키텍처 (2026 트렌드)
+## 통합 보안 아키텍처 (트렌드)
 
 2026년에는 클라우드 네이티브 환경에서 Secrets Management, CI/CD 보안, 서드파티 리스크 관리가 더욱 중요해질 것입니다. Shift-Left Security를 넘어 Supply Chain Security가 개발의 전 과정에 걸쳐 통합됩니다.
 

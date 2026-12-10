@@ -39,7 +39,7 @@ AI 에이전트가 안전하게 작동하도록 보장하기 위한 근본적인
 ### 출력 유효성 검사 및 안전 점검 (Output Validation & Safety Checks)
 LLM 에이전트가 생성하는 모든 SQL 쿼리, API 호출 또는 기타 명령은 실행 전에 `syntactic` 및 `semantic` 유효성 검사를 거쳐야 합니다. 특히 `DROP TABLE`, `DELETE FROM`과 같은 `destructive DDL/DML` 문은 `정규 표현식 (regular expressions)` 또는 `AST (Abstract Syntax Tree)` 분석을 통해 명시적으로 차단하거나 플래그를 지정해야 합니다.
 
-## 실전 구현 전략 (2026 트렌드 반영)
+## 실전 구현 전략 (트렌드 반영)
 
 2026년에는 AI 에이전트의 보안을 강화하기 위해 다음과 같은 고급 전략들이 보편적으로 적용될 것입니다.
 

@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1238,
+  "totalInvocations": 1239,
   "skipped": 30,
-  "searched": 1208,
-  "hit": 601,
+  "searched": 1209,
+  "hit": 602,
   "noMatch": 607,
-  "lastUpdated": "2026-12-10T07:57:57.366Z",
+  "lastUpdated": "2026-12-10T08:06:30.537Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -376,7 +376,8 @@
     "harness-engineering/ai-model-performance-monitoring-automated-rollback": 1,
     "agents/multi-agent-reliability-conflict-resolution-patterns": 1,
     "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 1,
-    "infrastructure/claude-code-commit-message-hermes-md-monitoring-remediation": 1
+    "infrastructure/claude-code-commit-message-hermes-md-monitoring-remediation": 1,
+    "journal/playbook-journal-010-title-outdated-title-b": 1
   },
   "noMatchQueries": [
     {
@@ -1372,6 +1373,6 @@
     "health-alert 402 incident close": 1,
     "worker incident triage 402 family": 1
   },
-  "keywordSearched": 20,
-  "totalQueries": 1282
+  "keywordSearched": 21,
+  "totalQueries": 1283
 }

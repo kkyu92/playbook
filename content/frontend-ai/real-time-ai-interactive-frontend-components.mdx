@@ -195,7 +195,7 @@ app.listen(PORT, () => console.log(`Backend server listening on port ${PORT}`));
 
 이 예제는 EventSource API를 사용하여 AI 백엔드(`aiEndpoint`)로부터 스트리밍되는 `chunk` 타입의 메시지를 받아 `aiResponse` 상태에 추가하여 UI를 점진적으로 업데이트합니다. `isLoading` 상태를 통해 로딩 스켈레톤이나 진행 상황을 표시할 수 있습니다. 백엔드 코멘트는 Node.js 환경에서 SSE를 시뮬레이션하는 간단한 Express 서버의 예시를 보여줍니다.
 
-### 2026년 최신 트렌드 반영
+### 최신 트렌드 반영
 
 *   **On-Device AI 및 Edge Computing**: 클라이언트 디바이스 자체에서 경량 AI 모델(e.g., Gemini Nano, Llama 3 Mobile)을 실행하여 네트워크 지연을 줄이고 개인 정보 보호를 강화하는 추세입니다. 프론트엔드는 웹 어셈블리(WebAssembly)나 특정 플랫폼(e.g., Android Jetpack Compose AI)의 API를 통해 이러한 모델과 상호작용합니다.
 *   **Multimodal Interaction**: 텍스트뿐만 아니라 음성, 이미지, 비디오 등 다양한 형태의 입력을 AI가 처리하고, 그에 상응하는 멀티모달 피드백을 UI에 제공하는 복합적인 상호작용 패턴이 중요해지고 있습니다. 이는 사용자 경험을 더욱 풍부하게 만듭니다.

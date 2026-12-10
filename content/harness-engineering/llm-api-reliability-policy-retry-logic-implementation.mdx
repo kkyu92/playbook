@@ -169,7 +169,7 @@ sequenceDiagram
     end
 ```
 
-## 2026년 LLM API 안정성 트렌드 반영
+## LLM API 안정성 트렌드 반영
 
 *   **어댑티브 폴리시 (Adaptive Policies)**: 정적(Static)인 재시도 간격이나 Rate Limit 대신, LLM API의 실시간 성능 지표(Latency, Error Rate)를 모니터링하여 동적으로 재시도 전략을 조정하는 시스템이 중요해지고 있습니다. 예를 들어, 특정 모델의 응답 시간이 급증하면 재시도 간격을 자동으로 늘리는 방식입니다.
 *   **분산 추적 및 가시성 (Distributed Tracing & Observability)**: LLM API 호출이 복잡한 마이크로서비스 아키텍처를 거치는 경우, 각 구간의 지연 및 오류를 정확히 파악하기 위한 분산 추적(Distributed Tracing)이 필수적입니다. OpenTelemetry와 같은 표준을 사용하여 재시도 횟수, 백오프 시간, 각 단계의 응답 시간 등을 로깅하고 시각화함으로써 문제 진단 시간을 단축할 수 있습니다.
