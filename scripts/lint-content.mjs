@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { findMdxFiles } from "./lib/fs-helpers.mjs";
 import { checkConnectionPrefix } from "./lib/develop-cycle-hub-check.mjs";
 import { detectCollapsedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
+import { findNearDuplicatePairs, NEAR_DUP_THRESHOLD } from "./lib/entry-dedup.mjs";
 
 // /lint 의 결정론적 검사 부분.
 // 의미 판단 (중복 감지, 패턴 → wiki 승격 권장) 은 Claude 가 /lint 호출 시 추가로 수행.
@@ -216,6 +217,16 @@ function checkMalformedBody(entries) {
     });
 }
 
+function checkNearDuplicates(entries) {
+  // slug 의미 토큰 Jaccard ≥ NEAR_DUP_THRESHOLD 인 같은 카테고리 쌍 — 통합 (한쪽 archived) 후보.
+  // 생성 경로 (gap-pull) 는 cycle 1635 부터 차단, 이 섹션은 기존 누적분 + 다른 경로 유입 가시화.
+  // journal (series 번호만 다른 정상 유사 slug) + archived (이미 통합됨) 제외. 경고만 (strict 미포함).
+  const slugs = entries
+    .filter((e) => !e.slug.startsWith("journal/") && !e.slug.startsWith("reports/") && e.frontmatter.status !== "archived")
+    .map((e) => e.slug);
+  return findNearDuplicatePairs(slugs);
+}
+
 function checkUnusedEntries(entries) {
   // JIT 검색 hit=0 + UNUSED_WARN_DAYS 경과 → "검색 안 되는" 사각지대 의심
   // totalQueries 가 충분히 쌓였을 때만 (n<10 이면 통계 무의미)
@@ -266,6 +277,7 @@ function main() {
   const invalidStatus = checkInvalidStatus(entries, statusEnum);
   const malformedBody = checkMalformedBody(entries);
   const unused = checkUnusedEntries(entries);
+  const nearDups = checkNearDuplicates(entries);
   const patterns = checkPatterns(entries);
   const date = new Date().toISOString().slice(0, 10);
 
@@ -282,6 +294,7 @@ function main() {
   console.log(`${sym(inProgress.length)} Long In-Progress:    ${inProgress.length}건 (${STALE_DAYS}일+)`);
   console.log(`${sym(invalidStatus.length)} Invalid Status:      ${invalidStatus.length}건 (schema enum 밖, journal 제외)`);
   console.log(`${sym(malformedBody.length)} Malformed Body:      ${malformedBody.length}건 (줄바꿈 소실 / 중첩 헤딩, journal·archived 제외)`);
+  console.log(`${sym(nearDups.length)} Near-Duplicate:      ${nearDups.length}쌍 (slug 의미 토큰 Jaccard ≥ ${NEAR_DUP_THRESHOLD}, 같은 카테고리)`);
   console.log(`${sym(unused.length)} JIT Unused:          ${unused.length}건 (hit=0, ${UNUSED_WARN_DAYS}일+) — search-hits.json 기반`);
   const newPatterns = patterns.filter((p) => !p.promoted);
   console.log(`${newPatterns.length === 0 ? "  " : "💡"} Pattern Candidates:  ${newPatterns.length}건 신규 / ${patterns.length}건 전체 (Journal 태그 ${PATTERN_MIN_COUNT}회+)`);
@@ -294,6 +307,7 @@ function main() {
   printSection("Long In-Progress (status 변경 또는 보강)", inProgress, (s) => `${s.slug} — ${s.days}일 전 작성, 여전히 in-progress`);
   printSection("Invalid Status (schema enum 밖)", invalidStatus, (s) => `${s.slug} — status: ${s.status} (허용: ${[...statusEnum].join("/")})`);
   printSection("Malformed Body (LLM 본문 구조 결함)", malformedBody, (m) => `${m.slug} — ${m.issue}`);
+  printSection("Near-Duplicate (통합 후보 — 한쪽 status: archived)", nearDups, (d) => `${d.a} ≈ ${d.b} (${d.score.toFixed(2)})`);
   printSection("JIT Unused (검색 hit 0, 사각지대 의심)", unused, (s) => `${s.slug} — ${s.days}일 전 작성, JIT 검색 한 번도 안 걸림`, "💡 실 활용 없으면 wiki 에서 archive 또는 connections 재검토 권장");
   printSection("Pattern Promotion Candidates", patterns, (p) =>
     p.promoted

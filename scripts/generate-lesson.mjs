@@ -22,6 +22,7 @@ import { CATEGORIES, CATEGORY_LABELS } from "./lib/categories.mjs";
 import { validateMdxContent, detectCollapsedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
 import { generateWithValidation } from "./lib/llm-gen-validate.mjs";
+import { findNearDuplicateSlug, formatExistingTitlesForPrompt } from "./lib/entry-dedup.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const MANIFEST_PATH = path.join(process.cwd(), "src", "generated", "content-manifest.json");
@@ -389,6 +390,21 @@ export async function generateCustomEntry({ topicText, category, extraContext, s
   topicSlug = stripCategoryPrefix(topicSlug, cat);
   if (!topicSlug || topicSlug.length < 3) topicSlug = slugifyTitle(payload.title);
 
+  // gap-pull 근사 중복 차단 (cycle 1635) — 갭 충전은 "없는 주제" 를 채우는 게 목적이므로
+  // 기존 active entry 와 slug 의미 토큰이 겹치면 쓰지 않고 skip. 정확 충돌에 `-xxxx` 접미사를
+  // 붙여 저장하던 경로가 중복 22건 (archived) 의 주 유입로였음. scout/manual 은 외부 기사·사용자
+  // 지정이라 기존 동작 유지.
+  if (source === "gap-pull") {
+    const activeSlugs = manifest.entries
+      .filter((e) => e.frontmatter?.status !== "archived")
+      .map((e) => e.slug);
+    const dup = findNearDuplicateSlug(`${cat}/${topicSlug}`, activeSlugs);
+    if (dup) {
+      console.log(`⏭️  근사 중복 skip: ${cat}/${topicSlug} ≈ ${dup.slug} (score ${dup.score.toFixed(2)})`);
+      return { skipped: true, slug: `${cat}/${topicSlug}`, duplicateOf: dup.slug };
+    }
+  }
+
   // Collision handling
   if (existingSlugs.includes(`${cat}/${topicSlug}`)) {
     topicSlug = `${topicSlug}-${Date.now().toString(36).slice(-4)}`;
@@ -436,12 +452,13 @@ export async function generateCustomEntry({ topicText, category, extraContext, s
 /**
  * coverage-analyzer 결과를 Gemini 에게 주고 구체 주제 2개 제안 받음.
  */
-async function pickGapTopicsByGemini(coverage) {
+async function pickGapTopicsByGemini(coverage, entries = []) {
   const catSummary = coverage.categories
     .map((c) => `- ${c.name} (${CATEGORY_LABELS[c.name] || c.name}): ${c.count} entries, avgConf ${c.avgConfidence}, gapScore ${c.gapScore}, status=${c.status}`)
     .join("\n");
 
   const topGaps = coverage.gaps.slice(0, 5).map((g) => g.name).join(", ");
+  const existingTitles = formatExistingTitlesForPrompt(entries, coverage.categories.map((c) => c.name));
 
   const schema = {
     type: "array",
@@ -471,6 +488,10 @@ ${topGaps}
 - 두 제안은 **서로 다른 카테고리** (편향 교정)
 - 주제는 "~하는 방법", "~패턴", "~디자인" 수준 구체성 (추상적 "AI" 금지)
 - 2026년 실무에서 바로 적용 가능한 것
+- **아래 기존 entry 와 같은 주제 금지** — 어순·동의어만 바꾼 변주 ("협업 패턴" ↔ "협업 설계 전략") 도 중복이다. 기존 목록에 없는 하위 주제·관점을 골라라
+
+## 기존 entry (카테고리별 최신순)
+${existingTitles}
 
 반드시 2개만 제안. category 는 위 9개 카테고리 중에서만.`;
 
@@ -489,7 +510,7 @@ async function suggest() {
   console.log(`📊 현재: ${coverage.totalEntries} entries, target ${coverage.target}, balance ${coverage.balance} (${coverage.balanceLabel})`);
   console.log(`📉 Top gaps: ${coverage.gaps.slice(0, 3).map((g) => `${g.name}(${g.gapScore})`).join(", ")}\n`);
 
-  const topics = await pickGapTopicsByGemini(coverage);
+  const topics = await pickGapTopicsByGemini(coverage, manifest.entries);
 
   console.log("📚 추천 주제 2개:\n");
   topics.forEach((t, i) => {
@@ -511,6 +532,7 @@ async function auto() {
   const topics = await suggest();
   console.log("\n🚀 auto 모드 — 2개 주제 자동 생성 시작\n");
   const results = [];
+  const skipped = [];
   for (const [i, t] of topics.entries()) {
     try {
       const r = await generateCustomEntry({
@@ -520,22 +542,26 @@ async function auto() {
         source: "gap-pull",
         skipRegen: i === 0,
       });
-      results.push(r);
+      if (r.skipped) skipped.push(r);
+      else results.push(r);
     } catch (err) {
       console.error(`❌ 생성 실패 [${t.category}] ${t.topic_text}: ${err.message}`);
       // E6: 실패 시 Issue 자동 생성은 workflow 레벨에서 처리. 여기서는 log + continue.
     }
   }
-  console.log(`\n✅ auto 완료: ${results.length}/${topics.length} 생성`);
+  console.log(`\n✅ auto 완료: ${results.length}/${topics.length} 생성, ${skipped.length} 중복 skip`);
 
+  const failed = topics.length - results.length - skipped.length;
   appendGithubOutput({
     entries_created: results.length,
     topics_targeted: topics.length,
-    failed_count: topics.length - results.length,
+    skipped_duplicates: skipped.length,
+    failed_count: failed,
   });
 
-  // 부분/전체 실패 모두 exit 1 → workflow step outcome=failure → E6 Partial failure Issue 트리거
-  if (results.length < topics.length && topics.length > 0) {
+  // 부분/전체 실패 모두 exit 1 → workflow step outcome=failure → E6 Partial failure Issue 트리거.
+  // 중복 skip 은 의도된 차단이라 실패로 세지 않음.
+  if (failed > 0) {
     process.exit(1);
   }
 }

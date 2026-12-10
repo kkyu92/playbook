@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1229,
+  "totalInvocations": 1230,
   "skipped": 29,
-  "searched": 1200,
-  "hit": 593,
+  "searched": 1201,
+  "hit": 594,
   "noMatch": 607,
-  "lastUpdated": "2026-12-09T23:47:21.655Z",
+  "lastUpdated": "2026-12-10T07:28:58.506Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -373,7 +373,8 @@
     "reports/week-2026-29": 1,
     "harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving": 1,
     "harness-engineering/stable-ai-model-canary-deployment-harness": 1,
-    "harness-engineering/ai-model-performance-monitoring-automated-rollback": 1
+    "harness-engineering/ai-model-performance-monitoring-automated-rollback": 1,
+    "agents/multi-agent-reliability-conflict-resolution-patterns": 1
   },
   "noMatchQueries": [
     {
@@ -1369,6 +1370,6 @@
     "health-alert 402 incident close": 1,
     "worker incident triage 402 family": 1
   },
-  "keywordSearched": 12,
-  "totalQueries": 1273
+  "keywordSearched": 13,
+  "totalQueries": 1274
 }

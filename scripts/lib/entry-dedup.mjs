@@ -1,0 +1,103 @@
+/**
+ * 위키 entry 근사 중복 판정 — slug 의미 토큰 Jaccard.
+ *
+ * 배경 (cycle 1635): gap-pull 이 주제를 고를 때 기존 entry 를 전혀 보지 않아 같은 갭을 반복 충전.
+ * slug 가 정확히 겹치면 `-xxxx` 랜덤 접미사를 붙여 그대로 저장 (6ofd / fagy / 2186 3건),
+ * 단어 하나만 다른 변주 (`...-refinement` vs `...-refinement-pipeline`) 는 아무 검사 없이 통과.
+ * 그 결과 archived 42건 중 22건이 gap-pull 중복이고, agents/ 에는 "multi-agent collaboration" 변주가
+ * 10개 가까이 쌓였다.
+ *
+ * 판정: 카테고리 prefix 와 충돌 접미사 `-xxxx` 를 떼고, 범용어 (llm, ai, patterns, design ...) 를
+ * 빼고 남은 의미 토큰 집합의 Jaccard.
+ * 임계값 근거 (2026-12-10 active 1089건 동일 카테고리 pair 실측):
+ *   1.0 = 35쌍 — 전부 어순/범용어만 다른 같은 주제 (예: multi-llm-external-api-harness-integration-patterns
+ *         vs multi-llm-external-api-integration-harness-patterns)
+ *   0.8~0.9 = 15쌍 — `llm-finetuning-high-quality-dataset-refinement(-pipeline)` 처럼 꼬리 단어 1개 차이
+ *   0.7 이하부터 같은 테마의 다른 하위 주제가 섞이기 시작 → 0.8 = 보수적 차단선.
+ */
+
+export const NEAR_DUP_THRESHOLD = 0.8;
+
+// 거의 모든 slug 에 붙는 범용어 — 남겨두면 서로 다른 주제도 유사도가 부풀려짐
+const STOP_WORDS = new Set([
+  "llm", "ai", "agent", "agents", "pattern", "patterns", "design", "strategy", "strategies",
+  "system", "systems", "and", "for", "the", "of", "with", "in", "a", "to",
+]);
+
+const COLLISION_SUFFIX_RE = /-[a-z0-9]{4}$/;
+
+/** "category/topic-slug" 또는 "topic-slug" → 의미 토큰 Set */
+export function slugTokens(slug) {
+  const topic = String(slug ?? "").split("/").pop().replace(COLLISION_SUFFIX_RE, "");
+  return new Set(topic.split("-").filter((w) => w && !STOP_WORDS.has(w)));
+}
+
+export function slugSimilarity(a, b) {
+  const A = slugTokens(a);
+  const B = slugTokens(b);
+  if (A.size === 0 || B.size === 0) return 0;
+  let inter = 0;
+  for (const t of A) if (B.has(t)) inter++;
+  return inter / (A.size + B.size - inter);
+}
+
+/**
+ * 같은 카테고리 안에서 slug 가 근사 중복인 기존 entry 를 찾는다.
+ * @param {string} slug — "category/topic-slug"
+ * @param {string[]} existingSlugs — 비교 대상 (archived 는 호출측에서 제외)
+ * @returns {{slug: string, score: number} | null} 가장 유사한 1건
+ */
+export function findNearDuplicateSlug(slug, existingSlugs, threshold = NEAR_DUP_THRESHOLD) {
+  const cat = slug.split("/")[0];
+  let best = null;
+  for (const other of existingSlugs) {
+    if (other === slug || other.split("/")[0] !== cat) continue;
+    const score = slugSimilarity(slug, other);
+    if (score >= threshold && (!best || score > best.score)) best = { slug: other, score };
+  }
+  return best;
+}
+
+/**
+ * entry 목록 전체에서 근사 중복 쌍 (같은 카테고리) 을 찾는다 — lint 용.
+ * @param {string[]} slugs
+ * @returns {{a: string, b: string, score: number}[]} score 내림차순
+ */
+export function findNearDuplicatePairs(slugs, threshold = NEAR_DUP_THRESHOLD) {
+  const byCat = new Map();
+  for (const s of slugs) {
+    const cat = s.split("/")[0];
+    if (!byCat.has(cat)) byCat.set(cat, []);
+    byCat.get(cat).push(s);
+  }
+  const pairs = [];
+  for (const list of byCat.values()) {
+    for (let i = 0; i < list.length; i++) {
+      for (let j = i + 1; j < list.length; j++) {
+        const score = slugSimilarity(list[i], list[j]);
+        if (score >= threshold) pairs.push({ a: list[i], b: list[j], score });
+      }
+    }
+  }
+  return pairs.sort((x, y) => y.score - x.score || x.a.localeCompare(y.a));
+}
+
+/**
+ * gap-pull 주제 선정 프롬프트에 넣을 카테고리별 기존 제목 목록.
+ * maxPerCategory 는 프롬프트 길이 안전판 (제목 ~60자 × 80 × 5 카테고리 ≈ 24KB).
+ * 최신순으로 자르므로 초과분 (오래된 entry) 은 생성 후 slug 검사가 최후 방어선.
+ * @param {{slug: string, frontmatter: {title?: string, date?: string, status?: string}}[]} entries
+ * @param {string[]} categories
+ */
+export function formatExistingTitlesForPrompt(entries, categories, maxPerCategory = 80) {
+  const sections = [];
+  for (const cat of categories) {
+    const list = entries
+      .filter((e) => e.slug.startsWith(`${cat}/`) && e.frontmatter?.status !== "archived")
+      .sort((x, y) => String(y.frontmatter?.date ?? "").localeCompare(String(x.frontmatter?.date ?? "")))
+      .slice(0, maxPerCategory)
+      .map((e) => `- ${e.frontmatter?.title ?? e.slug}`);
+    if (list.length > 0) sections.push(`### ${cat}\n${list.join("\n")}`);
+  }
+  return sections.length > 0 ? sections.join("\n\n") : "(없음)";
+}

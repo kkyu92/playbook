@@ -43,6 +43,7 @@
 2. [2026-04-23 mermaid-subgraph-space-autofix](2026-04-23-mermaid-subgraph-space-autofix.md) — mermaid-fix.mjs 에 subgraph 공백 auto-quote 추가 (detect-only → auto-fix 승격)
 3. [2026-04-23 model-tier-quota-per-account](2026-04-23-model-tier-quota-per-account.md) — 신규 계정 legacy 모델 free tier quota 0. listModels + cross-model 진단 체크리스트, MODELS 단일 모델 통일
 4. [2026-04-26 mermaid-subgraph-invalid-id-bracket-label](2026-04-26-mermaid-subgraph-invalid-id-bracket-label.md) — invalid id (공백/특수문자) + bracket label 형식 5회째 재발 → AUTO-FIX #2b 추가 (id normalize + label 결합)
+5. [2026-12-10 gap-pull-near-duplicate-topics](2026-12-10-gap-pull-near-duplicate-topics.md) — gap-pull 이 기존 entry 를 안 보고 같은 주제 반복 생성 (archived 22건). 프롬프트에 기존 제목 + slug Jaccard 0.8 생성 차단 + lint Near-Duplicate 가드
 
 ## 향후 확장 예정
 

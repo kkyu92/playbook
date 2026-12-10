@@ -1,0 +1,42 @@
+# [llm-generation] gap-pull 근사 중복 주제 반복 생성 — 생성기가 기존 entry 를 안 봄
+
+**날짜**: 2026-12-10 (cycle 1635)
+**발생 파일**: `scripts/generate-lesson.mjs` (`auto` = daily gap-pull, `.github/workflows/daily-ingest-geeknews.yml` Step 2)
+**관련 커밋**: cycle 1635 curate — `scripts/lib/entry-dedup.mjs` 신설 + 생성 차단 + lint 가드 + 중복 4건 archived
+**재발 여부**: 재발 — archived 42건 중 22건이 gap-pull 중복 (cycle 1583 등 수동 통합 반복). 정확 slug 충돌 3건 (2186 / fagy / 6ofd), 2026-12-08 → 12-09 하루 만에 같은 주제 2쌍 재생성.
+
+## 문제
+
+- `content/agents/multi-agent-state-synchronization-conflict-resolution-6ofd.mdx` (12-09) — 전날 생성된 `...-conflict-resolution` 과 slug 완전 동일. 생성기가 `-6ofd` 랜덤 접미사를 붙여 그대로 저장. 새 entry 의 connections 에 원본이 들어 있을 정도로 "알고도" 중복.
+- `data-engineering/llm-finetuning-high-quality-dataset-refinement-pipeline` (12-09) vs `...-refinement` (12-08) — 꼬리 단어 1개 차이, 아무 검사 없이 통과.
+- agents/ 에 "multi-agent collaboration (and) coordination design/patterns/strategies" 변주 10개 가까이 누적 — lint 근사 중복 48쌍 (Jaccard ≥ 0.8).
+
+## 원인
+
+1. **주제 선정 프롬프트에 기존 entry 목록 없음** — `pickGapTopicsByGemini` 는 카테고리별 count/gapScore 만 받는다. gapScore 가 높은 카테고리 (agents 등) 는 매일 같은 갭으로 보이고, LLM 은 그 카테고리의 "가장 뻔한 주제" 를 매번 다시 고른다.
+2. **slug 충돌을 중복 신호가 아니라 이름 충돌로 처리** — `existingSlugs.includes(...)` 시 `-xxxx` 접미사로 회피. 갭 충전 경로에서 정확 충돌 = 100% 같은 주제인데 저장까지 진행.
+3. **사후 탐지 장치 없음** — lint 는 orphan/stale/구조만 본다. 중복은 사람이 우연히 볼 때만 (cycle 1583, 1635) 수동 archived.
+
+scout-idea 이슈 쪽에서 같은 구조 ("생성기가 자기 출력 백로그를 안 봄") 가 cycle 1627 에 `scout-dedup.mjs` 로 해소됐는데, entry 생성 경로는 그대로 남아 있었다.
+
+## 해결
+
+- `scripts/lib/entry-dedup.mjs` — slug 의미 토큰 (카테고리·충돌 접미사·범용어 제거) Jaccard. 임계 0.8 (실측: 1.0 = 35쌍 전부 어순 변주, 0.8~0.9 = 꼬리 단어 1개 차이, 0.7 이하부터 다른 하위 주제 섞임).
+- `pickGapTopicsByGemini(coverage, entries)` — 카테고리별 최신 80개 제목을 프롬프트에 넣고 "어순·동의어 변주도 중복" 명시 (1차 방어, Gemini 호출 전).
+- `generateCustomEntry` — `source === "gap-pull"` 이면 active entry 와 근사 중복 시 저장하지 않고 `{ skipped: true }` 반환. `auto` 는 skip 을 실패로 세지 않음 (`skipped_duplicates` output) → E6 실패 이슈 오발화 없음. scout/manual 은 기존 동작 유지.
+- `lint-content.mjs` — `Near-Duplicate` 섹션 (경고, strict 미포함) — 누적분 가시화. 통합 후보 = 한쪽 `status: archived` + description 에 "(중복 — X 로 통합)".
+- 데이터: 4건 archived (6ofd / fagy / 2186 / -pipeline). 48쌍 → 40쌍.
+
+## 사전 탐지 방법
+
+```bash
+pnpm run lint:wiki | grep -A50 "Near-Duplicate ("     # 근사 중복 쌍 목록
+find content -name '*.mdx' | grep -E -- '-[a-z0-9]{4}\.mdx$'   # 충돌 접미사 entry (원본 존재 여부 확인)
+```
+
+daily ingest 로그의 `⏭️  근사 중복 skip:` 줄 = 차단 작동 증거. skip 이 매일 2/2 면 프롬프트 1차 방어가 안 먹는 것 → 갭 카테고리 선정 자체 (coverage-analyzer gapScore) 재검토 신호.
+
+## 교훈
+
+- **생성기는 자기 출력을 입력으로 받아야 한다** — scout-dedup (cycle 1627) 과 같은 패턴의 두 번째 사례. 자동 생성 경로를 새로 만들 때 "기존 산출물 목록이 프롬프트에 들어가는가" 를 체크리스트로.
+- **충돌 회피 접미사는 중복을 숨긴다** — 이름 충돌을 기계적으로 비켜가면 의미 중복 신호가 사라진다. 갭 충전처럼 "새로움" 이 목적인 경로에서는 충돌 = 중단.
