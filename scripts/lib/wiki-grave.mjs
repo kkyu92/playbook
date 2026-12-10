@@ -1,0 +1,63 @@
+/**
+ * 위키 무덤 후보 판정 — lint-content.mjs 의 Stale / JIT Unused / Grave 섹션 공용 로직.
+ *
+ * 배경 (cycle 1640): Stale 862건 · JIT Unused 700건 은 전체 1131건의 60~76% 라
+ * curate 가 "무엇을 정리할지" 결정 못 하는 신호였음. 원인 2가지:
+ *  1. archived (이미 통합/퇴역) + journal·reports (순차 읽기 시리즈) 가 섞여 있었음
+ *     → Stale 78건, Unused 58건이 구조적 노이즈.
+ *  2. 단일 축 경보 — confidence 낮음 / 검색 0회 각각은 정상 상태일 수 있음
+ *     (memory: lazy enrichment — confidence 1 draft 도 검색되면 살아있음).
+ * Grave = 세 축 교집합: stale (confidence<3, N일+) ∧ JIT hit 0 ∧ inbound connections 0.
+ * inbound 0 기준인 이유: 다른 entry 가 참조 중이면 archive 시 connections redirect 연쇄 작업이 필요
+ * (cycle 1638 통합 사례). inbound 0 = 바로 archive 해도 그래프가 안 깨지는 집합.
+ */
+
+export const isArchived = (e) => e.frontmatter.status === "archived";
+export const isSeriesEntry = (e) =>
+  e.slug.startsWith("journal/") || e.slug.startsWith("reports/") || Boolean(e.frontmatter.series);
+
+export function daysSince(dateStr, now = Date.now()) {
+  if (!dateStr) return Infinity;
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return Infinity;
+  return Math.floor((now - d.getTime()) / 86400000);
+}
+
+/** 그래프 정리 대상 entry 만 — archived / journal / reports / series 제외 */
+export function curatableEntries(entries) {
+  return entries.filter((e) => !isArchived(e) && !isSeriesEntry(e));
+}
+
+export function inboundCounts(entries) {
+  const counts = {};
+  for (const e of entries) {
+    if (isArchived(e)) continue; // archived 가 거는 링크는 살아있는 참조가 아님
+    for (const t of e.frontmatter.connections || []) {
+      if (t !== e.slug) counts[t] = (counts[t] || 0) + 1;
+    }
+  }
+  return counts;
+}
+
+export function findStale(entries, { staleDays, now = Date.now() }) {
+  return curatableEntries(entries)
+    .map((e) => ({ slug: e.slug, confidence: e.frontmatter.confidence || 1, days: daysSince(e.frontmatter.date, now) }))
+    .filter((s) => s.confidence < 3 && s.days > staleDays);
+}
+
+export function findUnused(entries, hits, { unusedDays, now = Date.now() }) {
+  return curatableEntries(entries)
+    .map((e) => ({ slug: e.slug, days: daysSince(e.frontmatter.date, now), count: hits[e.slug] || 0 }))
+    .filter((e) => e.days >= unusedDays && e.count === 0)
+    .map(({ slug, days }) => ({ slug, days }));
+}
+
+/** stale ∧ unused ∧ inbound 0 — hits 가 null (통계 부족/파일 없음) 이면 판정 불가 → [] */
+export function findGraveCandidates(entries, hits, { staleDays, unusedDays, now = Date.now() }) {
+  if (!hits) return [];
+  const unused = new Set(findUnused(entries, hits, { unusedDays, now }).map((u) => u.slug));
+  const inbound = inboundCounts(entries);
+  return findStale(entries, { staleDays, now })
+    .filter((s) => unused.has(s.slug) && !inbound[s.slug])
+    .sort((a, b) => b.days - a.days);
+}

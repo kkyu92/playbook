@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1234,
-  "skipped": 29,
-  "searched": 1205,
-  "hit": 598,
+  "totalInvocations": 1236,
+  "skipped": 30,
+  "searched": 1206,
+  "hit": 599,
   "noMatch": 607,
-  "lastUpdated": "2026-12-10T07:42:33.005Z",
+  "lastUpdated": "2026-12-10T07:47:09.164Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -124,7 +124,7 @@
     "context-engineering/agentic-push-defer-divergence-concurrent-writes": 7,
     "context-engineering/agentic-sliding-window-threshold-natural-oscillation": 2,
     "harness-engineering/agentic-pnpm-builtin-collision-script-shadow-silent-failure": 2,
-    "infrastructure/agentic-jit-near-threshold-false-negative-ls-fallback": 9,
+    "infrastructure/agentic-jit-near-threshold-false-negative-ls-fallback": 10,
     "infrastructure/agentic-git-commit-body-dispatch-transport": 5,
     "context-engineering/agentic-skill-evolution-convergence-maturity-signal": 4,
     "context-engineering/jit-embedding-retrieval-context-cost-scale-invariant": 8,
@@ -336,7 +336,7 @@
     "agents/ai-agent-vm-isolation-security-hardening": 1,
     "harness-engineering/ai-agent-data-leakage-prevention-security-hardening": 1,
     "evaluation/autonomous-agent-unauthorized-communication-defense": 1,
-    "agents/agent-decision-structured-output-llm": 1,
+    "agents/agent-decision-structured-output-llm": 2,
     "agents/llm-agent-autonomy-complex-problem-solving": 1,
     "agents/llm-agent-tool-integration-management-patterns": 1,
     "harness-engineering/on-device-llm-agent-harness-efficiency-maximization": 1,
@@ -1372,6 +1372,6 @@
     "health-alert 402 incident close": 1,
     "worker incident triage 402 family": 1
   },
-  "keywordSearched": 17,
-  "totalQueries": 1278
+  "keywordSearched": 18,
+  "totalQueries": 1280
 }

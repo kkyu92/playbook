@@ -5,6 +5,7 @@ import { findMdxFiles } from "./lib/fs-helpers.mjs";
 import { checkConnectionPrefix } from "./lib/develop-cycle-hub-check.mjs";
 import { detectCollapsedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { findNearDuplicatePairs, excludeReviewedPairs, NEAR_DUP_THRESHOLD } from "./lib/entry-dedup.mjs";
+import { daysSince, findStale, findUnused, findGraveCandidates } from "./lib/wiki-grave.mjs";
 
 // /lint 의 결정론적 검사 부분.
 // 의미 판단 (중복 감지, 패턴 → wiki 승격 권장) 은 Claude 가 /lint 호출 시 추가로 수행.
@@ -59,13 +60,6 @@ function loadEntries() {
       .replace(/\\/g, "/");
     return { slug, frontmatter: data, filePath, body: content };
   });
-}
-
-function daysSince(dateStr) {
-  if (!dateStr) return Infinity;
-  const d = new Date(dateStr);
-  if (isNaN(d.getTime())) return Infinity;
-  return Math.floor((Date.now() - d.getTime()) / 86400000);
 }
 
 function checkOrphans(entries) {
@@ -147,13 +141,8 @@ function checkIsolated(entries) {
 }
 
 function checkStale(entries) {
-  const results = [];
-  for (const e of entries) {
-    const conf = e.frontmatter.confidence || 1;
-    const days = daysSince(e.frontmatter.date);
-    if (conf < 3 && days > STALE_DAYS) results.push({ slug: e.slug, confidence: conf, days });
-  }
-  return results;
+  // archived / journal / reports 제외 (cycle 1640 — 78건 구조적 노이즈 제거). 로직: lib/wiki-grave.mjs
+  return findStale(entries, { staleDays: STALE_DAYS });
 }
 
 function checkPatterns(entries) {
@@ -232,24 +221,23 @@ function checkNearDuplicates(entries) {
   return excludeReviewedPairs(findNearDuplicatePairs(slugs), reviewed);
 }
 
-function checkUnusedEntries(entries) {
-  // JIT 검색 hit=0 + UNUSED_WARN_DAYS 경과 → "검색 안 되는" 사각지대 의심
-  // totalQueries 가 충분히 쌓였을 때만 (n<10 이면 통계 무의미)
+function loadHits() {
+  // JIT 검색 hit 맵. totalQueries 가 충분히 쌓였을 때만 (n<10 이면 통계 무의미) → 아니면 null
   let hitsData;
   try {
     hitsData = JSON.parse(fs.readFileSync(HITS_FILE, "utf-8"));
   } catch (err) {
     if (err.code !== "ENOENT") console.warn(`[lint-content] hits.json 파싱 실패 — unused 체크 skip: ${err.message}`);
-    return [];
+    return null;
   }
-  if ((hitsData.totalQueries || 0) < UNUSED_WARN_MIN_TOTAL) return [];
+  if ((hitsData.totalQueries || 0) < UNUSED_WARN_MIN_TOTAL) return null;
+  return hitsData.hits || {};
+}
 
-  const hits = hitsData.hits || {};
-  return entries
-    .filter((e) => !e.frontmatter.series && !e.slug.startsWith("reports/"))  // journal/reports entries are series-read, not JIT-retrieved
-    .map((e) => ({ slug: e.slug, days: daysSince(e.frontmatter.date), count: hits[e.slug] || 0 }))
-    .filter((e) => e.days >= UNUSED_WARN_DAYS && e.count === 0)
-    .map(({ slug, days }) => ({ slug, days }));
+function checkUnusedEntries(entries, hits) {
+  // JIT 검색 hit=0 + UNUSED_WARN_DAYS 경과 → "검색 안 되는" 사각지대 의심. archived/series 제외
+  if (!hits) return [];
+  return findUnused(entries, hits, { unusedDays: UNUSED_WARN_DAYS });
 }
 
 function printSection(title, items, formatItem, footer) {
@@ -281,7 +269,9 @@ function main() {
   const statusEnum = loadStatusEnum();
   const invalidStatus = checkInvalidStatus(entries, statusEnum);
   const malformedBody = checkMalformedBody(entries);
-  const unused = checkUnusedEntries(entries);
+  const hits = loadHits();
+  const unused = checkUnusedEntries(entries, hits);
+  const grave = findGraveCandidates(entries, hits, { staleDays: STALE_DAYS, unusedDays: UNUSED_WARN_DAYS });
   const nearDups = checkNearDuplicates(entries);
   const patterns = checkPatterns(entries);
   const date = new Date().toISOString().slice(0, 10);
@@ -301,6 +291,7 @@ function main() {
   console.log(`${sym(malformedBody.length)} Malformed Body:      ${malformedBody.length}건 (줄바꿈 소실 / 중첩 헤딩, journal·archived 제외)`);
   console.log(`${sym(nearDups.length)} Near-Duplicate:      ${nearDups.length}쌍 (slug 의미 토큰 Jaccard ≥ ${NEAR_DUP_THRESHOLD}, 같은 카테고리)`);
   console.log(`${sym(unused.length)} JIT Unused:          ${unused.length}건 (hit=0, ${UNUSED_WARN_DAYS}일+) — search-hits.json 기반`);
+  console.log(`${sym(grave.length)} Grave Candidates:    ${grave.length}건 (Stale ∧ JIT Unused ∧ inbound 0 — 바로 archive 가능한 curate 대상)`);
   const newPatterns = patterns.filter((p) => !p.promoted);
   console.log(`${newPatterns.length === 0 ? "  " : "💡"} Pattern Candidates:  ${newPatterns.length}건 신규 / ${patterns.length}건 전체 (Journal 태그 ${PATTERN_MIN_COUNT}회+)`);
   console.log("");
@@ -308,6 +299,7 @@ function main() {
   printSection("Orphans (참조하지만 엔트리 없음)", orphans, (o) => `${o.from} → ${o.to}`);
   printSection("Conn Prefix Missing (category/ 접두사 없는 connections — orphan 원인)", connPrefixWarnings, (w) => `${w.entry}: connections 에 '${w.connection}' — <category>/${w.connection} 형식 필요`);
   printSection("Isolated (connections 없음)", isolated, (s) => s);
+  printSection("Grave Candidates (curate 우선 대상 — archive 해도 그래프 안 깨짐)", grave, (g) => `${g.slug} — confidence ${g.confidence}, ${g.days}일 전, hit 0, inbound 0`, "💡 본문 훑고 가치 없으면 status: archived. 살릴 가치 있으면 connections 추가 또는 confidence 상향");
   printSection("Stale (보강 또는 아카이브)", stale, (s) => `${s.slug} — confidence ${s.confidence}, ${s.days}일 전`);
   printSection("Long In-Progress (status 변경 또는 보강)", inProgress, (s) => `${s.slug} — ${s.days}일 전 작성, 여전히 in-progress`);
   printSection("Invalid Status (schema enum 밖)", invalidStatus, (s) => `${s.slug} — status: ${s.status} (허용: ${[...statusEnum].join("/")})`);
