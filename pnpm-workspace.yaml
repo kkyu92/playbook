@@ -1,8 +1,23 @@
-# pnpm 12 (local machine) ignores the "pnpm" field in package.json and refuses
-# to run scripts when node_modules looks out of sync with its (overrides-less)
-# view of the lockfile. CI still pins pnpm 10 (ci.yml), which reads the
-# package.json "pnpm" field and lockfileVersion 9.0 — so install-time settings
-# (overrides / onlyBuiltDependencies) stay in package.json until CI migrates.
-# This file only disables the pre-run dependency check so local scripts
-# (lint, search, build helpers) run without rewriting the lockfile.
-verifyDepsBeforeRun: false
+# Install-time settings live here (not in package.json "pnpm" field) so both
+# pnpm 10 and pnpm 12 read them. pnpm 12 ignores the package.json field.
+#
+# Build-script allowlist is declared twice on purpose:
+#   onlyBuiltDependencies — read by pnpm 10
+#   allowBuilds           — read by pnpm 12 (unlisted builds are an install error)
+# Keep the two lists in sync. unrs-resolver is explicitly denied (pnpm 10 never
+# ran its build either; it ships prebuilt binaries).
+#
+# Lockfile stays lockfileVersion 9.0 — pnpm 10 and 12 both accept it frozen.
+overrides:
+  protobufjs: '>=8.4.1'
+  shell-quote: '>=1.8.4'
+  undici: '>=7.28.0'
+
+onlyBuiltDependencies:
+  - sharp
+  - protobufjs
+
+allowBuilds:
+  sharp: true
+  protobufjs: true
+  unrs-resolver: false

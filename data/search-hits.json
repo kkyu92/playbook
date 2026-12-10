@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1231,
+  "totalInvocations": 1232,
   "skipped": 29,
-  "searched": 1202,
-  "hit": 595,
+  "searched": 1203,
+  "hit": 596,
   "noMatch": 607,
-  "lastUpdated": "2026-12-10T07:33:35.944Z",
+  "lastUpdated": "2026-12-10T07:38:14.625Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 15,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -168,7 +168,7 @@
     "harness-engineering/claude-max-subscription-github-actions-self-hosted-runner-pattern": 1,
     "agents/autonomous-ai-agent-decision-logic-implementation-patterns": 3,
     "agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti": 1,
-    "solutions/ci-github-actions/2026-05-13-knip-cleanup-lockfile-drift": 10,
+    "solutions/ci-github-actions/2026-05-13-knip-cleanup-lockfile-drift": 11,
     "evaluation/llm-output-hallucination-detection-pipeline-enhancement": 1,
     "solutions/blog-autopilot/2026-06-02-silent-fail-cron-cancelled": 6,
     "context-engineering/agentic-branched-state-jit-search-accuracy-degradation": 13,
@@ -263,7 +263,7 @@
     "solutions/react/2026-05-07-navlinks-setstate-in-useeffect-eslint": 6,
     "harness-engineering/agentic-batch-close-eligibility-decision-tree": 2,
     "solutions/develop-cycle-hub/2026-05-20-connections-slug-orphan-category-prefix": 1,
-    "infrastructure/pnpm-devdep-override-dual-source-lockfile-mismatch": 5,
+    "infrastructure/pnpm-devdep-override-dual-source-lockfile-mismatch": 6,
     "harness-engineering/agentic-diagnosis-source-priority-open-issue-first": 1,
     "journal/playbook-journal-035-setstate-in-effect-lesson-pending-false-positive-1": 1,
     "infrastructure/feature-flag-dead-code-cleanup-timing": 1,
@@ -1370,6 +1370,6 @@
     "health-alert 402 incident close": 1,
     "worker incident triage 402 family": 1
   },
-  "keywordSearched": 14,
-  "totalQueries": 1275
+  "keywordSearched": 15,
+  "totalQueries": 1276
 }
