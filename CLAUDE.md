@@ -61,7 +61,7 @@ node scripts/search.mjs "<질문>" 3 --inject   # 관련 청크만 inject 모드
 **언제 skip**:
 - 이미 읽은 엔트리에 대한 질문
 - 단순 구조 탐색 (ls / git log 로 충분)
-- 5자 이하 쿼리 (쿼리 라우터가 자동 skip)
+- 인사 또는 공백 없는 5자 이하 한 단어 (쿼리 라우터가 자동 skip — 그 외는 기본 검색, cycle 1652)
 
 인덱스 최신화: `pnpm embed-content` (content/ 또는 docs/solutions/ 변경 시).
 

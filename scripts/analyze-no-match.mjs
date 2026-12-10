@@ -7,6 +7,9 @@
  *
  * 사용:
  *   node scripts/analyze-no-match.mjs [--top=20] [--minCount=2]
+ *   node scripts/analyze-no-match.mjs --recheck   # 기록된 질문을 키워드 검색으로 재검사,
+ *                                                 # 지금 걸리는 질문은 noMatch 기록에서 제거
+ *                                                 # (hit/searched 카운터는 그대로 — 측정 오염 X)
  *
  * 출력:
  *   - top-K noMatch query (count desc)
@@ -16,6 +19,9 @@
 
 import fs from "fs";
 import path from "path";
+import { clearResolvedQuery } from "./lib/no-match-ledger.mjs";
+import { collectChunks } from "./lib/content-chunks.mjs";
+import { keywordSearch } from "./lib/keyword-search.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -35,6 +41,23 @@ if (!fs.existsSync(HITS_FILE)) {
 }
 
 const data = JSON.parse(fs.readFileSync(HITS_FILE, "utf-8"));
+
+if (args.recheck) {
+  const { chunks } = collectChunks();
+  const queries = Object.keys(data.noMatchQueryCounts ?? {});
+  const resolved = [];
+  for (const q of queries) {
+    const { results } = keywordSearch(q, chunks, { topK: 1 });
+    if (results.length > 0) {
+      clearResolvedQuery(data, q);
+      resolved.push(`${q} → ${results[0].slug}`);
+    }
+  }
+  fs.writeFileSync(HITS_FILE, JSON.stringify(data, null, 2));
+  console.log(`# recheck: ${queries.length} 질문 중 ${resolved.length} 개가 지금 검색에 걸림 → noMatch 기록에서 제거\n`);
+  for (const line of resolved) console.log(`  - ${line}`);
+  console.log("");
+}
 
 const queryCounts = data.noMatchQueryCounts ?? {};
 const queryLog = data.noMatchQueries ?? [];

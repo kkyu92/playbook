@@ -31,6 +31,7 @@ import path from "path";
 import { routeQuery } from "./lib/query-router.mjs";
 import { QUERY_PREFIX, EMBEDDING_VERSION as EXPECTED_EMBEDDING_VERSION } from "./lib/embedding-config.mjs";
 import { collectChunks } from "./lib/content-chunks.mjs";
+import { clearResolvedQuery } from "./lib/no-match-ledger.mjs";
 import { keywordSearch, DEFAULT_MIN_COVERAGE } from "./lib/keyword-search.mjs";
 
 const INDEX_FILE = path.join(process.cwd(), "public", "embeddings.json");
@@ -89,6 +90,8 @@ function recordInvocation(outcome, slugs = [], query = null, topScore = null, mo
       for (const slug of slugs) {
         data.hits[slug] = (data.hits[slug] || 0) + 1;
       }
+      // 예전에 noMatch 였던 질문이 이제 걸리면 "빠진 주제" 기록에서 제거
+      clearResolvedQuery(data, query);
     } else if (outcome === "no_match") {
       data.noMatch++;
       // noMatch query text 추적 (wiki grave 진단 — 빠진 entry topic 식별용)

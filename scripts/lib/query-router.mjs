@@ -122,7 +122,7 @@ const TECH_KEYWORDS = [
 // ── 무시 패턴 (일반 대화, 검색 불필요) ──
 const SKIP_PATTERNS = [
   /^(안녕|hi|hello|hey|감사|thank|좋아|ok|네|ㅇㅇ|ㅋ|ㅎ)\b/i,
-  /^.{0,5}$/,  // 5자 이하 (너무 짧은 쿼리)
+  /^\S{0,5}$/,  // 공백 없는 한 단어 5자 이하 (너무 짧은 쿼리). "무덤 진단" 같은 두 단어는 검색
 ];
 
 /**
@@ -168,11 +168,9 @@ export function routeQuery(query) {
     };
   }
 
-  // 5. 길이 기반 휴리스틱 — 긴 쿼리는 구체적일 가능성 높음
-  if (trimmed.length >= 20) {
-    return { shouldSearch: true, reason: "long_query", confidence: "low" };
-  }
-
-  // 6. 기본: 검색 skip
-  return { shouldSearch: false, reason: "no_match", confidence: "medium" };
+  // 5. 기본: 검색 실행 — 상단 설계 원칙 "false negative > false positive" 대로.
+  //    예전 기본값(skip)은 키워드 목록에 없는 한국어 개념 질문을 정답이 있어도 버렸다
+  //    (cycle 1652 실측: "wiki grave 진단법" → --force 시 섹션 제목 정확 일치 1위).
+  //    검색 비용은 키워드 ~0.4s 라 skip 이득이 없다. skip 은 1단계 인사/한 단어만.
+  return { shouldSearch: true, reason: "default_search", confidence: "low" };
 }

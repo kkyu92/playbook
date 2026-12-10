@@ -1,13 +1,13 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1243,
-  "skipped": 30,
-  "searched": 1213,
-  "hit": 605,
+  "totalInvocations": 1252,
+  "skipped": 33,
+  "searched": 1219,
+  "hit": 611,
   "noMatch": 608,
-  "lastUpdated": "2026-12-10T08:18:03.452Z",
+  "lastUpdated": "2026-12-10T08:24:43.507Z",
   "hits": {
-    "context-engineering/hub-worker-compounding-pattern": 15,
+    "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
     "prompt-engineering/prompt-versioning-and-testing": 2,
     "prompt-engineering/llm-prompt-optimization-role-definition-constraint-design": 2,
@@ -32,7 +32,7 @@
     "solutions/ci-github-actions/2026-05-02-notify-workers-guard-skip-cascade-gap": 3,
     "context-engineering/agentic-cycle-state-json-carry-over-design": 10,
     "journal/playbook-journal-011-mid-review-dialectic-2026-04-28": 5,
-    "reports/mid-review-2026-04-28": 8,
+    "reports/mid-review-2026-04-28": 9,
     "journal/playbook-journal-025-cycle-52-30-47-sfr-h2h-systematic-bias-91": 8,
     "journal/playbook-journal-023-h5-n-62-v1-5-75-vs-v1-6-36-96-38-04pp-cycle-14-53": 2,
     "journal/playbook-journal-019-develop-cycle-tier-2-n-3-2-candidate-5": 4,
@@ -82,7 +82,7 @@
     "retros/2026-05-13-cycles-486-487": 6,
     "evaluation/claude-code-generation-validation-pipeline-extension": 2,
     "solutions/react/2026-05-14-react-hooks-purity-recurrence": 1,
-    "context-engineering/debug-page-silent-drift-trap": 12,
+    "context-engineering/debug-page-silent-drift-trap": 13,
     "journal/playbook-journal-029-lesson-pending-false-positive-batch-close": 4,
     "retros/2026-05-12-cycles-350-355": 11,
     "frontend-ai/nextjs-security-patching-defense-logic-reinforcement": 8,
@@ -94,7 +94,7 @@
     "agents/ruflo-multi-agent-orchestration-claude-code-playbooks": 1,
     "harness-engineering/agentic-loop-analytical-chain-lite-mode": 9,
     "context-engineering/ai-agent-remote-management-ux-persistent-web-terminals": 1,
-    "infrastructure/wiki-knowledge-roi-3axis-measurement": 22,
+    "infrastructure/wiki-knowledge-roi-3axis-measurement": 23,
     "retros/2026-05-19-cycles-801-804": 6,
     "harness-engineering/agent-multi-frequency-knowledge-pipeline": 2,
     "reports/week-2026-21": 1,
@@ -124,7 +124,7 @@
     "context-engineering/agentic-push-defer-divergence-concurrent-writes": 7,
     "context-engineering/agentic-sliding-window-threshold-natural-oscillation": 2,
     "harness-engineering/agentic-pnpm-builtin-collision-script-shadow-silent-failure": 2,
-    "infrastructure/agentic-jit-near-threshold-false-negative-ls-fallback": 10,
+    "infrastructure/agentic-jit-near-threshold-false-negative-ls-fallback": 11,
     "infrastructure/agentic-git-commit-body-dispatch-transport": 5,
     "context-engineering/agentic-skill-evolution-convergence-maturity-signal": 4,
     "context-engineering/jit-embedding-retrieval-context-cost-scale-invariant": 8,
@@ -164,7 +164,7 @@
     "context-engineering/agentic-multi-agent-chain-pool-ecosystem-specialization": 2,
     "infrastructure/agentic-git-history-ground-truth-checkpoint-resilience": 4,
     "infrastructure/develop-cycle-feature-branch-vercel-dispatch-noise": 8,
-    "context-engineering/hub-pull-evidence-tracking-from-hub-convention": 7,
+    "context-engineering/hub-pull-evidence-tracking-from-hub-convention": 9,
     "harness-engineering/claude-max-subscription-github-actions-self-hosted-runner-pattern": 1,
     "agents/autonomous-ai-agent-decision-logic-implementation-patterns": 3,
     "agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti": 1,
@@ -188,7 +188,7 @@
     "context-engineering/agentic-parallel-ecosystem-integration-lag-commit-density-asymmetry": 2,
     "harness-engineering/github-token-anti-recursion-ghat-pat-workflow-trigger": 2,
     "harness-engineering/skill-evolution-oscillation-skip-condition-steady-state": 2,
-    "harness-engineering/skill-evolution-skip-condition-mode-dependency": 2,
+    "harness-engineering/skill-evolution-skip-condition-mode-dependency": 3,
     "harness-engineering/e5-multilingual-embedding-query-passage-prefix-requirement": 1,
     "infrastructure/cross-fork-ci-failure-fix-propagation-boundary": 5,
     "solutions/develop-cycle-hub/2026-06-11-index-md-rebase-conflict-auto-regenerate": 1,
@@ -379,508 +379,17 @@
     "infrastructure/claude-code-commit-message-hermes-md-monitoring-remediation": 1,
     "journal/playbook-journal-010-title-outdated-title-b": 2,
     "reports/automated-ai-performance-reports": 1,
-    "agents/ai-agent-issue-pr-workflow-automation": 1
+    "agents/ai-agent-issue-pr-workflow-automation": 1,
+    "context-engineering/wiki-category-health-rebalance-decision-framework": 1,
+    "project-ops/playbook-data-perspective-action-framework": 1,
+    "harness-engineering/ci-failure-detection-latency-manual-hub-mode": 1,
+    "data-engineering/url-tracking-parameter-cleansing-knowledge-hub": 1
   },
   "noMatchQueries": [
-    {
-      "query": "wiki grave 진단법",
-      "timestamp": "2026-05-28T01:24:07.057Z",
-      "topScore": 0.8648
-    },
-    {
-      "query": "양방향 무한성장 비전",
-      "timestamp": "2026-05-28T01:24:35.867Z",
-      "topScore": 0.8557
-    },
-    {
-      "query": "Pull 측정 인프라",
-      "timestamp": "2026-05-28T01:24:38.030Z",
-      "topScore": 0.8692
-    },
-    {
-      "query": "wiki grave 진단법",
-      "timestamp": "2026-05-28T01:27:55.935Z",
-      "topScore": 0.8648
-    },
-    {
-      "query": "허브 워커 양방향 복리",
-      "timestamp": "2026-05-28T01:28:17.388Z",
-      "topScore": 0.8684
-    },
-    {
-      "query": "무덤 진단",
-      "timestamp": "2026-05-28T01:28:18.113Z",
-      "topScore": 0.8665
-    },
-    {
-      "query": "BRANCHED diverged origin local push",
-      "timestamp": "2026-05-31T13:48:00.730Z",
-      "topScore": 0.8672
-    },
-    {
-      "query": "silent-fail cron cancelled timeout workflow",
-      "timestamp": "2026-06-01T22:05:47.126Z",
-      "topScore": 0.8536
-    },
-    {
-      "query": "bidirectional hub worker compound growth vision",
-      "timestamp": "2026-06-10T01:45:25.369Z",
-      "topScore": 0.8343
-    },
-    {
-      "query": "closed loop design philosophy",
-      "timestamp": "2026-06-10T01:45:31.045Z",
-      "topScore": 0.8241
-    },
-    {
-      "query": "hub worker compounding",
-      "timestamp": "2026-06-10T01:45:31.724Z",
-      "topScore": 0.8453
-    },
-    {
-      "query": "auto-ingest PR rebase conflict journal branch",
-      "timestamp": "2026-06-10T01:47:45.195Z",
-      "topScore": 0.8623
-    },
-    {
-      "query": "dependabot CI failure lint format moneyball",
-      "timestamp": "2026-06-11T12:39:37.306Z",
-      "topScore": 0.8648
-    },
-    {
-      "query": "hub worker bidirectional growth measurement closed loop",
-      "timestamp": "2026-06-11T12:49:03.736Z",
-      "topScore": 0.8462
-    },
-    {
-      "query": "category rebalance wiki entry distribution",
-      "timestamp": "2026-06-11T12:49:46.846Z",
-      "topScore": 0.8306
-    },
-    {
-      "query": "wiki growth ROI metrics hit rate measurement blind spot",
-      "timestamp": "2026-06-11T12:50:41.253Z",
-      "topScore": 0.8593
-    },
-    {
-      "query": "Claude 5 Fable model upgrade API",
-      "timestamp": "2026-06-11T12:56:58.296Z",
-      "topScore": 0.867
-    },
-    {
-      "query": "observability monitoring LLM cost tracking tracing",
-      "timestamp": "2026-06-11T12:58:38.967Z",
-      "topScore": 0.8325
-    },
-    {
-      "query": "daily ingest failure partial mdx pipeline",
-      "timestamp": "2026-06-15T01:42:03.586Z",
-      "topScore": 0.8377
-    },
-    {
-      "query": "esbuild vulnerability audit CI dependabot",
-      "timestamp": "2026-06-15T01:43:12.343Z",
-      "topScore": 0.8381
-    },
-    {
-      "query": "SQLite UUID primary key performance",
-      "timestamp": "2026-06-15T01:50:55.422Z",
-      "topScore": 0.8504
-    },
-    {
-      "query": "AI news RSS feed pipeline integration",
-      "timestamp": "2026-06-15T01:50:56.163Z",
-      "topScore": 0.8481
-    },
-    {
-      "query": "AI content smell detection quality evaluation",
-      "timestamp": "2026-06-15T01:51:00.059Z",
-      "topScore": 0.8294
-    },
-    {
-      "query": "blogger oauth token refresh security",
-      "timestamp": "2026-06-15T01:51:00.780Z",
-      "topScore": 0.8317
-    },
-    {
-      "query": "prompt engineering content quality evaluation checklist",
-      "timestamp": "2026-06-15T01:51:38.175Z",
-      "topScore": 0.84
-    },
-    {
-      "query": "claude-ns-hub claude API cost optimization caching",
-      "timestamp": "2026-06-15T01:53:48.264Z",
-      "topScore": 0.869
-    },
-    {
-      "query": "fact verification source attribution LLM content",
-      "timestamp": "2026-06-15T01:53:49.018Z",
-      "topScore": 0.8563
-    },
-    {
-      "query": "no match high rate",
-      "timestamp": "2026-06-15T01:57:46.450Z",
-      "topScore": 0.8256
-    },
-    {
-      "query": "incident followup cron recurring reminder fingerprint",
-      "timestamp": "2026-06-15T02:07:24.977Z",
-      "topScore": 0.865
-    },
-    {
-      "query": "closed loop automation design feedback pipeline",
-      "timestamp": "2026-06-15T02:10:20.550Z",
-      "topScore": 0.8356
-    },
     {
       "query": "sqlite uuid rowid primary key performance database",
       "timestamp": "2026-06-15T02:10:24.823Z",
       "topScore": 0.8468
-    },
-    {
-      "query": "hub worker compounding automation feedback loop self-improvement",
-      "timestamp": "2026-06-15T02:10:40.778Z",
-      "topScore": 0.8524
-    },
-    {
-      "query": "drift detection monitoring methodology",
-      "timestamp": "2026-06-15T02:10:41.474Z",
-      "topScore": 0.8559
-    },
-    {
-      "query": "category rebalance wiki",
-      "timestamp": "2026-06-15T02:17:06.122Z",
-      "topScore": 0.8435
-    },
-    {
-      "query": "wiki grave 진단법",
-      "timestamp": "2026-06-15T02:17:32.333Z",
-      "topScore": 0.8648
-    },
-    {
-      "query": "무덤 진단",
-      "timestamp": "2026-06-15T02:17:33.022Z",
-      "topScore": 0.8665
-    },
-    {
-      "query": "wiki entry ROI consumption metric",
-      "timestamp": "2026-06-15T02:17:36.398Z",
-      "topScore": 0.859
-    },
-    {
-      "query": "bidirectional hub worker compound growth",
-      "timestamp": "2026-06-15T02:20:46.419Z",
-      "topScore": 0.8352
-    },
-    {
-      "query": "hub worker compounding",
-      "timestamp": "2026-06-15T02:20:47.105Z",
-      "topScore": 0.8453
-    },
-    {
-      "query": "hub worker bidirectional growth measurement",
-      "timestamp": "2026-06-15T02:26:59.507Z",
-      "topScore": 0.851
-    },
-    {
-      "query": "wiki category rebalance restructure",
-      "timestamp": "2026-06-15T02:27:39.929Z",
-      "topScore": 0.8489
-    },
-    {
-      "query": "wiki category coherence health score",
-      "timestamp": "2026-06-15T02:27:52.633Z",
-      "topScore": 0.849
-    },
-    {
-      "query": "closed loop design philosophy automation feedback",
-      "timestamp": "2026-06-15T02:37:59.538Z",
-      "topScore": 0.838
-    },
-    {
-      "query": "wiki search hit rate blind spot dead zone unused entry",
-      "timestamp": "2026-06-15T02:38:33.220Z",
-      "topScore": 0.8477
-    },
-    {
-      "query": "JIT search blind spot 0 hit entry dead zone detection",
-      "timestamp": "2026-06-15T02:40:43.709Z",
-      "topScore": 0.8587
-    },
-    {
-      "query": "category rebalance coherence score merge split decision",
-      "timestamp": "2026-06-15T02:42:51.733Z",
-      "topScore": 0.8256
-    },
-    {
-      "query": "wiki grave 진단법",
-      "timestamp": "2026-06-15T02:51:38.413Z",
-      "topScore": 0.8648
-    },
-    {
-      "query": "Long In-Progress status entry 처리 결정 기준",
-      "timestamp": "2026-06-15T02:54:38.666Z",
-      "topScore": 0.8662
-    },
-    {
-      "query": "ws vite audit CI failure moneyball",
-      "timestamp": "2026-06-17T01:30:40.597Z",
-      "topScore": 0.8419
-    },
-    {
-      "query": "wiki grave 진단법",
-      "timestamp": "2026-06-17T01:35:01.560Z",
-      "topScore": 0.8648
-    },
-    {
-      "query": "wiki grave diagnosis entry 무덤",
-      "timestamp": "2026-06-17T01:35:06.537Z",
-      "topScore": 0.8683
-    },
-    {
-      "query": "hub worker compounding growth bidirectional",
-      "timestamp": "2026-06-17T01:35:13.171Z",
-      "topScore": 0.8435
-    },
-    {
-      "query": "wiki entry ROI search usage rate",
-      "timestamp": "2026-06-17T01:35:16.518Z",
-      "topScore": 0.8522
-    },
-    {
-      "query": "wiki grave 진단법",
-      "timestamp": "2026-06-17T01:39:59.079Z",
-      "topScore": 0.8648
-    },
-    {
-      "query": "hub worker compounding",
-      "timestamp": "2026-06-17T01:40:02.274Z",
-      "topScore": 0.8453
-    },
-    {
-      "query": "wiki grave 진단법",
-      "timestamp": "2026-06-17T01:40:15.076Z",
-      "topScore": 0.8648
-    },
-    {
-      "query": "wiki grave 진단법",
-      "timestamp": "2026-06-17T01:40:20.868Z",
-      "topScore": 0.8648
-    },
-    {
-      "query": "위키 무덤 진단",
-      "timestamp": "2026-06-17T01:40:22.435Z",
-      "topScore": 0.867
-    },
-    {
-      "query": "wiki knowledge ROI measurement 3axis grave",
-      "timestamp": "2026-06-17T01:40:25.764Z",
-      "topScore": 0.8507
-    },
-    {
-      "query": "hub worker compounding",
-      "timestamp": "2026-06-17T01:41:01.689Z",
-      "topScore": 0.8453
-    },
-    {
-      "query": "hub worker bidirectional growth automation",
-      "timestamp": "2026-06-17T01:41:04.697Z",
-      "topScore": 0.8414
-    },
-    {
-      "query": "moneyball CI failure audit ws vite",
-      "timestamp": "2026-06-17T01:42:14.252Z",
-      "topScore": 0.8513
-    },
-    {
-      "query": "security vulnerability CVE pnpm audit recurring pattern",
-      "timestamp": "2026-06-17T01:43:09.229Z",
-      "topScore": 0.8505
-    },
-    {
-      "query": "pnpm override transitive dependency force version",
-      "timestamp": "2026-06-17T01:43:12.788Z",
-      "topScore": 0.8418
-    },
-    {
-      "query": "pnpm transitive dependency security audit",
-      "timestamp": "2026-06-17T01:43:25.723Z",
-      "topScore": 0.8367
-    },
-    {
-      "query": "cross-repo security patch propagation multi-fork",
-      "timestamp": "2026-06-17T01:48:45.720Z",
-      "topScore": 0.8397
-    },
-    {
-      "query": "develop cycle chain review-code detect silent drift",
-      "timestamp": "2026-06-17T01:48:49.422Z",
-      "topScore": 0.8648
-    },
-    {
-      "query": "moneyball CI fix propagation hub coordination",
-      "timestamp": "2026-06-17T01:48:54.640Z",
-      "topScore": 0.8518
-    },
-    {
-      "query": "closed loop CI failure cross fork automation repair",
-      "timestamp": "2026-06-17T01:48:55.425Z",
-      "topScore": 0.8509
-    },
-    {
-      "query": "hub triage boundary worker cannot fix code",
-      "timestamp": "2026-06-17T01:49:05.913Z",
-      "topScore": 0.8517
-    },
-    {
-      "query": "auto-ingest PR Auto Merge audit gate base divergence",
-      "timestamp": "2026-06-17T23:40:00.090Z",
-      "topScore": 0.8477
-    },
-    {
-      "query": "BRANCHED divergence audit fix unreflected",
-      "timestamp": "2026-06-17T23:40:04.742Z",
-      "topScore": 0.8495
-    },
-    {
-      "query": "manual batch session oscillation steady-state",
-      "timestamp": "2026-06-17T23:50:01.104Z",
-      "topScore": 0.8549
-    },
-    {
-      "query": "curate orphan stale wiki 무덤",
-      "timestamp": "2026-06-19T00:22:02.373Z",
-      "topScore": 0.8693
-    },
-    {
-      "query": "manual batch session oscillation steady-state",
-      "timestamp": "2026-06-19T00:27:37.787Z",
-      "topScore": 0.8549
-    },
-    {
-      "query": "BRANCHED divergence audit fix unreflected",
-      "timestamp": "2026-06-19T00:27:38.476Z",
-      "topScore": 0.8495
-    },
-    {
-      "query": "auto-ingest PR Auto Merge audit gate base divergence",
-      "timestamp": "2026-06-19T00:27:39.174Z",
-      "topScore": 0.8477
-    },
-    {
-      "query": "skill-evolution oscillation steady-state pattern",
-      "timestamp": "2026-06-19T00:28:31.830Z",
-      "topScore": 0.8698
-    },
-    {
-      "query": "auto-ingest PR audit gate base",
-      "timestamp": "2026-06-19T00:28:32.525Z",
-      "topScore": 0.8528
-    },
-    {
-      "query": "moneyball cross-fork compounding",
-      "timestamp": "2026-06-19T00:28:33.215Z",
-      "topScore": 0.8322
-    },
-    {
-      "query": "BRANCHED steady-state worker hub",
-      "timestamp": "2026-06-19T00:28:33.921Z",
-      "topScore": 0.8345
-    },
-    {
-      "query": "BRANCHED divergence audit fix unreflected",
-      "timestamp": "2026-06-19T00:29:06.485Z",
-      "topScore": 0.8495
-    },
-    {
-      "query": "auto-ingest PR Auto Merge audit gate base divergence",
-      "timestamp": "2026-06-19T00:29:07.192Z",
-      "topScore": 0.8477
-    },
-    {
-      "query": "BRANCHED state local main diverged origin steady-state",
-      "timestamp": "2026-06-29T00:47:04.193Z",
-      "topScore": 0.8466
-    },
-    {
-      "query": "retry mechanism counter limit infinite loop observability",
-      "timestamp": "2026-06-29T00:49:03.726Z",
-      "topScore": 0.8294
-    },
-    {
-      "query": "bidirectional hub worker compound growth vision",
-      "timestamp": "2026-07-01T23:36:57.514Z",
-      "topScore": 0.8343
-    },
-    {
-      "query": "closed loop design philosophy",
-      "timestamp": "2026-07-01T23:36:58.252Z",
-      "topScore": 0.8345
-    },
-    {
-      "query": "category rebalance entry reclassification",
-      "timestamp": "2026-07-01T23:45:45.407Z",
-      "topScore": 0.819
-    },
-    {
-      "query": "category rebalance methodology",
-      "timestamp": "2026-07-01T23:57:44.579Z",
-      "topScore": 0.8286
-    },
-    {
-      "query": "catch-all category anti-pattern wiki growth taxonomy drift",
-      "timestamp": "2026-07-02T00:00:13.220Z",
-      "topScore": 0.8459
-    },
-    {
-      "query": "agentic context compression token budget management",
-      "timestamp": "2026-07-02T00:03:21.554Z",
-      "topScore": 0.8483
-    },
-    {
-      "query": "category taxonomy embedding coherence rebalance decision",
-      "timestamp": "2026-07-02T00:03:27.713Z",
-      "topScore": 0.8379
-    },
-    {
-      "query": "search hits jit unused slug drift stale remap after rename",
-      "timestamp": "2026-07-02T00:03:40.217Z",
-      "topScore": 0.8457
-    },
-    {
-      "query": "silent skip tracker automation coverage gap visibility alert",
-      "timestamp": "2026-07-02T00:07:35.237Z",
-      "topScore": 0.8452
-    },
-    {
-      "query": "embedding index stale slug category rename vector orphan JIT accuracy",
-      "timestamp": "2026-07-02T00:08:24.902Z",
-      "topScore": 0.8482
-    },
-    {
-      "query": "embedding freshness staleness detection monitoring automated check",
-      "timestamp": "2026-07-02T00:13:29.211Z",
-      "topScore": 0.8413
-    },
-    {
-      "query": "review-code code quality simplify health score improvement",
-      "timestamp": "2026-07-02T00:16:19.840Z",
-      "topScore": 0.8316
-    },
-    {
-      "query": "automated testing strategy wiki content quality validation regression",
-      "timestamp": "2026-07-02T00:17:49.410Z",
-      "topScore": 0.8353
-    },
-    {
-      "query": "BRANCHED divergence steady state periodic merge resolution strategy",
-      "timestamp": "2026-07-02T00:17:53.151Z",
-      "topScore": 0.8314
-    },
-    {
-      "query": "prompt versioning systematic iteration comparison regression",
-      "timestamp": "2026-07-02T00:19:56.284Z",
-      "topScore": 0.8495
     },
     {
       "query": "knowledge organization taxonomy specificity merge vs split tradeoff",
@@ -888,79 +397,9 @@
       "topScore": 0.8259
     },
     {
-      "query": "catch-all category anti-pattern redistribute outliers preserve identity core",
-      "timestamp": "2026-07-02T00:20:28.662Z",
-      "topScore": 0.8407
-    },
-    {
-      "query": "auto-merge disabled Vercel deployment rate limited build queue overflow",
-      "timestamp": "2026-07-02T23:42:03.130Z",
-      "topScore": 0.8482
-    },
-    {
-      "query": "monitoring alert noise false positive threshold signal-to-noise ratio",
-      "timestamp": "2026-07-02T23:46:32.816Z",
-      "topScore": 0.8212
-    },
-    {
-      "query": "Claude CLI rate limit plan limit Sonnet self-hosted runner",
-      "timestamp": "2026-07-03T23:26:19.955Z",
-      "topScore": 0.8352
-    },
-    {
-      "query": "Claude Plan Sonnet limit cron automation rate limit self-hosted runner",
-      "timestamp": "2026-07-03T23:36:33.876Z",
-      "topScore": 0.839
-    },
-    {
-      "query": "cherry-pick blocked PR content rescue local commit",
-      "timestamp": "2026-07-03T23:38:12.663Z",
-      "topScore": 0.8186
-    },
-    {
-      "query": "wiki entry backlog blocked PR rescue local main cherry-pick recovery",
-      "timestamp": "2026-07-03T23:38:25.355Z",
-      "topScore": 0.8469
-    },
-    {
-      "query": "TODOS P0 P1 counter tracking maintenance recurring issue",
-      "timestamp": "2026-07-03T23:46:35.141Z",
-      "topScore": 0.835
-    },
-    {
-      "query": "knowledge compounding review-code health score code quality improvement",
-      "timestamp": "2026-07-03T23:47:58.233Z",
-      "topScore": 0.8461
-    },
-    {
-      "query": "BRANCHED origin-only entry connections orphan cascade cherry-pick local",
-      "timestamp": "2026-07-03T23:49:25.884Z",
-      "topScore": 0.8499
-    },
-    {
-      "query": "cross-links connections backfill bidirectional graph completeness",
-      "timestamp": "2026-07-03T23:51:37.553Z",
-      "topScore": 0.8447
-    },
-    {
-      "query": "backfill bidirectional connections curate structural pass",
-      "timestamp": "2026-07-03T23:58:33.073Z",
-      "topScore": 0.8413
-    },
-    {
       "query": "TODOS P0 P1 recurring issue tracking maintenance",
       "timestamp": "2026-07-04T23:24:12.213Z",
       "topScore": 0.8428
-    },
-    {
-      "query": "weekly learning report generation automation",
-      "timestamp": "2026-07-04T23:24:12.926Z",
-      "topScore": 0.8329
-    },
-    {
-      "query": "search miss knowledge gap wiki entry candidate",
-      "timestamp": "2026-07-04T23:25:08.752Z",
-      "topScore": 0.85
     },
     {
       "query": "R6 user decision zone TODOS indefinite carry-over accumulation",
@@ -968,29 +407,14 @@
       "topScore": 0.8413
     },
     {
-      "query": "agentic system boundary automation user decision stale task",
-      "timestamp": "2026-07-04T23:25:52.627Z",
-      "topScore": 0.8425
-    },
-    {
       "query": "automation R6 zone boundary agent cannot act",
       "timestamp": "2026-07-04T23:26:20.798Z",
       "topScore": 0.8463
     },
     {
-      "query": "code quality plateau saturation review-code no changes needed",
-      "timestamp": "2026-07-04T23:27:00.780Z",
-      "topScore": 0.8233
-    },
-    {
       "query": "review-code PASS perfect score no debt zero technical debt stable",
       "timestamp": "2026-07-04T23:27:04.411Z",
       "topScore": 0.8368
-    },
-    {
-      "query": "review-code chain PASS stable health code quality",
-      "timestamp": "2026-07-04T23:30:43.719Z",
-      "topScore": 0.839
     },
     {
       "query": "local-only commits production system stale state feedback mismatch",
@@ -1003,44 +427,14 @@
       "topScore": 0.8411
     },
     {
-      "query": "local-only wiki development production system divergence visibility gap",
-      "timestamp": "2026-07-04T23:34:37.484Z",
-      "topScore": 0.841
-    },
-    {
-      "query": "auto-ingest scout confidence 1 entries quality gap manual curation",
-      "timestamp": "2026-07-04T23:37:39.468Z",
-      "topScore": 0.8405
-    },
-    {
-      "query": "auto-ingest pipeline confidence 1 entries quality gap low value content",
-      "timestamp": "2026-07-04T23:38:29.236Z",
-      "topScore": 0.8422
-    },
-    {
-      "query": "knowledge pipeline source distribution health indicator quality signal",
-      "timestamp": "2026-07-04T23:38:53.133Z",
-      "topScore": 0.8361
-    },
-    {
       "query": "cross-link backfill graph density edge growth trajectory batch",
       "timestamp": "2026-07-04T23:40:20.669Z",
       "topScore": 0.8473
     },
     {
-      "query": "N=20 batch profile explore curate ratio output predictable",
-      "timestamp": "2026-07-04T23:40:21.381Z",
-      "topScore": 0.844
-    },
-    {
       "query": "periodic architectural review chain low frequency high impact audit",
       "timestamp": "2026-07-04T23:41:46.029Z",
       "topScore": 0.8188
-    },
-    {
-      "query": "batch commit push deferred R6 boundary accumulation rate velocity",
-      "timestamp": "2026-07-04T23:43:29.885Z",
-      "topScore": 0.8488
     },
     {
       "query": "self-referential knowledge base wiki documents own operation meta-wiki",
@@ -1053,84 +447,14 @@
       "topScore": 0.8358
     },
     {
-      "query": "confidence upgrade path auto-generated entry verification production use evidence",
-      "timestamp": "2026-07-04T23:47:07.284Z",
-      "topScore": 0.8465
-    },
-    {
-      "query": "chain alternation lock escape",
-      "timestamp": "2026-07-05T23:32:00.387Z",
-      "topScore": 0.8391
-    },
-    {
-      "query": "monitoring time window false positive historical lag",
-      "timestamp": "2026-07-06T23:35:30.105Z",
-      "topScore": 0.8366
-    },
-    {
-      "query": "incident monitoring alert false alarm dedup",
-      "timestamp": "2026-07-06T23:35:35.351Z",
-      "topScore": 0.8411
-    },
-    {
-      "query": "dependabot branch CI failure expected incident triage classification",
-      "timestamp": "2026-07-06T23:38:06.713Z",
-      "topScore": 0.8484
-    },
-    {
-      "query": "automated incident closure grace period worker fix merged",
-      "timestamp": "2026-07-06T23:38:35.115Z",
-      "topScore": 0.8404
-    },
-    {
-      "query": "incident closure grace period automated fix confirmed propagation",
-      "timestamp": "2026-07-06T23:40:48.873Z",
-      "topScore": 0.843
-    },
-    {
-      "query": "monitoring alert triage SOP standard operating procedure false positive real",
-      "timestamp": "2026-07-06T23:42:41.620Z",
-      "topScore": 0.8374
-    },
-    {
-      "query": "agentic dormant chain positive signal quality stable",
-      "timestamp": "2026-07-06T23:44:15.282Z",
-      "topScore": 0.844
-    },
-    {
       "query": "agentic self-regulation diversity variety forced injection monotony escape",
       "timestamp": "2026-07-06T23:46:17.309Z",
       "topScore": 0.8465
     },
     {
-      "query": "raw observation evidence pattern wiki entry pipeline",
-      "timestamp": "2026-07-06T23:47:55.397Z",
-      "topScore": 0.842
-    },
-    {
-      "query": "incident learning crystallization progressive entry cluster ripple effect",
-      "timestamp": "2026-07-06T23:48:07.936Z",
-      "topScore": 0.8434
-    },
-    {
-      "query": "JIT search cost saving anti-redundancy short-circuit work prevention",
-      "timestamp": "2026-07-07T23:33:58.747Z",
-      "topScore": 0.8432
-    },
-    {
       "query": "reactive chain on-demand trigger vs proactive steady state chain selection distinction",
       "timestamp": "2026-07-07T23:37:30.780Z",
       "topScore": 0.8374
-    },
-    {
-      "query": "hub worker coupling dependency management cross-repo incident triage coordination",
-      "timestamp": "2026-07-07T23:39:15.439Z",
-      "topScore": 0.8403
-    },
-    {
-      "query": "hub worker playbook ecosystem coupling responsibility boundary dispatch triage",
-      "timestamp": "2026-07-07T23:39:23.217Z",
-      "topScore": 0.8406
     },
     {
       "query": "proactive backlog management autonomous clearance hub worker without user notification",
@@ -1143,84 +467,14 @@
       "topScore": 0.845
     },
     {
-      "query": "N batch next cycle chain prediction correctness accuracy recommendation signal quality",
-      "timestamp": "2026-07-07T23:45:14.255Z",
-      "topScore": 0.8425
-    },
-    {
-      "query": "diagnosis multi-source balance open issue source preference over lint over todos",
-      "timestamp": "2026-07-07T23:46:41.145Z",
-      "topScore": 0.8462
-    },
-    {
-      "query": "worker monitoring hub oversight heartbeat health pulse check periodic",
-      "timestamp": "2026-07-07T23:48:28.346Z",
-      "topScore": 0.8471
-    },
-    {
-      "query": "agentic hub operational state BRANCHED local origin asymmetry indicator health",
-      "timestamp": "2026-07-07T23:48:58.497Z",
-      "topScore": 0.8444
-    },
-    {
-      "query": "commit prefix taxonomy policy content data feat fix meta state vs content distinction",
-      "timestamp": "2026-07-07T23:49:10.362Z",
-      "topScore": 0.8352
-    },
-    {
-      "query": "curate cycle mandatory artifacts three outputs publication record canonical",
-      "timestamp": "2026-07-07T23:49:29.009Z",
-      "topScore": 0.8329
-    },
-    {
       "query": "diagnosis phase time budget minimal scan fast vs thorough tradeoff",
       "timestamp": "2026-07-07T23:50:47.729Z",
       "topScore": 0.8342
     },
     {
-      "query": "TypeScript satisfies operator type narrowing",
-      "timestamp": "2026-07-09T23:28:13.312Z",
-      "topScore": 0.8338
-    },
-    {
-      "query": "CSS Container Queries responsive component design",
-      "timestamp": "2026-07-09T23:28:29.952Z",
-      "topScore": 0.8425
-    },
-    {
-      "query": "Web Vitals INP Interaction Next Paint optimization",
-      "timestamp": "2026-07-09T23:28:35.019Z",
-      "topScore": 0.8419
-    },
-    {
       "query": "journal weekly report isolated nodes no connections exempt",
       "timestamp": "2026-10-19T23:23:11.714Z",
       "topScore": 0.8337
-    },
-    {
-      "query": "pnpm 12 upgrade regression",
-      "timestamp": "2026-11-11T23:24:18.910Z",
-      "topScore": 0.8361
-    },
-    {
-      "query": "pnpm regression",
-      "timestamp": "2026-11-12T23:22:45.029Z",
-      "topScore": 0.8461
-    },
-    {
-      "query": "health-alert heartbeat-stale production incident",
-      "timestamp": "2026-11-14T23:22:24.067Z",
-      "topScore": 0.8442
-    },
-    {
-      "query": "health-alert 402 incident close",
-      "timestamp": "2026-12-05T23:22:32.120Z",
-      "topScore": 0.8359
-    },
-    {
-      "query": "worker incident triage 402 family",
-      "timestamp": "2026-12-05T23:22:44.705Z",
-      "topScore": 0.8334
     },
     {
       "query": "생성 entry 원문에 없는 고유명사 수치 환각 검증",
@@ -1230,158 +484,26 @@
     }
   ],
   "noMatchQueryCounts": {
-    "wiki grave 진단법": 8,
-    "양방향 무한성장 비전": 1,
-    "Pull 측정 인프라": 1,
-    "허브 워커 양방향 복리": 1,
-    "무덤 진단": 2,
-    "BRANCHED diverged origin local push": 1,
-    "silent-fail cron cancelled timeout workflow": 1,
-    "bidirectional hub worker compound growth vision": 2,
-    "closed loop design philosophy": 2,
-    "hub worker compounding": 4,
-    "auto-ingest PR rebase conflict journal branch": 1,
-    "dependabot CI failure lint format moneyball": 1,
-    "hub worker bidirectional growth measurement closed loop": 1,
-    "category rebalance wiki entry distribution": 1,
-    "wiki growth ROI metrics hit rate measurement blind spot": 1,
-    "Claude 5 Fable model upgrade API": 1,
-    "observability monitoring LLM cost tracking tracing": 1,
-    "daily ingest failure partial mdx pipeline": 1,
-    "esbuild vulnerability audit CI dependabot": 1,
-    "SQLite UUID primary key performance": 1,
-    "AI news RSS feed pipeline integration": 1,
-    "AI content smell detection quality evaluation": 1,
-    "blogger oauth token refresh security": 1,
-    "prompt engineering content quality evaluation checklist": 1,
-    "claude-ns-hub claude API cost optimization caching": 1,
-    "fact verification source attribution LLM content": 1,
-    "no match high rate": 1,
-    "incident followup cron recurring reminder fingerprint": 1,
-    "closed loop automation design feedback pipeline": 1,
     "sqlite uuid rowid primary key performance database": 1,
-    "hub worker compounding automation feedback loop self-improvement": 1,
-    "drift detection monitoring methodology": 1,
-    "category rebalance wiki": 1,
-    "wiki entry ROI consumption metric": 1,
-    "bidirectional hub worker compound growth": 1,
-    "hub worker bidirectional growth measurement": 1,
-    "wiki category rebalance restructure": 1,
-    "wiki category coherence health score": 1,
-    "closed loop design philosophy automation feedback": 1,
-    "wiki search hit rate blind spot dead zone unused entry": 1,
-    "JIT search blind spot 0 hit entry dead zone detection": 1,
-    "category rebalance coherence score merge split decision": 1,
-    "Long In-Progress status entry 처리 결정 기준": 1,
-    "ws vite audit CI failure moneyball": 1,
-    "wiki grave diagnosis entry 무덤": 1,
-    "hub worker compounding growth bidirectional": 1,
-    "wiki entry ROI search usage rate": 1,
-    "위키 무덤 진단": 1,
-    "wiki knowledge ROI measurement 3axis grave": 1,
-    "hub worker bidirectional growth automation": 1,
-    "moneyball CI failure audit ws vite": 1,
-    "security vulnerability CVE pnpm audit recurring pattern": 1,
-    "pnpm override transitive dependency force version": 1,
-    "pnpm transitive dependency security audit": 1,
-    "cross-repo security patch propagation multi-fork": 1,
-    "develop cycle chain review-code detect silent drift": 1,
-    "moneyball CI fix propagation hub coordination": 1,
-    "closed loop CI failure cross fork automation repair": 1,
-    "hub triage boundary worker cannot fix code": 1,
-    "auto-ingest PR Auto Merge audit gate base divergence": 3,
-    "BRANCHED divergence audit fix unreflected": 3,
-    "manual batch session oscillation steady-state": 2,
-    "curate orphan stale wiki 무덤": 1,
-    "skill-evolution oscillation steady-state pattern": 1,
-    "auto-ingest PR audit gate base": 1,
-    "moneyball cross-fork compounding": 1,
-    "BRANCHED steady-state worker hub": 1,
-    "BRANCHED state local main diverged origin steady-state": 1,
-    "retry mechanism counter limit infinite loop observability": 1,
-    "category rebalance entry reclassification": 1,
-    "category rebalance methodology": 1,
-    "catch-all category anti-pattern wiki growth taxonomy drift": 1,
-    "agentic context compression token budget management": 1,
-    "category taxonomy embedding coherence rebalance decision": 1,
-    "search hits jit unused slug drift stale remap after rename": 1,
-    "silent skip tracker automation coverage gap visibility alert": 1,
-    "embedding index stale slug category rename vector orphan JIT accuracy": 1,
-    "embedding freshness staleness detection monitoring automated check": 1,
-    "review-code code quality simplify health score improvement": 1,
-    "automated testing strategy wiki content quality validation regression": 1,
-    "BRANCHED divergence steady state periodic merge resolution strategy": 1,
-    "prompt versioning systematic iteration comparison regression": 1,
     "knowledge organization taxonomy specificity merge vs split tradeoff": 1,
-    "catch-all category anti-pattern redistribute outliers preserve identity core": 1,
-    "auto-merge disabled Vercel deployment rate limited build queue overflow": 1,
-    "monitoring alert noise false positive threshold signal-to-noise ratio": 1,
-    "Claude CLI rate limit plan limit Sonnet self-hosted runner": 1,
-    "Claude Plan Sonnet limit cron automation rate limit self-hosted runner": 1,
-    "cherry-pick blocked PR content rescue local commit": 1,
-    "wiki entry backlog blocked PR rescue local main cherry-pick recovery": 1,
-    "TODOS P0 P1 counter tracking maintenance recurring issue": 1,
-    "knowledge compounding review-code health score code quality improvement": 1,
-    "BRANCHED origin-only entry connections orphan cascade cherry-pick local": 1,
-    "cross-links connections backfill bidirectional graph completeness": 1,
-    "backfill bidirectional connections curate structural pass": 1,
     "TODOS P0 P1 recurring issue tracking maintenance": 1,
-    "weekly learning report generation automation": 1,
-    "search miss knowledge gap wiki entry candidate": 1,
     "R6 user decision zone TODOS indefinite carry-over accumulation": 1,
-    "agentic system boundary automation user decision stale task": 1,
     "automation R6 zone boundary agent cannot act": 1,
-    "code quality plateau saturation review-code no changes needed": 1,
     "review-code PASS perfect score no debt zero technical debt stable": 1,
-    "review-code chain PASS stable health code quality": 1,
     "local-only commits production system stale state feedback mismatch": 1,
     "BRANCHED local commits production deployment lag content not live": 1,
-    "local-only wiki development production system divergence visibility gap": 1,
-    "auto-ingest scout confidence 1 entries quality gap manual curation": 1,
-    "auto-ingest pipeline confidence 1 entries quality gap low value content": 1,
-    "knowledge pipeline source distribution health indicator quality signal": 1,
     "cross-link backfill graph density edge growth trajectory batch": 1,
-    "N=20 batch profile explore curate ratio output predictable": 1,
     "periodic architectural review chain low frequency high impact audit": 1,
-    "batch commit push deferred R6 boundary accumulation rate velocity": 1,
     "self-referential knowledge base wiki documents own operation meta-wiki": 1,
     "wiki entry last accessed usage frequency stale detection promotion candidate": 1,
-    "confidence upgrade path auto-generated entry verification production use evidence": 1,
-    "chain alternation lock escape": 1,
-    "monitoring time window false positive historical lag": 1,
-    "incident monitoring alert false alarm dedup": 1,
-    "dependabot branch CI failure expected incident triage classification": 1,
-    "automated incident closure grace period worker fix merged": 1,
-    "incident closure grace period automated fix confirmed propagation": 1,
-    "monitoring alert triage SOP standard operating procedure false positive real": 1,
-    "agentic dormant chain positive signal quality stable": 1,
     "agentic self-regulation diversity variety forced injection monotony escape": 1,
-    "raw observation evidence pattern wiki entry pipeline": 1,
-    "incident learning crystallization progressive entry cluster ripple effect": 1,
-    "JIT search cost saving anti-redundancy short-circuit work prevention": 1,
     "reactive chain on-demand trigger vs proactive steady state chain selection distinction": 1,
-    "hub worker coupling dependency management cross-repo incident triage coordination": 1,
-    "hub worker playbook ecosystem coupling responsibility boundary dispatch triage": 1,
     "proactive backlog management autonomous clearance hub worker without user notification": 1,
     "TODOS carry-over item stale decay obsolete cleanup lifecycle management": 1,
-    "N batch next cycle chain prediction correctness accuracy recommendation signal quality": 1,
-    "diagnosis multi-source balance open issue source preference over lint over todos": 1,
-    "worker monitoring hub oversight heartbeat health pulse check periodic": 1,
-    "agentic hub operational state BRANCHED local origin asymmetry indicator health": 1,
-    "commit prefix taxonomy policy content data feat fix meta state vs content distinction": 1,
-    "curate cycle mandatory artifacts three outputs publication record canonical": 1,
     "diagnosis phase time budget minimal scan fast vs thorough tradeoff": 1,
-    "TypeScript satisfies operator type narrowing": 1,
-    "CSS Container Queries responsive component design": 1,
-    "Web Vitals INP Interaction Next Paint optimization": 1,
     "journal weekly report isolated nodes no connections exempt": 1,
-    "pnpm 12 upgrade regression": 1,
-    "pnpm regression": 1,
-    "health-alert heartbeat-stale production incident": 1,
-    "health-alert 402 incident close": 1,
-    "worker incident triage 402 family": 1,
     "생성 entry 원문에 없는 고유명사 수치 환각 검증": 1
   },
-  "keywordSearched": 25,
-  "totalQueries": 1287
+  "keywordSearched": 31,
+  "totalQueries": 1296
 }
