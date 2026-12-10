@@ -16,7 +16,8 @@ function main() {
   const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf-8"));
   const now = new Date();
   const weekStart = new Date(now);
-  weekStart.setDate(weekStart.getDate() - 7);
+  // 매주 같은 요일 실행 → 시작일은 6일 전 (7일 전이면 직전 리포트의 마지막 날이 두 리포트에 중복 집계)
+  weekStart.setDate(weekStart.getDate() - 6);
   const startStr = weekStart.toISOString().split("T")[0];
   const endStr = now.toISOString().split("T")[0];
 

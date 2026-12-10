@@ -26,6 +26,9 @@ import { findNearDuplicateSlug, formatExistingTitlesForPrompt } from "./lib/entr
 import { activeSlugs } from "./lib/archived-links.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
+// 프롬프트의 "올해" 는 실행 시점에서 계산 — 상수로 박으면 1월 1일부터 생성 엔트리가 작년 기준으로 쓰인다
+// (머니볼 cycle 4313~4318 연도 전환 하드코딩 결함과 같은 유형, 허브 cycle 1644).
+const CURRENT_YEAR = new Date().getFullYear();
 const MANIFEST_PATH = path.join(process.cwd(), "src", "generated", "content-manifest.json");
 
 export function appendGithubOutput(entries) {
@@ -249,7 +252,7 @@ ${slugList || "(없음)"}
    - 핵심 개념부터 (왜 중요한지)
    - 실제 동작하는 코드 예제 (카테고리에 맞는 언어)
    - Mermaid 다이어그램 1개 이상 (\`\`\`mermaid 코드 블록)
-   - 2026년 최신 트렌드 반영
+   - ${CURRENT_YEAR}년 기준 최신 동향 반영. 단 title·description 에는 연도를 넣지 마라 (해가 바뀌면 엔트리가 낡아 보인다 — 작성 시점은 frontmatter date 가 기록한다)
    - 중간에 "## 트레이드오프" 섹션: 이 패턴/접근의 장단점 3~5개. 각 항목에 "언제 좋고/언제 나쁜지" 명시 (다른 엔트리가 이 문서를 참조할 때 판단 근거)
    - 마지막에 "## 실전 체크리스트" 섹션: 이 지식을 프로젝트에 적용할 때 검증할 항목 5~7개 (구체적 / 측정 가능 / 체크박스 형식 "- [ ] ...")
    - 1인칭 학습 관점 금지 — "이해했는가?" "공부해보라" 같은 표현 금지. 프로젝트 지식 그래프의 노드 관점으로 작성.
@@ -488,7 +491,7 @@ ${topGaps}
 - gapScore 높은 카테고리 우선
 - 두 제안은 **서로 다른 카테고리** (편향 교정)
 - 주제는 "~하는 방법", "~패턴", "~디자인" 수준 구체성 (추상적 "AI" 금지)
-- 2026년 실무에서 바로 적용 가능한 것
+- ${CURRENT_YEAR}년 실무에서 바로 적용 가능한 것
 - **아래 기존 entry 와 같은 주제 금지** — 어순·동의어만 바꾼 변주 ("협업 패턴" ↔ "협업 설계 전략") 도 중복이다. 기존 목록에 없는 하위 주제·관점을 골라라
 
 ## 기존 entry (카테고리별 최신순)
