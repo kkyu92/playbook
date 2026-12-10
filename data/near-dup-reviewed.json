@@ -1,0 +1,23 @@
+{
+  "_comment": "slug Jaccard ≥ 0.8 이지만 본문 비교로 다른 하위 주제로 판정한 쌍. lint:wiki Near-Duplicate 에서 제외. 새 쌍 추가 시 reason + cycle 필수.",
+  "distinct": [
+    {
+      "a": "android-ai/on-device-llm-quantization-android-benchmarking",
+      "b": "android-ai/on-device-llm-quantization-patterns-android",
+      "reason": "앞쪽은 Android AI 스택(Gemini Nano/AICore/NNAPI) 과 양자화 기법 개관, 뒤쪽은 GGUF/ONNX/LiteRT 포맷 선택 기준과 처리량 실측",
+      "cycle": 1639
+    },
+    {
+      "a": "harness-engineering/dynamic-prompt-routing-llm-orchestration-patterns",
+      "b": "harness-engineering/multimodal-prompt-orchestration-dynamic-routing-patterns",
+      "reason": "앞쪽은 입력/상황별 텍스트 프롬프트·모델 라우팅, 뒤쪽은 입력 모달리티(이미지/음성 등) 기준 전문 모델 라우팅",
+      "cycle": 1639
+    },
+    {
+      "a": "harness-engineering/large-scale-llm-harness-architecture-patterns",
+      "b": "harness-engineering/microservice-harness-architecture-large-scale-ai",
+      "reason": "앞쪽은 하네스 계층(오케스트레이션/적응/통합/관측/캐시) 설계, 뒤쪽은 API Gateway·모델 서비스·Feature Store 등 마이크로서비스 분해",
+      "cycle": 1639
+    }
+  ]
+}

@@ -83,6 +83,19 @@ export function findNearDuplicatePairs(slugs, threshold = NEAR_DUP_THRESHOLD) {
 }
 
 /**
+ * 사람이 본문 비교 후 "다른 하위 주제" 로 판정한 쌍을 lint 결과에서 뺀다 (cycle 1639).
+ * 0.8 경계 쌍은 slug 만으로 판정이 안 돼 매 curate 마다 같은 쌍을 다시 읽게 되는 반복 비용 차단.
+ * 순서 무관 — reviewed 의 {a, b} 와 pair 의 {a, b} 가 같은 두 slug 면 제외.
+ * @param {{a: string, b: string, score: number}[]} pairs
+ * @param {{a: string, b: string}[]} reviewed
+ */
+export function excludeReviewedPairs(pairs, reviewed = []) {
+  const key = (a, b) => [a, b].sort().join("\u0000");
+  const skip = new Set(reviewed.map((r) => key(r.a, r.b)));
+  return pairs.filter((p) => !skip.has(key(p.a, p.b)));
+}
+
+/**
  * gap-pull 주제 선정 프롬프트에 넣을 카테고리별 기존 제목 목록.
  * maxPerCategory 는 프롬프트 길이 안전판 (제목 ~60자 × 80 × 5 카테고리 ≈ 24KB).
  * 최신순으로 자르므로 초과분 (오래된 entry) 은 생성 후 slug 검사가 최후 방어선.

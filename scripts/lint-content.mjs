@@ -4,7 +4,7 @@ import matter from "gray-matter";
 import { findMdxFiles } from "./lib/fs-helpers.mjs";
 import { checkConnectionPrefix } from "./lib/develop-cycle-hub-check.mjs";
 import { detectCollapsedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
-import { findNearDuplicatePairs, NEAR_DUP_THRESHOLD } from "./lib/entry-dedup.mjs";
+import { findNearDuplicatePairs, excludeReviewedPairs, NEAR_DUP_THRESHOLD } from "./lib/entry-dedup.mjs";
 
 // /lint 의 결정론적 검사 부분.
 // 의미 판단 (중복 감지, 패턴 → wiki 승격 권장) 은 Claude 가 /lint 호출 시 추가로 수행.
@@ -12,6 +12,7 @@ import { findNearDuplicatePairs, NEAR_DUP_THRESHOLD } from "./lib/entry-dedup.mj
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const WORKERS_CONFIG = path.join(process.cwd(), "workers.config.json");
 const HITS_FILE = path.join(process.cwd(), "data", "search-hits.json");
+const NEAR_DUP_REVIEWED_FILE = path.join(process.cwd(), "data", "near-dup-reviewed.json");
 const STALE_DAYS = 30;
 const PATTERN_MIN_COUNT = 3;
 const UNUSED_WARN_DAYS = 30;   // hit=0 + 이 일수 경과 → 미사용 경고
@@ -224,7 +225,11 @@ function checkNearDuplicates(entries) {
   const slugs = entries
     .filter((e) => !e.slug.startsWith("journal/") && !e.slug.startsWith("reports/") && e.frontmatter.status !== "archived")
     .map((e) => e.slug);
-  return findNearDuplicatePairs(slugs);
+  // 본문 비교로 "다른 하위 주제" 판정된 쌍은 제외 (data/near-dup-reviewed.json, cycle 1639)
+  const reviewed = fs.existsSync(NEAR_DUP_REVIEWED_FILE)
+    ? JSON.parse(fs.readFileSync(NEAR_DUP_REVIEWED_FILE, "utf-8")).distinct ?? []
+    : [];
+  return excludeReviewedPairs(findNearDuplicatePairs(slugs), reviewed);
 }
 
 function checkUnusedEntries(entries) {

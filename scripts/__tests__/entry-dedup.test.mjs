@@ -4,6 +4,7 @@ import {
   slugSimilarity,
   findNearDuplicateSlug,
   findNearDuplicatePairs,
+  excludeReviewedPairs,
   formatExistingTitlesForPrompt,
   NEAR_DUP_THRESHOLD,
 } from "../lib/entry-dedup.mjs";
@@ -72,5 +73,15 @@ describe("entry-dedup", () => {
     ];
     expect(formatExistingTitlesForPrompt(entries, ["agents"], 1)).toBe("### agents\n- 새 주제");
     expect(formatExistingTitlesForPrompt(entries, ["nope"])).toBe("(없음)");
+  });
+
+  it("검토 완료 쌍은 순서 무관하게 제외", () => {
+    const pairs = [
+      { a: "x/a-b", b: "x/a-c", score: 0.8 },
+      { a: "x/d-e", b: "x/d-f", score: 0.8 },
+    ];
+    const out = excludeReviewedPairs(pairs, [{ a: "x/a-c", b: "x/a-b", reason: "다른 주제" }]);
+    expect(out).toEqual([{ a: "x/d-e", b: "x/d-f", score: 0.8 }]);
+    expect(excludeReviewedPairs(pairs)).toHaveLength(2);
   });
 });
