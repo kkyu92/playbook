@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1252,
+  "totalInvocations": 1254,
   "skipped": 33,
-  "searched": 1219,
-  "hit": 611,
+  "searched": 1221,
+  "hit": 613,
   "noMatch": 608,
-  "lastUpdated": "2026-12-10T08:24:43.507Z",
+  "lastUpdated": "2026-12-10T08:27:31.725Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -383,7 +383,9 @@
     "context-engineering/wiki-category-health-rebalance-decision-framework": 1,
     "project-ops/playbook-data-perspective-action-framework": 1,
     "harness-engineering/ci-failure-detection-latency-manual-hub-mode": 1,
-    "data-engineering/url-tracking-parameter-cleansing-knowledge-hub": 1
+    "data-engineering/url-tracking-parameter-cleansing-knowledge-hub": 1,
+    "prompt-engineering/agent-human-readable-writing-guidelines": 1,
+    "solutions/llm-generation/2026-12-10-unsourced-identifiers-claims": 1
   },
   "noMatchQueries": [
     {
@@ -475,12 +477,6 @@
       "query": "journal weekly report isolated nodes no connections exempt",
       "timestamp": "2026-10-19T23:23:11.714Z",
       "topScore": 0.8337
-    },
-    {
-      "query": "생성 entry 원문에 없는 고유명사 수치 환각 검증",
-      "timestamp": "2026-12-10T08:18:03.451Z",
-      "topScore": 0.4545,
-      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -501,9 +497,8 @@
     "proactive backlog management autonomous clearance hub worker without user notification": 1,
     "TODOS carry-over item stale decay obsolete cleanup lifecycle management": 1,
     "diagnosis phase time budget minimal scan fast vs thorough tradeoff": 1,
-    "journal weekly report isolated nodes no connections exempt": 1,
-    "생성 entry 원문에 없는 고유명사 수치 환각 검증": 1
+    "journal weekly report isolated nodes no connections exempt": 1
   },
-  "keywordSearched": 31,
-  "totalQueries": 1296
+  "keywordSearched": 33,
+  "totalQueries": 1298
 }
