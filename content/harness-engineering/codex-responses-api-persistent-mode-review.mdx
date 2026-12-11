@@ -1,0 +1,94 @@
+---
+title: Codex 및 Responses API 지속 모드 도입 검토 — 장시간 독립 작업과 멀티모달 최적화 아키텍처
+category: harness-engineering
+date: "2026-12-11"
+tags:
+  - codex
+  - responses-api
+  - persistent-mode
+  - multimodal
+  - harness
+  - harness-engineering
+confidence: 1
+connections: [harness-engineering/claude-code-harness-token-efficiency-optimization, agents/ai-agent-context-window-optimization-session-longevity, agents/autonomous-agent-long-term-memory-management, context-engineering/agentic-batch-session-context-budget]
+status: draft
+description: GPT-6.3 Astra의 지속 모드와 비디오 인코딩 최적화를 하네스 워커에 이식하여 토큰 소비를 절감하고 연속 작업 안정성을 극대화하는 아키텍처 검토
+type: entry
+source: scout
+---
+
+## 개요 및 도입 배경
+
+최근 OpenAI가 공개한 GPT-6.3 Astra는 오디오와 동영상을 직접 이해하고 장시간 독립 작업을 수행하는 플래그십 모델이다. 특히 터미널 환경에서 과제당 최대 24시간의 실행 권한을 부여하고 수학 연구 및 커널 작성 성적을 비약적으로 끌어올린 핵심 메커니즘은 Codex 및 Responses API에 도입된 지속 모드(persistent mode)와 동영상 프레임 인코딩 최적화이다. 본문은 이 기술을 기존 Claude Code 하네스 및 에이전트 워커 아키텍처에 이식하여 토큰 소비를 획기적으로 줄이고, 장기 실행 작업(long-running task)의 안정성을 확보하기 위한 설계 방안을 다룬다.
+
+기존 에이전트 워커는 단발성 API 호출 주기에 의존하여 세션 단절이나 컨텍스트 윈도우(context window) 포화 문제에 직면해 왔다. 지속 모드는 세션 상태를 외부 스토리지와 안전하게 동기화하면서 API 서버 사이드에서 에이전트의 자율 실행 루프(autonomous execution loop)를 장시간 유지한다.
+
+```mermaid
+graph TD
+    A[Client Request] -->|Responses API Persistent Mode| B[Agent Worker Sandbox]
+    B --> C{Long-Running Task Loop}
+    C -->|Frame & Audio Encode| D[Multimodal State Compression]
+    C -->|Checkpoint Sync| E[Persistent State Store]
+    D --> C
+    E --> C
+    C -->|Task Complete| F[Final Output Delivery]
+```
+
+## 아키텍처 구현 및 인코딩 최적화
+
+지속 모드와 멀티모달 프레임 인코딩을 하네스 레벨에서 구현하기 위해서는 API 호출 패턴의 변경과 에이전트 라이프사이클 관리자의 재설계가 필요하다. 아래는 Responses API의 지속 모드를 래핑하여 장기 작업을 제어하는 에이전트 하네스 워커의 핵심 코드 구조이다.
+
+```python
+import time
+import requests
+from typing import Dict, Any
+
+class PersistentAgentHarness:
+    def __init__(self, api_url: str, api_key: str, max_duration_hours: int = 24):
+        self.api_url = api_url
+        self.api_key = api_key
+        self.max_duration_seconds = max_duration_hours * 3600
+
+    def start_persistent_session(self, task_payload: Dict[str, Any]) -> str:
+        headers = {authorization: f"Bearer {self.api_key}", x-mode: "persistent"}
+        response = requests.post(f"{self.api_url}/v1/responses", json=task_payload, headers=headers)
+        response.raise_for_status()
+        return response.json().get("session_id")
+
+    def monitor_and_sync(self, session_id: str) -> None:
+        start_time = time.time()
+        while time.time() - start_time < self.max_duration_seconds:
+            status_res = requests.get(f"{self.api_url}/v1/responses/{session_id}")
+            status_data = status_res.json()
+            
+            if status_data.get("state") == "completed":
+                break
+            elif status_data.get("state") == "needs_checkpoint":
+                self._handle_checkpoint(session_id, status_data)
+            
+            time.sleep(30)
+
+    def _handle_checkpoint(self, session_id: str, data: Dict[str, Any]) -> None:
+        # 상태 압축 및 외부 영속성 저장소 동기화 로직
+        pass
+```
+
+## 멀티모달 프레임 인코딩과 토큰 절감
+
+텍스트 전사문이나 정지 화면 위주의 기존 분석 방식은 개발 환경의 미세한 상태 변화, 터미널 로그의 타임스탬프 간격, 혹은 복잡한 디버깅 세션의 맥락을 놓치기 쉽다. 동영상 프레임을 함께 인코딩하는 방식은 시각적 상태 변화를 컴팩트하게 압축하여 전달한다. 이를 통해 에이전트가 불필요한 반복 쿼리를 수행하지 않도록 유도하며, Claude Fable 수준 대비 약 10분의 1 수준의 비용 효율성을 달성한다.
+
+## 트레이드오프
+
+- 지속 모드 기반 장기 실행 (장점: 수 시간 이상의 대규모 리팩토링 및 커널 작성 자동화 가능 / 단점: API 연결 끊김 및 비정상 종료 시 세션 복구 비용 증가)
+- 동영상/오디오 프레임 인코딩 (장점: 정지 화면으로 포착하기 어려운 미세한 UI 및 빌드 오류 인지 능력 향상 / 단점: 초기 인코딩 단계에서 대역폭 및 페이로드 크기 증가)
+- 서버사이드 상태 유지 (장점: 클라이언트 부하 감소 및 중단 없는 자율 루프 보장 / 단점: 서버 장애 시 진행 상황 손실 위험 상존)
+- 비용 최적화 페이로드 구조 (장점: 대규모 과제당 비용을 획기적으로 낮춤 / 단점: 프레임 압축률 설정 실패 시 토큰 낭비 발생 가능)
+
+## 실전 체크리스트
+
+- [ ] Responses API 지속 모드 호출 시 session_id가 정상적으로 발급되고 추적되는가?
+- [ ] 최대 실행 시간(예: 24시간) 도달 시 강제 종료 및 상태 백업 메커니즘이 구현되어 있는가?
+- [ ] 동영상 프레임 및 오디오 스트림 인코딩 시 토큰 예산(token budget) 초과 방지 필터가 동작하는가?
+- [ ] 에이전트 작업 중단(checkpoint) 발생 시 로컬 파일 시스템 또는 S3에 상태가 동기화되는가?
+- [ ] 하네스 워커의 자동 복구 루프가 네트워크 단절 상태를 감지하고 지연 재시도(exponential backoff)를 수행하는가?
+- [ ] 과제당 비용 및 토큰 소비량이 기존 대비 10분의 1 수준으로 수렴하는지 모니터링 대시보드가 마련되어 있는가?
