@@ -1,0 +1,126 @@
+---
+title: 멀티 에이전트 통신 충돌 해결 패턴 — 분산 에이전트 시스템의 조정 및 합의 아키텍처
+category: agents
+date: "2026-12-12"
+tags:
+  - multi-agent
+  - conflict-resolution
+  - distributed-systems
+  - agent-communication
+  - architecture
+  - agents
+confidence: 1
+connections: [agents/multi-agent-communication-conflict-resolution-patterns, agents/multi-agent-state-synchronization-conflict-resolution, agents/multi-agent-collaboration-coordination-design, agents/robust-multi-agent-collaboration-coordination-patterns, agents/multi-agent-reliable-collaboration-coordination-patterns]
+status: draft
+description: 멀티 에이전트 시스템에서 에이전트 간 비동기 메시지 교환 및 리소스 접근 충돌을 해결하기 위한 통신 제어 및 분산 합의 패턴 분석
+type: entry
+source: gap-pull
+---
+
+멀티 에이전트 시스템(Multi-Agent System, MAS)에서 여러 독립적인 에이전트가 동시에 동일한 코드베이스, 데이터베이스 또는 외부 리소스에 접근하여 작업을 수행할 때 통신 충돌(Communication Conflict)과 상태 불일치(State Divergence) 문제가 발생한다. 각 에이전트가 비동기적으로 메시지를 교환하고 독립적인 판단하에 도구를 호출(Tool Use)하기 때문에, 순서 역전 현상이나 데드락(Deadlock)이 빈번하게 유발된다. 이를 효과적으로 방지하기 위해 분산 락(Distributed Lock), 이벤트 소싱(Event Sourcing), 그리고 오케스트레이터(Orchestrator) 기반의 상태 동기화 패턴 도입이 필수적이다.
+
+## 에이전트 간 통신 충돌의 원인과 구조
+
+에이전트 시스템에서 충돌은 크게 세 가지 영역에서 발생한다. 첫째는 동시 쓰기(Concurrent Write) 충돌로, 여러 에이전트가 동일한 파일이나 데이터를 동시에 수정할 때 발생한다. 둘째는 의존성 역전(Dependency Inversion) 충돌로, 선행 에이전트의 작업이 완료되지 않았음에도 후행 에이전트가 통신을 시도하거나 상태를 변경할 때 발생한다. 셋째는 의미적 충돌(Semantic Conflict)로, 각 에이전트의 프롬프트 컨텍스트(Context)와 목표(Goal)가 충돌하여 서로 상반된 명령을 반복 발행하는 현상이다.
+
+이러한 충돌을 제어하기 위해 중앙 집중식 중재자(Central Mediator) 또는 분산 합의 메커니즘을 적용한다. 아래는 에이전트 간 메시지 교환 및 충돌 해결 흐름을 나타낸 다이어그램이다.
+
+```mermaid
+sequenceDiagram
+    participant AgentA as Agent A
+    participant Mediator as Central Mediator / Lock Manager
+    participant AgentB as Agent B
+    participant Resource as Shared Resource
+
+    AgentA->>Mediator: Acquire Lock (resource_id)
+    Mediator-->>AgentA: Lock Granted
+    AgentA->>Resource: Update State
+    AgentB->>Mediator: Acquire Lock (resource_id)
+    Mediator-->>AgentB: Lock Denied (Queue)
+    AgentA->>Mediator: Release Lock
+    Mediator-->>AgentB: Lock Granted
+    AgentB->>Resource: Update State
+```
+
+## 분산 락 및 메시지 큐 기반 구현 패턴
+
+에이전트 간 통신 충돌을 방지하기 위해서는 모든 통신 및 상태 변경 요청이 원자적(Atomic)으로 처리되도록 보장해야 한다. 다음은 Python 환경에서 분산 에이전트 시스템의 메시지 큐와 락 관리자를 구현한 예제 코드이다.
+
+```python
+import asyncio
+import time
+from typing import Dict, Any, Optional
+
+class AgentMessageQueue:
+    def __init__(self) -> None
+        self._queues: Dict[str, asyncio.Queue] = {}
+        self._locks: Dict[str, asyncio.Lock] = {}
+        self._state_versions: Dict[str, int] = {}
+
+    async def get_lock(self, resource_id: str) -> asyncio.Lock:
+        if resource_id not in self._locks:
+            self._locks[resource_id] = asyncio.Lock()
+        return self._locks[resource_id]
+
+    async def send_message(self, recipient: str, message: Dict[str, Any]) -> None:
+        if recipient not in self._queues:
+            self._queues[recipient] = asyncio.Queue()
+        await self._queues[recipient].put(message)
+
+    async def receive_message(self, agent_id: str) -> Optional[Dict[str, Any]]:
+        if agent_id not in self._queues:
+            self._queues[agent_id] = asyncio.Queue()
+        try:
+            return await asyncio.wait_for(self._queues[agent_id].get(), timeout=1.0)
+        except asyncio.TimeoutError:
+            return None
+
+    async def safe_commit(self, resource_id: str, agent_id: str, expected_version: int, payload: Any) -> bool:
+        lock = await self.get_lock(resource_id)
+        async with lock:
+            current_version = self._state_versions.get(resource_id, 0)
+            if current_version != expected_version:
+                print(f'Conflict detected for {resource_id} by {agent_id}. Expected version: {expected_version}, Current: {current_version}')
+                return False
+            
+            # 상태 업데이트 수행
+            self._state_versions[resource_id] = current_version + 1
+            print(f'Agent {agent_id} successfully updated {resource_id} to version {current_version + 1}')
+            return True
+
+async def worker_agent(agent_id: str, mq: AgentMessageQueue) -> None:
+    resource = 'shared_config_json'
+    version = 0
+    success = await mq.safe_commit(resource, agent_id, version, {'data': 'update'})
+    if not success:
+        # 재시도 또는 백오프 로직 수행
+        pass
+
+async def main() -> None:
+    mq = AgentMessageQueue()
+    await asyncio.gather(
+        worker_agent('agent-1', mq),
+        worker_agent('agent-2', mq)
+    )
+
+if __name__ == '__main__':
+    asyncio.run(main())
+```
+
+## 트레이드오프
+
+- 분산 락 및 버전 관리 패턴 (Optimistic Concurrency Control)
+  - 장점: 데이터 정합성이 보장되며 다중 에이전트 환경에서 동시 쓰기 오류를 방지함. 언제 좋고: 복잡한 코드 생성이나 데이터베이스 트랜잭션을 병렬 처리할 때.
+  - 단점: 충돌 발생 시 에이전트가 대기하거나 재시도를 수행해야 하므로 전체 처리 속도(Latency)가 저하됨. 언제 나쁜지: 실시간 응답성이 극도로 중요한 초저지연 시스템일 때.
+- 중앙 집중식 오케스트레이터 패턴 (Centralized Mediator)
+  - 장점: 에이전트 간 통신 경로가 단순해지고 전체 워크플로우의 가시성과 디버깅이 용이해짐. 언제 좋고: 10개 이상의 대규모 에이전트가 협업할 때.
+  - 단점: 중앙 오케스트레이터가 단일 실패점(Single Point of Failure, SPOF)이 되며 병목 현상을 유발할 수 있음. 언제 나쁜지: 고가용성과 분산 탈중앙화가 필수적인 아키텍처일 때.
+
+## 실전 체크리스트
+
+- [ ] 모든 에이전트 간 메시지 교환에 고유한 메시지 ID와 타임스탬프가 포함되어 있는가?
+- [ ] 공유 리소스 접근 시 낙관적 락(Optimistic Lock) 또는 비관적 락(Pessimistic Lock) 메커니즘이 강제되었는가?
+- [ ] 에이전트 간 통신 실패 또는 타임아웃 발생 시 자동 재시도(Retry with Exponential Backoff) 정책이 설정되어 있는가?
+- [ ] 순환 호출 및 데드락 방지를 위한 최대 홉 수(Max Hop Count) 또는 실행 시간 제한이 구현되어 있는가?
+- [ ] 상태 변경 이력이 불변 로그(Immutable Log) 또는 이벤트 스토어에 기록되어 사후 추적이 가능한가?
+- [ ] 충돌 발생 시 에이전트가 스스로 판단하여 우회 경로를 선택하거나 사람의 개입(Human-in-the-loop)을 요청하는 가드레일이 존재하는가?

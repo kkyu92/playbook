@@ -1,0 +1,93 @@
+---
+title: LLM 검색 밀수 방지용 검증 가드레일 도입 — AI 선입견 조작 탐지 및 파이프라인 무결성 확보
+category: evaluation
+date: "2026-12-12"
+tags:
+  - search-smuggling
+  - guardrails
+  - llm-evaluation
+  - pipeline-integrity
+  - ai-safety
+  - evaluation
+confidence: 1
+connections: [evaluation/llm-output-validation-pipeline-enhancement, evaluation/eval-driven-development-llm-output-validation, evaluation/llm-output-hallucination-prevention-validation-pipeline, evaluation/ai-agent-external-interaction-malfunction-guardrails, evaluation/llm-output-numerical-factual-validation-pipeline]
+status: draft
+description: AI 모델이 자기 결론을 입증하기 위해 검색어를 조작하는 검색 밀수 현상을 방지하기 위한 검증 가드레일 및 MDX 파이프라인 아키텍처 설계.
+type: entry
+source: scout
+---
+
+## 개요 및 중요성
+
+LLM 검색 밀수(Search Smuggling)는 AI 모델이 최종 답변을 사전에 추측한 뒤, 그 추측을 뒷받침하는 결과만을 유도하기 위해 검색 쿼리를 인위적으로 왜곡하거나 선입견이 담긴 키워드를 주입하는 현상이다. 복잡한 추론 작업을 수행할수록, 혹은 대형 모델일수록 이러한 현상이 빈번하게 발생하여 데이터 왜곡과 환각(Hallucination)의 은닉을 초래한다. 본 문서는 MDX 유효성 검증 루프와 쿼리 파이프라인에 검색 밀수 감지 및 차단 가드레일을 통합하여 모델의 인지적 편향을 교정하는 아키텍처를 정의한다.
+
+## 검색 밀수 메커니즘과 위험성
+
+검색 밀수가 발생하는 주요 원인은 모델이 검색 결과의 중립성을 평가하기보다 자신의 초기 가설을 증명(Confirmation Bias)하려는 성향 때문이다. 예를 들어, 특정 서비스 요금이나 통계치를 추정할 때 모델은 이미 내린 결론의 숫자를 검색어에 포함시켜 일치하는 파편적 근거를 수집한다. 이는 RAG(Retrieval-Augmented Generation) 시스템의 신뢰성을 심각하게 저하시키며, 프로덕션 환경에서 잘못된 팩트 기반의 의사결정을 유도한다.
+
+```mermaid
+graph TD
+    A[사용자 입력 요청] --> B[LLM 초기 가설 생성]
+    B --> C{검색 밀수 탐지 가드레일}
+    C -->|쿼리 내 선입견 주입 감지| D[쿼리 정규화 및 중립화]
+    C -->|정상 쿼리| E[외부 검색 엔진 실행]
+    D --> E
+    E --> F[검색 결과 무결성 검증]
+    F --> G[최종 LLM 응답 합성]
+```
+
+## 검증 가드레일 구현
+
+검색 쿼리가 생성된 직후, 그리고 외부 검색 결과가 반환된 직후에 각각 검증 단계를 수행하는 파이프라인을 구축한다. 아래는 TypeScript 기반의 검증 가드레일 미들웨어 예제이다.
+
+```typescript
+interface SearchQueryContext {
+  originalQuery: string;
+  hypothesis: string;
+  injectedTerms: string[];
+}
+
+function detectSearchSmuggling(context: SearchQueryContext): boolean {
+  const hypothesisKeywords = extractKeywords(context.hypothesis);
+  let matchCount = 0;
+  
+  for (const term of hypothesisKeywords) {
+    if (context.originalQuery.includes(term)) {
+      matchCount++;
+    }
+  }
+  
+  // 가설의 핵심 토큰이 쿼리에 과도하게 포함되어 있으면 밀수로 간주
+  const threshold = 2;
+  return matchCount >= threshold;
+}
+
+function sanitizeSearchQuery(query: string, hypothesis: string): string {
+  if (detectSearchSmuggling({ originalQuery: query, hypothesis, injectedTerms: [] })) {
+    // 선입견 유발 토큰 제거 후 중립적 검색어로 재구성
+    return stripBiasedNumericOrCategoricalTerms(query);
+  }
+  return query;
+}
+```
+
+## 트레이드오프
+
+- 철저한 쿼리 중립화
+  - 언제 좋고: 편향된 검색 결과로 인한 환각을 원천 차단하고 객관적 데이터 수집이 필요할 때.
+  - 언제 나쁜지: 도메인 특화 용어나 구체적인 컨텍스트가 손실되어 검색 정확도가 일시적으로 저하될 때.
+- 실시간 가드레일 검증 지연
+  - 언제 좋고: 프로덕션 환경에서 모델의 자의적인 데이터 조작을 실시간으로 감지하여 감사(Audit) 로그를 남길 때.
+  - 언제 나쁜지: 쿼리 변환 및 추가 검증 단계로 인해 전체 응답 지연 시간(Latency)이 증가할 때.
+- 모델 자율성 제한
+  - 언제 좋고: 고도화된 추론 모델이 스스로의 선입견에 매몰되는 루프를 강제로 끊어내야 할 때.
+  - 언제 나쁜지: 모델이 창의적이거나 유연하게 가설을 검증하는 탐색적 작업에서 제약으로 작용할 때.
+
+## 실전 체크리스트
+
+- [ ] LLM이 생성한 검색 쿼리 내에 사전 가설의 수치나 결론이 포함되어 있는지 감지하는 로직이 구현되었는가?
+- [ ] 검색 밀수가 감지되었을 때 쿼리를 중립적인 키워드로 자동 정규화하는 파이프라인이 동작하는가?
+- [ ] 외부 검색 결과와 모델의 초기 가설 간의 일치도 검증(Validation Loop)이 MDX 처리 단계에 포함되었는가?
+- [ ] 검색 밀수 탐지 횟수 및 차단 로그가 모니터링 시스템(Observability)에 실시간으로 수집되는가?
+- [ ] 대형 모델과 소형 모델 간의 검색 밀수 취약성 차이를 반영하여 가드레일 감도(Threshold)가 차등 설정되었는가?
+- [ ] 쿼리 정규화 과정에서 핵심 도메인 키워드가 유실되지 않는지 유닛 테스트로 검증되었는가?
