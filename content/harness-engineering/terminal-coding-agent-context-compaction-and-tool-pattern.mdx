@@ -1,0 +1,112 @@
+---
+title: 터미널 코딩 에이전트 대화 컨텍스트 압축 및 명령어 도구 패턴 — 하네스 세션 최적화 전략
+category: harness-engineering
+date: "2026-12-12"
+tags:
+  - terminal-coding-agent
+  - context-compaction
+  - harness-engineering
+  - command-tool-pattern
+  - session-optimization
+confidence: 1
+connections: [harness-engineering/agent-harness-context-management-optimization, harness-engineering/ai-agent-local-memory-module-session-context, harness-engineering/claude-code-harness-token-efficiency-optimization, context-engineering/ai-agent-context-management-project-memory, agents/ai-agent-context-window-optimization-session-longevity]
+status: draft
+description: 터미널 기반 코딩 에이전트의 컨텍스트 윈도우 한계를 극복하기 위한 오래된 대화 요약, 도구 출력 축소 및 플랫폼 독립적 명령어 도구 이식 패턴
+type: entry
+source: scout
+---
+
+## 터미널 코딩 에이전트 컨텍스트 관리의 필요성
+
+터미널 기반 코딩 에이전트는 장시간 지속되는 세션 동안 수많은 셸 명령어(Shell Command)와 방대한 파일 탐색 결과를 생성한다. LLM의 컨텍스트 윈도우(Context Window)가 확장되었음에도 불구하고, 반복적인 대형 로그와 오래된 도구 출력(Tool Output)이 누적되면 토큰 비용이 급증하고 모델의 추론 정확도(Inference Accuracy)가 저하되는 컨텍스트 오염 현상이 발생한다. 따라서 최근 대화 원문은 보존하면서 오래된 세션과 도구 출력을 점진적으로 압축(Compaction)하는 하네스(Harness) 아키텍처가 필수적이다.
+
+또한, 운영체제(OS)마다 상이한 명령어 동작 방식을 통일하여 크로스 플랫폼(Cross-Platform) 환경에서 동일한 명령 도구를 실행할 수 있는 표준화된 추상화 레이어가 요구된다. 본 문서에서는 터미널 코딩 에이전트의 대화 컨텍스트 압축 메커니즘과 명령어 도구 패턴의 설계 원칙을 다룬다.
+
+## 대화 컨텍스트 압축 및 도구 출력 축소 아키텍처
+
+세션 지속성(Session Longevity)을 보장하기 위해, 하네스는 대화 이력을 최근 영역과 과거 영역으로 분할하여 관리한다. 최근 턴(Turn)의 대화와 사용자 프롬프트는 원본(Raw Text) 그대로 유지하여 의도(Intent) 손실을 방지하고, 임계치(Threshold)를 초과한 과거 대화와 상세 도구 출력은 구조화된 요약(Structured Summary)으로 치환한다.
+
+```mermaid
+graph TD
+    A[사용자 입력 및 에이전트 응답] --> B{토큰 임계치 초과?}
+    B -- 예 --> C[오래된 도구 출력 줄이기]
+    B -- 아니오 --> D[전체 대화 원문 유지]
+    C --> E[오래된 대화 세션 요약]
+    E --> F[컴팩트된 컨텍스트 조합]
+    D --> F
+    F --> G[LLM 추론 엔진 전달]
+```
+
+도구 출력의 경우 `cp`, `grep`, `sed` 등의 실행 결과에서 불필요한 메타데이터를 제거하고 핵심 에러 메시지나 변경된 파일 목록만 남기는 필터링 단계를 거친다.
+
+## 명령어 도구 패턴 구현
+
+크로스 플랫폼 환경에서 운영체제 종속성을 제거하기 위해 내장 명령어 도구(예: Turtle 패턴)를 구현한다. 파일 복사, 패턴 검색, 스트림 편집 등의 작업을 단일 인터페이스로 추상화한다.
+
+```python
+import os
+import subprocess
+import platform
+
+class TerminalCommandTool:
+    def __init__(self, sandbox_root: str):
+        self.sandbox_root = sandbox_root
+
+    def execute_command(self, tool_name: str, args: list[str]) -> dict:
+        # 운영체제 독립적 명령어 매핑
+        safe_command = self._normalize_command(tool_name, args)
+        try:
+            result = subprocess.run(
+                safe_command,
+                capture_output=True,
+                text=True,
+                cwd=self.sandbox_root,
+                timeout=30
+            )
+            # 도구 출력 압축 적용
+            compressed_output = self._compact_output(result.stdout)
+            return {
+                "success": result.returncode == 0,
+                "output": compressed_output,
+                "error": result.stderr
+            }
+        except Exception as e:
+            return {"success": False, "output": "", "error": str(e)}
+
+    def _normalize_command(self, tool_name: str, args: list[str]) -> list[str]:
+        # 플랫폼별 sed/grep 차이점 추상화
+        if tool_name == "grep":
+            return ["grep", "-rn"] + args
+        elif tool_name == "cp":
+            return ["cp", "-r"] + args
+        return [tool_name] + args
+
+    def _compact_output(self, stdout: str) -> str:
+        lines = stdout.splitlines()
+        if len(lines) > 50:
+            # 상하단 일부만 유지하고 중간 생략
+            return "\n".join(lines[:20] + [f"... [중략: {len(lines) - 40}줄 생략] ..."] + lines[-20:])
+        return stdout
+```
+
+## 트레이드오프
+
+- 대화 컨텍스트 압축 메커니즘
+  - 장점: 토큰 비용을 크게 절감하고 모델의 포커스 유지 능력이 향상됨 (언제 좋고: 장기 실행 개발 세션 및 반복적 리팩토링 작업)
+  - 단점: 요약 과정에서 미세한 컨텍스트나 맥락이 누락될 위험이 존재함 (언제 나쁜지: 디버깅 과정에서 정밀한 이전 에러 스택 트레이스가 필수적인 경우)
+- 플랫폼 독립적 내장 명령어 도구
+  - 장점: OS 차이로 인한 에이전트 실행 실패를 방지하고 일관된 행동을 보장함 (언제 좋고: 멀티 플랫폼 CI/CD 및 다양한 개발자 로컬 환경)
+  - 단점: 기본 OS 명령어의 고급 옵션을 모두 지원하기 어려워 유연성이 제한됨 (언제 나쁜지: 특정 플랫폼 전용 최적화 셸 파이프라인이 필요한 경우)
+- 도구 출력 자동 축소
+  - 장점: 컨텍스트 윈도우 고갈을 원천 차단하고 응답 지연 시간을 줄임 (언제 좋고: 대규모 코드베이스 검색 및 대량 파일 조작 시)
+  - 단점: 중요한 로그가 축소되어 에이전트가 원인을 오인할 수 있음 (언제 나쁜지: 복잡한 컴파일 에러 분석 시)
+
+## 실전 체크리스트
+
+- [ ] 세션 토큰 사용량이 임계치(예: 80퍼센트)를 초과할 때 자동 압축 트리거가 정상 작동하는지 검증
+- [ ] 오래된 대화 이력이 요약될 때 핵심 의도와 최근 상태가 유실되지 않는지 확인
+- [ ] 대형 도구 출력이 50줄 이상일 경우 중간 생략 처리가 올바르게 수행되는지 테스트
+- [ ] Windows, macOS, Linux 환경에서 내장 명령어 도구(cp, grep, sed 등)가 동일한 결과를 반환하는지 확인
+- [ ] 에이전트가 셸 명령어를 실행할 때 샌드박스 루트 디렉토리 경계(`sandbox_root`)를 벗어나지 않는지 보안 검증
+- [ ] 압축된 컨텍스트와 원본 컨텍스트 간의 전환 시나리오에서 LLM의 응답 품질 저하 여부를 측정
+- [ ] 타임아웃(Timeout) 및 비정상 종료 시그널 발생 시 세션 상태가 안전하게 보존되는지 확인
