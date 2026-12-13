@@ -1,7 +1,7 @@
 # Playbook Wiki Index
-Updated: 2026-12-12T21:01:44.884Z
+Updated: 2026-12-13T21:01:11.165Z
 
-## 엔트리 (1143개)
+## 엔트리 (1146개)
 
 ### Prompt Engineering
 - [Agent Autonomy Enhancement - Moving Beyond Plan Mode with Goal-Based Directives](wiki/prompt-engineering/agent-goal-based-directives-autonomy) — confidence: 1, status: draft
@@ -574,6 +574,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [2026년 48주차 학습 리포트](wiki/reports/week-2026-48) — confidence: 5, status: complete
 - [2026년 49주차 학습 리포트](wiki/reports/week-2026-49) — confidence: 5, status: complete
 - [2026년 50주차 학습 리포트](wiki/reports/week-2026-50) — confidence: 5, status: complete
+- [2026년 51주차 학습 리포트](wiki/reports/week-2026-51) — confidence: 5, status: complete
 
 ### Agents
 - [Acryl 사례: 로컬 파일 시스템 상호작용을 통한 플레이북 워커 자동화 확장](wiki/agents/acryl-local-file-agent-playbook-worker-extension) — confidence: 1, status: draft
@@ -764,6 +765,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [다중 에이전트 시스템: 효과적인 역할 부여 및 협업 패턴 디자인](wiki/agents/multi-agent-role-collaboration-design-patterns) — confidence: 1, status: draft
 - [Multi-Agent System Design — Role Assignment and Collaboration Patterns](wiki/agents/multi-agent-role-collaboration-patterns) — confidence: 1, status: draft
 - [멀티 에이전트 시스템 상태 관리 — 공유 상태와 충돌 해결 패턴](wiki/agents/multi-agent-state-synchronization-conflict-resolution-6ofd) — confidence: 1, status: draft
+- [멀티 에이전트 상태 동기화 및 충돌 해결 — 분산 에이전트 아키텍처 패턴](wiki/agents/multi-agent-state-synchronization-conflict-resolution-w9o7) — confidence: 1, status: draft
 - [멀티 에이전트 상태 동기화 및 충돌 해결 패턴 — 분산 에이전트 환경의 정합성 보장](wiki/agents/multi-agent-state-synchronization-conflict-resolution) — confidence: 1, status: draft
 - [멀티 에이전트 시스템: 복잡한 AI 문제 해결을 위한 협업 및 조정 패턴](wiki/agents/multi-agent-system-collaboration-coordination-patterns) — confidence: 1, status: draft
 - [Multi-Agent System Collaboration: Efficient Pattern Design](wiki/agents/multi-agent-system-efficient-collaboration-patterns) — confidence: 1, status: draft
@@ -866,6 +868,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [LLM Agent Autonomy: 가드레일 및 출력 검증 파이프라인 강화](wiki/evaluation/llm-agent-autonomy-guardrail-enhancement) — confidence: 1, status: draft
 - [LLM Agent Guardrails and Access Control: Proactive Defense Against Unauthorized Actions](wiki/evaluation/llm-agent-guardrails-access-control-hardening) — confidence: 1, status: draft
 - [LLM Agent 관측 플랫폼 — Spanlens 오픈소스 트레이스 통합 패턴](wiki/evaluation/llm-agent-observability-spanlens-trace-monitoring) — confidence: 1, status: draft
+- [LLM 기반 에이전트 응답 품질 자동 평가 파이프라인 구축 패턴 — 지속적인 성능 검증 및 모니터링 아키텍처](wiki/evaluation/llm-agent-response-quality-automated-evaluation-pipeline) — confidence: 1, status: draft
 - [LLM Agent Output Verification — Beyond Code Lines to Software Impact](wiki/evaluation/llm-agent-software-output-verification-beyond-loc) — confidence: 1, status: draft
 - [LLM Dependency Risk Mitigation — Assessing and Addressing API Vulnerabilities](wiki/evaluation/llm-api-dependency-risk-mitigation-strategy) — confidence: 1, status: draft
 - [LLM API Retry Logic — Robust Design Patterns for Failure Resiliency](wiki/evaluation/llm-api-retry-logic-design-patterns-resilience) — confidence: 1, status: draft
@@ -1462,6 +1465,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-output-versioning-deltadb-concepts ↔ harness-engineering/agent-knowledge-hub-integrity-audit-system
 - agents/ai-agent-output-versioning-deltadb-concepts ↔ context-engineering/rag-agent-memory-version-control-lambdadb
 - agents/ai-agent-output-versioning-deltadb-concepts ↔ agents/multi-agent-state-synchronization-conflict-resolution
+- agents/ai-agent-output-versioning-deltadb-concepts ↔ agents/multi-agent-state-synchronization-conflict-resolution-w9o7
 - agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ agents/multi-agent-system-collaboration-coordination-patterns
 - agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ harness-engineering/flowcraft-metaprompt-visualization-workflow-optimization
 - agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ harness-engineering/ai-team-management-chief-agent-operator-principles
@@ -2504,6 +2508,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-agent-communication-conflict-resolution-patterns ↔ agents/robust-multi-agent-collaboration-coordination-patterns
 - agents/multi-agent-communication-conflict-resolution-patterns ↔ agents/multi-agent-state-synchronization-conflict-resolution
 - agents/multi-agent-communication-conflict-resolution-patterns ↔ agents/multi-agent-state-synchronization-conflict-resolution-6ofd
+- agents/multi-agent-communication-conflict-resolution-patterns ↔ agents/multi-agent-state-synchronization-conflict-resolution-w9o7
 - agents/multi-agent-communication-error-handling-patterns ↔ agents/robust-multi-agent-collaboration-coordination-patterns
 - agents/multi-agent-communication-error-handling-patterns ↔ harness-engineering/realtime-llm-pipeline-robust-error-recovery-patterns
 - agents/multi-agent-communication-error-handling-patterns ↔ evaluation/agent-execution-logging-recovery-system
@@ -2540,6 +2545,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-agent-reliability-conflict-resolution-patterns ↔ agents/multi-agent-task-delegation-coordination-patterns-fagy
 - agents/multi-agent-reliability-conflict-resolution-patterns ↔ agents/multi-agent-state-synchronization-conflict-resolution
 - agents/multi-agent-reliability-conflict-resolution-patterns ↔ agents/multi-agent-state-synchronization-conflict-resolution-6ofd
+- agents/multi-agent-reliability-conflict-resolution-patterns ↔ agents/multi-agent-state-synchronization-conflict-resolution-w9o7
 - agents/multi-agent-reliable-collaboration-coordination-patterns ↔ agents/multi-agent-system-collaboration-coordination-patterns
 - agents/multi-agent-reliable-collaboration-coordination-patterns ↔ agents/robust-multi-agent-collaboration-coordination-patterns
 - agents/multi-agent-reliable-collaboration-coordination-patterns ↔ agents/multi-agent-role-collaboration-design-patterns
@@ -2555,6 +2561,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-agent-role-collaboration-patterns ↔ agents/multi-agent-system-collaboration-coordination-patterns
 - agents/multi-agent-role-collaboration-patterns ↔ agents/multi-agent-task-distribution-collaboration
 - agents/multi-agent-state-synchronization-conflict-resolution-6ofd ↔ agents/multi-agent-state-synchronization-conflict-resolution
+- agents/multi-agent-state-synchronization-conflict-resolution-w9o7 ↔ agents/multi-agent-state-synchronization-conflict-resolution
 - agents/multi-agent-state-synchronization-conflict-resolution ↔ context-engineering/agentic-push-defer-divergence-concurrent-writes
 - agents/multi-agent-system-collaboration-coordination-patterns ↔ agents/robust-multi-agent-system-design-complex-workflows
 - agents/multi-agent-system-collaboration-coordination-patterns ↔ agents/robust-multi-agent-collaboration-coordination-patterns
@@ -3662,6 +3669,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/abto-llm-ab-testing-output-quality-cost-optimization ↔ prompt-engineering/llm-prompt-optimization-role-definition-constraint-design
 - evaluation/abto-llm-ab-testing-output-quality-cost-optimization ↔ reports/ai-model-performance-cost-efficiency-reporting
 - evaluation/abto-llm-ab-testing-output-quality-cost-optimization ↔ harness-engineering/llm-cost-optimization-design-patterns
+- evaluation/abto-llm-ab-testing-output-quality-cost-optimization ↔ evaluation/llm-agent-response-quality-automated-evaluation-pipeline
 - evaluation/agent-execution-logging-recovery-system ↔ evaluation/llm-agent-observability-spanlens-trace-monitoring
 - evaluation/agent-execution-logging-recovery-system ↔ harness-engineering/agent-state-context-evidence-propagation-mechanisms
 - evaluation/agentic-oos-dday-arrival-evaluation-protocol ↔ evaluation/agentic-precommit-prediction-oos-track-record
@@ -3786,6 +3794,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/evalship-ai-call-monitoring-ci-validation ↔ harness-engineering/llm-app-automated-regression-testing
 - evaluation/evalship-ai-call-monitoring-ci-validation ↔ evaluation/llm-agent-observability-spanlens-trace-monitoring
 - evaluation/evalship-ai-call-monitoring-ci-validation ↔ evaluation/real-time-llm-production-performance-evaluation-automation
+- evaluation/evalship-ai-call-monitoring-ci-validation ↔ evaluation/llm-agent-response-quality-automated-evaluation-pipeline
 - evaluation/generative-ai-hallucination-automated-detection-evaluation ↔ project-ops/claude-goal-playbook-worker-automation
 - evaluation/generative-ai-hallucination-automated-detection-evaluation ↔ evaluation/llm-output-hallucination-detection-pipeline-enhancement
 - evaluation/generative-ai-hallucination-automated-detection-evaluation ↔ project-ops/playbook-ai-integrated-logging-system
@@ -3821,6 +3830,9 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/llm-agent-observability-spanlens-trace-monitoring ↔ project-ops/ai-worker-silent-failure-detection-alerting-system
 - evaluation/llm-agent-observability-spanlens-trace-monitoring ↔ project-ops/llm-agent-monitoring-drift-detection-advanced
 - evaluation/llm-agent-observability-spanlens-trace-monitoring ↔ evaluation/realtime-hallucination-evaluation-production-metrics
+- evaluation/llm-agent-response-quality-automated-evaluation-pipeline ↔ evaluation/llm-output-validation-pipeline-enhancement
+- evaluation/llm-agent-response-quality-automated-evaluation-pipeline ↔ evaluation/real-time-llm-production-performance-evaluation-automation
+- evaluation/llm-agent-response-quality-automated-evaluation-pipeline ↔ evaluation/rag-application-evaluation-retrieval-generation-quality
 - evaluation/llm-agent-software-output-verification-beyond-loc ↔ evaluation/llm-code-quality-refinement-validation-pipeline
 - evaluation/llm-agent-software-output-verification-beyond-loc ↔ harness-engineering/forge-harness-ai-code-verification-gate-strategy
 - evaluation/llm-agent-software-output-verification-beyond-loc ↔ evaluation/llm-output-safety-reliability-validation-enhancement
@@ -4024,7 +4036,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/llm-output-validation-operational-discipline-enhancement ↔ journal/playbook-journal-041-silent-drift-family-prevention-spec-cycle-471
 - evaluation/llm-output-validation-operational-discipline-enhancement ↔ evaluation/llm-output-safety-reliability-validation-enhancement
 - evaluation/llm-output-validation-operational-discipline-enhancement ↔ evaluation/eval-driven-development-llm-output-validation
-- evaluation/llm-output-validation-pipeline-enhancement ↔ harness-engineering/llm-output-reliability-verification-patterns
 - evaluation/llm-output-validation-pipeline-enhancement ↔ harness-engineering/agent-task-delegation-constraint-driven-workflows
 - evaluation/llm-output-validation-pipeline-enhancement ↔ harness-engineering/mercury-3-llm-evaluation-integration
 - evaluation/llm-output-validation-pipeline-enhancement ↔ harness-engineering/kimi-k3-1-pro-integration-evaluation
@@ -4061,7 +4072,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/llm-prompt-validator-symmetry-drift ↔ prompt-engineering/llm-prompt-boolean-logic-control-precision-validation
 - evaluation/llm-prompt-validator-symmetry-drift ↔ prompt-engineering/llm-output-validation-prompt-constraints-robustness
 - evaluation/llm-prompt-validator-symmetry-drift ↔ prompt-engineering/llm-prompt-injection-defense-rules-implementation
-- evaluation/llm-response-quality-automated-evaluation-metrics-design-str ↔ evaluation/rag-application-evaluation-retrieval-generation-quality
 - evaluation/llm-response-quality-automated-evaluation-metrics-design-str ↔ evaluation/prediction-model-calibration-inversion-detection
 - evaluation/llm-response-quality-automated-evaluation-metrics-design-str ↔ frontend-ai/nextjs-security-patching-defense-logic-reinforcement
 - evaluation/llm-response-quality-automated-evaluation-metrics-design-str ↔ reports/automated-ai-performance-reports

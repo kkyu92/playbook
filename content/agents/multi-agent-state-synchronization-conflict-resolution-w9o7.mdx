@@ -1,0 +1,32 @@
+---
+title: 멀티 에이전트 상태 동기화 및 충돌 해결 — 분산 에이전트 아키텍처 패턴
+category: agents
+date: "2026-12-13"
+tags:
+  - multi-agent
+  - state-synchronization
+  - conflict-resolution
+  - crdt
+  - orchestration
+  - agents
+confidence: 1
+connections: [agents/multi-agent-state-synchronization-conflict-resolution, agents/multi-agent-communication-conflict-resolution-patterns, agents/multi-agent-reliability-conflict-resolution-patterns, agents/ai-agent-output-versioning-deltadb-concepts]
+status: draft
+description: 멀티 에이전트 시스템에서 분산 상태 동기화와 데이터 충돌을 해결하기 위한 실무 아키텍처와 CRDT 기반 동시성 제어 패턴을 다룹니다.
+type: entry
+source: gap-pull
+---
+
+## 멀티 에이전트 상태 동기화의 개요
+
+현대 분산 멀티 에이전트 시스템(Multi-Agent System)에서 각 에이전트는 독립된 컨텍스트 윈도우와 작업 메모리를 기반으로 병렬 실행을 수행합니다. 그러나 독립적으로 동작하던 에이전트들이 공통의 목표를 향해 수렴할 때, 각 에이전트가 보유한 내부 상태(Internal State)와 공유 저장소(Shared Storage) 간의 불일치가 발생합니다. 상태 동기화(State Synchronization)와 충돌 해결(Conflict Resolution)은 이러한 분산 환경에서 데이터 정합성을 보장하고 시스템의 신뢰성을 유지하기 위한 핵심 아키텍처 과제입니다.
+
+분산 에이전트 환경에서는 네트워크 지연, 비동기 작업 처리, 그리고 LLM의 확률론적(Probabilistic) 응답 특성으로 인해 전통적인 관계형 데이터베이스의 락(Lock) 메커니즘만으로는 동시성 제어가 어렵습니다. 따라서 충돌 없는 복제 데이터 타입(CRDT, Conflict-free Replicated Data Types)이나 낙관적 동시성 제어(OCC, Optimistic Concurrency Control)를 에이전트 오케스트레이션 레이어에 통합하는 설계가 요구됩니다.
+
+## 아키텍처 및 동작 흐름
+
+멀티 에이전트 상태 동기화 파이프라인은 에이전트의 로컬 상태 변경, 델타(Delta) 추출, 중앙 브로커를 통한 전파, 그리고 최종 상태 병합의 단계를 거칩니다. 아래 다이어그램은 다중 에이전트 간의 상태 전파 및 충돌 해결 흐름을 보여줍니다.
+
+```mermaid
+graph TD
+    subgraph 
