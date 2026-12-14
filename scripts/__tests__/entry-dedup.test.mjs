@@ -49,8 +49,9 @@ describe("entry-dedup", () => {
     expect(findNearDuplicateSlug("agents/foo-bar-baz", ["agents/baz-bar-foo-patterns"])).toEqual({ slug: "agents/baz-bar-foo-patterns", score: 1 });
   });
 
-  it("자기 자신은 중복으로 안 셈", () => {
-    expect(findNearDuplicateSlug("agents/foo-bar", ["agents/foo-bar"])).toBeNull();
+  it("정확히 같은 slug = 중복 (생성 후보는 아직 저장 전 — cycle 1657 회귀)", () => {
+    // 이전엔 자기 자신으로 간주해 건너뜀 → 정확 충돌이 -xxxx 접미사로 저장 (h7hc / li7y / w9o7)
+    expect(findNearDuplicateSlug("agents/foo-bar", ["agents/foo-bar"])).toEqual({ slug: "agents/foo-bar", score: 1 });
   });
 
   it("pair 탐지는 카테고리 안에서만, score 내림차순", () => {

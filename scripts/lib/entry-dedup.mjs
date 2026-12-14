@@ -45,7 +45,7 @@ export function slugSimilarity(a, b) {
 
 /**
  * 같은 카테고리 안에서 slug 가 근사 중복인 기존 entry 를 찾는다.
- * @param {string} slug — "category/topic-slug"
+ * @param {string} slug — "category/topic-slug" (저장 전 후보 — 목록 안 정확 일치도 중복)
  * @param {string[]} existingSlugs — 비교 대상 (archived 는 호출측에서 제외)
  * @returns {{slug: string, score: number} | null} 가장 유사한 1건
  */
@@ -53,7 +53,10 @@ export function findNearDuplicateSlug(slug, existingSlugs, threshold = NEAR_DUP_
   const cat = slug.split("/")[0];
   let best = null;
   for (const other of existingSlugs) {
-    if (other === slug || other.split("/")[0] !== cat) continue;
+    // 정확 일치도 중복으로 센다 — 호출측 (generate-lesson) 의 slug 는 아직 저장 전 후보라
+    // 목록 안의 같은 slug 는 "자기 자신" 이 아니라 기존 entry. 이걸 건너뛰던 탓에 정확 충돌이
+    // `-xxxx` 접미사로 저장됨 (cycle 1657: 12-11~14 h7hc / li7y / w9o7).
+    if (other.split("/")[0] !== cat) continue;
     const score = slugSimilarity(slug, other);
     if (score >= threshold && (!best || score > best.score)) best = { slug: other, score };
   }
