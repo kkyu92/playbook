@@ -1,5 +1,19 @@
 {
   "$schema": "본 파일은 content frontmatter 의 workers 필드 검증 기준. 레포 내 진실 소스라 머신 무관. hub-sync-rules 의 ~/.config/claude-hub/projects.conf 와는 별 (이쪽은 머신 로컬 path 정보).",
   "registered": ["playbook", "moneyball", "blog-autopilot", "silver-autopilot"],
-  "special": ["all"]
+  "special": ["all"],
+  "workers": {
+    "moneyball": {
+      "repo": "kkyu92/moneyballscore",
+      "about": "KBO 야구 승부예측 서비스. Next.js + Supabase + Vercel, 예측 모델/데이터 파이프라인, develop-cycle 자율 개선 루프"
+    },
+    "blog-autopilot": {
+      "repo": "kkyu92/blog-autopilot",
+      "about": "블로그 자동 작성·멀티 플랫폼 발행. self-hosted runner + claude-code-action, LLM 글 생성 품질 관리"
+    },
+    "silver-autopilot": {
+      "repo": "kkyu92/silver-autopilot",
+      "about": "시니어 대상 이야기 YouTube 자동 제작 워커 (Silver story YouTube autopilot). LLM 대본 생성 → 영상 제작 → 업로드 자동화 파이프라인"
+    }
+  }
 }

@@ -9,7 +9,10 @@ name: "📣 Notify Workers (hub-update channel)"
 # close → 본 사이클 진입. 자율 cron 폐기 후 manual trigger 모델에서
 # Push 축 자동화의 채널.
 #
-# auto-workers-tag.yml (workers tag 자동 갱신) 와 책임 분리. 이쪽은 단순 알림.
+# cycle 1694: workers 태깅도 여기서 한다. auto-workers-tag.yml 은 pull_request 트리거라
+# Push 정책(main 직접 커밋) 이후 2026-05-12 부터 0회 실행 → 새 entry 전부 미태깅 →
+# 알릴 대상 0 → 워커 hub-update 이슈 2026-06-10 이후 0건. 태깅 → 알림을 한 job 에 묶어
+# 봇 커밋이 다른 워크플로를 못 깨우는 문제(GITHUB_TOKEN 재귀 방지)도 피한다.
 
 on:
   push:
@@ -23,7 +26,7 @@ on:
         required: false
 
 permissions:
-  contents: read
+  contents: write
   issues: write
 
 jobs:
@@ -33,7 +36,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 5
+          # 전체 이력 필요 — batch push 는 수십 커밋 단위라 depth 5 면 before SHA 가 없어
+          # git diff 가 실패하고 '변경 없음' 으로 조용히 skip 됐다 (2026-12-14 41커밋/491파일 누락).
+          fetch-depth: 0
 
       - name: Self-loop guard
         id: guard
@@ -56,7 +61,15 @@ jobs:
         run: |
           set -euo pipefail
           BASE_SHA="${{ github.event.before || github.event.inputs.base_sha || 'HEAD~1' }}"
-          CHANGED=$(git diff --name-only --diff-filter=AM "$BASE_SHA"...HEAD -- 'content/**.mdx' 2>/dev/null || true)
+          # 새 브랜치 생성 push 는 before 가 0000... — 직전 커밋 기준으로 대체
+          if [[ "$BASE_SHA" =~ ^0+$ ]]; then BASE_SHA="HEAD~1"; fi
+          # diff 실패를 '변경 없음' 으로 삼키지 않는다 (silent skip 의 원인이었음)
+          if ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            echo "::error::base SHA $BASE_SHA 를 checkout 이력에서 찾을 수 없음 — 알림 누락 방지 위해 실패 처리"
+            exit 1
+          fi
+          CHANGED=$(git diff --name-only --diff-filter=AM "$BASE_SHA"...HEAD -- 'content/**.mdx')
+          git diff --name-only --diff-filter=A "$BASE_SHA"...HEAD -- 'content/**.mdx' > /tmp/added-entries.txt
           if [ -z "$CHANGED" ]; then
             echo "변경된 content/ entry 없음 — skip"
             echo "skip=true" >> "$GITHUB_OUTPUT"
@@ -80,6 +93,40 @@ jobs:
 
       - if: steps.guard.outputs.skip != 'true' && steps.detect.outputs.skip != 'true'
         run: pnpm install --frozen-lockfile
+
+      - name: Auto-tag workers for new entries
+        if: steps.guard.outputs.skip != 'true' && steps.detect.outputs.skip != 'true'
+        # 태깅 실패(Gemini quota 등)가 알림 채널 전체를 막지 않도록 — 기존 태그로 계속 진행
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_FALLBACK: ${{ secrets.GEMINI_API_KEY_FALLBACK }}
+        run: |
+          set -euo pipefail
+          if [ ! -s /tmp/added-entries.txt ]; then
+            echo "신규 entry 없음 — 태깅 skip"
+            exit 0
+          fi
+          if [ -z "${GEMINI_API_KEY:-}" ]; then
+            echo "::warning::GEMINI_API_KEY 미설정 — workers 자동 태깅 skip (신규 entry 는 알림 대상에서 빠짐)"
+            exit 0
+          fi
+          node scripts/auto-workers-tag.mjs < /tmp/added-entries.txt > /tmp/tagged.txt
+          if [ ! -s /tmp/tagged.txt ]; then
+            echo "태깅할 entry 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          xargs git add < /tmp/tagged.txt
+          git commit -m "data: notify-workers 자동 태깅 — 신규 entry $(wc -l < /tmp/tagged.txt | tr -d ' ')건 workers frontmatter"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then echo "✅ 태깅 커밋 push"; exit 0; fi
+            echo "⚠️ push 실패 (attempt $attempt/5) — pull --rebase 후 재시도"
+            git pull --rebase origin main || { git rebase --abort 2>/dev/null || true; }
+            sleep $((attempt * 2))
+          done
+          echo "::warning::태깅 커밋 push 실패 — 이번 알림은 로컬 태깅 결과로 진행, 다음 push 때 재태깅"
 
       - name: Build worker buckets
         if: steps.guard.outputs.skip != 'true' && steps.detect.outputs.skip != 'true'
@@ -112,14 +159,10 @@ jobs:
             exit 1
           fi
 
-          # 워커 → 레포 매핑 (workers.config.json registered 와 sync)
-          declare -A WORKER_REPO=(
-            [moneyball]="kkyu92/moneyballscore"
-            [blog-autopilot]="kkyu92/blog-autopilot"
-          )
-
+          # 워커 → 레포 매핑은 workers.config.json 의 workers.<name>.repo 단일 소스
+          # (하드코딩 표가 registered 와 어긋나 silver-autopilot 이 매번 누락되던 문제, cycle 1694)
           for worker in $(jq -r 'keys[]' /tmp/buckets.json); do
-            repo="${WORKER_REPO[$worker]:-}"
+            repo=$(jq -r --arg w "$worker" '.workers[$w].repo // empty' workers.config.json)
             if [ -z "$repo" ]; then
               echo "::warning::unknown worker '$worker' (mapping 누락) — skip"
               continue
