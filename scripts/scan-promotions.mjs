@@ -17,6 +17,7 @@
 
 import fs from "fs";
 import path from "path";
+import { scanSolutionCategories } from "./lib/solution-scan.mjs";
 
 const SOLUTIONS_DIR = path.join(process.cwd(), "docs", "solutions");
 const HOOKS_DIR = path.join(process.cwd(), ".claude", "hooks");
@@ -28,47 +29,13 @@ const jsonMode = args.includes("--json");
 const thresholdIdx = args.indexOf("--threshold");
 const THRESHOLD = thresholdIdx !== -1 ? parseInt(args[thresholdIdx + 1]) || 3 : 3;
 
-const EXCLUDED_FILES = new Set(["_compiled-truth.md", "README.md"]);
-
 function scanCategories() {
-  if (!fs.existsSync(SOLUTIONS_DIR)) {
+  const categories = scanSolutionCategories(SOLUTIONS_DIR);
+  if (!categories) {
     console.error("❌ docs/solutions/ not found");
     process.exit(1);
   }
-
-  const categories = fs.readdirSync(SOLUTIONS_DIR, { withFileTypes: true })
-    .filter((d) => d.isDirectory())
-    .map((d) => {
-      const dirPath = path.join(SOLUTIONS_DIR, d.name);
-      // 실제 solution 만 카운트 — _compiled-truth / README 제외
-      const files = fs.readdirSync(dirPath)
-        .filter((f) => f.endsWith(".md") && !EXCLUDED_FILES.has(f));
-      return {
-        name: d.name,
-        count: files.length,
-        files: files.map((f) => ({
-          name: f,
-          path: path.join(dirPath, f),
-          date: f.match(/^(\d{4}-\d{2}-\d{2})/)?.[1] || "unknown",
-        })),
-      };
-    })
-    .sort((a, b) => b.count - a.count);
-
   return categories;
-}
-
-function isAlreadyPromoted(category) {
-  // _compiled-truth.md 안 "**코드 게이트 승격**: ✅" 패턴 매치 시 이미 승격 완료로 판정.
-  // gap: gates 디렉토리 매칭 (llm-gen-validate.mjs vs llm-generation) 은 fuzzy 라 unreliable.
-  // _compiled-truth.md 의 명시 marker 가 source of truth.
-  const compiledTruthPath = path.join(SOLUTIONS_DIR, category.name, "_compiled-truth.md");
-  try {
-    const content = fs.readFileSync(compiledTruthPath, "utf-8");
-    return /\*\*코드 게이트 승격\*\*:\s*✅/.test(content);
-  } catch {
-    return false;
-  }
 }
 
 function checkExistingGates() {
@@ -157,8 +124,8 @@ function main() {
   const categories = scanCategories();
   const gates = checkExistingGates();
   const overThreshold = categories.filter((c) => c.count >= THRESHOLD);
-  const promotedCache = new Map(overThreshold.map((c) => [c.name, isAlreadyPromoted(c)]));
-  const promoted = (c) => promotedCache.get(c.name) ?? false;
+  const promoted = (c) => c.promoted;
+  const drifted = categories.filter((c) => c.unreflected.length > 0);
   const alreadyPromoted = overThreshold.filter(promoted);
   const promotable = overThreshold.filter((c) => !promoted(c));
   const below = categories.filter((c) => c.count < THRESHOLD && c.count > 0);
@@ -172,6 +139,7 @@ function main() {
         count: c.count,
         promotable: c.count >= THRESHOLD && !promoted(c),
         alreadyPromoted: promoted(c),
+        unreflected: c.unreflected,
       })),
       promotable: promotable.map((c) => ({
         ...suggestPromotionType(c),
@@ -182,6 +150,7 @@ function main() {
         category: c.name,
         count: c.count,
       })),
+      unreflectedTotal: drifted.reduce((s, c) => s + c.unreflected.length, 0),
       existingGates: gates,
     };
     console.log(JSON.stringify(result, null, 2));
@@ -216,6 +185,14 @@ function main() {
       console.log(`  ${cat.name}: ${cat.count}건`);
     }
     console.log();
+  }
+
+  if (drifted.length > 0) {
+    console.log(`📝 compiled-truth 미반영 (${drifted.reduce((s, c) => s + c.unreflected.length, 0)}건 — 승격 후 쌓인 솔루션은 승격 스캔이 다시 안 봄):`);
+    for (const cat of drifted) {
+      for (const f of cat.unreflected) console.log(`  ${cat.name}/${f}`);
+    }
+    console.log(`  → _compiled-truth.md 표에 행 추가 + 기존 게이트가 막는지 판단 (못 막으면 게이트 보강)\n`);
   }
 
   if (promotable.length === 0) {

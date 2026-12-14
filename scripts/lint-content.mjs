@@ -8,6 +8,7 @@ import { findNearDuplicatePairs, excludeReviewedPairs, NEAR_DUP_THRESHOLD } from
 import { findSemanticDuplicatePairs, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
 import { daysSince, findStale, findUnused, findGraveCandidates } from "./lib/wiki-grave.mjs";
 import { isArchived } from "./lib/entry-status.mjs";
+import { scanSolutionCategories } from "./lib/solution-scan.mjs";
 import { findArchivedLinks, planArchivedLinkRewire, replaceConnectionsLine } from "./lib/archived-links.mjs";
 
 // /lint 의 결정론적 검사 부분.
@@ -321,6 +322,8 @@ function main() {
   const nearDups = checkNearDuplicates(entries);
   const semanticDups = checkSemanticDuplicates(entries, nearDups);
   const patterns = checkPatterns(entries);
+  const ctDrift = (scanSolutionCategories(path.join(process.cwd(), "docs", "solutions")) ?? [])
+    .flatMap((c) => c.unreflected.map((f) => `${c.name}/${f}`));
   const date = new Date().toISOString().slice(0, 10);
 
   const sym = (n) => (n === 0 ? "✓" : "⚠");
@@ -341,6 +344,7 @@ function main() {
   console.log(`${sym(semanticDups.length)} Semantic Dup:        ${semanticDups.length}쌍 (본문 TF-IDF 상호 최근접 ≥ ${SEMANTIC_MIN_SCORE}, 카테고리 무관 — 오탐 포함 검토 대기열)`);
   console.log(`${sym(unused.length)} JIT Unused:          ${unused.length}건 (hit=0, ${UNUSED_WARN_DAYS}일+) — search-hits.json 기반`);
   console.log(`${sym(grave.length)} Grave Candidates:    ${grave.length}건 (Stale ∧ JIT Unused ∧ inbound 0 — 바로 archive 가능한 curate 대상)`);
+  console.log(`${sym(ctDrift.length)} Compiled Truth Drift: ${ctDrift.length}건 (docs/solutions 중 _compiled-truth.md 미반영 — 승격 후 재발은 승격 스캔이 못 봄)`);
   const newPatterns = patterns.filter((p) => !p.promoted);
   console.log(`${newPatterns.length === 0 ? "  " : "💡"} Pattern Candidates:  ${newPatterns.length}건 신규 / ${patterns.length}건 전체 (Journal 태그 ${PATTERN_MIN_COUNT}회+)`);
   console.log("");
@@ -356,6 +360,7 @@ function main() {
     (d) => `${d.a} ≈ ${d.b} (${d.score.toFixed(2)})`,
     "💡 본문 비교 → 같은 주제면 한쪽 통합 후 archived, 다른 주제면 data/near-dup-reviewed.json distinct 에 추가 (다시 안 뜸)",
   );
+  printSection("Compiled Truth Drift (docs/solutions 미반영)", ctDrift, (f) => f, "💡 _compiled-truth.md 표에 행 추가 + 기존 게이트가 이 재발을 막는지 판단 (못 막으면 게이트 보강)");
   printSection("Stale (보강 또는 아카이브)", stale, (s) => `${s.slug} — confidence ${s.confidence}, ${s.days}일 전`);
   printSection("Long In-Progress (status 변경 또는 보강)", inProgress, (s) => `${s.slug} — ${s.days}일 전 작성, 여전히 in-progress`);
   printSection("Invalid Status (schema enum 밖)", invalidStatus, (s) => `${s.slug} — status: ${s.status} (허용: ${[...statusEnum].join("/")})`);

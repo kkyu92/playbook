@@ -2,12 +2,13 @@
 
 코드 게이트 승격: ✅ 완료 — `.claude/commands/ci-github-actions-guard.md` (2026-05-07, cycle 141)
 
-## 종합 (10건, 최종 갱신 2026-06-29)
+## 종합 (13건, 최종 갱신 2026-12-14)
 
-- **재발 횟수**: 28건+ (notify-workers 계열 4건 + billing-block 3 레포 + MockResult<T> type 재발 6건 + PR branch old-base audit 1건 + push race BRANCHED block 5건 + compareModels-shadow test sync gap 1건 + knip cleanup lockfile drift 1건 + worker unconditional inject test mismatch 5건 + issue body control chars jq parse 2건)
+- **재발 횟수**: 28건+ (notify-workers 계열 4건 + billing-block 3 레포 + MockResult<T> type 재발 6건 + PR branch old-base audit 1건 + push race BRANCHED block 5건 + compareModels-shadow test sync gap 1건 + knip cleanup lockfile drift 1건 + worker unconditional inject test mismatch 5건 + issue body control chars jq parse 2건 + heredoc column-0 회귀 20+ 연속 + moneyball combo-check timeout 2건 + unpushed fix 재발 4건+)
 - **현재 최선 해결책**: `docs/solutions/ci-github-actions/` 개별 solution 참조
 - **코드 게이트 승격**: ✅ 완료 — `.claude/commands/ci-github-actions-guard.md` (2026-05-07)
-- **마지막 발생**: 2026-06-29 (hub incident-auto-close.yml 2회 연속 crash — issue body control chars + jq parse error + pipe subshell counter isolation, hub issue #2124, hub cycle 1230)
+- **마지막 발생**: 2026-11-09 (로컬 전용 fix 가 unpush 상태라 origin 기반 daily-ingest PR 마다 같은 assertion 재발, cycle 1609)
+- **승격 후 재발 추적 (2026-12-14, cycle 1680)**: 승격(2026-05-07) 이후 #11~#13 이 이 문서에 반영 안 된 채 쌓여 있었음 — 승격 스캔은 "승격 완료" 카테고리를 다시 안 보기 때문. `scripts/lib/solution-scan.mjs` 의 compiled-truth 미반영 검사가 `pnpm run lint:wiki` (Compiled Truth Drift) 와 `scan-promotions` 에 노출.
 
 ### 주요 교훈 요약
 
@@ -23,6 +24,9 @@
 | 8 | knip cleanup 후 pnpm-lock.yaml 미갱신 — dependency 제거 후 lockfile stale → `ERR_PNPM_OUTDATED_LOCKFILE` | knip 실행 후 반드시 `pnpm install` + lockfile diff 확인 + 함께 커밋. LLM이 typecheck/test 통과해도 lockfile 별도 확인 의무 | 1회 (hub issues #552/#553/#555, moneyball cycle 353, 2026-05-13) |
 | 9 | 워커 신규 inject 기능 무조건부 활성 → 기존 `undefined` 기대 테스트 assertion fail | 신규 inject 추가 시 관련 테스트 toBeUndefined 케이스 동시 grep + 조건부 주입 또는 테스트 갱신. 워커 자체 fix 필요 (R6) | 5회 재발 (blog-autopilot hub issues #1045/#1046/#1049/#1053/#1056, cycles 952/953/955/962/967, 2026-05-21) |
 | 10 | GH issue body 제어문자 U+0000-U+001F → jq parse error + pipe subshell counter 격리 | Python strict=False + regex strip (pre-jq). `while ... done < <(jq ...)` process substitution. `|| { skip; continue }` close error handling | 2회 crash (hub incident-auto-close run#18/#19, hub issue #2124, cycle 1230, 2026-06-29) |
+| 11 | incident-auto-close.yml heredoc 종료 토큰 column 0 → YAML 파싱 실패, 0초 "workflow file issue" 20+ 연속 | `python3 -c` 단일 라인 전환. **게이트**: `scripts/__tests__/workflow-yaml-parse.test.mjs` 가 모든 워크플로를 js-yaml 로 파싱 (column-0 회귀 재현 포함) — 수동 커맨드만 있던 #1 계열의 첫 자동 게이트 | #1 계열 4회째 (2026-07-06) |
+| 12 | moneyball `combo-check-data.test.ts` 5000ms timeout — CI 러너 경합 시 단일 테스트만 간헐 초과 | 해당 테스트 timeout 상향 또는 로딩 최적화 (moneyball 워커 영역, R6 외부 레포) | 2회 (hub #4732/#4880, 2026-10-19~20) |
+| 13 | 로컬 전용 fix 가 unpush → origin 기반으로 매일 새로 만드는 브랜치마다 같은 버그 재발 | fix 판정 기준을 `git merge-base --is-ancestor <sha> origin/main` 로. 회전 끝 `batch-push.sh` 자동 push (2026-12-10) + stale auto-ingest PR 경보 | 4회+ (PR #5589~#5693, cycle 1603→1609) — 메타 #4 의 3번째 사례 |
 
 ### 메타 패턴
 
@@ -32,7 +36,7 @@
 
 3. **LLM 에이전트 자동화 환경 인프라 한도**: 일반 개발 팀 대비 PR/CI 회전 속도 10~50x. Free tier 한도 (GH Actions 2,000 min/월, Vercel 100회/일) 1~2주 소진. **Private repo + LLM 자동화 = 조합 위험.**
 
-4. **BRANCHED 차단 재발 루프**: CI-critical 수정이 local commit으로만 존재하고 BRANCHED 상태에서 push 지연 시 — origin은 구버전 실행 → 동일 버그 재발 무한루프. solution #5(security patch)와 #6(push race) 모두 동일 구조. **CI-critical workflow 수정 = 즉시 batch push 트리거.**
+4. **BRANCHED 차단 재발 루프**: CI-critical 수정이 local commit으로만 존재하고 BRANCHED 상태에서 push 지연 시 — origin은 구버전 실행 → 동일 버그 재발 무한루프. solution #5(security patch)와 #6(push race) 모두 동일 구조. **CI-critical workflow 수정 = 즉시 batch push 트리거.** #13 이 같은 구조의 3번째 사례 — 2026-12-10 부터 회전 끝 자동 batch push 로 구조적 완화.
 
 5. **외부 API JSON 신뢰 금지**: GitHub API (`gh issue list --json`) 등 외부 source JSON 은 spec 위반 (제어문자 미escape) 가능. `jq` 직접 파싱 전 sanitization 레이어 필수. Python `json.loads(strict=False)` + regex strip 이 실용적 패턴.
 
@@ -48,6 +52,9 @@
 8. [2026-05-13 — knip cleanup lockfile drift](2026-05-13-knip-cleanup-lockfile-drift.md) — knip 후 pnpm-lock.yaml 미갱신 → ERR_PNPM_OUTDATED_LOCKFILE (cycle 353, hub issues #552/#553/#555)
 9. [2026-05-21 — worker unconditional inject test mismatch](2026-05-21-worker-unconditional-inject-test-mismatch.md) — blog-autopilot adsense/molit author box 무조건부 주입 + 방치 → editor.test.ts 5건 fail (hub issues #1045/#1046/#1049/#1053/#1056, cycles 952/953/955/962/967)
 10. [2026-06-29 — issue body control chars jq subshell](2026-06-29-issue-body-control-chars-jq-subshell.md) — GH issue body U+0000-U+001F + pipe subshell counter isolation + close set-e crash (hub issue #2124, cycles 1230/1231)
+11. [2026-07-06 — incident-auto-close heredoc column-0 regression](2026-07-06-incident-auto-close-heredoc-column0-regression.md) — #1 계열 4회째. workflow YAML 파싱 테스트로 자동 게이트화 (cycle 1680)
+12. [2026-10-21 — moneyball lotto combo-check test timeout](2026-10-21-moneyball-lotto-combo-check-test-timeout.md) — 단일 테스트 간헐 timeout 2회 (moneyball 워커 영역)
+13. [2026-11-09 — unpushed fix recurs on origin-based branches](2026-11-09-unpushed-fix-recurs-on-origin-based-branches.md) — 로컬 fix 미push → 매일 재발 + auto-ingest PR 41건 적체
 
 ## 승격 후보 분석
 
@@ -58,3 +65,5 @@
 - **billing monitor script** (`scripts/lib/check-gh-billing.sh`): 월간 GH Actions 분 소진률 체크
 
 우선순위: billing monitor (재발 비용 가장 큼) > guard chain validator (notify-workers 계열 반복) > heredoc hook (이미 행동 패턴 교정됨).
+
+> 2026-12-14 정정: "heredoc 은 행동 패턴 교정됨" 판단은 틀렸다 — 2026-07-06 에 4회째 재발 (#11). 규칙 문서로는 못 막아 YAML 파싱 테스트로 자동화 (hook 대신 vitest — `batch-push.sh` 가 push 전에 vitest 를 돌리므로 같은 효과).
