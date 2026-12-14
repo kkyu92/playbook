@@ -11,7 +11,7 @@ tags:
   - AutonomousAgents
   - agents
 confidence: 1
-connections: [agents/llm-multi-agent-system-design-orchestration-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, agents/multi-agent-task-decomposition-coordination-patterns, agents/agent-collaboration-pattern-design, agents/optimizing-multi-agent-interaction-collaboration, agents/autonomous-ai-agent-task-planning-execution-patterns, agents/multi-agent-system-efficient-communication-collaboration, agents/multi-agent-task-distribution-collaboration, agents/multi-agent-collaboration-system-design-patterns]
+connections: [agents/llm-multi-agent-system-design-orchestration-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, agents/multi-agent-task-decomposition-coordination-patterns, agents/agent-collaboration-pattern-design, agents/optimizing-multi-agent-interaction-collaboration, agents/autonomous-ai-agent-task-planning-execution-patterns, agents/multi-agent-system-efficient-communication-collaboration, agents/multi-agent-task-orchestration-workflow-patterns, agents/multi-agent-collaboration-system-design-patterns]
 status: draft
 description: 복잡한 자율 에이전트 시스템의 효율성과 안정성을 극대화하기 위한 태스크 위임 및 조정 핵심 패턴을 탐구합니다.
 type: entry
@@ -210,6 +210,12 @@ graph TD
 - **메타 조정**: 한 에이전트가 다른 에이전트들의 행동 패턴을 관찰해 전체 의사결정 전략을 고친다.
 
 조정 방식을 평가할 때는 중복 작업 제거, 충돌 감지·해결, 일부 에이전트 실패 시 기능 유지, 에이전트 수 증가 시 성능 유지에 더해 **예상하지 못한 집단 행동 (emergent behavior) 을 통제할 수 있는지** 를 함께 본다.
+
+### 파이프라인 협업과 충돌 해결
+
+- **파이프라인 협업 (Pipeline Collaboration)**: 에이전트를 순차로 연결해 앞 에이전트의 출력을 다음 에이전트의 입력으로 쓴다. 데이터 처리 워크플로나 단계별 문제 해결처럼 흐름이 고정된 작업에 맞고, 구조가 단순해 동작을 예측하기 쉽다.
+- **충돌 해결 (Conflict Resolution)**: 목표, 리소스 접근, 행동이 에이전트 사이에서 어긋날 때 이를 감지하고 푸는 규칙을 미리 정한다. 우선순위 기반, 협상 기반, 중재자(Mediator) 에이전트 방식 중에서 고른다.
+- **통신 수단**: 메시지 큐, Pub/Sub, 공유 메모리 중 무엇으로 정보를 주고받을지 정한다. 통신 규칙이 명확할수록 오해와 지연이 줄어든다.
 
 ## 트렌드와 고려사항
 2026년 멀티 에이전트 시스템은 단순히 태스크를 분배하고 조정하는 것을 넘어, 동적인 환경 변화에 지능적으로 대응하며 자율성을 극대화하는 방향으로 발전하고 있습니다. 특히 LLM (Large Language Models) 기반 에이전트의 등장은 위임 및 조정 패턴에 새로운 가능성을 제시합니다.

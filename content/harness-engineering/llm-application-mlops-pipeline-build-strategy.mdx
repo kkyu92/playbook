@@ -11,7 +11,7 @@ tags:
   - Monitoring
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/efficient-large-scale-llm-deployment-mlops, project-ops/generative-ai-mlops-pipeline-design-patterns, evaluation/llm-ops-pipeline-design-patterns-production-strategy, harness-engineering/llm-app-ci-cd-pipeline-building-strategies, harness-engineering/realtime-llm-inference-deployment-monitoring-patterns, data-engineering/llm-data-acquisition-high-quality-datasets, prompt-engineering/prompt-versioning-and-testing]
+connections: [harness-engineering/efficient-large-scale-llm-deployment-mlops, project-ops/generative-ai-mlops-pipeline-design-patterns, evaluation/llm-ops-pipeline-design-patterns-production-strategy, harness-engineering/realtime-llm-inference-deployment-monitoring-patterns, data-engineering/llm-data-acquisition-high-quality-datasets, prompt-engineering/prompt-versioning-and-testing]
 status: draft
 description: LLM 기반 애플리케이션의 안정적인 운영과 지속적인 개선을 위한 MLOps 파이프라인의 핵심 구성 요소와 구축 전략을 다룹니다.
 type: entry
@@ -129,6 +129,14 @@ if __name__ == "__main__":
     if not overall_pass:
         exit(1) # Fail CI/CD if tests don't pass
 ```
+
+#### CI 게이트 보강 — 프롬프트·골든 데이터셋·드리프트
+
+- **Prompt as Code**: 프롬프트를 애플리케이션 코드와 같은 Git 저장소에서 버전 관리한다. 변경 이력 추적과 롤백이 쉬워지고, 코드와 프롬프트가 어긋난 채 배포되는 일을 막는다.
+- **골든 데이터셋 회귀 테스트**: 프롬프트·템플릿·few-shot 예제가 바뀔 때마다 고정된 골든 데이터셋으로 돌린다. 문자열 완전 일치 대신 의미 유사도, 필수 키워드 포함, 출력 형식(JSON 스키마 등) 준수로 판정한다.
+- **환각·편향 게이트**: 자동 감지 결과가 임계값을 넘으면 배포를 멈추거나 수동 검토로 넘긴다.
+- **데이터 변경 트리거**: 학습·평가 데이터셋을 DVC, MLflow 등으로 버전 관리하고, 데이터가 바뀌면 유효성 검사를 자동으로 실행한다.
+- **드리프트 감지**: 입력 분포 변화(data drift)와 성능 저하(model drift)를 감지해 재평가·롤백 같은 대응을 자동으로 건다.
 
 ### 4. 모니터링 및 Observability
 

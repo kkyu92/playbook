@@ -11,7 +11,7 @@ tags:
   - Microservices
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/multi-llm-api-integration-harness-patterns, harness-engineering/llm-engine-integration-harness-design-patterns, prompt-engineering/multi-llm-routing-design-patterns-cost-performance, harness-engineering/ai-model-router-cost-performance-optimization, harness-engineering/llm-api-dependency-reassessment-model-diversification, harness-engineering/multi-llm-inference-load-balancing-failover-design, project-ops/ai-service-high-availability-fallback-retry-strategies, harness-engineering/llm-prompt-routing-dynamic-optimization, harness-engineering/multi-llm-foundation-model-unified-harness-patterns, harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration]
+connections: [harness-engineering/llm-engine-integration-harness-design-patterns, prompt-engineering/multi-llm-routing-design-patterns-cost-performance, harness-engineering/ai-model-router-cost-performance-optimization, harness-engineering/llm-api-dependency-reassessment-model-diversification, harness-engineering/multi-llm-inference-load-balancing-failover-design, project-ops/ai-service-high-availability-fallback-retry-strategies, harness-engineering/llm-prompt-routing-dynamic-optimization, harness-engineering/multi-llm-foundation-model-unified-harness-patterns, harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration]
 status: draft
 description: 다양한 LLM API를 표준화된 인터페이스로 통합하여 유연성, 안정성, 비용 효율성을 극대화하는 하네스 아키텍처 구현 전략을 제시합니다.
 type: entry
@@ -54,6 +54,17 @@ LLM 하네스 아키텍처는 주로 다음 컴포넌트들로 구성됩니다.
 ### 5. 폴백 및 재시도 모듈
 
 API 호출 실패 시 정의된 폴백 전략(다른 LLM으로 전환, 재시도)을 실행합니다.
+
+### 6. 외부 API 어댑터와 응답 취합
+
+LLM 만이 아니라 외부 API 도 같은 하네스로 묶을 때 추가되는 컴포넌트다.
+
+- **외부 API 어댑터**: 데이터베이스, 검색 엔진, 비즈니스 애플리케이션 호출을 캡슐화하고 인증·에러 처리·데이터 변환을 맡는다.
+- **응답 취합 (Response Aggregator)**: 여러 LLM·API 호출을 병렬 또는 직렬로 실행하고 결과를 모아 최종 응답을 만든다.
+- **회로 차단기 (Circuit Breaker)**: 재시도·폴백에 더해, 계속 실패하는 외부 서비스로 가는 호출을 일정 시간 끊는다.
+- **관측**: 요청·응답뿐 아니라 라우팅 결정과 에러도 로그로 남긴다.
+
+단일 LLM 만 쓰거나 외부 API 연동이 거의 없는 단순한 프로젝트라면 하네스의 초기 설계·구현 비용이 이득보다 크다.
 
 ## LLM 하네스 아키텍처 다이어그램
 

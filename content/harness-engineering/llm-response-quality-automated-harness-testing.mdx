@@ -11,7 +11,7 @@ tags:
   - Harness
   - harness-engineering
 confidence: 1
-connections: [evaluation/llm-response-quality-automated-evaluation-metrics-design-str, evaluation/llm-ops-pipeline-design-patterns-production-strategy, evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth, evaluation/llm-prompt-validator-symmetry-drift, evaluation/llm-output-validation-quality-metrics-design, prompt-engineering/prompt-versioning-and-testing, project-ops/large-scale-ai-deployment-harness-system-design, harness-engineering/ai-agent-harness-deterministic-control-enhancement, reports/llm-service-ux-data-performance-reporting-patterns, evaluation/llm-pipeline-validator-self-verification-enhancement, evaluation/eval-driven-development-llm-output-validation, harness-engineering/llm-continuous-performance-validation, harness-engineering/llm-app-automated-regression-testing, harness-engineering/llm-application-testing-debugging-harness-patterns]
+connections: [evaluation/llm-response-quality-automated-evaluation-metrics-design-str, evaluation/llm-ops-pipeline-design-patterns-production-strategy, evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth, evaluation/llm-prompt-validator-symmetry-drift, evaluation/llm-output-validation-quality-metrics-design, prompt-engineering/prompt-versioning-and-testing, project-ops/large-scale-ai-deployment-harness-system-design, harness-engineering/ai-agent-harness-deterministic-control-enhancement, reports/llm-service-ux-data-performance-reporting-patterns, evaluation/llm-pipeline-validator-self-verification-enhancement, evaluation/eval-driven-development-llm-output-validation, harness-engineering/llm-app-automated-regression-testing, harness-engineering/llm-application-testing-debugging-harness-patterns]
 status: draft
 description: Implement automated harness testing to ensure and enhance LLM response quality, critical for business KPIs.
 type: entry
@@ -237,6 +237,13 @@ if __name__ == "__main__":
 *   **Pull Request (PR) 단계**: 코드 변경, 프롬프트 변경 시 테스트를 자동 실행하여 회귀(regression)를 방지합니다. 특정 품질 임계값 미달 시 PR 병합을 차단할 수 있습니다.
 *   **정기 스케줄링**: 주기적으로(예: 매일 밤) 전체 테스트 스위트를 실행하여 모델 드리프트(model drift)나 데이터 분포 변화로 인한 품질 저하를 조기에 감지합니다.
 *   **배포 전 게이트 (Pre-deployment Gate)**: 프로덕션 배포 전 최종 품질 검증 단계로 활용하여 안정적인 서비스 운영을 보장합니다.
+
+### 결과 보고와 테스트 자산 관리
+
+- **추이 보고와 경고**: 실행 결과를 대시보드로 모아 성능 변화 추이를 보고, 정해 둔 임계값을 벗어나면 경고를 보낸다.
+- **실행 시점**: 코드·프롬프트 변경 때만이 아니라 주기적으로도 돌린다. 모델 업데이트나 외부 API 변화처럼 내 변경이 아닌 원인으로 생기는 성능 저하를 잡기 위해서다.
+- **테스트 자산 버전 관리**: 테스트 데이터셋, 평가 스크립트, 하네스 설정을 모두 Git 으로 관리한다.
+- **평가 세밀도 기준**: 의료·금융·법률처럼 정확도가 절대적인 영역은 세밀한 평가 지표를 쓰고, MVP 단계나 빠른 반복이 우선이면 키워드 매칭이나 LLM-as-a-Judge 같은 가벼운 평가로 시작한다.
 
 ## 트레이드오프 (Trade-offs)
 

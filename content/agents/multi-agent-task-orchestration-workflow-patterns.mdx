@@ -11,7 +11,7 @@ tags:
   - System Design
   - agents
 confidence: 1
-connections: [agents/multi-agent-task-allocation-coordination-strategies, agents/multi-agent-task-orchestration-delegation-patterns, agents/multi-agent-workflow-design-business-automation, agents/llm-multi-agent-system-design-orchestration-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications, agents/designing-multi-agent-systems-complex-problem-solving, agents/llm-agent-multi-stage-task-orchestration-patterns, agents/multi-agent-system-efficient-collaboration-patterns, agents/optimizing-multi-agent-task-delegation]
+connections: [agents/multi-agent-task-allocation-coordination-strategies, agents/multi-agent-task-orchestration-delegation-patterns, agents/multi-agent-workflow-design-business-automation, agents/llm-multi-agent-system-design-orchestration-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications, agents/designing-multi-agent-systems-complex-problem-solving, agents/llm-agent-multi-stage-task-orchestration-patterns, agents/optimizing-multi-agent-task-delegation]
 status: draft
 description: 복잡한 멀티 에이전트 시스템의 효율성과 신뢰성을 높이기 위한 태스크 분배 및 워크플로우 오케스트레이션 설계 패턴을 탐구합니다.
 type: entry
@@ -145,6 +145,14 @@ graph TD
     end
     style orchestrator_layer_subgraph fill:#f0f0c0,stroke:#333,stroke-width:2px
 ```
+
+### 분산 조정 보강 — 스웜·합의·공유 지식
+
+- **자원 할당 기준**: 서브 태스크를 맡길 에이전트는 능력, 현재 작업 부하, 가용 자원을 함께 보고 고른다. 고정 배정일 수도 있고 실행 중에 바뀔 수도 있다.
+- **스웜 인텔리전스 (Swarm Intelligence)**: 중앙 제어 없이 에이전트가 단순한 지역 규칙만 따르고, 그 상호작용에서 전체 행동이 나온다. 최적화·탐색 같은 일부 문제에 맞는다.
+- **공유 지식 기반**: Vector DB, Graph DB 같은 공통 저장소에 정보를 쓰고 읽어 컨텍스트를 일관되게 유지한다.
+- **메시지 전달**: 협상, 태스크 상태, 결과를 에이전트끼리 직접 주고받는다. FIPA ACL 같은 표준 통신 언어를 쓰기도 한다.
+- **합의 메커니즘**: 특정 결정이나 시스템 상태에 대해 에이전트들이 합의에 이르는 절차 (분산 합의 알고리즘).
 
 ## 최신 트렌드 (Latest Trends)
 

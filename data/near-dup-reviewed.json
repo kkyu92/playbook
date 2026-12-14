@@ -306,6 +306,48 @@
       "b": "evaluation/prediction-model-calibration-inversion-detection",
       "reason": "원인과 감지의 관계 — 앞쪽은 정규화 함수의 양수 입력 가정이 깨져 생기는 silent 오계산, 뒤쪽은 confidence bucket 분석으로 calibration 역전을 찾아내는 방법",
       "cycle": 1709
+    },
+    {
+      "a": "android-ai/android-local-ai-model-integration-stack",
+      "b": "android-ai/on-device-llm-quantization-gemma-4-qat-application",
+      "reason": "앞쪽은 로컬 모델 포맷(GGUF/MLX/Safetensors)을 받아 돌리는 런타임 스택 구성, 뒤쪽은 Gemma 4 QAT 모델 적용과 양자화 모델 배포 파이프라인",
+      "cycle": 1712
+    },
+    {
+      "a": "android-ai/on-device-llm-quantization-android-benchmarking",
+      "b": "prompt-engineering/on-device-llm-inference-efficiency-patterns",
+      "reason": "앞쪽은 Android 스택(Gemini Nano/AICore/NNAPI) 위의 양자화 기법, 뒤쪽은 플랫폼 무관 추론 효율화 일반(가지치기·증류·배치·KV 캐싱)",
+      "cycle": 1712
+    },
+    {
+      "a": "data-engineering/rag-data-preprocessing-embedding-optimization-strategies",
+      "b": "data-engineering/vector-db-embedding-data-optimization-patterns",
+      "reason": "앞쪽은 정제·청킹·메타데이터 전처리와 검색 전략 허브 문서, 뒤쪽은 벡터 양자화·압축·동적 업데이트 파이프라인 등 저장 측 임베딩 데이터 관리",
+      "cycle": 1712
+    },
+    {
+      "a": "infrastructure/vercel-breach-third-party-ai-oauth-supply-chain-security",
+      "b": "infrastructure/vercel-env-oauth-security-enhancement",
+      "reason": "앞쪽은 침해 사례 분석과 서드파티 AI 서비스 통합 점검, 뒤쪽은 환경 변수 노출 경로(NEXT_PUBLIC·.env 커밋)와 OIDC 단기 자격 증명 — 이미 상호 연결됨",
+      "cycle": 1712
+    },
+    {
+      "a": "agents/llm-agent-dynamic-tool-selection-optimization",
+      "b": "agents/llm-agent-tool-use-efficiency-design-patterns",
+      "reason": "앞쪽은 툴 필터링·의미론적 설명 등 선택 단계, 뒤쪽은 오류 유형별 복구·폴백 툴·추상화 계층·상태 관리 등 호출 이후 단계 (5개 패턴 중 3개가 고유)",
+      "cycle": 1712
+    },
+    {
+      "a": "harness-engineering/llm-cost-optimization-token-streaming-caching-systems",
+      "b": "harness-engineering/llm-deployment-caching-strategies-inference-optimization",
+      "reason": "앞쪽은 토큰 스트리밍과 응답 캐시(정확 일치·의미론적), 뒤쪽은 프롬프트 캐싱·KV 캐시·임베딩 캐시 등 추론 계층 캐시와 캐시 키 설계",
+      "cycle": 1712
+    },
+    {
+      "a": "agents/multi-stage-agent-decision-logic-design",
+      "b": "agents/rag-autonomous-agent-decision-logic-design-patterns",
+      "reason": "앞쪽은 결정 트리·FSM·행동 트리 등 의사결정 로직 구조, 뒤쪽은 인지·계획·행동·반성 각 단계에 검색(RAG)을 끼워 넣는 방식",
+      "cycle": 1712
     }
   ]
 }
