@@ -86,11 +86,26 @@ export function cosine(a, b) {
 
 /**
  * 상호 최근접 쌍 (카테고리 무관) 중 score ≥ minScore.
+ *
+ * excludePairs = 이미 "다른 주제" 로 판정한 쌍. 최근접 탐색 *안에서* 서로를 후보에서 뺀다 (cycle 1704).
+ * 결과에서 사후 제거하면 A↔B 가 계속 서로를 최근접으로 붙잡고 있어 A·B 의 다음 이웃 (진짜 중복일 수
+ * 있는 쌍) 이 영구히 대기열에 못 오른다 — 판정한 쌍마다 엔트리 2개가 검출 사각지대가 되던 결함.
  * @param {{slug: string, frontmatter: object, body: string}[]} entries — 호출측에서 archived/journal 제외
+ * @param {number} [minScore]
+ * @param {{a: string, b: string}[]} [excludePairs]
  * @returns {{a: string, b: string, score: number}[]} score 내림차순
  */
-export function findSemanticDuplicatePairs(entries, minScore = SEMANTIC_MIN_SCORE) {
+export function findSemanticDuplicatePairs(entries, minScore = SEMANTIC_MIN_SCORE, excludePairs = []) {
   if (entries.length < 2) return [];
+  const indexOf = new Map(entries.map((e, i) => [e.slug, i]));
+  const masked = entries.map(() => []); // i → 후보에서 뺄 j 목록
+  for (const { a, b } of excludePairs) {
+    const i = indexOf.get(a);
+    const j = indexOf.get(b);
+    if (i === undefined || j === undefined) continue; // archived 등으로 활성 목록에 없는 쌍
+    masked[i].push(j);
+    masked[j].push(i);
+  }
   // 역색인 누적 — 전 쌍 Map 조회 (활성 883건 6초+) 대신 term 별 posting 을 Float64Array 에 더한다.
   const vecs = buildVectors(entries);
   const postings = new Map(); // term → [docIndex[], weight[]]
@@ -111,6 +126,7 @@ export function findSemanticDuplicatePairs(entries, minScore = SEMANTIC_MIN_SCOR
       for (let k = 0; k < docs.length; k++) acc[docs[k]] += x * ws[k];
     }
     acc[i] = -1; // 자기 자신 제외
+    for (const j of masked[i]) acc[j] = -1;
     let best = -1;
     let bestScore = -1;
     for (let j = 0; j < acc.length; j++) if (acc[j] > bestScore) { bestScore = acc[j]; best = j; }

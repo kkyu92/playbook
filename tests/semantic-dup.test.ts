@@ -55,6 +55,26 @@ describe("findSemanticDuplicatePairs", () => {
     expect(keys).toContain("frontend/dark-mode frontend/theme-tokens");
   });
 
+  it("판정 완료 쌍은 탐색 안에서 마스킹 — 양쪽의 다음 이웃이 드러난다 (cycle 1704)", () => {
+    const es = [
+      e("a/retry-backoff", "재시도 백오프 지수 circuit", "## 재시도\n지수 백오프 circuit breaker 재시도 백오프"),
+      e("b/retry-budget", "재시도 백오프 예산 circuit", "## 재시도\n지수 백오프 circuit breaker 예산"),
+      e("c/backoff-policy", "백오프 정책 재시도 circuit", "## 백오프\n지수 백오프 circuit 정책"),
+      e("d/etl", "배치 적재 파이프라인", "## 적재\nwarehouse partition"),
+    ];
+    const key = (p: { a: string; b: string }) => [p.a, p.b].sort().join(" ");
+    const before = findSemanticDuplicatePairs(es, 0).map(key);
+    expect(before[0]).toBe("a/retry-backoff b/retry-budget");
+    const after = findSemanticDuplicatePairs(es, 0, [{ a: "b/retry-budget", b: "a/retry-backoff" }]).map(key);
+    expect(after).not.toContain("a/retry-backoff b/retry-budget");
+    expect(after.some((k) => k.includes("c/backoff-policy"))).toBe(true);
+  });
+
+  it("활성 목록에 없는 slug 의 판정 쌍은 무시", () => {
+    const pairs = findSemanticDuplicatePairs(entries, 0, [{ a: "gone/x", b: "agents/error-recovery" }]);
+    expect(pairs.map((p) => p.a + p.b).join()).toContain("error-recovery");
+  });
+
   it("한쪽만 최근접인 entry 는 쌍을 만들지 않는다", () => {
     const pairs = findSemanticDuplicatePairs(entries, 0);
     expect(pairs.some((p) => p.a === "data/etl" || p.b === "data/etl")).toBe(false);

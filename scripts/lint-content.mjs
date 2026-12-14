@@ -257,7 +257,8 @@ function checkSemanticDuplicates(entries, nearDups) {
   // 오탐 섞인 검토 대기열: 본문 비교 후 다른 주제면 data/near-dup-reviewed.json distinct 에 추가.
   // Near-Duplicate 와 같은 쌍은 한 번만 보이도록 뺀다. 경고만 (strict 미포함).
   const active = entries.filter((e) => !e.slug.startsWith("journal/") && !e.slug.startsWith("reports/") && !isArchived(e));
-  return excludeReviewedPairs(excludeReviewedPairs(findSemanticDuplicatePairs(active), loadReviewedPairs()), nearDups);
+  // reviewed 는 최근접 탐색 안에서 마스킹 (사후 제거 X — 판정 쌍 양쪽의 다음 이웃이 묻히던 결함, cycle 1704)
+  return excludeReviewedPairs(findSemanticDuplicatePairs(active, SEMANTIC_MIN_SCORE, loadReviewedPairs()), nearDups);
 }
 
 function loadHits() {
