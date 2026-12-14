@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1259,
+  "totalInvocations": 1260,
   "skipped": 33,
-  "searched": 1226,
-  "hit": 618,
+  "searched": 1227,
+  "hit": 619,
   "noMatch": 608,
-  "lastUpdated": "2026-12-14T00:42:19.701Z",
+  "lastUpdated": "2026-12-14T00:44:37.379Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -390,7 +390,10 @@
     "journal/playbook-journal-090-incident-followup-reminder-3-health-alert-heartbea": 1,
     "journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error-": 1,
     "solutions/llm-generation/2026-12-10-collapsed-body-nested-heading": 1,
-    "harness-engineering/ai-agent-self-rationalization-prevention-git-worktree": 1
+    "harness-engineering/ai-agent-self-rationalization-prevention-git-worktree": 1,
+    "agents/ai-agent-tool-use-architecture-design": 1,
+    "agents/llm-agent-tool-utilization-optimization": 1,
+    "agents/llm-agent-tool-use-design-patterns": 1
   },
   "noMatchQueries": [
     {
@@ -504,6 +507,6 @@
     "diagnosis phase time budget minimal scan fast vs thorough tradeoff": 1,
     "journal weekly report isolated nodes no connections exempt": 1
   },
-  "keywordSearched": 38,
-  "totalQueries": 1303
+  "keywordSearched": 39,
+  "totalQueries": 1304
 }
