@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1290,
+  "totalInvocations": 1291,
   "skipped": 33,
-  "searched": 1257,
-  "hit": 647,
+  "searched": 1258,
+  "hit": 648,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T02:27:01.431Z",
+  "lastUpdated": "2026-12-14T02:40:48.959Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -47,7 +47,7 @@
     "journal/playbook-journal-027-cycle-59-sfr-h2h-prod-30-bias-bootstrap-ci-systema": 1,
     "retros/2026-05-08-cycles-291-292": 4,
     "retros/2026-05-08-cycles-286-290": 9,
-    "solutions/ci-github-actions/_compiled-truth": 3,
+    "solutions/ci-github-actions/_compiled-truth": 4,
     "retros/2026-05-12-cycles-305-307": 8,
     "solutions/ci-github-actions/2026-05-07-billing-block-all-workflows-blocked": 10,
     "journal/playbook-journal-009-claude-cli-hang-paperclip-4-step": 8,
@@ -108,7 +108,7 @@
     "journal/playbook-journal-041-silent-drift-family-prevention-spec-cycle-471": 2,
     "context-engineering/agentic-hub-worker-diverged-commit-flow-design-signal-vs-debt": 2,
     "retros/2026-05-12-cycles-299-301": 3,
-    "infrastructure/agentic-local-commit-batch-deploy-rate-management": 10,
+    "infrastructure/agentic-local-commit-batch-deploy-rate-management": 11,
     "frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop": 1,
     "retros/2026-05-13-cycles-405-406": 1,
     "retros/2026-05-13-cycles-408-409": 1,
@@ -215,7 +215,7 @@
     "journal/playbook-journal-003-drift-silent-bugs": 2,
     "context-engineering/agentic-closed-loop-self-repair-workflow-bug-discovery-fix": 4,
     "infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern": 8,
-    "infrastructure/vercel-deploy-rate-limit-auto-merge-blocked": 5,
+    "infrastructure/vercel-deploy-rate-limit-auto-merge-blocked": 6,
     "infrastructure/github-actions-monitoring-smoke-alert-isolation": 4,
     "journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958": 2,
     "journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig": 1,
@@ -547,6 +547,6 @@
     "엔트리 본문 잘림 코드 블록 미닫힘 truncated": 1,
     "LLM 생성 본문 잘림 truncated maxOutputTokens finishReason": 1
   },
-  "keywordSearched": 69,
-  "totalQueries": 1334
+  "keywordSearched": 70,
+  "totalQueries": 1335
 }
