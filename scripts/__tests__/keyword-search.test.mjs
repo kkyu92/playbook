@@ -46,6 +46,28 @@ describe("keywordSearch", () => {
     expect(results).toHaveLength(1);
   });
 
+  it("한글 단어는 꼬리 bigram 만 겹치면 안 맞은 것 (스위프트 ↔ 프롬프트)", () => {
+    const cs = [
+      chunk("p/prompt", "프롬프트 설계", "애니메이션", "프롬프트 애니메이션 예시"),
+      chunk("z/other", "기타", "기타", "관계 없는 본문"),
+    ];
+    const { results } = keywordSearch("스위프트 애니메이션", cs, { minCoverage: 0.6 });
+    expect(results).toHaveLength(0);
+  });
+
+  it("조사·어미 꼬리는 빠져도 맞은 것 (제한과 / 누락되는)", () => {
+    const cs = [chunk("d/deploy", "배포 제한", "누락", "배포 제한 때문에 크론 누락 발생")];
+    const { results } = keywordSearch("배포 제한과 크론이 누락되는", cs);
+    expect(results[0]?.slug).toBe("d/deploy");
+    expect(results[0].coverage).toBe(1);
+  });
+
+  it("긴 한글 단어 하나가 coverage 를 혼자 채우지 않음 (단어 단위)", () => {
+    const cs = [chunk("a/anim", "애니메이션 가이드", "개요", "애니메이션 원리")];
+    const { best } = keywordSearch("애니메이션 쿠버네티스 헬름", cs, { minCoverage: 0 });
+    expect(best.coverage).toBeLessThan(0.5);
+  });
+
   it("빈 쿼리 / 빈 코퍼스", () => {
     expect(keywordSearch("", chunks).results).toEqual([]);
     expect(keywordSearch("드리프트", []).results).toEqual([]);

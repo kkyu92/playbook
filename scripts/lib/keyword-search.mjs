@@ -10,8 +10,15 @@
  *  - 영문/숫자: 단어 단위 (소문자, 2자 이상)
  *  - 한글: 음절 bigram — 형태소 분석기 없이 조사 붙은 어형 ("드리프트를" ↔ "드리프트") 매치
  *
- * 매치 판정: score > 0 이고 쿼리 고유 term 중 청크에 등장한 비율 (coverage) ≥ minCoverage.
- * BM25 절대 점수는 코퍼스·쿼리 길이에 따라 스케일이 달라 고정 threshold 로 쓰지 않음.
+ * 매치 판정: score > 0 이고 단어 단위 coverage ≥ minCoverage. BM25 절대 점수는 코퍼스·쿼리 길이에
+ * 따라 스케일이 달라 고정 threshold 로 쓰지 않음.
+ *
+ * 단어 단위 coverage (cycle 1663): 쿼리 단어마다 첫 term 과 term 절반 이상이 청크에 있어야 "맞은
+ * 단어" (wordMatched). coverage = 맞은 단어의 idf 합 / 전체 단어 idf 합.
+ * 예전엔 bigram 개수 비율이라 긴 한글 단어 하나 ("애니메이션" = bigram 4개) 가 coverage 를 혼자
+ * 채우고, 흔한 조각 ("프트" df 1394, "이션" df 1294) 만 겹쳐도 주제 단어가 맞은 것으로 쳤다 →
+ * 위키에 없는 "스위프트 UI 애니메이션 성능" 이 무관 청크로 hit. idf 가중이라 "전략"·"성능" 같은
+ * 흔한 단어가 빠지는 건 적게, 드문 주제어가 빠지는 건 크게 깎인다.
  */
 
 const HANGUL_RE = /[가-힣]/;
@@ -22,7 +29,10 @@ const STOPWORDS = new Set([
   "the", "and", "for", "with", "from", "into", "that", "this", "are", "was", "how", "what", "why", "when",
 ]);
 
-export const DEFAULT_MIN_COVERAGE = 0.5;
+// 0.45 = cycle 1663 측정 (재현 질문 15 / 위키에 없는 주제 30): 0.45 → 재현 15/15·오탐 4/30,
+// 0.5 → 14/15·3/30. 이미 있는 solution 을 놓치는 비용이 더 커서 재현율 쪽. (이전 개수 비율 지표는
+// 0.5 에서 14/15·5/30, 0.4 에서 오탐 24/30 으로 급변 — 경계가 불안정했다.)
+export const DEFAULT_MIN_COVERAGE = 0.45;
 const BM25_K1 = 1.2;
 const BM25_B = 0.75;
 // 제목·H2 는 섹션 주제 시그널 — 임베딩 쪽 buildEmbeddingText 가 제목/H2 를 본문 앞에 붙이는 것과 같은 의도
@@ -33,6 +43,15 @@ const HEADING_WEIGHT = 3;
  * @returns {string[]}
  */
 export function tokenize(text) {
+  return tokenizeWords(text).flat();
+}
+
+/**
+ * 단어 (한글/비한글 run) 별 term 묶음. 한글 run 은 음절 bigram 여러 개, 영문 단어는 term 1개.
+ * @param {string} text
+ * @returns {string[][]}
+ */
+export function tokenizeWords(text) {
   const out = [];
   const words = (text || "").normalize("NFKC").toLowerCase().match(WORD_RE) || [];
   for (const w of words) {
@@ -40,18 +59,31 @@ export function tokenize(text) {
       // 한글 run 과 비한글 run 분리 (예: "mdx렌더" → "mdx", "렌더")
       for (const run of w.match(/[가-힣]+|[^가-힣]+/g)) {
         if (HANGUL_RE.test(run)) {
-          if (run.length === 1) out.push(run);
-          for (let i = 0; i + 1 < run.length; i++) out.push(run.slice(i, i + 2));
+          if (run.length === 1) out.push([run]);
+          else {
+            const grams = [];
+            for (let i = 0; i + 1 < run.length; i++) grams.push(run.slice(i, i + 2));
+            out.push(grams);
+          }
         } else if (run.length >= 2 && !STOPWORDS.has(run)) {
-          out.push(run);
+          out.push([run]);
         }
       }
     } else if (w.length >= 2 && !STOPWORDS.has(w)) {
-      out.push(w);
+      out.push([w]);
     }
   }
   return out;
 }
+
+// 단어가 "맞았다" = 첫 term (한글 어간 시작 bigram) 이 있고, term 의 절반 (내림, 최소 1) 이상이 있음.
+// 뒤쪽 bigram 은 조사·어미 ("제한과", "누락되는", "드리프트를") 라 빠져도 되지만, 첫 bigram 이
+// 빠지면 다른 단어의 꼬리만 겹친 것 ("스위프트" 의 "프트" ↔ "프롬프트").
+const wordMatched = (terms, has) => {
+  if (!has(terms[0])) return false;
+  const hit = terms.reduce((a, t) => a + (has(t) ? 1 : 0), 0);
+  return hit >= Math.max(1, Math.floor(terms.length / 2));
+};
 
 function termFreq(chunk) {
   const tf = new Map();
@@ -71,7 +103,8 @@ function termFreq(chunk) {
  * @returns {{ results: Array<object>, best: { score: number, coverage: number } | null }}
  */
 export function keywordSearch(query, chunks, { topK = 5, minCoverage = DEFAULT_MIN_COVERAGE } = {}) {
-  const qTerms = [...new Set(tokenize(query))];
+  const qWords = [...new Map(tokenizeWords(query).map((ts) => [ts.join(" "), ts])).values()];
+  const qTerms = [...new Set(qWords.flat())];
   if (qTerms.length === 0 || chunks.length === 0) return { results: [], best: null };
 
   const docs = chunks.map(termFreq);
@@ -83,19 +116,25 @@ export function keywordSearch(query, chunks, { topK = 5, minCoverage = DEFAULT_M
     for (const d of docs) if (d.tf.has(t)) df++;
     idf.set(t, Math.log(1 + (N - df + 0.5) / (df + 0.5)));
   }
+  // 단어 가중치 = 그 단어 term 들의 평균 idf
+  const wordWeight = qWords.map((ts) => ts.reduce((a, t) => a + idf.get(t), 0) / ts.length);
+  const totalWeight = wordWeight.reduce((a, w) => a + w, 0);
 
   const scored = [];
   for (let i = 0; i < N; i++) {
     const { tf, len } = docs[i];
     let score = 0;
-    let matched = 0;
     for (const t of qTerms) {
       const f = tf.get(t);
       if (!f) continue;
-      matched++;
       score += (idf.get(t) * f * (BM25_K1 + 1)) / (f + BM25_K1 * (1 - BM25_B + (BM25_B * len) / avgLen));
     }
-    if (score > 0) scored.push({ ...chunks[i], score, coverage: matched / qTerms.length });
+    if (score <= 0) continue;
+    let covered = 0;
+    qWords.forEach((ts, w) => {
+      if (wordMatched(ts, (t) => tf.has(t))) covered += wordWeight[w];
+    });
+    scored.push({ ...chunks[i], score, coverage: totalWeight > 0 ? covered / totalWeight : 0 });
   }
   scored.sort((a, b) => b.score - a.score);
 

@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1260,
+  "totalInvocations": 1262,
   "skipped": 33,
-  "searched": 1227,
-  "hit": 619,
+  "searched": 1229,
+  "hit": 621,
   "noMatch": 608,
-  "lastUpdated": "2026-12-14T00:44:37.379Z",
+  "lastUpdated": "2026-12-14T00:55:19.667Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -21,7 +21,7 @@
     "agents/gpt-5-5-agent-model-evaluation-integration-strategies": 1,
     "solutions/llm-generation/2026-04-20-post-gen-validation-loop": 2,
     "solutions/README.md/README": 6,
-    "solutions/mdx/2026-04-20-llm-curly-brace-jsx-trap": 6,
+    "solutions/mdx/2026-04-20-llm-curly-brace-jsx-trap": 7,
     "solutions/llm-generation/2026-04-26-mermaid-subgraph-invalid-id-bracket-label": 3,
     "journal/playbook-journal-012-agent-loop-carry-over-6-cycles-main-push-drift-cas": 7,
     "reports/closed-loop-health": 38,
@@ -393,7 +393,10 @@
     "harness-engineering/ai-agent-self-rationalization-prevention-git-worktree": 1,
     "agents/ai-agent-tool-use-architecture-design": 1,
     "agents/llm-agent-tool-utilization-optimization": 1,
-    "agents/llm-agent-tool-use-design-patterns": 1
+    "agents/llm-agent-tool-use-design-patterns": 1,
+    "data-engineering/embedding-data-preprocessing-for-rag-efficiency": 1,
+    "data-engineering/rag-data-preprocessing-embedding-optimization-strategies": 1,
+    "solutions/mdx/2026-06-29-comparison-operator-jsx-tag-trap": 1
   },
   "noMatchQueries": [
     {
@@ -507,6 +510,6 @@
     "diagnosis phase time budget minimal scan fast vs thorough tradeoff": 1,
     "journal weekly report isolated nodes no connections exempt": 1
   },
-  "keywordSearched": 39,
-  "totalQueries": 1304
+  "keywordSearched": 41,
+  "totalQueries": 1306
 }
