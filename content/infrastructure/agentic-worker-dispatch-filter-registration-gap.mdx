@@ -13,7 +13,7 @@ workers:
   - playbook
 confidence: 3
 last_verified: "2026-05-22"
-connections: [context-engineering/silent-drift-family-pattern, context-engineering/agentic-commit-body-subtype-dispatch-transport, context-engineering/agentic-numeric-threshold-semantic-aliasing-drift, context-engineering/agentic-worker-ambient-context-rule-starvation]
+connections: [context-engineering/silent-drift-family-pattern, infrastructure/agentic-git-commit-body-dispatch-transport, context-engineering/agentic-numeric-threshold-semantic-aliasing-drift, context-engineering/agentic-worker-ambient-context-rule-starvation]
 status: complete
 description: 다중 워커 허브에서 PROJECTS 배열에 신규 워커를 등록해도 파이프라인 dispatch 필터 코드가 하드코딩된 기존 워커 ID만 처리할 때 신규 워커 dispatch가 silent drop된다. blog-autopilot scout dispatch 0건 (cycle 947 이후 30+ 사이클) — billing 문제가 아닌 scout filter hardcode bug. T8 Push 축 검증 미완의 실제 원인.
 type: entry
@@ -103,4 +103,4 @@ grep -n "project_id\|filter\|match" scripts/scout-*.mjs
 
 - [silent-drift-family-pattern](/wiki/context-engineering/silent-drift-family-pattern): dead-code에 의한 silent failure 일반 패턴
 - [drift-detection-methodology](/wiki/context-engineering/drift-detection-methodology): Level 1 존재 드리프트 — 등록과 필터 불일치
-- [agentic-commit-body-subtype-dispatch-transport](/wiki/context-engineering/agentic-commit-body-subtype-dispatch-transport): dispatch 채널 설계 원칙
+- [agentic-commit-body-subtype-dispatch-transport](/wiki/infrastructure/agentic-git-commit-body-dispatch-transport): dispatch 채널 설계 원칙

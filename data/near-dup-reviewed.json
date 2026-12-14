@@ -18,6 +18,18 @@
       "b": "harness-engineering/microservice-harness-architecture-large-scale-ai",
       "reason": "앞쪽은 하네스 계층(오케스트레이션/적응/통합/관측/캐시) 설계, 뒤쪽은 API Gateway·모델 서비스·Feature Store 등 마이크로서비스 분해",
       "cycle": 1639
+    },
+    {
+      "a": "infrastructure/guard-test-pattern",
+      "b": "infrastructure/sentry-pii-scrubbing-beforesend",
+      "reason": "앞쪽은 의도적 검증 테스트 1회로 silent 실패 다발을 드러내는 메타 패턴, 뒤쪽은 Sentry beforeSend 재귀 PII 스크러빙 구현. 같은 사고 사례를 공유해 어휘만 겹침 (Semantic Dup 오탐)",
+      "cycle": 1676
+    },
+    {
+      "a": "evaluation/agentic-oos-dday-arrival-evaluation-protocol",
+      "b": "evaluation/agentic-precommit-prediction-oos-track-record",
+      "reason": "뒤쪽은 예측을 사전 commit 으로 잠그는 프로토콜 전체, 앞쪽은 검증일 도달 시 잠긴 commit 조회→판정→confidence 갱신 실행 절차. 같은 흐름의 전·후반 단계 (Semantic Dup 오탐)",
+      "cycle": 1676
     }
   ]
 }

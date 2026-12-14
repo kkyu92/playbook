@@ -11,7 +11,7 @@ tags:
   - LLMEngineering
   - context-engineering
 confidence: 1
-connections: [context-engineering/claude-code-session-context-persistence-ctx-plugin, context-engineering/ambient-knowledge-injection, agents/enterprise-agent-management-patterns-llm-orchestration, context-engineering/claude-code-session-web-mobile-monitoring-implementation, agents/ai-agent-global-context-gc-tree-integration, project-ops/claude-code-harness-skillset-reinforcement-agent-playbook, frontend-ai/claude-code-html-output-ux-enhancement, context-engineering/claude-code-agent-view-worker-management-integration, agents/ruflo-multi-agent-orchestration-claude-code-playbooks, context-engineering/claude-code-harness-large-codebase-architecture-patterns, context-engineering/ai-agent-remote-management-ux-persistent-web-terminals, context-engineering/claude-code-harness-component-visibility-ccinv]
+connections: [context-engineering/claude-code-session-context-persistence-ctx-plugin, context-engineering/ambient-knowledge-injection, agents/enterprise-agent-management-patterns-llm-orchestration, context-engineering/claude-code-session-web-mobile-monitoring-implementation, agents/ai-agent-global-context-gc-tree-integration, project-ops/claude-code-harness-skillset-reinforcement-agent-playbook, frontend-ai/claude-code-html-output-ux-enhancement, context-engineering/claude-code-agent-view-worker-management-integration, agents/ruflo-multi-agent-orchestration-claude-code-playbooks, context-engineering/claude-code-harness-large-codebase-architecture-patterns, context-engineering/ai-agent-remote-management-ux-persistent-web-terminals, context-engineering/claude-code-harness-component-visibility-ccinv, infrastructure/sentry-pii-scrubbing-beforesend, prompt-engineering/on-device-llm-inference-efficiency-patterns, infrastructure/claude-cli-persistent-multi-session-web-terminal, harness-engineering/codemode-llm-tool-orchestration-workflow-refinement]
 status: draft
 description: Claude Code 세션 간 컨텍스트를 자동으로 유지하는 CTX 플러그인 통합을 통해 AI 에이전트의 연속적인 작업 효율성을 극대화하고, 프로젝트 지식 활용을 개선하는 기술적 접근 방식.
 type: entry
@@ -26,6 +26,8 @@ CTX 플러그인은 Claude Code의 `UserPromptSubmit` 훅을 활용, 세션 간 
 1.  **G1: Git Log 기반 의사결정 타임라인**: 과거 코드 변경 이력 및 커밋 메시지를 분석하여 결정 배경을 재구성한다. 에이전트가 "왜 그 결정이 이루어졌는지"를 이해하고, 일관성 있는 의사결정을 내리는 데 필수적인 '기억' 역할을 한다.
 2.  **G2: 프로젝트 특정 파일 요약**: 현재 작업 중인 프로젝트의 핵심 파일 (예: `package.json`, `README.md`, 설정 파일) 내용을 요약하여 주입한다. 에이전트가 프로젝트 구조, 의존성, 목표 등을 빠르게 파악하도록 돕는다.
 3.  **G3: 외부 지식 소스 통합**: Stack Overflow, API 문서 등 외부 지식 허브에서 필요한 정보를 선별하여 주입한다. 에이전트의 지식 기반을 확장하고, 특정 문제 해결을 위한 최신 정보 접근성을 높인다.
+
+> **검증 상태 (cycle 1676 curate)**: 이 entry 는 같은 CTX 플러그인을 다룬 scout 생성 entry 2개를 합친 것이다. 두 원본은 `UserPromptSubmit` 훅 · 1ms 이내 주입 · G1(git log 타임라인) 까지는 일치하지만, **G2·G3 정의가 서로 다르다** — 한쪽은 G2=이전 세션 코드 스니펫·출력, G3=사용자 정의 지속 컨텍스트, 다른 쪽은 G2=프로젝트 파일 요약, G3=외부 지식. 원문 출처로 확인되지 않았으므로 G2·G3 는 확정 사양이 아니라 후보로 읽는다. 설치 명령(`pip install ctx` 등)도 미검증.
 
 이러한 컨텍스트 주입 메커니즘은 에이전트가 항상 최신의 관련성 높은 정보를 기반으로 작업을 수행하도록 지원하며, 특히 장기 프로젝트에서 컨텍스트 스위칭 비용을 최소화한다.
 
@@ -44,7 +46,7 @@ class CTXContextInjector:
     def _get_git_log_timeline(self, num_commits=3):
         try:
             log = subprocess.check_output(
-                ["git", "log", f"-n {num_commits}", "--pretty=format:%h %s (%cd)", "--date=short"],
+                ["git", "log", "-n", str(num_commits), "--pretty=format:%h %s (%cd)", "--date=short"],
                 cwd=self.project_root, text=True, encoding='utf-8'
             )
             return f"--- Git Log Timeline ---\n{log}\n"
@@ -131,6 +133,9 @@ graph TD
     *   **장점**: 긴 컨텍스트가 반드시 필요한 고부가가치 작업에서, 컨텍스트 주입으로 인한 토큰 증가가 에이전트의 응답 품질 향상 및 작업 시간 단축으로 인한 총체적 이득을 상회할 때.
     *   **단점**: LLM API 호출 비용 관리가 엄격하거나, 주입 컨텍스트 양이 과도하게 많아 프롬프트 토큰 한도를 초과하거나 비용 효율성이 떨어질 때. 불필요한 정보는 LLM 추론 성능을 저하시킬 수 있다.
 
+*   **과거 컨텍스트의 고정관념화**
+    *   **장점**: 기존 결정의 연장선에서 일관된 변경을 할 때.
+    *   **단점**: 새 접근이 필요한 작업에서는 주입된 과거 결정이 발상을 과거 경로로 묶는다. 설계 재검토 세션에서는 주입을 끄거나 범위를 좁힌다.
 *   **보안 및 민감 정보 노출 위험**
     *   **장점**: 컨텍스트 주입 소스가 공개되거나 민감 정보가 포함되지 않도록 철저히 관리되는 환경에서 안전하게 활용될 수 있다.
     *   **단점**: 민감 정보나 사내 기밀이 포함된 Git Log나 프로젝트 파일이 무분별하게 LLM에 주입될 위험이 있다. 컨텍스트 필터링 및 보안 정책 적용에 대한 명확한 가이드라인과 구현이 필수적이다.
@@ -145,4 +150,5 @@ CTX 플러그인 통합 및 활용 시 다음 항목들을 검토한다.
 *   [ ] **민감 정보 필터링**: Git Log, 프로젝트 파일, 외부 지식 소스에서 민감하거나 기밀 정보가 LLM에 주입되지 않도록 적절한 필터링 및 마스킹 로직을 구현했는가?
 *   [ ] **에이전트 응답 품질 검증**: CTX 통합 후 에이전트의 코드 생성, 디버깅, 질문 답변 등 핵심 작업에 대한 응답 품질이 향상되었는지 정량적/정성적으로 평가했는가?
 *   [ ] **오류 처리 및 로깅**: 컨텍스트 추출 또는 주입 과정에서 발생하는 오류 (예: Git 레포지토리 접근 실패)를 적절히 처리하고 로깅하여 문제 발생 시 진단할 수 있는가?
+*   [ ] **Git 상태별 동작**: rebase 중, merge 충돌 중, detached HEAD, shallow clone 에서 git log 타임라인 추출이 실패하거나 엉뚱한 이력을 주지 않는가? (rebase 는 commit hash 를 바꾸므로 hash 로 과거 결정을 가리키는 기록은 깨진다)
 *   [ ] **버전 관리 및 업데이트 전략**: CTX 플러그인의 업데이트 주기 및 프로젝트 환경과의 호환성을 고려한 버전 관리 및 업데이트 전략을 수립했는가?

@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1272,
+  "totalInvocations": 1273,
   "skipped": 33,
-  "searched": 1239,
-  "hit": 629,
+  "searched": 1240,
+  "hit": 630,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T01:31:02.225Z",
+  "lastUpdated": "2026-12-14T01:36:32.015Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -403,7 +403,8 @@
     "agents/ai-agent-control-accountability-guardrails": 1,
     "infrastructure/cloud-cost-runaway-guardrails-sentry-alerting": 1,
     "harness-engineering/llm-cost-optimization-token-streaming-caching-systems": 1,
-    "harness-engineering/rag-system-chunking-embedding-optimization": 1
+    "harness-engineering/rag-system-chunking-embedding-optimization": 1,
+    "context-engineering/claude-code-session-context-persistence-ctx-plugin": 1
   },
   "noMatchQueries": [
     {
@@ -531,6 +532,6 @@
     "엔트리 본문 잘림 코드 블록 미닫힘 truncated": 1,
     "LLM 생성 본문 잘림 truncated maxOutputTokens finishReason": 1
   },
-  "keywordSearched": 51,
-  "totalQueries": 1316
+  "keywordSearched": 52,
+  "totalQueries": 1317
 }

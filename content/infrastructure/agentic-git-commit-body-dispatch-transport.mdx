@@ -14,7 +14,7 @@ workers:
   - all
 confidence: 4
 last_verified: "2026-05-20"
-connections: [infrastructure/zero-touch-develop-cycle-session-management, harness-engineering/agentic-trigger-skip-dual-condition-homeostasis, infrastructure/agentic-git-history-ground-truth-checkpoint-resilience]
+connections: [infrastructure/zero-touch-develop-cycle-session-management, harness-engineering/agentic-trigger-skip-dual-condition-homeostasis, infrastructure/agentic-git-history-ground-truth-checkpoint-resilience, context-engineering/agentic-hub-worker-diverged-commit-flow-design-signal-vs-debt, context-engineering/agentic-content-cycle-production-maintenance-oscillation, agents/ai-agent-output-versioning-deltadb-concepts, infrastructure/agentic-worker-dispatch-filter-registration-gap, infrastructure/cross-fork-feedback-sync]
 status: complete
 description: agentic 워크플로우에서 외부 메시지 큐 없이 git commit body의 structured 'subtype:' 필드를 IPC/dispatch 채널로 활용하는 패턴. git history가 durable message bus 역할을 수행 — 수신자는 git log --grep으로 dispatch 메시지를 pull한다.
 type: entry
@@ -53,7 +53,7 @@ subtype: <dispatch-type>
 
 | 특성 | 설명 |
 |------|------|
-| **Durable** | git history는 영구 보존 — 메시지 유실 없음 |
+| **Durable** | push 된 history 는 영구 보존. 단 push 전 local-only commit 은 `reset --hard` 한 번에 사라짐 (아래 "내구성 한계") |
 | **Auditable** | commit hash + timestamp + author 자동 포함 |
 | **Idempotent** | 동일 commit을 여러 번 read해도 부작용 없음 |
 | **Zero infrastructure** | 외부 서비스, 추가 인증, 비용 없음 |
@@ -63,6 +63,15 @@ subtype: <dispatch-type>
 ## develop-cycle-hub 구현 사례
 
 허브의 4개 dispatch 채널이 이 패턴을 사용한다:
+
+| 채널 | commit prefix | payload | trigger |
+|---|---|---|---|
+| `cycle-retro` | `policy:` | cycle_n / chain_selected / outcome / retro.summary / next_recommended_chain | 매 사이클 강제 1회 |
+| `lesson` | `lesson:` | 사례 / 원인 / 대응 / 기록 위치 | 자율 (사이클 내 발견 시) |
+| `meta-pattern` | `memory:` | 패턴 설명 + 증거 cycle_n 목록 + 추천 행동 | 같은 패턴 5회+ 누적 시 |
+| `chain-evolution` | `memory:` | 신규 chain spec (slug / trigger / 시퀀스 / stop) | 자율. 5건 누적 시 skill-evolution 발화 |
+
+**사이클당 한도**: dispatch commit 은 최대 2건 (cycle-retro 1 강제 + 메타 류 1). `meta-pattern` 과 `chain-evolution` 은 한 사이클에 둘 중 하나만 — 잡음이 늘면 `git log --grep` 집계 자체가 신호를 잃는다.
 
 ### 채널 1: `cycle-retro` (매 사이클 강제)
 
@@ -126,6 +135,21 @@ done
 cycle_state JSON 파일과 병행 사용:
 - **commit body**: transport (git history = 영구 audit trail)
 - **cycle JSON**: structured state (machine-readable, fast lookup)
+
+## 내구성 한계 (실측)
+
+"git history 는 append-only 라 유실 없음" 은 **push 된 뒤에만** 참이다. 허브에서 두 번 깨졌다.
+
+1. **local-only commit 유실**: push 를 batch 로 미루는 운영에서 local main 과 origin 이 갈라진 상태로 `git reset --hard origin/main` 을 하면 그 사이 쌓인 dispatch commit 이 전부 사라진다 (cycle 1496 위키 수정 commit 유실 → cycle 1514 reflog 로 재발견, cherry-pick 복구). 대응: 갈라짐을 감지하면 reset 전에 로컬 태그 (`pre-r6-<시각>`) 를 박아 두면 태그가 commit 을 붙잡아 둔다.
+2. **hash 참조 깨짐**: batch push 가 `rebase origin/main` 을 거치면 local commit 의 hash 가 전부 바뀐다. 다른 기록(cycle JSON 의 `commit_hash`, 마커 파일)에 박아 둔 hash 는 rebase 이후 가리키는 대상이 없다. 수신 쪽은 hash 대신 `--grep` 으로 subject·subtype 을 찾는 편이 안전하다.
+
+순서도 commit timestamp 로 "완전히 보장" 되지 않는다. rebase 는 author date 를 유지한 채 commit 순서만 재배치하므로, 순서가 중요하면 timestamp 대신 payload 안의 `cycle_n` 으로 정렬한다.
+
+**크기**: git 자체에 commit message 길이 제한은 사실상 없지만, `git log --grep` 출력과 사람이 읽는 비용 때문에 payload 는 짧게 두고 큰 데이터는 파일 경로로 참조한다.
+
+## 검증 기록
+
+허브 develop-cycle 은 cycle 1 부터 1600+ 사이클 동안 매 사이클 `cycle-retro` 채널을 발화했다. `chain-evolution` 은 cycle 47 부터 산발 발화하며, 5건 누적 시 skill-evolution 자동 발화의 trigger 로 쓰인다. 위 "내구성 한계" 의 유실 사고는 transport 자체가 아니라 push 전 local 보관 구간에서 일어났다.
 
 ## 대안 비교
 
