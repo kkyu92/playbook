@@ -19,7 +19,7 @@ import { loadMdxEntries } from "./lib/fs-helpers.mjs";
 import { validateConnections, MAX_CONNECTIONS, stringifyPreservingOrder } from "./lib/bidirectional-sync.mjs";
 import { analyzeCoverage } from "./coverage-analyzer.mjs";
 import { CATEGORIES, CATEGORY_LABELS } from "./lib/categories.mjs";
-import { validateMdxContent, detectCollapsedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
+import { validateMdxContent, detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
 import { generateWithValidation } from "./lib/llm-gen-validate.mjs";
 import { findNearDuplicateSlug, formatExistingTitlesForPrompt } from "./lib/entry-dedup.mjs";
@@ -347,6 +347,9 @@ ${slugList || "(없음)"}
         // includes("## ") 는 개행 전부 사라진 본문도 통과 → 별도 탐지 (cycle 1632: 6개월간 12건 누적)
         const collapsed = detectCollapsedBody(payload.body);
         if (collapsed) issues.push(collapsed);
+        // 열린 채 끝난 코드 펜스 = 중도 잘림 (MDX 컴파일은 통과함 — cycle 1669: 활성 77건 누적)
+        const truncated = detectTruncatedBody(payload.body);
+        if (truncated) issues.push(truncated);
         if (!payload.body.includes("```")) issues.push("코드 블록 누락");
         if (payload.body.length < 500) issues.push(`본문 길이 부족 (${payload.body.length}자)`);
         return issues;

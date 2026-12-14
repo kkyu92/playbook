@@ -97,6 +97,11 @@ export async function generateStructured({ prompt, responseSchema, parse, valida
     for (let attempt = 0; attempt < 5; attempt++) {
       try {
         const result = await model.generateContent(prompt);
+        // 토큰 한도 등으로 중단된 응답은 파싱이 돼도 본문이 잘려 있음 → 재시도 (cycle 1669: 잘린 entry 77건 누적)
+        const finishReason = result.response.candidates?.[0]?.finishReason;
+        if (finishReason && finishReason !== "STOP") {
+          throw new Error(`응답 중단 (finishReason=${finishReason}) — 잘린 출력 폐기`);
+        }
         let text = result.response.text().trim();
 
         if (!responseSchema) {

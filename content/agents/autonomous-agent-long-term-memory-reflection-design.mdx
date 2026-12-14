@@ -129,28 +129,3 @@ Based on the above, generate a few reflective questions and then answer them to 
     # 4. 도출된 통찰력을 장기 기억에 저장
     store_memory(agent_id, reflection_response, {"type": "reflection", "context": current_context, "timestamp": "2026-07-20"})
 ```
-
-## 통합 아키텍처
-
-장기 기억과 리플렉션 메커니즘은 에이전트의 전체 인지 아키텍처 내에서 긴밀하게 통합되어야 합니다.
-
-```mermaid
-graph TD
-    A[환경 Observation] --> B{에이전트 컨트롤러}
-    B --> C[Plan & Act]
-    C --> D[환경 Action]
-    D --> E[결과 Feedback]
-
-    E --> F[단기 기억 (Context Window)]
-    F --> G{기억 저장/검색 모듈}
-
-    G -- 저장 --> H[장기 기억 (Vector DB / Knowledge Graph)]
-    H -- 검색 --> G
-
-    G --> I{리플렉션 트리거 모듈}
-    I -- 조건 충족 --> J[리플렉션 엔진]
-    J -- 성찰 결과 --> H
-    J -- 새로운 통찰 --> F
-    H -- 지식 활용 --> B
-
-    subgraph Long-Term Learning Loop [

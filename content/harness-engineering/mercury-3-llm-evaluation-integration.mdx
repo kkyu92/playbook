@@ -118,23 +118,3 @@ if __name__ == "__main__":
     keywords = ["def ", "factorial", "n", "int", "->", "docstring"]
     integrate_and_validate(prompt, keywords)
 ```
-
-## Mercury 3 통합 흐름 시각화
-
-다음 Mermaid 다이어그램은 Mercury 3가 `Claude Code` 하네스 및 LLM 출력 검증 파이프라인에 통합되는 일반적인 흐름을 보여줍니다.
-
-```mermaid
-graph TD
-    A[개발자 요청] --> B{Claude Code 하네스}
-    B --> C{LLM 라우터}
-    C -- 고속 생성 요구 --> D[Mercury 3 LLM (Diffusion Model)]
-    C -- 복잡한 추론 요구 --> E[Claude Opus / 다른 LLM]
-    D --> F[생성된 코드/텍스트]
-    E --> F
-    F --> G{LLM 출력 검증 파이프라인}
-    G -- 오류 감지 / 품질 검증 --> H[피드백 루프]
-    G -- 성공 --> I[통합된 애플리케이션]
-    H --> B
-    H --> K[알림 / 로깅]
-
-    subgraph LLM Model Layer [

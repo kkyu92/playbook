@@ -29,23 +29,3 @@ GLM-5.3의 가장 큰 특징은 SAO(Scalable Agentic Optimization) 장기 강화
 2.  **자동화된 디버깅 및 리팩토링**: 에러를 진단하고 수정하며, 코드베이스의 품질을 지속적으로 향상시킵니다.
 3.  **사이버 보안 강화**: 잠재적인 취약점을 식별하고, 안전한 코드를 생성하며, 자동화된 보안 감사 및 패치 적용에 기여할 수 있습니다.
 4.  **장기 프로젝트 관리**: 복잡한 개발 워크플로우를 이해하고, 단계별 목표를 설정하며, 장기적인 관점에서 프로젝트를 이끌어갈 수 있는 에이전트 역량을 제공합니다.
-
-### Claude Code 하네스에 GLM-5.3 통합
-
-기존의 Claude Code 하네스에 GLM-5.3을 통합하는 것은 코드 생성 품질과 에이전트의 장기 과제 수행 능력을 극대화하는 전략입니다. 이는 단순히 모델을 교체하는 것을 넘어, GLM-5.3의 고유한 역량을 활용하기 위한 하네스 패턴 설계의 재고를 요구합니다. 예를 들어, GLM-5.3은 실행 환경과의 상호작용 및 SAO 강화를 통해 코드의 '실행 가능성'과 '정확성'에 특화되어 있으므로, 하네스는 이러한 검증 단계를 강화하고 피드백 루프를 더욱 정교하게 설계해야 합니다.
-
-**통합 아키텍처 예시:**
-
-```mermaid
-graph TD
-    A[Developer / Agent Task Request] --> B{Harness Task Orchestrator};
-    B -- Code Generation Task --> C[GLM-5.3 Code Generation Engine];
-    C --> D[Generated Code];
-    D --> E{Execution & Test Environment};
-    E -- Test Results / Error --> F{Code Verifier / Feedback Loop}; 
-    F -- Refinement Request --> C;
-    F -- Verified Code --> G[Agent Memory / Knowledge Base];
-    G --> H[Long-Term Task Manager];
-    H --> B;
-
-    subgraph 

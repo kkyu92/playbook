@@ -56,30 +56,3 @@ LLM의 비결정성, 맥락 의존성, 그리고 잠재적 편향성(bias) 등�
     *   _측정 방법_: API 호출 로그, UI 클릭 이벤트, 세션 데이터 분석.
 *   **Response Latency (지연 시간)**: LLM이 응답을 생성하고 UI에 표시하는 데 걸리는 시간. 사용자 인지 지연은 UX에 큰 영향을 미칩니다.
     *   _측정 방법_: 프롬프트 전송부터 첫 토큰 수신, 전체 응답 수신까지의 시간 기록.
-
-### 정성적 지표 (Qualitative Metrics)
-
-정성적 지표는 사용자의 깊이 있는 경험과 감정을 이해하는 데 필수적입니다.
-
-*   **System Usability Scale (SUS)** 또는 **UES (User Experience Score)**: 설문 조사를 통해 시스템의 유용성, 사용 용이성, 학습 용이성 등을 평가합니다. LLM 특성을 반영한 문항을 추가할 수 있습니다.
-    *   _측정 방법_: 표준화된 설문지를 통한 사용자 응답 수집 및 점수화.
-*   **User Interview & Think-Aloud Protocol**: 실제 사용자가 특정 작업을 수행하는 과정을 관찰하고, 생각과 감정을 소리 내어 말하게 함으로써 심층적인 문제점과 기대치를 파악합니다.
-    *   _측정 방법_: 인터뷰 녹취, 행동 관찰 기록, 이슈 매핑.
-*   **Sentiment Analysis**: 사용자 피드백 (자유 텍스트, 채팅 기록)에 대한 감성 분석을 통해 긍정적/부정적 감정의 추이를 파악합니다.
-    *   _측정 방법_: 자연어 처리(NLP) 기반의 감성 분석 모델 적용.
-
-```python
-import time
-import uuid
-from datetime import datetime
-
-# Hypothetical logging system for LLM interaction metrics
-class LLM_UX_Logger:
-    def __init__(self, user_id):
-        self.user_id = user_id
-        self.session_id = str(uuid.uuid4())
-        self.logs = []
-
-    def _log_event(self, event_type, data=None):
-        log_entry = {
-            

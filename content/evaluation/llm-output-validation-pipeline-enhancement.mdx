@@ -155,28 +155,3 @@ print("\n--- 할루시네이션 발생 케이스 (재시도 후 실패) --- ")
 result3 = validate_llm_output_pipeline("hallucinate_example: Describe an impossibly cheap quantum computer.", ProductInfo)
 print(f"최종 결과 3: {result3}")
 ```
-
-## Mermaid 다이어그램: LLM 출력 검증 파이프라인
-
-```mermaid
-graph TD
-    A[사용자/시스템 요청] --> B{LLM 호출};
-    B --> C{출력 JSON 파싱?};
-    C -- No --> D{JSON 디코딩 오류 처리/재시도};
-    C -- Yes --> E{스키마 유효성 검사 (Zod/Pydantic)?};
-    E -- No --> F{스키마 오류 처리/재시도};
-    E -- Yes --> G{LLM-as-a-Judge 평가 (정확성/관련성/안전성)?};
-    G -- No --> H{의미론적 오류 처리/재시도};
-    G -- Yes --> I[최종 검증된 LLM 출력];
-
-    D --> J(재시도 카운트 증가);
-    F --> J;
-    H --> J;
-
-    J -- 재시도 횟수 < 3 --> B;
-    J -- 재시도 횟수 >= 3 --> K[최종 실패 처리/폴백 응답];
-
-    I --> L[애플리케이션 로직];
-    K --> L;
-
-    subgraph 

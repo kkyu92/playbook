@@ -4,7 +4,7 @@
  *   - normalizeNestedHeadings: `### ## 트레이드오프` / `**## X**` (19건)
  */
 import { describe, it, expect } from "vitest";
-import { detectCollapsedBody, normalizeNestedHeadings } from "../lib/mdx-validate.mjs";
+import { detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings } from "../lib/mdx-validate.mjs";
 
 describe("detectCollapsedBody", () => {
   it("정상 본문은 null", () => {
@@ -45,5 +45,28 @@ describe("normalizeNestedHeadings", () => {
   it("정상 헤딩은 변경 없음", () => {
     const body = "## A\n### B\n**굵게** 문장";
     expect(normalizeNestedHeadings(body)).toEqual({ fixed: body, count: 0 });
+  });
+});
+
+describe("detectTruncatedBody (cycle 1669)", () => {
+  it("펜스가 모두 닫힌 본문은 null", () => {
+    expect(detectTruncatedBody("## a\n\n```js\nx\n```\n\n~~~\ny\n~~~\n")).toBeNull();
+  });
+
+  it("줄 중간에서 끊겨 펜스가 열린 채 끝나면 탐지 (실측: mermaid `A[` 절단)", () => {
+    expect(detectTruncatedBody("## 흐름\n\n```mermaid\nflowchart TD\n    A[")).toMatch(/3행 코드 펜스/);
+  });
+
+  it("긴 펜스 안 짧은 펜스 중첩은 닫힘으로 보지 않음", () => {
+    const body = "````python\ns = \"\"\"\n```markdown\n| a |\n```\n\"\"\"\n````\n";
+    expect(detectTruncatedBody(body)).toBeNull();
+  });
+
+  it("info string 있는 줄은 닫는 펜스가 아님", () => {
+    expect(detectTruncatedBody("```python\nx\n```markdown\ny\n")).toMatch(/본문 잘림/);
+  });
+
+  it("완결 본문 끝의 짝 없는 펜스도 탐지 (실측 4건)", () => {
+    expect(detectTruncatedBody("## 체크리스트\n\n- [ ] a\n```")).toMatch(/4행/);
   });
 });

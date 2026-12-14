@@ -34,20 +34,3 @@ source: scout
 *   **Reflector Agent**: 전체 진행 상황을 회고하고, 학습 포인트를 추출하여 다음 이터레이션에 반영. 메타 학습을 수행합니다.
 
 이러한 역할들은 유연하게 조정될 수 있으며, 프로젝트의 특성과 진행 단계에 따라 에이전트의 수와 팀 구조를 동적으로 변경하는 것이 중요합니다.
-
-## 프로토타이핑 아키텍처
-다중 에이전트 협업 패턴을 프로토타이핑하기 위한 아키텍처는 에이전트 간의 효율적인 통신, 태스크 조정, 그리고 컨텍스트 관리를 중심으로 설계되어야 합니다.
-
-```mermaid
-graph TD
-    A[Human Operator] --> B{Task Request}
-    B --> C[Orchestrator Agent]
-    C --> D1{Architect Agent}
-    C --> D2{Project Manager Agent}
-
-    D1 --> E1[Task Decomposition]
-    D2 --> E2[Resource & Role Assignment]
-
-    E1 & E2 --> F[Collaboration Loop]
-
-    subgraph 

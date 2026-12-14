@@ -57,18 +57,3 @@ graph TD
         H -- Detect Change --> K[Drift Detection];
     end
 ```
-
-## 코드 예제: 실행 로거 (Python)
-
-```python
-import uuid, datetime
-from typing import List, Dict, Any, Optional
-
-class AgentExecutionLogger:
-    def __init__(self, session_id: str):
-        self.session_id = session_id
-        self.logs: List[Dict[str, Any]] = []
-
-    def _create_log_entry(self, event_type: str, details: Dict[str, Any]) -> Dict[str, Any]:
-        return {
-            

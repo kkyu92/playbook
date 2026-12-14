@@ -11,7 +11,7 @@ tags:
   - Reproducibility
   - data-engineering
 confidence: 1
-connections: [data-engineering/high-quality-dataset-construction-llm-fine-tuning, data-engineering/llm-fine-tuning-dataset-preparation-strategies, data-engineering/llm-fine-tuning-high-quality-data-construction, data-engineering/llm-data-acquisition-high-quality-datasets, evaluation/llm-input-output-data-pipeline-design-patterns, harness-engineering/mlops-workflow-design-stable-ai-deployment, context-engineering/rag-agent-memory-version-control-lambdadb, data-engineering/llm-finetuning-high-quality-dataset-refinement]
+connections: [data-engineering/high-quality-dataset-construction-llm-fine-tuning, data-engineering/llm-fine-tuning-dataset-preparation-strategies, data-engineering/llm-fine-tuning-high-quality-data-construction, data-engineering/llm-data-acquisition-high-quality-datasets, evaluation/llm-input-output-data-pipeline-design-patterns, harness-engineering/mlops-workflow-design-stable-ai-deployment, context-engineering/rag-agent-memory-version-control-lambdadb, data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement]
 status: draft
 description: 대규모 LLM 학습을 위한 고품질 데이터셋 구축과 체계적인 버전 관리의 핵심 원칙 및 실전 전략을 탐구합니다.
 type: entry
@@ -44,18 +44,3 @@ LLM 학습 데이터셋의 버전 관리는 모델 학습의 재현성을 보장
 *   **재현성 (Reproducibility)**: 특정 모델 결과가 어떤 버전의 데이터셋으로 학습되었는지 정확히 기록합니다.
 *   **감사 및 추적 (Auditing & Traceability)**: 데이터셋 변경 이력과 그에 따른 모델 성능 변화를 추적하여 데이터 기반 의사결정을 지원합니다.
 *   **A/B 테스트 및 비교 (A/B Testing & Comparison)**: 다른 데이터셋 버전으로 학습된 모델 간의 성능을 공정하게 비교합니다.
-
-### 구현 방법
-데이터셋 버전 관리를 위해 Data Version Control (DVC) 또는 LakeFS와 같은 전용 도구를 활용하는 것이 일반적입니다. 이러한 도구는 Git과 연동되어 코드 버전 관리처럼 데이터 버전을 관리할 수 있게 합니다. 대용량 데이터를 효율적으로 처리하기 위해 데이터 변경 사항만을 저장하는 스냅샷(Snapshot) 기반 접근 방식을 사용합니다.
-
-```mermaid
-graph TD
-    A[원시 데이터 소스] --> B{데이터 수집}
-    B --> C[데이터 레이크/저장소]
-    C --> D{데이터 정제/전처리} -- "Data Cleansing/Transformation" --> E[정제된 데이터셋]
-    E --> F{데이터셋 버전 관리} -- "DVC/LakeFS" --> G[버전 관리된 데이터셋]
-    G -- "Version Tag" --> H[LLM 학습]
-    H --> I[LLM 배포/평가]
-    G -- "Feedback Loop" --> D
-    I -- "Performance Monitoring" --> H
-    subgraph Data Pipeline [

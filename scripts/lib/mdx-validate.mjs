@@ -83,6 +83,36 @@ export function detectCollapsedBody(body) {
 }
 
 /**
+ * 본문 중도 잘림 탐지 — 코드 펜스가 열린 채 본문이 끝나는 실패 모드.
+ * CommonMark 는 닫히지 않은 펜스를 "문서 끝까지 코드" 로 허용 → MDX 컴파일·`includes("```")` 검사 모두 통과.
+ * 실측 (cycle 1669): 활성 77건이 줄 중간 (`A[`, `f"`) 에서 잘린 채 누적 — auto-ingest PR 브랜치 원본부터 잘림 = 생성 단계 결함.
+ * 펜스 규칙: 같은 문자(` 또는 ~) + 여는 길이 이상 + info string 없음 일 때만 닫힘 (````md 안 ``` 중첩 오탐 차단).
+ *
+ * @param {string} body - frontmatter 제외 본문
+ * @returns {string|null} issue 메시지 (정상이면 null)
+ */
+export function detectTruncatedBody(body) {
+  let open = null; // { ch, len, line }
+  const lines = body.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(/^\s*(`{3,}|~{3,})(.*)$/);
+    if (!m) continue;
+    const ch = m[1][0];
+    const len = m[1].length;
+    if (!open) {
+      if (ch === "`" && m[2].includes("`")) continue; // 인라인 코드 (```a``` 류) — 펜스 아님
+      open = { ch, len, line: i + 1 };
+    } else if (ch === open.ch && len >= open.len && m[2].trim() === "") {
+      open = null;
+    }
+  }
+  if (open) {
+    return `본문 잘림 — ${open.line}행 코드 펜스가 닫히지 않은 채 끝남 (응답이 중간에 끊김: 본문을 끝까지 완성하고 모든 펜스를 닫을 것)`;
+  }
+  return null;
+}
+
+/**
  * 중첩 헤딩 마커 정규화 — LLM 이 prompt 의 `"## 트레이드오프"` 리터럴을 다른 헤딩/볼드로 감싸는 패턴.
  *   `### ## 트레이드오프`  → `## 트레이드오프`   (cycle 1632 실측 18건)
  *   `**## 실전 체크리스트**` → `## 실전 체크리스트` (1건)

@@ -42,17 +42,3 @@ LLM(Large Language Model) 에이전트가 실제 비즈니스 문제 해결에 �
 
 ### 민주적/협업적 멀티 에이전트 시스템 (Democratic/Collaborative Multi-Agent Systems)
 이 패턴에서는 특정 중앙 감독 에이전트 없이 여러 에이전트가 동등한 지위에서 태스크를 직접 협상하고 분배합니다. 에이전트들은 서로의 능력과 작업 부하를 고려하여 태스크를 자율적으로 할당하고, 컨센서스 메커니즘을 통해 다음 단계를 결정하거나 충돌을 해결합니다. 이는 분산된 지능을 활용하고 단일 실패 지점(Single Point of Failure)을 줄이는 데 효과적입니다.
-
-## 코드 예시: 감독-워커 패턴 구현 (Python-like Pseudocode)
-
-아래는 LLM 에이전트의 감독-워커 태스크 분해 및 위임 패턴을 간략하게 보여주는 유사 코드입니다.
-
-```python
-class LLMAgent:
-    def __init__(self, name, role):
-        self.name = name
-        self.role = role
-
-    def invoke_llm(self, prompt):
-        # LLM API 호출을 시뮬레이션합니다.
-        print(f

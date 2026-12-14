@@ -46,16 +46,3 @@ LLM 추론은 모델 크기가 페타바이트(PB)를 넘어서는 경우도 많
 *   **자동 스케일링(Auto-scaling)**: 예측 불가능한 트래픽 변화에 대응하기 위해 요청 수, GPU 사용률, 레이턴시 등의 메트릭을 기반으로 자동으로 인스턴스를 확장/축소합니다.
 *   **스팟 인스턴스(Spot Instances) 활용**: 비용 절감을 위해 온디맨드(On-Demand) 인스턴스보다 저렴한 스팟 인스턴스를 적극 활용합니다. 단, 스팟 인스턴스는 언제든지 회수될 수 있으므로, 장애 내성(Fault Tolerance) 설계와 함께 사용해야 합니다.
 *   **로드 밸런싱(Load Balancing)**: 여러 추론 엔드포인트(Inference Endpoint) 간에 트래픽을 분산하여 단일 지점의 과부하를 방지하고 고가용성을 확보합니다. 지역별(Regional) 또는 가용 영역별(Availability Zone) 로드 밸런싱을 고려해야 합니다.
-
-### LLM 추론 인프라 아키텍처 예시
-
-아래 Mermaid 다이어그램은 대규모 LLM 추론을 위한 클라우드 인프라의 일반적인 흐름을 보여줍니다.
-
-```mermaid
-graph TD
-    A[Client Request] --> B(API Gateway);
-    B --> C{Load Balancer};
-    C --> D[Inference Endpoint 1];
-    C --> E[Inference Endpoint 2];
-
-    subgraph 

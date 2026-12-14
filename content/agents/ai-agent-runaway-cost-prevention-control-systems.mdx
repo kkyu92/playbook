@@ -47,21 +47,3 @@ AI 에이전트가 직접 클라우드 리소스를 생성하는 시나리오에
 ### 실시간 모니터링 및 알림
 
 AI 에이전트의 활동, 클라우드 리소스 사용량, LLM API 호출 패턴, 그리고 관련 비용 지표를 실시간으로 모니터링하는 대시보드를 구축합니다. 이상 징후(예: 비정상적인 API 호출량 증가, 예상치 못한 리소스 생성)가 감지될 경우 즉시 담당자에게 알림을 전송하여 신속한 대응을 가능하게 합니다.
-
-## 시스템 아키텍처: AI 에이전트 비용 제어 워커
-
-다음 Mermaid 다이어그램은 AI 에이전트의 비용 제어를 위한 시스템 아키텍처의 한 예시를 보여줍니다.
-
-```mermaid
-graph TD
-    subgraph User/Admin
-        A[Kill Switch Trigger] --> E
-        B[Budget Configuration] --> C
-        F[Alerts/Reports] <-- K
-    end
-
-    subgraph AI Agent System
-        G[AI Agent Workflow] --> H[LLM API Call] & I[Cloud Resource Provisioning Request]
-    end
-
-    subgraph Control Plane [

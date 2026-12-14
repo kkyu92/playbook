@@ -48,16 +48,3 @@ graph TD
     style D fill:#ddf,stroke:#333,stroke-width:2px
     style F fill:#fff,stroke:#333,stroke-width:2px
 ```
-
-### 코드 예제: 로컬 LLM을 활용한 출력 정제 시뮬레이션
-
-다음 Python 코드 예제는 Claude Code의 초기 출력을 가상의 '로컬 LLM 후처리 엔진'을 사용하여 정제하는 과정을 시뮬레이션합니다. 실제 환경에서는 `Antigravity CLI`와 같은 전용 도구나 `Ollama`, `LocalGPT` 등으로 구동되는 경량 LLM이 이 역할을 수행할 수 있습니다.
-
-```python
-import os
-
-class ClaudeOutputSimulator:
-    def generate_verbose_output(self, topic: str) -> str:
-        # Claude Code의 장황한 스타일을 시뮬레이션합니다.
-        return (
-            f

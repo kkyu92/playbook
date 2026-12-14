@@ -83,23 +83,3 @@ long_query = "I am trying to understand the implications of large language model
 compressed = compress_prompt(long_query)
 print(f"Original: {long_query}\nCompressed: {compressed}")
 ```
-
-### 동적 모델 라우팅 흐름 (Mermaid Diagram)
-아래 Mermaid 다이어그램은 요청의 복잡성에 따라 LLM 모델을 동적으로 라우팅하는 일반적인 흐름을 보여줍니다.
-
-```mermaid
-graph TD
-    A[사용자 요청] --> B{요청 복잡도 분석};
-    B -- 낮은 복잡도 (예: 팩트 확인) --> C[경량 모델 API (예: gpt-3.5-turbo)];
-    B -- 중간 복잡도 (예: 일반 요약) --> D[중간 모델 API (예: claude-3-sonnet)];
-    B -- 높은 복잡도 (예: 복잡한 추론/코드 생성) --> E[고성능 모델 API (예: gpt-4o/claude-3-opus)];
-    C --> F{응답 캐싱?};
-    D --> F;
-    E --> F;
-    F -- 캐시 존재 --> G[캐시된 응답 반환];
-    F -- 캐시 없음 --> H[LLM 응답 반환];
-    H --> I[캐시에 저장];
-    I --> J[종료];
-    G --> J;
-
-    subgraph 

@@ -39,18 +39,3 @@ AI 에이전트는 더 이상 단순한 보조 도구가 아닙니다. Buzz와 �
 ## 이식 계획: 개인 지식 허브 및 프로젝트 관제탑으로서의 통합
 
 'playbook'을 개인 비공개 지식 허브이자 프로젝트 관제탑으로 활용하는 맥락에서 Buzz의 아키텍처를 연구하고 이식하는 것은 AI 에이전트와 인간 작업 흐름을 통합하는 데 중요한 시사점을 제공합니다.
-
-### 워커 lesson/error dispatch 및 허브 cross-update 메커니즘
-
-AI 에이전트(워커)가 특정 작업을 수행하다가 새로운 'lesson'을 얻거나 'error' 상황에 직면했을 때, 이를 Nostr 이벤트와 유사한 방식으로 'playbook' 허브에 즉시 dispatch하는 메커니즘을 설계합니다. 이 이벤트는 허브의 공유 지식 저장소에 기록되어 다른 에이전트나 인간이 학습하고 활용할 수 있도록 합니다. 예를 들어, 특정 API 호출 실패 패턴이 감지되면 이를 'error' 이벤트로 기록하고, 이 패턴에 대한 해결책이 발견되면 'lesson' 이벤트로 기록합니다. 허브는 이러한 이벤트를 바탕으로 관련 에이전트들에게 cross-update를 전파하여 시스템 전반의 지능과 복원력을 향상시킵니다.
-
-```python
-import json
-import time
-from hashlib import sha256
-from ecdsa import SigningKey, SECP256k1
-
-# Simplified Nostr-like Event Structure
-def create_event(private_key_hex, kind, tags, content):
-    sk = SigningKey.from_string(bytes.fromhex(private_key_hex), curve=SECP256k1)
-    public_key = sk.get_verifying_key().to_string(

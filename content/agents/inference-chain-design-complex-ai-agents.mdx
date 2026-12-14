@@ -62,39 +62,3 @@ graph TD
     style A fill:#f9f,stroke:#333,stroke-width:2px
     style H fill:#bbf,stroke:#333,stroke-width:2px
 ```
-
-## 실전 코드 예제: 간단한 계획-실행-반성 에이전트
-
-여기서는 파이썬(Python)으로 구현된 매우 단순화된 추론 체인의 개념을 보여줍니다. 실제 에이전트는 훨씬 복잡한 LLM 호출, 도구 사용, 메모리 관리 로직을 포함합니다.
-
-```python
-import time
-
-class SimpleAgent:
-    def __init__(self, name="AgentAlpha"):
-        self.name = name
-        self.memory = []
-        self.tools = {
-            "search_web": lambda query: f"Web search for '{query}' returned: ...",
-            "write_code": lambda instruction: f"Code written for: {instruction} ...",
-            "execute_code": lambda code: f"Code execution result: Success/Failure ..."
-        }
-
-    def plan(self, objective):
-        print(f"[{self.name}] Planning for: {objective}")
-        # Simulate LLM thinking process for planning
-        plan_steps = [
-            f"Step 1: Understand '{objective}' via web search.",
-            f"Step 2: Based on search, write a Python script for '{objective}'.",
-            f"Step 3: Execute the script and observe result.",
-            f"Step 4: Refine if necessary."
-        ]
-        self.memory.append(f"Planned: {plan_steps}")
-        return plan_steps
-
-    def execute(self, step_instruction):
-        print(f"[{self.name}] Executing: {step_instruction}")
-        if "web search" in step_instruction:
-            result = self.tools["search_web"]("how to " + step_instruction.split(" ")[-2])
-        elif "write a Python script" in step_instruction:
-            result = self.tools["write_code"]("solve 

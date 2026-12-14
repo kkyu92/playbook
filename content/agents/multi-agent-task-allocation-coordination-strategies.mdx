@@ -54,20 +54,3 @@ source: gap-pull
 
 ### 트렌드: 적응형 및 자가 조직화 에이전트 (Adaptive and Self-Organizing Agents)
 2026년에는 LLM(Large Language Model)의 발전과 함께 에이전트가 동적으로 역할과 태스크를 재할당하고, 예측 불가능한 상황에 자율적으로 적응하는 능력이 더욱 중요해진다. 이는 정적인 역할 정의를 넘어, 에이전트가 상황에 따라 학습하고 자신의 역량을 확장하며, 다른 에이전트와의 협업 방식을 최적화하는 방향으로 진화하고 있다. 실시간 피드백 루프와 강화 학습을 통해 에이전트 팀의 성능을 지속적으로 향상시키는 연구가 활발하다.
-
-### 코드 예제: 단순화된 태스크 할당 및 조율
-다음은 Python을 이용한 단순화된 다중 에이전트 시스템의 태스크 할당 및 조율 예제이다. 각 에이전트는 특정 `skill`을 가지고 있으며, `Coordinator`가 태스크를 할당한다.
-
-```python
-class Agent:
-    def __init__(self, name, skills):
-        self.name = name
-        self.skills = skills
-        self.assigned_tasks = []
-
-    def can_handle_task(self, task_skill):
-        return task_skill in self.skills
-
-    def assign_task(self, task):
-        self.assigned_tasks.append(task)
-        print(f

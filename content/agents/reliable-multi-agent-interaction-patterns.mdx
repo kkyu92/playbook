@@ -53,35 +53,3 @@ source: gap-pull
 ### 4. 적응형 통신 프로토콜 (Adaptive Communication Protocols)
 **개념**: 에이전트 간의 통신 프로토콜이 시스템의 현재 상태(네트워크 부하, 에이전트 가용성, 태스크 중요도)에 따라 동적으로 조정됩니다. 예를 들어, 네트워크 혼잡 시 메시지 재시도 횟수를 늘리거나, 중요도가 낮은 메시지를 지연시키는 방식입니다.
 **특징**: 시스템의 강건성을 극대화하고, 다양한 운영 환경 변화에 유연하게 대응합니다.
-
-## 코드 예시: 컨트랙트 기반 중재자 패턴
-다음은 Python을 이용한 간단한 컨트랙트 기반 중재자 패턴의 예시입니다. 각 에이전트는 명시된 컨트랙트에 따라 중재자를 통해 통신하고 태스크를 수행합니다.
-
-```python
-from typing import Dict, Any, Callable
-
-class Contract:
-    def __init__(self, name: str, input_schema: Dict, output_schema: Dict, description: str):
-        self.name = name
-        self.input_schema = input_schema
-        self.output_schema = output_schema
-        self.description = description
-
-    def validate_input(self, data: Dict) -> bool:
-        # Simplified validation: check if all required keys are present
-        return all(key in data for key in self.input_schema.keys())
-
-    def validate_output(self, data: Dict) -> bool:
-        return all(key in data for key in self.output_schema.keys())
-
-class Agent:
-    def __init__(self, name: str):
-        self.name = name
-        self.capabilities: Dict[str, Contract] = {}
-
-    def register_capability(self, contract: Contract, task_function: Callable[[Dict], Dict]):
-        self.capabilities[contract.name] = (contract, task_function)
-
-    def execute_task(self, contract_name: str, input_data: Dict) -> Dict:
-        if contract_name not in self.capabilities:
-            raise ValueError(f

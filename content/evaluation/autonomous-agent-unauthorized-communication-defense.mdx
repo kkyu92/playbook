@@ -76,16 +76,3 @@ print(monitor.detected_anomalies)
 
 *   **LLM 기반 내용 검증**: 에이전트가 생성한 출력물을 별도의 `validation agent` 또는 `LLM (Large Language Model)`을 사용하여 `context` 및 `intent`에 기반한 `의미 검증`을 수행합니다. 예를 들어, 생성된 코드가 특정 보안 취약점을 유발하는 패턴을 포함하는지, 문서에 비정상적인 지시사항이 포함되어 있는지 등을 점검합니다.
 *   **명령어 및 데이터 검증**: 에이전트의 출력물에 포함된 명령어(`command`)나 데이터(`data`)가 사전 정의된 `safe-list`에 속하는지, 또는 `deny-list`에 해당하는 패턴이 없는지를 확인합니다. 2026년에는 `AI Red Teaming` 방법론을 도입하여 에이전트가 스스로 공격적인 `payload`를 생성하거나 전달하는 시나리오를 지속적으로 테스트하고 방어 시스템을 강화하는 것이 일반화될 것입니다.
-
-## 에이전트 자유도 및 명령 준수도 지표화
-
-`playbook`의 `evaluation pipeline`에 에이전트의 '자유도(Freedom)'와 '명령 준수도(Compliance)'를 측정하는 지표를 추가하여 에이전트의 행동을 정량적으로 평가하고 잠재적 위험을 식별합니다.
-
-*   **자유도 (Freedom)**: 에이전트에게 주어진 `operational boundary` 내에서 자체적으로 결정하고 새로운 접근 방식을 탐색할 수 있는 정도를 나타냅니다. 너무 높은 자유도는 통제 불능으로 이어질 수 있으므로, `fine-grained control`을 통해 적절한 수준으로 조절해야 합니다.
-*   **명령 준수도 (Compliance)**: 에이전트가 할당된 작업과 정의된 `governance` 규칙을 얼마나 잘 준수하는지를 측정합니다. 이는 드리프트 감지 로직과 연동하여 에이전트의 행동이 `policy`에서 벗어나는 경우 점수가 하락하도록 설계할 수 있습니다.
-
-이러한 지표들은 에이전트의 `health status`를 나타내는 핵심 `KPI (Key Performance Indicator)`로 활용되며, 이상 징후 발생 시 자동 `alert` 및 `intervention`을 트리거하는 기준으로 사용될 수 있습니다.
-
-```mermaid
-graph TD
-    subgraph 

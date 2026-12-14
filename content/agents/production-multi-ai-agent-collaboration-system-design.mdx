@@ -24,17 +24,3 @@ source: gap-pull
 
 ### 1. 명확한 역할 정의 및 전문화 (Clear Role Definition & Specialization)
 각 에이전트가 고유하고 명확한 역할을 수행하도록 정의합니다. 예를 들어, Plan Agent는 문제 분해 및 계획 수립, Execute Agent는 실제 작업 실행, Review Agent는 결과 검증을 담당할 수 있습니다. 이는 에이전트 간의 책임 분리를 명확히 하여 상호작용의 복잡도를 줄이고, 각 에이전트의 개발 및 유지보수를 용이하게 합니다.
-
-### 2. 표준화된 통신 프로토콜 및 메시지 큐 (Standardized Communication Protocols & Message Queues)
-에이전트 간의 비동기적이고 안정적인 통신을 위해 표준화된 메시지 형식과 메시지 큐(예: Kafka, RabbitMQ)를 활용합니다. 이는 에이전트들이 서로의 가용성에 영향을 받지 않고 작업을 처리할 수 있게 하며, 메시지 손실 없이 순서 보장을 가능하게 합니다.
-
-```python
-# 예시: 표준화된 메시지 구조
-{
-    "task_id": "uuid-1234",
-    "sender_agent": "plan_agent",
-    "receiver_agent": "execute_agent",
-    "message_type": "request_execution",
-    "payload": {
-        "step_id": "step-001",
-        "instructions": "Create a new file 'main.py' with 'print(\\

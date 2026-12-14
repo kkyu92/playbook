@@ -49,21 +49,3 @@ AI 애플리케이션은 종종 여러 단계로 구성됩니다: 데이터 수�
 
 ### 4. 분산 트레이싱 및 로깅 (Distributed Tracing & Logging)
 복잡한 AI 워크플로우에서 문제가 발생했을 때, 어떤 컴포넌트에서 문제가 시작되었는지 파악하는 것은 매우 어렵습니다. OpenTelemetry와 같은 표준을 사용하여 각 요청이 시스템을 통과하는 전체 경로를 추적하고, 모든 컴포넌트에서 일관된 로깅 및 메트릭 수집을 구현해야 합니다. 이는 문제 진단 시간을 대폭 단축시킵니다.
-
-## AI 워크플로우 오케스트레이션 예시 (Python)
-아래 예시는 가상의 `ai_workflow_orchestrator`를 사용하여 간단한 AI 워크플로우를 정의하고 실행하는 Python 코드입니다. `execute_task` 함수는 재시도 로직을 포함합니다.
-
-```python
-import time
-import logging
-from functools import wraps
-
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
-
-def retry(max_attempts=3, delay_seconds=1, backoff_factor=2):
-    def decorator(func):
-        @wraps(func)
-        def wrapper(*args, **kwargs):
-            for attempt in range(max_attempts):
-                try:
-                    logging.info(f

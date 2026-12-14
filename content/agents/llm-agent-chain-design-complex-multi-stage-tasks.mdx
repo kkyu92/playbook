@@ -109,22 +109,3 @@ if __name__ == "__main__":
     print("\n--- Final Output ---")
     print(final_output.get("final_report"))
 ```
-
-### 2. 계층적 체인(Hierarchical Chain) / Supervisor-Worker 패턴
-
-'감독(Supervisor)' 에이전트가 전체적인 목표를 관리하고, 이를 하위 작업으로 분해하여 '작업자(Worker)' 에이전트들에게 위임합니다. 작업자 에이전트들은 할당된 작업을 수행하고 결과를 감독 에이전트에게 보고합니다. 이는 `agents/multi-agent-collaboration-complex-problem-solving`과 같은 다중 에이전트 시스템에서 흔히 사용됩니다.
-
-```mermaid
-graph TD
-    A[사용자 요청] --> B{Supervisor Agent}
-    B --> C{Task Decomposition}
-    C --> D[Worker Agent 1: Data Retrieval]
-    C --> E[Worker Agent 2: Analysis]
-    C --> F[Worker Agent 3: Report Generation]
-    D --> G{Sub-task Result}
-    E --> H{Sub-task Result}
-    F --> I{Sub-task Result}
-    G & H & I --> J{Result Aggregation}
-    J --> K[Supervisor Agent: Final Review]
-    K --> L[최종 결과]
-    subgraph 

@@ -96,19 +96,3 @@ graph TD
     style PM fill:#fff,stroke:#ccc,stroke-width:1px
     style RA fill:#fff,stroke:#ccc,stroke-width:1px
 ```
-
-## 코드 예시: 간단한 태스크 분배 및 상태 관리 (Python Pseudocode)
-
-이 예시는 Lead Agent와 Helper Agents가 가상의 Git 및 Postgres 인터페이스를 통해 어떻게 협력하는지 보여줍니다. 실제 시스템에서는 더 복잡한 로깅, 에러 처리, 동시성 제어가 필요합니다.
-
-```python
-import time
-import uuid
-
-# Mock Git & PostgreSQL Interfaces
-class MockGit:
-    def __init__(self):
-        self.branches = {}
-
-    def checkout(self, branch_name):
-        print(f
