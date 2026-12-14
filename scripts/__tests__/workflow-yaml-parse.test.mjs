@@ -37,3 +37,53 @@ describe("workflow yaml 파싱", () => {
     expect(() => yaml.load(broken)).toThrow();
   });
 });
+
+// guard skip cascade: step X 에 자체 if 가 있어 X 가 skip 되면 steps.X.outputs.* 는 빈 문자열이 되고,
+// 후속 step 의 `steps.X.outputs.skip != 'true'` 는 '' != 'true' = 참 → 실행돼 버린다.
+// 그래서 후속 step 은 X 의 if 가 보는 step 들도 같이 조건에 넣어야 한다.
+// notify-workers 2회 재발 (docs/solutions/ci-github-actions/2026-05-02-*) 후 7개월간 문서로만 남아 있다가
+// auto-workers-tag 에 같은 갭이 4곳 남은 것을 cycle 1693 에서 발견 → 자동 게이트화.
+const stepRefs = (cond) =>
+  new Set([...String(cond ?? "").matchAll(/steps\.([A-Za-z0-9_-]+)\./g)].map((m) => m[1]));
+
+function findGuardCascadeGaps(doc) {
+  const gaps = [];
+  for (const [jobName, job] of Object.entries(doc?.jobs || {})) {
+    const steps = job?.steps || [];
+    const byId = Object.fromEntries(steps.filter((s) => s.id).map((s) => [s.id, s]));
+    steps.forEach((step, i) => {
+      const cond = String(step.if ?? "");
+      for (const m of cond.matchAll(/steps\.([A-Za-z0-9_-]+)\.outputs\.[A-Za-z0-9_-]+\s*!=\s*['"]true['"]/g)) {
+        const upstream = byId[m[1]];
+        if (!upstream || upstream.if == null) continue;
+        const have = stepRefs(cond);
+        const missing = [...stepRefs(upstream.if)].filter((id) => !have.has(id));
+        if (missing.length) gaps.push({ job: jobName, step: step.name || step.id || `#${i}`, upstream: m[1], missing });
+      }
+    });
+  }
+  return gaps;
+}
+
+describe("workflow guard skip cascade", () => {
+  it.each(files)("%s 후속 step 이 상위 guard 조건을 빠뜨리지 않음", (f) => {
+    const doc = yaml.load(fs.readFileSync(path.join(WORKFLOWS_DIR, f), "utf-8"));
+    expect(findGuardCascadeGaps(doc)).toEqual([]);
+  });
+
+  it("guard 를 빠뜨린 후속 step 을 잡음 (회귀 재현)", () => {
+    const doc = {
+      jobs: {
+        a: {
+          steps: [
+            { id: "guard", run: "echo" },
+            { id: "detect", if: "steps.guard.outputs.skip != 'true'", run: "echo" },
+            { name: "bad", if: "steps.detect.outputs.skip != 'true'", run: "echo" },
+            { name: "ok", if: "steps.guard.outputs.skip != 'true' && steps.detect.outputs.skip != 'true'", run: "echo" },
+          ],
+        },
+      },
+    };
+    expect(findGuardCascadeGaps(doc)).toEqual([{ job: "a", step: "bad", upstream: "detect", missing: ["guard"] }]);
+  });
+});

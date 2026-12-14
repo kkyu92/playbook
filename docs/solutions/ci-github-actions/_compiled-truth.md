@@ -66,4 +66,9 @@
 
 우선순위: billing monitor (재발 비용 가장 큼) > guard chain validator (notify-workers 계열 반복) > heredoc hook (이미 행동 패턴 교정됨).
 
+> 2026-12-14 승격 상태 정리 (cycle 1693) — 위 3개 중 2개는 7개월간 파일이 존재하지 않았다:
+> - **guard chain validator** → ✅ 구현. 별도 스크립트 대신 `scripts/__tests__/workflow-yaml-parse.test.mjs` 의 "workflow guard skip cascade" 테스트로 (모든 워크플로 자동 검사). 첫 실행에서 `auto-workers-tag.yml` 에 notify-workers 와 같은 갭 4곳이 그대로 남아 있던 것을 잡아 수정 — 이 워크플로는 Push 정책(PR 없음) 이후 2026-05-12 부터 트리거되지 않아 잠복 상태였다.
+> - **billing monitor** → ❌ 폐기. 원인(Private repo 2,000분/월 한도)이 playbook·moneyballscore·blog-autopilot 3개 레포 모두 PUBLIC 전환으로 구조적으로 사라짐 (2026-12-14 `gh repo view` 실측). 레포를 다시 Private 로 돌리면 재검토.
+> - **heredoc hook** → ✅ 아래 정정대로 vitest 로 대체.
+>
 > 2026-12-14 정정: "heredoc 은 행동 패턴 교정됨" 판단은 틀렸다 — 2026-07-06 에 4회째 재발 (#11). 규칙 문서로는 못 막아 YAML 파싱 테스트로 자동화 (hook 대신 vitest — `batch-push.sh` 가 push 전에 vitest 를 돌리므로 같은 효과).

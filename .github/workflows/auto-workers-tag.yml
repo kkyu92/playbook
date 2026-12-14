@@ -69,21 +69,21 @@ jobs:
           cat /tmp/changed-entries.txt
 
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
-        if: steps.detect.outputs.skip != 'true'
+        if: steps.guard.outputs.skip != 'true' && steps.detect.outputs.skip != 'true'
         with:
           version: 12
 
       - uses: actions/setup-node@v5
-        if: steps.detect.outputs.skip != 'true'
+        if: steps.guard.outputs.skip != 'true' && steps.detect.outputs.skip != 'true'
         with:
           node-version: "20"
           cache: "pnpm"
 
-      - if: steps.detect.outputs.skip != 'true'
+      - if: steps.guard.outputs.skip != 'true' && steps.detect.outputs.skip != 'true'
         run: pnpm install --frozen-lockfile
 
       - name: Run Claude Code workers analysis
-        if: steps.detect.outputs.skip != 'true'
+        if: steps.guard.outputs.skip != 'true' && steps.detect.outputs.skip != 'true'
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
