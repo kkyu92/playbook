@@ -11,7 +11,7 @@ tags:
   - LLMAgents
   - agents
 confidence: 1
-connections: [agents/multimodal-ai-agent-effective-tool-integration, agents/ai-agent-external-tool-integration-patterns, agents/llm-agent-dynamic-tool-selection-optimization, agents/multimodal-ai-orchestration-design-patterns, agents/llm-agent-tool-call-reliability-forge-guardrails, agents/multi-tool-ai-agent-design-patterns-orchestration, agents/advanced-ai-agent-tool-use-patterns]
+connections: [agents/ai-agent-external-tool-integration-patterns, agents/llm-agent-dynamic-tool-selection-optimization, agents/multimodal-ai-orchestration-design-patterns, agents/llm-agent-tool-call-reliability-forge-guardrails, agents/multi-tool-ai-agent-design-patterns-orchestration, agents/advanced-ai-agent-tool-use-patterns]
 status: draft
 description: Explore design principles and architectural patterns for enabling multimodal AI agents to effectively utilize diverse tools across various modalities, ensuring robust and intelligent task execution.
 type: entry
@@ -130,6 +130,20 @@ graph TD
 
 ### Adapters for Diverse Tool Interfaces (다양한 툴 인터페이스를 위한 어댑터)
 툴은 종종 다양한 API(REST, gRPC, SDK)를 가지고 있으므로, 어댑터 패턴을 사용하여 에이전트에게 통일된 인터페이스를 제공합니다. 이는 기본 통신 복잡성을 추상화하여 에이전트가 다른 툴과 일관되게 상호작용할 수 있도록 합니다.
+
+## 실행 흐름 — 인식-행동 루프와 툴 오케스트레이션
+
+위 원칙과 패턴이 실행 중에 맞물리는 방식이다.
+
+- **인식-행동 루프**: 에이전트는 멀티모달 입력 (웹페이지의 텍스트와 이미지, 비디오 프레임, 음성 명령) 을 합쳐 상황을 파악하고, 어떤 툴을 어떻게 쓸지 추론한다. 툴 실행 결과는 다시 입력으로 돌아와 다음 행동을 정한다.
+- **툴 오케스트레이션**: 복잡한 태스크는 툴 한 번으로 끝나지 않는다. 여러 툴을 순차·병렬·조건부로 조합하며, 호출 사이 의존성, 실패 처리, 중간 결과 저장을 관리해야 한다.
+- **결과 재해석**: 툴이 돌려준 텍스트·이미지·데이터를 다시 해석해 진행 상황을 평가하고, 필요하면 전략을 바꾸거나 다른 툴을 부른다.
+
+이 흐름에서 생기는 판단 지점:
+
+- **실행 지연 vs. 정확성**: 보고서 작성이나 심층 조사처럼 정확성이 우선이면 여러 툴을 부르고 결과를 검증한다. 대화형 화면이나 실시간 제어에서는 잦은 호출이 응답성과 안정성을 해친다.
+- **툴 의존성 vs. 자율성**: 외부 툴은 에이전트의 지식 한계를 메우지만, 의존이 커지면 툴의 가용성과 정확성이 곧 에이전트의 한계가 된다. 툴이 없거나 오작동할 때의 동작을 정해 둔다.
+- **의도 정렬**: 툴 사용 방식이 사용자의 실제 의도에서 벗어나지 않는지 계속 평가하고, 벗어남을 막는 가드레일을 둔다.
 
 ## 코드 예제: 툴을 사용하는 멀티모달 에이전트 (Python)
 

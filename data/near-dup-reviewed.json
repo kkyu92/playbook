@@ -252,6 +252,60 @@
       "b": "data-engineering/rag-embedding-update-pipeline-realtime-strategies",
       "reason": "앞쪽은 청킹·모델 선택·벡터 DB 최적화 등 임베딩 데이터 관리 전반, 뒤쪽은 업데이트 파이프라인 아키텍처와 구현",
       "cycle": 1707
+    },
+    {
+      "a": "android-ai/android-local-ai-model-integration-stack",
+      "b": "prompt-engineering/on-device-llm-inference-efficiency-patterns",
+      "reason": "앞쪽은 Android 에서 로컬 모델 포맷(GGUF/MLX/Safetensors)을 받아 돌리는 런타임 스택 구성, 뒤쪽은 양자화·가지치기·증류·KV 캐싱 등 추론 효율화 기법 일반",
+      "cycle": 1709
+    },
+    {
+      "a": "infrastructure/npm-pnpm-supply-chain-security-enhancement",
+      "b": "project-ops/open-source-supply-chain-security-llm-tools-hardening",
+      "reason": "앞쪽은 Node 생태계 한정(typosquatting·의존성 혼동·lockfile integrity·사설 레지스트리·런타임 방어), 뒤쪽은 생태계 무관 일반 전략에 CI 권한·LLM 툴 자격 증명·Python 레지스트리 변조 대응",
+      "cycle": 1709
+    },
+    {
+      "a": "infrastructure/sentry-pii-scrubbing-beforesend",
+      "b": "infrastructure/sentry-serverless-flush",
+      "reason": "같은 Sentry 가드 작업에서 나온 별개 문제 — 앞쪽은 PII 스크러빙을 beforeSend 재귀 walk 로 처리, 뒤쪽은 서버리스 종료 전 flush 누락으로 이벤트 유실",
+      "cycle": 1709
+    },
+    {
+      "a": "infrastructure/guard-test-pattern",
+      "b": "infrastructure/nextjs-instrumentation-location",
+      "reason": "앞쪽은 의도적 검증 테스트가 silent 실패 여러 건을 드러낸다는 일반 패턴, 뒤쪽은 그 사례 중 하나인 Next.js instrumentation.ts 위치 컨벤션 문제",
+      "cycle": 1709
+    },
+    {
+      "a": "harness-engineering/branched-state-local-fix-quality-drift",
+      "b": "harness-engineering/branched-state-origin-main-targeted-fix-bypass",
+      "reason": "앞쪽은 local 에만 있는 픽스가 CI 검증을 안 거쳐 초안 품질이라는 위험, 뒤쪽은 BRANCHED 상태에서 origin/main 기반 브랜치로 프로덕션 버그를 고치는 절차",
+      "cycle": 1709
+    },
+    {
+      "a": "harness-engineering/llm-api-reliability-policy-retry-logic-implementation",
+      "b": "infrastructure/high-availability-llm-disaster-recovery-retry-patterns",
+      "reason": "재시도·서킷 브레이커가 겹치지만 앞쪽은 호출 단위 정책(타임아웃·rate limit·멱등성·최대 재시도), 뒤쪽은 벤더 전체 장애 대비(다중 벤더·캐시 폴백·예측 모니터링)",
+      "cycle": 1709
+    },
+    {
+      "a": "android-ai/on-device-llm-optimization-android-strategies",
+      "b": "harness-engineering/on-device-llm-agent-harness-efficiency-maximization",
+      "reason": "앞쪽은 Android 기기용(Per-Layer Embeddings·TFLite·하드웨어 가속), 뒤쪽은 단일 GPU 로컬 추론을 에이전트 하네스에 붙이는 통합 구조",
+      "cycle": 1709
+    },
+    {
+      "a": "context-engineering/agentic-multi-agent-chain-pool-ecosystem-specialization",
+      "b": "harness-engineering/agentic-gap-trigger-chain-health-check",
+      "reason": "앞쪽은 허브·워커 chain pool 이 자연 분업되는 현상 관찰, 뒤쪽은 장기 미발화 chain 을 gap 임계값으로 단발 점검하는 장치",
+      "cycle": 1709
+    },
+    {
+      "a": "evaluation/ml-pipeline-normalization-range-assumption",
+      "b": "evaluation/prediction-model-calibration-inversion-detection",
+      "reason": "원인과 감지의 관계 — 앞쪽은 정규화 함수의 양수 입력 가정이 깨져 생기는 silent 오계산, 뒤쪽은 confidence bucket 분석으로 calibration 역전을 찾아내는 방법",
+      "cycle": 1709
     }
   ]
 }
