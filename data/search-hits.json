@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1277,
+  "totalInvocations": 1278,
   "skipped": 33,
-  "searched": 1244,
-  "hit": 634,
+  "searched": 1245,
+  "hit": 635,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T01:54:41.739Z",
+  "lastUpdated": "2026-12-14T01:58:12.960Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -408,7 +408,9 @@
     "context-engineering/on-device-vector-db-jit-semantic-search": 1,
     "data-engineering/llm-data-acquisition-high-quality-datasets": 1,
     "agents/multi-agent-interaction-patterns-design-methodologies": 1,
-    "agents/multi-agent-system-interaction-collaboration-patterns": 1
+    "agents/multi-agent-system-interaction-collaboration-patterns": 1,
+    "android-ai/on-device-llm-quantization-android-benchmarking": 1,
+    "harness-engineering/lightweight-llm-on-device-app-development-strategies": 1
   },
   "noMatchQueries": [
     {
@@ -536,6 +538,6 @@
     "엔트리 본문 잘림 코드 블록 미닫힘 truncated": 1,
     "LLM 생성 본문 잘림 truncated maxOutputTokens finishReason": 1
   },
-  "keywordSearched": 56,
-  "totalQueries": 1321
+  "keywordSearched": 57,
+  "totalQueries": 1322
 }
