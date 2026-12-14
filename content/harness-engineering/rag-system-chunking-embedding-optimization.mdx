@@ -11,7 +11,7 @@ tags:
   - Optimization
   - harness-engineering
 confidence: 1
-connections: [data-engineering/rag-data-preprocessing-embedding-optimization-strategies, harness-engineering/rag-pipeline-performance-cost-optimization-patterns, prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation, data-engineering/rag-system-embedding-dataset-optimization-patterns, agents/ai-agent-rag-integration-hallucination-reduction, context-engineering/jit-embedding-retrieval-context-cost-scale-invariant, harness-engineering/rag-chunking-strategies-retrieval-relevance-optimization]
+connections: [data-engineering/rag-data-preprocessing-embedding-optimization-strategies, harness-engineering/rag-pipeline-performance-cost-optimization-patterns, prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation, data-engineering/rag-system-embedding-dataset-optimization-patterns, agents/ai-agent-rag-integration-hallucination-reduction, context-engineering/jit-embedding-retrieval-context-cost-scale-invariant]
 status: draft
 description: RAG (Retrieval-Augmented Generation) 시스템의 성능과 정확도를 극대화하기 위한 고급 청크 전략과 임베딩 최적화 기법을 탐구합니다.
 type: entry
@@ -86,6 +86,10 @@ print("\n--- 검색 결과 ---")
 for i, doc in enumerate(retrieved_docs):
     print(f"검색된 문서 {i+1}: {doc.page_content}")
 ```
+
+### 6. LLM 가이드 청킹 (LLM-guided Chunking)
+
+LLM 이 문서를 먼저 읽고 핵심 요약, 주요 주제, 질문-답변 쌍을 뽑아 청크 경계를 정한다. 규칙 기반 분할이 놓치는 "의미상 한 덩어리"를 잡을 수 있지만, 문서마다 LLM 호출이 들어가므로 인덱싱 비용과 시간이 가장 크다. 실무에서는 단일 전략보다 데이터 특성·쿼리 유형에 따라 고정 크기 / 재귀 / 시맨틱 / LLM 가이드를 섞는 하이브리드(적응형) 구성이 많다 — 예를 들어 일반 문서는 재귀 분할, 계약서처럼 구조가 중요한 문서만 LLM 가이드 청킹.
 
 ## 임베딩 최적화 방법
 청크된 텍스트를 벡터 공간에 매핑하는 임베딩은 검색의 '의미적 유사성'을 결정합니다. 임베딩의 품질은 RAG 시스템의 검색 정확도에 직접적인 영향을 미칩니다.

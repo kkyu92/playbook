@@ -96,6 +96,72 @@
       "b": "harness-engineering/agentic-gap-trigger-chain-health-check",
       "reason": "앞쪽은 20 사이클 chain 분포를 프로젝트 단계 진단 지문으로 읽는 법, 뒤쪽은 특정 chain 의 마지막 발화 gap 으로 단발 헬스 체크를 강제하는 법 (이미 상호 연결)",
       "cycle": 1700
+    },
+    {
+      "a": "frontend-ai/client-side-small-llm-optimization-web-utilization",
+      "b": "frontend-ai/user-behavior-prediction-ai-model-integration",
+      "reason": "앞쪽은 브라우저에서 소형 LLM 을 돌리기 위한 양자화·가지치기·런타임(Wasm/WebGPU) 선택, 뒤쪽은 행동 예측 모델을 프론트엔드에 넣어 개인화 UX 를 만드는 통합 전략 — Wasm/WebGPU 언급만 겹침",
+      "cycle": 1702
+    },
+    {
+      "a": "context-engineering/agentic-sliding-window-threshold-natural-oscillation",
+      "b": "harness-engineering/skill-evolution-oscillation-skip-condition-steady-state",
+      "reason": "앞쪽은 슬라이딩 윈도우+임계값 트리거가 oscillation 을 만드는 일반 메커니즘, 뒤쪽은 SE 마커 skip 조건(A/B/C) 이라는 구체 규칙",
+      "cycle": 1702
+    },
+    {
+      "a": "infrastructure/nextjs-mdx-remote-shiki-syntax-highlight-config",
+      "b": "infrastructure/tailwind-prose-mdx-component-override",
+      "reason": "앞쪽은 Shiki 하이라이터 설정(테마·언어·메타), 뒤쪽은 prose 타이포그래피와 MDX 컴포넌트 주입 — Shiki↔prose 충돌 해결 단락만 접점",
+      "cycle": 1702
+    },
+    {
+      "a": "harness-engineering/github-actions-0s-failure-self-report-blind-spot",
+      "b": "harness-engineering/monitoring-window-lag-false-positive-detection",
+      "reason": "앞쪽은 실패가 안 보이는 문제(0초 YAML 파싱 실패 시 self-report 미실행), 뒤쪽은 해소된 실패가 계속 보이는 문제(last-N 창 lag false positive) — 방향이 반대",
+      "cycle": 1702
+    },
+    {
+      "a": "context-engineering/agentic-develop-cycle-1000-cycle-milestone-learnings",
+      "b": "harness-engineering/agentic-cycle-chain-diversity-rebalancing",
+      "reason": "앞쪽은 1000 사이클 운영 회고 요약, 뒤쪽은 연속 streak 감지·순환 강제라는 단일 메커니즘",
+      "cycle": 1702
+    },
+    {
+      "a": "context-engineering/agentic-explore-idea-topic-discovery-friction-coverage-signal",
+      "b": "infrastructure/agentic-jit-near-threshold-false-negative-ls-fallback",
+      "reason": "앞쪽은 탐색 쿼리 수를 커버리지 성숙도 지표로 읽는 법, 뒤쪽은 근-임계 no-match 를 ls 로 재확인하는 검색 폴백",
+      "cycle": 1702
+    },
+    {
+      "a": "harness-engineering/agentic-batch-close-eligibility-decision-tree",
+      "b": "harness-engineering/inbound-incident-accumulation-r6-root-cause-persistence-signal",
+      "reason": "앞쪽은 개별 incident 를 배치 close 해도 되는지 판별하는 결정 트리, 뒤쪽은 같은 지문 누적 속도를 R6 미해결 신호로 읽는 법",
+      "cycle": 1702
+    },
+    {
+      "a": "data-engineering/rag-embedding-data-optimization-management-patterns",
+      "b": "harness-engineering/rag-pipeline-performance-cost-optimization-patterns",
+      "reason": "앞쪽은 임베딩 데이터 자체의 전처리·모델 선택·벡터DB·모니터링 관리, 뒤쪽은 검색/생성/시스템 단계별 성능·비용 최적화",
+      "cycle": 1702
+    },
+    {
+      "a": "agents/collaboration-conflict-resolution-multi-agent-systems",
+      "b": "agents/multi-agent-task-distribution-collaboration",
+      "reason": "앞쪽은 협업 구조와 충돌 해결(협상·중재·투표·자원 예약), 뒤쪽은 태스크 분해와 분배 전략(중앙 오케스트레이터 vs 시장 기반) — 스웜·합의 언급만 겹침",
+      "cycle": 1702
+    },
+    {
+      "a": "infrastructure/llm-supply-chain-security-dependency-hardening",
+      "b": "infrastructure/npm-pnpm-supply-chain-security-enhancement",
+      "reason": "앞쪽은 LLM 라이브러리 생태계(PyPI 포함, LiteLLM 변조 사례) 전반, 뒤쪽은 Node 툴체인 고유 대응(lockfile 무결성·사설 레지스트리·런타임)",
+      "cycle": 1702
+    },
+    {
+      "a": "harness-engineering/auto-ingest-parallel-squash-merge-race-condition-recovery",
+      "b": "harness-engineering/branched-state-branch-creation-origin-main-pattern",
+      "reason": "앞쪽은 병렬 squash-merge 충돌을 사후 복구(rebase -X ours 재트리거), 뒤쪽은 BRANCHED 상태에서 브랜치를 origin/main 기반으로 만들어 사전 회피",
+      "cycle": 1702
     }
   ]
 }

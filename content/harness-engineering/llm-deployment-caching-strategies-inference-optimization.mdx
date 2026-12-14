@@ -11,7 +11,7 @@ tags:
   - Performance
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/llm-cost-optimization-token-streaming-caching-systems, prompt-engineering/llm-prompt-caching-cost-optimization-patterns, project-ops/large-scale-ai-serving-harness-caching-strategies, harness-engineering/llm-gpu-inference-optimization-cost-management, harness-engineering/realtime-llm-latency-optimization-patterns, harness-engineering/llm-production-safety-security-harness-patterns, harness-engineering/efficient-large-scale-llm-deployment-mlops, harness-engineering/llm-application-state-management-session-persistence, harness-engineering/rag-realtime-data-updates-caching]
+connections: [harness-engineering/llm-cost-optimization-token-streaming-caching-systems, prompt-engineering/llm-prompt-caching-cost-optimization-patterns, harness-engineering/llm-gpu-inference-optimization-cost-management, harness-engineering/realtime-llm-latency-optimization-patterns, harness-engineering/llm-production-safety-security-harness-patterns, harness-engineering/efficient-large-scale-llm-deployment-mlops, harness-engineering/llm-application-state-management-session-persistence, harness-engineering/rag-realtime-data-updates-caching]
 status: draft
 description: 대규모 언어 모델(LLM) 배포에서 추론 비용과 지연 시간을 획기적으로 줄이기 위한 안전하고 효율적인 캐싱 전략을 다룹니다.
 type: entry
@@ -43,6 +43,13 @@ LLM 추론 과정에서 캐싱을 적용할 수 있는 주요 지점은 다음�
 
 ### 3. 임베딩 캐시 (Embedding Caching)
 RAG 시스템에서 문서의 임베딩을 생성하는 작업은 비용이 많이 들고 시간이 오래 걸립니다. 이미 임베딩된 문서를 캐시하여 불필요한 재계산을 방지합니다. 또한, 질문 프롬프트의 임베딩 또한 캐시하여 반복적인 유사도 검색 전에 임베딩 계산 비용을 절감할 수 있습니다.
+
+### 4. 중간 결과 · 엣지 캐싱과 캐시 키 설계
+
+- **중간 결과 캐싱**: 다단계 추론 파이프라인(검색 → 재순위 → 생성 등)에서 각 단계 결과를 따로 캐싱하면, 앞 단계가 같은 요청은 뒤 단계만 다시 계산한다.
+- **엣지 캐싱**: 출력이 정적이거나 예측 가능한 엔드포인트는 CDN 또는 Nginx / API Gateway 수준의 프록시 캐시로 모델 서버까지 가지 않게 한다.
+- **캐시 키에 모델 버전 포함**: 입력만으로 키를 만들면 모델을 바꿔도 이전 모델의 응답이 계속 나간다. 키 = 입력 + 모델 버전 + (필요 시) 사용자/컨텍스트. 시맨틱 캐싱은 입력 임베딩(또는 그 해시)을 키로 쓴다.
+- **재배포 시 명시적 무효화**: TTL / LRU / LFU 만으로는 모델·데이터 교체 시점을 따라가지 못한다. 배포 파이프라인에 캐시 무효화 단계를 넣는다 (키에 버전이 있으면 이 단계는 자연히 필요 없어진다).
 
 ## 안전한 캐싱 전략 구현
 

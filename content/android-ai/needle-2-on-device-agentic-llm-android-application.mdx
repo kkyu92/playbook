@@ -11,7 +11,7 @@ tags:
   - mobile-intelligence
   - android-ai
 confidence: 1
-connections: [agents/advanced-ai-agent-tool-use-patterns, android-ai/on-device-llm-memory-optimization-inference, android-ai/gemini-nano, agents/llm-agent-tool-call-reliability-forge-guardrails, android-ai/on-device-llm-optimization-android-strategies, agents/autonomous-ai-agent-task-planning-execution-patterns, context-engineering/on-device-vector-db-jit-semantic-search, android-ai/on-device-nl-to-action-needle3-android-poc]
+connections: [agents/advanced-ai-agent-tool-use-patterns, android-ai/on-device-llm-memory-optimization-inference, android-ai/gemini-nano, agents/llm-agent-tool-call-reliability-forge-guardrails, android-ai/on-device-llm-optimization-android-strategies, agents/autonomous-ai-agent-task-planning-execution-patterns, context-engineering/on-device-vector-db-jit-semantic-search]
 status: draft
 description: 경량 에이전틱 LLM인 Needle 2의 핵심 기술 스택을 분석하고, Android 환경에서 기기 제어 및 구조화된 데이터 추출 에이전트 개발에 활용하는 방안을 탐구합니다.
 type: entry
@@ -147,6 +147,16 @@ graph TD
     style A fill:#f9f,stroke:#333,stroke-width:2px
     style H fill:#bbf,stroke:#333,stroke-width:2px
 ```
+
+## 후속 모델: Needle 3 (NL-to-Action 특화)
+
+Needle 3 는 같은 계열의 후속 소형 모델로, 크기 8~29MB 범위의 변형이 있다. 범용 대화보다 도구 호출과 정보 추출(청구서·알림에서 필요한 항목을 JSON 으로 뽑기)에 더 좁게 맞춰져 있다. Needle 2 와 쓰임새는 같다 — 자연어 명령을 앱이 실행할 함수 호출과 인자로 바꾸는 것.
+
+Android 쪽 PoC 설계는 다음 구성을 따른다.
+
+- **AI 워커**: 백그라운드에서 추론을 돌리고 결과(함수 이름 + 인자)를 앱의 다른 구성 요소에 넘긴다. UI 스레드와 분리해 응답 지연을 숨긴다.
+- **플랫폼 연동 검토**: 같은 워커 인터페이스 뒤에 Gemini Nano / AICore 를 두고 기기 지원 여부에 따라 고르는 구조를 검토한다. 소형 전용 모델은 함수 호출 정확도, 플랫폼 모델은 범용성이 장점이다.
+- **이점은 Needle 2 와 동일**: 데이터가 기기 밖으로 나가지 않고, 네트워크 없이 동작하며, 클라우드 API 비용이 없다.
 
 ## 트레이드오프
 
