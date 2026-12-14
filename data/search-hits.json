@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1292,
+  "totalInvocations": 1293,
   "skipped": 33,
-  "searched": 1259,
-  "hit": 649,
+  "searched": 1260,
+  "hit": 650,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T02:43:36.430Z",
+  "lastUpdated": "2026-12-14T02:45:16.270Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -420,7 +420,8 @@
     "solutions/ci-github-actions/2026-11-09-unpushed-fix-recurs-on-origin-based-branches": 1,
     "harness-engineering/llm-application-error-exception-handling-patterns": 1,
     "solutions/llm-generation/_compiled-truth": 2,
-    "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1
+    "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1,
+    "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 1
   },
   "noMatchQueries": [
     {
@@ -548,6 +549,6 @@
     "엔트리 본문 잘림 코드 블록 미닫힘 truncated": 1,
     "LLM 생성 본문 잘림 truncated maxOutputTokens finishReason": 1
   },
-  "keywordSearched": 71,
-  "totalQueries": 1336
+  "keywordSearched": 72,
+  "totalQueries": 1337
 }
