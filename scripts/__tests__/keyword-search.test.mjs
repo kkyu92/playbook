@@ -68,6 +68,23 @@ describe("keywordSearch", () => {
     expect(best.coverage).toBeLessThan(0.5);
   });
 
+  it("한 글자 한글 단어는 그 음절로 시작하는 문서 단어에 매치 (웹 ↔ 웹훅/웹에서)", () => {
+    const cs = [
+      chunk("w/hook", "웹훅 재시도", "개요", "웹에서 들어온 이벤트를 재시도한다."),
+      chunk("z/other", "기타", "기타", "관계 없는 본문"),
+    ];
+    const { results } = keywordSearch("웹 재시도", cs);
+    expect(results[0]?.slug).toBe("w/hook");
+    expect(results[0].coverage).toBe(1);
+  });
+
+  it("코드 펜스 언어 태그 (```mermaid) 는 본문 term 이 아님 — 다이어그램 내용은 유지", () => {
+    const fenced = chunk("f/fence", "배포 흐름", "흐름", "```mermaid\ngraph TD\n  A[배포] --> B[검증]\n```");
+    const { results } = keywordSearch("mermaid", [fenced], { minCoverage: 0 });
+    expect(results).toHaveLength(0);
+    expect(keywordSearch("배포 검증", [fenced]).results[0]?.slug).toBe("f/fence");
+  });
+
   it("빈 쿼리 / 빈 코퍼스", () => {
     expect(keywordSearch("", chunks).results).toEqual([]);
     expect(keywordSearch("드리프트", []).results).toEqual([]);

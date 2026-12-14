@@ -42,16 +42,21 @@ const HEADING_WEIGHT = 3;
  * @param {string} text
  * @returns {string[]}
  */
-export function tokenize(text) {
-  return tokenizeWords(text).flat();
+export function tokenize(text, opts) {
+  return tokenizeWords(text, opts).flat();
 }
 
 /**
  * 단어 (한글/비한글 run) 별 term 묶음. 한글 run 은 음절 bigram 여러 개, 영문 단어는 term 1개.
+ * 문서 쪽 (headUnigram: true) 은 여러 음절 한글 run 의 첫 음절도 term 으로 추가 — 쿼리의 한 글자
+ * 단어 ("웹", "앱", "봇") 는 bigram 을 만들 수 없어 term 이 음절 하나뿐인데, 문서에서 같은 음절은
+ * 조사·합성어로 붙어 ("웹에서", "웹훅") bigram 으로만 존재 → 영영 매치 불가였다 (cycle 1688).
+ * 쿼리 쪽엔 추가하지 않으므로 여러 음절 쿼리 단어의 term·coverage 판정은 그대로.
  * @param {string} text
+ * @param {{ headUnigram?: boolean }} [opts]
  * @returns {string[][]}
  */
-export function tokenizeWords(text) {
+export function tokenizeWords(text, { headUnigram = false } = {}) {
   const out = [];
   const words = (text || "").normalize("NFKC").toLowerCase().match(WORD_RE) || [];
   for (const w of words) {
@@ -61,7 +66,7 @@ export function tokenizeWords(text) {
         if (HANGUL_RE.test(run)) {
           if (run.length === 1) out.push([run]);
           else {
-            const grams = [];
+            const grams = headUnigram ? [run[0]] : [];
             for (let i = 0; i + 1 < run.length; i++) grams.push(run.slice(i, i + 2));
             out.push(grams);
           }
@@ -85,13 +90,19 @@ const wordMatched = (terms, has) => {
   return hit >= Math.max(1, Math.floor(terms.length / 2));
 };
 
+// 코드 펜스 여는 줄의 언어 태그 (```mermaid, ~~~ts) — 내용이 아니라 표기라 term 에서 뺀다.
+// 청크 6710 중 636 이 ```mermaid 를 품어 "mermaid" df 를 부풀리고, 다이어그램만 있는 무관 청크를
+// "Mermaid 렌더 에러" 검색 상위로 올렸다 (cycle 1688 실측). 다이어그램 본문 (노드 라벨) 은 유지.
+const FENCE_INFO_RE = /^([ \t]*(?:`{3,}|~{3,}))[^\n`]*$/gm;
+
 function termFreq(chunk) {
   const tf = new Map();
   const add = (tokens, weight) => {
     for (const t of tokens) tf.set(t, (tf.get(t) || 0) + weight);
   };
-  add(tokenize(`${chunk.title || ""} ${chunk.h2_title || ""}`), HEADING_WEIGHT);
-  const body = tokenize(chunk.chunk_text);
+  const docOpts = { headUnigram: true };
+  add(tokenize(`${chunk.title || ""} ${chunk.h2_title || ""}`, docOpts), HEADING_WEIGHT);
+  const body = tokenize((chunk.chunk_text || "").replace(FENCE_INFO_RE, "$1"), docOpts);
   add(body, 1);
   return { tf, len: body.length };
 }
