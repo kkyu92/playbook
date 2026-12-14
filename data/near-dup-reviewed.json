@@ -30,6 +30,12 @@
       "b": "evaluation/agentic-precommit-prediction-oos-track-record",
       "reason": "뒤쪽은 예측을 사전 commit 으로 잠그는 프로토콜 전체, 앞쪽은 검증일 도달 시 잠긴 commit 조회→판정→confidence 갱신 실행 절차. 같은 흐름의 전·후반 단계 (Semantic Dup 오탐)",
       "cycle": 1676
+    },
+    {
+      "a": "data-engineering/rag-data-preprocessing-embedding-optimization-strategies",
+      "b": "data-engineering/rag-unstructured-data-preprocessing-optimization",
+      "reason": "앞쪽은 정제·청킹·중복 제거·임베딩/검색 최적화 허브, 뒤쪽은 원본 포맷별(PDF/OCR/HTML/Docx) 텍스트 추출과 추출 정확도 검증",
+      "cycle": 1677
     }
   ]
 }

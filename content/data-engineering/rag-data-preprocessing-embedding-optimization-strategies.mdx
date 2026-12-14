@@ -11,9 +11,9 @@ tags:
   - Optimization
   - data-engineering
 confidence: 1
-connections: [evaluation/rag-application-evaluation-retrieval-generation-quality, data-engineering/rag-search-performance-evaluation-metrics-design, evaluation/llm-input-output-data-pipeline-design-patterns, context-engineering/enriching-local-data-with-description-md-sidecars, agents/ai-agent-code-knowledge-graph-integration-efficiency, data-engineering/rag-unstructured-data-preprocessing-optimization, context-engineering/rust-turbovec-jit-semantic-search-embedding-optimization, harness-engineering/rag-pipeline-performance-cost-optimization-patterns, agents/ai-agent-web-search-data-collection-re-ranking, data-engineering/embedding-data-preprocessing-for-rag-efficiency, agents/rag-ai-agent-building-hallucination-retrieval-patterns, harness-engineering/rag-system-chunking-embedding-optimization, harness-engineering/rag-chunking-strategies-retrieval-relevance-optimization, data-engineering/rag-embedding-data-optimization-management-patterns]
+connections: [evaluation/rag-application-evaluation-retrieval-generation-quality, data-engineering/rag-search-performance-evaluation-metrics-design, evaluation/llm-input-output-data-pipeline-design-patterns, context-engineering/enriching-local-data-with-description-md-sidecars, agents/ai-agent-code-knowledge-graph-integration-efficiency, data-engineering/rag-unstructured-data-preprocessing-optimization, context-engineering/rust-turbovec-jit-semantic-search-embedding-optimization, harness-engineering/rag-pipeline-performance-cost-optimization-patterns, agents/ai-agent-web-search-data-collection-re-ranking, agents/rag-ai-agent-building-hallucination-retrieval-patterns, harness-engineering/rag-system-chunking-embedding-optimization, harness-engineering/rag-chunking-strategies-retrieval-relevance-optimization, data-engineering/rag-embedding-data-optimization-management-patterns, data-engineering/rag-system-embedding-dataset-optimization-patterns, data-engineering/vector-db-embedding-data-optimization-patterns, agents/ai-agent-rag-integration-hallucination-reduction, prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation, data-engineering/url-tracking-parameter-cleansing-knowledge-hub, data-engineering/mcp-korean-public-api-data-interpretation-ai-agent, data-engineering/rag-embedding-update-pipeline-realtime-strategies, context-engineering/jit-embedding-retrieval-context-cost-scale-invariant, data-engineering/high-quality-dataset-construction-llm-fine-tuning, data-engineering/data-augmentation-patterns-small-datasets-ai-training, harness-engineering/ai-application-performance-bottleneck-diagnosis-resolution, reports/llm-enhanced-project-reporting-data-driven-insights, harness-engineering/rag-realtime-data-updates-caching]
 status: draft
-description: RAG(Retrieval Augmented Generation) 시스템의 검색 정확도와 응답 속도를 극대화하기 위한 데이터 전처리 및 임베딩 최적화 기법을 심층적으로 다룹니다.
+description: RAG 시스템의 데이터 전처리(정제·청킹·메타데이터·중복 제거)와 임베딩·검색 최적화를 다루는 허브 문서. sparse와 dense 인덱스에 정제 강도를 다르게 적용하는 기준을 포함한다. (cycle 1677 에서 RAG 전처리 중복 2건 통합)
 type: entry
 source: gap-pull
 ---
@@ -40,7 +40,8 @@ RAG 시스템에서 검색 엔진의 효율성을 극대화하려면 원본 데�
 각 청크에 원본 문서의 출처, 생성일, 저자, 주제, 문서 유형 등 풍부한 메타데이터를 추가하면 검색 정교성을 높일 수 있습니다. 예를 들어, 특정 날짜 이후의 문서만 검색하거나 특정 주제의 문서에 가중치를 부여하는 등 필터링 및 랭킹에 활용됩니다.
 
 ```python
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+import hashlib
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 def preprocess_document(doc_content: str, metadata: dict):
     text_splitter = RecursiveCharacterTextSplitter(
@@ -55,7 +56,10 @@ def preprocess_document(doc_content: str, metadata: dict):
     for chunk in chunks:
         chunk.metadata.update(metadata)
         # 추가적인 청크별 메타데이터 생성 (예: 청크 인덱스)
-        chunk.metadata["chunk_id"] = f"{metadata.get('doc_id', 'unknown')}-{hash(chunk.page_content)[:8]}"
+        # hash() 는 int 를 돌려줘 슬라이싱 불가 + 프로세스마다 값이 달라짐 → 재색인 시 ID 가 흔들림.
+        # 내용 기반의 고정 ID 가 필요하면 sha256 을 쓴다.
+        digest = hashlib.sha256(chunk.page_content.encode("utf-8")).hexdigest()[:8]
+        chunk.metadata["chunk_id"] = f"{metadata.get('doc_id', 'unknown')}-{digest}"
     return chunks
 
 # 예시 사용
@@ -78,6 +82,30 @@ for i, chunk in enumerate(processed_chunks):
 ### 재귀적 청킹 및 계층적 구조 (Recursive Chunking & Hierarchical Structures) 
 
 2026년에는 단일 청킹 전략을 넘어, 다양한 granularity의 청크를 생성하고 이를 계층적으로 연결하는 방식이 주목받고 있습니다. 예를 들어, 작은 청크들의 요약을 담은 중간 청크, 그리고 전체 문서의 요약을 담은 상위 청크를 만들어, 검색 시 먼저 넓은 범위에서 관련성을 파악한 후 세부 청크로 드릴다운하는 방식입니다.
+
+### 텍스트 정제 강도 — 인덱스 종류마다 다르게 (주의)
+
+전처리 글들이 흔히 권하는 소문자화, 불용어 제거, 어간·표제어 추출, "한글·영문·숫자·기본 구두점 외 전부 삭제" 같은 정규식 정제는 **BM25 같은 sparse 인덱스용 기법**이다. BGE, E5, `text-embedding-3` 같은 dense 임베딩 모델은 자연어 원문으로 학습돼서 대소문자와 조사·기능어, 기호도 의미 신호로 쓴다. 같은 정제를 dense 입력에 그대로 걸면 다음과 같은 손실이 생긴다.
+
+- 코드 식별자(`getUserId`), 경로, URL, 버전 문자열(`v2.1.0`), 단위(`mg/kg`)가 깨진다
+- 부정어나 기능어("not", "없음")가 빠지면 문장 뜻이 뒤집힌다
+- 고유명사와 약어의 대소문자 구분(`US` / `us`)이 사라진다
+
+정리하면 다음과 같다.
+- **dense 입력**: HTML 잔여물, 반복 머리글·바닥글, 과도한 공백, 깨진 인코딩만 걷어낸다. 원문 표기는 유지한다.
+- **sparse 입력**: 토크나이저 단계에서 정규화(소문자화, 불용어, 형태소 분석)를 한다. 원문은 바꾸지 않는다.
+- 하이브리드 검색이면 같은 청크를 두 인덱스에 다른 정규화로 넣는다. 한 번 지운 정보는 이후 단계에서 되살릴 수 없다.
+
+### 청크 단위 중복 제거 (Semantic Deduplication)
+
+같은 공지가 여러 페이지에 복사돼 있거나 버전만 다른 문서가 섞여 있으면, top-k 자리를 거의 같은 청크가 나눠 가져 다양성이 떨어지고 임베딩·저장 비용도 커진다. 처리 순서는 이렇다.
+1. 정규화한 텍스트의 해시로 완전 중복부터 제거한다 (비용이 거의 없다)
+2. 남은 청크는 임베딩 코사인 유사도가 임계값 이상인 쌍을 묶고, 묶음마다 대표 하나(최신 날짜 또는 출처 신뢰도 기준)만 남긴다
+3. 임계값은 표본 쌍을 사람이 판정해 정한다. 너무 낮으면 버전 차이처럼 의미 있는 차이까지 지워진다
+
+### 정보 추출로 메타데이터 보강
+
+NER과 관계 추출로 얻은 엔티티(제품명, 사람, 조직)를 청크 메타데이터에 넣으면 필터 검색에 쓸 수 있고, 필요하면 지식 그래프로 따로 쌓아 다중 홉 질의에 활용할 수 있다. 접근 권한 메타데이터(ACL)는 검색 이후가 아니라 **검색 단계 필터**로 걸어야 한다. 그래야 권한 없는 청크가 LLM 컨텍스트에 아예 들어가지 않는다. 원본 형식별 텍스트 추출(PDF, OCR, HTML, Docx)은 [rag-unstructured-data-preprocessing-optimization](/wiki/data-engineering/rag-unstructured-data-preprocessing-optimization) 을 참고한다.
 
 ## 임베딩 모델 최적화 및 검색 기법 (Embedding Model Optimization & Retrieval Techniques)
 
@@ -126,6 +154,8 @@ RAG 시스템의 데이터 전처리 및 임베딩 최적화 과정에는 여러
 *   **임베딩 모델 미세 조정**: 미세 조정은 검색 정확도를 크게 향상시키지만, 고품질의 도메인 특화 학습 데이터셋 구축과 학습 과정에 시간과 리소스가 많이 소요됩니다. **언제 좋은가**: 특정 도메인에서 범용 모델의 성능이 만족스럽지 않거나, 특정 용어 및 개념에 대한 이해가 중요한 경우 좋습니다. **언제 나쁜가**: 데이터셋 구축이 어렵거나, 범용 모델로도 충분한 성능이 나오는 경우, 또는 리소스 제약이 심한 경우 불필요한 오버헤드가 될 수 있습니다.
 *   **하이브리드 검색 및 재순위화**: 검색 정확도를 높이는 효과적인 방법이지만, 시스템 복잡도를 증가시키고 전체 검색 지연 시간을 늘릴 수 있습니다. 여러 모델을 사용하므로 관리 오버헤드도 발생합니다. **언제 좋은가**: 높은 검색 정확도가 필수적인 서비스 (예: 법률, 의료, 기술 문서 검색)에 효과적입니다. **언제 나쁜가**: 낮은 지연 시간이 중요하고, 검색 품질 요구사항이 아주 높지 않은 경우 (예: 일반적인 Q&A 챗봇)에는 과도한 복잡성을 초래할 수 있습니다.
 
+*   **실시간 vs 배치 전처리**: 실시간 처리는 원본 변경을 바로 반영하지만 큐, 재시도, 부분 실패 처리 때문에 아키텍처가 복잡해지고 운영 비용이 커진다. 배치는 싸고 단순하지만 다음 배치 전까지는 오래된 청크가 검색된다. **언제 좋은가**: 문서가 하루 단위로 바뀌면 배치로 충분하다. 가격이나 재고처럼 분 단위 최신성이 답의 정확도를 좌우하면 실시간이 필요하다.
+
 ## 실전 체크리스트 (Practical Checklist)
 
 RAG 시스템을 위한 데이터 전처리 및 임베딩 최적화 전략을 실제 프로젝트에 적용할 때 다음 항목들을 검증하여 성공적인 배포를 보장해야 합니다.
@@ -136,4 +166,8 @@ RAG 시스템을 위한 데이터 전처리 및 임베딩 최적화 전략을 �
 - [ ]  **임베딩 모델 성능 벤치마킹**: 다양한 임베딩 모델(오픈소스, 상용)을 도메인 데이터셋으로 벤치마킹하여 성능(Recall, Precision, MRR 등)을 비교하고, 시스템 요구사항(속도, 비용, 정확도)에 부합하는 최적의 모델을 선택했는가?
 - [ ]  **도메인 특화 임베딩 미세 조정 전략**: 현재 임베딩 모델의 도메인 적합성이 낮다고 판단될 경우, 미세 조정을 위한 고품질 학습 데이터셋(쿼리-문서 쌍) 구축 계획 및 실행 방안이 마련되어 있는가?
 - [ ]  **하이브리드 검색 및 재순위화 적용 여부**: Dense retrieval과 Sparse retrieval의 조합, 그리고 재순위화(Reranking) 모델 도입을 통해 검색 정확도를 추가적으로 향상시킬 계획이 있는가? 또한, 이로 인한 지연 시간 증가를 허용할 수 있는가?
+- [ ]  **정제 규칙을 인덱스별로 분리했는가**: 소문자화·불용어·형태소 정규화를 sparse 인덱스에만 적용하고, dense 입력의 코드·URL·버전 문자열이 보존되는지 표본으로 확인했는가?
+- [ ]  **청크 중복 제거**: 해시 기반 완전 중복 제거 후 임베딩 유사도 기반 근접 중복 묶음을 적용했고, 임계값을 표본 판정으로 정했는가?
+- [ ]  **전처리 파라미터 A/B 평가**: 청크 크기, 오버랩, 정제 규칙을 바꿀 때마다 고정 평가 질의 세트로 검색 지표(Recall@k, MRR)를 비교하는 절차가 있는가?
+- [ ]  **증분 재색인과 모니터링**: 원본이 바뀌면 해당 문서의 청크만 다시 임베딩하고(내용 해시로 변경 감지), 추출 실패율과 빈 청크 비율을 모니터링하는가?
 - [ ]  **종합적인 RAG 시스템 평가 지표 정의**: 데이터 전처리 및 임베딩 최적화가 전체 RAG 시스템의 검색 품질(Retrieval-focused metrics) 및 응답 품질(Generation-focused metrics)에 미치는 영향을 측정하기 위한 명확한 평가 지표(예: `Context Recall`, `Context Precision`, `Faithfulness`, `Answer Relevancy`)가 정의되어 있는가?

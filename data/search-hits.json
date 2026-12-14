@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1273,
+  "totalInvocations": 1274,
   "skipped": 33,
-  "searched": 1240,
-  "hit": 630,
+  "searched": 1241,
+  "hit": 631,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T01:36:32.015Z",
+  "lastUpdated": "2026-12-14T01:39:43.241Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -394,8 +394,8 @@
     "agents/ai-agent-tool-use-architecture-design": 1,
     "agents/llm-agent-tool-utilization-optimization": 1,
     "agents/llm-agent-tool-use-design-patterns": 1,
-    "data-engineering/embedding-data-preprocessing-for-rag-efficiency": 1,
-    "data-engineering/rag-data-preprocessing-embedding-optimization-strategies": 1,
+    "data-engineering/embedding-data-preprocessing-for-rag-efficiency": 2,
+    "data-engineering/rag-data-preprocessing-embedding-optimization-strategies": 2,
     "solutions/mdx/2026-06-29-comparison-operator-jsx-tag-trap": 1,
     "prompt-engineering/multimodal-prompt-engineering-complex-problem-solving": 1,
     "harness-engineering/generative-ai-guardrails-secure-deployment-patterns": 2,
@@ -532,6 +532,6 @@
     "엔트리 본문 잘림 코드 블록 미닫힘 truncated": 1,
     "LLM 생성 본문 잘림 truncated maxOutputTokens finishReason": 1
   },
-  "keywordSearched": 52,
-  "totalQueries": 1317
+  "keywordSearched": 53,
+  "totalQueries": 1318
 }
