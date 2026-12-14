@@ -7,6 +7,22 @@ const FP_PATTERN = /\[fp:([a-z0-9-]+)\]/;
 const DEFAULT_REMINDER_DAYS = 3;
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
+// 외부 장애(결제 차단·플랫폼 다운) 로 분류돼 추적용으로 열어둔 incident 라벨 (cycle 1660).
+// 워커가 lesson 을 쓸 일이 아니라 해소를 기다리는 상태 — reminder 대상에서 뺀다.
+// 이 필터가 없을 때 Vercel 402 차단이 올 때마다 moneyball 에 "Lesson pending" 4건씩 생성됨
+// (10-31·11-22·12-09, cycle 1690 실측).
+export const BLOCKED_EXTERNAL_LABEL = "blocked-external";
+
+/**
+ * gh `--json labels` 는 [{name}] 배열, 테스트/수동 입력은 문자열 배열일 수 있음.
+ * @param {{labels?: Array<string|{name:string}>}} issue
+ */
+export function isBlockedExternal(issue) {
+  return (issue.labels || []).some(
+    (l) => (typeof l === "string" ? l : l?.name) === BLOCKED_EXTERNAL_LABEL,
+  );
+}
+
 /**
  * Issue title 에서 fingerprint 추출.
  * @param {string} title
@@ -21,11 +37,11 @@ export function extractFingerprint(title) {
 /**
  * 미해결 (lesson 없는) incident 식별.
  *
- * @param {Array<{number: number, title: string, createdAt: string}>} incidents
+ * @param {Array<{number: number, title: string, createdAt: string, labels?: Array<string|{name:string}>}>} incidents
  * @param {Array<{number: number, title: string, createdAt: string}>} lessons
  * @param {Date} now - reference time
  * @param {number} reminderDays - days after incident before reminder fires
- * @returns {Array} unacknowledged incidents (fingerprint extractable + 미해결 + 기간 충족)
+ * @returns {Array} unacknowledged incidents (fingerprint extractable + 미해결 + 기간 충족 + blocked-external 아님)
  */
 export function findUnacknowledgedIncidents(
   incidents,
@@ -40,6 +56,7 @@ export function findUnacknowledgedIncidents(
   const reminderCutoff = new Date(now.getTime() - reminderDays * MS_PER_DAY);
 
   const filtered = incidents.filter((inc) => {
+    if (isBlockedExternal(inc)) return false;
     const fp = extractFingerprint(inc.title);
     if (!fp) return false;
     if (lessonFingerprints.has(fp)) return false;

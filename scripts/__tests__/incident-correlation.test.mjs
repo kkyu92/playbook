@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   extractFingerprint,
   findUnacknowledgedIncidents,
+  isBlockedExternal,
 } from "../lib/incident-correlation.mjs";
 
 describe("extractFingerprint — Issue title 파싱 (Phase 4a D5)", () => {
@@ -87,5 +88,23 @@ describe("findUnacknowledgedIncidents — D5 reminder 트리거 (Phase 4a)", () 
     ];
     const r = findUnacknowledgedIncidents(incidents, [], NOW);
     expect(r.map((x) => x.number).sort((a, b) => a - b)).toEqual([1, 3]);
+  });
+
+  it("blocked-external 라벨 incident → reminder 제외 (gh --json labels 형식)", () => {
+    const incidents = [
+      { ...mkIssue(1, "i1 [fp:health-alert-failure]", 5), labels: [{ name: "inbound" }, { name: "blocked-external" }] },
+      { ...mkIssue(2, "i2 [fp:ci-main-abc]", 5), labels: [{ name: "inbound" }, { name: "incident" }] },
+    ];
+    const r = findUnacknowledgedIncidents(incidents, [], NOW);
+    expect(r.map((x) => x.number)).toEqual([2]);
+  });
+});
+
+describe("isBlockedExternal", () => {
+  it("문자열/객체 라벨 모두 인식, labels 없으면 false", () => {
+    expect(isBlockedExternal({ labels: ["blocked-external"] })).toBe(true);
+    expect(isBlockedExternal({ labels: [{ name: "blocked-external" }] })).toBe(true);
+    expect(isBlockedExternal({ labels: [{ name: "incident" }] })).toBe(false);
+    expect(isBlockedExternal({})).toBe(false);
   });
 });

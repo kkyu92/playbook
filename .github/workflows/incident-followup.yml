@@ -57,7 +57,7 @@ jobs:
             --label "inbound" \
             --limit 100 \
             --search "created:>=${SINCE}" \
-            --json number,title,createdAt,body \
+            --json number,title,createdAt,body,labels \
             > /tmp/incidents.json
 
           # Lessons: self-policy Issue + Journal PR (auto-ingest 가 만든 거)
