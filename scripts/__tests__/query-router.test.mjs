@@ -19,6 +19,18 @@ describe("routeQuery", () => {
     }
   });
 
+  it("인사 단독(공백 포함)은 skip — 한글 인사도 매칭 (cycle 1686)", () => {
+    for (const q of ["안녕하세요 ~", "감사합니다!", "thank you", "ㅋㅋ ㅋㅋ"]) {
+      expect(routeQuery(q).shouldSearch, q).toBe(false);
+    }
+  });
+
+  it("인사말로 시작해도 뒤에 질문이 있으면 검색 (cycle 1686 false negative 회귀)", () => {
+    for (const q of ["OK 응답인데 body 비어있음 에러", "hey 이거 mermaid 에러", "hi-res 이미지 캐싱", "ok 200 timeout"]) {
+      expect(routeQuery(q).shouldSearch, q).toBe(true);
+    }
+  });
+
   it("에러/기술 키워드 분류는 그대로", () => {
     expect(routeQuery("Mermaid 렌더 에러").reason).toBe("error_keyword");
     expect(routeQuery("드리프트 감지 패턴").reason).toMatch(/^tech_keyword/);
