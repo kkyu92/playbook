@@ -3,6 +3,12 @@ name: "🩺 Gemini Key Daily Health"
 # 매일 cron 으로 각 Gemini 키 × 주 모델 (gemini-2.5-flash) 1회 smoke.
 # 한 키라도 unhealthy (auth 실패 or limit:0) 시 Issue 생성.
 #
+# hub-prod job (cycle 1656): 허브 자기 사이트 (Vercel prod) 응답 확인.
+# 2026-12-11~ 허브 사이트 402 DEPLOYMENT_DISABLED 가 3일간 허브 쪽에서 안 보였고
+# moneyball fan-out inbound 로만 간접 발견 → 허브 자체 감지 경로 추가.
+# 실패 시 hub-prod-health 라벨 issue 1개 유지 (코멘트 누적), 회복 시 자동 close.
+# cron 슬롯 추가 없이 기존 매일 dispatch 에 job 만 얹음 (Cloudflare Free 5 cron 보존).
+#
 # "사일런트 cron 실패" (drift Level 2) 방지 목적.
 # 포괄 검증은 workflow_dispatch 의 smoke-test-gemini-keys.yml 사용.
 
@@ -123,4 +129,63 @@ jobs:
             echo "신규 Issue 생성"
             gh issue create --title "$TITLE" --body "$BODY" --label gemini-health || \
               gh issue create --title "$TITLE" --body "$BODY"
+          fi
+
+  hub-prod:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 허브 prod 응답 확인
+        id: probe
+        env:
+          SITE: ${{ vars.HUB_SITE_URL || 'https://playbook-virid-xi.vercel.app' }}
+        run: |
+          # /login = 인증 없이 열리는 페이지. 2회 시도 (일시 오류 흡수)
+          CODE=000
+          for i in 1 2; do
+            CODE=$(curl -s -o /tmp/hub.txt -w "%{http_code}" --max-time 20 "$SITE/login" || echo 000)
+            [ "$CODE" = "200" ] && break
+            sleep 15
+          done
+          BODY=$(head -c 200 /tmp/hub.txt 2>/dev/null | tr -d '\r' | tr '\n' ' ')
+          if [ "$CODE" = "200" ]; then STATE=healthy
+          elif [ "$CODE" = "402" ]; then STATE="402 (Vercel 결제/한도 차단 — 사용자 조치 필요)"
+          else STATE="HTTP $CODE"; fi
+          echo "hub prod: $STATE"
+          {
+            echo "code=$CODE"
+            echo "state=$STATE"
+            echo "body=$BODY"
+            echo "site=$SITE"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: 실패 시 issue 생성/코멘트, 회복 시 close
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          CODE: ${{ steps.probe.outputs.code }}
+          STATE: ${{ steps.probe.outputs.state }}
+          BODY_SNIP: ${{ steps.probe.outputs.body }}
+          SITE: ${{ steps.probe.outputs.site }}
+        run: |
+          EXISTING=$(gh issue list --label hub-prod-health --state open --json number --jq '.[0].number' 2>/dev/null || echo "")
+          RUN_URL="https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          if [ "$CODE" = "200" ]; then
+            if [ -n "$EXISTING" ]; then
+              gh issue close "$EXISTING" --comment "✅ 허브 prod 회복 확인 ($SITE/login → 200). [run]($RUN_URL)"
+            fi
+            exit 0
+          fi
+          MSG="**상태**: ${STATE}
+          **확인 URL**: ${SITE}/login
+          **응답 앞부분**: \`${BODY_SNIP}\`
+          [Actions run]($RUN_URL)
+
+          402 DEPLOYMENT_DISABLED 면 코드 문제 아님 — Vercel 계정 결제/한도 확인 (TODOS.md P0, docs/solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required.md).
+          ---
+          자동 생성: \`gemini-key-health.yml\` hub-prod job · 회복 시 자동 close"
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$MSG"
+          else
+            gh label create hub-prod-health --color B60205 --description "허브 자기 사이트 prod 응답 실패" 2>/dev/null || true
+            gh issue create --title "🚨 허브 prod 응답 실패 — ${STATE}" --body "$MSG" --label hub-prod-health
           fi

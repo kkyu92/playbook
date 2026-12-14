@@ -8,6 +8,7 @@
 **영향**: moneyball 4종 alert cron + backfill 반복 실패 → inbound 재누적 (cycle 1655 에서 6건 close: #6196/#6200/#6201/#6202/#6204 + gateway blip #6195). 허브 사이트도 접근 불가.
 **Action (사용자)**: Vercel Account → Billing/Usage 확인 (10-27 1차 차단과 같은 원인인지, 12-10 해소가 일시 조치였는지). 해소 후 hub 는 다음 사이클 `curl /api/version` 200 확인만 하면 됨.
 **관련**: `docs/solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required.md` (재발 기록 추가), `scripts/lib/monitoring-check.mjs` `triageInbound({live402:true})` 6/6 자동 분류.
+**감지 (cycle 1656)**: 허브 자기 사이트 확인 job 추가 — `gemini-key-health.yml` `hub-prod` (매일 KST 08:00, Cloudflare dispatch). 실패 시 `hub-prod-health` 라벨 issue 1개 유지, 200 회복 시 자동 close → 해소 여부를 사람이 따로 확인할 필요 없음. batch push 후 첫 실행부터 동작.
 
 ## [DONE 2026-12-10] pnpm 12 정식 마이그레이션 (cycle 1612 진단 → cycle 1637 해소)
 
