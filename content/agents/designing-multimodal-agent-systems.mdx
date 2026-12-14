@@ -11,7 +11,7 @@ tags:
   - Machine Perception
   - agents
 confidence: 1
-connections: [agents/multimodal-agent-design-patterns, agents/multimodal-ai-agent-effective-tool-integration, agents/multimodal-ai-orchestration-design-patterns, agents/multimodal-agent-complex-intent-design-patterns, agents/llm-agent-tool-use-design-patterns, agents/ai-agent-persistent-memory-automated-context-management, agents/autonomous-agent-complex-decision-logic-patterns, agents/multimodal-agent-vision-language-reasoning-patterns, harness-engineering/pi-1-0-agent-harness-non-llm-model-support, harness-engineering/multimodal-prompt-orchestration-dynamic-routing-patterns, agents/multimodal-agent-situational-awareness-decision-logic, agents/multimodal-agent-complex-task-design-patterns]
+connections: [agents/multimodal-ai-agent-effective-tool-integration, agents/multimodal-ai-orchestration-design-patterns, agents/multimodal-agent-complex-intent-design-patterns, agents/llm-agent-tool-use-design-patterns, agents/ai-agent-persistent-memory-automated-context-management, agents/autonomous-agent-complex-decision-logic-patterns, agents/multimodal-agent-vision-language-reasoning-patterns, harness-engineering/pi-1-0-agent-harness-non-llm-model-support, harness-engineering/multimodal-prompt-orchestration-dynamic-routing-patterns, agents/multimodal-agent-situational-awareness-decision-logic, agents/multimodal-agent-complex-task-design-patterns]
 status: draft
 description: 다양한 데이터 형태를 이해하고 처리하는 멀티모달 에이전트 시스템을 설계하는 핵심 원칙과 아키텍처 패턴을 설명합니다.
 type: entry
@@ -47,6 +47,11 @@ source: gap-pull
 ### 5. 메모리 및 지식 베이스(Memory & Knowledge Base)
 
 에이전트의 경험, 학습된 지식, 외부 정보를 저장하고 관리하는 시스템이다. 멀티모달 정보 검색(Multimodal RAG)이 중요하며, 텍스트, 이미지, 오디오 등 다양한 형식의 지식을 저장하고 필요에 따라 검색하여 추론에 활용한다.
+
+### 운영 패턴 두 가지
+
+*   **적응형 인지 (Adaptive Perception)**: 모든 모달리티를 항상 다 처리하지 않는다. 작업과 상황에 따라 어떤 모달리티를 켤지, 얼마나 깊이 처리할지를 동적으로 정해 연산 비용과 지연을 줄인다.
+*   **하이브리드 추론 (Hybrid Reasoning)**: LLM 같은 비상징적(sub-symbolic) 추론에 규칙·지식 그래프 같은 상징적(symbolic) 추론을 붙인다. LLM 의 유연성에 상징 시스템의 논리적 정확성을 더해 견고성과 설명 가능성을 높인다.
 
 ## 멀티모달 에이전트 시스템 흐름도
 

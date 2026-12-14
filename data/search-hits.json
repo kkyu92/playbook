@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1296,
+  "totalInvocations": 1297,
   "skipped": 33,
-  "searched": 1263,
-  "hit": 653,
+  "searched": 1264,
+  "hit": 654,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T02:50:18.378Z",
+  "lastUpdated": "2026-12-14T02:56:07.285Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -115,7 +115,7 @@
     "infrastructure/worker-lesson-velocity-signal": 7,
     "agents/external-tool-integration-for-ai-agents": 1,
     "retros/2026-05-13-cycles-392-394": 3,
-    "agents/agentic-self-documentation-dual-perspective-knowledge-accumulation": 3,
+    "agents/agentic-self-documentation-dual-perspective-knowledge-accumulation": 4,
     "harness-engineering/agentic-chain-distribution-phase-fingerprint": 1,
     "context-engineering/agentic-content-cycle-production-maintenance-oscillation": 3,
     "agents/agentic-long-running-carryover-human-checkpoint-boundary": 4,
@@ -375,7 +375,7 @@
     "harness-engineering/stable-ai-model-canary-deployment-harness": 1,
     "harness-engineering/ai-model-performance-monitoring-automated-rollback": 1,
     "agents/multi-agent-reliability-conflict-resolution-patterns": 1,
-    "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 2,
+    "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 3,
     "infrastructure/claude-code-commit-message-hermes-md-monitoring-remediation": 1,
     "journal/playbook-journal-010-title-outdated-title-b": 2,
     "reports/automated-ai-performance-reports": 1,
@@ -530,6 +530,6 @@
     "diagnosis phase time budget minimal scan fast vs thorough tradeoff": 1,
     "journal weekly report isolated nodes no connections exempt": 1
   },
-  "keywordSearched": 75,
-  "totalQueries": 1340
+  "keywordSearched": 76,
+  "totalQueries": 1341
 }

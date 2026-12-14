@@ -11,7 +11,7 @@ tags:
   - Serving
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/llm-gpu-resource-optimization-inference-acceleration, harness-engineering/llm-inference-cost-optimization-production-infra, harness-engineering/efficient-large-scale-llm-deployment-mlops, harness-engineering/large-scale-llm-harness-architecture-patterns, harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns, harness-engineering/ai-model-router-cost-performance-optimization, project-ops/large-scale-ai-serving-harness-caching-strategies, harness-engineering/on-device-llm-agent-harness-efficiency-maximization, harness-engineering/llm-cost-optimization-design-patterns, harness-engineering/llm-inference-latency-optimization-realtime-strategies, agents/lfm2-5-24b-a2b-local-ai-agent-inference-optimization, harness-engineering/realtime-llm-latency-optimization-patterns, harness-engineering/mercury-3-llm-evaluation-integration]
+connections: [harness-engineering/efficient-large-scale-llm-deployment-mlops, harness-engineering/large-scale-llm-harness-architecture-patterns, harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns, harness-engineering/ai-model-router-cost-performance-optimization, project-ops/large-scale-ai-serving-harness-caching-strategies, harness-engineering/on-device-llm-agent-harness-efficiency-maximization, harness-engineering/llm-cost-optimization-design-patterns, harness-engineering/llm-inference-latency-optimization-realtime-strategies, agents/lfm2-5-24b-a2b-local-ai-agent-inference-optimization, harness-engineering/realtime-llm-latency-optimization-patterns, harness-engineering/mercury-3-llm-evaluation-integration]
 status: draft
 description: 프로덕션 환경에서 대규모 언어 모델 서빙을 위한 GPU 리소스 최적화 및 운영 비용 관리에 대한 심층 전략을 다룹니다.
 type: entry
@@ -57,6 +57,12 @@ GPU 리소스 최적화와 함께 클라우드 비용을 효과적으로 관리�
 
 ### 4. 고급 모니터링 및 알림 (Advanced Monitoring & Alerting)
 GPU 사용률, 메모리 사용량, 추론 지연 시간, 처리량뿐만 아니라 클라우드 비용 지표를 실시간으로 모니터링하고, 설정된 임계치를 초과할 경우 즉시 알림을 받을 수 있는 시스템을 구축해야 합니다. 비용 이상 징후를 조기에 감지하여 신속하게 대응할 수 있습니다.
+
+### 5. GPU 공유와 클러스터 스케줄링
+작은 모델이나 트래픽이 적은 엔드포인트가 GPU 한 장을 통째로 점유하면 활용률이 크게 떨어집니다. NVIDIA MIG(Multi-Instance GPU)는 GPU 한 장을 서로 격리된 여러 인스턴스로 나눠 여러 워크로드가 나눠 쓰게 합니다. 클러스터 단위에서는 Kubernetes(GPU 디바이스 플러그인)나 Slurm 같은 스케줄러로 워크로드별 GPU 할당을 관리합니다.
+
+### 6. 요청 단위 캐싱 (Prompt Caching / Prefix Reuse)
+GPU 를 아무리 효율화해도 같은 연산을 반복하면 비용이 샙니다. 동일·유사 프롬프트는 해시나 임베딩으로 이전 결과를 재사용하고(시맨틱 캐시), 대화형 서비스에서는 반복되는 system prompt·대화 기록의 KV 캐시를 다음 요청에 재사용해(prefix caching) 프롬프트 토큰 처리 비용을 줄입니다.
 
 ## 코드 예제: vLLM을 활용한 LLM 서빙 최적화 (개념적)
 

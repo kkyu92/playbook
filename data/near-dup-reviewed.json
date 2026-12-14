@@ -48,6 +48,18 @@
       "b": "context-engineering/agentic-wiki-metric-false-positive-yaml-format-assumption",
       "reason": "앞쪽은 connection 그래프 건강도 지표와 curate 행동, 뒤쪽은 그 지표를 세는 스크립트가 YAML 형식 하나만 읽어 78% 오보를 낸 사고 (이미 서로 연결됨)",
       "cycle": 1696
+    },
+    {
+      "a": "android-ai/aicore",
+      "b": "android-ai/gemini-nano",
+      "reason": "앞쪽은 모델 배포·업데이트·가속·안전 필터를 맡는 Android 시스템 서비스, 뒤쪽은 그 위에서 도는 온디바이스 파운데이션 모델 자체 (이번에 서로 연결 추가)",
+      "cycle": 1698
+    },
+    {
+      "a": "android-ai/on-device-llm-quantization-android-benchmarking",
+      "b": "android-ai/on-device-llm-quantization-gemma-4-qat-application",
+      "reason": "앞쪽은 Android 온디바이스 양자화 기법 전반(정수·저비트·희소성, TFLite/NNAPI), 뒤쪽은 Gemma 4 QAT 모델 하나를 배포 파이프라인·Kotlin 로드 코드로 적용하는 사례 (이미 서로 연결됨)",
+      "cycle": 1698
     }
   ]
 }
