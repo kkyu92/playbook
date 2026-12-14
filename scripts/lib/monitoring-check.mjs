@@ -5,6 +5,14 @@
 // 문서와 권장 대응을 반환한다. 분류 실패(null)일 때만 신규 조사 비용을 지불.
 //
 // warning-only: 자동 close/comment 는 하지 않음 — triage 세션이 결과를 보고 결정.
+//
+// action 종류:
+//   reference-close   — solution 참조 코멘트 후 close (닫아도 같은 fingerprint 가 재생성되지 않는 경우)
+//   reference-comment — 참조 코멘트만, close X (미해결 지속형)
+//   track-open        — close 금지. fingerprint 별 1건을 `blocked-external` 라벨로 열어두고 해소
+//                       조건(예: /api/health 200) 충족 시에만 close. auto-ingest dedup 은 *열린*
+//                       이슈만 매칭하므로 닫으면 다음 실패가 새 이슈를 만든다 (cycle 1660 정책,
+//                       cycle 1683: cycle 1655 가 reference-close 권고대로 닫아 #6196→#6208 재생성).
 
 const SOLUTIONS_DIR = "docs/solutions/monitoring";
 
@@ -12,7 +20,7 @@ export const MONITORING_PATTERNS = [
   {
     id: "vercel-402-deployment-disabled",
     solution: `${SOLUTIONS_DIR}/2026-10-27-moneyball-vercel-deployment-disabled-payment-required.md`,
-    action: "reference-close", // R6 사용자 결제 영역 — 참조 close + TODOS P0 유지
+    action: "track-open", // R6 사용자 결제 영역 — 추적 이슈 열어둠 + TODOS P0 유지 (cycle 1660)
     test: (text) =>
       /DEPLOYMENT_DISABLED/i.test(text) || /Payment required/i.test(text),
   },
@@ -132,8 +140,10 @@ export function triageInbound(items, opts = {}) {
   for (const item of pending) {
     const fp = extractFingerprint(item.body);
     if (fanoutConfirmed && fp && FANOUT_FINGERPRINTS.has(fp) && fanoutPattern) {
-      const { id, solution, action } = fanoutPattern;
-      classified.push({ number: item.number, id, solution, action, basis: "fingerprint-fanout" });
+      // FANOUT_FINGERPRINTS 는 고정 fingerprint 로 3시간마다 재발하는 cron — family 와 무관하게
+      // 닫으면 재생성되므로 track-open (cycle 1683).
+      const { id, solution } = fanoutPattern;
+      classified.push({ number: item.number, id, solution, action: "track-open", basis: "fingerprint-fanout" });
     } else {
       unknown.push({ number: item.number });
     }

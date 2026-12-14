@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1278,
+  "totalInvocations": 1279,
   "skipped": 33,
-  "searched": 1245,
-  "hit": 635,
+  "searched": 1246,
+  "hit": 636,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T01:58:12.960Z",
+  "lastUpdated": "2026-12-14T02:02:44.062Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -352,9 +352,9 @@
     "retros/2026-05-20-cycle-905": 1,
     "harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration": 1,
     "project-ops/ai-code-accountability-platform-regulation-guardrails": 1,
-    "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 7,
+    "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 8,
     "solutions/monitoring/2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase": 5,
-    "solutions/monitoring/_compiled-truth": 3,
+    "solutions/monitoring/_compiled-truth": 4,
     "journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy": 1,
     "journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final": 1,
     "harness-engineering/wiki-journal-append-only-lint-false-positive-status": 1,
@@ -538,6 +538,6 @@
     "엔트리 본문 잘림 코드 블록 미닫힘 truncated": 1,
     "LLM 생성 본문 잘림 truncated maxOutputTokens finishReason": 1
   },
-  "keywordSearched": 57,
-  "totalQueries": 1322
+  "keywordSearched": 58,
+  "totalQueries": 1323
 }

@@ -9,12 +9,12 @@ import {
 } from "../scripts/lib/monitoring-check.mjs";
 
 describe("classifyMonitoringSignature — compiled-truth 분류표 정합", () => {
-  it("402 DEPLOYMENT_DISABLED → reference-close", () => {
+  it("402 DEPLOYMENT_DISABLED → track-open (닫으면 재생성 — cycle 1660 정책)", () => {
     const r = classifyMonitoringSignature(
       "status=402 body=Payment required\n\nDEPLOYMENT_DISABLED",
     );
     expect(r?.id).toBe("vercel-402-deployment-disabled");
-    expect(r?.action).toBe("reference-close");
+    expect(r?.action).toBe("track-open");
   });
 
   it("TypeError: fetch failed → reference-comment (미해결 지속형)", () => {
@@ -160,6 +160,17 @@ describe("stale-prod family (cycle 1625 — 402 해소 후 배포 즉시 실패 
       { live402: true },
     );
     expect(classified.find((c) => c.number === 2)?.id).toBe("vercel-402-deployment-disabled");
+  });
+
+  it("fan-out 반복 cron fingerprint 는 family 무관 track-open, sha fingerprint 는 reference-close (cycle 1683)", () => {
+    const { classified } = triageInbound([
+      { number: 1, body: fpBody("vercel-deploy-d98b53a") },
+      { number: 2, body: fpBody("health-alert-failure") },
+    ]);
+    expect(classified.find((c) => c.number === 1)?.action).toBe("reference-close");
+    expect(classified.find((c) => c.number === 2)?.action).toBe("track-open");
+    const live = triageInbound([{ number: 3, body: fpBody("heartbeat-stale-failure") }], { live402: true });
+    expect(live.classified[0].action).toBe("track-open");
   });
 
   it("sha 아닌 vercel-deploy 접두어는 매칭 X", () => {
