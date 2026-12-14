@@ -52,6 +52,8 @@ DEPLOYMENT_DISABLED
 
 - **cycle 1655 (2026-12-14) — 재발 (2차 차단, 2026-12-11 12:37Z~)**: 12-10 해소 확인 약 하루 뒤 다시 402. moneyball `/`·`/api/health`·`/api/version` 과 **허브 `playbook-virid-xi.vercel.app` 도 402** → 1차와 같이 계정 전체 차단. inbound 6건 close (#6196/#6200/#6201/#6202/#6204 는 402 family, #6195 는 gateway blip). `triageInbound({live402: true})` 6/6 자동 분류, unknown 0. 교훈: "해소"는 한 번의 200 확인으로 확정되지 않는다. 결제·한도형 차단은 원인(결제 수단, 월 한도 주기)이 해결되지 않으면 바로 재발하므로 해소 후 며칠은 재확인 대상으로 둔다. TODOS P0 재등록.
 
+- **cycle 1660 (2026-12-14) — 처리 방식 변경: 닫지 말고 1건 열어두기**: #6196 을 닫은 지 10분 만에 같은 fingerprint 로 #6208 이 새로 생김. 원인은 우리 쪽 처리 방식. `auto-ingest.yml` 의 dedup 은 **열린** 이슈만 찾으므로, 이슈를 닫으면 다음 실패(3시간 주기)가 새 이슈를 만든다. 1·2차 차단 동안 수동 close 한 100건 이상이 거의 다 이렇게 생긴 것. → #6208 을 `blocked-external` 라벨로 열어두고 재발은 코멘트로 흡수. 닫는 조건은 `/api/health` 200 회복.
+
 ## 사전 탐지 방법
 
 - `/api/health` 또는 `/api/version` 응답이 JSON 이 아니라 `Payment required\n\nDEPLOYMENT_DISABLED` plaintext 면 즉시 본 패턴으로 분류 (Supabase/코드 장애와 구분되는 명확한 시그니처)
@@ -59,6 +61,7 @@ DEPLOYMENT_DISABLED
 
 ## 체크리스트
 
+- [ ] 외부 요인으로 장기화되는 동안 fingerprint 별 이슈 1건을 `blocked-external` 라벨로 열어둔다 (닫으면 다음 실패가 새 이슈를 만든다)
 - [ ] 사용자가 Vercel billing 대시보드 확인 후 해소 — hub 는 다음 사이클 `/api/version` 재확인으로 해소 여부만 검증 가능
 - [ ] 해소 확인되면 본 문서에 해소 일시 + 원인(한도초과 vs 결제실패) 추가
 - [x] 3번째 이상 재발 시 (플랫폼 레벨 배포 차단 유형) `_compiled-truth.md` 승격 검토 — ✅ `monitoring/_compiled-truth.md` 패턴 #3 반영 완료 (cycle 1610 작성, cycle 1616 확인)
