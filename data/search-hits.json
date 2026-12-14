@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1270,
+  "totalInvocations": 1271,
   "skipped": 33,
-  "searched": 1237,
-  "hit": 627,
+  "searched": 1238,
+  "hit": 628,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T01:18:09.667Z",
+  "lastUpdated": "2026-12-14T01:24:24.149Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -398,9 +398,10 @@
     "data-engineering/rag-data-preprocessing-embedding-optimization-strategies": 1,
     "solutions/mdx/2026-06-29-comparison-operator-jsx-tag-trap": 1,
     "prompt-engineering/multimodal-prompt-engineering-complex-problem-solving": 1,
-    "harness-engineering/generative-ai-guardrails-secure-deployment-patterns": 1,
+    "harness-engineering/generative-ai-guardrails-secure-deployment-patterns": 2,
     "project-ops/production-db-ai-agent-guardrails": 2,
-    "agents/ai-agent-control-accountability-guardrails": 1
+    "agents/ai-agent-control-accountability-guardrails": 1,
+    "infrastructure/cloud-cost-runaway-guardrails-sentry-alerting": 1
   },
   "noMatchQueries": [
     {
@@ -528,6 +529,6 @@
     "엔트리 본문 잘림 코드 블록 미닫힘 truncated": 1,
     "LLM 생성 본문 잘림 truncated maxOutputTokens finishReason": 1
   },
-  "keywordSearched": 49,
-  "totalQueries": 1314
+  "keywordSearched": 50,
+  "totalQueries": 1315
 }
