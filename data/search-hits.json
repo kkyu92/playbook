@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1269,
+  "totalInvocations": 1270,
   "skipped": 33,
-  "searched": 1236,
-  "hit": 626,
+  "searched": 1237,
+  "hit": 627,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T01:15:27.317Z",
+  "lastUpdated": "2026-12-14T01:18:09.667Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -399,7 +399,8 @@
     "solutions/mdx/2026-06-29-comparison-operator-jsx-tag-trap": 1,
     "prompt-engineering/multimodal-prompt-engineering-complex-problem-solving": 1,
     "harness-engineering/generative-ai-guardrails-secure-deployment-patterns": 1,
-    "project-ops/production-db-ai-agent-guardrails": 2
+    "project-ops/production-db-ai-agent-guardrails": 2,
+    "agents/ai-agent-control-accountability-guardrails": 1
   },
   "noMatchQueries": [
     {
@@ -527,6 +528,6 @@
     "엔트리 본문 잘림 코드 블록 미닫힘 truncated": 1,
     "LLM 생성 본문 잘림 truncated maxOutputTokens finishReason": 1
   },
-  "keywordSearched": 48,
-  "totalQueries": 1313
+  "keywordSearched": 49,
+  "totalQueries": 1314
 }
