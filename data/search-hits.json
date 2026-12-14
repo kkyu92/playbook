@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1297,
+  "totalInvocations": 1298,
   "skipped": 33,
-  "searched": 1264,
-  "hit": 654,
+  "searched": 1265,
+  "hit": 655,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T02:56:07.285Z",
+  "lastUpdated": "2026-12-14T03:01:27.787Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -422,7 +422,8 @@
     "solutions/llm-generation/_compiled-truth": 3,
     "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1,
     "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 1,
-    "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 2
+    "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 2,
+    "agents/multi-agent-task-orchestration-delegation-patterns": 1
   },
   "noMatchQueries": [
     {
@@ -530,6 +531,6 @@
     "diagnosis phase time budget minimal scan fast vs thorough tradeoff": 1,
     "journal weekly report isolated nodes no connections exempt": 1
   },
-  "keywordSearched": 76,
-  "totalQueries": 1341
+  "keywordSearched": 77,
+  "totalQueries": 1342
 }

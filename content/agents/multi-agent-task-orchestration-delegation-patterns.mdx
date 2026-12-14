@@ -11,7 +11,7 @@ tags:
   - AutonomousAgents
   - agents
 confidence: 1
-connections: [agents/llm-multi-agent-system-design-orchestration-patterns, agents/multi-agent-collaboration-coordination-design, agents/multi-agent-task-decomposition-coordination-patterns, agents/agent-collaboration-pattern-design, agents/multi-agent-reliable-collaboration-coordination-patterns, agents/autonomous-ai-agent-task-planning-execution-patterns, agents/multi-agent-task-delegation-coordination-patterns, agents/multi-agent-information-exchange-patterns, agents/multi-agent-task-distribution-collaboration, agents/multi-agent-collaboration-system-design-patterns]
+connections: [agents/llm-multi-agent-system-design-orchestration-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, agents/multi-agent-task-decomposition-coordination-patterns, agents/agent-collaboration-pattern-design, agents/multi-agent-reliable-collaboration-coordination-patterns, agents/autonomous-ai-agent-task-planning-execution-patterns, agents/multi-agent-information-exchange-patterns, agents/multi-agent-task-distribution-collaboration, agents/multi-agent-collaboration-system-design-patterns]
 status: draft
 description: 복잡한 자율 에이전트 시스템의 효율성과 안정성을 극대화하기 위한 태스크 위임 및 조정 핵심 패턴을 탐구합니다.
 type: entry
@@ -67,6 +67,9 @@ source: gap-pull
 
 ### 5. 하이브리드 조정 (Hybrid)
 최상위 태스크 분배는 중앙 오케스트레이터가 맡고, 하위 태스크 안의 세부 조정은 에이전트들이 자율적으로 처리합니다. 중앙 집중식의 추적성과 분산형의 확장성을 함께 얻는 현실적인 절충안입니다.
+
+### 6. 상호 전파 (Gossip/Epidemic)
+에이전트가 주기적으로 이웃 에이전트와 정보를 교환해 시스템 전체로 퍼뜨립니다. 중앙 조율 없이 정보 일관성을 맞추거나 태스크를 확산할 때 씁니다. 장애에 강하고 중앙 병목이 없지만, 전파 지연이 있고 강한 일관성은 보장하지 못해 상태 공유·멤버십 갱신 같은 일부 태스크에만 맞습니다.
 
 ### 코드 예시: 파이썬 기반의 간단한 계층적 위임 및 조정
 아래 코드는 감독 에이전트가 두 개의 작업 에이전트에게 태스크를 위임하고 결과를 조정하는 간단한 시나리오를 보여줍니다. Python의 `asyncio`를 사용하여 동시성을 흉내 냅니다.

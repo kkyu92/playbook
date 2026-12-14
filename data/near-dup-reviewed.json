@@ -60,6 +60,24 @@
       "b": "android-ai/on-device-llm-quantization-gemma-4-qat-application",
       "reason": "앞쪽은 Android 온디바이스 양자화 기법 전반(정수·저비트·희소성, TFLite/NNAPI), 뒤쪽은 Gemma 4 QAT 모델 하나를 배포 파이프라인·Kotlin 로드 코드로 적용하는 사례 (이미 서로 연결됨)",
       "cycle": 1698
+    },
+    {
+      "a": "context-engineering/agentic-supervisor-session-liveness-contract",
+      "b": "infrastructure/zero-touch-develop-cycle-session-management",
+      "reason": "앞쪽은 supervisor 가 세션 생존을 오판하는 실패 모드(ISO 타임스탬프·next_n=0 자기 종료 누락)와 epoch 3요소 계약, 뒤쪽은 1세션 1사이클 회전 인프라 전체 설계 (이미 상호 연결)",
+      "cycle": 1699
+    },
+    {
+      "a": "context-engineering/agentic-stale-entry-survival-vs-deletion-zero-jit-threshold",
+      "b": "context-engineering/agentic-wiki-confidence-lifecycle",
+      "reason": "앞쪽은 stale+JIT 0 hit 엔트리를 유지/아카이브할지 고르는 결정 프레임, 뒤쪽은 confidence 1→4 등급·승격 기준 lifecycle 정의 (이미 상호 연결)",
+      "cycle": 1699
+    },
+    {
+      "a": "harness-engineering/inbound-incident-branch-type-triage-matrix",
+      "b": "harness-engineering/monitoring-alert-triage-sop",
+      "reason": "앞쪽은 워커 CI 실패를 소스 브랜치 타입(main/PR/dependabot/stale)으로 나누는 매트릭스, 뒤쪽은 모니터링 alert 의 실제 incident vs false positive 4단계 판별 SOP (이번에 역방향 연결 추가)",
+      "cycle": 1699
     }
   ]
 }
