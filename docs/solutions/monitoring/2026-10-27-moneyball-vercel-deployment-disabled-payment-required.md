@@ -50,6 +50,8 @@ DEPLOYMENT_DISABLED
 
 - **cycle 1625 (2026-12-10) — 402 해소 확인, 후속 phase 로 이관**: `curl /api/version` → HTTP 200. 단 prod 가 `48effc5`(2026-10-26, 차단 직전 마지막 성공 배포)에 고정되고 12-08 부터 신규 배포가 생성 즉시 failure. 402 family 는 종료, 이후 inbound 는 [2026-12-10-moneyball-vercel-deploy-instant-fail-stale-prod](2026-12-10-moneyball-vercel-deploy-instant-fail-stale-prod.md) 로 분류 (`monitoring-check.mjs` 귀속 분기 추가).
 
+- **cycle 1655 (2026-12-14) — 재발 (2차 차단, 2026-12-11 12:37Z~)**: 12-10 해소 확인 약 하루 뒤 다시 402. moneyball `/`·`/api/health`·`/api/version` 과 **허브 `playbook-virid-xi.vercel.app` 도 402** → 1차와 같이 계정 전체 차단. inbound 6건 close (#6196/#6200/#6201/#6202/#6204 는 402 family, #6195 는 gateway blip). `triageInbound({live402: true})` 6/6 자동 분류, unknown 0. 교훈: "해소"는 한 번의 200 확인으로 확정되지 않는다. 결제·한도형 차단은 원인(결제 수단, 월 한도 주기)이 해결되지 않으면 바로 재발하므로 해소 후 며칠은 재확인 대상으로 둔다. TODOS P0 재등록.
+
 ## 사전 탐지 방법
 
 - `/api/health` 또는 `/api/version` 응답이 JSON 이 아니라 `Payment required\n\nDEPLOYMENT_DISABLED` plaintext 면 즉시 본 패턴으로 분류 (Supabase/코드 장애와 구분되는 명확한 시그니처)

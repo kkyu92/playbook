@@ -1,5 +1,14 @@
 # TODOS
 
+## [P0] Vercel 계정 전체 배포 차단 재발 — 402 DEPLOYMENT_DISABLED (2026-12-11~, cycle 1655 진단)
+
+**상태**: 🔴 OPEN — 사용자 Vercel 결제/한도 확인 필요 (hub 자율 해결 불가, 비용 가드).
+**실측 (cycle 1655, 2026-12-14)**: `moneyballscore.vercel.app` `/`·`/api/health`·`/api/version` 전부 `HTTP 402 Payment required / DEPLOYMENT_DISABLED`. **허브 `playbook-virid-xi.vercel.app/login` 도 402** → 프로젝트 단위가 아니라 계정 전체. 12-10 cycle 1625 에서 해소 확인된 지 약 하루 만에 재발.
+**시작 시점**: moneyball `health-alert` 마지막 성공 2026-12-11 09:37Z → 첫 실패 12:37Z (KST 12-11 21:37). 이후 3시간 주기 전부 실패.
+**영향**: moneyball 4종 alert cron + backfill 반복 실패 → inbound 재누적 (cycle 1655 에서 6건 close: #6196/#6200/#6201/#6202/#6204 + gateway blip #6195). 허브 사이트도 접근 불가.
+**Action (사용자)**: Vercel Account → Billing/Usage 확인 (10-27 1차 차단과 같은 원인인지, 12-10 해소가 일시 조치였는지). 해소 후 hub 는 다음 사이클 `curl /api/version` 200 확인만 하면 됨.
+**관련**: `docs/solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required.md` (재발 기록 추가), `scripts/lib/monitoring-check.mjs` `triageInbound({live402:true})` 6/6 자동 분류.
+
 ## [DONE 2026-12-10] pnpm 12 정식 마이그레이션 (cycle 1612 진단 → cycle 1637 해소)
 
 **해소 (cycle 1637)**: overrides / onlyBuiltDependencies 를 `pnpm-workspace.yaml` 로 이전, package.json "pnpm" field 제거, workflow 12개 pnpm `version: 10` → 12. **lockfile 무변경** (lockfileVersion 9.0 을 pnpm 10.34.9 / 12.26.0 둘 다 `--frozen-lockfile` 로 수용 — scratch 복사본 실측). `verifyDepsBeforeRun: false` 우회 제거 (설정이 보이니 검사 통과).

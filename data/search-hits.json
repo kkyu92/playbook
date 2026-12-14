@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1254,
+  "totalInvocations": 1255,
   "skipped": 33,
-  "searched": 1221,
-  "hit": 613,
+  "searched": 1222,
+  "hit": 614,
   "noMatch": 608,
-  "lastUpdated": "2026-12-10T08:27:31.725Z",
+  "lastUpdated": "2026-12-14T00:27:12.165Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -385,7 +385,9 @@
     "harness-engineering/ci-failure-detection-latency-manual-hub-mode": 1,
     "data-engineering/url-tracking-parameter-cleansing-knowledge-hub": 1,
     "prompt-engineering/agent-human-readable-writing-guidelines": 1,
-    "solutions/llm-generation/2026-12-10-unsourced-identifiers-claims": 1
+    "solutions/llm-generation/2026-12-10-unsourced-identifiers-claims": 1,
+    "journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea": 1,
+    "journal/playbook-journal-090-incident-followup-reminder-3-health-alert-heartbea": 1
   },
   "noMatchQueries": [
     {
@@ -499,6 +501,6 @@
     "diagnosis phase time budget minimal scan fast vs thorough tradeoff": 1,
     "journal weekly report isolated nodes no connections exempt": 1
   },
-  "keywordSearched": 33,
-  "totalQueries": 1298
+  "keywordSearched": 34,
+  "totalQueries": 1299
 }
