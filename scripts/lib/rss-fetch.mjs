@@ -38,7 +38,8 @@ export function parseAtomFeed(xml) {
       entry.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1]
         ?.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/, "$1")
         .trim() || "";
-    const link = entry.match(/<link[^>]*href="([^"]+)"/)?.[1] || "";
+    // 실 피드는 href='...' (작은따옴표). 큰따옴표만 잡으면 링크가 전부 빈 값 (cycle 1659)
+    const link = (entry.match(/<link[^>]*href=(["'])([^"']+)\1/)?.[2] || "").replace(/&amp;/g, "&");
     const published = entry.match(/<published>([\s\S]*?)<\/published>/)?.[1]?.trim() || "";
     const content = entry.match(/<content[^>]*>([\s\S]*?)<\/content>/)?.[1]
       ?.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/, "$1")
