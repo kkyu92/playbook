@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1291,
+  "totalInvocations": 1292,
   "skipped": 33,
-  "searched": 1258,
-  "hit": 648,
+  "searched": 1259,
+  "hit": 649,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T02:40:48.959Z",
+  "lastUpdated": "2026-12-14T02:43:36.430Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -352,7 +352,7 @@
     "retros/2026-05-20-cycle-905": 1,
     "harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration": 1,
     "project-ops/ai-code-accountability-platform-regulation-guardrails": 1,
-    "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 9,
+    "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 10,
     "solutions/monitoring/2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase": 5,
     "solutions/monitoring/_compiled-truth": 5,
     "journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy": 1,
@@ -419,7 +419,8 @@
     "infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary": 3,
     "solutions/ci-github-actions/2026-11-09-unpushed-fix-recurs-on-origin-based-branches": 1,
     "harness-engineering/llm-application-error-exception-handling-patterns": 1,
-    "solutions/llm-generation/_compiled-truth": 2
+    "solutions/llm-generation/_compiled-truth": 2,
+    "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1
   },
   "noMatchQueries": [
     {
@@ -547,6 +548,6 @@
     "엔트리 본문 잘림 코드 블록 미닫힘 truncated": 1,
     "LLM 생성 본문 잘림 truncated maxOutputTokens finishReason": 1
   },
-  "keywordSearched": 70,
-  "totalQueries": 1335
+  "keywordSearched": 71,
+  "totalQueries": 1336
 }
