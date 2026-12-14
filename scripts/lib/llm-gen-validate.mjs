@@ -12,7 +12,7 @@
  *
  * 사용처:
  * - scripts/generate-lesson.mjs (현재)
- * - 향후 auto-cross-update-shadow, auto-PR 등 — 같은 패턴 상속
+ * - 새 LLM 생성 경로가 생기면 같은 패턴 상속 (auto-cross-update-shadow 는 2026-12-14 폐기)
  */
 
 /**

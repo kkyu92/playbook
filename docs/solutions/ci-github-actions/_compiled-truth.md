@@ -27,6 +27,7 @@
 | 11 | incident-auto-close.yml heredoc 종료 토큰 column 0 → YAML 파싱 실패, 0초 "workflow file issue" 20+ 연속 | `python3 -c` 단일 라인 전환. **게이트**: `scripts/__tests__/workflow-yaml-parse.test.mjs` 가 모든 워크플로를 js-yaml 로 파싱 (column-0 회귀 재현 포함) — 수동 커맨드만 있던 #1 계열의 첫 자동 게이트 | #1 계열 4회째 (2026-07-06) |
 | 12 | moneyball `combo-check-data.test.ts` 5000ms timeout — CI 러너 경합 시 단일 테스트만 간헐 초과 | 해당 테스트 timeout 상향 또는 로딩 최적화 (moneyball 워커 영역, R6 외부 레포) | 2회 (hub #4732/#4880, 2026-10-19~20) |
 | 13 | 로컬 전용 fix 가 unpush → origin 기반으로 매일 새로 만드는 브랜치마다 같은 버그 재발 | fix 판정 기준을 `git merge-base --is-ancestor <sha> origin/main` 로. 회전 끝 `batch-push.sh` 자동 push (2026-12-10) + stale auto-ingest PR 경보 | 4회+ (PR #5589~#5693, cycle 1603→1609) — 메타 #4 의 3번째 사례 |
+| 14 | Push 정책 전환(PR 없이 main 직접 커밋) 후 PR 이벤트 전용 워크플로가 0회 실행으로 정지 + 얕은 checkout(`fetch-depth: 5`)이 큰 batch push 의 before SHA 를 못 찾아 `|| true` 로 빈 diff → "변경 없음" success | 태깅을 push 트리거 워크플로에 흡수 + full checkout. **게이트**: `workflow-yaml-parse.test.mjs` "PR 전용 트리거" 테스트 — 자동 트리거가 `pull_request*` 뿐인 워크플로 실패 (첫 실행에서 `auto-cross-update-shadow.yml` 검출 → 폐기) | 3회 (cycle 1692 대시보드 지표 / 1693 auto-workers-tag / 1694 notify-workers, 2026-12-14) |
 
 ### 메타 패턴
 
@@ -39,6 +40,8 @@
 4. **BRANCHED 차단 재발 루프**: CI-critical 수정이 local commit으로만 존재하고 BRANCHED 상태에서 push 지연 시 — origin은 구버전 실행 → 동일 버그 재발 무한루프. solution #5(security patch)와 #6(push race) 모두 동일 구조. **CI-critical workflow 수정 = 즉시 batch push 트리거.** #13 이 같은 구조의 3번째 사례 — 2026-12-10 부터 회전 끝 자동 batch push 로 구조적 완화.
 
 5. **외부 API JSON 신뢰 금지**: GitHub API (`gh issue list --json`) 등 외부 source JSON 은 spec 위반 (제어문자 미escape) 가능. `jq` 직접 파싱 전 sanitization 레이어 필수. Python `json.loads(strict=False)` + regex strip 이 실용적 패턴.
+
+6. **운영 정책 전환이 의존 장치를 조용히 고사시킴**: 정책(Push 정책 2026-05-12)이 바뀌면 그 정책의 산출물(PR 이벤트, 작은 push 단위)을 전제로 한 워크플로·지표가 실패가 아니라 *0회 실행* 또는 *빈 결과 success* 로 멈춘다 — run 이 없으니 경보도 없다. 정책 전환 시 `grep -l pull_request .github/workflows/` + `fetch-depth` + `|| true` 점검. #14 이후 PR 전용 트리거는 vitest 게이트가 자동 차단.
 
 ## 개별 솔루션 목록
 
@@ -55,6 +58,7 @@
 11. [2026-07-06 — incident-auto-close heredoc column-0 regression](2026-07-06-incident-auto-close-heredoc-column0-regression.md) — #1 계열 4회째. workflow YAML 파싱 테스트로 자동 게이트화 (cycle 1680)
 12. [2026-10-21 — moneyball lotto combo-check test timeout](2026-10-21-moneyball-lotto-combo-check-test-timeout.md) — 단일 테스트 간헐 timeout 2회 (moneyball 워커 영역)
 13. [2026-11-09 — unpushed fix recurs on origin-based branches](2026-11-09-unpushed-fix-recurs-on-origin-based-branches.md) — 로컬 fix 미push → 매일 재발 + auto-ingest PR 41건 적체
+14. [2026-12-14 — push policy dependent workflow silent death](2026-12-14-push-policy-dependent-workflow-silent-death.md) — PR 트리거 소멸 + 얕은 checkout, 워커 push 채널 6개월 정지 (cycle 1694). PR 전용 트리거 게이트화 (cycle 1696)
 
 ## 승격 후보 분석
 

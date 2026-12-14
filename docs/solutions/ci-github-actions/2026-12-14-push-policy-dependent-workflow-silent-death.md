@@ -28,4 +28,4 @@
 - `grep -n "fetch-depth" ` + `event.before` 를 같이 쓰는 워크플로 — push 단위가 커지면 depth 부족.
 - `|| true` 로 감싼 git/gh 호출의 빈 결과를 "할 일 없음" 으로 해석하는 곳 — 실패와 무작업을 구분하라.
 - 지표/대시보드가 세는 대상(PR 수 등)이 새 운영에서도 생기는지 (cycle 1692).
-- 같은 사각지대 잔존: `auto-cross-update-shadow.yml` (pull_request 전용, 2026-05-12 이후 0회) — 부활/폐기 판단 carry-over (cycle 1694).
+- ~~같은 사각지대 잔존: `auto-cross-update-shadow.yml`~~ → cycle 1696 폐기 (관찰 전용 실험, 실 성공 2회 후 7개월 0회, 산출물 PR 코멘트 소비자 없음). 같은 사각지대는 이제 `scripts/__tests__/workflow-yaml-parse.test.mjs` "PR 전용 트리거" 테스트가 자동으로 막는다.

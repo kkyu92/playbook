@@ -5,7 +5,7 @@
 - **재발 횟수**: 카테고리 내 7건 (2026-04 4건 + 2026-12 생성기 품질 3건). 승격 임계 재충족 → **공통 lib (`llm-gen-validate.mjs`) 추출 완료** (Issue #41).
 - **현재 최선 해결책**:
   - Layer 0 — 모델/키 구성: `gemini-client.mjs` 단일 모델 (`gemini-2.5-flash`) + 다중 계정 key rotation.
-  - Layer 1 — **`scripts/lib/llm-gen-validate.mjs` `generateWithValidation` 공용 retry 루프** (basePrompt + generate + validators[] + autoFixers[] + maxAttempts). 구체적 에러 주입 재생성. `generate-lesson.mjs` 가 첫 사용처, 향후 `auto-cross-update-shadow`, `auto-PR` 등 상속.
+  - Layer 1 — **`scripts/lib/llm-gen-validate.mjs` `generateWithValidation` 공용 retry 루프** (basePrompt + generate + validators[] + autoFixers[] + maxAttempts). 구체적 에러 주입 재생성. `generate-lesson.mjs` 가 첫 사용처, 이후 새 생성 경로가 상속 (`auto-cross-update-shadow` 는 2026-12-14 폐기).
   - Layer 2 — `scripts/lib/mermaid-fix.mjs` auto-fix (노드 라벨 괄호 + subgraph 공백 → quoted + invalid id + bracket label → normalize). 위 lib 의 autoFixer plugin 중 하나.
   - Layer 3 — `validate-content.mjs` 프리빌드 fail-loud (workflow exit 1)
 - **코드 게이트 승격**: ✅ 완료 — `mdx-validate.mjs` + `mermaid-fix.mjs` + `gemini-client.mjs` + **`llm-gen-validate.mjs` (공용 validation 루프)** 4단 분리.
@@ -36,7 +36,7 @@
 
 - ✅ **`/gemini-smoke-test`** 슬래시 커맨드 — `.claude/commands/gemini-smoke-test.md` 완료
 - ✅ **Cross-key daily health check cron** — `.github/workflows/gemini-key-health.yml` 완료 (Cloudflare worker 이관 — T9, 2026-04-28)
-- ✅ **공통 LLM 파이프라인 validation lib** (`scripts/lib/llm-gen-validate.mjs`) — 완료 (Issue #41, 2026-04-28). `generateWithValidation({ basePrompt, generate, validators, autoFixers, maxAttempts })` 인터페이스. `generate-lesson.mjs` 마이그레이션 완료 (60줄 → 35줄, retry 루프 → plugin 구조). mermaid-fix 는 autoFixer plugin 으로 정리. 향후 `auto-cross-update-shadow.yml`, `auto-PR` 등 같은 인터페이스로 상속.
+- ✅ **공통 LLM 파이프라인 validation lib** (`scripts/lib/llm-gen-validate.mjs`) — 완료 (Issue #41, 2026-04-28). `generateWithValidation({ basePrompt, generate, validators, autoFixers, maxAttempts })` 인터페이스. `generate-lesson.mjs` 마이그레이션 완료 (60줄 → 35줄, retry 루프 → plugin 구조). mermaid-fix 는 autoFixer plugin 으로 정리. 새 생성 경로도 같은 인터페이스로 상속 (`auto-cross-update-shadow.yml` 은 2026-12-14 폐기 — Push 정책 후 7개월 0회 실행).
 
 ## 개별 솔루션 목록
 
@@ -52,5 +52,5 @@
 
 ## 향후 확장 예정
 
-- `auto-cross-update-shadow.yml` (A2 Phase 0~2) 가 연결 제안 생성 시 같은 validation 패턴 적용 필요
+- ~~`auto-cross-update-shadow.yml` (A2 Phase 0~2) 가 연결 제안 생성 시 같은 validation 패턴 적용 필요~~ — 2026-12-14 폐기 (관찰 실험이 Phase 1 로 못 넘어가고 PR 트리거 소멸로 7개월 0회)
 - 새 LLM 파이프라인 (auto-PR, auto-summarize 등) 은 `mdx-validate.mjs` + 유사 retry 패턴 상속 — 공통 lib 승격 (위 3건 누적 임계 도달)

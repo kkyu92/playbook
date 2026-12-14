@@ -87,3 +87,36 @@ describe("workflow guard skip cascade", () => {
     expect(findGuardCascadeGaps(doc)).toEqual([{ job: "a", step: "bad", upstream: "detect", missing: ["guard"] }]);
   });
 });
+
+// 2026-05-12 Push 정책 전환(PR 없이 main 직접 커밋 + 회전 끝 batch push) 이후 PR 이벤트에만 반응하던
+// 워크플로가 0회 실행으로 조용히 멈췄다 — auto-workers-tag(7개월), auto-cross-update-shadow(7개월),
+// 그에 기대던 notify-workers(6개월). run 이 없으니 실패 경보도 없다
+// (docs/solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death.md).
+// workflow_dispatch(수동) 는 자동 실행이 아니므로 제외하고, 자동 트리거가 pull_request* 뿐이면 실패.
+// PR 전용이 정말 의도라면 아래 허용 목록에 이유와 함께 추가.
+const PR_ONLY_ALLOWED = new Set([]);
+
+function autoTriggers(doc) {
+  const on = doc.on ?? doc[true]; // js-yaml 은 YAML 1.1 에서 `on:` 키를 true 로 읽을 수 있음
+  const keys = typeof on === "string" ? [on] : Array.isArray(on) ? on : Object.keys(on || {});
+  return keys.filter((k) => k !== "workflow_dispatch");
+}
+
+function isPrOnly(doc) {
+  const auto = autoTriggers(doc);
+  return auto.length > 0 && auto.every((k) => k.startsWith("pull_request"));
+}
+
+describe("workflow PR 전용 트리거 (Push 정책 사각지대)", () => {
+  it.each(files.filter((f) => !PR_ONLY_ALLOWED.has(f)))("%s 는 PR 이벤트 말고도 자동 트리거가 있음", (f) => {
+    const doc = yaml.load(fs.readFileSync(path.join(WORKFLOWS_DIR, f), "utf-8"));
+    expect(isPrOnly(doc)).toBe(false);
+  });
+
+  it("PR 전용 워크플로를 잡음 (회귀 재현)", () => {
+    expect(isPrOnly({ on: { pull_request: { types: ["closed"] }, workflow_dispatch: {} } })).toBe(true);
+    expect(isPrOnly({ [true]: ["pull_request_target"] })).toBe(true);
+    expect(isPrOnly({ on: { pull_request: {}, push: { branches: ["main"] } } })).toBe(false);
+    expect(isPrOnly({ on: { workflow_dispatch: {} } })).toBe(false);
+  });
+});
