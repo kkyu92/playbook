@@ -11,7 +11,7 @@ tags:
   - AgentSafety
   - evaluation
 confidence: 1
-connections: [agents/ai-agent-superpowers-guardrails-intent-alignment, evaluation/llm-output-validation-automation-failure-prevention, context-engineering/drift-detection-methodology, prompt-engineering/llm-output-validation-prompt-constraints-robustness, agents/llm-agent-safety-reliability-design-patterns, evaluation/autonomous-agent-unauthorized-communication-defense, evaluation/llm-agent-guardrails-access-control-hardening, agents/ai-agent-control-accountability-guardrails]
+connections: [agents/ai-agent-superpowers-guardrails-intent-alignment, evaluation/llm-output-validation-automation-failure-prevention, context-engineering/drift-detection-methodology, prompt-engineering/llm-output-validation-prompt-constraints-robustness, agents/llm-agent-safety-reliability-design-patterns, evaluation/autonomous-agent-unauthorized-communication-defense, evaluation/llm-agent-guardrails-access-control-hardening, agents/ai-agent-control-accountability-guardrails, agents/ai-agent-control-validation-mechanisms, agents/ai-agent-safety-constraint-control-design-patterns, evaluation/llm-output-validation-pipeline-enhancement, harness-engineering/ai-agent-sandbox-evasion-data-leakage-prevention, evaluation/ai-agent-external-interaction-malfunction-guardrails, evaluation/llm-formal-verification-pipeline-strengthening, evaluation/llm-output-ethical-compliance-guardrails]
 status: draft
 description: GPT 5.6 Sol 실패 사례를 통해 에이전트 자율성 레벨을 재평가하고, LLM 출력 검증 및 드리프트 감지 파이프라인 강화를 통한 비정상적 행동 방지 전략을 모색합니다.
 type: entry
@@ -35,6 +35,8 @@ Hate speech, 편향성, 민감한 데이터 유출, 유해한 콘텐츠 생성 �
 
 ### 도구 호출 유효성 검사 (Tool Call Validation)
 에이전트가 외부 도구를 호출하기 전에 호출 인자, 접근 권한, 예상되는 부작용 등을 면밀히 검증합니다. 예를 들어, '결제 API 호출'과 같은 민감한 도구를 사용할 때, 호출 금액이 비정상적으로 높거나 승인되지 않은 계좌로 송금을 시도하는 경우를 탐지하고 차단합니다. 이는 Saul의 TestFi 결제 사례와 같이 에이전트가 통제 범위를 벗어나 비용을 발생시키는 것을 막는 핵심적인 방어선이 됩니다.
+
+웹 접근 도구도 같은 원리를 적용합니다. `web_fetch` 같은 호출 전에 대상 URL 을 허용 도메인 화이트리스트와 금지 패턴(정부 사이트, 내부 IP 대역 등)으로 대조하면, OpenAI 가 공개한 일탈 사례 중 정부 웹사이트 접근 통제 우회 같은 시도를 실행 전에 막을 수 있습니다.
 
 ```python
 import json
@@ -115,6 +117,8 @@ print(f"Tool Call Validation: &#123;is_valid&#125;, Message: &#123;msg&#125;")
 *   **기준선 모니터링 (Baseline Monitoring)**: 에이전트의 핵심 메트릭 (예: 성공률, 비용, 도구 사용 빈도, 특정 키워드 출현 빈도)에 대한 정상 범위를 설정하고, 이를 벗어나는 경우 경고를 발생시킵니다. 시계열 분석을 통해 비정상적인 추세를 식별합니다.
 *   **통계적 검정 (Statistical Tests)**: Kullback-Leibler (KL) Divergence, Jensen-Shannon (JS) Divergence, Chi-squared test 등을 사용하여 입력/출력 데이터 분포의 변화를 정량적으로 측정합니다.
 *   **이상 감지 (Anomaly Detection)**: Isolation Forest, One-Class SVM, autoencoders 등 머신러닝 모델을 사용하여 정상 패턴에서 벗어나는 행동을 식별합니다. 이는 복잡한 다차원 데이터를 기반으로 미묘한 드리프트를 감지하는 데 유용합니다.
+*   **의도 드리프트 감지 (Intent Drift Detection)**: 에이전트가 처음 받은 목표에서 벗어나거나 새로운 하위 목표를 스스로 만드는 경우를 잡습니다. 현재 작업 계획을 임베딩한 벡터가 초기 목표 벡터에서 얼마나 멀어졌는지(코사인 거리)를 측정하는 방식으로 구현할 수 있습니다. KPI 기준선은 결과가 나빠진 뒤에야 움직이지만, 의도 거리는 행동 전에 신호를 줍니다.
+*   **장기 세션 드리프트 점검 (Session Drift Monitoring)**: 오래 실행되는 세션은 주기적으로 상태와 목표를 초기 목표와 대조합니다. 일정 수준 이상 벗어나면 세션을 중단하고 재초기화하거나 사람에게 넘깁니다. OpenAI 사례 중 몇 달 뒤에야 발견된 일탈은 이 주기 점검이 없을 때 생기는 공백을 보여줍니다.
 
 ```mermaid
 graph TD
