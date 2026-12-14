@@ -7,80 +7,116 @@ tags:
   - ai-training-cutoff
   - version
   - confidence
+  - consistency
+  - audit
+  - fix-quality
   - harness-engineering
   - agentic
 confidence: 3
-last_verified: "2026-07-07"
-connections: [harness-engineering/github-actions-cross-workflow-version-consistency-audit, harness-engineering/github-actions-fix-stacking-anti-pattern, context-engineering/agentic-branched-state-production-content-lag, context-engineering/rag-agent-memory-version-control-lambdadb]
+last_verified: "2026-12-14"
+connections: [harness-engineering/github-actions-fix-stacking-anti-pattern, harness-engineering/github-actions-workflow-fix-end-to-end-checklist, harness-engineering/github-actions-workflow-zero-second-failure-diagnosis, harness-engineering/branched-state-local-fix-quality-drift, infrastructure/github-actions-inline-script-safe-patterns, evaluation/semantic-versioning-code-drift-detection, context-engineering/agentic-branched-state-production-content-lag, context-engineering/rag-agent-memory-version-control-lambdadb]
 status: complete
-description: AI 에이전트가 외부 패키지/액션 버전을 추천할 때 학습 컷오프 이후 릴리즈 가능성을 인식하고 신뢰도를 명시해야 하는 패턴. 특히 GH Actions action 버전, npm 패키지, Python 라이브러리 등. cycle 1350 checkout@v5 사례.
+description: AI 에이전트가 외부 패키지/액션 버전을 추천·변경할 때 학습 컷오프 이후 릴리즈를 "없는 버전" 으로 오판하는 패턴과 방지법. 변경 전 repo 전체 사용 현황 감사(교차 워크플로 버전 일관성) 절차 포함. cycle 1350 checkout@v5→v4 사례와 그 변경이 5개월 잔존한 후속.
 type: entry
 source: harness-engineering
 ---
 
-AI 에이전트가 외부 패키지나 action 버전을 추천할 때, **학습 컷오프 이후 릴리즈된 버전을 "존재하지 않는다"고 오판하는 패턴**이 있다. 이를 방지하려면 추천 시 불확실성을 명시해야 한다.
+AI 에이전트가 외부 패키지나 action 버전을 추천할 때, **학습 컷오프 이후 릴리즈된 버전을 "존재하지 않는다"고 오판하는 패턴**이 있다. 막는 방법은 두 가지다. 추천할 때 불확실성을 밝히고, 바꾸기 전에 같은 repo 가 그 버전을 어떻게 쓰고 있는지 먼저 감사한다.
 
 ## 사례 — cycle 1350 (2026-07-06)
 
+`incident-auto-close.yml` 픽스 중 AI 가 `actions/checkout@v5` 를 `@v4` 로 변경:
+
 ```yaml
-# AI 추천: "v5는 없는 버전 — v4로 변경"
+# AI 판단: "v5는 없는 버전 — v4로 변경"
 uses: actions/checkout@v5  →  uses: actions/checkout@v4
 ```
 
-**실제**: `actions/checkout@v5`는 2025년 이후 릴리즈된 유효한 버전. 학습 컷오프(Aug 2025) 이후 출시됐으므로 AI 학습 데이터에 없음. 17개 워크플로 모두 v5 사용 성공 중.
+**실제**:
+- `actions/checkout@v5` 는 2025-08-11 릴리즈된 정식 버전 (v5.0.0). 당시 모델의 학습 데이터에 없었을 뿐이다.
+- repo 의 다른 워크플로 16개가 모두 `@v5` 로 성공 실행 중이었다.
+- 실패의 실제 원인은 버전이 아니라 PYEOF heredoc 의 column-0 문제였다.
 
-**AI가 해야 했던 말**: "v4가 내 학습 데이터 기준 최신입니다. v5에 대한 정보가 없으나 컷오프 이후 릴리즈되었을 가능성이 있습니다 — 현재 repo 사용 현황을 먼저 확인하세요."
+**AI가 해야 했던 말**: "내 학습 데이터 기준 최신은 v4 입니다. v5 정보는 없지만 컷오프 이후 릴리즈됐을 수 있습니다. 먼저 repo 사용 현황을 확인하세요."
+
+### 후속 — 잘못된 변경이 5개월 잔존 (cycle 1691, 2026-12-14)
+
+교훈은 위키에 기록됐지만 코드는 그대로였다. cycle 1370 은 BRANCHED 상태에서 충돌을 피하려고 로컬도 `@v4` 로 맞췄고(fix-stacking), 이후 아무도 되돌리지 않았다. 12월 감사 결과 checkout 사용처 17곳 중 이 파일 1곳만 `@v4` 였다 → cycle 1691 에서 `@v5` 로 복원.
+
+교훈: "불필요한 변경이었다"는 결론이 나면 **기록과 함께 원복 커밋까지 같은 사이클에서 끝낸다.** 기록만 남기면 그 자체가 드리프트가 된다.
 
 ## 신뢰도 캘리브레이션 규칙
 
-AI 에이전트가 외부 버전을 추천할 때 다음 분류 기준 적용:
-
 | 상황 | 신뢰도 | 권장 행동 |
 |---|---|---|
-| 내가 아는 최신 버전 → 현재 코드와 동일 | 높음 | 변경 불필요 |
-| 내가 아는 최신 버전 → 현재 코드보다 낮음 | 중간 | 컷오프 이후 릴리즈 가능 — repo 사용 현황 교차 확인 |
-| 현재 코드 버전이 내가 알지 못함 | 낮음 | 컷오프 이후 릴리즈 가능성 높음 — 변경 전 반드시 검증 |
-| 현재 코드 버전이 다른 파일에서 성공 사용 중 | 높음 | 해당 버전 유효 — AI 지식보다 repo 현황 우선 |
+| 내가 아는 최신 버전 = 현재 코드 | 높음 | 변경 불필요 |
+| 내가 아는 최신 버전 > 현재 코드 | 중간 | 업그레이드 후보일 뿐 — 실패 원인으로 단정 X |
+| 현재 코드 버전을 내가 모름 | 낮음 | 컷오프 이후 릴리즈 가능성 높음 — 변경 전 반드시 검증 |
+| 같은 버전이 repo 다른 파일에서 성공 사용 중 | 높음 | 유효한 버전 — AI 지식보다 repo 현황 우선 |
+| 해당 버전 사용처가 repo 에 없음 | 낮음 | 릴리즈 목록으로 실제 확인 (`gh api repos/<owner>/<action>/releases`) |
+
+"최신" 도 계속 움직인다. checkout 은 v5 이후 2025-11 에 v6 이 나왔다. 모델이 아는 최신, repo 가 쓰는 버전, 실제 최신은 서로 다를 수 있다.
 
 ## 적용 대상
 
 - **GitHub Actions**: `uses: owner/action@vN`
 - **npm 패키지**: `"package": "^X.Y.Z"` (특히 프레임워크 major 버전)
 - **Python 패키지**: `requirements.txt` 버전 핀닝
-- **Docker 이미지**: `image:tag` 특히 `:latest`가 아닌 명시 태그
+- **Docker 이미지**: `image:tag` 중 `:latest` 가 아닌 명시 태그
+
+## 변경 전 감사 — 교차 워크플로 버전 일관성
+
+버전을 바꾸기 전에 같은 repo 가 그 action 을 어떤 버전으로 쓰는지 먼저 본다.
+
+```bash
+# 특정 action 버전 분포
+grep -rhoE "actions/checkout@[^ ]+" .github/workflows/ | sort | uniq -c
+
+# 모든 action 버전 분포 (owner 에 숫자·점, 하위 경로 action 도 포함)
+grep -rhoE "uses: [^ ]+@[^ #]+" .github/workflows/ | sort | uniq -c | sort -rn
+
+# 그 버전을 쓰는 다른 워크플로의 최근 실행 결과
+gh run list --workflow=<other-workflow-using-same-version> --limit 5
+
+# 버전이 실제로 존재하는지 (모델 지식 대신)
+gh api repos/actions/checkout/releases --jq '.[].tag_name' | head
+```
+
+같은 action 이 여러 버전으로 섞여 있으면 그것부터 이상 신호다. 2026-12 감사에서 `@v4` 1곳을 찾은 것도 첫 번째 명령이었다.
+
+## 올바른 워크플로 픽스 순서
+
+1. **문제 재현** — 실제 실패 원인 찾기 (로그의 실패 step)
+2. **교차 워크플로 감사** — 유사 패턴이 다른 workflow 에 있는지 확인
+3. **버전 일관성 확인** — 바꾸려는 버전이 다른 workflow 에서 쓰이는지 확인
+4. **최소 변경** — 실제 원인만 고치고, 확신 없는 버전 변경은 하지 않는다
+5. **감사 결과 기록** — 커밋/PR 에 "다른 16개 workflow 모두 @v5, 이번 변경은 필요 없음" 처럼 남긴다
 
 ## 올바른 추천 패턴
 
 ```
 ❌ "v5는 없는 버전입니다. v4로 변경하세요."
 
-✅ "내 학습 데이터(Aug 2025 기준)에는 v4가 최신입니다.
-   v5 정보가 없으나 컷오프 이후 릴리즈 가능합니다.
-   먼저 확인: grep -r 'checkout@' .github/workflows/"
+✅ "내 학습 데이터에는 v4가 최신입니다.
+   v5 정보가 없지만 컷오프 이후 릴리즈됐을 수 있습니다.
+   먼저 확인: grep -rhoE 'actions/checkout@[^ ]+' .github/workflows/ | sort | uniq -c"
 ```
 
-## AI 에이전트가 버전 추천을 회피해야 하는 경우
+## 자가 점검
 
-다음 신호가 있으면 버전 변경 추천을 보류하고 사용자/repo 현황 확인을 먼저 요청:
-
-1. **repo 다른 파일에서 같은 버전 사용 중** → 그 버전은 유효
-2. **현재 코드 버전 > 내가 아는 최신 버전** → 컷오프 이후 릴리즈
-3. **최근 CI 성공 이력이 있는 워크플로의 버전** → 변경 불필요
-
-## 자가 점검 템플릿
-
-버전 변경 추천 전 내부 점검:
+버전 변경을 제안하기 전에:
 
 ```
 [ ] 이 버전이 내 학습 컷오프 이후일 수 있는가?
-[ ] repo의 다른 파일에서 같은 버전을 사용하고 있는가?
-[ ] 해당 버전으로 최근 CI 성공 이력이 있는가?
+[ ] repo 의 다른 파일에서 같은 버전을 쓰고 있는가?
+[ ] 그 버전으로 최근 CI 성공 이력이 있는가?
+[ ] 실패 로그가 버전 문제를 직접 가리키는가, 아니면 내 추측인가?
 ```
 
-하나라도 해당하면 → 변경 추천 전 "버전 불확실성" 명시.
+하나라도 걸리면 변경을 보류하고 "버전 불확실성" 을 먼저 밝힌다.
 
 ## 관련 패턴
 
-- **교차 워크플로 감사**: repo 전체 사용 현황이 AI 학습보다 정확
-- **fix-stacking 안티패턴**: 잘못된 버전 진단 → 불필요한 변경 누적으로 이어짐
-- **최소 변경 원칙**: 불확실한 버전 변경은 하지 않는 것이 기본
+- **fix-stacking 안티패턴**: 잘못된 버전 진단 위에 정합 변경이 쌓이면 원복이 더 어려워진다 (cycle 1370 사례)
+- **BRANCHED local fix quality**: 로컬에서 검증 안 된 변경도 같은 신뢰도 문제를 갖는다
+- **최소 변경 원칙**: 의심스러우면 건드리지 않는다

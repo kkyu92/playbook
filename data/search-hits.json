@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1289,
+  "totalInvocations": 1290,
   "skipped": 33,
-  "searched": 1256,
-  "hit": 646,
+  "searched": 1257,
+  "hit": 647,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T02:24:20.641Z",
+  "lastUpdated": "2026-12-14T02:27:01.431Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -237,7 +237,7 @@
     "harness-engineering/github-actions-0s-failure-self-report-blind-spot": 5,
     "harness-engineering/branched-state-origin-main-targeted-fix-bypass": 4,
     "context-engineering/agentic-branched-state-production-content-lag": 6,
-    "harness-engineering/github-actions-cross-workflow-version-consistency-audit": 2,
+    "harness-engineering/github-actions-cross-workflow-version-consistency-audit": 3,
     "retros/2026-05-20-cycles-934-935": 6,
     "harness-engineering/agentic-alternation-lock-architectural-audit-mechanism": 3,
     "project-ops/todos-priority-recurring-issue-counter-pattern": 4,
@@ -547,6 +547,6 @@
     "엔트리 본문 잘림 코드 블록 미닫힘 truncated": 1,
     "LLM 생성 본문 잘림 truncated maxOutputTokens finishReason": 1
   },
-  "keywordSearched": 68,
-  "totalQueries": 1333
+  "keywordSearched": 69,
+  "totalQueries": 1334
 }
