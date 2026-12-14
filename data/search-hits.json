@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1299,
+  "totalInvocations": 1300,
   "skipped": 33,
-  "searched": 1266,
-  "hit": 656,
+  "searched": 1267,
+  "hit": 657,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T03:05:04.051Z",
+  "lastUpdated": "2026-12-14T03:13:12.623Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -278,7 +278,7 @@
     "context-engineering/agentic-batch-vs-cascade-session-context-isolation": 4,
     "agents/autonomous-agent-long-run-phase-transition-pattern": 1,
     "evaluation/ml-pipeline-normalization-range-assumption": 1,
-    "agents/agentic-context-compaction-trigger-heuristics": 1,
+    "agents/agentic-context-compaction-trigger-heuristics": 2,
     "context-engineering/e5-multilingual-embedding-query-passage-prefix-requirement": 4,
     "project-ops/open-source-supply-chain-security-llm-tools-hardening": 2,
     "infrastructure/nextjs-instrumentation-location": 3,
@@ -403,7 +403,7 @@
     "agents/ai-agent-control-accountability-guardrails": 1,
     "infrastructure/cloud-cost-runaway-guardrails-sentry-alerting": 1,
     "harness-engineering/llm-cost-optimization-token-streaming-caching-systems": 1,
-    "harness-engineering/rag-system-chunking-embedding-optimization": 1,
+    "harness-engineering/rag-system-chunking-embedding-optimization": 2,
     "context-engineering/claude-code-session-context-persistence-ctx-plugin": 1,
     "context-engineering/on-device-vector-db-jit-semantic-search": 2,
     "data-engineering/llm-data-acquisition-high-quality-datasets": 1,
@@ -424,7 +424,8 @@
     "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 1,
     "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 2,
     "agents/multi-agent-task-orchestration-delegation-patterns": 1,
-    "harness-engineering/distributed-harness-patterns-for-llm-applications": 1
+    "harness-engineering/distributed-harness-patterns-for-llm-applications": 1,
+    "data-engineering/vector-db-embedding-data-optimization-patterns": 1
   },
   "noMatchQueries": [
     {
@@ -532,6 +533,6 @@
     "diagnosis phase time budget minimal scan fast vs thorough tradeoff": 1,
     "journal weekly report isolated nodes no connections exempt": 1
   },
-  "keywordSearched": 78,
-  "totalQueries": 1343
+  "keywordSearched": 79,
+  "totalQueries": 1344
 }
