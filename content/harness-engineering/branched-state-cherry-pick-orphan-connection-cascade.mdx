@@ -1,5 +1,5 @@
 ---
-title: BRANCHED 상태 cherry-pick → orphan connection 연쇄 — 진단 및 즉각 수정 패턴
+title: BRANCHED 상태 cherry-pick — 차단 PR 내용 구출 결정과 orphan connection 연쇄 수정
 category: harness-engineering
 date: "2026-07-04"
 tags:
@@ -10,17 +10,54 @@ tags:
   - connections
   - lint
   - cascade
+  - content-rescue
+  - pr-blocked
 confidence: 3
-connections: [harness-engineering/branched-state-local-lint-false-positive-signal-drift, harness-engineering/blocked-pr-content-rescue-cherry-pick-local-main, infrastructure/vercel-deploy-rate-limit-auto-merge-blocked]
+connections: [harness-engineering/branched-state-local-lint-false-positive-signal-drift, infrastructure/vercel-deploy-rate-limit-auto-merge-blocked, harness-engineering/branched-state-origin-main-targeted-fix-bypass, infrastructure/claude-plan-rate-limit-cron-automation-resilience]
 status: complete
-description: PR을 origin/main 기반으로 생성하고 local main에 cherry-pick할 때 발생하는 connections 불일치 — origin-only entry를 참조하는 연결이 orphan link로 감지되는 cascade와 즉각 수정 절차.
+description: 머지가 막힌 PR 내용을 BRANCHED 상태의 local main 에 cherry-pick 으로 흡수할지 판단하는 기준, 그때 origin-only entry 를 가리키는 connections 가 orphan link 로 번지는 연쇄의 진단·수정 절차, 사후 정리.
 type: entry
 source: harness-engineering
 ---
 
-PR을 origin/main 기반으로 생성하고 BRANCHED 상태의 local main에 cherry-pick하면 connections가 origin-only entry를 참조해 orphan link가 발생한다.
+PR 이 origin/main 기반으로 만들어졌는데 local main 이 origin 과 갈라진(BRANCHED) 상태라면, PR 내용을 local main 에 cherry-pick 하는 순간 connections 가 origin 에만 있는 entry 를 가리켜 orphan link 가 생긴다. 이 문서는 (1) cherry-pick 으로 구출할지 판단하는 기준과 (2) 그 결과 생기는 orphan 연쇄를 고치는 절차를 함께 다룬다.
 
-## 발생 메커니즘
+## 언제 cherry-pick 으로 구출하나
+
+발생 조건 (모두 충족):
+
+1. PR 이 required check 실패로 auto-merge 가 장기 차단됨 (사례: Vercel deploy rate-limit, 2026-06 / 계정 402 DEPLOYMENT_DISABLED, 2026-10·12)
+2. PR 내용(위키 entry, 코드 수정)을 로컬에서 바로 써야 함 — 검색 대상, 다른 entry 의 참조 대상
+3. 세션이 local commit 만 허용됨 (zero-touch push 정책 — push 는 batch 시점에만)
+
+| 상황 | 권장 |
+|------|------|
+| 내용을 지금 검색·참조해야 함 | cherry-pick → local main |
+| 차단이 곧 풀려 자동 머지될 전망 | 기다리기 |
+| 코드 변경 (빌드/테스트 필요) | cherry-pick 후 `vitest` + `validate` 통과 확인 뒤 commit |
+| wiki entry 만 | cherry-pick 안전 — lint 의 orphan 만 확인 |
+
+**현재 운영 기준 (2026-12)**: zero-touch 회전 안에서는 PR 을 만들지 않고 main 에 직접 commit 하므로, 이 구출이 필요한 경우는 사용자 세션이나 외부 bot 이 만든 PR 이 막혔을 때로 줄었다. local main 과 origin 의 분기 자체는 회전 끝 `batch-push.sh` 가 `git rebase origin/main` 으로 정리한다.
+
+## 구출 절차
+
+```bash
+# 1. PR 확인
+gh pr view <PR_NUM> --json title,state,headRefName
+
+# 2. --no-commit 으로 staged 상태에서 먼저 검사
+git fetch origin <headRefName>
+git cherry-pick <head_commit> --no-commit
+git status
+
+# 3. orphan 즉시 확인 (아래 "수정 절차" 로 connections 정리)
+node scripts/lint-content.mjs 2>&1 | grep -A5 "Orphan"
+
+# 4. orphan 0 이면 commit
+git commit -m "content: <slug> (from PR #<PR_NUM>)"
+```
+
+## orphan 연쇄 발생 메커니즘
 
 ```
 1. PR #2138 생성 (origin/main 기반)
@@ -33,12 +70,12 @@ PR을 origin/main 기반으로 생성하고 BRANCHED 상태의 local main에 che
 
 3. node scripts/lint-content.mjs
    → "Orphan Links: 3건" 감지
-   → harness-engineering/agentic-push-defer... (없음)
 ```
 
 ## 실제 사례 (cycle 1312-1313)
 
-PR #2138 cherry-pick 후:
+PR #2138 (`branched-state-local-lint-false-positive-signal-drift` entry) 이 Vercel rate-limit 으로 5일 넘게 차단 → cycle 1312 에서 cherry-pick 구출. 직후 lint:
+
 ```
 ⚠ Orphan Links:        3건
   harness-engineering/branched-state-local-lint-false-positive-signal-drift
@@ -70,6 +107,8 @@ node scripts/generate-content-manifest.mjs
 node scripts/lint-content.mjs 2>&1 | head -10
 ```
 
+origin 에만 있는 entry 는 나중에 rebase 로 local 에 들어온다. 그 시점에 원래 connection 을 되살리고 싶다면 교체 내역을 commit 본문에 남겨 둔다.
+
 ## 대체 connection 선택 기준
 
 | 우선순위 | 기준 | 예시 |
@@ -79,18 +118,12 @@ node scripts/lint-content.mjs 2>&1 | head -10
 | 3 | 상위 개념 entry | `zero-touch-develop-cycle-session-management` |
 | 피할 것 | 무관한 entry | - |
 
-## 예방 전략
+## 구출 이후 원본 PR 정리
 
-cherry-pick 시 즉시 lint 실행을 workflow에 포함:
-
-```bash
-git cherry-pick <commit> --no-commit
-git status  # 변경 확인
-node scripts/lint-content.mjs 2>&1 | grep "Orphan"  # 즉시 확인
-# orphan 없으면 commit, 있으면 connections 먼저 수정 후 commit
-```
+- **차단이 풀려 PR 이 머지되면**: squash commit 은 cherry-pick commit 과 patch 가 달라 rebase 가 자동으로 건너뛰지 못할 수 있다 → 같은 파일 충돌 가능. 구출이 끝났으면 원본 PR 은 "local main 에 흡수됨" 코멘트와 함께 close 하는 편이 안전하다.
+- **PR 을 열어 둔다면**: batch push 뒤 origin 에 같은 내용이 생기므로 PR diff 가 비거나 충돌한다 → 그때 close.
 
 ## 연관 패턴
 
-- cherry-pick 결정: [[harness-engineering/blocked-pr-content-rescue-cherry-pick-local-main]]
 - BRANCHED lint false-positive: [[harness-engineering/branched-state-local-lint-false-positive-signal-drift]]
+- 차단 원인: [[infrastructure/vercel-deploy-rate-limit-auto-merge-blocked]]

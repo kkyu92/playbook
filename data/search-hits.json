@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1279,
+  "totalInvocations": 1280,
   "skipped": 33,
-  "searched": 1246,
-  "hit": 636,
+  "searched": 1247,
+  "hit": 637,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T02:02:44.062Z",
+  "lastUpdated": "2026-12-14T02:04:38.297Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -367,7 +367,7 @@
     "infrastructure/deployed-site-vulnerability-scan-automation": 1,
     "infrastructure/llm-supply-chain-security-dependency-hardening": 1,
     "agents/autonomous-agent-error-recovery-resilient-design": 1,
-    "harness-engineering/blocked-pr-content-rescue-cherry-pick-local-main": 1,
+    "harness-engineering/blocked-pr-content-rescue-cherry-pick-local-main": 2,
     "prompt-engineering/best-of-k-sampling-llm-output-validation-pipeline": 1,
     "infrastructure/nextjs-turbopack-dev-production-build-migration": 1,
     "reports/week-2026-29": 1,
@@ -410,7 +410,8 @@
     "agents/multi-agent-interaction-patterns-design-methodologies": 1,
     "agents/multi-agent-system-interaction-collaboration-patterns": 1,
     "android-ai/on-device-llm-quantization-android-benchmarking": 1,
-    "harness-engineering/lightweight-llm-on-device-app-development-strategies": 1
+    "harness-engineering/lightweight-llm-on-device-app-development-strategies": 1,
+    "harness-engineering/branched-state-cherry-pick-orphan-connection-cascade": 1
   },
   "noMatchQueries": [
     {
@@ -538,6 +539,6 @@
     "엔트리 본문 잘림 코드 블록 미닫힘 truncated": 1,
     "LLM 생성 본문 잘림 truncated maxOutputTokens finishReason": 1
   },
-  "keywordSearched": 58,
-  "totalQueries": 1323
+  "keywordSearched": 59,
+  "totalQueries": 1324
 }
