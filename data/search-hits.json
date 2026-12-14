@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1303,
+  "totalInvocations": 1304,
   "skipped": 33,
-  "searched": 1270,
-  "hit": 659,
+  "searched": 1271,
+  "hit": 660,
   "noMatch": 611,
-  "lastUpdated": "2026-12-14T23:32:26.171Z",
+  "lastUpdated": "2026-12-14T23:39:50.161Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -19,7 +19,7 @@
     "evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth": 1,
     "project-ops/generative-ai-mlops-pipeline-design-patterns": 1,
     "agents/gpt-5-5-agent-model-evaluation-integration-strategies": 1,
-    "solutions/llm-generation/2026-04-20-post-gen-validation-loop": 2,
+    "solutions/llm-generation/2026-04-20-post-gen-validation-loop": 3,
     "solutions/README.md/README": 6,
     "solutions/mdx/2026-04-20-llm-curly-brace-jsx-trap": 7,
     "solutions/llm-generation/2026-04-26-mermaid-subgraph-invalid-id-bracket-label": 3,
@@ -422,7 +422,7 @@
     "solutions/llm-generation/_compiled-truth": 3,
     "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1,
     "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 2,
-    "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 2,
+    "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 3,
     "agents/multi-agent-task-orchestration-delegation-patterns": 1,
     "harness-engineering/distributed-harness-patterns-for-llm-applications": 1,
     "data-engineering/vector-db-embedding-data-optimization-patterns": 1
@@ -540,6 +540,6 @@
     "journal weekly report isolated nodes no connections exempt": 1,
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1
   },
-  "keywordSearched": 82,
-  "totalQueries": 1347
+  "keywordSearched": 83,
+  "totalQueries": 1348
 }
