@@ -24,7 +24,8 @@ import { fetchGeekNews, parseAtomFeed } from "./lib/rss-fetch.mjs";
 import { generateStructured, wrapExternalContent } from "./lib/gemini-client.mjs";
 import { generateCustomEntry, appendGithubOutput } from "./generate-lesson.mjs";
 import { CATEGORIES } from "./lib/categories.mjs";
-import { normalizeOpenIssues, resolveDuplicate, formatBacklogForPrompt } from "./lib/scout-dedup.mjs";
+import { normalizeOpenIssues, formatBacklogForPrompt } from "./lib/scout-dedup.mjs";
+import { planScoutActions, generateSummary } from "./lib/scout-plan.mjs";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -168,16 +169,6 @@ ${formatBacklogForPrompt(openIssues)}
   });
 }
 
-// ─── Article lookup ───────────────────────────────────────────
-
-function resolveArticle(articles, index, label) {
-  const article = articles[index - 1];
-  if (!article) {
-    console.warn(`   ⚠️ ${label} skip — article_index ${index} 가 articles 배열 (length ${articles.length}) 범위 밖. Gemini 환각 가능성`);
-  }
-  return article;
-}
-
 // ─── 워커 후보 Issue (playbook 허브에 백로그로 축적, 워커 리포 직접 오염 방지) ─────────
 //
 // 2026-07-10 pivot: 이전에는 워커 리포 (blog-autopilot, moneyballscore) 로 직접 dispatch 했으나,
@@ -318,30 +309,6 @@ ${match.action_plan}
   }
 }
 
-// ─── Summary ──────────────────────────────────────────────────
-
-function generateSummary(playbookEntriesCreated, workerMatches) {
-  let out = "## 🔭 긱뉴스 데일리 스카우트\n\n";
-  if (playbookEntriesCreated.length === 0 && workerMatches.length === 0) {
-    out += "오늘은 프로젝트에 반영할 만한 기사가 없습니다.";
-    return out;
-  }
-  if (playbookEntriesCreated.length > 0) {
-    out += `### playbook entries 생성 (${playbookEntriesCreated.length})\n\n`;
-    for (const e of playbookEntriesCreated) {
-      out += `- \`${e.slug}\` ← ${e.topic}\n`;
-    }
-    out += "\n";
-  }
-  if (workerMatches.length > 0) {
-    out += `### 워커 dispatch (${workerMatches.length})\n\n`;
-    for (const m of workerMatches) {
-      out += `- ${m.project_id}: ${m.action_title} (${m.relevance})\n`;
-    }
-  }
-  return out;
-}
-
 // ─── Main ─────────────────────────────────────────────────────
 
 async function main() {
@@ -365,20 +332,17 @@ async function main() {
   const matches = await scoutArticles(articles, openIssues);
   console.log(`   📊 ${matches.length}개 매칭\n`);
 
-  // 분기:
-  // - playbook high 관련도 상위 2개 → entry 자동 생성
-  // - 워커 (playbook 외 전체: moneyballscore / blog-autopilot 등) → Issue dispatch
-  // - playbook medium → drop (쿼터 절약, CEO plan "high 2개" 엄격)
-  const playbookHigh = matches
-    .filter((m) => m.project_id === "playbook" && m.relevance === "high")
-    .slice(0, 2);
-  const workerMatches = matches.filter((m) => m.project_id !== "playbook");
+  // 분기 (lib/scout-plan.mjs — 순수 로직):
+  // - playbook high 중 article_index 유효한 상위 2개 → entry 자동 생성 (medium drop)
+  // - 워커 → open 백로그 중복이면 재등장 코멘트 / 같은 실행 내 중복이면 skip / 아니면 신규 Issue
+  const plan = planScoutActions(matches, articles, openIssues);
+  for (const { match, reason } of plan.skipped) {
+    console.warn(`   ⚠️ skip ${match.project_id} "${match.action_title}" — ${reason}. Gemini 환각 가능성`);
+  }
 
-  console.log(`3️⃣ playbook entry 생성: ${playbookHigh.length}개`);
+  console.log(`3️⃣ playbook entry 생성: ${plan.playbook.length}개`);
   const entriesCreated = [];
-  for (const m of playbookHigh) {
-    const article = resolveArticle(articles, m.article_index, "playbook entry");
-    if (!article) continue;
+  for (const { match: m, article } of plan.playbook) {
     console.log(`\n   🎓 ${m.action_title}`);
     if (dryRun) {
       console.log("   [DRY] skip entry 생성");
@@ -408,22 +372,21 @@ ${m.action_plan}`;
     }
   }
 
-  console.log(`\n4️⃣ 워커 Issue dispatch: ${workerMatches.length}개 매칭`);
+  console.log(`\n4️⃣ 워커 Issue dispatch: ${plan.workers.length}개 매칭`);
   let workerDispatched = 0;
   let workerReappeared = 0;
-  for (const m of workerMatches) {
-    const article = resolveArticle(articles, m.article_index, "worker dispatch");
-    if (!article) continue;
-    const dup = resolveDuplicate(m, openIssues);
-    if (dup) {
+  for (const { match: m, article, action, dup } of plan.workers) {
+    if (action === "reappear") {
       commentReappearance(dup, m, article);
       workerReappeared++;
-      continue;
+    } else if (action === "in-run-dup") {
+      console.log(`   ⏭️ 같은 실행 내 중복 skip: ${m.action_title} ≈ ${dup.action_title}`);
+    } else {
+      createDispatchIssue(m, article);
+      workerDispatched++;
     }
-    createDispatchIssue(m, article);
-    workerDispatched++;
   }
-  console.log(`   📤 신규 issue: ${workerDispatched} / 재등장 코멘트: ${workerReappeared} / 매칭 ${workerMatches.length}`);
+  console.log(`   📤 신규 issue: ${workerDispatched} / 재등장 코멘트: ${workerReappeared} / 매칭 ${plan.workers.length}`);
 
   // GitHub Actions outputs / summary
   const outputs = {
@@ -438,7 +401,7 @@ ${m.action_plan}`;
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,
-      generateSummary(entriesCreated, workerMatches),
+      generateSummary(entriesCreated, plan),
     );
   }
 
