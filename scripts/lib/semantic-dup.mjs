@@ -1,0 +1,127 @@
+/**
+ * 위키 entry 의미 중복 후보 — 본문 TF-IDF 코사인 + 상호 최근접 (mutual nearest neighbor).
+ *
+ * 배경 (cycle 1675): lint Near-Duplicate 는 slug 토큰 Jaccard ≥ 0.8 + 같은 카테고리만 본다.
+ * cycle 1662~1673 curate 가 손으로 찾아 통합한 의미 중복 8쌍은 전부 이 검사에 안 걸렸고
+ * (slug 단어가 다름), 그중 3쌍은 카테고리도 달랐다. 매 curate 가 같은 탐색을 반복하던 비용을
+ * lint 의 검토 대기열로 옮긴다.
+ *
+ * 판정: 제목×3 · description×2 · tags×2 · 소제목×2 · 본문×1 (코드 펜스 제외) 의 토큰
+ * (영문 3자+ 단어, 한글 음절 bigram) 로 TF-IDF 벡터 → 카테고리 무관 상호 최근접 쌍만 남김.
+ * 실측 (2026-12-14, 활성 883건): 통합된 8쌍 전부 상호 최근접 (8/8), 점수 0.28~0.41.
+ * 단순 "점수 상위 K" 컷은 같은 8쌍이 전체 쌍 순위 19~599위로 흩어져 못 잡음 → 상호 최근접 필터가 핵심.
+ * 상호 최근접 ≥ 0.28 은 109쌍 — 오탐이 섞인 검토 대기열이라 점수순 상위만 출력한다.
+ * MIN_SCORE 0.28 = 실측 8쌍 최저값 (표본 8개 — 새 통합 사례가 더 낮으면 내릴 것).
+ */
+
+export const SEMANTIC_MIN_SCORE = 0.28;
+
+// 거의 모든 entry 에 나오는 범용어 — idf 로도 깎이지만 제목 가중치 3 이 부풀리는 것을 막는다
+const STOP_WORDS = new Set([
+  "the", "and", "for", "with", "from", "that", "this", "into", "are", "was", "use", "using",
+  "llm", "agent", "agents", "pattern", "patterns", "design", "system", "systems", "strategy",
+]);
+
+const FIELD_WEIGHTS = { title: 3, description: 2, tags: 2, headings: 2, body: 1 };
+
+/** 영문 3자+ 단어 (범용어 제외) + 한글 음절 bigram. 코드 펜스는 버린다 (예시 코드가 유사도를 지배). */
+export function tokenize(text) {
+  const out = [];
+  const s = String(text ?? "").toLowerCase().replace(/```[\s\S]*?```/g, " ");
+  for (const w of s.match(/[a-z][a-z0-9]{2,}/g) || []) if (!STOP_WORDS.has(w)) out.push(w);
+  for (const h of s.match(/[가-힣]{2,}/g) || []) {
+    for (let i = 0; i < h.length - 1; i++) out.push(h.slice(i, i + 2));
+  }
+  return out;
+}
+
+/** entry → 가중 term frequency Map */
+export function termFrequencies(entry) {
+  const fm = entry.frontmatter ?? {};
+  const body = String(entry.body ?? "");
+  const fields = {
+    title: fm.title,
+    description: fm.description,
+    tags: Array.isArray(fm.tags) ? fm.tags.join(" ") : "",
+    headings: (body.match(/^#{2,3} .+$/gm) || []).join(" "),
+    body,
+  };
+  const tf = new Map();
+  for (const [field, w] of Object.entries(FIELD_WEIGHTS)) {
+    for (const t of tokenize(fields[field])) tf.set(t, (tf.get(t) || 0) + w);
+  }
+  return tf;
+}
+
+/** 로그 TF × IDF, L2 정규화 sparse 벡터 배열 */
+export function buildVectors(entries) {
+  const tfs = entries.map(termFrequencies);
+  const df = new Map();
+  for (const tf of tfs) for (const t of tf.keys()) df.set(t, (df.get(t) || 0) + 1);
+  const n = entries.length;
+  return tfs.map((tf) => {
+    const v = new Map();
+    let norm = 0;
+    for (const [t, c] of tf) {
+      const x = (1 + Math.log(c)) * Math.log(n / df.get(t));
+      if (x <= 0) continue; // 모든 문서에 있는 토큰 (idf 0)
+      v.set(t, x);
+      norm += x * x;
+    }
+    norm = Math.sqrt(norm) || 1;
+    for (const [t, x] of v) v.set(t, x / norm);
+    return v;
+  });
+}
+
+export function cosine(a, b) {
+  if (a.size > b.size) [a, b] = [b, a];
+  let s = 0;
+  for (const [t, x] of a) {
+    const y = b.get(t);
+    if (y) s += x * y;
+  }
+  return s;
+}
+
+/**
+ * 상호 최근접 쌍 (카테고리 무관) 중 score ≥ minScore.
+ * @param {{slug: string, frontmatter: object, body: string}[]} entries — 호출측에서 archived/journal 제외
+ * @returns {{a: string, b: string, score: number}[]} score 내림차순
+ */
+export function findSemanticDuplicatePairs(entries, minScore = SEMANTIC_MIN_SCORE) {
+  if (entries.length < 2) return [];
+  // 역색인 누적 — 전 쌍 Map 조회 (활성 883건 6초+) 대신 term 별 posting 을 Float64Array 에 더한다.
+  const vecs = buildVectors(entries);
+  const postings = new Map(); // term → [docIndex[], weight[]]
+  vecs.forEach((v, i) => {
+    for (const [t, x] of v) {
+      let p = postings.get(t);
+      if (!p) postings.set(t, (p = [[], []]));
+      p[0].push(i);
+      p[1].push(x);
+    }
+  });
+  const nn = vecs.map(() => ({ j: -1, score: -1 }));
+  const acc = new Float64Array(vecs.length);
+  for (let i = 0; i < vecs.length; i++) {
+    acc.fill(0);
+    for (const [t, x] of vecs[i]) {
+      const [docs, ws] = postings.get(t);
+      for (let k = 0; k < docs.length; k++) acc[docs[k]] += x * ws[k];
+    }
+    acc[i] = -1; // 자기 자신 제외
+    let best = -1;
+    let bestScore = -1;
+    for (let j = 0; j < acc.length; j++) if (acc[j] > bestScore) { bestScore = acc[j]; best = j; }
+    nn[i] = { j: best, score: bestScore };
+  }
+  const pairs = [];
+  for (let i = 0; i < nn.length; i++) {
+    const { j, score } = nn[i];
+    if (j > i && nn[j].j === i && score >= minScore) {
+      pairs.push({ a: entries[i].slug, b: entries[j].slug, score });
+    }
+  }
+  return pairs.sort((x, y) => y.score - x.score || x.a.localeCompare(y.a));
+}

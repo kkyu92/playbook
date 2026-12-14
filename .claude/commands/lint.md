@@ -29,7 +29,7 @@
 
 스크립트 결과 받은 후 Claude 가 다음 항목 추가 분석:
 
-1. **중복 감지**: 제목 / description / 본문 키워드 유사도 80%+ 인 entry 쌍 — 병합 후보 제안
+1. **중복 감지**: 후보 탐색은 스크립트가 한다 — `Near-Duplicate` (slug Jaccard, 같은 카테고리) + `Semantic Dup` (본문 TF-IDF 상호 최근접, 카테고리 무관, 점수순 상위 15). Claude 는 상위 쌍 본문만 비교해 판정: 같은 주제면 내용 이식 후 한쪽 archived + `--fix-archived-links`, 다른 주제면 `data/near-dup-reviewed.json` `distinct` 에 reason·cycle 과 함께 추가 (다음 lint 부터 안 뜸). 대기열을 처음부터 손으로 뒤지지 말 것 (cycle 1675)
 2. **Pattern → Wiki 승격 결정**: Step 1 의 pattern candidate 가 진짜 wiki entry 가치 있는가? journal 4회 등장이 우연일 수도 있음 — 의미 검토 후 승격 권장 / 보류
 3. **Isolated 노드 연결 제안**: 고립된 entry 의 본문 읽고 기존 entry 와 의미 매핑 후 connections 추가 제안
 4. **Stale entry 처리 권장**: 보강 / 아카이브 / status 변경 중 어느 게 적절한가

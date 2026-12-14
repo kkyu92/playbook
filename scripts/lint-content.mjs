@@ -5,6 +5,7 @@ import { findMdxFiles } from "./lib/fs-helpers.mjs";
 import { checkConnectionPrefix } from "./lib/develop-cycle-hub-check.mjs";
 import { detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { findNearDuplicatePairs, excludeReviewedPairs, NEAR_DUP_THRESHOLD } from "./lib/entry-dedup.mjs";
+import { findSemanticDuplicatePairs, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
 import { daysSince, findStale, findUnused, findGraveCandidates } from "./lib/wiki-grave.mjs";
 import { isArchived } from "./lib/entry-status.mjs";
 import { findArchivedLinks, planArchivedLinkRewire, replaceConnectionsLine } from "./lib/archived-links.mjs";
@@ -17,6 +18,7 @@ const WORKERS_CONFIG = path.join(process.cwd(), "workers.config.json");
 const HITS_FILE = path.join(process.cwd(), "data", "search-hits.json");
 const NEAR_DUP_REVIEWED_FILE = path.join(process.cwd(), "data", "near-dup-reviewed.json");
 const STALE_DAYS = 30;
+const SEMANTIC_SHOW_TOP = 15; // 오탐 섞인 검토 대기열 — 점수순 상위만 출력 (curate 1회분 + 여유)
 const PATTERN_MIN_COUNT = 3;
 const UNUSED_WARN_DAYS = 30;   // hit=0 + 이 일수 경과 → 미사용 경고
 const UNUSED_WARN_MIN_TOTAL = 10;  // totalQueries 가 이 이상일 때만 의미 있는 신호
@@ -240,10 +242,21 @@ function checkNearDuplicates(entries) {
     .filter((e) => !e.slug.startsWith("journal/") && !e.slug.startsWith("reports/") && !isArchived(e))
     .map((e) => e.slug);
   // 본문 비교로 "다른 하위 주제" 판정된 쌍은 제외 (data/near-dup-reviewed.json, cycle 1639)
-  const reviewed = fs.existsSync(NEAR_DUP_REVIEWED_FILE)
+  return excludeReviewedPairs(findNearDuplicatePairs(slugs), loadReviewedPairs());
+}
+
+function loadReviewedPairs() {
+  return fs.existsSync(NEAR_DUP_REVIEWED_FILE)
     ? JSON.parse(fs.readFileSync(NEAR_DUP_REVIEWED_FILE, "utf-8")).distinct ?? []
     : [];
-  return excludeReviewedPairs(findNearDuplicatePairs(slugs), reviewed);
+}
+
+function checkSemanticDuplicates(entries, nearDups) {
+  // 본문 TF-IDF 상호 최근접 — slug 가 달라 Near-Duplicate 에 안 걸리는 의미 중복 (카테고리 무관, cycle 1675).
+  // 오탐 섞인 검토 대기열: 본문 비교 후 다른 주제면 data/near-dup-reviewed.json distinct 에 추가.
+  // Near-Duplicate 와 같은 쌍은 한 번만 보이도록 뺀다. 경고만 (strict 미포함).
+  const active = entries.filter((e) => !e.slug.startsWith("journal/") && !e.slug.startsWith("reports/") && !isArchived(e));
+  return excludeReviewedPairs(excludeReviewedPairs(findSemanticDuplicatePairs(active), loadReviewedPairs()), nearDups);
 }
 
 function loadHits() {
@@ -306,6 +319,7 @@ function main() {
   const unused = checkUnusedEntries(entries, hits);
   const grave = findGraveCandidates(entries, hits, { staleDays: STALE_DAYS, unusedDays: UNUSED_WARN_DAYS });
   const nearDups = checkNearDuplicates(entries);
+  const semanticDups = checkSemanticDuplicates(entries, nearDups);
   const patterns = checkPatterns(entries);
   const date = new Date().toISOString().slice(0, 10);
 
@@ -324,6 +338,7 @@ function main() {
   console.log(`${sym(invalidStatus.length)} Invalid Status:      ${invalidStatus.length}건 (schema enum 밖, journal 제외)`);
   console.log(`${sym(malformedBody.length)} Malformed Body:      ${malformedBody.length}건 (줄바꿈 소실 / 중첩 헤딩 / 열린 펜스, journal·archived 제외)`);
   console.log(`${sym(nearDups.length)} Near-Duplicate:      ${nearDups.length}쌍 (slug 의미 토큰 Jaccard ≥ ${NEAR_DUP_THRESHOLD}, 같은 카테고리)`);
+  console.log(`${sym(semanticDups.length)} Semantic Dup:        ${semanticDups.length}쌍 (본문 TF-IDF 상호 최근접 ≥ ${SEMANTIC_MIN_SCORE}, 카테고리 무관 — 오탐 포함 검토 대기열)`);
   console.log(`${sym(unused.length)} JIT Unused:          ${unused.length}건 (hit=0, ${UNUSED_WARN_DAYS}일+) — search-hits.json 기반`);
   console.log(`${sym(grave.length)} Grave Candidates:    ${grave.length}건 (Stale ∧ JIT Unused ∧ inbound 0 — 바로 archive 가능한 curate 대상)`);
   const newPatterns = patterns.filter((p) => !p.promoted);
@@ -335,6 +350,12 @@ function main() {
   printSection("Isolated (connections 없음)", isolated, (s) => s);
   printSection("Archived Links (활성 entry 가 archived entry 를 가리킴)", archivedLinks, (l) => `${l.from} → ${l.to}`, "💡 pnpm run lint:wiki --fix-archived-links — 통합 대상으로 교체, 없으면 제거");
   printSection("Grave Candidates (curate 우선 대상 — archive 해도 그래프 안 깨짐)", grave, (g) => `${g.slug} — confidence ${g.confidence}, ${g.days}일 전, hit 0, inbound 0`, "💡 본문 훑고 가치 없으면 status: archived. 살릴 가치 있으면 connections 추가 또는 confidence 상향");
+  printSection(
+    `Semantic Dup (점수순 상위 ${Math.min(SEMANTIC_SHOW_TOP, semanticDups.length)} / ${semanticDups.length})`,
+    semanticDups.slice(0, SEMANTIC_SHOW_TOP),
+    (d) => `${d.a} ≈ ${d.b} (${d.score.toFixed(2)})`,
+    "💡 본문 비교 → 같은 주제면 한쪽 통합 후 archived, 다른 주제면 data/near-dup-reviewed.json distinct 에 추가 (다시 안 뜸)",
+  );
   printSection("Stale (보강 또는 아카이브)", stale, (s) => `${s.slug} — confidence ${s.confidence}, ${s.days}일 전`);
   printSection("Long In-Progress (status 변경 또는 보강)", inProgress, (s) => `${s.slug} — ${s.days}일 전 작성, 여전히 in-progress`);
   printSection("Invalid Status (schema enum 밖)", invalidStatus, (s) => `${s.slug} — status: ${s.status} (허용: ${[...statusEnum].join("/")})`);
