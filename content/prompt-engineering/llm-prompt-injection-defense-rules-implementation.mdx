@@ -11,7 +11,7 @@ tags:
   - Defense
   - prompt-engineering
 confidence: 1
-connections: [agents/ai-agent-superpowers-guardrails-intent-alignment, evaluation/llm-output-system-boundary-sanitization-pipeline, evaluation/llm-prompt-validator-symmetry-drift, infrastructure/claude-interaction-security-guidelines-endpoint-protection, context-engineering/llm-agent-context-sensitive-data-leakage-prevention, prompt-engineering/llm-output-xpia-defense-pipeline-strengthening, agents/automated-threat-detection-ai-agent-commands, project-ops/ai-agent-secret-exposure-prevention-key-amnesia, harness-engineering/llm-production-safety-security-harness-patterns, prompt-engineering/llm-prompt-injection-defense-enhancement]
+connections: [agents/ai-agent-superpowers-guardrails-intent-alignment, evaluation/llm-output-system-boundary-sanitization-pipeline, evaluation/llm-prompt-validator-symmetry-drift, infrastructure/claude-interaction-security-guidelines-endpoint-protection, context-engineering/llm-agent-context-sensitive-data-leakage-prevention, prompt-engineering/llm-output-xpia-defense-pipeline-strengthening, agents/automated-threat-detection-ai-agent-commands, project-ops/ai-agent-secret-exposure-prevention-key-amnesia, harness-engineering/llm-production-safety-security-harness-patterns]
 status: draft
 description: LLM 기반 시스템의 프롬프트 인젝션 공격을 방어하기 위한 다층적인 전략과 실전 규칙을 제시합니다.
 type: entry
@@ -131,6 +131,10 @@ LLM 프롬프트 인젝션 방어 규칙 적용 시 다음 트레이드오프를
     *   **좋은 경우**: 입력/출력 전처리에서 실시간 정교한 검증을 수행하여 공격을 LLM 코어 도달 전 차단할 때.
     *   **나쁜 경우**: 모든 요청에 대한 복잡한 보안 검사는 응답 시간 지연 및 자원 소모를 야기하여 고처리량 서비스에는 부적합할 수 있습니다.
 
+4.  **정적 규칙 vs. 동적 LLM 기반 방어**:
+    *   **좋은 경우 (정적)**: 초기 단계에서 정규식·키워드 필터로 빠르게 방어 체계를 세울 때. 구현이 단순하고 동작이 예측 가능합니다.
+    *   **나쁜 경우 (정적)**: PuzzleMask 처럼 특수 기호·명시적 명령 없이 평범한 문장 안에 지시를 숨기는 공격은 키워드 규칙을 그대로 통과합니다. 이때는 별도 Guard LLM 으로 입력 의도를 판정하는 동적 계층이 필요하지만, 그쪽은 비용과 오탐 변동성이 생깁니다.
+
 ## 실전 체크리스트
 
 LLM 프롬프트 인젝션 방어 규칙을 프로젝트에 적용할 때 다음 항목들을 검증해야 합니다.
@@ -142,3 +146,4 @@ LLM 프롬프트 인젝션 방어 규칙을 프로젝트에 적용할 때 다음
 *   - [ ] **최소 권한 원칙 적용**: LLM 에이전트가 접근할 수 있는 외부 시스템 권한이 역할 수행에 필요한 최소한으로 제한되었으며, 감사 기록이 유지되는가?
 *   - [ ] **탐지 및 알림 시스템 연동**: 프롬프트 인젝션 시도 탐지 시, 즉시 로깅하고 담당 팀에 실시간 알림을 보내는 시스템이 효과적으로 작동하는가?
 *   - [ ] **정기적인 모의 공격 및 평가**: 모의 프롬프트 인젝션 시나리오를 주기적으로 실행하여, 방어 시스템의 효과를 테스트하고 새로운 공격 벡터에 대응하는 프로세스가 있는가?
+*   - [ ] **평문 은닉 공격 가드 테스트**: PuzzleMask 류(특수 기호 없는 일반 문장) 인젝션 시나리오가 자동 가드 테스트 스위트에 포함되어 CI 에서 주기적으로 실행되는가?
