@@ -224,6 +224,34 @@ export function slugifyTitle(title) {
 }
 
 /**
+ * 본문의 ```mermaid 블록마다 fixAndValidateMermaid 적용.
+ * 치환은 함수 replacer 로 — 문자열 replacement 는 `$'`·`$&`·`$$` 를 특수 패턴으로 해석해
+ * 블록 안에 그 문자가 있으면 뒤쪽 본문이 복제·오염된다 (cycle 1685).
+ */
+export function applyMermaidAutoFix(body) {
+  const issues = [];
+  let autoFixed = false;
+  const out = body.replace(/```mermaid\n([\s\S]*?)```/g, (whole, code) => {
+    const result = fixAndValidateMermaid(code);
+    for (const e of result.errors) issues.push(`Mermaid line ~${e.line}: ${e.message}`);
+    if (!result.autoFixed) return whole;
+    autoFixed = true;
+    return "```mermaid\n" + result.fixed + "```";
+  });
+  return { body: out, autoFixed, issues };
+}
+
+/**
+ * 파일명 충돌 시 `-xxxx` 접미사. manifest 만 보면 manifest 재생성 실패(경고 후 계속)나
+ * 같은 실행 안 직전 생성분 때문에 낡은 목록으로 판단해, 디스크에 이미 있는 파일에서
+ * persist 가 "File already exists" 로 죽는다 — 디스크 존재도 같이 본다 (cycle 1685).
+ */
+export function resolveCollisionSlug(topicSlug, cat, existingSlugs, fileExists) {
+  if (!existingSlugs.includes(`${cat}/${topicSlug}`) && !fileExists(`${cat}/${topicSlug}`)) return topicSlug;
+  return `${topicSlug}-${Date.now().toString(36).slice(-4)}`;
+}
+
+/**
  * Gemini 1 call 로 본문 + 메타 전부 생성. responseSchema JSON 강제.
  *
  * 입력: topicText, category, existingSlugs (pool for connections), extraContext (scout 시 RSS 정보)
@@ -339,20 +367,9 @@ ${slugList || "(없음)"}
       // Mermaid 블록 autoFix — validate-content.mjs 의 체크를 생성 루프에 당김
       // (mermaid subgraph 공백 2건이 CI 에서만 잡혀 수동 수정 필요했던 드리프트 차단)
       (payload) => {
-        const issues = [];
-        let autoFixed = false;
-        const matches = [...payload.body.matchAll(/```mermaid\n([\s\S]*?)```/g)];
-        for (const m of matches) {
-          const result = fixAndValidateMermaid(m[1]);
-          if (result.autoFixed) {
-            payload.body = payload.body.replace(m[0], `\`\`\`mermaid\n${result.fixed}\`\`\``);
-            autoFixed = true;
-            console.log(`   🔧 Mermaid 자동 수정 적용`);
-          }
-          for (const e of result.errors) {
-            issues.push(`Mermaid line ~${e.line}: ${e.message}`);
-          }
-        }
+        const { body, autoFixed, issues } = applyMermaidAutoFix(payload.body);
+        payload.body = body;
+        if (autoFixed) console.log(`   🔧 Mermaid 자동 수정 적용`);
         return { autoFixed, issues };
       },
     ],
@@ -457,9 +474,9 @@ export async function generateCustomEntry({ topicText, category, extraContext, s
   }
 
   // Collision handling
-  if (existingSlugs.includes(`${cat}/${topicSlug}`)) {
-    topicSlug = `${topicSlug}-${Date.now().toString(36).slice(-4)}`;
-  }
+  topicSlug = resolveCollisionSlug(topicSlug, cat, existingSlugs, (slug) =>
+    fs.existsSync(path.join(CONTENT_DIR, `${slug}.mdx`)),
+  );
   const newSlug = `${cat}/${topicSlug}`;
 
   const frontmatter = buildFrontmatter({

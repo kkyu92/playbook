@@ -4,6 +4,8 @@ import {
   inferCategoryFromText,
   normalizeSlug,
   slugifyTitle,
+  applyMermaidAutoFix,
+  resolveCollisionSlug,
 } from "../generate-lesson.mjs";
 import { MAX_CONNECTIONS } from "../lib/bidirectional-sync.mjs";
 
@@ -92,5 +94,37 @@ describe("normalizeSlug / slugifyTitle", () => {
   it("한글만 있는 제목 → untitled", () => {
     expect(slugifyTitle("에이전트 설계")).toBe("untitled");
     expect(slugifyTitle("MCP 서버 Design")).toBe("mcp-design");
+  });
+});
+
+describe("applyMermaidAutoFix — 치환 문자열 특수 패턴 무해화", () => {
+  it("블록 안 $' / $& 가 본문을 복제·오염시키지 않음", () => {
+    const body = "앞\n```mermaid\ngraph TD\n  A[cost $' and $& (x)] --> B\n```\n뒤 꼬리";
+    const r = applyMermaidAutoFix(body);
+    expect(r.autoFixed).toBe(true);
+    expect(r.body).toContain(`A["cost $' and $& (x)"]`);
+    expect(r.body.match(/뒤 꼬리/g)).toHaveLength(1);
+    expect(r.body.startsWith("앞\n```mermaid")).toBe(true);
+  });
+
+  it("수정할 것 없으면 원문 그대로", () => {
+    const body = "```mermaid\ngraph TD\n  A --> B\n```";
+    const r = applyMermaidAutoFix(body);
+    expect(r.autoFixed).toBe(false);
+    expect(r.body).toBe(body);
+  });
+});
+
+describe("resolveCollisionSlug — manifest 와 디스크 둘 다 확인", () => {
+  it("manifest 에 없어도 디스크에 파일 있으면 접미사", () => {
+    const out = resolveCollisionSlug("foo", "agents", [], () => true);
+    expect(out).toMatch(/^foo-[a-z0-9]{1,4}$/);
+  });
+  it("manifest 에 있으면 접미사", () => {
+    const out = resolveCollisionSlug("foo", "agents", ["agents/foo"], () => false);
+    expect(out).not.toBe("foo");
+  });
+  it("충돌 없으면 그대로", () => {
+    expect(resolveCollisionSlug("foo", "agents", ["agents/bar"], () => false)).toBe("foo");
   });
 });
