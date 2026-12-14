@@ -11,7 +11,7 @@ tags:
   - AI Applications
   - harness-engineering
 confidence: 1
-connections: [project-ops/large-scale-ai-serving-harness-caching-strategies, infrastructure/claude-code-harness-multi-llm-strategy-dependency-mitigation, evaluation/llm-workload-management-mlops-pipeline-design-patterns, project-ops/api-harness-large-scale-ai-service-integration, prompt-engineering/llm-api-cost-optimization-harness-design-patterns, prompt-engineering/llm-prompt-caching-cost-optimization-patterns, prompt-engineering/gpt-5-6-model-evaluation-ab-testing-strategy, harness-engineering/multi-llm-combination-harness-design-patterns, harness-engineering/llm-prompt-routing-dynamic-optimization, harness-engineering/dynamic-llm-routing-system-implementation-patterns, harness-engineering/multi-llm-foundation-model-unified-harness-patterns, harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration]
+connections: [project-ops/large-scale-ai-serving-harness-caching-strategies, infrastructure/claude-code-harness-multi-llm-strategy-dependency-mitigation, evaluation/llm-workload-management-mlops-pipeline-design-patterns, project-ops/api-harness-large-scale-ai-service-integration, prompt-engineering/llm-api-cost-optimization-harness-design-patterns, prompt-engineering/llm-prompt-caching-cost-optimization-patterns, prompt-engineering/gpt-5-6-model-evaluation-ab-testing-strategy, harness-engineering/llm-prompt-routing-dynamic-optimization, harness-engineering/dynamic-llm-routing-system-implementation-patterns, harness-engineering/multi-llm-foundation-model-unified-harness-patterns, harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration]
 status: draft
 description: 복잡한 LLM 애플리케이션에서 비용, 성능, 그리고 특정 역량을 최적화하기 위한 다중 LLM 라우팅 디자인 패턴을 탐구합니다.
 type: entry
@@ -167,6 +167,11 @@ print(router.route_and_generate("Perform complex data analysis on sales figures 
 print(router.route_and_generate("Write a Python function to calculate Fibonacci sequence."))
 print(router.route_and_generate("Explain quantum physics in simple terms."))
 ```
+
+## 라우팅을 넘어선 다중 LLM 조합 (통합 보강)
+
+- **라우터-평가자 (Router-Evaluator)**: 요청을 알맞은 모델로 보낸 뒤, 그 응답을 다른 LLM 이나 규칙 기반 검증기로 다시 확인한다. 라우팅이 비용을 줄이고, 평가자가 저비용 모델 선택으로 생기는 품질·안전성 위험을 막는다.
+- **순차 체인 (Sequential Chaining)**: 앞 모델의 출력을 다음 모델의 입력으로 넘겨 단계별로 다른 모델을 쓴다 (예: 요약 → 번역 → 문체 변환). 단계마다 강한 모델을 고를 수 있어 모듈화가 쉽지만, 앞 단계 오류가 뒤로 누적되므로 단계 사이 검증이 필요하다.
 
 ## 트레이드오프
 

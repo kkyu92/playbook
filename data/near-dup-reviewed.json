@@ -78,6 +78,24 @@
       "b": "harness-engineering/monitoring-alert-triage-sop",
       "reason": "앞쪽은 워커 CI 실패를 소스 브랜치 타입(main/PR/dependabot/stale)으로 나누는 매트릭스, 뒤쪽은 모니터링 alert 의 실제 incident vs false positive 4단계 판별 SOP (이번에 역방향 연결 추가)",
       "cycle": 1699
+    },
+    {
+      "a": "harness-engineering/agentic-gap-timer-trigger-dormant-chain-periodic-baseline-check",
+      "b": "infrastructure/agentic-lite-first-scan-gate-execution-pattern",
+      "reason": "(앞쪽은 이번에 gap-trigger-chain-health-check 로 통합됨) 앞쪽은 '언제' 점검을 발화할지(gap 임계), 뒤쪽은 발화한 chain 을 '어떻게' lite→heavy 2단으로 실행할지 (이미 상호 연결)",
+      "cycle": 1700
+    },
+    {
+      "a": "harness-engineering/agentic-chain-saturation-detection",
+      "b": "harness-engineering/develop-cycle-positive-streak-recognition",
+      "reason": "앞쪽은 chain 이 target 을 소진한 domain exhaustion 을 윈도우 분포로 감지, 뒤쪽은 연속 success streak 을 강제 다양화 대상에서 빼는 판정 — 같은 '연속 발화' 현상의 반대 결론 (이미 상호 연결)",
+      "cycle": 1700
+    },
+    {
+      "a": "harness-engineering/agentic-chain-distribution-phase-fingerprint",
+      "b": "harness-engineering/agentic-gap-trigger-chain-health-check",
+      "reason": "앞쪽은 20 사이클 chain 분포를 프로젝트 단계 진단 지문으로 읽는 법, 뒤쪽은 특정 chain 의 마지막 발화 gap 으로 단발 헬스 체크를 강제하는 법 (이미 상호 연결)",
+      "cycle": 1700
     }
   ]
 }

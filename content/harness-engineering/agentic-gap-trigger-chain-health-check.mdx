@@ -79,6 +79,23 @@ gap-trigger로 발화된 헬스 점검에서 "코드 변경 없음"은 **실패�
 
 네 패턴은 직교(orthogonal)하고 각자 독립 작동한다. chain saturation은 "explore-idea가 너무 많다"를 감지하고, gap-trigger는 "fix-incident가 너무 적다"를 감지한다.
 
+## chain 유형별 임계값과 우선순위 (통합 보강)
+
+같은 gap 을 모든 chain 에 쓰면 안 된다. 문제가 숨어 쌓이는 속도에 맞춰 chain 마다 다르게 잡는다.
+
+| chain 유형 | 권장 gap | 이유 |
+|---|---|---|
+| `worker-incident-triage` | 10~15 | 워커 inbound 는 빨리 처리돼야 피드백 루프가 건강함 |
+| `fix-incident` / `review-code` | 15~25 | 숨은 incident·silent drift 는 주기 sweep 이 효과적 |
+| `curate` | 5~10 | lint 가 clean 이어도 orphan/stale 점검 가치가 있음 |
+| `polish-ui` / `design-system` | 30~50 | 외부 source 가 없으면 강제 점검 가치가 낮음 |
+
+**우선순위는 가장 낮다.** 진단 순서는 미처리 plan → open issue → 이벤트 트리거(lint, silent-skip 등) → gap 트리거 → fallback. 이벤트 chain 이 있는 사이클에서는 gap 트리거가 선택되지 않는다.
+
+**발화 횟수로 이벤트 source 를 점검한다.** 같은 chain 이 gap 트리거로만 계속 발화하고 결과가 늘 retro-only 면, 그 chain 의 이벤트 source 자체가 없는 상태(dormancy)다. 임계값을 줄이기보다 source 를 재검토한다.
+
+**anti-pattern — gap 발화를 heavy 로 강제하기.** 이슈가 없는데 full investigate → PR 까지 돌리면 비용만 들고 "뭔가 해야 한다"는 압박에서 불필요한 cleanup PR 이 생긴다. gap 발화는 항상 lite 스캔으로 들어가고, 문제를 찾았을 때만 heavy 로 넘어간다 ([lite-first 게이트](/wiki/infrastructure/agentic-lite-first-scan-gate-execution-pattern)).
+
 ## 설계 시 고려사항
 
 **GAP_THRESHOLD 설정**:

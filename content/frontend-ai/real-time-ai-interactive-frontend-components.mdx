@@ -11,7 +11,7 @@ tags:
   - interactive-ui
   - frontend-ai
 confidence: 1
-connections: [frontend-ai/realtime-ai-interaction-frontend-patterns, frontend-ai/realtime-ai-response-streaming-frontend-implementation, frontend-ai/ai-powered-personalized-ux-implementation, android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns, harness-engineering/realtime-feedback-ai-deployment-harness, harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows]
+connections: [frontend-ai/realtime-ai-response-streaming-frontend-implementation, frontend-ai/ai-powered-personalized-ux-implementation, android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns, harness-engineering/realtime-feedback-ai-deployment-harness, harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows, frontend-ai/react-useoptimistic-optimistic-ui-update-pattern]
 status: draft
 description: AI의 실시간 응답을 활용하여 사용자 경험을 극대화하는 인터랙티브 프론트엔드 컴포넌트 개발 방법론을 탐구합니다.
 type: entry
@@ -204,6 +204,15 @@ app.listen(PORT, () => console.log(`Backend server listening on port ${PORT}`));
 *   **Multimodal Interaction**: 텍스트뿐만 아니라 음성, 이미지, 비디오 등 다양한 형태의 입력을 AI가 처리하고, 그에 상응하는 멀티모달 피드백을 UI에 제공하는 복합적인 상호작용 패턴이 중요해지고 있습니다. 이는 사용자 경험을 더욱 풍부하게 만듭니다.
 *   **Agentic UX**: AI 에이전트가 사용자의 목표를 이해하고, 여러 단계를 거쳐 자율적으로 작업을 수행하며, 그 진행 상황과 중간 결과를 UI를 통해 사용자에게 투명하게 보여주는 Agentic UX가 부상하고 있습니다. 프론트엔드 컴포넌트는 이러한 에이전트의 '생각' 과정과 '행동'을 시각화하는 역할을 합니다.
 *   **Contextual Adaptability**: AI는 사용자의 현재 상황, 과거 행동, 선호도 등을 종합적으로 파악하여 UI 컴포넌트의 동작이나 콘텐츠를 실시간으로 조절합니다. 예를 들어, 사용자의 감정 상태에 따라 텍스트 필드의 제안 내용이 달라지거나, 작업 흐름에 맞춰 필요한 도구를 자동으로 활성화하는 식입니다.
+
+## 스트리밍 외 실시간 AI 컴포넌트 패턴 (통합 보강)
+
+스트리밍 응답 말고도 실시간 AI UI 에서 반복되는 패턴 네 가지.
+
+- **예측 UI (Predictive)**: 다음 입력·행동을 미리 제안 (자동 완성, 다음 작업 추천). 경량 모델이나 WebAssembly 기반 온디바이스 모델에 비동기 요청을 보내고, 디바운스/스로틀로 호출 수를 제한한다.
+- **Human-in-the-Loop**: AI 결과를 초안으로 보여주고 사용자가 수정·승인·거부한다. 민감한 작업에 필수이며, 수정 내역을 평가·튜닝 데이터로 되돌리는 피드백 루프를 같이 설계한다.
+- **낙관적 UI**: AI 응답이 확정되기 전에 성공한 것처럼 화면을 먼저 바꾸고, 실패하면 롤백한다. React `useOptimistic` 으로 상태를 즉시 바꾸고 AI 호출은 백그라운드에서 처리 ([상세](/wiki/frontend-ai/react-useoptimistic-optimistic-ui-update-pattern)).
+- **상황별 피드백 (Contextual)**: 사용자 입력 외에 커서 위치·선택 텍스트·현재 DOM 같은 프론트 컨텍스트를 함께 보내 지금 작업에 맞는 제안을 준다. 지연이 중요하면 온디바이스 모델을 쓴다.
 
 ## 트레이드오프
 

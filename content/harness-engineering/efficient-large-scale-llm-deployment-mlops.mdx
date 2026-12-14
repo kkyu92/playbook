@@ -11,7 +11,7 @@ tags:
   - CI/CD
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/llm-app-deployment-scaling-design-patterns, harness-engineering/scalable-ai-model-deployment-best-practices, harness-engineering/realtime-large-scale-ai-model-serving-harness-patterns, harness-engineering/llm-inference-distributed-load-balancing-architecture, harness-engineering/llm-application-cicd-workflow-design-patterns, harness-engineering/ai-model-performance-monitoring-automated-rollback, harness-engineering/llm-inference-cloud-infra-optimization-strategies, harness-engineering/llm-application-mlops-pipeline-build-strategy, harness-engineering/llm-application-reliable-ci-cd-deployment-pipelines, harness-engineering/llm-application-stable-deployment-cicd-pipeline, harness-engineering/llm-inference-dynamic-load-balancing-resource-management, harness-engineering/llm-mlops-integration-patterns-stable-deployment, harness-engineering/llm-gpu-inference-optimization-cost-management, harness-engineering/llm-deployment-caching-strategies-inference-optimization, harness-engineering/llm-serving-cost-efficient-infrastructure-patterns]
+connections: [harness-engineering/llm-app-deployment-scaling-design-patterns, harness-engineering/scalable-ai-model-deployment-best-practices, harness-engineering/realtime-large-scale-ai-model-serving-harness-patterns, harness-engineering/llm-inference-distributed-load-balancing-architecture, harness-engineering/llm-application-cicd-workflow-design-patterns, harness-engineering/ai-model-performance-monitoring-automated-rollback, harness-engineering/llm-inference-cloud-infra-optimization-strategies, harness-engineering/llm-application-mlops-pipeline-build-strategy, harness-engineering/llm-application-reliable-ci-cd-deployment-pipelines, harness-engineering/llm-inference-dynamic-load-balancing-resource-management, harness-engineering/llm-mlops-integration-patterns-stable-deployment, harness-engineering/llm-gpu-inference-optimization-cost-management, harness-engineering/llm-deployment-caching-strategies-inference-optimization, harness-engineering/llm-serving-cost-efficient-infrastructure-patterns]
 status: draft
 description: 대규모 언어 모델(LLM) 애플리케이션의 안정적이고 효율적인 배포를 위한 MLOps 파이프라인 구축 전략을 다룹니다.
 type: entry
@@ -146,6 +146,10 @@ graph TD
         P --> K
     end
 ```
+
+## 배포 후 자동 롤백 게이트 (통합 보강)
+
+카나리·Blue/Green 으로 점진 배포할 때는 "언제 되돌릴지"를 사람 판단에 맡기지 말고 지표 임계값으로 정해 둔다. 새 모델 버전이나 프롬프트 변경 뒤 응답 품질 점수, 오류율, 지연이 임계값을 넘으면 자동 롤백하거나 담당 팀에 즉시 알림이 가야 한다. 롤백 대상에는 코드뿐 아니라 프롬프트·모델 설정 버전도 포함된다.
 
 ## 트레이드오프
 

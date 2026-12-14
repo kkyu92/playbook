@@ -11,7 +11,7 @@ tags:
   - LLM
   - agents
 confidence: 1
-connections: [context-engineering/llm-output-validation-drift-jit-semantic-search, context-engineering/llm-data-bias-context-engineering-knowledge-graph-enhancemen, agents/datalog-persistent-memory-llm-agents-state, agents/ai-agent-web-search-data-collection-re-ranking, agents/rag-autonomous-agent-decision-logic-design-patterns, data-engineering/rag-data-preprocessing-embedding-optimization-strategies, agents/rag-ai-agent-building-hallucination-retrieval-patterns, agents/rag-agent-local-data-source-integration-extension, harness-engineering/rag-system-chunking-embedding-optimization, context-engineering/llm-knowledge-propagation-connection-mechanisms, context-engineering/rag-agent-memory-version-control-lambdadb, context-engineering/weft-macos-semantic-search-index-agent-integration, harness-engineering/llm-hallucination-reduction-data-tool-harness-patterns, data-engineering/mcp-korean-public-api-data-interpretation-ai-agent]
+connections: [context-engineering/llm-output-validation-drift-jit-semantic-search, context-engineering/llm-data-bias-context-engineering-knowledge-graph-enhancemen, agents/datalog-persistent-memory-llm-agents-state, agents/ai-agent-web-search-data-collection-re-ranking, agents/rag-autonomous-agent-decision-logic-design-patterns, data-engineering/rag-data-preprocessing-embedding-optimization-strategies, agents/rag-agent-local-data-source-integration-extension, harness-engineering/rag-system-chunking-embedding-optimization, context-engineering/llm-knowledge-propagation-connection-mechanisms, context-engineering/rag-agent-memory-version-control-lambdadb, context-engineering/weft-macos-semantic-search-index-agent-integration, harness-engineering/llm-hallucination-reduction-data-tool-harness-patterns, data-engineering/mcp-korean-public-api-data-interpretation-ai-agent]
 status: draft
 description: Detailed strategies and implementation patterns for integrating Retrieval Augmented Generation (RAG) into AI agents to expand knowledge bases and significantly reduce hallucinations.
 type: entry
@@ -135,6 +135,15 @@ print(response["result"])
 *   **멀티모달 RAG**: 텍스트뿐만 아니라 이미지, 비디오, 오디오 등 다양한 모달리티의 데이터를 검색하고 이해하는 RAG 시스템이 발전하여, 멀티모달 AI 에이전트의 역량을 강화합니다.
 *   **실시간 및 스트리밍 RAG**: 데이터가 지속적으로 생성되는 환경에서 실시간으로 지식 기반을 업데이트하고 검색에 반영하는 스트리밍 RAG 기술이 중요해집니다. 이는 최신 정보가 필수적인 분야 (예: 금융, 뉴스)에서 에이전트의 가치를 높입니다.
 *   **능동형 검색 (Active Retrieval)**: 에이전트가 질의를 받기 전에도 스스로 예상되는 다음 단계를 위해 관련 정보를 미리 검색하여 준비하는 등, 보다 능동적인 방식으로 정보를 활용합니다.
+
+## 기본 RAG 를 넘는 에이전트 RAG 변형 (통합 보강)
+
+단일 검색-생성으로 부족할 때 에이전트가 검색 과정 자체를 조정하는 변형들이다.
+
+- **Agentic RAG**: 에이전트가 쿼리를 하위 쿼리로 재작성하고(Query Rewriting), 벡터+키워드 하이브리드 검색을 쓰고, 결과를 자기 판단으로 재순위화(Contextual Reranking)한다.
+- **Multi-Hop RAG**: 한 번 검색으로 답이 안 나오는 질문에서, 이전 검색 결과로 새 질문을 만들어 RAG 사이클을 여러 번 돈다. LLM 이 "추가 정보 필요"를 판단하면 쿼리 분해 단계로 되돌아가는 루프 구조.
+- **Dynamic RAG**: 태스크·현재 상태에 따라 검색 전략, 지식 저장소, 임베딩 모델을 바꾼다.
+- **멀티모달 RAG + Knowledge Graph**: 이미지·오디오까지 검색 대상에 넣고, 구조화된 그래프 지식을 결합해 추론 가능한 근거를 제공한다.
 
 ## 트레이드오프
 
