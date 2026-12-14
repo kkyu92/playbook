@@ -10,6 +10,7 @@ import { daysSince, findStale, findUnused, findGraveCandidates } from "./lib/wik
 import { isArchived } from "./lib/entry-status.mjs";
 import { scanSolutionCategories } from "./lib/solution-scan.mjs";
 import { findArchivedLinks, planArchivedLinkRewire, replaceConnectionsLine } from "./lib/archived-links.mjs";
+import { categoryBreakdown, bulkView } from "./lib/lint-report.mjs";
 
 // /lint 의 결정론적 검사 부분.
 // 의미 판단 (중복 감지, 패턴 → wiki 승격 권장) 은 Claude 가 /lint 호출 시 추가로 수행.
@@ -20,6 +21,7 @@ const HITS_FILE = path.join(process.cwd(), "data", "search-hits.json");
 const NEAR_DUP_REVIEWED_FILE = path.join(process.cwd(), "data", "near-dup-reviewed.json");
 const STALE_DAYS = 30;
 const SEMANTIC_SHOW_TOP = 15; // 오탐 섞인 검토 대기열 — 점수순 상위만 출력 (curate 1회분 + 여유)
+const BULK_SHOW_TOP = SEMANTIC_SHOW_TOP; // Stale / JIT Unused 기본 출력 건수 — 검토 대기열과 같은 1회분. 전체는 --full
 const PATTERN_MIN_COUNT = 3;
 const UNUSED_WARN_DAYS = 30;   // hit=0 + 이 일수 경과 → 미사용 경고
 const UNUSED_WARN_MIN_TOTAL = 10;  // totalQueries 가 이 이상일 때만 의미 있는 신호
@@ -288,6 +290,22 @@ function printSection(title, items, formatItem, footer) {
   console.log("");
 }
 
+// 대량 정보성 목록 (Stale / JIT Unused) — 카테고리별 건수 + 오래된 순 상위만. 전체는 --full.
+// 하드 검사 섹션은 printSection 으로 항상 전체 출력.
+function printBulkSection(title, items, formatItem, footer, full) {
+  if (items.length === 0) return;
+  const view = bulkView(items, { top: BULK_SHOW_TOP, full });
+  console.log(`=== ${title} — ${items.length}건 ===`);
+  if (view.truncated) {
+    console.log(`  카테고리별: ${categoryBreakdown(items).map(([c, n]) => `${c} ${n}`).join(" · ")}`);
+    console.log(`  오래된 순 상위 ${view.shown.length}:`);
+  }
+  for (const item of view.shown) console.log(`  ${formatItem(item)}`);
+  if (view.truncated) console.log(`  … 외 ${view.hidden}건 — 전체 목록: pnpm run lint:wiki --full`);
+  if (footer) console.log(`  ${footer}`);
+  console.log("");
+}
+
 function main() {
   const entries = loadEntries();
   const orphans = checkOrphans(entries);
@@ -326,6 +344,7 @@ function main() {
   const ctDrift = (scanSolutionCategories(path.join(process.cwd(), "docs", "solutions")) ?? [])
     .flatMap((c) => c.unreflected.map((f) => `${c.name}/${f}`));
   const date = new Date().toISOString().slice(0, 10);
+  const full = process.argv.includes("--full");
 
   const sym = (n) => (n === 0 ? "✓" : "⚠");
 
@@ -362,12 +381,12 @@ function main() {
     "💡 본문 비교 → 같은 주제면 한쪽 통합 후 archived, 다른 주제면 data/near-dup-reviewed.json distinct 에 추가 (다시 안 뜸)",
   );
   printSection("Compiled Truth Drift (docs/solutions 미반영)", ctDrift, (f) => f, "💡 _compiled-truth.md 표에 행 추가 + 기존 게이트가 이 재발을 막는지 판단 (못 막으면 게이트 보강)");
-  printSection("Stale (보강 또는 아카이브)", stale, (s) => `${s.slug} — confidence ${s.confidence}, ${s.days}일 전`);
+  printBulkSection("Stale (보강 또는 아카이브)", stale, (s) => `${s.slug} — confidence ${s.confidence}, ${s.days}일 전`, null, full);
   printSection("Long In-Progress (status 변경 또는 보강)", inProgress, (s) => `${s.slug} — ${s.days}일 전 작성, 여전히 in-progress`);
   printSection("Invalid Status (schema enum 밖)", invalidStatus, (s) => `${s.slug} — status: ${s.status} (허용: ${[...statusEnum].join("/")})`);
   printSection("Malformed Body (LLM 본문 구조 결함)", malformedBody, (m) => `${m.slug} — ${m.issue}`);
   printSection("Near-Duplicate (통합 후보 — 한쪽 status: archived)", nearDups, (d) => `${d.a} ≈ ${d.b} (${d.score.toFixed(2)})`);
-  printSection("JIT Unused (검색 hit 0, 사각지대 의심)", unused, (s) => `${s.slug} — ${s.days}일 전 작성, JIT 검색 한 번도 안 걸림`, "💡 실 활용 없으면 wiki 에서 archive 또는 connections 재검토 권장");
+  printBulkSection("JIT Unused (검색 hit 0, 사각지대 의심)", unused, (s) => `${s.slug} — ${s.days}일 전 작성, JIT 검색 한 번도 안 걸림`, "💡 실 활용 없으면 wiki 에서 archive 또는 connections 재검토 권장", full);
   printSection("Pattern Promotion Candidates", patterns, (p) =>
     p.promoted
       ? `✓ '${p.tag}' (Journal ${p.count}건) — 이미 승격: ${p.promoted}`

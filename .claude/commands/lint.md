@@ -7,6 +7,8 @@
 /lint --fix        # 자동 수정 (manifest 재생성, INDEX 동기화)
 ```
 
+스크립트 단독: `pnpm run lint:wiki` (요약) / `pnpm run lint:wiki --full` (Stale·JIT Unused 전체 목록).
+
 ## 두 단계
 
 ### Step 1 — 결정론적 검사 (스크립트)
@@ -17,7 +19,8 @@
 |---|---|---|
 | Orphan Links | connections 의 target 이 실제 entry 아님 | `from → to` |
 | Isolated Nodes | connections 가 빈 배열 | slug 목록 |
-| Stale | confidence < 3 + 30일+ 경과 | `slug — confidence N, M일 전` |
+| Stale | confidence < 3 + 30일+ 경과 | 카테고리별 건수 + 오래된 순 상위 15 (`--full` 이면 전체) |
+| JIT Unused | 검색 hit 0 + 30일+ 경과 | 위와 같은 형식 |
 | Long In-Progress | status: in-progress + 30일+ | `slug — N일 전` |
 | Pattern Candidates | journal 시리즈 내 동일 태그 3회+ | `'태그' → Journal N건. Wiki 승격?` |
 
