@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1258,
+  "totalInvocations": 1259,
   "skipped": 33,
-  "searched": 1225,
-  "hit": 617,
+  "searched": 1226,
+  "hit": 618,
   "noMatch": 608,
-  "lastUpdated": "2026-12-14T00:35:20.055Z",
+  "lastUpdated": "2026-12-14T00:42:19.701Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -243,7 +243,7 @@
     "project-ops/todos-priority-recurring-issue-counter-pattern": 4,
     "infrastructure/claude-plan-rate-limit-cron-automation-resilience": 1,
     "journal/playbook-journal-051-issue-agent-401-rc-claude-code-oauth-token": 1,
-    "retros/2026-05-22-cycles-988-992": 1,
+    "retros/2026-05-22-cycles-988-992": 2,
     "retros/2026-05-22-cycles-993-997": 3,
     "harness-engineering/inbound-incident-branch-type-triage-matrix": 8,
     "retros/2026-05-20-cycle-909": 1,
@@ -353,7 +353,7 @@
     "harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration": 1,
     "project-ops/ai-code-accountability-platform-regulation-guardrails": 1,
     "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 6,
-    "solutions/monitoring/2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase": 4,
+    "solutions/monitoring/2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase": 5,
     "solutions/monitoring/_compiled-truth": 3,
     "journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy": 1,
     "journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final": 1,
@@ -504,6 +504,6 @@
     "diagnosis phase time budget minimal scan fast vs thorough tradeoff": 1,
     "journal weekly report isolated nodes no connections exempt": 1
   },
-  "keywordSearched": 37,
-  "totalQueries": 1302
+  "keywordSearched": 38,
+  "totalQueries": 1303
 }
