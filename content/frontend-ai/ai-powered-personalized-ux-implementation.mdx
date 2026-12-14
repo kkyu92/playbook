@@ -11,7 +11,7 @@ tags:
   - User Interface
   - frontend-ai
 confidence: 1
-connections: [frontend-ai/ai-personalized-ux-frontend-design-patterns, frontend-ai/ai-powered-ux-frontend-design-patterns, frontend-ai/user-behavior-prediction-ai-model-integration, frontend-ai/client-side-small-llm-optimization-web-utilization, frontend-ai/real-time-ai-interactive-frontend-components, evaluation/llm-ux-evaluation-metrics-design-measurement, frontend-ai/dynamic-frontend-generative-ui-implementation]
+connections: [frontend-ai/ai-personalized-ux-frontend-design-patterns, frontend-ai/ai-powered-ux-frontend-design-patterns, frontend-ai/client-side-small-llm-optimization-web-utilization, frontend-ai/real-time-ai-interactive-frontend-components, evaluation/llm-ux-evaluation-metrics-design-measurement, frontend-ai/dynamic-frontend-generative-ui-implementation]
 status: draft
 description: 프론트엔드에서 AI를 활용하여 사용자 경험을 개인화하는 구체적인 방법론과 실전 체크리스트를 제시합니다.
 type: entry
@@ -151,6 +151,24 @@ async function fetchPersonalizedRecommendations(userId: string): Promise<Recomme
 //   );
 // }
 ```
+
+## 브라우저 추론 런타임 선택과 모델 배포 운영
+
+클라이언트 측 행동 예측 모델을 실제로 돌릴 때는 런타임과 배포 방식부터 정한다.
+
+| 런타임 | 맞는 경우 | 주의 |
+|---|---|---|
+| TensorFlow.js / ONNX Runtime Web | 작은 순차 모델 (클릭 시퀀스 → 다음 행동), 빠른 도입 | 모델 파일이 번들·초기 로딩에 얹힘 |
+| WebAssembly 로 컴파일한 추론 엔진 | 계산 집약적이거나 C++/Rust 엔진을 재사용할 때 | 빌드 체인·브라우저별 SIMD 지원 차이 |
+| WebGPU 가속 | 행렬 연산이 큰 모델, GPU 가 있는 기기 | 미지원 기기용 폴백 (Wasm/CPU) 필수 |
+
+운영 시 확인할 것:
+
+- **초기 로딩 vs 런타임 성능**: 모델 파일이 크면 첫 화면이 느려져 이탈이 는다. 양자화·압축 후 지연 로딩하고, 모바일은 데이터 사용량도 본다.
+- **모델 버전 관리와 롤백**: 클라이언트에 배포된 모델은 서버처럼 즉시 되돌릴 수 없다. 모델 버전을 기능 플래그로 묶어 점진 배포하고, 이전 버전으로 돌아갈 경로를 미리 만든다.
+- **학습은 서버, 추론은 클라이언트**: 예제처럼 브라우저에서 학습하는 것은 데모용이다. 프로덕션은 서버에서 학습한 모델을 `tf.loadLayersModel()` 등으로 받아 추론만 한다.
+- **중앙 분석과의 균형**: 모든 예측을 기기 안에서 끝내면 전체 사용자 단위 통계·A/B 결과 분석이 얕아진다. 집계가 필요한 지표는 익명화된 요약만 서버로 보낸다.
+- **설명 가능성**: 예측 기반으로 UI 를 바꿀 때 "왜 이게 보이는지"를 짧은 문구로 알려주면 신뢰가 올라간다.
 
 ## AI 기반 개인화 UI/UX 시스템 아키텍처
 

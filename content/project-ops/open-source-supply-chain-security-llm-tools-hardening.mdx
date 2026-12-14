@@ -11,7 +11,7 @@ tags:
   - dependency-management
   - infrastructure
 confidence: 1
-connections: [infrastructure/npm-pnpm-supply-chain-security-enhancement, infrastructure/vercel-breach-third-party-ai-oauth-supply-chain-security, infrastructure/github-token-anti-recursion-ghat-pat-workflow-trigger, project-ops/claude-api-key-security-audit-usage-pattern-validation, evaluation/llm-api-dependency-risk-mitigation-strategy, journal/playbook-journal-037-pnpm-lock-yaml-ci-frozen-lockfile, infrastructure/claude-interaction-security-guidelines-endpoint-protection, infrastructure/github-actions-oidc-audience-restriction-security, project-ops/github-actions-security-auditing-hardening, project-ops/ci-cd-log-xss-vulnerability-hardening, project-ops/git-post-checkout-hook-security-auditing-policy, infrastructure/llm-supply-chain-security-dependency-hardening, harness-engineering/gguf-model-agent-template-security-check]
+connections: [infrastructure/npm-pnpm-supply-chain-security-enhancement, infrastructure/vercel-breach-third-party-ai-oauth-supply-chain-security, infrastructure/github-token-anti-recursion-ghat-pat-workflow-trigger, project-ops/claude-api-key-security-audit-usage-pattern-validation, evaluation/llm-api-dependency-risk-mitigation-strategy, journal/playbook-journal-037-pnpm-lock-yaml-ci-frozen-lockfile, infrastructure/claude-interaction-security-guidelines-endpoint-protection, infrastructure/github-actions-oidc-audience-restriction-security, project-ops/github-actions-security-auditing-hardening, project-ops/ci-cd-log-xss-vulnerability-hardening, project-ops/git-post-checkout-hook-security-auditing-policy, harness-engineering/gguf-model-agent-template-security-check]
 status: draft
 description: Microsoft 오픈소스 도구 해킹 사례를 통해 오픈소스 종속성 및 AI 개발 툴의 보안 취약점을 분석하고, 공급망 보안을 강화하는 실질적인 방안을 제시합니다.
 type: entry
@@ -99,6 +99,16 @@ Claude Code, Gemini CLI 등 LLM 개발 툴 사용 시 자격 증명 관리의 �
 *   **보안 저장소 사용:** LLM API 키나 민감한 자격 증명을 환경 변수에 직접 저장하는 대신, HashiCorp Vault, AWS Secrets Manager, Azure Key Vault 또는 GitHub Secrets와 같은 보안 저장소를 사용합니다. 이들 저장소는 접근 제어와 감사 기능을 제공합니다.
 *   **Ephemeral Credentials:** 가능하면 LLM API 호출에 임시 자격 증명을 사용합니다. 예를 들어, 클라우드 IAM 역할 기반으로 API 접근을 제어하여, 특정 CI/CD Job 또는 서비스 계정만 필요한 LLM 리소스에 접근하도록 합니다.
 *   **접근 범위 검토:** AI 툴 또는 통합 서비스에 부여되는 OAuth 권한 범위를 정기적으로 검토하여, 과도한 권한이 부여되지 않았는지 확인합니다.
+
+### 5. Python·LLM SDK 의존성 — 레지스트리 변조 대응
+
+PyPI 의 LiteLLM 1.107.0 변조 사례처럼, 공식 저장소의 정상 패키지 릴리스 자체가 바뀌어 배포될 수 있다. 오타 유사 이름(typosquatting) 외에 관리가 끊긴 의존성을 공격자가 인수하는 하이재킹도 같은 경로다.
+
+- **감사 도구**: Python 은 `pip-audit -r requirements.txt` 를 PR·push 마다 CI 에서 돌리고 취약점 발견 시 빌드를 실패시킨다 (Node 의 `npm audit` 에 해당).
+- **범위 지정 금지**: `litellm>=1.0.0` 같은 유동 버전은 변조된 새 릴리스를 그대로 받는다. `litellm==1.106.0` 처럼 고정하고 lock 파일을 함께 쓴다.
+- **업데이트 주기**: 고정만 하고 방치하면 오래된 취약점이 남는다. 월·분기 단위 업데이트 + 회귀 테스트 + 감사를 한 묶음으로 돌린다.
+- **아티팩트 서명**: Sigstore 로 빌드 산출물 서명을 검증하면 위변조를 한 단계 더 막을 수 있다.
+- **새 의존성 추가 시**: 소스와 평판을 짧게라도 사람이 확인한 뒤 자동 스캔을 함께 돌린다.
 
 ## 통합 보안 흐름
 

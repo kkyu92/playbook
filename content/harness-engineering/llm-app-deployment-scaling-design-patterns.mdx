@@ -11,7 +11,7 @@ tags:
   - Architecture
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/efficient-large-scale-llm-deployment-mlops, prompt-engineering/llm-scalable-service-architecture-patterns, infrastructure/high-availability-llm-disaster-recovery-retry-patterns, harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving, project-ops/mlops-pipeline-design-ai-model-deployment-monitoring, harness-engineering/microservice-harness-architecture-large-scale-ai, harness-engineering/llm-inference-distributed-load-balancing-architecture, harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns, harness-engineering/llm-workflow-orchestration-harness-production-patterns, frontend-ai/dynamic-frontend-generative-ui-implementation]
+connections: [harness-engineering/efficient-large-scale-llm-deployment-mlops, infrastructure/high-availability-llm-disaster-recovery-retry-patterns, harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving, project-ops/mlops-pipeline-design-ai-model-deployment-monitoring, harness-engineering/microservice-harness-architecture-large-scale-ai, harness-engineering/llm-inference-distributed-load-balancing-architecture, harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns, harness-engineering/llm-workflow-orchestration-harness-production-patterns, frontend-ai/dynamic-frontend-generative-ui-implementation]
 status: draft
 description: 대규모 언어 모델(LLM) 기반 애플리케이션의 안정적이고 효율적인 배포 및 스케일링을 위한 핵심 디자인 패턴과 전략을 탐구합니다.
 type: entry
@@ -258,6 +258,14 @@ graph TD
     APIGateway -- 모델 관리 --> ModelRegistry[모델 레지스트리]
     ModelRegistry --> A/BTest[A/B 테스트 도구]
 ```
+
+### RAG 계층 확장과 운영 기본기
+
+- **벡터 DB 확장**: 대규모 임베딩은 분산 벡터 DB 의 샤딩·복제로 검색 처리량과 가용성을 확보한다. 읽기 복제본도 오토스케일링 대상에 넣는다.
+- **임베딩 파이프라인**: 수집 → 청킹 → 임베딩 생성을 병렬·배치로 처리하고, 최신 데이터가 추론에 반영되기까지의 주기를 정해 지킨다. 검색 대상이 작거나 모델 자체 지식으로 충분하면 RAG 계층은 비용만 더한다.
+- **캐시 종류 구분**: 프롬프트 캐시 (동일·유사 요청, 의미 유사도 기반 포함) 외에 임베딩 캐시 (임베딩 API 호출 절감), 부분 응답 캐시 (스트리밍 초기 구간) 를 따로 둔다. 적중률이 낮으면 오버헤드만 남는다.
+- **관측 가능성**: 로그·메트릭·추적을 갖춰 컴포넌트별 지연과 병목을 본다. 피크 트래픽 부하 테스트로 오토스케일링이 실제로 따라오는지 확인한다.
+- **배포 일관성**: 인프라·애플리케이션 설정을 Git 으로 관리하고 CI/CD 로만 배포한다 (GitOps).
 
 ## 트레이드오프 (Trade-offs)
 

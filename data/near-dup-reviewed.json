@@ -198,6 +198,60 @@
       "b": "infrastructure/github-actions-inline-script-safe-patterns",
       "reason": "앞쪽은 워크플로 픽스 전 과정 체크리스트(BRANCHED 포함), 뒤쪽은 그 중 한 항목인 인라인 스크립트 언어 경계 규칙 상세",
       "cycle": 1703
+    },
+    {
+      "a": "infrastructure/pnpm-devdep-override-dual-source-lockfile-mismatch",
+      "b": "infrastructure/pnpm-transitive-cve-audit-gate-fix-pattern",
+      "reason": "앞쪽은 devDependencies·overrides 이중 선언으로 인한 락파일 불일치(ERR_PNPM_OUTDATED_LOCKFILE), 뒤쪽은 audit gate 실패 시 간접 의존성 CVE 수정 방법 선택",
+      "cycle": 1707
+    },
+    {
+      "a": "infrastructure/guard-test-pattern",
+      "b": "infrastructure/sentry-serverless-flush",
+      "reason": "앞쪽은 의도적 검증 테스트로 silent 실패를 드러내는 일반 패턴, 뒤쪽은 서버리스에서 Sentry flush 누락이라는 개별 함정",
+      "cycle": 1707
+    },
+    {
+      "a": "android-ai/gemini-nano",
+      "b": "android-ai/ml-kit",
+      "reason": "앞쪽은 AICore 위 온디바이스 파운데이션 모델, 뒤쪽은 Vision/NL/GenAI 사전학습 API 를 묶은 SDK — 서로 다른 제품 개요",
+      "cycle": 1707
+    },
+    {
+      "a": "android-ai/on-device-llm-quantization-gemma-4-qat-application",
+      "b": "prompt-engineering/on-device-llm-inference-efficiency-patterns",
+      "reason": "앞쪽은 Gemma 4 QAT 모델의 Android 적용 검토, 뒤쪽은 가지치기·증류·KV 캐싱·오프로딩까지 포함한 일반 추론 효율 패턴",
+      "cycle": 1707
+    },
+    {
+      "a": "android-ai/android-local-ai-model-integration-stack",
+      "b": "android-ai/on-device-llm-quantization-android-benchmarking",
+      "reason": "앞쪽은 로컬 모델 포맷·런타임 통합 스택(GGUF/MLX/Safetensors), 뒤쪽은 양자화 기법(정수·저비트·희소성)과 벤치마킹",
+      "cycle": 1707
+    },
+    {
+      "a": "context-engineering/agentic-skill-evolution-convergence-maturity-signal",
+      "b": "context-engineering/agentic-sliding-window-threshold-natural-oscillation",
+      "reason": "앞쪽은 fast-path 비율을 시스템 성숙 신호로 읽는 법, 뒤쪽은 슬라이딩 윈도우+임계값이 oscillation 을 만드는 구조 자체",
+      "cycle": 1707
+    },
+    {
+      "a": "harness-engineering/monitoring-alert-triage-sop",
+      "b": "harness-engineering/monitoring-window-lag-false-positive-detection",
+      "reason": "앞쪽은 alert 판별 4단계 일반 절차, 뒤쪽은 그 중 last-N-runs 창 지연으로 생기는 false positive 한 유형과 guard 방법",
+      "cycle": 1707
+    },
+    {
+      "a": "harness-engineering/branched-state-branch-creation-origin-main-pattern",
+      "b": "harness-engineering/branched-state-origin-main-targeted-fix-bypass",
+      "reason": "같은 기법(origin/main 기반 브랜치)이지만 앞쪽은 일상 브랜치 생성 규칙과 브랜치 유형별 기준, 뒤쪽은 local 에 fix 가 이미 있을 때의 프로덕션 hotfix 판단·후속 충돌 주의 — 상호 연결로 처리",
+      "cycle": 1707
+    },
+    {
+      "a": "data-engineering/rag-embedding-data-optimization-management-patterns",
+      "b": "data-engineering/rag-embedding-update-pipeline-realtime-strategies",
+      "reason": "앞쪽은 청킹·모델 선택·벡터 DB 최적화 등 임베딩 데이터 관리 전반, 뒤쪽은 업데이트 파이프라인 아키텍처와 구현",
+      "cycle": 1707
     }
   ]
 }

@@ -11,7 +11,7 @@ tags:
   - Coordination
   - agents
 confidence: 1
-connections: [context-engineering/agentic-cycle-state-json-carry-over-design, agents/multi-persona-llm-output-validation-enhancement, context-engineering/claude-code-agent-view-worker-management-integration, agents/multi-agent-decision-making-patterns, agents/multi-agent-collaboration-complex-task-patterns, agents/reliable-multi-agent-interaction-patterns, agents/multi-agent-reliable-collaboration-coordination-patterns, agents/multi-agent-system-efficient-interaction-design-patterns, agents/multi-agent-communication-conflict-resolution-patterns]
+connections: [context-engineering/agentic-cycle-state-json-carry-over-design, agents/multi-persona-llm-output-validation-enhancement, context-engineering/claude-code-agent-view-worker-management-integration, agents/multi-agent-decision-making-patterns, agents/multi-agent-collaboration-complex-task-patterns, agents/reliable-multi-agent-interaction-patterns, agents/optimizing-multi-agent-interaction-collaboration, agents/multi-agent-system-efficient-interaction-design-patterns, agents/multi-agent-communication-conflict-resolution-patterns]
 status: draft
 description: 복잡한 태스크를 효율적으로 수행하기 위한 다중 에이전트 환경의 협업 전략과 충돌 해결 메커니즘을 탐구합니다.
 type: entry
@@ -175,6 +175,15 @@ graph TD
         I --> J["결과 수신 (Receive Result)"]
     end
 ```
+
+## 패턴 선택 기준 — 의사결정 구조 관점
+
+- **연합(Federated) 구조**: 계층형이 상위 감독–하위 작업으로 제어 흐름을 고정한다면, 연합형은 독립된 도메인끼리 느슨하게 협력한다. 도메인마다 소유자가 다르거나 일부만 공유해야 할 때 맞다.
+- **합의 방식의 단계**: 단순 다수결 → 가중치 투표 (전문성·신뢰도 반영) → 반복 협상 순으로 결정 품질은 오르고 통신량과 합의 시간도 함께 늘어난다. 저지연이 필요한 경로에는 가벼운 쪽을 쓴다.
+- **유연성 vs 예측 가능성**: LLM 에이전트의 동적 역할 할당은 낯선 태스크에 강하지만 검증·디버깅이 어렵다. 안전이 중요하거나 행동을 검증해야 하는 구간은 정적·명시적 패턴(고정 역할, 고정 프로토콜)으로 둔다.
+- **구조 비용**: 에이전트 수가 적고 상호작용이 단순하면 계층·추상화가 오히려 설계 복잡성과 런타임 오버헤드만 더한다.
+
+적용 전 확인: 집단 결정 규칙(충돌 해결 전략, 투표 임계)이 문서로 정의되어 있는가 / 에이전트 실패 시 태스크 재할당 경로가 있는가 / LLM 에이전트라면 협업 규칙과 결정 제약이 프롬프트에 들어가 있는가.
 
 ## 트레이드오프
 
