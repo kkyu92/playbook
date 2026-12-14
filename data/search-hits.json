@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1302,
+  "totalInvocations": 1303,
   "skipped": 33,
-  "searched": 1269,
+  "searched": 1270,
   "hit": 659,
-  "noMatch": 610,
-  "lastUpdated": "2026-12-14T23:26:52.144Z",
+  "noMatch": 611,
+  "lastUpdated": "2026-12-14T23:32:26.171Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -512,6 +512,12 @@
       "query": "journal weekly report isolated nodes no connections exempt",
       "timestamp": "2026-10-19T23:23:11.714Z",
       "topScore": 0.8337
+    },
+    {
+      "query": "scout-idea 기각 사유 피드백 프롬프트 반영",
+      "timestamp": "2026-12-14T23:32:26.171Z",
+      "topScore": 0.2482,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -531,8 +537,9 @@
     "proactive backlog management autonomous clearance hub worker without user notification": 1,
     "TODOS carry-over item stale decay obsolete cleanup lifecycle management": 1,
     "diagnosis phase time budget minimal scan fast vs thorough tradeoff": 1,
-    "journal weekly report isolated nodes no connections exempt": 1
+    "journal weekly report isolated nodes no connections exempt": 1,
+    "scout-idea 기각 사유 피드백 프롬프트 반영": 1
   },
-  "keywordSearched": 81,
-  "totalQueries": 1346
+  "keywordSearched": 82,
+  "totalQueries": 1347
 }

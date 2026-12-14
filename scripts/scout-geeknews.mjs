@@ -25,6 +25,7 @@ import { generateStructured, wrapExternalContent } from "./lib/gemini-client.mjs
 import { generateCustomEntry, appendGithubOutput } from "./generate-lesson.mjs";
 import { CATEGORIES } from "./lib/categories.mjs";
 import { normalizeOpenIssues, formatBacklogForPrompt } from "./lib/scout-dedup.mjs";
+import { normalizeRejectedIssues, formatRejectionsForPrompt } from "./lib/scout-rejections.mjs";
 import { planScoutActions, generateSummary } from "./lib/scout-plan.mjs";
 
 const args = process.argv.slice(2);
@@ -56,6 +57,7 @@ const PROJECTS = [
 - Telegram 알림 + 픽 로직
 - Node.js + pnpm + Vitest
 - 실 상용 워커 — playbook 에 lesson:/error dispatch 발생 소스
+실행 환경: Vercel + Supabase + GitHub Actions self-hosted runner (home-mbp, macOS). 직접 운영하는 Linux 서버/컨테이너 없음
 관심: 데이터 파이프라인, 관측 / silent 실패 방어, CI race condition, LLM 기반 분석, 시계열 데이터`,
   },
   {
@@ -69,6 +71,7 @@ const PROJECTS = [
 - Blogger API v3 자동 발행 (8 슬롯/일, OAuth 토큰 관리)
 - Next.js 15 + better-sqlite3 + GitHub Actions self-hosted runner (home-mbp)
 - 실 상용 워커 — Phase 1 운영 중 (2026-04-27 첫 풀 발행 9건 cover)
+실행 환경: GitHub Actions self-hosted runner (home-mbp, macOS) + 로컬 SQLite. 직접 운영하는 Linux 서버 없음, 자체 도메인 메일 발송 없음 (발행은 Blogger API)
 관심: 키워드 트렌드 분석, semantic dedup, 자동 콘텐츠 파이프라인, self-hosted runner, OAuth 토큰 만료 관리, 4-source aggregation`,
   },
 ];
@@ -81,7 +84,7 @@ const PROJECTS = [
 // articles 자체를 cap 으로 잘라 prompt 와 dispatch 영역을 1:1 일치시킴.
 const ARTICLES_CAP = 30;
 
-async function scoutArticles(articles, openIssues = []) {
+async function scoutArticles(articles, openIssues = [], rejected = []) {
   const articleList = articles
     .map((a, i) => `${i + 1}. [${a.title}] — ${a.description.slice(0, 300)}`)
     .join("\n");
@@ -134,11 +137,17 @@ ${wrappedArticles}
 
 ${formatBacklogForPrompt(openIssues)}
 
+## 최근 기각된 워커 매칭 (사람이 검토 후 닫음 — 같은 이유로 닫힐 매칭은 내지 말 것)
+
+${formatRejectionsForPrompt(rejected)}
+
 ## 평가 기준 (모두 AND)
 
 1. **구체적 적용 가능** — 해당 프로젝트 기존 코드/아키텍처에 구체적으로 적용 가능한 변경
 2. **즉시 실행 가능** — 추가 리서치 없이 바로 착수
 3. **측정 가능한 효과** — 성능/비용/안정성/UX 등 측정 가능
+4. **기사에서 나온 기법** — action_plan 은 기사가 실제로 소개한 도구·기법이어야 함. 기사가 사건 보도·타 분야 사례일 뿐인데 "점검한다 / 규칙을 적용한다" 식 일반론을 지어내면 탈락
+5. **실행 환경 일치** — 프로젝트 정보의 "실행 환경" 에 없는 구성요소 (예: 직접 운영하는 Linux 서버) 를 전제로 한 기사는 탈락
 
 ## 출력 규칙
 
@@ -281,6 +290,31 @@ function fetchOpenScoutIssues() {
   }
 }
 
+// cycle 1706: 닫힌(not planned) 이슈의 triage 사유를 프롬프트로 되먹임 (lib/scout-rejections.mjs).
+// --limit 는 조회 범위일 뿐 — 프롬프트에 들어가는 양은 formatRejectionsForPrompt 가 자른다.
+function fetchRejectedScoutIssues() {
+  try {
+    const out = execFileSync(
+      "gh",
+      [
+        "issue", "list",
+        "--repo", HUB_REPO,
+        "--state", "closed",
+        "--label", "scout-idea",
+        "--search", "reason:\"not planned\" sort:updated-desc",
+        "--limit", "100",
+        "--json", "number,title,labels,stateReason,closedAt,comments",
+      ],
+      { encoding: "utf-8", timeout: 60000, stdio: ["ignore", "pipe", "pipe"], maxBuffer: 32 * 1024 * 1024 },
+    );
+    return normalizeRejectedIssues(JSON.parse(out));
+  } catch (err) {
+    // fail-soft: 조회 실패 시 기각 사례 없이 진행 — 경고만
+    console.warn(`   ⚠️ 기각 scout-idea 조회 실패 → 기각 사례 미반영: ${err.message}`);
+    return [];
+  }
+}
+
 function commentReappearance(dup, match, article) {
   const body = `🔁 **재등장** — 같은 테마가 새 기사에서 다시 감지됨 (${dup.via}${dup.score ? ` ${dup.score.toFixed(2)}` : ""})
 
@@ -328,8 +362,11 @@ async function main() {
   const openIssues = fetchOpenScoutIssues();
   console.log(`   열린 scout-idea 백로그: ${openIssues.length}건 (dedup 참조)\n`);
 
+  const rejected = fetchRejectedScoutIssues();
+  console.log(`   기각 사례: ${rejected.length}건 (프롬프트 반영)\n`);
+
   console.log("2️⃣ Gemini 매칭...");
-  const matches = await scoutArticles(articles, openIssues);
+  const matches = await scoutArticles(articles, openIssues, rejected);
   console.log(`   📊 ${matches.length}개 매칭\n`);
 
   // 분기 (lib/scout-plan.mjs — 순수 로직):
