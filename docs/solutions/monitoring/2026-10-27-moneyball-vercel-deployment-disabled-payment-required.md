@@ -53,6 +53,7 @@ DEPLOYMENT_DISABLED
 - **cycle 1655 (2026-12-14) — 재발 (2차 차단, 2026-12-11 12:37Z~)**: 12-10 해소 확인 약 하루 뒤 다시 402. moneyball `/`·`/api/health`·`/api/version` 과 **허브 `playbook-virid-xi.vercel.app` 도 402** → 1차와 같이 계정 전체 차단. inbound 6건 close (#6196/#6200/#6201/#6202/#6204 는 402 family, #6195 는 gateway blip). `triageInbound({live402: true})` 6/6 자동 분류, unknown 0. 교훈: "해소"는 한 번의 200 확인으로 확정되지 않는다. 결제·한도형 차단은 원인(결제 수단, 월 한도 주기)이 해결되지 않으면 바로 재발하므로 해소 후 며칠은 재확인 대상으로 둔다. TODOS P0 재등록.
 
 - **cycle 1660 (2026-12-14) — 처리 방식 변경: 닫지 말고 1건 열어두기**: #6196 을 닫은 지 10분 만에 같은 fingerprint 로 #6208 이 새로 생김. 원인은 우리 쪽 처리 방식. `auto-ingest.yml` 의 dedup 은 **열린** 이슈만 찾으므로, 이슈를 닫으면 다음 실패(3시간 주기)가 새 이슈를 만든다. 1·2차 차단 동안 수동 close 한 100건 이상이 거의 다 이렇게 생긴 것. → #6208 을 `blocked-external` 라벨로 열어두고 재발은 코멘트로 흡수. 닫는 조건은 `/api/health` 200 회복.
+- **cycle 1661 (2026-12-14) — 같은 원인, 다른 fingerprint 는 별도 추적 이슈**: heartbeat-stale (#6209, `pipeline_runs` 마지막 성공 2026-12-12T03:17Z, 45.4h) 도 402 fan-out. `pipeline_runs` 는 Vercel `/api/pipeline` 라우트가 기록하고 CF Worker cron 이 호출하므로 402 동안 성공 행이 안 쌓인다. auto-ingest dedup 은 fingerprint 단위라 #6208 에 합쳐지지 않음 → #6209 도 `blocked-external` 로 열어둠. 지금 열린 추적 이슈 2건 (health-alert / heartbeat-stale). 나머지 fan-out fingerprint (runtime-error-alert / deploy-drift-alert / backfill) 가 들어오면 같은 방식.
 
 ## 사전 탐지 방법
 
