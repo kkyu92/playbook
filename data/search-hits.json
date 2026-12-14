@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1255,
+  "totalInvocations": 1256,
   "skipped": 33,
-  "searched": 1222,
-  "hit": 614,
+  "searched": 1223,
+  "hit": 615,
   "noMatch": 608,
-  "lastUpdated": "2026-12-14T00:27:12.165Z",
+  "lastUpdated": "2026-12-14T00:30:02.150Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -354,7 +354,7 @@
     "project-ops/ai-code-accountability-platform-regulation-guardrails": 1,
     "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 6,
     "solutions/monitoring/2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase": 4,
-    "solutions/monitoring/_compiled-truth": 2,
+    "solutions/monitoring/_compiled-truth": 3,
     "journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy": 1,
     "journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final": 1,
     "harness-engineering/wiki-journal-append-only-lint-false-positive-status": 1,
@@ -386,8 +386,9 @@
     "data-engineering/url-tracking-parameter-cleansing-knowledge-hub": 1,
     "prompt-engineering/agent-human-readable-writing-guidelines": 1,
     "solutions/llm-generation/2026-12-10-unsourced-identifiers-claims": 1,
-    "journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea": 1,
-    "journal/playbook-journal-090-incident-followup-reminder-3-health-alert-heartbea": 1
+    "journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea": 2,
+    "journal/playbook-journal-090-incident-followup-reminder-3-health-alert-heartbea": 1,
+    "journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error-": 1
   },
   "noMatchQueries": [
     {
@@ -501,6 +502,6 @@
     "diagnosis phase time budget minimal scan fast vs thorough tradeoff": 1,
     "journal weekly report isolated nodes no connections exempt": 1
   },
-  "keywordSearched": 34,
-  "totalQueries": 1299
+  "keywordSearched": 35,
+  "totalQueries": 1300
 }
