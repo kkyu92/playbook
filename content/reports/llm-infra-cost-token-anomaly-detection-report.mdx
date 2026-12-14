@@ -1,0 +1,103 @@
+---
+title: LLM 인프라 비용 및 토큰 소모량 이상 징후 자동 감지 리포트 작성 패턴
+category: reports
+date: "2026-12-14"
+tags:
+  - llm-infra
+  - cost-optimization
+  - anomaly-detection
+  - observability
+  - automated-reporting
+  - reports
+confidence: 1
+connections: [reports/llm-app-performance-cost-automated-reporting, infrastructure/cloud-cost-runaway-guardrails-sentry-alerting, harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns, evaluation/llm-agent-observability-spanlens-trace-monitoring, project-ops/ai-api-quota-monitoring-integrated-dashboard]
+status: draft
+description: 프로덕션 환경에서 대규모 LLM 인프라 비용과 토큰 소모량의 이상 징후를 조기에 감지하고 리포팅하는 아키텍처 패턴 가이드
+type: entry
+source: gap-pull
+---
+
+## 핵심 개념과 중요성
+
+대규모 LLM(Large Language Model) 인프라를 프로덕션 환경에서 운영할 때, 토큰(Token) 소모량 급증과 인프라 비용 폭주(Cost Runaway)는 비즈니스 연속성을 위협하는 주요 요인입니다. 프롬프트 최적화 실패, 무한 에이전트 루프(Agent Loop), 혹은 예상치 못한 트래픽 유입으로 인해 단 몇 시간 만에 막대한 API 비용이 발생할 수 있습니다. 이를 방지하기 위해 실시간 메트릭 수집을 넘어선 자동화된 이상 징후 감지(Anomaly Detection) 리포트 작성 패턴이 필수적입니다.
+
+비용 이상 징후 리포팅 시스템은 단순히 비용 발생 내역을 사후에 보여주는 것을 넘어, 토큰 사용량의 시계열 패턴(Time-series Pattern)을 분석하고 정규 분포 기반의 임계값(Threshold)을 초과할 때 운영팀에 즉각적인 컨텍스트를 제공하는 것을 목표로 합니다.
+
+## 아키텍처 및 데이터 흐름
+
+토큰 소모량 이상 감지 파이프라인은 로그 수집, 실시간 집계, 이상 판정, 그리고 리포트 생성 및 알림의 4단계로 구성됩니다. 아래 다이어그램은 이 과정의 흐름을 나타냅니다.
+
+```mermaid
+flowchart TD
+    A[LLM Gateway / API Calls] -->|Emit Spans / Metrics| B[Collector & Stream Processor]
+    B -->|Sliding Window Aggregation| C[Anomaly Detection Engine]
+    C -->|Threshold Breach| D[Automated Report Generator]
+    D -->|Slack / Webhook Dispatch| E[Operations & Engineering Team]
+```
+
+## 구현 예제: 토큰 소모량 이상 감지 스크립트
+
+다음은 Python을 활용하여 슬라이딩 윈도우(Sliding Window) 방식으로 토큰 소비량의 급증을 감지하고 리포트 페이로드를 생성하는 파이썬 코드 예제입니다.
+
+```python
+import time
+from typing import Dict, List
+
+class TokenAnomalyDetector:
+    def __init__(self, threshold_multiplier: float = 2.0):
+        self.threshold_multiplier = threshold_multiplier
+        self.history: List[int] = []
+
+    def evaluate(self, current_batch_tokens: int) -> Dict[str, any]:
+        if len(self.history) < 5:
+            self.history.append(current_batch_tokens)
+            return {'status': 'learning', 'is_anomaly': False}
+
+        avg_tokens = sum(self.history) / len(self.history)
+        threshold = avg_tokens * self.threshold_multiplier
+
+        is_anomaly = current_batch_tokens > threshold
+        report = {
+            'is_anomaly': is_anomaly,
+            'current': current_batch_tokens,
+            'baseline_avg': avg_tokens,
+            'threshold': threshold,
+            'timestamp': time.time()
+        }
+
+        self.history.append(current_batch_tokens)
+        if len(self.history) > 50:
+            self.history.pop(0)
+
+        return report
+
+# Usage Example
+detector = TokenAnomalyDetector(threshold_multiplier=1.8)
+# Simulate streaming token metrics
+metrics_stream = [1200, 1300, 1250, 1400, 1350, 4500]
+for val in metrics_stream:
+    res = detector.evaluate(val)
+    if res['is_anomaly']:
+        print(f'Anomaly Detected! Current tokens ({res["current"]}) exceeded threshold ({res["threshold"]:.2f})')
+```
+
+## 트레이드오프
+
+- 고정 임계값 방식 대 동적 통계 모델:
+  - 언제 좋은지: 트래픽 패턴이 비교적 균일한 초기 서비스 단계에서는 단순 임계값 설정이 직관적이고 구현이 쉽습니다.
+  - 언제 나쁜지: 비즈니스 확장에 따라 주야간 트래픽 변동이 심한 환경에서는 오탐지(False Positive)가 급증합니다.
+- 실시간 스트리밍 분석 대 배치 집계:
+  - 언제 좋은지: 비용 폭주를 실시간으로 차단해야 하는 미션 크리티컬 프로덕션 환경에는 실시간 스트리밍이 필수적입니다.
+  - 언제 나쁜지: 인프라 구축 및 유지 관리 비용이 증가하며, 가벼운 사내 도구에는 과도한 아키텍처(Over-engineering)가 될 수 있습니다.
+- 상세 페이로드 포함 리포트 대 요약 알림:
+  - 언제 좋은지: 문제 발생 시 어떤 프롬프트나 에이전트 루프가 원인인지 즉각 파악할 수 있어 디버깅 시간이 단축됩니다.
+  - 언제 나쁜지: 민감한 데이터나 대량의 프롬프트 내용이 알림 채널에 노출될 경우 보안 및 개인정보 리스크가 발생합니다.
+
+## 실전 체크리스트
+
+- [ ] 슬라이딩 윈도우 기반의 토큰 소모량 베이스라인이 정상적으로 계산되고 있는가?
+- [ ] 급격한 비용 폭주 발생 시 < 3분 이내에 운영팀 채널로 자동 리포트가 전송되는가?
+- [ ] 오탐지 비율을 줄이기 위한 동적 임계값 보정 로직이 포함되어 있는가?
+- [ ] 리포트 페이로드 내에 민감한 사용자 프롬프트나 개인정보가 마스킹 처리되어 있는가?
+- [ ] 이상 징후 감지 시 자동 차단(Circuit Breaker) 메커니즘과 연동 가능한가?
+- [ ] 비용 리포트 데이터가 장기 보관을 위해 시계열 스토리지에 적절히 로깅되는가?
