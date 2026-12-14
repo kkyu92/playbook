@@ -1,0 +1,93 @@
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import fs from "fs";
+import os from "os";
+import path from "path";
+import yaml from "js-yaml";
+import { spawnSync } from "child_process";
+
+// notify-workers.yml 의 "Notify worker repos" 단계를 그대로 꺼내 가짜 gh 로 실행한다.
+// run #64 (2026-12-14): silver-autopilot 에 hub-update 라벨이 없었고 `gh label create ... 2>/dev/null || true`
+// 가 실패 사유를 지워 "label not found" 만 남았다. set -e 라 실패한 워커 뒤의 워커는 전달조차 안 되는 구조였다.
+const WORKFLOW = path.join(process.cwd(), ".github", "workflows", "notify-workers.yml");
+
+const FAKE_GH = `#!/bin/bash
+args="$*"
+echo "$1 $2 $(echo "$args" | grep -o 'kkyu92/[a-z-]*' | head -1)" >> "$GH_LOG"
+case "$args" in
+  "issue list"*) exit 0;;
+  "api repos/$FAIL_REPO/labels/hub-update"*) exit 1;;
+  "api "*) exit 0;;
+  "label create"*"$FAIL_REPO"*) echo "HTTP 403: Resource not accessible by personal access token" >&2; exit 1;;
+  "label create"*) exit 0;;
+  "issue create"*|"issue comment"*) echo "https://example.invalid/1"; exit 0;;
+esac
+`;
+
+let dir;
+
+function runStep(env) {
+  const doc = yaml.load(fs.readFileSync(WORKFLOW, "utf-8"));
+  const step = doc.jobs.notify.steps.find((s) => s.name === "Notify worker repos");
+  const script = path.join(dir, "notify.sh");
+  fs.writeFileSync(script, step.run.replaceAll("/tmp/", `${dir}/`));
+  const res = spawnSync("bash", ["-e", script], {
+    cwd: process.cwd(),
+    encoding: "utf-8",
+    env: {
+      ...process.env,
+      PATH: `${path.join(dir, "bin")}:${process.env.PATH}`,
+      GH_LOG: path.join(dir, "gh.log"),
+      GH_TOKEN: "x",
+      HUB_REPO: "kkyu92/playbook",
+      HUB_RUN_URL: "u",
+      HUB_HEAD: "h",
+      ONLY_WORKER: "",
+      FAIL_REPO: "none/none",
+      ...env,
+    },
+  });
+  const calls = fs.existsSync(path.join(dir, "gh.log"))
+    ? fs.readFileSync(path.join(dir, "gh.log"), "utf-8").trim().split("\n")
+    : [];
+  return { ...res, calls };
+}
+
+describe("notify-workers.yml — Notify worker repos 단계", () => {
+  beforeEach(() => {
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), "notify-step-"));
+    fs.mkdirSync(path.join(dir, "bin"));
+    fs.writeFileSync(path.join(dir, "bin", "gh"), FAKE_GH, { mode: 0o755 });
+    const entry = [{ title: "t", path: "content/x/y.mdx", description: "d" }];
+    // 실패시킬 워커(blog-autopilot)가 알파벳순 첫 번째 — 뒤 워커가 계속 전달되는지 본다
+    fs.writeFileSync(
+      path.join(dir, "buckets.json"),
+      JSON.stringify({ "blog-autopilot": entry, moneyball: entry, "silver-autopilot": entry }),
+    );
+  });
+  afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+  it("한 워커가 실패해도 나머지 워커에 전달하고, 실패 사유를 출력한 뒤 exit 1", () => {
+    const r = runStep({ FAIL_REPO: "kkyu92/blog-autopilot" });
+    expect(r.status).toBe(1);
+    expect(r.stdout).toContain("HTTP 403");
+    expect(r.calls).toContain("issue create kkyu92/moneyballscore");
+    expect(r.calls).toContain("issue create kkyu92/silver-autopilot");
+    expect(r.calls).not.toContain("issue create kkyu92/blog-autopilot");
+    expect(fs.readFileSync(path.join(dir, "notify-failed.txt"), "utf-8").trim()).toBe("blog-autopilot");
+  });
+
+  it("전부 성공하면 exit 0", () => {
+    const r = runStep({});
+    expect(r.status).toBe(0);
+    expect(r.calls.filter((c) => c.startsWith("issue create"))).toHaveLength(3);
+  });
+
+  it("only_worker 는 그 워커에만 전달 (부분 실패 복구 시 중복 알림 방지)", () => {
+    const r = runStep({ ONLY_WORKER: "silver-autopilot" });
+    expect(r.status).toBe(0);
+    expect(r.calls.filter((c) => c.startsWith("issue"))).toEqual([
+      "issue list kkyu92/silver-autopilot",
+      "issue create kkyu92/silver-autopilot",
+    ]);
+  });
+});

@@ -2,7 +2,7 @@
 
 코드 게이트 승격: ✅ 완료 — `.claude/commands/ci-github-actions-guard.md` (2026-05-07, cycle 141)
 
-## 종합 (13건, 최종 갱신 2026-12-14)
+## 종합 (15건, 최종 갱신 2026-12-15)
 
 - **재발 횟수**: 28건+ (notify-workers 계열 4건 + billing-block 3 레포 + MockResult<T> type 재발 6건 + PR branch old-base audit 1건 + push race BRANCHED block 5건 + compareModels-shadow test sync gap 1건 + knip cleanup lockfile drift 1건 + worker unconditional inject test mismatch 5건 + issue body control chars jq parse 2건 + heredoc column-0 회귀 20+ 연속 + moneyball combo-check timeout 2건 + unpushed fix 재발 4건+)
 - **현재 최선 해결책**: `docs/solutions/ci-github-actions/` 개별 solution 참조
@@ -59,6 +59,7 @@
 12. [2026-10-21 — moneyball lotto combo-check test timeout](2026-10-21-moneyball-lotto-combo-check-test-timeout.md) — 단일 테스트 간헐 timeout 2회 (moneyball 워커 영역)
 13. [2026-11-09 — unpushed fix recurs on origin-based branches](2026-11-09-unpushed-fix-recurs-on-origin-based-branches.md) — 로컬 fix 미push → 매일 재발 + auto-ingest PR 41건 적체
 14. [2026-12-14 — push policy dependent workflow silent death](2026-12-14-push-policy-dependent-workflow-silent-death.md) — PR 트리거 소멸 + 얕은 checkout, 워커 push 채널 6개월 정지 (cycle 1694). PR 전용 트리거 게이트화 (cycle 1696)
+15. [2026-12-15 — notify-workers label create error swallowed](2026-12-15-notify-workers-label-create-error-swallowed.md) — 같은 워크플로 오류 삼킴 2회째. 워커별 실패 격리 + `only_worker` 재전달 + 단계 실행 테스트 (cycle 1705)
 
 ## 승격 후보 분석
 

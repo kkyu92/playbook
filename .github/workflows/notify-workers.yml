@@ -24,6 +24,9 @@ on:
       base_sha:
         description: "분석 base SHA (default = HEAD~1)"
         required: false
+      only_worker:
+        description: "이 워커에만 전달 (부분 실패 복구용 — 성공한 워커 중복 알림 방지)"
+        required: false
 
 permissions:
   contents: write
@@ -48,6 +51,11 @@ jobs:
           MSG=$(git log -1 --format='%s' HEAD)
           echo "🔍 AUTHOR=$AUTHOR"
           echo "🔍 MSG=$MSG"
+          # 수동 복구 실행은 HEAD 가 봇 커밋(auto-ingest 등)이어도 진행
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [ "$AUTHOR" = "github-actions[bot]" ] || [[ "$MSG" == *"notify-workers"* ]]; then
             echo "🛡️ self-loop guard — skip"
             echo "skip=true" >> "$GITHUB_OUTPUT"
@@ -151,6 +159,7 @@ jobs:
           HUB_REPO: ${{ github.repository }}
           HUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           HUB_HEAD: ${{ github.sha }}
+          ONLY_WORKER: ${{ github.event.inputs.only_worker }}
         run: |
           set -euo pipefail
 
@@ -159,9 +168,51 @@ jobs:
             exit 1
           fi
 
+          # 한 워커 전달. 실패 사유를 삼키지 않고 그대로 찍는다 — run #64 는
+          # `gh label create ... 2>/dev/null || true` 가 사유를 지워 "label not found" 만 남았다.
+          notify_one() {
+            local repo="$1" count="$2" body="$3" existing err
+            existing=$(gh issue list \
+              --repo "$repo" \
+              --state open \
+              --label "hub-update" \
+              --limit 1 \
+              --json number \
+              --jq '.[0].number // empty') || return 1
+
+            if [ -n "$existing" ]; then
+              echo "  ↳ 기존 open issue #$existing 에 comment append"
+              gh issue comment "$existing" --repo "$repo" --body "$body" || return 1
+              return 0
+            fi
+
+            echo "  ↳ 신규 issue 생성"
+            if ! gh api "repos/$repo/labels/hub-update" --silent 2>/dev/null; then
+              if ! err=$(gh label create hub-update \
+                --repo "$repo" \
+                --color "0075ca" \
+                --description "허브에서 흡수 대상 변경" 2>&1); then
+                echo "::error::$repo 에 hub-update 라벨이 없고 생성도 실패 (GH_PAT 의 이 레포 쓰기 권한 확인): $err"
+                return 1
+              fi
+            fi
+
+            gh issue create \
+              --repo "$repo" \
+              --title "📣 hub-update — ${count} entries 흡수 대기 ($(date -u +%Y-%m-%d))" \
+              --label "hub-update" \
+              --body "$body" || return 1
+          }
+
           # 워커 → 레포 매핑은 workers.config.json 의 workers.<name>.repo 단일 소스
           # (하드코딩 표가 registered 와 어긋나 silver-autopilot 이 매번 누락되던 문제, cycle 1694)
+          # 한 워커 실패가 나머지 전달을 막지 않도록 끝까지 돌고 마지막에 실패 처리 (cycle 1705)
+          FAILED=()
+          : > /tmp/notify-failed.txt
           for worker in $(jq -r 'keys[]' /tmp/buckets.json); do
+            if [ -n "${ONLY_WORKER:-}" ] && [ "$worker" != "$ONLY_WORKER" ]; then
+              continue
+            fi
             repo=$(jq -r --arg w "$worker" '.workers[$w].repo // empty' workers.config.json)
             if [ -z "$repo" ]; then
               echo "::warning::unknown worker '$worker' (mapping 누락) — skip"
@@ -197,39 +248,24 @@ jobs:
           - Hub run: ${HUB_RUN_URL}
           - 자동 생성: \`notify-workers.yml\` (양방향 무한성장 push channel)"
 
-            # 기존 open hub-update issue 검색
-            EXISTING=$(gh issue list \
-              --repo "$repo" \
-              --state open \
-              --label "hub-update" \
-              --limit 1 \
-              --json number \
-              --jq '.[0].number // empty')
-
-            if [ -n "$EXISTING" ]; then
-              echo "  ↳ 기존 open issue #$EXISTING 에 comment append"
-              gh issue comment "$EXISTING" --repo "$repo" --body "$BODY"
-            else
-              echo "  ↳ 신규 issue 생성"
-              # hub-update label 없으면 생성
-              gh label create hub-update \
-                --repo "$repo" \
-                --color "0075ca" \
-                --description "허브에서 흡수 대상 변경" 2>/dev/null || true
-
-              gh issue create \
-                --repo "$repo" \
-                --title "📣 hub-update — ${COUNT} entries 흡수 대기 ($(date -u +%Y-%m-%d))" \
-                --label "hub-update" \
-                --body "$BODY"
+            if ! notify_one "$repo" "$COUNT" "$BODY"; then
+              echo "::error::$worker ($repo) 전달 실패"
+              FAILED+=("$worker")
+              echo "$worker" >> /tmp/notify-failed.txt
             fi
           done
+
+          if [ "${#FAILED[@]}" -gt 0 ]; then
+            echo "::error::전달 실패 워커: ${FAILED[*]} — 원인 해소 후 워커별 재전달: gh workflow run notify-workers.yml -f base_sha=<before SHA> -f only_worker=<worker>"
+            exit 1
+          fi
 
       - name: Self-report on failure
         if: failure()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          BASE_SHA: ${{ github.event.before || github.event.inputs.base_sha || 'HEAD~1' }}
         run: |
           set -e
           gh label create hub-self-report --color "b60205" --description "허브 workflow 자체 실패" 2>/dev/null || true
@@ -241,7 +277,11 @@ jobs:
             --json number \
             --jq '.[0].number // empty')
 
+          FAILED_WORKERS=$(paste -sd, /tmp/notify-failed.txt 2>/dev/null || true)
           BODY="🚨 notify-workers.yml run #${GITHUB_RUN_NUMBER} 실패 — Push channel 차질.
+
+          전달 실패 워커: ${FAILED_WORKERS:-(알림 단계 이전 실패 — run 로그 확인)}
+          재전달: \`gh workflow run notify-workers.yml -f base_sha=${BASE_SHA} -f only_worker=<worker>\`
 
           Run: ${RUN_URL}"
 

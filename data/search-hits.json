@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1301,
+  "totalInvocations": 1302,
   "skipped": 33,
-  "searched": 1268,
-  "hit": 658,
+  "searched": 1269,
+  "hit": 659,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T03:15:23.047Z",
+  "lastUpdated": "2026-12-14T23:26:52.144Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -194,7 +194,7 @@
     "solutions/develop-cycle-hub/2026-06-11-index-md-rebase-conflict-auto-regenerate": 1,
     "retros/2026-05-13-cycle-456": 2,
     "journal/playbook-journal-052-5-21-ci-silent-drift-feat-test-push-7": 1,
-    "solutions/ci-github-actions/2026-05-01-notify-workers-heredoc-eof-gap": 5,
+    "solutions/ci-github-actions/2026-05-01-notify-workers-heredoc-eof-gap": 6,
     "retros/2026-05-21-cycles-948-950": 1,
     "harness-engineering/agentic-jit-near-threshold-false-negative-ls-fallback": 1,
     "data-engineering/rag-embedding-update-pipeline-realtime-strategies": 3,
@@ -421,7 +421,7 @@
     "harness-engineering/llm-application-error-exception-handling-patterns": 1,
     "solutions/llm-generation/_compiled-truth": 3,
     "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1,
-    "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 1,
+    "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 2,
     "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 2,
     "agents/multi-agent-task-orchestration-delegation-patterns": 1,
     "harness-engineering/distributed-harness-patterns-for-llm-applications": 1,
@@ -533,6 +533,6 @@
     "diagnosis phase time budget minimal scan fast vs thorough tradeoff": 1,
     "journal weekly report isolated nodes no connections exempt": 1
   },
-  "keywordSearched": 80,
-  "totalQueries": 1345
+  "keywordSearched": 81,
+  "totalQueries": 1346
 }
