@@ -1,0 +1,96 @@
+import { describe, it, expect } from "vitest";
+import {
+  addBacklinksWithCap,
+  inferCategoryFromText,
+  normalizeSlug,
+  slugifyTitle,
+} from "../generate-lesson.mjs";
+import { MAX_CONNECTIONS } from "../lib/bidirectional-sync.mjs";
+
+function node(slug, connections = [], date = "2026-01-01") {
+  return {
+    slug,
+    original: { slug, frontmatter: { connections: [...connections], date } },
+    newConnections: [...connections],
+  };
+}
+
+describe("addBacklinksWithCap — 역방향 링크 + cap 축출", () => {
+  it("대상에 신규 slug 역링크 추가, 중복 추가 X", () => {
+    const map = new Map([["a/x", node("a/x", ["a/y"])], ["a/y", node("a/y", ["a/x"])]]);
+    const newEntry = { slug: "a/new", frontmatter: { connections: ["a/x", "a/x", "a/missing"] } };
+    const evictions = addBacklinksWithCap(map, newEntry);
+    expect(evictions).toEqual([]);
+    expect(map.get("a/x").newConnections).toEqual(["a/y", "a/new"]);
+  });
+
+  it("cap 초과 시 가장 오래된 연결을 축출하고 상대편 역링크도 제거", () => {
+    const full = Array.from({ length: MAX_CONNECTIONS }, (_, i) => `b/n${String(i).padStart(2, "0")}`);
+    const entries = [node("b/target", full)];
+    full.forEach((s, i) => {
+      // n03 만 가장 오래됨 — 나머지는 최신
+      entries.push(node(s, ["b/target"], i === 3 ? "2025-01-01" : "2026-06-01"));
+    });
+    const map = new Map(entries.map((e) => [e.slug, e]));
+    const evictions = addBacklinksWithCap(map, { slug: "b/new", frontmatter: { connections: ["b/target"] } });
+
+    expect(evictions).toEqual([{ from: "b/target", evicted: "b/n03" }]);
+    const target = map.get("b/target").newConnections;
+    expect(target).toHaveLength(MAX_CONNECTIONS);
+    expect(target).toContain("b/new");
+    expect(target).not.toContain("b/n03");
+    expect(map.get("b/n03").newConnections).not.toContain("b/target");
+  });
+
+  it("신규 entry 는 축출 대상에서 보호", () => {
+    const full = Array.from({ length: MAX_CONNECTIONS }, (_, i) => `c/n${i}`);
+    const entries = [node("c/target", full), ...full.map((s) => node(s, ["c/target"], "2026-06-01"))];
+    const map = new Map(entries.map((e) => [e.slug, e]));
+    addBacklinksWithCap(map, { slug: "c/new", frontmatter: { connections: ["c/target"] } });
+    expect(map.get("c/target").newConnections).toContain("c/new");
+  });
+});
+
+describe("inferCategoryFromText — 짧은 영문 키워드는 단어 단위", () => {
+  it("storage 의 'rag' 부분 문자열로 data-engineering 에 끌려가지 않음", () => {
+    expect(inferCategoryFromText("object storage 캐싱 전략")).toBe("infrastructure");
+  });
+
+  it("decision 의 'ci' 부분 문자열 무시", () => {
+    expect(inferCategoryFromText("architecture decision record")).toBe("harness-engineering");
+  });
+
+  it("단어로 쓴 RAG / CI 는 매칭", () => {
+    expect(inferCategoryFromText("RAG 검색 품질")).toBe("data-engineering");
+    expect(inferCategoryFromText("CI 캐시 최적화")).toBe("infrastructure");
+  });
+
+  it("긴 영문 키워드는 변형도 매칭 (agents, prompting)", () => {
+    expect(inferCategoryFromText("multi agents tool routing")).toBe("agents");
+    expect(inferCategoryFromText("prompting 기법")).toBe("prompt-engineering");
+  });
+
+  it("매칭 없으면 harness-engineering", () => {
+    expect(inferCategoryFromText("무관한 문장")).toBe("harness-engineering");
+  });
+});
+
+describe("normalizeSlug / slugifyTitle", () => {
+  it("대문자·특수문자·중복 대시 정리", () => {
+    expect(normalizeSlug("--Foo__Bar--baz!!-")).toBe("foobar-baz");
+  });
+
+  it("60자 자른 뒤 끝 대시 제거", () => {
+    const s = normalizeSlug(`${"a".repeat(59)}-bcd`);
+    expect(s).toBe("a".repeat(59));
+  });
+
+  it("undefined → 빈 문자열", () => {
+    expect(normalizeSlug(undefined)).toBe("");
+  });
+
+  it("한글만 있는 제목 → untitled", () => {
+    expect(slugifyTitle("에이전트 설계")).toBe("untitled");
+    expect(slugifyTitle("MCP 서버 Design")).toBe("mcp-design");
+  });
+});

@@ -68,7 +68,7 @@ function loadManifest() {
  *
  * 축출 기준: last_verified > date 로 정렬, 가장 오래된 것 우선 (신규 진입 보호).
  */
-function addBacklinksWithCap(workingMap, newEntry) {
+export function addBacklinksWithCap(workingMap, newEntry) {
   const evictions = [];
   for (const targetSlug of newEntry.frontmatter.connections) {
     const target = workingMap.get(targetSlug);
@@ -149,23 +149,33 @@ function persistNewEntryWithSync(newEntry) {
 
 // ─── Entry 생성 Core ──────────────────────────────────────────
 
-function inferCategoryFromText(topicText) {
+// 3자 이하 영문 키워드 ("ci", "rag", "ops", "mcp") 는 단어 단위로만 매칭 — 부분 문자열이면
+// "storage"→rag, "decision"→ci, "loops"→ops 처럼 엉뚱한 카테고리로 끌려간다 (cycle 1672).
+// 그보다 긴 영문 키워드는 "agents"/"prompting" 같은 변형을 잡도록 부분 문자열 유지, 한글은 조사가
+// 붙으므로 항상 부분 문자열.
+function keywordMatches(lowerText, keyword) {
+  if (!/^[a-z0-9]{1,3}$/.test(keyword)) return lowerText.includes(keyword);
+  return new RegExp(`(^|[^a-z0-9])${keyword}([^a-z0-9]|$)`).test(lowerText);
+}
+
+const CATEGORY_KEYWORDS = {
+  "prompt-engineering": ["프롬프트", "prompt", "system prompt"],
+  "context-engineering": ["컨텍스트", "context", "window", "토큰"],
+  "harness-engineering": ["하네스", "harness", "방법론", "워크플로우", "skill", "slash", "agent"],
+  agents: ["에이전트", "agent", "tool", "mcp", "function calling"],
+  evaluation: ["평가", "eval", "벤치마크", "환각", "hallucination"],
+  infrastructure: ["인프라", "서빙", "캐싱", "게이트웨이", "배포", "ci", "workflow", "github action"],
+  "frontend-ai": ["프론트", "react", "next", "frontend", "react native"],
+  "project-ops": ["ops", "프로젝트", "관리", "release", "monorepo"],
+  "data-engineering": ["data", "etl", "파이프라인", "pipeline", "embedding", "vector", "rag"],
+};
+
+export function inferCategoryFromText(topicText) {
   const lower = topicText.toLowerCase();
-  const keywords = {
-    "prompt-engineering": ["프롬프트", "prompt", "system prompt"],
-    "context-engineering": ["컨텍스트", "context", "window", "토큰"],
-    "harness-engineering": ["하네스", "harness", "방법론", "워크플로우", "skill", "slash", "agent"],
-    agents: ["에이전트", "agent", "tool", "mcp", "function calling"],
-    evaluation: ["평가", "eval", "벤치마크", "환각", "hallucination"],
-    infrastructure: ["인프라", "서빙", "캐싱", "게이트웨이", "배포", "ci", "workflow", "github action"],
-    "frontend-ai": ["프론트", "react", "next", "frontend", "react native"],
-    "project-ops": ["ops", "프로젝트", "관리", "release", "monorepo"],
-    "data-engineering": ["data", "etl", "파이프라인", "pipeline", "embedding", "vector", "rag"],
-  };
   let best = "harness-engineering";
   let score = 0;
-  for (const [cat, ks] of Object.entries(keywords)) {
-    const s = ks.filter((k) => lower.includes(k)).length;
+  for (const [cat, ks] of Object.entries(CATEGORY_KEYWORDS)) {
+    const s = ks.filter((k) => keywordMatches(lower, k)).length;
     if (s > score) { score = s; best = cat; }
   }
   return best;
@@ -189,7 +199,18 @@ export function stripCategoryPrefix(slug, cat) {
   return stripped;
 }
 
-function slugifyTitle(title) {
+/** Gemini 가 준 slug 를 ASCII kebab 60자 이내로 정리. 빈 문자열 가능 (호출측이 fallback). */
+export function normalizeSlug(raw) {
+  return (raw || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9-]/g, "")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 60)
+    .replace(/-$/, "");
+}
+
+export function slugifyTitle(title) {
   // ASCII kebab. 한글 제거 후 fallback. Gemini 가 "slug" 필드를 생성하지만 validation + fallback.
   return title
     .toLowerCase()
@@ -417,7 +438,7 @@ export async function generateCustomEntry({ topicText, category, extraContext, s
   console.log(`   Connections: ${payload.connections.length} → ${validConnections.length} (validated)`);
 
   // Slug: Gemini payload.slug 우선, 실패/충돌 시 fallback
-  let topicSlug = (payload.slug || "").toLowerCase().replace(/[^a-z0-9-]/g, "").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 60).replace(/-$/, "");
+  let topicSlug = normalizeSlug(payload.slug);
   // Category prefix 중복 방지 — Gemini 가 프롬프트 무시하고 slug 에 category 포함한 경우 strip.
   // 관찰된 오염: "harness-engineeringresponsible-vibe-coding-with-claude-harne" (붙어서 prefix, 60자 truncate 로 뒤 잘림)
   topicSlug = stripCategoryPrefix(topicSlug, cat);
@@ -464,7 +485,7 @@ export async function generateCustomEntry({ topicText, category, extraContext, s
     console.log(`🔗 역방향 업데이트: ${updatedFiles.length} 파일`);
   }
   if (evictions.length > 0) {
-    console.log(`✂️  cap 15 축출: ${evictions.length}건`);
+    console.log(`✂️  cap ${MAX_CONNECTIONS} 축출: ${evictions.length}건`);
     for (const e of evictions) console.log(`   ${e.from} ✂ ${e.evicted}`);
   }
 
