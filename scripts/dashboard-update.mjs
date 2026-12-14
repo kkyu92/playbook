@@ -14,6 +14,7 @@ import path from "path";
 import os from "os";
 import { execSync } from "child_process";
 import matter from "gray-matter";
+import { chainDistribution, chainsZeroInLastN, shipCount, consecutiveFail } from "./lib/cycle-metrics.mjs";
 
 const DASHBOARD = path.join(process.cwd(), "content", "reports", "closed-loop-health.mdx");
 const CYCLES_DIR = path.join(os.homedir(), ".develop-cycle-hub", "cycles");
@@ -29,7 +30,7 @@ function git(cmd) {
 }
 
 function countDispatch(subtype) {
-  const out = git(`git log --all --grep "subtype: ${subtype}" --oneline`);
+  const out = git(`git log --branches --remotes --grep "subtype: ${subtype}" --oneline`);
   return out ? out.split("\n").length : 0;
 }
 
@@ -51,35 +52,11 @@ function loadCycles() {
     .sort((a, b) => a.cycle_n - b.cycle_n);
 }
 
-function chainDistribution(cycles, lastN) {
-  const recent = cycles.slice(-lastN);
-  const dist = new Map();
-  let retroOnly = 0;
-  for (const c of recent) {
-    const chain = c.chain_selected || "unknown";
-    dist.set(chain, (dist.get(chain) || 0) + 1);
-    const outcome = c.execution?.outcome || c.outcome || "";
-    if (String(outcome).includes("retro-only")) retroOnly += 1;
-  }
-  return { dist, retroOnly, total: recent.length };
-}
-
-function chainsZeroInLastN(cycles, lastN, chainPool) {
-  const recent = cycles.slice(-lastN);
-  const used = new Set(recent.map((c) => c.chain_selected));
-  return chainPool.filter((c) => !used.has(c));
-}
-
-function shipCount(cycles, lastN) {
-  const recent = cycles.slice(-lastN);
-  return recent.filter((c) => c.pr_number).length;
-}
-
 function buildMetrics(cycles) {
   const lessonCount = countDispatch("lesson");
   const metaPatternCount = countDispatch("meta-pattern");
   const chainEvolutionCount = countDispatch("chain-evolution");
-  const recentMetaBody = git(`git log --all --grep "subtype: meta-pattern" --format="%B" -10`);
+  const recentMetaBody = git(`git log --branches --remotes --grep "subtype: meta-pattern" --format="%B" -10`);
   const t4met = recentMetaBody.includes("SKILL 갱신 필요");
   const lastN = 20;
   const chainPool = [
@@ -90,13 +67,14 @@ function buildMetrics(cycles) {
   const { dist, retroOnly, total } = chainDistribution(cycles, lastN);
   const zeroChains = chainsZeroInLastN(cycles, lastN, chainPool);
   const ship = shipCount(cycles, 10);
+  const fail5 = consecutiveFail(cycles, 5);
   const lastCycle = cycles[cycles.length - 1] || { cycle_n: 0 };
   const last5 = cycles.slice(-5).reverse();
 
   // Trigger 평가
   const triggers = {
     1: { current: chainEvolutionCount, threshold: 5, met: chainEvolutionCount >= 5 },
-    2: { current: "N/A", threshold: 5, met: false },
+    2: { current: fail5.met ? `${fail5.chain} 5연속` : "없음", threshold: 5, met: fail5.met },
     3: { current: lastCycle.cycle_n, threshold: 50, met: lastCycle.cycle_n % 50 === 0 && lastCycle.cycle_n > 0 },
     4: { current: t4met ? "감지됨" : "없음", threshold: 1, met: t4met },
     5: { current: zeroChains.length, threshold: "자율", met: zeroChains.length > 0 },
@@ -143,7 +121,7 @@ function renderMarkdown(m) {
 | **Input** | dispatch 누적 (lesson / meta-pattern / chain-evolution) | ${m.dispatch.lesson} / ${m.dispatch.metaPattern} / ${m.dispatch.chainEvolution} |
 | **Process** | chain pool 분포 (직전 20) | ${distStr} |
 | **Process** | retro-only 비율 | ${m.retroOnly.count}/${m.retroOnly.total} (${m.retroOnly.percent}%) |
-| **Output** | PR ship (직전 10) | ${m.ship10} |
+| **Output** | ship — PR 또는 main 직접 커밋 (직전 10) | ${m.ship10} |
 | **Feedback** | 0회 chain (직전 20) | ${m.zeroChains.join(", ") || "(없음)"} |
 
 ## skill-evolution Trigger 평가
