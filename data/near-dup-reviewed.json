@@ -36,6 +36,18 @@
       "b": "data-engineering/rag-unstructured-data-preprocessing-optimization",
       "reason": "앞쪽은 정제·청킹·중복 제거·임베딩/검색 최적화 허브, 뒤쪽은 원본 포맷별(PDF/OCR/HTML/Docx) 텍스트 추출과 추출 정확도 검증",
       "cycle": 1677
+    },
+    {
+      "a": "infrastructure/pnpm-catalog-workspace-version-management",
+      "b": "infrastructure/pnpm-devdep-override-dual-source-lockfile-mismatch",
+      "reason": "앞쪽은 catalog 로 워크스페이스 버전을 한곳에서 관리하는 예방책, 뒤쪽은 devDependencies+overrides 이중 지정 후 lockfile 미갱신으로 CI 가 깨진 사고 대응 (이미 서로 연결됨)",
+      "cycle": 1696
+    },
+    {
+      "a": "context-engineering/agentic-wiki-connection-graph-health-metrics",
+      "b": "context-engineering/agentic-wiki-metric-false-positive-yaml-format-assumption",
+      "reason": "앞쪽은 connection 그래프 건강도 지표와 curate 행동, 뒤쪽은 그 지표를 세는 스크립트가 YAML 형식 하나만 읽어 78% 오보를 낸 사고 (이미 서로 연결됨)",
+      "cycle": 1696
     }
   ]
 }
