@@ -12,6 +12,8 @@ export type CoverageCategory = {
   confidenceDeficit: number;
   oldestVerified: string | null;
   monthsStale: number;
+  hitRate: number | null;
+  demand: number;
   gapScore: number;
   status: "empty" | "low" | "ok" | "over";
 };

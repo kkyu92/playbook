@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1293,
+  "totalInvocations": 1296,
   "skipped": 33,
-  "searched": 1260,
-  "hit": 650,
+  "searched": 1263,
+  "hit": 653,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T02:45:16.270Z",
+  "lastUpdated": "2026-12-14T02:50:18.378Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -94,7 +94,7 @@
     "agents/ruflo-multi-agent-orchestration-claude-code-playbooks": 1,
     "harness-engineering/agentic-loop-analytical-chain-lite-mode": 9,
     "context-engineering/ai-agent-remote-management-ux-persistent-web-terminals": 1,
-    "infrastructure/wiki-knowledge-roi-3axis-measurement": 23,
+    "infrastructure/wiki-knowledge-roi-3axis-measurement": 24,
     "retros/2026-05-19-cycles-801-804": 6,
     "harness-engineering/agent-multi-frequency-knowledge-pipeline": 2,
     "reports/week-2026-21": 1,
@@ -207,7 +207,7 @@
     "agents/multi-stage-agent-task-scheduling-monitoring": 1,
     "prompt-engineering/llm-workflow-orchestration-business-logic-patterns": 1,
     "infrastructure/gemini-api-http-status-key-health-classification": 2,
-    "context-engineering/agent-multi-frequency-knowledge-pipeline": 1,
+    "context-engineering/agent-multi-frequency-knowledge-pipeline": 2,
     "harness-engineering/agentic-cycle-chain-diversity-rebalancing": 2,
     "context-engineering/agentic-batch-session-context-budget": 5,
     "context-engineering/ephemeral-credentials-session-llm-harness": 1,
@@ -405,7 +405,7 @@
     "harness-engineering/llm-cost-optimization-token-streaming-caching-systems": 1,
     "harness-engineering/rag-system-chunking-embedding-optimization": 1,
     "context-engineering/claude-code-session-context-persistence-ctx-plugin": 1,
-    "context-engineering/on-device-vector-db-jit-semantic-search": 1,
+    "context-engineering/on-device-vector-db-jit-semantic-search": 2,
     "data-engineering/llm-data-acquisition-high-quality-datasets": 1,
     "agents/multi-agent-interaction-patterns-design-methodologies": 1,
     "agents/multi-agent-system-interaction-collaboration-patterns": 1,
@@ -419,9 +419,10 @@
     "infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary": 3,
     "solutions/ci-github-actions/2026-11-09-unpushed-fix-recurs-on-origin-based-branches": 1,
     "harness-engineering/llm-application-error-exception-handling-patterns": 1,
-    "solutions/llm-generation/_compiled-truth": 2,
+    "solutions/llm-generation/_compiled-truth": 3,
     "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1,
-    "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 1
+    "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 1,
+    "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 2
   },
   "noMatchQueries": [
     {
@@ -453,11 +454,6 @@
       "query": "review-code PASS perfect score no debt zero technical debt stable",
       "timestamp": "2026-07-04T23:27:04.411Z",
       "topScore": 0.8368
-    },
-    {
-      "query": "local-only commits production system stale state feedback mismatch",
-      "timestamp": "2026-07-04T23:33:11.445Z",
-      "topScore": 0.8438
     },
     {
       "query": "BRANCHED local commits production deployment lag content not live",
@@ -513,18 +509,6 @@
       "query": "journal weekly report isolated nodes no connections exempt",
       "timestamp": "2026-10-19T23:23:11.714Z",
       "topScore": 0.8337
-    },
-    {
-      "query": "엔트리 본문 잘림 코드 블록 미닫힘 truncated",
-      "timestamp": "2026-12-14T01:07:53.133Z",
-      "topScore": 0.0649,
-      "mode": "keyword"
-    },
-    {
-      "query": "LLM 생성 본문 잘림 truncated maxOutputTokens finishReason",
-      "timestamp": "2026-12-14T01:09:52.132Z",
-      "topScore": 0.2281,
-      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -534,7 +518,6 @@
     "R6 user decision zone TODOS indefinite carry-over accumulation": 1,
     "automation R6 zone boundary agent cannot act": 1,
     "review-code PASS perfect score no debt zero technical debt stable": 1,
-    "local-only commits production system stale state feedback mismatch": 1,
     "BRANCHED local commits production deployment lag content not live": 1,
     "cross-link backfill graph density edge growth trajectory batch": 1,
     "periodic architectural review chain low frequency high impact audit": 1,
@@ -545,10 +528,8 @@
     "proactive backlog management autonomous clearance hub worker without user notification": 1,
     "TODOS carry-over item stale decay obsolete cleanup lifecycle management": 1,
     "diagnosis phase time budget minimal scan fast vs thorough tradeoff": 1,
-    "journal weekly report isolated nodes no connections exempt": 1,
-    "엔트리 본문 잘림 코드 블록 미닫힘 truncated": 1,
-    "LLM 생성 본문 잘림 truncated maxOutputTokens finishReason": 1
+    "journal weekly report isolated nodes no connections exempt": 1
   },
-  "keywordSearched": 72,
-  "totalQueries": 1337
+  "keywordSearched": 75,
+  "totalQueries": 1340
 }

@@ -3,7 +3,9 @@ import {
   analyzeCoverage,
   computeTarget,
   computeGapScore,
+  computeDemand,
   TARGET_FLOOR,
+  DEMAND_FLOOR,
 } from "../coverage-analyzer.mjs";
 
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -44,20 +46,32 @@ describe("computeTarget", () => {
 });
 
 describe("computeGapScore", () => {
-  it("target 도달 + confidence 충분 + fresh → 0", () => {
-    expect(computeGapScore({ count: 8, target: 8, confidenceDeficit: 0, monthsStale: 0 })).toBe(0);
+  it("target 도달 → 0", () => {
+    expect(computeGapScore({ count: 8, target: 8 })).toBe(0);
   });
 
   it("count 0 → size part = target * 3", () => {
-    expect(computeGapScore({ count: 0, target: 8, confidenceDeficit: 0, monthsStale: 0 })).toBe(24);
+    expect(computeGapScore({ count: 0, target: 8 })).toBe(24);
   });
 
-  it("confidence deficit 가산", () => {
-    expect(computeGapScore({ count: 8, target: 8, confidenceDeficit: 5, monthsStale: 0 })).toBe(5);
+  it("수요 계수 곱", () => {
+    expect(computeGapScore({ count: 0, target: 8, demand: 0.5 })).toBe(12);
   });
 
-  it("staleness 가산 (months * 0.5)", () => {
-    expect(computeGapScore({ count: 8, target: 8, confidenceDeficit: 0, monthsStale: 12 })).toBe(6);
+  it("over target → 0 (큰 카테고리가 점수를 얻지 않음 — 양의 피드백 폭주 회귀 방지)", () => {
+    expect(computeGapScore({ count: 400, target: 50, demand: 1 })).toBe(0);
+  });
+});
+
+describe("computeDemand", () => {
+  it("소비 데이터 없음 → 1", () => {
+    expect(computeDemand(null, 0.6)).toBe(1);
+    expect(computeDemand(0.2, 0)).toBe(1);
+  });
+
+  it("최고 카테고리 → 1, 한 번도 안 쓰인 카테고리 → floor", () => {
+    expect(computeDemand(0.6, 0.6)).toBe(1);
+    expect(computeDemand(0, 0.6)).toBe(DEMAND_FLOOR);
   });
 });
 
@@ -138,5 +152,41 @@ describe("analyzeCoverage — category status", () => {
     const agents = result.categories.find((c) => c.name === "agents");
     expect(harness.status).toBe("over"); // 10 > 8
     expect(agents.status).toBe("empty"); // 0
+  });
+});
+
+describe("analyzeCoverage — 소비 피드백 (cycle 1697)", () => {
+  it("archived 엔트리는 커버리지에서 제외", () => {
+    const archived = makeEntry("reports");
+    archived.frontmatter.status = "archived";
+    const result = analyzeCoverage({ entries: [archived, makeEntry("reports")] });
+    expect(result.categories.find((c) => c.name === "reports").count).toBe(1);
+    expect(result.totalEntries).toBe(1);
+  });
+
+  it("confidence 1 엔트리가 많아도 over-target 카테고리는 gap 이 아님", () => {
+    const entries = [
+      ...Array(40).fill(0).map(() => makeEntry("agents", 1)),
+      ...Array(8).fill(0).map(() => makeEntry("reports", 3)),
+    ];
+    const result = analyzeCoverage({ entries });
+    expect(result.gaps.map((g) => g.name)).not.toContain("agents");
+  });
+
+  it("같은 크기 결손이면 검색에 쓰이는 카테고리가 먼저", () => {
+    const used = makeEntry("infrastructure");
+    const unused = makeEntry("android-ai");
+    const filler = Array(20).fill(0).map(() => makeEntry("agents"));
+    const result = analyzeCoverage(
+      { entries: [used, unused, ...filler] },
+      { hitSlugs: [used.slug] },
+    );
+    const infra = result.categories.find((c) => c.name === "infrastructure");
+    const android = result.categories.find((c) => c.name === "android-ai");
+    expect(infra.demand).toBe(1);
+    expect(android.demand).toBe(DEMAND_FLOOR);
+    expect(infra.gapScore).toBeGreaterThan(android.gapScore);
+    // 빈 카테고리는 수요 판단 불가 → 1 (새 카테고리 성장 동결 방지)
+    expect(result.categories.find((c) => c.name === "reports").demand).toBe(1);
   });
 });

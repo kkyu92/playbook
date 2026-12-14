@@ -32,6 +32,7 @@ const CONTENT_DIR = path.join(process.cwd(), "content");
 // (머니볼 cycle 4313~4318 연도 전환 하드코딩 결함과 같은 유형, 허브 cycle 1644).
 const CURRENT_YEAR = new Date().getFullYear();
 const MANIFEST_PATH = path.join(process.cwd(), "src", "generated", "content-manifest.json");
+const SEARCH_HITS_PATH = path.join(process.cwd(), "data", "search-hits.json");
 
 export function appendGithubOutput(entries) {
   if (!process.env.GITHUB_OUTPUT) return;
@@ -49,6 +50,15 @@ function regenerateManifest() {
     execSync("node scripts/generate-content-manifest.mjs", { stdio: "inherit" });
   } catch (err) {
     console.warn(`⚠️  Manifest regen warnings — continuing: ${err.message}`);
+  }
+}
+
+/** JIT 검색에 한 번이라도 걸린 slug — gap-pull 수요 신호 (cycle 1697). 없거나 깨지면 undefined = 수요 무시. */
+function loadHitSlugs() {
+  try {
+    return Object.keys(JSON.parse(fs.readFileSync(SEARCH_HITS_PATH, "utf-8")).hits || {});
+  } catch {
+    return undefined;
   }
 }
 
@@ -523,10 +533,11 @@ export async function generateCustomEntry({ topicText, category, extraContext, s
  */
 async function pickGapTopicsByGemini(coverage, entries = []) {
   const catSummary = coverage.categories
-    .map((c) => `- ${c.name} (${CATEGORY_LABELS[c.name] || c.name}): ${c.count} entries, avgConf ${c.avgConfidence}, gapScore ${c.gapScore}, status=${c.status}`)
+    .map((c) => `- ${c.name} (${CATEGORY_LABELS[c.name] || c.name}): ${c.count} entries, 검색 활용률 ${c.hitRate === null ? "-" : Math.round(c.hitRate * 100) + "%"}, gapScore ${c.gapScore}, status=${c.status}`)
     .join("\n");
 
-  const topGaps = coverage.gaps.slice(0, 5).map((g) => g.name).join(", ");
+  const gapNames = coverage.gaps.slice(0, 5).map((g) => g.name);
+  const topGaps = gapNames.join(", ");
   const existingTitles = formatExistingTitlesForPrompt(entries, coverage.categories.map((c) => c.name));
 
   const schema = {
@@ -534,7 +545,7 @@ async function pickGapTopicsByGemini(coverage, entries = []) {
     items: {
       type: "object",
       properties: {
-        category: { type: "string", enum: CATEGORIES },
+        category: { type: "string", enum: gapNames },
         topic_text: { type: "string", description: "구체적 엔트리 주제. '~하는 방법' 수준 구체성" },
         rationale: { type: "string", description: "왜 이 갭을 채워야 하는지 한 줄" },
       },
@@ -553,8 +564,8 @@ ${catSummary}
 ${topGaps}
 
 ## 기준
-- gapScore 높은 카테고리 우선
-- 두 제안은 **서로 다른 카테고리** (편향 교정)
+- category 는 **Top gaps 중에서만** (gapScore = 엔트리 부족분 × 검색 수요. 이미 충분하거나 아무도 찾지 않는 카테고리는 채우지 않는다)
+- gapScore 높은 카테고리 우선, Top gaps 가 2개 이상이면 두 제안은 서로 다른 카테고리
 - 주제는 "~하는 방법", "~패턴", "~디자인" 수준 구체성 (추상적 "AI" 금지)
 - ${CURRENT_YEAR}년 실무에서 바로 적용 가능한 것
 - **아래 기존 entry 와 같은 주제 금지** — 어순·동의어만 바꾼 변주 ("협업 패턴" ↔ "협업 설계 전략") 도 중복이다. 기존 목록에 없는 하위 주제·관점을 골라라
@@ -562,7 +573,7 @@ ${topGaps}
 ## 기존 entry (카테고리별 최신순)
 ${existingTitles}
 
-반드시 2개만 제안. category 는 위 9개 카테고리 중에서만.`;
+반드시 2개만 제안. category 는 Top gaps 중에서만.`;
 
   return await generateStructured({
     prompt,
@@ -574,10 +585,16 @@ ${existingTitles}
 async function suggest() {
   regenerateManifest();
   const manifest = loadManifest();
-  const coverage = analyzeCoverage(manifest);
+  const coverage = analyzeCoverage(manifest, { hitSlugs: loadHitSlugs() });
 
   console.log(`📊 현재: ${coverage.totalEntries} entries, target ${coverage.target}, balance ${coverage.balance} (${coverage.balanceLabel})`);
-  console.log(`📉 Top gaps: ${coverage.gaps.slice(0, 3).map((g) => `${g.name}(${g.gapScore})`).join(", ")}\n`);
+  console.log(`📉 Top gaps: ${coverage.gaps.slice(0, 3).map((g) => `${g.name}(${g.gapScore}, 수요 ${g.demand})`).join(", ")}\n`);
+
+  // self-gating: 모든 카테고리가 target 이상이면 채울 빈칸이 없다 → 생성 안 함
+  if (coverage.gaps.length === 0) {
+    console.log("✋ 갭 없음 — 모든 카테고리가 target 이상. gap-pull 생성 skip");
+    return [];
+  }
 
   const topics = await pickGapTopicsByGemini(coverage, manifest.entries);
 

@@ -10,11 +10,19 @@
  *   - 초반: 8 이 floor 로 작동 (현재 16 entries 면 median 낮음)
  *   - 성숙: median 이 커지면서 자동 상향 → 무한 성장 목표 정렬
  *
- * Gap ranking formula:
- *   score(category) =
- *     (target - min(entry_count, target)) * 3
- *   + sum((3 - confidence) for entry in category where confidence < 3)
- *   + months_since_oldest_last_verified * 0.5
+ * Gap ranking formula (cycle 1697 재설계):
+ *   score(category) = (target - min(active_count, target)) * 3 * demand(category)
+ *
+ *   - active_count: status=archived 제외. archived 는 "버린 주제" 라 커버리지가 아님.
+ *   - demand: 카테고리 엔트리 중 JIT 검색에 한 번이라도 걸린 비율을, 가장 많이 쓰이는
+ *     카테고리 대비로 정규화 → DEMAND_FLOOR + (1 - DEMAND_FLOOR) * rate / maxRate.
+ *     hitSlugs 미제공 시 1 (순수 크기 갭).
+ *   - confidence 결손 / staleness 는 지표로만 노출하고 점수에서 뺐다. 새 엔트리를 만든다고
+ *     기존 엔트리의 confidence·last_verified 가 오르지 않으므로 gap-pull 의 근거가 될 수 없다.
+ *     예전 공식은 결손을 "합" 으로 더해 엔트리가 많은 카테고리일수록 점수가 커졌고,
+ *     gap-pull 이 만든 confidence 1 엔트리가 다시 결손을 키우는 양의 피드백 폭주였다
+ *     (2026-12 실측: agents 264개·hit 15% 가 525점 1위, 엔트리 16개 시절 상속 공식).
+ *   - 모든 카테고리가 target 이상이면 gaps = [] → gap-pull 은 생성하지 않는다 (self-gating).
  *
  *   tiebreak: 카테고리 알파벳 ASC
  */
@@ -23,13 +31,19 @@ import { CATEGORIES as ALL_CATEGORIES } from "./lib/categories.mjs";
 
 const TARGET_FLOOR = 8;
 const STALE_MONTHS = 6;
+// 한 번도 검색에 안 쓰인 카테고리도 완전히 동결하지 않는 탐색 하한.
+// 0 이면 새 카테고리가 영영 못 자라고 (hit 는 엔트리가 있어야 생김), 1 이면 수요 무시.
+const DEMAND_FLOOR = 0.25;
 
 /**
- * @param {object} manifest — { entries: Array<{ slug, frontmatter: { category, confidence, last_verified, date, source } }> }
+ * @param {object} manifest — { entries: Array<{ slug, frontmatter: { category, confidence, last_verified, date, source, status } }> }
+ * @param {object} [opts]
+ * @param {Iterable<string>} [opts.hitSlugs] — data/search-hits.json `hits` 의 slug 들 (소비 신호)
  * @returns {object} coverage analysis
  */
-export function analyzeCoverage(manifest) {
-  const entries = manifest?.entries || [];
+export function analyzeCoverage(manifest, { hitSlugs } = {}) {
+  const entries = (manifest?.entries || []).filter((e) => e.frontmatter?.status !== "archived");
+  const hitSet = hitSlugs ? new Set(hitSlugs) : null;
   const now = new Date();
 
   // 카테고리별 집계
@@ -48,6 +62,13 @@ export function analyzeCoverage(manifest) {
   const counts = Object.values(byCategory).map((c) => c.count);
   const target = computeTarget(counts);
 
+  // 카테고리별 소비율 (검색 hit 된 엔트리 비율)
+  const hitRateOf = (bucket) =>
+    hitSet && bucket.count > 0
+      ? bucket.entries.filter((e) => hitSet.has(e.slug)).length / bucket.count
+      : null;
+  const maxHitRate = Math.max(0, ...Object.values(byCategory).map((b) => hitRateOf(b) ?? 0));
+
   // 각 카테고리 메트릭 계산
   const categories = ALL_CATEGORIES.map((name) => {
     const bucket = byCategory[name];
@@ -65,12 +86,9 @@ export function analyzeCoverage(manifest) {
     const oldestVerified = verifiedDates.sort()[0] || null;
     const monthsStale = oldestVerified ? monthsSince(oldestVerified, now) : 0;
 
-    const gapScore = computeGapScore({
-      count,
-      target,
-      confidenceDeficit,
-      monthsStale,
-    });
+    const hitRate = hitRateOf(bucket);
+    const demand = computeDemand(hitRate, maxHitRate);
+    const gapScore = computeGapScore({ count, target, demand });
 
     const status = determineStatus(count, target);
 
@@ -82,6 +100,8 @@ export function analyzeCoverage(manifest) {
       confidenceDeficit,
       oldestVerified,
       monthsStale,
+      hitRate: hitRate === null ? null : round(hitRate, 2),
+      demand,
       gapScore,
       status, // "empty" | "low" | "ok" | "over"
     };
@@ -154,10 +174,17 @@ export function computeTarget(counts) {
   return Math.max(TARGET_FLOOR, Math.floor(median));
 }
 
-export function computeGapScore({ count, target, confidenceDeficit, monthsStale }) {
+export function computeGapScore({ count, target, demand = 1 }) {
   const sizePart = (target - Math.min(count, target)) * 3;
-  const stalePart = monthsStale * 0.5;
-  return round(sizePart + (confidenceDeficit || 0) + stalePart, 2);
+  return round(sizePart * demand, 2);
+}
+
+/**
+ * hitRate null (소비 데이터 없음 / 빈 카테고리) 또는 maxHitRate 0 → 1 (수요 판단 불가 = 크기 갭만).
+ */
+export function computeDemand(hitRate, maxHitRate) {
+  if (hitRate === null || hitRate === undefined || !(maxHitRate > 0)) return 1;
+  return round(DEMAND_FLOOR + (1 - DEMAND_FLOOR) * (hitRate / maxHitRate), 2);
 }
 
 function determineStatus(count, target) {
@@ -179,7 +206,7 @@ function round(n, digits = 2) {
   return Math.round(n * factor) / factor;
 }
 
-export { TARGET_FLOOR };
+export { TARGET_FLOOR, DEMAND_FLOOR };
 
 // CLI smoke test: node scripts/coverage-analyzer.mjs
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -187,6 +214,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const path = await import("path");
   const manifestPath = path.join(process.cwd(), "src", "generated", "content-manifest.json");
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-  const result = analyzeCoverage(manifest);
+  const hitsPath = path.join(process.cwd(), "data", "search-hits.json");
+  const hitSlugs = fs.existsSync(hitsPath)
+    ? Object.keys(JSON.parse(fs.readFileSync(hitsPath, "utf8")).hits || {})
+    : undefined;
+  const result = analyzeCoverage(manifest, { hitSlugs });
   console.log(JSON.stringify(result, null, 2));
 }
