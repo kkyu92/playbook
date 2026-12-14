@@ -342,6 +342,7 @@ jobs:
             gh label create inbound --color "f9c74f" --description "워커에서 자동 수집" 2>/dev/null || true
             gh label create raw --color "e0e1dd" --description "raw-sources 미처리" 2>/dev/null || true
             gh label create incident --color "d73a4a" --description "워커 자연 발생 사고" 2>/dev/null || true
+            gh label create blocked-external --color "6c757d" --description "외부 장애 추적용 — 해소 조건 충족 시 close" 2>/dev/null || true
 
             # 분기별 메타
             if [ "$EVENT_TYPE" = "worker-incident" ]; then
@@ -414,6 +415,30 @@ jobs:
           )
               LABELS="inbound,raw"
               [ -n "$EXTRA_LABEL" ] && LABELS="${LABELS},${EXTRA_LABEL}"
+
+              # 4b. 외부 장애 진행 중 자동 라벨 (cycle 1665)
+              # 같은 소스에 blocked-external 추적 이슈가 열려 있으면 새 fingerprint 도
+              # 같은 외부 장애의 fan-out 일 가능성이 높다 (Vercel 402 동안 health/heartbeat/
+              # deploy-drift 가 순서대로 터져 cycle 1660·1661·1664 가 매번 수동 라벨링).
+              # 라벨을 붙여 열어두면 이후 재발은 4a dedup 으로 코멘트 흡수된다.
+              # 오분류 회복: 장애 해소 시 사이클이 추적 이슈를 닫고, 진짜 별개 버그면
+              # 다시 실패할 때 라벨 없는 새 이슈로 올라온다.
+              BLOCKER=$(gh issue list \
+                --state open \
+                --label "blocked-external" \
+                --limit 20 \
+                --json number,title \
+                | jq -r --arg src "(from ${SOURCE_SHORT})" '
+                    [.[] | select(.title | contains($src))] | .[0].number // empty
+                  ')
+              if [ -n "$BLOCKER" ]; then
+                LABELS="${LABELS},blocked-external"
+                ISSUE_BODY="> 🔗 같은 소스의 외부 장애 추적 이슈 #${BLOCKER} 가 열려 있어 \`blocked-external\` 자동 부착 (같은 원인 fan-out 추정). 별개 원인이면 라벨을 떼세요.
+
+          ${ISSUE_BODY}"
+                echo "🔗 blocked-external 자동 부착 — 추적 이슈 #${BLOCKER}"
+              fi
+
               gh issue create \
                 --title "$ISSUE_TITLE" \
                 --body "$ISSUE_BODY" \
