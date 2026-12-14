@@ -11,7 +11,7 @@ tags:
   - optimization
   - agents
 confidence: 1
-connections: [agents/multi-agent-system-efficient-interaction-design-patterns, agents/multi-agent-task-collaboration-coordination-strategies, agents/multi-agent-collaboration-system-design-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, agents/llm-agent-autonomy-complex-problem-solving, context-engineering/agentic-multi-agent-chain-pool-ecosystem-specialization, agents/gstack-framework-ai-agent-collaboration-architecture, agents/multi-agent-collaboration-protocol-design, agents/multi-agent-system-efficient-collaboration-patterns, agents/multi-agent-system-efficient-communication-collaboration, agents/multi-agent-redundancy-detection-cost-optimization, agents/multi-agent-task-orchestration-delegation-patterns, agents/optimizing-multi-agent-task-delegation, agents/multi-agent-information-exchange-patterns]
+connections: [agents/multi-agent-system-efficient-interaction-design-patterns, agents/multi-agent-collaboration-system-design-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, agents/llm-agent-autonomy-complex-problem-solving, context-engineering/agentic-multi-agent-chain-pool-ecosystem-specialization, agents/gstack-framework-ai-agent-collaboration-architecture, agents/multi-agent-collaboration-protocol-design, agents/multi-agent-system-efficient-collaboration-patterns, agents/multi-agent-system-efficient-communication-collaboration, agents/multi-agent-redundancy-detection-cost-optimization, agents/multi-agent-task-orchestration-delegation-patterns, agents/optimizing-multi-agent-task-delegation]
 status: draft
 description: 복잡한 문제 해결을 위한 다중 에이전트 시스템의 효율적인 상호작용 및 협업 최적화 전략을 탐구합니다.
 type: entry
@@ -45,7 +45,11 @@ source: gap-pull
 
 #### 3. 조정 메커니즘 (Coordination Mechanisms)
 
-에이전트들이 서로의 행동을 조정하여 충돌을 피하고 시너지를 창출하는 메커니즘입니다. 블랙보드 시스템(Blackboard Systems), 공유 메모리(Shared Memory), 메시지 큐(Message Queues) 등이 일반적입니다. 2026년에는 'CoT (Chain-of-Thought) for Collaboration'과 같이 에이전트들이 각자의 추론 과정을 공유하여 공동의 문제 해결 능력을 향상시키는 접근법도 주목받고 있습니다.
+에이전트들이 서로의 행동을 조정하여 충돌을 피하고 시너지를 창출하는 메커니즘입니다. 블랙보드 시스템(Blackboard Systems), 공유 메모리(Shared Memory), 메시지 큐(Message Queues) 등이 일반적입니다.
+
+먼저 정할 것은 조정 주체입니다.
+*   **중앙 집중식**: 오케스트레이터 하나가 우선순위·능력 기준으로 태스크를 배정하고 상태를 추적합니다. 구현과 전체 상태 파악이 쉽지만 단일 장애점이고, 에이전트 수가 늘면 배정 자체가 병목이 됩니다.
+*   **분산형**: 에이전트가 메시지 전달·블랙보드·입찰(경매)로 스스로 태스크를 가져갑니다. 확장성과 견고성이 높지만 전역 최적화가 어렵고 시스템 행동을 예측하기 어렵습니다. 2026년에는 'CoT (Chain-of-Thought) for Collaboration'과 같이 에이전트들이 각자의 추론 과정을 공유하여 공동의 문제 해결 능력을 향상시키는 접근법도 주목받고 있습니다.
 
 #### 4. 갈등 해결 및 합의 도출 (Conflict Resolution & Consensus)
 

@@ -10,7 +10,7 @@ tags:
   - SystemArchitecture
   - agents
 confidence: 1
-connections: [agents/multi-agent-collaboration-system-design-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, agents/multi-agent-task-allocation-coordination-strategies, agents/optimizing-multi-agent-interaction-collaboration, agents/robust-multi-agent-collaboration-coordination-patterns, agents/multi-agent-task-orchestration-delegation-patterns, agents/designing-multi-agent-collaboration-patterns-complex-tasks, agents/multi-agent-task-distribution-collaboration]
+connections: [agents/multi-agent-collaboration-system-design-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, agents/multi-agent-task-allocation-coordination-strategies, agents/optimizing-multi-agent-interaction-collaboration, agents/robust-multi-agent-collaboration-coordination-patterns, agents/multi-agent-task-orchestration-delegation-patterns, agents/multi-agent-task-distribution-collaboration]
 status: draft
 description: 복잡한 태스크를 해결하기 위한 AI 에이전트의 효율적인 협업 패턴을 설계하고 구현하는 전략을 다룹니다.
 type: entry
@@ -70,6 +70,11 @@ AI 에이전트의 복잡성이 증가하고 단일 에이전트의 역량이 �
 여러 에이전트가 독립적인 서브 태스크를 동시에 수행하고, 중앙 에이전트가 결과를 취합해 최종 결과를 만든다. 예를 들어 서로 다른 소스를 각자 검색한 뒤 하나의 보고서로 종합하는 경우다.
 *   **장점**: 처리 시간 단축, 여러 관점의 정보를 한 번에 수집.
 *   **단점**: 서브 태스크가 실제로 독립이어야 함, 취합 단계가 병목·단일 장애점이 됨, 결과 간 모순 해소 규칙이 따로 필요.
+
+### 6. 워크플로 엔진 기반 협업 (Workflow Engine-based Collaboration)
+상호작용 순서와 분기 조건을 워크플로 정의(BPMN, 그래프 정의 등)로 먼저 적어 두고, 워크플로 엔진이 그 정의대로 에이전트 호출과 데이터 흐름을 제어한다. 계층형의 Supervisor 판단을 선언적 정의로 바꾼 형태다. 최근에는 LLM 이 작업에 맞춰 워크플로 정의 자체를 생성하거나, 에이전트 스킬셋에 맞춰 재배치하는 방식이 늘고 있다.
+*   **장점**: 흐름이 코드 밖에서 보임, 감사 추적(audit trail) 용이, 단계 재시도·재개를 엔진이 담당.
+*   **단점**: 정의에 없는 예외 상황에 약함, 동적 생성 시 정의 검증 단계가 따로 필요.
 
 ## 코드 예시: 블랙보드 패턴 (Python)
 

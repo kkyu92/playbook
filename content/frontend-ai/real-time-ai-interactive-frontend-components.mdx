@@ -11,7 +11,7 @@ tags:
   - interactive-ui
   - frontend-ai
 confidence: 1
-connections: [frontend-ai/realtime-ai-response-streaming-frontend-implementation, frontend-ai/ai-powered-personalized-ux-implementation, android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns, harness-engineering/realtime-feedback-ai-deployment-harness, harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows, frontend-ai/react-useoptimistic-optimistic-ui-update-pattern]
+connections: [frontend-ai/ai-powered-personalized-ux-implementation, android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns, harness-engineering/realtime-feedback-ai-deployment-harness, harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows, frontend-ai/react-useoptimistic-optimistic-ui-update-pattern]
 status: draft
 description: AI의 실시간 응답을 활용하여 사용자 경험을 극대화하는 인터랙티브 프론트엔드 컴포넌트 개발 방법론을 탐구합니다.
 type: entry
@@ -197,6 +197,12 @@ app.listen(PORT, () => console.log(`Backend server listening on port ${PORT}`));
 ```
 
 이 예제는 EventSource API를 사용하여 AI 백엔드(`aiEndpoint`)로부터 스트리밍되는 `chunk` 타입의 메시지를 받아 `aiResponse` 상태에 추가하여 UI를 점진적으로 업데이트합니다. `isLoading` 상태를 통해 로딩 스켈레톤이나 진행 상황을 표시할 수 있습니다. 백엔드 코멘트는 Node.js 환경에서 SSE를 시뮬레이션하는 간단한 Express 서버의 예시를 보여줍니다.
+
+### 프로토콜·렌더링 선택
+
+- **SSE vs WebSocket**: 서버 → 클라이언트 단방향 토큰 스트리밍이면 SSE 로 충분하다 (HTTP 위라 프록시·인증 처리 단순). 스트리밍 도중 사용자가 끼어들어 메시지를 보내거나, AI 가 화면 요소를 양방향으로 계속 갱신해야 하면 전이중 WebSocket 을 쓴다.
+- **React `use` + Suspense / RSC**: React 19 의 `use(promise)` 를 `Suspense` 경계로 감싸면 데이터 도착 전 로딩 UI 를 선언적으로 보여줄 수 있다. Next.js 에서는 RSC 가 서버에서 UI 를 렌더링해 스트리밍하고, Server Actions 로 클라이언트에서 서버 함수를 직접 호출해 뮤테이션과 스트리밍 응답을 한 흐름으로 처리한다 — 클라이언트 번들이 작아진다.
+- **중단·수정 UI**: 스트리밍 도중 답변을 멈추거나 질문을 고쳐 다시 보낼 수 있는 컨트롤을 둔다. 에이전트형 응답이면 추론 단계를 단계별로 보여주는 시각화가 신뢰를 높인다.
 
 ### 최신 트렌드 반영
 

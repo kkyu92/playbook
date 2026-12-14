@@ -162,6 +162,42 @@
       "b": "harness-engineering/branched-state-branch-creation-origin-main-pattern",
       "reason": "앞쪽은 병렬 squash-merge 충돌을 사후 복구(rebase -X ours 재트리거), 뒤쪽은 BRANCHED 상태에서 브랜치를 origin/main 기반으로 만들어 사전 회피",
       "cycle": 1702
+    },
+    {
+      "a": "harness-engineering/ai-application-performance-bottleneck-diagnosis-resolution",
+      "b": "harness-engineering/llm-inference-latency-optimization-realtime-strategies",
+      "reason": "앞쪽은 AI 앱 전체 병목의 진단 방법(프로파일링·트레이싱)과 원인 분류, 뒤쪽은 LLM 추론 지연 한 축의 최적화 기법 목록",
+      "cycle": 1703
+    },
+    {
+      "a": "harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving",
+      "b": "harness-engineering/realtime-large-scale-ai-model-serving-harness-patterns",
+      "reason": "앞쪽은 트래픽 라우팅·부하 분산 정책(모델 인지·비용·지리·폴백) 심화, 뒤쪽은 서빙 하네스 전체 구성 요소 개관",
+      "cycle": 1703
+    },
+    {
+      "a": "context-engineering/ambient-knowledge-injection",
+      "b": "context-engineering/hub-worker-compounding-pattern",
+      "reason": "앞쪽은 허브→워커 symlink 주입 메커니즘과 함정, 뒤쪽은 그것을 한 단계로 포함하는 3-cycle 양방향 흐름 전체",
+      "cycle": 1703
+    },
+    {
+      "a": "context-engineering/wiki-catch-all-category-redistribution-pattern",
+      "b": "context-engineering/wiki-category-health-rebalance-decision-framework",
+      "reason": "앞쪽은 catch-all 카테고리 재분배 실행 패턴, 뒤쪽은 rebalance 여부를 정하는 coherence 지표 프레임워크 — 진단↔처방 관계",
+      "cycle": 1703
+    },
+    {
+      "a": "agents/multimodal-agent-complex-intent-design-patterns",
+      "b": "prompt-engineering/multimodal-prompt-engineering-complex-problem-solving",
+      "reason": "앞쪽은 에이전트 설계(의도 파악·모호성 해소·오케스트레이션), 뒤쪽은 단일 호출 프롬프트 구성 기법",
+      "cycle": 1703
+    },
+    {
+      "a": "harness-engineering/github-actions-workflow-fix-end-to-end-checklist",
+      "b": "infrastructure/github-actions-inline-script-safe-patterns",
+      "reason": "앞쪽은 워크플로 픽스 전 과정 체크리스트(BRANCHED 포함), 뒤쪽은 그 중 한 항목인 인라인 스크립트 언어 경계 규칙 상세",
+      "cycle": 1703
     }
   ]
 }

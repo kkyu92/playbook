@@ -11,7 +11,7 @@ tags:
   - Testing
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/llm-application-reliable-ci-cd-deployment-pipelines, harness-engineering/efficient-large-scale-llm-deployment-mlops, harness-engineering/llm-application-mlops-pipeline-build-strategy, evaluation/llm-ops-pipeline-design-patterns-production-strategy, harness-engineering/mlops-workflow-design-stable-ai-deployment, harness-engineering/llm-app-automated-regression-testing, harness-engineering/llm-continuous-performance-validation, project-ops/ai-native-engineering-workflow-automation-quality]
+connections: [harness-engineering/efficient-large-scale-llm-deployment-mlops, harness-engineering/llm-application-mlops-pipeline-build-strategy, evaluation/llm-ops-pipeline-design-patterns-production-strategy, harness-engineering/mlops-workflow-design-stable-ai-deployment, harness-engineering/llm-app-automated-regression-testing, harness-engineering/llm-continuous-performance-validation, project-ops/ai-native-engineering-workflow-automation-quality]
 status: draft
 description: 대규모 언어 모델(LLM) 기반 애플리케이션의 개발, 테스트, 배포 및 모니터링을 효율적으로 자동화하기 위한 CI/CD 파이프라인 구축 전략을 다룹니다.
 type: entry
@@ -56,6 +56,7 @@ Fine-tuning 또는 Custom 모델 학습 과정은 자동화된 파이프라인�
 *   **환각 및 편향 감지 (`Hallucination & Bias Detection`)**: 자동화된 도구를 사용하여 모델의 환각 현상이나 특정 편향을 감지하고, 임계값을 초과할 경우 배포를 중단하거나 수동 검토를 요청합니다.
 *   **골든 데이터셋 회귀 테스트 (`Golden Dataset`)**: 프롬프트·템플릿·Few-shot 예제를 코드처럼 버전 관리하고, 고정된 골든 데이터셋에 대해 매 변경마다 돌린다. 문자열 완전 일치 대신 의미 유사도, 필수 키워드 포함, 출력 형식(JSON 스키마 등) 준수를 검사한다. CI 에서는 실제 LLM 대신 mock 응답으로 프롬프트 조립 로직만 먼저 검증하면 빠르고 비용이 없다.
 *   **LLM-as-a-Judge**: 다른 LLM 으로 출력 품질을 채점할 수 있지만, 평가 LLM 자체의 편향과 호출 비용이 생긴다. 판정 기준을 루브릭으로 고정하고 사람 판정과 주기적으로 대조한다.
+*   **견고성·성능 게이트**: 입력을 조금씩 바꿔도(오탈자, 어순, 동의어) 출력이 일관적인지 확인하고, 추론 지연 시간·처리량·호출 비용을 기준선과 비교해 회귀하면 배포를 막는다.
 *   **A/B 테스트 및 Canary 배포**: 새로운 프롬프트나 모델 버전을 프로덕션 환경에 직접 배포하기 전, 소수의 사용자에게만 노출하여 실제 성능을 검증합니다.
 
 ```python

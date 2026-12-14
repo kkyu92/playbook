@@ -11,7 +11,7 @@ tags:
   - MLOps
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/generative-ai-guardrails-secure-deployment-patterns, harness-engineering/production-llm-service-harness-system-design-patterns, prompt-engineering/llm-prompt-injection-defense-rules-implementation, harness-engineering/llm-application-reliable-ci-cd-deployment-pipelines, harness-engineering/ai-agent-sandbox-evasion-data-leakage-prevention, harness-engineering/tla-plus-formal-verification-llm-output-agent-harness, harness-engineering/secure-proxy-for-llm-api-integration, evaluation/ai-agent-external-interaction-malfunction-guardrails, harness-engineering/llm-deployment-caching-strategies-inference-optimization, harness-engineering/llm-workflow-orchestration-harness-production-patterns, agents/ai-agent-harness-security-sandboxing-external-control, harness-engineering/realtime-ai-model-safety-validation-stream-harness, harness-engineering/llm-attack-code-guard-test-hardening-strategies, harness-engineering/gguf-model-agent-template-security-check]
+connections: [harness-engineering/production-llm-service-harness-system-design-patterns, prompt-engineering/llm-prompt-injection-defense-rules-implementation, harness-engineering/llm-app-ci-cd-pipeline-building-strategies, harness-engineering/ai-agent-sandbox-evasion-data-leakage-prevention, harness-engineering/tla-plus-formal-verification-llm-output-agent-harness, harness-engineering/secure-proxy-for-llm-api-integration, evaluation/ai-agent-external-interaction-malfunction-guardrails, harness-engineering/llm-deployment-caching-strategies-inference-optimization, harness-engineering/llm-workflow-orchestration-harness-production-patterns, agents/ai-agent-harness-security-sandboxing-external-control, harness-engineering/realtime-ai-model-safety-validation-stream-harness, harness-engineering/llm-attack-code-guard-test-hardening-strategies, harness-engineering/gguf-model-agent-template-security-check]
 status: draft
 description: LLM 기반 애플리케이션의 안전하고 신뢰할 수 있는 프로덕션 배포를 위한 핵심 하네스 디자인 패턴과 보안 전략을 탐구합니다.
 type: entry
@@ -47,6 +47,8 @@ LLM의 응답이 사용자에게 전달되기 전에 안전 및 보안 정책을
 *   **LLM 기반 자체 검증 (Self-Correction/Self-Moderation)**: LLM 자체에게 생성된 응답이 안전 정책을 준수하는지 재검토하도록 지시하거나, 다른 LLM을 사용하여 검증하는 패턴입니다. 예를 들어, 응답이 생성된 후 "이 답변에 유해하거나 편향된 내용이 포함되어 있는가?"와 같은 추가 프롬프트를 통해 검증합니다.
 *   **외부 Moderation API 연동**: OpenAI Moderation API, Google Perspective API 등 전문 Moderation 서비스를 활용하여 콘텐츠의 안전성을 확보합니다.
 *   **구조화된 출력 강제 (Structured Output Enforcement)**: LLM이 특정 JSON 형식 등으로 응답하도록 유도하여 파싱 오류를 줄이고, 응답 내 데이터 스키마를 검증할 수 있게 합니다.
+*   **사실 일관성 검증 (Factual Consistency Checks)**: RAG 시스템이면 응답이 검색된 출처와 일치하는지 대조해 환각을 걸러냅니다.
+*   **안전 필터 체이닝**: 언어·이미지·스키마 필터를 순서대로 겹쳐 적용해, 한 필터가 놓친 것을 다음 필터가 잡게 합니다.
 
 ### 3. 최소 권한 및 도구 사용 격리 (Least Privilege & Isolation for Tool Use)
 LLM 에이전트가 외부 도구(API, 데이터베이스 등)를 사용할 때, 불필요한 권한을 부여하지 않고 실행 환경을 격리하는 것이 중요합니다.
@@ -71,6 +73,15 @@ LLM 에이전트가 외부 도구(API, 데이터베이스 등)를 사용할 때,
 *   **피드백 루프 (Feedback Loop)**: 인간 검토자가 내린 결정이나 수정 사항을 시스템이 학습하여 점진적으로 자동화된 가드레일을 개선하도록 설계합니다.
 
 ---
+
+### 6. 모델 호출·시스템 레벨 가드레일 (Model Interaction & System-Level Guardrails)
+안전 필터와 별개로, 호출 자체가 서비스를 망가뜨리지 않게 하는 운영 가드레일입니다.
+
+*   **지연 시간 임계값과 폴백**: 응답이 임계값을 넘으면 재시도하거나 대체 모델로 폴백합니다.
+*   **재시도 + 서킷 브레이커**: 외부 LLM API 실패는 재시도 정책으로 흡수하고, 실패가 반복되면 호출을 일시 중단해 부하 전파를 막습니다 (위 5번의 안전 문제용 긴급 차단과는 목적이 다름).
+*   **모델 버전 롤백**: 특정 모델 버전에서 문제가 생기면 이전 안정 버전으로 즉시 되돌릴 수 있게 버전을 고정·관리합니다.
+*   **속도 제한 (Rate Limiting)**: 사용자·IP 단위 호출 빈도를 제한해 과부하와 악용을 막습니다.
+*   **비용 모니터링 및 알림**: API 사용량을 실시간 집계해 예상 밖 지출이 생기면 알립니다.
 
 ## 코드 예제: Python 기반 가드레일 미들웨어
 

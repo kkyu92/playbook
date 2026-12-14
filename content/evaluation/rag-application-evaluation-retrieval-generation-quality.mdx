@@ -11,7 +11,7 @@ tags:
   - QualityMetrics
   - evaluation
 confidence: 1
-connections: [data-engineering/rag-search-performance-evaluation-metrics-design, data-engineering/rag-embedding-update-pipeline-realtime-strategies, data-engineering/vector-db-embedding-data-optimization-patterns, project-ops/claude-code-harness-skillset-reinforcement-agent-playbook, frontend-ai/nextjs-security-patching-defense-logic-reinforcement, project-ops/bifrost-high-speed-enterprise-ai-gateway-integration, data-engineering/rag-data-preprocessing-embedding-optimization-strategies, harness-engineering/claude-cookbook-agent-rag-harness-patterns, agents/ai-agent-web-search-data-collection-re-ranking, harness-engineering/rag-system-chunking-embedding-optimization, data-engineering/rag-embedding-data-optimization-management-patterns, evaluation/realtime-hallucination-evaluation-production-metrics, evaluation/real-time-llm-hallucination-evaluation-pipeline, evaluation/real-time-llm-production-performance-evaluation-automation, evaluation/llm-agent-response-quality-automated-evaluation-pipeline]
+connections: [data-engineering/rag-embedding-update-pipeline-realtime-strategies, data-engineering/vector-db-embedding-data-optimization-patterns, project-ops/claude-code-harness-skillset-reinforcement-agent-playbook, frontend-ai/nextjs-security-patching-defense-logic-reinforcement, project-ops/bifrost-high-speed-enterprise-ai-gateway-integration, data-engineering/rag-data-preprocessing-embedding-optimization-strategies, harness-engineering/claude-cookbook-agent-rag-harness-patterns, agents/ai-agent-web-search-data-collection-re-ranking, harness-engineering/rag-system-chunking-embedding-optimization, data-engineering/rag-embedding-data-optimization-management-patterns, evaluation/realtime-hallucination-evaluation-production-metrics, evaluation/real-time-llm-hallucination-evaluation-pipeline, evaluation/real-time-llm-production-performance-evaluation-automation, evaluation/llm-agent-response-quality-automated-evaluation-pipeline]
 status: draft
 description: RAG 시스템의 검색 정확도와 생성 품질을 정량적, 정성적으로 평가하는 다양한 방법론과 실전 적용 전략을 탐구합니다.
 type: entry
@@ -154,6 +154,10 @@ graph TD
     K --> L[지속적 개선 및 모니터링];
     L --> A; 
 ```
+
+**컨텍스트 활용도 (Context Utilization)**: 검색된 컨텍스트 중 실제로 답변에 기여한 부분의 비율. LLM 에게 답변 생성에 쓴 구간을 지목하게 해서 측정한다. 낮으면 쓰지 않는 문서를 매번 넘기고 있다는 뜻이라, top-k 를 줄이거나 재순위화로 비용과 노이즈를 함께 줄일 수 있다.
+
+**합성 평가 데이터**: 사람이 라벨링한 데이터셋은 엣지 케이스·희귀 시나리오가 부족하다. LLM 으로 쿼리-문서-답변 삼중항을 생성해 이 구멍을 메우고, 배포 환경의 실제 쿼리 분포에 맞춰 평가 세트와 지표 가중치를 주기적으로 조정한다.
 
 ## 트레이드오프
 
