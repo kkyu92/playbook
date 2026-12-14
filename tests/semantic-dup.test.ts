@@ -8,6 +8,8 @@ import {
   buildVectors,
   cosine,
   findSemanticDuplicatePairs,
+  rankByMergeLikelihood,
+  describePair,
 } from "../scripts/lib/semantic-dup.mjs";
 import { findMdxFiles } from "../scripts/lib/fs-helpers.mjs";
 
@@ -121,5 +123,45 @@ describe("실 위키 회귀 — 수동 통합 8쌍 재현", () => {
     const found = new Set(findSemanticDuplicatePairs(pool).map((p) => [p.a, p.b].sort().join(" ")));
     const missed = present.filter(([a, b]) => !found.has([a, b].sort().join(" ")));
     expect(missed).toEqual([]);
+  });
+});
+
+describe("rankByMergeLikelihood", () => {
+  const bySlug = new Map<string, { frontmatter: Record<string, unknown> }>([
+    ["a/draft1", { frontmatter: { confidence: 1, source: "gap-pull" } }],
+    ["a/draft2", { frontmatter: { confidence: 1, source: "gap-pull" } }],
+    ["a/draft3", { frontmatter: { confidence: 1, source: "scout" } }],
+    ["b/proven1", { frontmatter: { confidence: 3, source: "manual" } }],
+    ["b/proven2", { frontmatter: { confidence: 4, source: "manual" } }],
+    ["c/nometa", { frontmatter: {} }],
+  ]);
+  const pairs = [
+    // 호출 계약: 점수 내림차순 입력 (findSemanticDuplicatePairs 출력)
+    { a: "b/proven1", b: "b/proven2", score: 0.4 },
+    { a: "a/draft3", b: "c/nometa", score: 0.39 },
+    { a: "a/draft1", b: "b/proven1", score: 0.38 },
+    { a: "a/draft2", b: "a/draft3", score: 0.35 },
+    { a: "a/draft1", b: "a/draft2", score: 0.3 },
+  ];
+
+  it("둘 다 confidence 1 인 쌍을 앞에, 각 묶음 안은 점수순 유지", () => {
+    const ranked = rankByMergeLikelihood(pairs, bySlug);
+    expect(ranked.map((p: { score: number }) => p.score)).toEqual([0.35, 0.3, 0.4, 0.39, 0.38]);
+  });
+
+  it("confidence 없는 엔트리는 미검증 초안으로 치지 않는다 (뒤 묶음)", () => {
+    const ranked = rankByMergeLikelihood([pairs[1], pairs[4]], bySlug);
+    expect(ranked[0]).toBe(pairs[4]);
+  });
+
+  it("입력 배열을 바꾸지 않는다", () => {
+    const before = pairs.map((p) => p.score);
+    rankByMergeLikelihood(pairs, bySlug);
+    expect(pairs.map((p) => p.score)).toEqual(before);
+  });
+
+  it("describePair 는 confidence 와 source 를 쌍 순서대로 붙인다", () => {
+    expect(describePair(pairs[2], bySlug)).toBe("c1+c3 · gap-pull+manual");
+    expect(describePair(pairs[1], bySlug)).toBe("c1+c? · scout+?");
   });
 });

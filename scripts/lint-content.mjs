@@ -5,7 +5,7 @@ import { findMdxFiles } from "./lib/fs-helpers.mjs";
 import { checkConnectionPrefix } from "./lib/develop-cycle-hub-check.mjs";
 import { detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { findNearDuplicatePairs, excludeReviewedPairs, NEAR_DUP_THRESHOLD } from "./lib/entry-dedup.mjs";
-import { findSemanticDuplicatePairs, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
+import { findSemanticDuplicatePairs, rankByMergeLikelihood, describePair, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
 import { daysSince, findStale, findUnused, findGraveCandidates } from "./lib/wiki-grave.mjs";
 import { isArchived } from "./lib/entry-status.mjs";
 import { scanSolutionCategories } from "./lib/solution-scan.mjs";
@@ -20,7 +20,7 @@ const WORKERS_CONFIG = path.join(process.cwd(), "workers.config.json");
 const HITS_FILE = path.join(process.cwd(), "data", "search-hits.json");
 const NEAR_DUP_REVIEWED_FILE = path.join(process.cwd(), "data", "near-dup-reviewed.json");
 const STALE_DAYS = 30;
-const SEMANTIC_SHOW_TOP = 15; // 오탐 섞인 검토 대기열 — 점수순 상위만 출력 (curate 1회분 + 여유)
+const SEMANTIC_SHOW_TOP = 15; // 오탐 섞인 검토 대기열 — 통합 가능성순 상위만 출력 (curate 1회분 + 여유)
 const BULK_SHOW_TOP = SEMANTIC_SHOW_TOP; // Stale / JIT Unused 기본 출력 건수 — 검토 대기열과 같은 1회분. 전체는 --full
 const PATTERN_MIN_COUNT = 3;
 const UNUSED_WARN_DAYS = 30;   // hit=0 + 이 일수 경과 → 미사용 경고
@@ -260,7 +260,10 @@ function checkSemanticDuplicates(entries, nearDups) {
   // Near-Duplicate 와 같은 쌍은 한 번만 보이도록 뺀다. 경고만 (strict 미포함).
   const active = entries.filter((e) => !e.slug.startsWith("journal/") && !e.slug.startsWith("reports/") && !isArchived(e));
   // reviewed 는 최근접 탐색 안에서 마스킹 (사후 제거 X — 판정 쌍 양쪽의 다음 이웃이 묻히던 결함, cycle 1704)
-  return excludeReviewedPairs(findSemanticDuplicatePairs(active, SEMANTIC_MIN_SCORE, loadReviewedPairs()), nearDups);
+  const pairs = excludeReviewedPairs(findSemanticDuplicatePairs(active, SEMANTIC_MIN_SCORE, loadReviewedPairs()), nearDups);
+  // 둘 다 confidence 1 인 쌍 먼저 — 과거 판정에서 통합 비율이 81% vs 30% (cycle 1711)
+  const bySlug = new Map(active.map((e) => [e.slug, e]));
+  return rankByMergeLikelihood(pairs, bySlug).map((p) => ({ ...p, meta: describePair(p, bySlug) }));
 }
 
 function loadHits() {
@@ -375,9 +378,9 @@ function main() {
   printSection("Archived Links (활성 entry 가 archived entry 를 가리킴)", archivedLinks, (l) => `${l.from} → ${l.to}`, "💡 pnpm run lint:wiki --fix-archived-links — 통합 대상으로 교체, 없으면 제거");
   printSection("Grave Candidates (curate 우선 대상 — archive 해도 그래프 안 깨짐)", grave, (g) => `${g.slug} — confidence ${g.confidence}, ${g.days}일 전, hit 0, inbound 0`, "💡 본문 훑고 가치 없으면 status: archived. 살릴 가치 있으면 connections 추가 또는 confidence 상향");
   printSection(
-    `Semantic Dup (점수순 상위 ${Math.min(SEMANTIC_SHOW_TOP, semanticDups.length)} / ${semanticDups.length})`,
+    `Semantic Dup (통합 가능성순 상위 ${Math.min(SEMANTIC_SHOW_TOP, semanticDups.length)} / ${semanticDups.length} — 둘 다 confidence 1 먼저, 그 안은 점수순)`,
     semanticDups.slice(0, SEMANTIC_SHOW_TOP),
-    (d) => `${d.a} ≈ ${d.b} (${d.score.toFixed(2)})`,
+    (d) => `${d.a} ≈ ${d.b} (${d.score.toFixed(2)} · ${d.meta})`,
     "💡 본문 비교 → 같은 주제면 한쪽 통합 후 archived, 다른 주제면 data/near-dup-reviewed.json distinct 에 추가 (다시 안 뜸)",
   );
   printSection("Compiled Truth Drift (docs/solutions 미반영)", ctDrift, (f) => f, "💡 _compiled-truth.md 표에 행 추가 + 기존 게이트가 이 재발을 막는지 판단 (못 막으면 게이트 보강)");

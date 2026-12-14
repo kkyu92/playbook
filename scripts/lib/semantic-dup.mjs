@@ -141,3 +141,32 @@ export function findSemanticDuplicatePairs(entries, minScore = SEMANTIC_MIN_SCOR
   }
   return pairs.sort((x, y) => y.score - x.score || x.a.localeCompare(y.a));
 }
+
+/**
+ * 검토 대기열 순서 — 통합될 가능성이 높은 쌍을 앞으로 (cycle 1711).
+ *
+ * 실측 (2026-12-15, 통합 103쌍 · distinct 판정 51쌍): 둘 다 confidence 1 인 쌍은 81% 가 통합됐고
+ * (90/111), 한쪽이라도 2 이상이면 30% (13/43). 점수는 두 집단을 가르지 못해 점수순 상위 15 를
+ * 검토하면 실사례 엔트리끼리의 "다른 주제" 판정에 절반 가까이를 썼다.
+ * 묶음은 2개뿐 — source 조합 (gap-pull 끼리 88%, scout 끼리 69%) 은 표본이 조합당 한 자릿수인
+ * 칸이 많아 순서에는 안 쓰고 describePair 로 보여주기만 한다.
+ * @param {{a: string, b: string, score: number}[]} pairs — score 내림차순
+ * @param {Map<string, {frontmatter: object}>} bySlug
+ */
+export function rankByMergeLikelihood(pairs, bySlug) {
+  const bothDraft = (p) => confidenceOf(p.a, bySlug) === 1 && confidenceOf(p.b, bySlug) === 1;
+  return [...pairs.filter(bothDraft), ...pairs.filter((p) => !bothDraft(p))];
+}
+
+/** 쌍의 confidence · source 요약 — 예: "c1+c3 · gap-pull+manual". 없는 값은 "?". */
+export function describePair(pair, bySlug) {
+  const fm = (slug) => bySlug.get(slug)?.frontmatter ?? {};
+  const conf = [pair.a, pair.b].map((s) => `c${confidenceOf(s, bySlug) ?? "?"}`).join("+");
+  const src = [pair.a, pair.b].map((s) => fm(s).source ?? "?").join("+");
+  return `${conf} · ${src}`;
+}
+
+function confidenceOf(slug, bySlug) {
+  const c = bySlug.get(slug)?.frontmatter?.confidence;
+  return typeof c === "number" ? c : null;
+}
