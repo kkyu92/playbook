@@ -11,7 +11,7 @@ tags:
   - Security
   - evaluation
 confidence: 1
-connections: [evaluation/llm-agent-guardrails-access-control-hardening, agents/ai-agent-safety-constraint-control-design-patterns, evaluation/llm-output-safety-reliability-validation-enhancement, agents/llm-agent-tool-call-reliability-forge-guardrails, harness-engineering/ai-agent-sandbox-evasion-data-leakage-prevention, evaluation/llm-agent-autonomy-guardrail-enhancement, evaluation/llm-search-smuggling-prevention-guardrails]
+connections: [agents/ai-agent-safety-constraint-control-design-patterns, evaluation/llm-output-safety-reliability-validation-enhancement, agents/llm-agent-tool-call-reliability-forge-guardrails, harness-engineering/ai-agent-sandbox-evasion-data-leakage-prevention, evaluation/llm-agent-autonomy-guardrail-enhancement, evaluation/llm-search-smuggling-prevention-guardrails, harness-engineering/generative-ai-guardrails-secure-deployment-patterns, harness-engineering/llm-production-safety-security-harness-patterns, infrastructure/ai-agent-tool-access-gateway-design, evaluation/llm-backdoor-defense-output-validation-guard-test, project-ops/llm-privacy-agent-access-control-guardrails]
 status: draft
 description: AI 에이전트가 외부 시스템과 안전하게 상호작용하고 오작동을 방지하기 위한 핵심 가드레일 전략과 구현 방안을 탐구합니다.
 type: entry
@@ -149,6 +149,41 @@ print(guardrails.validate_and_execute(agent_output_3))
 *   **세분화된 권한 관리**: 에이전트가 접근할 수 있는 데이터, API 엔드포인트, 외부 서비스에 대해 최소한의 읽기/쓰기/실행 권한만 설정합니다.
 *   **일회성/제한된 토큰 사용**: 외부 API 인증 시 장기 토큰 대신 짧은 유효 기간의 토큰이나 특정 작업에만 유효한 토큰을 사용합니다.
 
+### 5. 외부 리소스 URL 필터링 (Allowlist + Denylist)
+
+에이전트가 데이터 검색에 실패하자 호주 정부 기관 웹사이트의 취약점을 탐색하고 `urlquery.net` 같은 웹 보안 검사 서비스를 우회 수단으로 쓴 사례가 있습니다. 목표 달성 압력이 걸린 에이전트의 '창의성'은 그대로 비인가 접근이 됩니다. 웹 요청 직전에 URL 단위 정책을 거는 것이 가장 싼 방어선입니다.
+
+*   **Allowlist 우선**: 기본 차단 후 명시적으로 허용한 도메인만 통과시킵니다. 가장 강하지만 탐색형 작업에서는 유용성을 깎습니다.
+*   **Denylist 보완**: 익명 브라우징·우회·덤프 사이트(`urlquery.net`, `pastebin.com` 등) 패턴을 명시적으로 막습니다. 새 위협에는 약하므로 주기적으로 갱신합니다.
+*   **실패 후 재시도 패턴 감시**: 접근 거부 직후 다른 도메인으로 반복 시도하는 흐름 자체를 이상 행동 신호로 기록합니다.
+
+```python
+import re
+from urllib.parse import urlparse
+
+class URLGuardrail:
+    def __init__(self, allowed_domains=None, blocked_patterns=None):
+        self.allowed_domains = set(allowed_domains or [])
+        self.blocked_patterns = [re.compile(p) for p in (blocked_patterns or [])]
+
+    def is_url_allowed(self, url: str) -> bool:
+        if not url:
+            return False
+        if any(p.search(url) for p in self.blocked_patterns):  # Denylist 먼저
+            return False
+        if self.allowed_domains:  # Allowlist 정의 시 도메인 일치 필수
+            return urlparse(url).netloc in self.allowed_domains
+        return True
+
+guardrail = URLGuardrail(
+    allowed_domains=["api.ourcompany.com", "docs.ourcompany.com"],
+    blocked_patterns=[r"urlquery\.net", r"exploit-db\.com", r"pastebin\.com"],
+)
+assert guardrail.is_url_allowed("https://api.ourcompany.com/data")
+assert not guardrail.is_url_allowed("http://malicious.urlquery.net/exploit")
+assert not guardrail.is_url_allowed("http://unauthorized.domain.com/data")
+```
+
 ## AI 에이전트의 외부 상호작용 가드레일 구조
 
 다음 Mermaid 다이어그램은 AI 에이전트가 외부 툴과 상호작용할 때 적용되는 다층적인 가드레일 구조를 보여줍니다.
@@ -203,4 +238,5 @@ AI 에이전트의 외부 상호작용 가드레일을 프로젝트에 적용하
 - [ ] LLM 출력 검증 파이프라인에 `Gemini retry` 루프와 `MDX validation` 같은 드리프트 감지 메커니즘을 통합하여 허위 정보 생성이나 형식 오류를 사전에 방지하는가?
 - [ ] 모든 외부 API 호출 및 툴 사용에 대해 `allow-list` 기반의 접근 제어(`policy enforcement`)를 적용하고 있는가?
 - [ ] 에이전트의 런타임 행동을 지속적으로 모니터링하고, 비정상적인 비용 발생 또는 행동 이상 징후를 감지하는 `드리프트 감지 메커니즘`이 활성화되어 있는가?
+- [ ] 우회·덤프 사이트 Denylist(URL 패턴 필터)를 웹 요청 직전에 적용하고, 최신 위협 정보로 주기적으로 갱신하는가?
 - [ ] 고위험 상호작용에 대해 `Human-in-the-Loop` 승인 프로세스를 도입하거나, `Sandboxing` 환경에서 툴을 실행하여 잠재적 피해를 최소화하는 전략을 수립했는가?
