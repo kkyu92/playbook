@@ -10,9 +10,9 @@ tags:
   - slug
   - runbook
 confidence: 2
-connections: [context-engineering/wiki-category-health-rebalance-decision-framework, context-engineering/agentic-wiki-connection-graph-health-metrics, context-engineering/embedding-index-staleness-detection-after-slug-migration, context-engineering/wiki-catch-all-category-redistribution-pattern]
+connections: [context-engineering/wiki-category-health-rebalance-decision-framework, context-engineering/agentic-wiki-connection-graph-health-metrics, context-engineering/wiki-catch-all-category-redistribution-pattern, context-engineering/jit-embedding-retrieval-context-cost-scale-invariant, context-engineering/agentic-branched-state-jit-search-accuracy-degradation, context-engineering/wiki-jit-search-blind-spot-diagnosis]
 status: complete
-description: 카테고리 rebalance 결정 후 실제 마이그레이션 실행 런북. 배치 Python 스크립트 2-phase 패턴, search-hits.json slug 드리프트 수정, CLAUDE.md 하드코딩 경로 감사.
+description: 카테고리 rebalance 결정 후 실제 마이그레이션 실행 런북. 배치 Python 스크립트 2-phase 패턴, search-hits.json slug 드리프트 수정, CLAUDE.md 하드코딩 경로 감사, embeddings.json staleness 측정과 재생성 기준.
 type: entry
 source: meta
 ---
@@ -116,7 +116,7 @@ with open("data/search-hits.json", "w") as f:
 
 ```bash
 # CLAUDE.md 안 content/ 경로 추출
-grep -n "content/" /Users/kyusikkim/projects/playbook/CLAUDE.md
+grep -n "content/" CLAUDE.md
 
 # 각 경로 존재 확인
 while IFS= read -r line; do
@@ -130,23 +130,58 @@ done < <(grep "content/" CLAUDE.md)
 - `content/harness-engineering/question-own-defaults.mdx` → `content/project-ops/`
 - `content/harness-engineering/cross-fork-feedback-sync.mdx` → `content/infrastructure/`
 
-## Phase 4: embeddings.json 재생성
+## Phase 4: embeddings.json 재생성 + staleness 측정
 
-embeddings.json (`public/embeddings.json`) 은 gitignored 로컬 빌드 아티팩트. 마이그레이션 후 재생성하지 않으면 JIT 검색이 구 slug 기준 청크를 반환 — wiki URL이 404.
+`public/embeddings.json` 은 gitignored 로컬 빌드 아티팩트라 자동 재생성이 없다. 마이그레이션 후 잊으면 JIT 검색이 사라진 slug 의 청크를 계속 반환하고, 그 wiki URL 은 404 다.
 
-**2026-07-02 실측**: 172/366 엔트리 이동 → 이전 embeddings 2504 청크 중 943개(37.7%)가 stale `harness-engineering/*` slug 보유. 재생성 후 2709 청크, stale 0.
+**2026-07-02 실측**: 172개 엔트리 이동 (`harness-engineering/*` → 7개 카테고리) 후 검사.
+
+| 항목 | Before | After |
+|---|---|---|
+| 전체 청크 | 2504 | 2709 |
+| Stale chunks | 943 (37.7%) | 0 |
+| 재생성 시간 | — | 144.5s |
+
+### 감지 — 청크 생성기와 같은 slug 규칙으로 비교
+
+유효 slug 집합은 `scripts/lib/content-chunks.mjs` 의 `collectChunks()` 로 만든다. 인덱스에는 `content/` 엔트리뿐 아니라 `solutions/…`, `retros/…` 청크도 들어 있어서, `content/*.mdx` 만으로 유효 집합을 만들면 solutions·retros 청크를 전부 stale 로 잘못 센다 (가짜 인덱스 57청크 검증: 실제 stale 2건을 7건으로 집계).
 
 ```bash
-# 감지
-python3 -c "
-import json
-chunks = json.load(open('public/embeddings.json'))['chunks']
-old = [c['slug'] for c in chunks if 'OLD_CATEGORY' in c.get('slug','')]
-print(f'Stale chunks: {len(old)} / {len(chunks)} ({len(old)*100//len(chunks)}%)')
-"
+node --input-type=module -e '
+import { readFileSync } from "node:fs";
+import { collectChunks } from "./scripts/lib/content-chunks.mjs";
+const valid = new Set(collectChunks().chunks.map((c) => c.slug));
+const { chunks } = JSON.parse(readFileSync("public/embeddings.json", "utf8"));
+const stale = chunks.filter((c) => !valid.has(c.slug));
+const pct = chunks.length ? ((stale.length * 100) / chunks.length).toFixed(1) : 0;
+console.log(`Stale chunks: ${stale.length} / ${chunks.length} (${pct}%)`);
+if (stale.length) console.log("예:", [...new Set(stale.map((c) => c.slug))].slice(0, 10));
+'
+```
 
-# 재생성 (~144s for 366 entries)
-pnpm embed-content
+재생성 전 1회, `pnpm embed-content` 후 1회 실행해 0 이 되는지 확인한다.
+
+### 빠른 freshness 점검
+
+```bash
+node -p 'require("./public/embeddings.json").created_at'   # 인덱스 생성 시각
+git log -1 --format=%ci -- content/ docs/solutions/          # 마지막 원천 변경 시각
+```
+
+인덱스 시각이 더 오래됐으면 재생성 대상이다.
+
+### 재생성 기준
+
+| 상황 | 재생성 |
+|---|---|
+| 카테고리 이름 변경 / 파일 이동 (`git mv`) | **필수** — slug 변경 |
+| 파일명 변경 | **필수** — slug 변경 |
+| 신규 파일 추가 | 권장 — 새 파일이 의미 검색에 안 잡힘 |
+| 파일 삭제 / archived | 권장 — orphan 청크가 결과에 섞임 |
+| 내용 수정만 | 선택 — slug 는 유효, 의미 변화만 미반영 |
+
+```bash
+pnpm embed-content   # 366 엔트리 기준 ~144s
 ```
 
 ## 완료 체크리스트
@@ -157,7 +192,7 @@ pnpm embed-content
 - [ ] CLAUDE.md 하드코딩 경로 감사 + 수정
 - [ ] GH issue close (완료/부분 완료 코멘트 포함)
 - [ ] `pnpm lint` CLEAN 확인
-- [ ] `pnpm embed-content` 재생성 (stale chunk 37.7% → 0)
+- [ ] staleness 측정 → `pnpm embed-content` 재생성 → 재측정 0 확인
 
 ## Anti-Pattern
 
@@ -170,3 +205,4 @@ pnpm embed-content
 
 - [[context-engineering/wiki-category-health-rebalance-decision-framework]] — 언제 rebalance 결정할지 기준 (본 런북의 전제)
 - [[context-engineering/agentic-wiki-connection-graph-health-metrics]] — connections 기반 그래프 건강도
+- [[context-engineering/jit-embedding-retrieval-context-cost-scale-invariant]] — JIT 검색 규모 불변성

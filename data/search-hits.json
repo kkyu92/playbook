@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1281,
+  "totalInvocations": 1282,
   "skipped": 33,
-  "searched": 1248,
-  "hit": 638,
+  "searched": 1249,
+  "hit": 639,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T02:13:02.505Z",
+  "lastUpdated": "2026-12-14T02:20:31.639Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -221,7 +221,7 @@
     "journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig": 1,
     "context-engineering/agentic-wiki-connection-graph-health-metrics": 5,
     "context-engineering/agentic-explore-idea-topic-discovery-friction-coverage-signal": 11,
-    "context-engineering/embedding-index-staleness-detection-after-slug-migration": 4,
+    "context-engineering/embedding-index-staleness-detection-after-slug-migration": 5,
     "journal/playbook-journal-014-sentry-webhook-sub-path-3-no-relay-fp-vercel-deplo": 3,
     "reports/week-2026-27": 1,
     "reports/week-2026-24": 1,
@@ -541,6 +541,6 @@
     "엔트리 본문 잘림 코드 블록 미닫힘 truncated": 1,
     "LLM 생성 본문 잘림 truncated maxOutputTokens finishReason": 1
   },
-  "keywordSearched": 60,
-  "totalQueries": 1325
+  "keywordSearched": 61,
+  "totalQueries": 1326
 }
