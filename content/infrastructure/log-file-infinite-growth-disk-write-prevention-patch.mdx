@@ -1,0 +1,91 @@
+---
+title: 로그 파일 무한 증가 및 과도한 디스크 쓰기 방지 — 스트림 기반 Append 패턴 구현
+category: infrastructure
+date: "2026-12-14"
+tags:
+  - infrastructure
+  - logging
+  - disk-io
+  - performance-optimization
+  - background-worker
+confidence: 1
+connections: [infrastructure/ai-agent-tool-access-gateway-design, infrastructure/cloud-cost-runaway-guardrails-sentry-alerting, harness-engineering/agent-harness-context-management-optimization, harness-engineering/ai-agent-local-memory-module-session-context, project-ops/ai-worker-silent-failure-detection-alerting-system]
+status: draft
+description: 백그라운드 CLI 및 워커 프로세스에서 로그 갱신 시 발생하는 O(N^2) 디스크 쓰기 병목과 SSD 수명 저하 문제를 해결하는 스트림 기반 append 로그 출력 패치 설계
+type: entry
+source: scout
+source_url: https://news.hada.io/topic?id=38985&utm_source=geeknews&utm_medium=rss&utm_campaign=news
+---
+
+백그라운드 CLI 도구 및 하네스 워커 프로세스에서 대규모 출력을 처리할 때 로그 파일이 무한히 증가하거나 디스크 I/O가 과도하게 발생하는 현상은 시스템 안정성을 저해하는 주요 요인이다. 특히 Antigravity CLI 사례에서 확인되었듯, 출력 내용이 갱신될 때마다 기존 로그 파일을 완전히 비우고 전체 내용을 다시 쓰는 방식은 심각한 성능 저하를 유발한다. 이 방식은 누적 로그가 커질수록 매번 기록해야 하는 데이터 양이 비례하여 증가하므로 실행 시간의 제곱에 비례하는 O(N^2) 복잡도를 가지며, 결과적으로 NVMe SSD의 수명을 단축시키는 주원인이 된다.
+
+## O(N^2) 쓰기 안티패턴의 메커니즘
+
+기존의 많은 CLI 및 프로세스 매니저는 백그라운드 작업의 상태를 실시간으로 시각화하거나 파일에 기록하기 위해 아래와 같은 단순 파일 덮어쓰기(Overwrite) 패턴을 채택하고 있다. 이 패턴은 구현이 단순하지만 대용량 스트림 환경에서 치명적인 문제를 일으킨다.
+
+```python
+import time
+
+def write_log_file_bad(file_path, full_output_buffer):
+    # 안티패턴: 매번 파일을 초기화하고 전체 버퍼를 다시 씀
+    with open(file_path, 'w') as f:
+        f.write(full_output_buffer)
+
+# 시뮬레이션: 출력 크기가 증가할수록 쓰기 부하가 제곱으로 급증
+buffer = ""
+for i in range(10000):
+    buffer += f"Log line {i}\n"
+    write_log_file_bad("app.log", buffer)
+```
+
+위 코드는 버퍼가 커질수록 `write` 시스템 콜이 처리해야 하는 바이트 수가 선형적으로 늘어나며, 이를 반복 호출할 경우 디스크 I/O 서브시스템과 파일 시스템 캐시에 과도한 부하를 준다.
+
+```mermaid
+graph TD
+    A[백그라운드 프로세스 출력 발생] --> B{로그 갱신 방식}
+    B -->|"Overwrite O(N^2)"| C[파일 truncate 후 전체 버퍼 재작성]
+    C --> D[NVMe 디스크 과도한 쓰기 및 SSD 수명 저하]
+    B -->|"Append Stream O(N)"| E[새로 추가된 데이터만 file.write]
+    E --> F[안정적인 디스크 I/O 및 수명 보호]
+```
+
+## 스트림 기반 Append 패턴으로의 전환
+
+이 문제를 해결하기 위해 로그 파일 쓰기 로직을 스트림 기반의 `Append-Only` 방식으로 변경해야 한다. 프로세스가 시작될 때 파일을 열고(Open), 새로운 로그 청크가 발생할 때마다 파일 끝에 추가(Append)하는 방식을 사용한다. 전체 버퍼를 메모리에 유지하거나 매번 재작성하지 않고 델타(Delta) 데이터만 기록한다.
+
+```python
+import os
+
+class StreamLogger:
+    def __init__(self, file_path):
+        self.file_path = file_path
+        # 파일을 안전하게 append 모드로 열고 유지
+        self.file = open(file_path, 'a', encoding='utf-8')
+
+    def log(self, new_content: str):
+        # 델타 데이터만 append 하여 O(N) 복잡도 달성
+        self.file.write(new_content)
+        self.file.flush()
+        os.fsync(self.file.fileno())
+
+    def close(self):
+        if self.file:
+            self.file.close()
+```
+
+이 구조는 파일 디스크립터를 유지한 상태에서 새로운 라인이나 청크만 기록하므로 시스템 콜의 오버헤드가 대폭 감소하며, 디스크 쓰기 바이트 수가 프로세스 출력량에 선형 비례하도록 최적화된다.
+
+## 트레이드오프
+
+- Append-Only 스트림 로깅 방식은 디스크 I/O를 O(N)으로 유지하고 SSD 수명을 보호하는 데 탁월하다. 언제 좋고: 대형 백그라운드 작업, 장기 실행 에이전트 하네스, 고출력 CLI 환경. 언제 나쁜지: 매번 로그 파일 전체를 완벽한 정렬 상태나 단일 스냅샷으로 즉시 대치해야 하는 특수 뷰어 연동 환경.
+- 실시간 `flush` 및 `fsync` 호출은 디스크 안정성을 보장하지만 빈도가 높을 경우 I/O 병목을 유발할 수 있다. 언제 좋고: 크래시 발생 시 로그 유실을 절대 방지해야 하는 미션 크리티컬 워커. 언제 나쁜지: 초당 수천 건의 극단적인 고빈도 로그가 발생하는 실시간 스트림 환경에서는 버퍼링 적용 검토 필요.
+- 파일이 무한정 커질 수 있으므로 로그 로테이션(Log Rotation) 정책과의 결합이 필수적이다. 언제 좋고: 프로덕션 환경의 디스크 용량 고갈 방지. 언제 나쁜지: 단순 단기 테스트 스크립트에서는 추가 설정 불필요.
+
+## 실전 체크리스트
+
+- [ ] 백그라운드 프로세스 및 하네스 워커의 로그 출력 코드에서 전체 파일 덮어쓰기(mode='w' 또는 `truncate`) 로직이 제거되었는가?
+- [ ] 로그 파일 쓰기가 스트림 기반의 `append` (mode='a') 모드로 정상 구현되어 있는가?
+- [ ] 누적 출력 크기에 따른 디스크 쓰기 바이트 증가량이 실행 시간의 선형(O(N)) 범위 내에 머무는지 모니터링 검증을 거쳤는가?
+- [ ] 빈번한 디스크 싱크로 인한 I/O 병목을 막기 위해 적절한 버퍼 플러시 전략이 적용되었는가?
+- [ ] 로그 파일 무한 증가를 방지하기 위한 크기 기반 또는 시간 기반 로그 로테이션 정책이 연동되어 있는가?
+- [ ] 멀티스레드 또는 멀티프로세스 환경에서 로그 파일 쓰기 시 race condition이나 데이터 인터리빙을 방지하기 위한 락(Lock) 메커니즘이 고려되었는가?
