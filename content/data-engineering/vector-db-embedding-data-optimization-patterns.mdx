@@ -160,7 +160,7 @@ graph TD
 프로젝트에 Vector DB 임베딩 데이터 최적화 패턴을 적용하기 위한 체크리스트입니다.
 
 *   [ ] **원본 데이터 품질 분석**: 현재 데이터 소스의 노이즈 수준, 정형화 정도, 중복률을 분석하여 전처리 필요성을 명확히 정의했는가?
-*   [ ] **청킹 전략 평가 및 선택**: 다양한 청킹 전략을 테스트하고, RAG 시스템의 사용 사례와 문서 특성에 가장 적합한 전략을 결정했는가? (`data-engineering/llm-fine-tuning-dataset-preparation-strategies`와 연계).
+*   [ ] **청킹 전략 평가 및 선택**: 다양한 청킹 전략을 테스트하고, RAG 시스템의 사용 사례와 문서 특성에 가장 적합한 전략을 결정했는가? (`data-engineering/llm-data-acquisition-high-quality-datasets`와 연계).
 *   [ ] **임베딩 모델 성능 벤치마킹**: 최소 3개 이상의 임베딩 모델을 대상으로 검색 정확도(Recall), Latency, 비용을 벤치마킹하고 최적의 모델을 선정했는가?
 *   [ ] **양자화/압축 전략 검토**: 대규모 Vector DB 운영 시 저장 공간 및 검색 속도 향상을 위해 양자화 또는 압축 기법 도입 타당성을 검토하고 정확도 손실 허용 범위를 설정했는가?
 *   [ ] **동적 업데이트 파이프라인 설계**: 데이터 변경 주기가 짧거나 실시간 정보 반영이 필요한 경우, CDC 또는 증분 업데이트를 고려한 파이프라인을 설계했는가? (`data-engineering/rag-embedding-update-pipeline-realtime-strategies` 참조).

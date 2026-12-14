@@ -11,7 +11,7 @@ tags:
   - Active Learning
   - data-engineering
 confidence: 1
-connections: [data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement, project-ops/ai-project-planning-roadmap-initial-strategy, project-ops/mlops-pipeline-design-ai-model-deployment-monitoring, data-engineering/rag-embedding-update-pipeline-realtime-strategies, project-ops/agile-sprint-planning-execution-ai-projects, data-engineering/vector-db-embedding-data-optimization-patterns, prompt-engineering/multimodal-prompt-engineering-complex-problem-solving, project-ops/ai-project-scope-management-complexity-change, data-engineering/llm-fine-tuning-high-quality-data-construction, evaluation/generative-ai-hallucination-automated-detection-evaluation, context-engineering/llm-data-bias-context-engineering-knowledge-graph-enhancemen, data-engineering/data-augmentation-patterns-small-datasets-ai-training, data-engineering/llm-dataset-construction-versioning-strategies, data-engineering/llm-fine-tuning-dataset-preparation-strategies, data-engineering/rag-data-preprocessing-embedding-optimization-strategies, evaluation/llm-output-validation-quality-metrics-design, data-engineering/url-tracking-parameter-cleansing-knowledge-hub]
+connections: [data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement, project-ops/ai-project-planning-roadmap-initial-strategy, project-ops/mlops-pipeline-design-ai-model-deployment-monitoring, data-engineering/rag-embedding-update-pipeline-realtime-strategies, project-ops/agile-sprint-planning-execution-ai-projects, data-engineering/vector-db-embedding-data-optimization-patterns, prompt-engineering/multimodal-prompt-engineering-complex-problem-solving, project-ops/ai-project-scope-management-complexity-change, evaluation/generative-ai-hallucination-automated-detection-evaluation, context-engineering/llm-data-bias-context-engineering-knowledge-graph-enhancemen, data-engineering/data-augmentation-patterns-small-datasets-ai-training, data-engineering/llm-dataset-construction-versioning-strategies, data-engineering/rag-data-preprocessing-embedding-optimization-strategies, evaluation/llm-output-validation-quality-metrics-design, data-engineering/url-tracking-parameter-cleansing-knowledge-hub, project-ops/prompt-model-version-management-large-scale-ai, harness-engineering/llm-application-mlops-pipeline-build-strategy, data-engineering/llm-unstructured-data-pipeline-architecture, context-engineering/sovereign-ai-open-weight-models-strategy]
 status: draft
 description: 고품질 LLM 학습 및 파인튜닝 데이터셋 구축을 위한 핵심 전략과 실전 가이드라인 제시.
 type: entry
@@ -21,6 +21,18 @@ source: gap-pull
 ## LLM 데이터셋 구축: 고품질 학습 및 파인튜닝 전략
 
 LLM 성능은 아키텍처·파라미터 수 못지않게 학습 데이터 품질에 좌우된다. 금융·법률·의료 같은 도메인이나 고객 응대·기술 문서 같은 스타일에 맞추는 파인튜닝은 특히 그렇다. 품질 낮은 데이터는 노이즈를 주입하고 편향을 강화한다. 데이터셋 구축은 수집 → 정제 → (부족 시) 증강 → 어노테이션 → 검증을 반복하는 순환 과정이다.
+
+### 0. 품질 기준 — 무엇을 "고품질" 이라 부르나
+
+양이 아니라 아래 다섯 기준으로 판단한다. 각 단계의 검사 항목은 이 기준에서 나온다.
+
+| 기준 | 의미 | 어긋날 때 |
+|---|---|---|
+| 정확성 | 사실·라벨이 맞다 | 틀린 답을 그대로 학습 |
+| 일관성 | 형식·라벨 체계·응답 스타일이 전체에서 같다 | 같은 입력에 다른 출력 패턴 → 모델이 흔들림 |
+| 관련성 | 목표 태스크·도메인과 직결 | 학습 효율 저하, 잡음 |
+| 다양성·대표성 | 실제 배포 환경의 입력 분포를 덮는다 | 실사용 입력에서 일반화 실패 |
+| 적시성 | 변하는 도메인이면 최신 정보 | 오래된 사실을 단정적으로 출력 |
 
 ### 1. 데이터 수집 (Data Collection)
 
@@ -58,12 +70,23 @@ print(clean_and_mask("<h1>Test</h1> Contact test@email.com, v2.1 API 호출."))
 
 HTML 이 복잡하면 정규식 대신 HTML 파서(`BeautifulSoup(...).get_text()` 등)를 쓴다.
 
+과잉 정제의 전형적인 실패: `re.sub(r'[^a-z0-9\s]', '', text.lower())` 같은 "특수문자 제거" 는 영문·숫자 외 **모든 문자**를 지운다. 한국어 데이터에 적용하면 본문이 통째로 빈 문자열이 되고, 이어지는 "최소 길이" 필터가 그 행을 전부 버린다. 에러 없이 데이터셋이 조용히 비므로, 정제 전후 행 수와 샘플을 반드시 비교한다.
+
+**포맷 표준화**: 학습 프레임워크가 요구하는 JSONL 로 변환한다.
+*   **Chat 메시지 형식**: `{"messages": [{"role": "system", ...}, {"role": "user", ...}, {"role": "assistant", ...}]}` — 대화형(instruct) 모델 파인튜닝의 기본. 변환 시 대상 모델의 chat template 과 같은 role 구조를 쓴다.
+*   **Prompt-Completion 형식**: `{"prompt": "...", "completion": "..."}` — 단일 턴 태스크나 base 모델에 쓴다.
+
+`"Q:"`/`"A:"` 같은 문자열 split 으로 원시 로그를 쪼개는 변환은 본문에 같은 표식이 섞이면 잘못 잘린다. 변환 뒤 스키마 검증(5절)으로 빈 응답·role 순서 오류를 거른다.
+
+**토큰화 확인 보강**: 길이를 잴 때 system 프롬프트와 chat template 이 붙이는 특수 토큰까지 포함해야 실제 길이가 나온다. SFT 에서는 보통 프롬프트 토큰은 손실 계산에서 빼고 응답(assistant) 토큰에만 손실을 건다 — 프롬프트가 긴 데이터에서 이걸 빠뜨리면 모델이 질문 문체까지 학습한다. 사용하는 학습 라이브러리의 기본값을 확인한다.
+
 ### 3. 데이터 어노테이션 (Data Annotation)
 
 SFT·instruction tuning 이면 입력-출력 쌍을, 분류면 라벨을 만든다.
 *   **전문가 수동 어노테이션**: 정확도 높지만 비용·시간이 크다.
 *   **크라우드소싱**: 대규모에 유리하나 품질 관리가 관건.
 *   **LLM 기반 어노테이션**: LLM 을 어노테이터로 쓰고 Few-shot/CoT 프롬프트로 생성·개선. 사람 검수 샘플링을 반드시 붙인다.
+*   **약한 감독 (Weak Supervision)**: 규칙·휴리스틱·외부 사전·소형 모델로 프로그램적으로 라벨을 만들고, 사람이 일부를 검토해 보정한다. 대량 데이터의 1차 라벨링에 싸고 빠르지만, 규칙이 가진 체계적 오류가 그대로 라벨에 박힌다.
 
 품질 관리 요소:
 *   **명확한 가이드라인**: 경계 사례 예시를 포함한 문서. 판단이 갈린 사례를 계속 추가한다.
@@ -82,6 +105,7 @@ SFT·instruction tuning 이면 입력-출력 쌍을, 분류면 라벨을 만든�
 *   **휴먼 리뷰**: 자동 검사가 못 잡는 맥락 오류.
 *   **데이터 분리**: train/validation/test 를 분리하고, 근사 중복이 분할 경계를 넘지 않게 중복 제거를 분리 **전에** 한다. 넘으면 평가 점수가 부풀려진다.
 *   **Human-in-the-Loop & 능동 학습**: 모델 불확실성이 높은 샘플부터 라벨링해 비용 대비 효과를 높인다.
+*   **모델 기반 피드백**: 학습한 모델의 오류 사례를 거꾸로 추적해, 원인이 된 데이터(잘못된 라벨, 빈약한 커버리지)를 고친다. 아래 다이어그램의 "오류 분석" 화살표가 이 루프다.
 
 ```mermaid
 graph TD
@@ -99,6 +123,12 @@ graph TD
     J -- 오류 분석 --> G
 ```
 
+### 6. 버전 관리와 거버넌스
+
+데이터셋은 코드처럼 버전을 남겨야 "어느 데이터로 학습한 모델인가" 를 재현할 수 있다. DVC, lakeFS 같은 데이터 버전 도구나 MLflow 아티팩트로 데이터셋 스냅샷을 모델 버전과 묶는다. 대규모 버전 전략은 `llm-dataset-construction-versioning-strategies` 참조.
+
+거버넌스는 1절에서 기록한 출처·라이선스·동의 메타데이터를 실제로 쓰는 단계다: 접근 제어, 감사 로그, 특정 출처 삭제 요청 시 해당 샘플을 찾아 빼고 재학습할 수 있는 경로.
+
 ## 트레이드오프
 
 *   **수동 어노테이션 vs 합성 데이터**
@@ -110,6 +140,12 @@ graph TD
 *   **다양한 소스 vs 단일 소스 (범용 vs 도메인 특화)**
     *   다양한 소스: 일반화·견고성 증가. 정제·통합이 복잡하다.
     *   도메인 특화: 전문 용어·추론 방식 적응. 수집이 어렵고, 너무 좁으면 일반 능력을 해친다.
+*   **합성 데이터 비중 vs 실제 데이터 비중**
+    *   합성 위주: 프라이버시 제약·희소 시나리오 해결. 실제 분포와 어긋나면 현실에서 성능이 떨어진다.
+    *   실제 위주: 가장 현실적이지만 수집 비용·개인정보 제약이 크다. 초기·증강 단계는 합성, 최종 학습은 실제 데이터 비중을 높이는 혼합이 흔한 선택이다.
+*   **거버넌스 강도 vs 데이터 접근성**
+    *   엄격: 규제(GDPR 등)·민감 정보 환경에서 필수.
+    *   과도하면 실무자가 데이터를 못 써서 개선 주기가 느려진다. 조직의 위험 허용 수준에 맞춘다.
 *   **엄격한 정제 vs 신속한 학습**
     *   엄격한 정제: 프로덕션 안정성 확보. 개발 주기가 길어진다.
     *   신속한 학습: 프로토타입·아이디어 검증에 적합. 낮은 품질로 인한 학습 오류 위험.
@@ -118,10 +154,14 @@ graph TD
 
 - [ ] **수집 전략**: 목표 태스크에 맞는 소스를 정의하고 출처·라이선스·동의를 메타데이터로 기록했는가?
 - [ ] **PII 처리**: PII 마스킹/제거와 법적·윤리 검토를 마쳤는가?
-- [ ] **형식 보존 정제**: 정제 규칙이 목표 출력 형식(코드·수치·대소문자·마크다운)을 지우지 않는지 샘플로 확인했는가?
+- [ ] **형식 보존 정제**: 정제 규칙이 목표 출력 형식(코드·수치·대소문자·마크다운)과 비영문 문자(한글 등)를 지우지 않는지, 정제 전후 행 수·샘플로 확인했는가?
+- [ ] **학습 포맷**: 대상 모델의 chat template 에 맞는 JSONL 로 변환하고 스키마 검증(빈 응답, role 순서)을 거쳤는가?
+- [ ] **손실 마스킹**: 프롬프트 토큰을 손실 계산에서 빼는지 학습 설정을 확인했는가?
 - [ ] **중복 제거**: 근사 중복 제거를 train/val/test 분할 **전에** 수행했는가?
 - [ ] **어노테이션 가이드라인**: 경계 사례를 포함해 문서화하고 정기 갱신하는가?
 - [ ] **일치도**: 단순 일치율 대신 κ/α 로 어노테이터 일치도를 측정하는가?
 - [ ] **합성 데이터 검증**: 합성 데이터의 품질·다양성·편향을 휴먼 리뷰와 분포 비교로 확인했는가?
 - [ ] **통계 모니터링**: 라벨·길이·출처 분포를 정기 분석하는가?
 - [ ] **능동 학습**: 불확실성 높은 샘플을 우선 라벨링하는가?
+- [ ] **버전 관리**: 학습에 쓴 데이터셋 스냅샷이 모델 버전과 묶여 재현 가능한가?
+- [ ] **적시성**: 변하는 도메인이면 데이터 갱신 주기와 드리프트 감시를 정했는가?
