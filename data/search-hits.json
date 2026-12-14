@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1271,
+  "totalInvocations": 1272,
   "skipped": 33,
-  "searched": 1238,
-  "hit": 628,
+  "searched": 1239,
+  "hit": 629,
   "noMatch": 610,
-  "lastUpdated": "2026-12-14T01:24:24.149Z",
+  "lastUpdated": "2026-12-14T01:31:02.225Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -279,7 +279,7 @@
     "agents/autonomous-agent-long-run-phase-transition-pattern": 1,
     "evaluation/ml-pipeline-normalization-range-assumption": 1,
     "agents/agentic-context-compaction-trigger-heuristics": 1,
-    "context-engineering/e5-multilingual-embedding-query-passage-prefix-requirement": 3,
+    "context-engineering/e5-multilingual-embedding-query-passage-prefix-requirement": 4,
     "project-ops/open-source-supply-chain-security-llm-tools-hardening": 2,
     "infrastructure/nextjs-instrumentation-location": 3,
     "journal/playbook-journal-006-next-js-16-src-app-instrumentation-ts-silent-sentr": 1,
@@ -401,7 +401,9 @@
     "harness-engineering/generative-ai-guardrails-secure-deployment-patterns": 2,
     "project-ops/production-db-ai-agent-guardrails": 2,
     "agents/ai-agent-control-accountability-guardrails": 1,
-    "infrastructure/cloud-cost-runaway-guardrails-sentry-alerting": 1
+    "infrastructure/cloud-cost-runaway-guardrails-sentry-alerting": 1,
+    "harness-engineering/llm-cost-optimization-token-streaming-caching-systems": 1,
+    "harness-engineering/rag-system-chunking-embedding-optimization": 1
   },
   "noMatchQueries": [
     {
@@ -529,6 +531,6 @@
     "엔트리 본문 잘림 코드 블록 미닫힘 truncated": 1,
     "LLM 생성 본문 잘림 truncated maxOutputTokens finishReason": 1
   },
-  "keywordSearched": 50,
-  "totalQueries": 1315
+  "keywordSearched": 51,
+  "totalQueries": 1316
 }
