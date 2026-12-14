@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1262,
+  "totalInvocations": 1268,
   "skipped": 33,
-  "searched": 1229,
-  "hit": 621,
-  "noMatch": 608,
-  "lastUpdated": "2026-12-14T00:55:19.667Z",
+  "searched": 1235,
+  "hit": 625,
+  "noMatch": 610,
+  "lastUpdated": "2026-12-14T01:09:52.133Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -314,7 +314,7 @@
     "evaluation/ai-agent-prompt-injection-gitlost-defense-strategy": 1,
     "solutions/monitoring/2026-07-23-supabase-cloudflare-gateway-timeout-sentry-noise": 5,
     "infrastructure/claude-api-openclaw-keyword-guard-behavior-drift-detection": 1,
-    "prompt-engineering/claude-api-guard-test-data-leakage-prompt-injection-defense": 1,
+    "prompt-engineering/claude-api-guard-test-data-leakage-prompt-injection-defense": 2,
     "harness-engineering/claude-code-harness-session-cache-leakage-prevention": 1,
     "prompt-engineering/llm-prompt-injection-defense-rules-implementation": 1,
     "agents/distributed-ai-harness-design": 1,
@@ -352,7 +352,7 @@
     "retros/2026-05-20-cycle-905": 1,
     "harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration": 1,
     "project-ops/ai-code-accountability-platform-regulation-guardrails": 1,
-    "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 6,
+    "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 7,
     "solutions/monitoring/2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase": 5,
     "solutions/monitoring/_compiled-truth": 3,
     "journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy": 1,
@@ -386,9 +386,9 @@
     "data-engineering/url-tracking-parameter-cleansing-knowledge-hub": 1,
     "prompt-engineering/agent-human-readable-writing-guidelines": 1,
     "solutions/llm-generation/2026-12-10-unsourced-identifiers-claims": 1,
-    "journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea": 2,
+    "journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea": 3,
     "journal/playbook-journal-090-incident-followup-reminder-3-health-alert-heartbea": 1,
-    "journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error-": 1,
+    "journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error-": 2,
     "solutions/llm-generation/2026-12-10-collapsed-body-nested-heading": 1,
     "harness-engineering/ai-agent-self-rationalization-prevention-git-worktree": 1,
     "agents/ai-agent-tool-use-architecture-design": 1,
@@ -396,7 +396,10 @@
     "agents/llm-agent-tool-use-design-patterns": 1,
     "data-engineering/embedding-data-preprocessing-for-rag-efficiency": 1,
     "data-engineering/rag-data-preprocessing-embedding-optimization-strategies": 1,
-    "solutions/mdx/2026-06-29-comparison-operator-jsx-tag-trap": 1
+    "solutions/mdx/2026-06-29-comparison-operator-jsx-tag-trap": 1,
+    "prompt-engineering/multimodal-prompt-engineering-complex-problem-solving": 1,
+    "harness-engineering/generative-ai-guardrails-secure-deployment-patterns": 1,
+    "project-ops/production-db-ai-agent-guardrails": 1
   },
   "noMatchQueries": [
     {
@@ -488,6 +491,18 @@
       "query": "journal weekly report isolated nodes no connections exempt",
       "timestamp": "2026-10-19T23:23:11.714Z",
       "topScore": 0.8337
+    },
+    {
+      "query": "엔트리 본문 잘림 코드 블록 미닫힘 truncated",
+      "timestamp": "2026-12-14T01:07:53.133Z",
+      "topScore": 0.0649,
+      "mode": "keyword"
+    },
+    {
+      "query": "LLM 생성 본문 잘림 truncated maxOutputTokens finishReason",
+      "timestamp": "2026-12-14T01:09:52.132Z",
+      "topScore": 0.2281,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -508,8 +523,10 @@
     "proactive backlog management autonomous clearance hub worker without user notification": 1,
     "TODOS carry-over item stale decay obsolete cleanup lifecycle management": 1,
     "diagnosis phase time budget minimal scan fast vs thorough tradeoff": 1,
-    "journal weekly report isolated nodes no connections exempt": 1
+    "journal weekly report isolated nodes no connections exempt": 1,
+    "엔트리 본문 잘림 코드 블록 미닫힘 truncated": 1,
+    "LLM 생성 본문 잘림 truncated maxOutputTokens finishReason": 1
   },
-  "keywordSearched": 41,
-  "totalQueries": 1306
+  "keywordSearched": 47,
+  "totalQueries": 1312
 }
