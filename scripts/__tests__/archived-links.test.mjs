@@ -72,7 +72,24 @@ describe("archived-links", () => {
     const raw = `---\ntitle: "T"\ndate: "2026-01-01"\nconnections: [a/x, a/y]\nstatus: draft\n---\n\n본문 connections: [a/x]\n`;
     const out = replaceConnectionsLine(raw, ["a/y"]);
     expect(out).toBe(`---\ntitle: "T"\ndate: "2026-01-01"\nconnections: [a/y]\nstatus: draft\n---\n\n본문 connections: [a/x]\n`);
-    const multi = `---\ntitle: T\nconnections:\n  - a/x\n---\n`;
-    expect(replaceConnectionsLine(multi, ["a/y"])).toBeNull();
+  });
+
+  it("replaceConnectionsLine 은 블록 목록도 같은 들여쓰기로 교체", () => {
+    const block = `---\ntitle: T\nconnections:\n  - a/x\n  - a/z\nstatus: complete\n---\n\n본문\n  - a/x\n`;
+    expect(replaceConnectionsLine(block, ["a/y", "a/z"])).toBe(
+      `---\ntitle: T\nconnections:\n  - a/y\n  - a/z\nstatus: complete\n---\n\n본문\n  - a/x\n`,
+    );
+    // 접힌 스칼라(여러 줄 항목) + 들여쓰기 없는 목록 + frontmatter 마지막 키
+    const folded = `---\ntitle: T\nconnections:\n  - >-\n    a/very-long\n  - a/x\nstatus: draft\n---\n`;
+    expect(replaceConnectionsLine(folded, ["a/y"])).toBe(`---\ntitle: T\nconnections:\n  - a/y\nstatus: draft\n---\n`);
+    const flush = `---\ntitle: T\nconnections:\n- a/x\n---\n`;
+    expect(replaceConnectionsLine(flush, ["a/y", "a/q"])).toBe(`---\ntitle: T\nconnections:\n- a/y\n- a/q\n---\n`);
+  });
+
+  it("replaceConnectionsLine 은 판단할 수 없는 서식이면 null", () => {
+    expect(replaceConnectionsLine(`---\ntitle: T\n---\n`, ["a/y"])).toBeNull();
+    expect(replaceConnectionsLine(`---\ntitle: T\nconnections:\nstatus: draft\n---\n`, ["a/y"])).toBeNull();
+    expect(replaceConnectionsLine(`---\nconnections: [a/x]\nconnections: [a/z]\n---\n`, ["a/y"])).toBeNull();
+    expect(replaceConnectionsLine(`본문만\n`, ["a/y"])).toBeNull();
   });
 });

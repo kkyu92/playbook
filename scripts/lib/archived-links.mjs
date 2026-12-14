@@ -52,16 +52,33 @@ export function findArchivedLinks(entries) {
 }
 
 /**
- * frontmatter 의 한 줄 배열 `connections: [...]` 만 교체 (나머지 frontmatter 서식 보존).
- * 여러 줄 YAML 목록 등 한 줄 형식이 아니면 null — 호출측이 skip 으로 보고한다.
+ * frontmatter 의 connections 를 교체 (나머지 frontmatter 서식 보존).
+ *  - 한 줄 배열 `connections: [...]` → 한 줄 배열로
+ *  - 블록 목록 (`connections:` 다음 줄부터 `- slug`, 접힌 스칼라 `- >-` 포함) → 같은 들여쓰기의 블록 목록으로
+ * connections 키가 없거나 2개 이상이거나 그 외 서식이면 null — 호출측이 skip 으로 보고한다.
+ * (cycle 1708: 블록형 43개 파일이 매번 skip 되어 수동 교체하던 gap 해소)
  */
 export function replaceConnectionsLine(raw, connections) {
   const fm = raw.match(/^---\n([\s\S]*?)\n---\n/);
   if (!fm) return null;
-  const lineRe = /^connections:\s*\[.*\]\s*$/m;
-  const hits = fm[1].match(new RegExp(lineRe.source, "gm"));
-  if (!hits || hits.length !== 1) return null;
-  const newFm = fm[1].replace(lineRe, `connections: [${connections.join(", ")}]`);
+  const keys = fm[1].match(/^connections:.*$/gm);
+  if (!keys || keys.length !== 1) return null;
+  let newFm;
+  if (/^\s*connections:\s*\[.*\]\s*$/.test(keys[0])) {
+    newFm = fm[1].replace(/^connections:\s*\[.*\]\s*$/m, () => `connections: [${connections.join(", ")}]`);
+  } else if (/^connections:\s*$/.test(keys[0])) {
+    // 키 다음 줄부터, 목록 항목(`- `)이거나 들여쓴 이어짐 줄인 동안이 블록
+    const blockRe = /^connections:[ \t]*\n((?:(?:[ \t]*-[ \t]|[ \t]+\S).*(?:\n|$))+)/m;
+    const m = fm[1].match(blockRe);
+    if (!m) return null;
+    const indent = m[1].match(/^([ \t]*)-/)?.[1];
+    if (indent === undefined) return null;
+    const tail = m[1].endsWith("\n") ? "\n" : "";
+    const block = `connections:\n${connections.map((c) => `${indent}- ${c}`).join("\n")}${tail}`;
+    newFm = fm[1].replace(blockRe, () => block);
+  } else {
+    return null;
+  }
   return raw.replace(fm[1], () => newFm);
 }
 

@@ -147,7 +147,7 @@ function fixArchivedLinks(entries) {
     const file = bySlug.get(p.slug).filePath;
     const raw = fs.readFileSync(file, "utf-8");
     const next = replaceConnectionsLine(raw, p.after);
-    if (next === null) { skipped.push({ slug: p.slug, reason: "connections-not-inline" }); continue; }
+    if (next === null) { skipped.push({ slug: p.slug, reason: "connections-unparseable" }); continue; }
     fs.writeFileSync(file, next, "utf-8");
     filesFixed++;
     replaced += p.replaced.length;
