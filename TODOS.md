@@ -109,11 +109,14 @@
 **추가 (cycle 1606)**: #5478(blog-autopilot OAuth 토큰/환경변수 보안 저장 강화) + #5477(moneyballscore 환경변수/PII 관리 보안 강화) — 동일 테마 재발, 누적 9건. 10일+ 간격으로도 계속 재생성 — 패턴 고착.
 **추가 (cycle 1629)**: moneyballscore #6022/#5919/#5825/#5991/#5479 5건 → 대표 #5835 로 close 통합, 누적 14건. **대표 이슈 앵커 원칙 (cycle 1629)**: scout dedup(cycle 1627)은 **open** 백로그만 참조 → 테마 전부 close 시 앵커 소실로 재생성. 그래서 테마당 대표 1건은 open 유지, 나머지만 `Duplicate of #앵커` 로 close.
 
-## [P3] 워커 DB 백업/복구 검증 체계 부재 (scout-idea 2건, cycle 1576)
+## [P2] moneyballscore DB 백업 없음 — 워커 DB 백업/복구 검증 (scout-idea 3건, cycle 1576 → cycle 1716 실측)
 
-**상태**: 🟡 OPEN — 사용자 결정 영역.
-**What**: #4186(moneyballscore KBO 분석 DB) + #4187(blog-autopilot SQLite 발행추적 DB) — 둘 다 같은 원본 기사(Databasus, 실제 복원까지 검증하는 백업 도구) 트리거. 현재 두 워커 모두 "복구 가능 여부가 검증된" 백업 체계 존재 확인 안 됨.
-**Action**: 두 워커 DB 백업 스크립트 존재 여부 + 복구 리허설(실제 restore 테스트) 수행 이력 확인. 없으면 최소 월 1회 restore 드릴 추가 검토.
+**상태**: 🟡 OPEN — 사용자 결정 영역 (워커 코드 + 새 secret 또는 외부 저장소 필요). 앵커 이슈: #6214 (open 유지).
+**실측 (2026-12-15, cycle 1716)**:
+- **blog-autopilot — 해결됨.** `scripts/backup-db-git.sh` 가 launchd(`com.user.blog-db-backup`, 매일 08:30)로 `blog.db` SQL dump 를 비공개 리포 `blog-autopilot-db-backup` 에 push. 오늘 08:30 백업이 원격까지 올라간 것 확인 (2342715). 복원 리허설 1회 수행: dump → 새 DB 복원 → `integrity_check` ok, 테이블 5/5·인덱스 13/13, 5개 테이블 행 수 원본과 전부 일치 (`published_posts` 2120). 남은 빈칸: 리허설이 자동이 아님 (이번이 첫 수행 기록), `data/content.db` 는 백업 대상 아님.
+- **moneyballscore — 백업 없음.** 워커 레포에 백업·dump 스크립트와 워크플로 0건 (마이그레이션 54개 규모의 Supabase DB). 워크플로 secret 은 `SUPABASE_SERVICE_ROLE_KEY`·URL 뿐이라 `pg_dump` 를 돌리려면 DB 접속 문자열 secret 이 새로 필요. Supabase 쪽 자체 백업 여부(요금제)는 허브에서 확인 못 함.
+**Action (moneyballscore)**: ① Supabase 대시보드에서 요금제·자동 백업 유무 확인 ② 없으면 주 1회 dump → 비공개 리포 (blog-autopilot 과 같은 방식, S3 불필요) + 복원 후 행 수 비교까지. 원본 기사 도구(backupdrill, #6214)는 S3 버킷 전제라 그대로 도입할 필요는 없음.
+**이력**: #4186·#4187 (cycle 1576, Databasus 기사) → #6214 (cycle 1716, backupdrill 기사). 당시 "두 워커 모두 확인 안 됨" 이던 것을 이번에 실측으로 갈랐다.
 
 ## [P2] 자동 발행 스팸방지법 준수 점검 — 2026-10 시행 (scout-idea #4196, cycle 1576)
 

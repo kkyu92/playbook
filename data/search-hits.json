@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1306,
+  "totalInvocations": 1307,
   "skipped": 33,
-  "searched": 1273,
-  "hit": 662,
+  "searched": 1274,
+  "hit": 663,
   "noMatch": 611,
-  "lastUpdated": "2026-12-15T00:03:42.892Z",
+  "lastUpdated": "2026-12-15T00:12:30.701Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -428,7 +428,8 @@
     "data-engineering/vector-db-embedding-data-optimization-patterns": 1,
     "reports/week-2026-43": 1,
     "reports/week-2026-32": 1,
-    "reports/week-2026-44": 1
+    "reports/week-2026-44": 1,
+    "infrastructure/critical-database-backup-recovery-validation-system": 1
   },
   "noMatchQueries": [
     {
@@ -543,6 +544,6 @@
     "journal weekly report isolated nodes no connections exempt": 1,
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1
   },
-  "keywordSearched": 85,
-  "totalQueries": 1350
+  "keywordSearched": 86,
+  "totalQueries": 1351
 }
