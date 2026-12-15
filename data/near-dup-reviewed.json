@@ -396,6 +396,12 @@
       "b": "harness-engineering/llm-harness-sandbox-hardening-microvm-principles",
       "reason": "앞쪽은 자율 에이전트의 VM 탈출을 위협 모델로 두고 제어 플레인과 실행 환경 분리, 측면 이동·유출 차단을 다룸. 뒤쪽은 LLM 이 생성한 코드를 돌리는 샌드박스의 MicroVM 원칙(전용 게스트 커널, 커널 최소화, eBPF/LSM 관찰, 자격 증명 외부 통제)과 컨테이너 적용법. 서로 다른 기사에서 나온 scout 엔트리이고 KVM·seccomp·egress 필터링 언급만 겹침. 앞부분 본문과 목차 기준 판정(뒤쪽 절반은 목차만 봄)",
       "cycle": 1730
+    },
+    {
+      "a": "harness-engineering/ai-model-performance-monitoring-automated-rollback",
+      "b": "project-ops/mlops-pipeline-design-ai-model-deployment-monitoring",
+      "reason": "앞쪽은 운영 중 모델의 성능 저하 감지와 자동 롤백 한 구간(드리프트·비즈니스 지표, 복합 롤백 트리거 조건, 아티팩트 버전, 롤백 실패 시 DR)을 다루고, 뒤쪽은 레지스트리·CI/CD·피처 스토어·배포 전략·모니터링·재학습까지 파이프라인 전체를 훑는 글. 뒤쪽의 모니터링은 항목 나열 수준이라 앞쪽이 하위 주제 상세로 남을 가치가 있음. 드리프트 정의와 Canary/Blue-Green 설명이 겹침. 본문(코드 제외) 읽고 판정",
+      "cycle": 1733
     }
   ]
 }
