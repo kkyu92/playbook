@@ -97,36 +97,8 @@ export function cosine(a, b) {
  */
 export function findSemanticDuplicatePairs(entries, minScore = SEMANTIC_MIN_SCORE, excludePairs = []) {
   if (entries.length < 2) return [];
-  const indexOf = new Map(entries.map((e, i) => [e.slug, i]));
-  const masked = entries.map(() => []); // i → 후보에서 뺄 j 목록
-  for (const { a, b } of excludePairs) {
-    const i = indexOf.get(a);
-    const j = indexOf.get(b);
-    if (i === undefined || j === undefined) continue; // archived 등으로 활성 목록에 없는 쌍
-    masked[i].push(j);
-    masked[j].push(i);
-  }
-  // 역색인 누적 — 전 쌍 Map 조회 (활성 883건 6초+) 대신 term 별 posting 을 Float64Array 에 더한다.
-  const vecs = buildVectors(entries);
-  const postings = new Map(); // term → [docIndex[], weight[]]
-  vecs.forEach((v, i) => {
-    for (const [t, x] of v) {
-      let p = postings.get(t);
-      if (!p) postings.set(t, (p = [[], []]));
-      p[0].push(i);
-      p[1].push(x);
-    }
-  });
-  const nn = vecs.map(() => ({ j: -1, score: -1 }));
-  const acc = new Float64Array(vecs.length);
-  for (let i = 0; i < vecs.length; i++) {
-    acc.fill(0);
-    for (const [t, x] of vecs[i]) {
-      const [docs, ws] = postings.get(t);
-      for (let k = 0; k < docs.length; k++) acc[docs[k]] += x * ws[k];
-    }
-    acc[i] = -1; // 자기 자신 제외
-    for (const j of masked[i]) acc[j] = -1;
+  const nn = entries.map(() => ({ j: -1, score: -1 }));
+  for (const [i, acc] of similarityRows(entries, excludePairs)) {
     let best = -1;
     let bestScore = -1;
     for (let j = 0; j < acc.length; j++) if (acc[j] > bestScore) { bestScore = acc[j]; best = j; }
@@ -140,6 +112,72 @@ export function findSemanticDuplicatePairs(entries, minScore = SEMANTIC_MIN_SCOR
     }
   }
   return pairs.sort((x, y) => y.score - x.score || x.a.localeCompare(y.a));
+}
+
+/**
+ * 남은 일의 양 — 아직 판정하지 않은 쌍 중 score ≥ minScore 인 것 전부 (상호 최근접 여부 무관, cycle 1724).
+ *
+ * 대기열 쌍 수 (findSemanticDuplicatePairs) 는 진척을 못 잰다: 엔트리당 최근접 하나만 보이므로 판정할
+ * 때마다 다음 이웃이 올라와 숫자가 제자리다. 여기서 세는 값은 판정마다 줄어든다 — "다른 주제" 는 쌍 1개,
+ * 통합은 보관된 엔트리가 물고 있던 쌍 전부.
+ * 실측 (2026-12-15, cycle 1704 → 1723 커밋 9개 시점): 대기열 92 → 77 (끝 세 시점 76·76·77),
+ * 미판정 쌍 371 → 187 · 걸린 엔트리 297 → 225 — 둘 다 매 시점 감소.
+ * 오탐 포함 상한이다 (과거 판정에서 "다른 주제" 가 3할 안팎) — 0 이 목표가 아니라 기울기를 본다.
+ * @param {{slug: string, frontmatter: object, body: string}[]} entries — findSemanticDuplicatePairs 와 같은 활성 목록
+ * @param {number} [minScore]
+ * @param {{a: string, b: string}[]} [excludePairs]
+ * @returns {{pairs: number, entries: number}} 미판정 쌍 수 · 그런 쌍을 하나라도 가진 엔트리 수
+ */
+export function countSemanticBacklog(entries, minScore = SEMANTIC_MIN_SCORE, excludePairs = []) {
+  let pairs = 0;
+  const involved = new Set();
+  for (const [i, acc] of similarityRows(entries, excludePairs)) {
+    for (let j = i + 1; j < acc.length; j++) {
+      if (acc[j] >= minScore) {
+        pairs++;
+        involved.add(i).add(j);
+      }
+    }
+  }
+  return { pairs, entries: involved.size };
+}
+
+/**
+ * entry i 마다 [i, 다른 모든 entry 와의 코사인 배열] — 자기 자신과 excludePairs 상대는 -1.
+ * 배열은 매 행 재사용하므로 다음 행으로 넘어가기 전에 읽어야 한다.
+ * 역색인 누적 — 전 쌍 Map 조회 (활성 883건 6초+) 대신 term 별 posting 을 Float64Array 에 더한다.
+ */
+function* similarityRows(entries, excludePairs) {
+  const indexOf = new Map(entries.map((e, i) => [e.slug, i]));
+  const masked = entries.map(() => []); // i → 후보에서 뺄 j 목록
+  for (const { a, b } of excludePairs) {
+    const i = indexOf.get(a);
+    const j = indexOf.get(b);
+    if (i === undefined || j === undefined) continue; // archived 등으로 활성 목록에 없는 쌍
+    masked[i].push(j);
+    masked[j].push(i);
+  }
+  const vecs = buildVectors(entries);
+  const postings = new Map(); // term → [docIndex[], weight[]]
+  vecs.forEach((v, i) => {
+    for (const [t, x] of v) {
+      let p = postings.get(t);
+      if (!p) postings.set(t, (p = [[], []]));
+      p[0].push(i);
+      p[1].push(x);
+    }
+  });
+  const acc = new Float64Array(vecs.length);
+  for (let i = 0; i < vecs.length; i++) {
+    acc.fill(0);
+    for (const [t, x] of vecs[i]) {
+      const [docs, ws] = postings.get(t);
+      for (let k = 0; k < docs.length; k++) acc[docs[k]] += x * ws[k];
+    }
+    acc[i] = -1; // 자기 자신 제외
+    for (const j of masked[i]) acc[j] = -1;
+    yield [i, acc];
+  }
 }
 
 /**

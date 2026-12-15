@@ -8,6 +8,7 @@ import {
   buildVectors,
   cosine,
   findSemanticDuplicatePairs,
+  countSemanticBacklog,
   findNearestSemantic,
   rankByMergeLikelihood,
   groupPairsByTopic,
@@ -98,6 +99,37 @@ describe("findSemanticDuplicatePairs", () => {
 
 // 실측 회귀: cycle 1662~1673 curate 가 손으로 통합한 8쌍 — 통합 전 상태 (원본 활성 + 통합 대상) 에서
 // 상호 최근접으로 다시 잡혀야 한다. 원본은 archived 로 남아 있으므로 그것만 다시 활성 풀에 넣어 재현.
+describe("countSemanticBacklog", () => {
+  // 세 엔트리가 한 주제에 몰림 — 대기열에는 상호 최근접 1쌍만 뜨지만 판정할 쌍은 3개
+  const entries = [
+    e("agents/retry-a", "재시도 백오프 복구", "## 백오프\n지수 백오프 circuit breaker"),
+    e("agents/retry-b", "재시도 백오프 설계", "## 백오프\n지수 백오프 circuit breaker jitter"),
+    e("agents/retry-c", "재시도 백오프 정책", "## 백오프\n지수 백오프 jitter"),
+    e("frontend/dark-mode", "다크 모드 토큰 색상 대비", "## 색상\n테마 contrast palette"),
+    e("data/etl", "배치 적재 파이프라인 스케줄", "## 적재\nwarehouse partition"),
+  ];
+
+  it("상호 최근접이 아닌 쌍까지 센다 — 대기열보다 크다", () => {
+    expect(findSemanticDuplicatePairs(entries, 0.05)).toHaveLength(1);
+    expect(countSemanticBacklog(entries, 0.05)).toEqual({ pairs: 3, entries: 3 });
+  });
+
+  it("'다른 주제' 판정 1건마다 쌍이 1개 줄어든다", () => {
+    const reviewed = [{ a: "agents/retry-a", b: "agents/retry-b" }];
+    expect(countSemanticBacklog(entries, 0.05, reviewed)).toEqual({ pairs: 2, entries: 3 });
+  });
+
+  it("통합으로 엔트리가 빠지면 그 엔트리가 물고 있던 쌍이 전부 빠진다", () => {
+    const afterMerge = entries.filter((x) => x.slug !== "agents/retry-c");
+    expect(countSemanticBacklog(afterMerge, 0.05)).toEqual({ pairs: 1, entries: 2 });
+  });
+
+  it("entry 2개 미만 · 닮은 쌍 없음이면 0", () => {
+    expect(countSemanticBacklog([], 0.05)).toEqual({ pairs: 0, entries: 0 });
+    expect(countSemanticBacklog(entries.slice(3), 0.05)).toEqual({ pairs: 0, entries: 0 });
+  });
+});
+
 describe("실 위키 회귀 — 수동 통합 8쌍 재현", () => {
   const ROOT = path.join(process.cwd(), "content");
   const PAIRS: [string, string][] = [

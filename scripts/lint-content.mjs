@@ -5,7 +5,7 @@ import { findMdxFiles } from "./lib/fs-helpers.mjs";
 import { checkConnectionPrefix } from "./lib/develop-cycle-hub-check.mjs";
 import { detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { findNearDuplicatePairs, excludeReviewedPairs, NEAR_DUP_THRESHOLD } from "./lib/entry-dedup.mjs";
-import { findSemanticDuplicatePairs, rankByMergeLikelihood, groupPairsByTopic, takeWholeGroups, describePair, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
+import { findSemanticDuplicatePairs, countSemanticBacklog, rankByMergeLikelihood, groupPairsByTopic, takeWholeGroups, describePair, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
 import { daysSince, findStale, findUnused, findGraveCandidates } from "./lib/wiki-grave.mjs";
 import { isArchived } from "./lib/entry-status.mjs";
 import { scanSolutionCategories } from "./lib/solution-scan.mjs";
@@ -266,7 +266,9 @@ function checkSemanticDuplicates(entries, nearDups) {
   const bySlug = new Map(active.map((e) => [e.slug, e]));
   const ranked = rankByMergeLikelihood(pairs, bySlug).map((p) => ({ ...p, meta: describePair(p, bySlug) }));
   // 같은 주제 쌍을 한자리에 — 쌍 단위로 깎으면 같은 주제가 여러 curate 에 걸쳐 다시 올라온다 (cycle 1713)
-  return groupPairsByTopic(ranked, active, SEMANTIC_MIN_SCORE, reviewed);
+  const groups = groupPairsByTopic(ranked, active, SEMANTIC_MIN_SCORE, reviewed);
+  // 대기열 쌍 수는 판정해도 안 줄어든다 (다음 이웃이 올라옴) — 진척은 미판정 쌍 전체로 잰다 (cycle 1724)
+  return { groups, backlog: countSemanticBacklog(active, SEMANTIC_MIN_SCORE, reviewed) };
 }
 
 function loadHits() {
@@ -349,7 +351,7 @@ function main() {
   const unused = checkUnusedEntries(entries, hits);
   const grave = findGraveCandidates(entries, hits, { staleDays: STALE_DAYS, unusedDays: UNUSED_WARN_DAYS });
   const nearDups = checkNearDuplicates(entries);
-  const semanticGroups = checkSemanticDuplicates(entries, nearDups);
+  const { groups: semanticGroups, backlog: semanticBacklog } = checkSemanticDuplicates(entries, nearDups);
   const semanticDups = semanticGroups.flat();
   const semanticTopics = semanticGroups.filter((g) => g.length > 1);
   // 묶음은 통째로 보여준다 — 상위 SEMANTIC_SHOW_TOP 쌍을 채우는 묶음까지. 주제 묶음에는 번호를 붙인다.
@@ -380,7 +382,7 @@ function main() {
   console.log(`${sym(invalidStatus.length)} Invalid Status:      ${invalidStatus.length}건 (schema enum 밖, journal 제외)`);
   console.log(`${sym(malformedBody.length)} Malformed Body:      ${malformedBody.length}건 (줄바꿈 소실 / 중첩 헤딩 / 열린 펜스, journal·archived 제외)`);
   console.log(`${sym(nearDups.length)} Near-Duplicate:      ${nearDups.length}쌍 (slug 의미 토큰 Jaccard ≥ ${NEAR_DUP_THRESHOLD}, 같은 카테고리)`);
-  console.log(`${sym(semanticDups.length)} Semantic Dup:        ${semanticDups.length}쌍 (본문 TF-IDF 상호 최근접 ≥ ${SEMANTIC_MIN_SCORE}, 카테고리 무관 — 오탐 포함 검토 대기열, 주제 묶음 ${semanticTopics.length}개에 ${semanticTopics.flat().length}쌍)`);
+  console.log(`${sym(semanticDups.length)} Semantic Dup:        ${semanticDups.length}쌍 (본문 TF-IDF 상호 최근접 ≥ ${SEMANTIC_MIN_SCORE}, 카테고리 무관 — 오탐 포함 검토 대기열, 주제 묶음 ${semanticTopics.length}개에 ${semanticTopics.flat().length}쌍 · 남은 일: 미판정 ${semanticBacklog.pairs}쌍 / 엔트리 ${semanticBacklog.entries}개 — 판정마다 줄어드는 숫자는 이쪽)`);
   console.log(`${sym(unused.length)} JIT Unused:          ${unused.length}건 (hit=0, ${UNUSED_WARN_DAYS}일+) — search-hits.json 기반`);
   console.log(`${sym(grave.length)} Grave Candidates:    ${grave.length}건 (Stale ∧ JIT Unused ∧ inbound 0 — 바로 archive 가능한 curate 대상)`);
   console.log(`${sym(ctDrift.length)} Compiled Truth Drift: ${ctDrift.length}건 (docs/solutions 중 _compiled-truth.md 미반영 — 승격 후 재발은 승격 스캔이 못 봄)`);
