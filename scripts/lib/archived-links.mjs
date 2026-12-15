@@ -33,6 +33,52 @@ export function resolveMergeTarget(slug, bySlug) {
   return null;
 }
 
+/**
+ * 통합을 받은 entry → 그 entry 를 직접 가리키는 archived slug 목록 (Map).
+ * 이런 entry 를 보관할 때 통합 표기를 안 남기면 가리키던 archived 들의 연쇄가 끊긴다
+ * (cycle 1721: 보관 3건 중 1건이 cycle 1638 흡수 이력이 있어 vitest 에서야 잡힘).
+ */
+export function absorbedBy(entries) {
+  const out = new Map();
+  for (const e of entries) {
+    if (!isArchived(e)) continue;
+    const t = getMergedInto(e.frontmatter?.description);
+    if (!t) continue;
+    if (!out.has(t)) out.set(t, []);
+    out.get(t).push(e.slug);
+  }
+  return out;
+}
+
+/**
+ * 통합 표기가 있는데 활성 entry 까지 이어지지 않는 archived 목록 [{ slug, target, reason }].
+ * 옛 링크가 이 archived 로 오면 통합 대상 안내 없이 끝난다. tests/content-archived.test.ts 와 같은 조건을
+ * lint 단계에서 먼저 보여준다.
+ */
+export function findBrokenMergeChains(entries) {
+  const bySlug = new Map(entries.map((e) => [e.slug, e]));
+  const out = [];
+  for (const e of entries) {
+    if (!isArchived(e)) continue;
+    const target = getMergedInto(e.frontmatter?.description);
+    if (!target || resolveMergeTarget(e.slug, bySlug)) continue;
+    const seen = new Set([e.slug]);
+    let cur = target;
+    let reason;
+    for (;;) {
+      const t = bySlug.get(cur);
+      if (!t) { reason = `${cur} 없음`; break; }
+      if (seen.has(cur)) { reason = `${cur} 에서 순환`; break; }
+      seen.add(cur);
+      const next = getMergedInto(t.frontmatter?.description);
+      if (!next) { reason = `${cur} 가 통합 표기 없이 보관됨`; break; }
+      cur = next;
+    }
+    out.push({ slug: e.slug, target, reason });
+  }
+  return out;
+}
+
 /** 연결 후보 풀 — archived 제외 활성 slug. 신규 entry 가 무덤에 연결되는 것을 막는다. */
 export function activeSlugs(entries) {
   return entries.filter((e) => !isArchived(e)).map((e) => e.slug);

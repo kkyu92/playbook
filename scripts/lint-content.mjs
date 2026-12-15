@@ -9,7 +9,7 @@ import { findSemanticDuplicatePairs, rankByMergeLikelihood, groupPairsByTopic, t
 import { daysSince, findStale, findUnused, findGraveCandidates } from "./lib/wiki-grave.mjs";
 import { isArchived } from "./lib/entry-status.mjs";
 import { scanSolutionCategories } from "./lib/solution-scan.mjs";
-import { findArchivedLinks, planArchivedLinkRewire, replaceConnectionsLine } from "./lib/archived-links.mjs";
+import { absorbedBy, findArchivedLinks, findBrokenMergeChains, planArchivedLinkRewire, replaceConnectionsLine } from "./lib/archived-links.mjs";
 import { categoryBreakdown, bulkView } from "./lib/lint-report.mjs";
 
 // /lint 의 결정론적 검사 부분.
@@ -335,6 +335,10 @@ function main() {
 
   const connPrefixWarnings = checkConnectionPrefix(entries);
   const archivedLinks = findArchivedLinks(entries);
+  const brokenChains = findBrokenMergeChains(entries);
+  const absorbed = absorbedBy(entries);
+  // 통합을 받은 entry 표시 — 보관하려면 통합 표기를 남겨야 연쇄가 유지된다
+  const absorbedNote = (slug) => (absorbed.has(slug) ? ` ⚠ 통합 받음 ${absorbed.get(slug).length}건 — 보관 시 "중복 — <slug> 로 통합" 표기 필수` : "");
   const isolated = checkIsolated(entries);
   const stale = checkStale(entries);
   const inProgress = checkInProgressOldEntries(entries);
@@ -370,6 +374,7 @@ function main() {
   console.log(`${sym(connPrefixWarnings.length)} Conn Prefix Missing: ${connPrefixWarnings.length}건 (category/ 접두사 없는 connections)`);
   console.log(`${sym(isolated.length)} Isolated Nodes:      ${isolated.length}건`);
   console.log(`${sym(archivedLinks.length)} Archived Links:      ${archivedLinks.length}건 (활성 → archived 연결 — 공개 화면에서 사라짐)`);
+  console.log(`${sym(brokenChains.length)} Broken Merge Chain:  ${brokenChains.length}건 (통합 표기가 활성 엔트리까지 안 이어짐)`);
   console.log(`${sym(stale.length)} Stale:               ${stale.length}건 (confidence<3, ${STALE_DAYS}일+)`);
   console.log(`${sym(inProgress.length)} Long In-Progress:    ${inProgress.length}건 (${STALE_DAYS}일+)`);
   console.log(`${sym(invalidStatus.length)} Invalid Status:      ${invalidStatus.length}건 (schema enum 밖, journal 제외)`);
@@ -387,12 +392,13 @@ function main() {
   printSection("Conn Prefix Missing (category/ 접두사 없는 connections — orphan 원인)", connPrefixWarnings, (w) => `${w.entry}: connections 에 '${w.connection}' — <category>/${w.connection} 형식 필요`);
   printSection("Isolated (connections 없음)", isolated, (s) => s);
   printSection("Archived Links (활성 entry 가 archived entry 를 가리킴)", archivedLinks, (l) => `${l.from} → ${l.to}`, "💡 pnpm run lint:wiki --fix-archived-links — 통합 대상으로 교체, 없으면 제거");
-  printSection("Grave Candidates (curate 우선 대상 — archive 해도 그래프 안 깨짐)", grave, (g) => `${g.slug} — confidence ${g.confidence}, ${g.days}일 전, hit 0, inbound 0`, "💡 본문 훑고 가치 없으면 status: archived. 살릴 가치 있으면 connections 추가 또는 confidence 상향");
+  printSection("Broken Merge Chain (archived 의 통합 표기가 활성 엔트리까지 안 이어짐)", brokenChains, (b) => `${b.slug} → ${b.target} (${b.reason})`, "💡 중간에 보관된 엔트리의 description 에 '(중복 — <활성 slug> 로 통합' 표기 추가, 또는 이 archived 의 표기를 활성 대상으로 수정");
+  printSection("Grave Candidates (curate 우선 대상 — archive 해도 그래프 안 깨짐)", grave, (g) => `${g.slug} — confidence ${g.confidence}, ${g.days}일 전, hit 0, inbound 0${absorbedNote(g.slug)}`, "💡 본문 훑고 가치 없으면 status: archived. 살릴 가치 있으면 connections 추가 또는 confidence 상향");
   printSection(
     `Semantic Dup (통합 가능성순 상위 ${semanticShown.length} / ${semanticDups.length} — 둘 다 confidence 1 먼저, 그 안은 점수순. 같은 주제 쌍은 앞선 쌍 뒤로 모음)`,
     semanticShown,
-    (d) => `${d.label}${d.a} ≈ ${d.b} (${d.score.toFixed(2)} · ${d.meta})`,
-    "💡 본문 비교 → 같은 주제면 한쪽 통합 후 archived, 다른 주제면 data/near-dup-reviewed.json distinct 에 추가 (다시 안 뜸). [주제 N] 은 한 번에 판정 — 엔트리 여럿을 하나로 모을 수 있는지 먼저 본다",
+    (d) => `${d.label}${d.a} ≈ ${d.b} (${d.score.toFixed(2)} · ${d.meta})${[d.a, d.b].filter((x) => absorbed.has(x)).map((x) => ` ⚠ ${x.split("/")[1]} 통합 받음 ${absorbed.get(x).length}건`).join("")}`,
+    "💡 본문 비교 → 같은 주제면 한쪽 통합 후 archived, 다른 주제면 data/near-dup-reviewed.json distinct 에 추가 (다시 안 뜸). [주제 N] 은 한 번에 판정 — 엔트리 여럿을 하나로 모을 수 있는지 먼저 본다. ⚠ 통합 받음 = 그쪽을 보관하려면 통합 표기를 남겨야 연쇄 유지",
   );
   printSection("Compiled Truth Drift (docs/solutions 미반영)", ctDrift, (f) => f, "💡 _compiled-truth.md 표에 행 추가 + 기존 게이트가 이 재발을 막는지 판단 (못 막으면 게이트 보강)");
   printBulkSection("Stale (보강 또는 아카이브)", stale, (s) => `${s.slug} — confidence ${s.confidence}, ${s.days}일 전`, null, full);
@@ -415,9 +421,9 @@ function main() {
   // A2 Phase 1 진입 base. subagent finding #4 (lint:wiki 통과 강제) 의 진짜 fix.
   // CI/workflow 에서 strict 모드 사용 → LLM hallucination (잘못된 connections) 자동 차단
   const strict = process.argv.includes("--strict");
-  if (strict && (orphans.length > 0 || isolated.length > 0 || archivedLinks.length > 0 || connPrefixWarnings.length > 0 || invalidStatus.length > 0 || malformedBody.length > 0)) {
+  if (strict && (orphans.length > 0 || isolated.length > 0 || archivedLinks.length > 0 || brokenChains.length > 0 || connPrefixWarnings.length > 0 || invalidStatus.length > 0 || malformedBody.length > 0)) {
     console.error("");
-    console.error(`❌ STRICT MODE FAIL — orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}, archived-links=${archivedLinks.length}, invalid-status=${invalidStatus.length}, malformed-body=${malformedBody.length}`);
+    console.error(`❌ STRICT MODE FAIL — orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}, archived-links=${archivedLinks.length}, broken-merge-chain=${brokenChains.length}, invalid-status=${invalidStatus.length}, malformed-body=${malformedBody.length}`);
     console.error("   회귀 가드: connections 변경 후 재검증 필요. orphan/isolated/conn-prefix 0 이어야 통과.");
     process.exit(1);
   }

@@ -1,7 +1,9 @@
 import { describe, it, expect } from "vitest";
 import {
+  absorbedBy,
   activeSlugs,
   findArchivedLinks,
+  findBrokenMergeChains,
   getMergedInto,
   planArchivedLinkRewire,
   replaceConnectionsLine,
@@ -29,6 +31,31 @@ describe("archived-links", () => {
     const bySlug = new Map(entries.map((x) => [x.slug, x]));
     expect(resolveMergeTarget("a/x", bySlug)).toBe("a/z");
     expect(resolveMergeTarget("a/p", bySlug)).toBeNull();
+  });
+
+  it("absorbedBy 는 통합을 받은 entry 별로 직접 가리키는 archived 를 모은다", () => {
+    const entries = [e("a/x", merged("a/z")), e("a/y", merged("a/z")), e("a/z"), e("a/w", { status: "archived" })];
+    const m = absorbedBy(entries);
+    expect(m.get("a/z")).toEqual(["a/x", "a/y"]);
+    expect(m.size).toBe(1);
+  });
+
+  it("findBrokenMergeChains: 대상이 표기 없이 보관됨 · 대상 없음 · 순환만 잡고 정상 연쇄는 통과", () => {
+    const entries = [
+      e("a/ok", merged("a/mid")),
+      e("a/mid", merged("a/live")),
+      e("a/live"),
+      e("a/b1", merged("a/dead")),
+      e("a/dead", { status: "archived", description: "퇴역" }),
+      e("a/b2", merged("a/none")),
+      e("a/p", merged("a/q")),
+      e("a/q", merged("a/p")),
+    ];
+    const r = findBrokenMergeChains(entries);
+    expect(r.map((x) => x.slug)).toEqual(["a/b1", "a/b2", "a/p", "a/q"]);
+    expect(r[0].reason).toContain("a/dead 가 통합 표기 없이 보관됨");
+    expect(r[1].reason).toContain("a/none 없음");
+    expect(r[2].reason).toContain("순환");
   });
 
   it("activeSlugs 는 archived 를 연결 후보에서 뺀다", () => {
