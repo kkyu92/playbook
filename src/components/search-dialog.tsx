@@ -50,17 +50,14 @@ export function SearchDialog({ entries }: SearchDialogProps) {
       .slice(0, 8);
   }, [query, searchIndex, entries]);
 
-  // results 변경 시 selection reset + graph 외부 시스템 sync
-   
+  // results 변경 시 graph 외부 시스템 sync (선택 위치 초기화는 query 를 바꾸는 쪽에서 한다)
   useEffect(() => {
-    setSelectedIndex(0);
     if (query.trim() && results.length > 0) {
       highlightNodes(results.map((r) => r.slug));
     } else {
       clearHighlights();
     }
   }, [results, query, highlightNodes, clearHighlights]);
-   
 
   // Cmd+K to open — keydown listener mount 시 1회만 등록 (의도적 빈 deps)
   /* eslint-disable react-hooks/exhaustive-deps */
@@ -69,6 +66,9 @@ export function SearchDialog({ entries }: SearchDialogProps) {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
         setOpen((prev) => !prev);
+        // 열 때마다 빈 검색어에서 시작
+        setQuery("");
+        setSelectedIndex(0);
       }
       if (e.key === "Escape") {
         setOpen(false);
@@ -80,15 +80,12 @@ export function SearchDialog({ entries }: SearchDialogProps) {
   }, []);
   /* eslint-enable react-hooks/exhaustive-deps */
 
-  // open 트리거 시 query 초기화 + input focus
-   
+  // 열리면 input focus
   useEffect(() => {
     if (open) {
-      setQuery("");
       setTimeout(() => inputRef.current?.focus(), 50);
     }
   }, [open]);
-   
 
   const navigate = useCallback(
     (slug: string) => {
@@ -148,7 +145,10 @@ export function SearchDialog({ entries }: SearchDialogProps) {
           <input
             ref={inputRef}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setSelectedIndex(0);
+            }}
             onKeyDown={handleKeyDown}
             placeholder="검색..."
             className="flex-1 bg-transparent text-text outline-none placeholder:text-muted"

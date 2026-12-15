@@ -1,9 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
-import { useTheme } from "next-themes";
 import { useGraphSearch } from "@/contexts/graph-search-context";
 import { CATEGORY_COLORS, categoryColor } from "@/lib/schema";
 import { trackEvent } from "@/lib/analytics";
@@ -53,6 +52,27 @@ function readPalette(): GraphPalette {
   };
 }
 
+/** next-themes 가 <html data-theme> 을 바꾸는 순간을 구독한다. 같은 테마 동안에는 같은 객체를 돌려준다. */
+let cachedTheme: string | null | undefined;
+let cachedPalette: GraphPalette = DARK_PALETTE;
+
+function subscribeTheme(onChange: () => void): () => void {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+}
+
+function getPaletteSnapshot(): GraphPalette {
+  const theme = document.documentElement.getAttribute("data-theme");
+  if (theme !== cachedTheme) {
+    cachedTheme = theme;
+    cachedPalette = readPalette();
+  }
+  return cachedPalette;
+}
+
+const getServerPalette = () => DARK_PALETTE;
+
 interface GraphNode {
   id: string;
   label: string;
@@ -83,17 +103,12 @@ export function KnowledgeGraph({ nodes, edges }: KnowledgeGraphProps) {
   const highlightedRef = useRef<Set<string>>(new Set());
   const [tooltipNode, setTooltipNode] = useState<GraphNode | null>(null);
   const graphRef = useRef<{ d3ReheatSimulation?: () => void }>(null);
-  const { resolvedTheme } = useTheme();
+  // 테마 전환 시 색을 다시 읽는다. 노드 그리기는 ref 를 읽고 (콜백 재생성 없이), 배경·링크는 palette 로 다시 그린다.
+  const palette = useSyncExternalStore(subscribeTheme, getPaletteSnapshot, getServerPalette);
   const paletteRef = useRef<GraphPalette>(DARK_PALETTE);
-  const [palette, setPalette] = useState<GraphPalette>(DARK_PALETTE);
-
-  // 테마 전환 시 색을 다시 읽는다. 노드 그리기는 ref 를 읽고 (콜백 재생성 없이), 배경·링크는 state 로 다시 그린다.
   useEffect(() => {
-    if (!resolvedTheme) return;
-    const next = readPalette();
-    paletteRef.current = next;
-    setPalette(next);
-  }, [resolvedTheme]);
+    paletteRef.current = palette;
+  }, [palette]);
 
   // Sync highlights to ref (avoid re-renders in canvas paint)
   useEffect(() => {
