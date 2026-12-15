@@ -11,7 +11,7 @@ tags:
   - PromptEngineering
   - prompt-engineering
 confidence: 1
-connections: [prompt-engineering/llm-api-cost-optimization-harness-design-patterns, context-engineering/claude-code-advanced-context-playbook-strategy, harness-engineering/claude-code-harness-cost-optimization-via-pxpipe, agents/ai-agent-context-window-optimization-session-longevity, context-engineering/agentic-context-compaction-commit-density-survival, infrastructure/claude-code-cost-optimization-strategies, prompt-engineering/llm-prompt-caching-cost-optimization-patterns, harness-engineering/claude-code-harness-performance-optimization-info-seeking, harness-engineering/claude-code-harness-token-efficiency-optimization]
+connections: [prompt-engineering/llm-api-cost-optimization-harness-design-patterns, context-engineering/claude-code-advanced-context-playbook-strategy, harness-engineering/claude-code-harness-cost-optimization-via-pxpipe, agents/ai-agent-context-window-optimization-session-longevity, context-engineering/agentic-context-compaction-commit-density-survival, infrastructure/claude-code-cost-optimization-strategies, prompt-engineering/llm-prompt-caching-cost-optimization-patterns, harness-engineering/claude-code-harness-performance-optimization-info-seeking, harness-engineering/claude-code-harness-token-efficiency-optimization, harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns, reports/ai-model-performance-cost-efficiency-reporting, project-ops/llm-activity-tracking-project-ops-integration]
 status: draft
 description: Claude Code 세션에서 토큰 사용량을 최소화하고 비용을 절감하기 위한 컨텍스트 관리 및 프롬프트 최적화 전략을 다룹니다.
 type: entry
@@ -51,6 +51,7 @@ Claude Code 세션은 LLM과의 대화 흐름을 유지하기 위한 모든 정�
 자주 사용되는 프롬프트나 동일한 입력에 대해 이전에 생성된 결과를 캐시하여 중복 호출을 줄이는 전략입니다. 이는 `llm-prompt-caching-cost-optimization-patterns`에서 상세히 다루는 접근 방식입니다.
 
 *   **Deterministic Outputs**: 동일한 입력에 대해 항상 동일한 또는 매우 유사한 출력을 기대할 수 있는 경우 효과적입니다.
+*   **고정 템플릿으로 캐시 적중률 확보**: 반복해 쓰는 시스템 프롬프트와 지시문은 같은 템플릿을 그대로 유지합니다. 앞부분이 자주 바뀌면 프롬프트 캐시가 맞지 않아 같은 입력을 매번 정가로 다시 계산하게 됩니다.
 *   **Semantic Caching**: 단순히 문자열 일치가 아닌, 의미론적으로 유사한 프롬프트에 대해서도 캐시된 결과를 활용합니다.
 
 ```python
@@ -122,6 +123,13 @@ class ClaudeCodeSessionOptimizer:
 
 위 코드는 Claude Code 세션 관리를 위한 개념적인 `ClaudeCodeSessionOptimizer` 클래스를 보여줍니다. `_add_to_context` 메서드를 통해 토큰 수를 제한하고, `_prune_context_if_needed`로 오래된 컨텍스트를 제거하며, `prompt_cache`를 활용하여 비용을 절감하는 방식을 포함합니다. 실제 프로덕션 환경에서는 `_summarize_content`와 `_prune_context_if_needed` 로직을 보다 정교하게 구현해야 합니다.
 
+### 4. 출력 토큰 줄이기
+
+출력 토큰은 입력 토큰보다 단가가 훨씬 높습니다(대략 5배). 긴 코드나 장황한 설명을 그대로 받으면 컨텍스트를 아무리 줄여도 비용이 남습니다.
+
+*   **출력 형식 명시**: '코드만 제공하고 설명은 생략', '핵심만 불릿으로' 처럼 원하는 형식을 구체적으로 요청합니다.
+*   **최대 출력 길이 제한**: API 호출 시 `max_tokens` 로 상한을 둡니다. 작업 유형(코드 생성, 요약, 분석)별로 값을 따로 잡습니다.
+
 ## Claude Code 세션 컨텍스트 흐름
 
 ```mermaid
@@ -165,6 +173,10 @@ graph TD
 *   **언제 좋고**: 반복적인 프롬프트 호출에 대한 비용과 응답 시간을 크게 절감할 수 있습니다. 특히 자주 묻는 질문이나 고정된 코드 패턴 요청에 매우 효율적입니다.
 *   **언제 나쁜지**: 캐시 무효화(invalidation) 전략이 복잡하며, 컨텍스트가 동적으로 변하거나 출력이 비결정적인 경우 캐시 적중률이 낮아 효과가 미미할 수 있습니다. 오래된 캐시 데이터로 인해 잘못된 정보를 제공할 위험이 있습니다.
 
+### 5. 출력 간소화 (Concise Output)
+*   **언제 좋고**: 정해진 형식의 코드 스니펫이나 요약만 필요할 때 비용을 줄이고 파싱을 쉽게 합니다.
+*   **언제 나쁜지**: 상세 설명, 대안 제시, 트러블슈팅 안내가 필요한 작업에서 출력을 과하게 제한하면 쓸모가 떨어집니다.
+
 ## 실전 체크리스트
 
 Claude Code 세션 최적화 전략을 프로젝트에 적용할 때 다음 항목들을 검증하십시오.
@@ -176,3 +188,5 @@ Claude Code 세션 최적화 전략을 프로젝트에 적용할 때 다음 항�
 - [ ] **병렬 컨텍스트 간 데이터 격리 및 오염 방지 메커니즘 검증 완료**: 여러 동시 작업 시 컨텍스트 간의 정보 유출이나 혼란이 발생하지 않는가?
 - [ ] **LLM 응답 품질 저하 없이 토큰 절감 목표 달성 여부 확인**: 컨텍스트 최적화 후에도 Claude Code의 코드 이해 및 생성 품질이 유지되는가?
 - [ ] **최적화 전략 변경 시 A/B 테스트 환경 구축 완료**: 새로운 컨텍스트 관리 전략 도입 전후의 성능 및 비용 변화를 객관적으로 비교할 수 있는가?
+- [ ] **작업 유형별 출력 길이 점검**: 코드 생성·요약·분석 등 주요 사용 사례별 `max_tokens` 설정이 불필요한 출력을 막고 있는가?
+- [ ] **비용 알림 및 예산 설정**: 사용량이 정한 임계값을 넘으면 알림이 가고, 주별/월별 예산이 관리되고 있는가?

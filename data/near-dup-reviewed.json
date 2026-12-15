@@ -408,6 +408,12 @@
       "b": "prompt-engineering/multimodal-prompt-engineering-complex-problem-solving",
       "reason": "앞쪽은 인지·융합·추론·액션·메모리 모듈로 나눈 에이전트 시스템 아키텍처와 의도 파악 흐름을 다루고, 뒤쪽은 모델에 넣을 입력을 구성하는 쪽(이미지 base64·음성 전사 결합 페이로드, 필요한 모달리티 선별, 모델 API 호환성, 비용 분석)을 다룸. 초기/후기/하이브리드 융합 설명과 지연 시간 트레이드오프가 겹침. 본문(코드 제외) 읽고 판정",
       "cycle": 1734
+    },
+    {
+      "a": "harness-engineering/ai-model-performance-monitoring-automated-rollback",
+      "b": "harness-engineering/realtime-ai-service-automated-deployment-rollback",
+      "reason": "앞쪽은 운영 중 모델의 데이터·모델 드리프트 감지와 그에 따른 롤백 트리거, 뒤쪽은 실시간 서비스의 배포 전략(Canary/Blue-Green)·헬스 체크·즉시 롤백 파이프라인. 롤백 전략 소절이 겹치지만 축이 다름 (모델 품질 저하 vs 배포 사고)",
+      "cycle": 1740
     }
   ]
 }

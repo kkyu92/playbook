@@ -10,7 +10,7 @@ tags:
   - ContextOptimization
   - prompt-engineering
 confidence: 1
-connections: [agents/llm-autonomous-agents-long-term-memory-learning-system, context-engineering/enriching-local-data-with-description-md-sidecars, agents/ai-agent-code-knowledge-graph-integration-efficiency, data-engineering/rag-unstructured-data-preprocessing-optimization, context-engineering/kimi-k3-context-engineering-knowledge-processing, harness-engineering/rag-pipeline-performance-cost-optimization-patterns, agents/rag-autonomous-agent-decision-logic-design-patterns, agents/ai-agent-rag-integration-hallucination-reduction, data-engineering/rag-data-preprocessing-embedding-optimization-strategies, reports/llm-enhanced-project-reporting-data-driven-insights, harness-engineering/llm-hallucination-reduction-data-tool-harness-patterns, data-engineering/mcp-korean-public-api-data-interpretation-ai-agent]
+connections: [agents/llm-autonomous-agents-long-term-memory-learning-system, context-engineering/enriching-local-data-with-description-md-sidecars, agents/ai-agent-code-knowledge-graph-integration-efficiency, data-engineering/rag-unstructured-data-preprocessing-optimization, context-engineering/kimi-k3-context-engineering-knowledge-processing, harness-engineering/rag-pipeline-performance-cost-optimization-patterns, agents/rag-autonomous-agent-decision-logic-design-patterns, agents/ai-agent-rag-integration-hallucination-reduction, data-engineering/rag-data-preprocessing-embedding-optimization-strategies, reports/llm-enhanced-project-reporting-data-driven-insights, harness-engineering/llm-hallucination-reduction-data-tool-harness-patterns, data-engineering/mcp-korean-public-api-data-interpretation-ai-agent, prompt-engineering/llm-prompt-optimization-role-definition-constraint-design, prompt-engineering/prompt-versioning-and-testing, evaluation/rag-application-evaluation-retrieval-generation-quality, prompt-engineering/dynamic-prompt-management-large-scale-llm-workflows, agents/ai-agent-context-window-optimization-session-longevity, prompt-engineering/llm-output-authenticity-validation-prompt-refinement]
 status: draft
 description: RAG 시스템의 검색 증강 생성(RAG) 성능을 극대화하기 위한 프롬프트 엔지니어링 전략과 최적화 기법을 심층 분석합니다.
 type: entry
@@ -42,6 +42,22 @@ LLM에게 특정 역할(예: '당신은 전문 지식 컨설턴트입니다')을
 
 ### Reciprocal Prompting (상호 프롬프팅)
 LLM과 검색 모듈이 상호작용하며 질문을 정제하고, 컨텍스트를 풍부하게 만드는 방식입니다. LLM은 초기 질문에 대해 잠재적인 모호성을 지적하거나, 더 구체적인 정보 요구사항을 생성하여 검색 모듈에 피드백을 줄 수 있습니다. 이는 특히 복잡하거나 다단계 추론이 필요한 쿼리에서 효과적입니다.
+
+## 검색 전후 단계의 프롬프트 기법
+
+답변 생성 프롬프트만 다듬어서는 한계가 있습니다. 검색 앞뒤 단계에도 프롬프트가 들어갑니다.
+
+### 질의 재작성 및 확장 (Query Rewriting and Expansion)
+
+사용자 질의를 검색에 맞는 형태로 다시 쓰는 단계입니다. 대화 내역이 있으면 함께 넣어 생략된 맥락을 복원하고, 원래 의도는 유지한 채 키워드를 보강하거나 복합 질문을 하위 질문으로 나눕니다. 질의가 모호하거나 도메인 용어가 빠져 검색 정확도가 낮을 때 효과가 있습니다. 반대로 이미 명확한 질의에는 LLM 호출 한 번만큼의 지연과 비용이 그대로 오버헤드가 됩니다.
+
+### 컨텍스트 압축 (Context Compression)
+
+검색된 문서가 많거나 길 때, 관련 없는 부분을 걷어내거나 핵심만 요약해 프롬프트에 넣는 단계입니다. LLM 요약 또는 임베딩 기반 재순위화(Reranking)로 상위 문서만 남기는 방식이 있습니다. 컨텍스트 윈도우와 비용을 아끼지만, 압축 과정에서 필요한 정보가 빠지거나 요약이 원문을 왜곡할 수 있습니다.
+
+### 단계별 지시와 출력 형식 지정
+
+복잡한 질의는 '먼저 관련 정보를 요약하고, 그 다음 질문에 답하라'처럼 생성 과정을 단계로 나눠 지시합니다. 후처리가 필요한 경우에는 JSON·Markdown·리스트 등 출력 형식을 명시해 구조화된 결과를 받습니다.
 
 ## RAG 프롬프트 구성 예시 (Python)
 
@@ -113,6 +129,7 @@ RAG 프롬프트 최적화는 여러 트레이드오프를 수반하며, 시스�
 *   **프롬프트 복잡성 vs. LLM Latency 및 비용**: 상세하고 다단계적인 프롬프트는 LLM에게 더 나은 지시를 제공하지만, 처리 시간이 길어지고 API 호출 비용이 증가할 수 있습니다. 짧은 응답 시간과 저비용이 중요한 경우 단순한 프롬프트가 좋고, 정확도와 포괄성이 중요할 때 복잡한 프롬프트가 유리합니다.
 *   **엄격한 지시 vs. LLM의 생성적 유연성**: '주어진 컨텍스트만 사용하라'와 같은 엄격한 지시는 환각을 줄이지만, LLM의 창의적이거나 일반화된 답변 능력을 제한할 수 있습니다. 규제 준수나 사실 기반 답변이 필수일 때 엄격한 지시가 좋고, 브레인스토밍이나 창의적 콘텐츠 생성이 필요할 때 유연한 프롬프트가 좋습니다.
 *   **정적 프롬프트 vs. 동적/적응형 프롬프트**: 미리 정의된 정적 프롬프트는 구현이 간단하고 예측 가능하지만, 다양한 사용자 쿼리에 대한 최적의 성능을 보장하기 어렵습니다. 동적 프롬프트는 성능은 높일 수 있지만, 구현 복잡성과 디버깅 난이도가 증가합니다. 초기 개발 및 단순 챗봇에는 정적 프롬프트가 적합하며, 복잡한 지식 검색 시스템에는 동적 프롬프트가 필수적입니다.
+*   **페르소나 강도 vs. 유연성**: 역할 부여는 톤과 스타일을 일관되게 만들지만, 지시가 너무 강하면 예상 밖 질의에서 부적절한 답변을 끌어낼 수 있습니다. 단순 정보 제공 목적이라면 가벼운 역할 지정으로 충분합니다.
 *   **검색 문서의 양 vs. 컨텍스트 윈도우 한계**: 많은 양의 문서를 프롬프트에 포함하면 풍부한 정보를 제공할 수 있지만, LLM의 컨텍스트 윈도우(context window) 한계를 초과하거나 관련 없는 정보로 인해 '잃어버린 중간(lost in the middle)' 문제가 발생할 수 있습니다. 광범위한 정보가 필요할 때는 더 큰 컨텍스트 윈도우 모델을 사용하거나 문서 요약을 고려하며, 특정 답변에는 소수의 고품질 문서가 더 효과적일 수 있습니다.
 
 ## 실전 체크리스트
@@ -126,3 +143,8 @@ RAG 시스템의 프롬프트 최적화는 지속적인 실험과 측정이 필�
 - [ ] **A/B 테스트 환경 구축**: 새로운 프롬프트 전략을 도입하기 전에 A/B 테스트를 통해 실제 사용자 환경에서의 성능 개선 효과를 검증할 수 있는 파이프라인을 구축하십시오.
 - [ ] **명시적인 '정보 부족' 처리**: 프롬프트가 '정보가 부족할 때 답변할 수 없다'고 명확하게 지시하는지, 그리고 LLM이 이 지시를 정확히 따르는지 테스트 케이스를 통해 확인하십시오.
 - [ ] **메타데이터 활용 유도**: 검색된 문서의 메타데이터(예: 작성일, 출처, 신뢰도 점수)를 프롬프트에 포함했을 때, LLM이 이를 답변 생성에 효과적으로 활용하는지 검토하십시오.
+- [ ] **질의 재작성 효과 검증**: 재작성된 질의가 원본 질의보다 검색 정확도(Recall, Precision)를 실제로 높이는지 A/B 비교로 확인하십시오.
+- [ ] **컨텍스트 압축의 정보 보존 평가**: 압축 후에도 답변에 필요한 핵심 정보가 남아 있는지 사람 평가 또는 ROUGE/BERTScore 같은 지표로 확인하십시오.
+- [ ] **답변 근거 추적**: 답변의 각 부분이 검색된 어느 문서의 어느 구절에서 왔는지 추적할 수 있게 하십시오.
+- [ ] **출력 형식 준수 자동 검증**: 지정한 JSON·Markdown 형식을 지키는지 테스트 스크립트로 확인하십시오.
+- [ ] **프롬프트 버전 관리**: 프롬프트 변경을 버전으로 남기고, 버전별 성능을 과거 데이터와 비교할 수 있게 하십시오.
