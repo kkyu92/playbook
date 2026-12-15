@@ -1,5 +1,5 @@
 # Playbook Wiki Index
-Updated: 2026-12-15T18:27:04.227Z
+Updated: 2026-12-15T18:34:27.252Z
 
 ## 엔트리 (1150개)
 
@@ -337,7 +337,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [LLM 애플리케이션 테스트: 디버깅 및 품질 보증을 위한 하네스 구성 패턴](wiki/harness-engineering/llm-application-testing-debugging-harness-patterns) — confidence: 1, status: draft
 - [LLM 생성 공격 코드 방어 — 가드 테스트 강화 전략](wiki/harness-engineering/llm-attack-code-guard-test-hardening-strategies) — confidence: 1, status: draft
 - [LLM 애플리케이션 지속 성능 검증: 테스트 하네스 구축 전략](wiki/harness-engineering/llm-continuous-performance-validation) — confidence: 1, status: archived
-- [LLM 비용 최적화 — 프로덕션 애플리케이션을 위한 효율적인 설계 패턴](wiki/harness-engineering/llm-cost-optimization-design-patterns) — confidence: 1, status: draft
+- [LLM 비용 최적화 — 프로덕션 애플리케이션을 위한 효율적인 설계 패턴](wiki/harness-engineering/llm-cost-optimization-design-patterns) — confidence: 1, status: archived
 - [LLM 비용 최적화: 운영 환경을 위한 토큰 스트리밍 및 캐싱 시스템 설계](wiki/harness-engineering/llm-cost-optimization-token-streaming-caching-systems) — confidence: 1, status: draft
 - [LLM Deployment Caching: 안전하고 효율적인 추론 비용 및 지연 시간 최적화 전략](wiki/harness-engineering/llm-deployment-caching-strategies-inference-optimization) — confidence: 1, status: draft
 - [LLM Inference: Dynamic Prompt Chaining & Routing Harness for Optimized Workflows](wiki/harness-engineering/llm-dynamic-prompt-chaining-routing-harness) — confidence: 1, status: draft
@@ -1046,8 +1046,8 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [Real-time AI Feedback — Interactive Frontend Component Development](wiki/frontend-ai/real-time-ai-interactive-frontend-components) — confidence: 1, status: draft
 - [Real-time AI Interaction: Frontend Component Design Patterns](wiki/frontend-ai/realtime-ai-interaction-frontend-patterns) — confidence: 1, status: archived
 - [Real-time AI Streaming: Frontend Interface Implementation for Enhanced User Experience](wiki/frontend-ai/realtime-ai-response-streaming-frontend-implementation) — confidence: 1, status: archived
-- [실시간 AI 스트리밍 응답 프론트엔드 UI/UX 패턴 — 사용자 경험 최적화 가이드라인](wiki/frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns) — confidence: 1, status: draft
-- [Realtime LLM Output Frontend — Dynamic UI/UX Design Patterns](wiki/frontend-ai/realtime-llm-output-frontend-ux-design) — confidence: 1, status: draft
+- [실시간 AI 스트리밍 응답 프론트엔드 UI/UX 패턴 — 사용자 경험 최적화 가이드라인](wiki/frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns) — confidence: 1, status: archived
+- [Realtime LLM Output Frontend — Dynamic UI/UX Design Patterns](wiki/frontend-ai/realtime-llm-output-frontend-ux-design) — confidence: 1, status: archived
 - [AI Agent Remote Control - Mobile-First Web Interface for Playbook Hubs](wiki/frontend-ai/remote-ai-agent-mobile-control-web-ui) — confidence: 1, status: draft
 - [TypeScript satisfies 연산자 — 타입 확인 + 타입 확장 방지](wiki/frontend-ai/typescript-satisfies-operator-type-narrowing-without-widening) — confidence: 2, status: complete
 - [사용자 행동 예측을 위한 프론트엔드 AI 모델 통합 — 실시간 개인화 UX 구현 전략](wiki/frontend-ai/user-behavior-prediction-ai-model-integration) — confidence: 1, status: archived
@@ -2553,7 +2553,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-agent-llm-collaboration-pattern-design-complex-tasks ↔ agents/autonomous-agent-complex-decision-logic-patterns
 - agents/multi-agent-redundancy-detection-cost-optimization ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/multi-agent-redundancy-detection-cost-optimization ↔ harness-engineering/agent-duplicate-execution-detection-prevention
-- agents/multi-agent-redundancy-detection-cost-optimization ↔ harness-engineering/llm-cost-optimization-design-patterns
+- agents/multi-agent-redundancy-detection-cost-optimization ↔ harness-engineering/llm-harness-token-cost-optimization
 - agents/multi-agent-redundancy-detection-cost-optimization ↔ evaluation/llm-agent-observability-spanlens-trace-monitoring
 - agents/multi-agent-redundancy-detection-cost-optimization ↔ agents/multi-agent-system-error-minimization-patterns
 - agents/multi-agent-reliability-conflict-resolution-patterns ↔ agents/collaboration-conflict-resolution-multi-agent-systems
@@ -3090,7 +3090,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns ↔ context-engineering/ai-agent-remote-management-ux-persistent-web-terminals
 - android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns ↔ prompt-engineering/multi-turn-prompt-design-complex-intent-clarification
-- android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns ↔ frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns
 - android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns ↔ android-ai/native-first-android-ai-development-strategy
 - android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns ↔ frontend-ai/remote-ai-agent-mobile-control-web-ui
 - android-ai/mediapipe ↔ frontend-ai/real-time-ai-interactive-frontend-components
@@ -3856,7 +3855,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/abto-llm-ab-testing-output-quality-cost-optimization ↔ harness-engineering/llm-performance-cost-benchmarking-harness-design
 - evaluation/abto-llm-ab-testing-output-quality-cost-optimization ↔ prompt-engineering/llm-prompt-optimization-role-definition-constraint-design
 - evaluation/abto-llm-ab-testing-output-quality-cost-optimization ↔ reports/ai-model-performance-cost-efficiency-reporting
-- evaluation/abto-llm-ab-testing-output-quality-cost-optimization ↔ harness-engineering/llm-cost-optimization-design-patterns
+- evaluation/abto-llm-ab-testing-output-quality-cost-optimization ↔ harness-engineering/llm-harness-token-cost-optimization
 - evaluation/abto-llm-ab-testing-output-quality-cost-optimization ↔ evaluation/llm-agent-response-quality-automated-evaluation-pipeline
 - evaluation/agent-execution-logging-recovery-system ↔ evaluation/llm-agent-observability-spanlens-trace-monitoring
 - evaluation/agent-execution-logging-recovery-system ↔ harness-engineering/agent-state-context-evidence-propagation-mechanisms
@@ -4297,7 +4296,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/llm-ux-evaluation-metrics-design-measurement ↔ frontend-ai/ai-powered-personalized-ux-implementation
 - evaluation/llm-ux-evaluation-metrics-design-measurement ↔ frontend-ai/claude-code-html-output-ux-enhancement
 - evaluation/llm-ux-evaluation-metrics-design-measurement ↔ reports/llm-service-ux-data-performance-reporting-patterns
-- evaluation/llm-ux-evaluation-metrics-design-measurement ↔ frontend-ai/realtime-llm-output-frontend-ux-design
+- evaluation/llm-ux-evaluation-metrics-design-measurement ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - evaluation/llm-wiki-bad-page-automated-filtering-jev-model ↔ harness-engineering/jev-model-structured-validation-agent-optimization
 - evaluation/llm-wiki-bad-page-automated-filtering-jev-model ↔ harness-engineering/llm-output-validation-dark-factory-evolution
 - evaluation/llm-workload-management-mlops-pipeline-design-patterns ↔ evaluation/llm-ops-pipeline-design-patterns-production-strategy
@@ -4360,13 +4359,11 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/ai-inference-visualization-design-patterns ↔ frontend-ai/ai-powered-personalized-ux-implementation
 - frontend-ai/ai-inference-visualization-design-patterns ↔ frontend-ai/claude-code-html-output-ux-enhancement
 - frontend-ai/ai-inference-visualization-design-patterns ↔ project-ops/bifrost-high-speed-enterprise-ai-gateway-integration
-- frontend-ai/ai-inference-visualization-design-patterns ↔ frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns
+- frontend-ai/ai-inference-visualization-design-patterns ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/ai-inference-visualization-design-patterns ↔ reports/ai-model-performance-metrics-dashboard-design-guide
 - frontend-ai/ai-inference-visualization-design-patterns ↔ frontend-ai/client-side-small-llm-optimization-web-utilization
 - frontend-ai/ai-inference-visualization-design-patterns ↔ harness-engineering/flowcraft-metaprompt-visualization-workflow-optimization
 - frontend-ai/ai-inference-visualization-design-patterns ↔ frontend-ai/dynamic-frontend-generative-ui-implementation
-- frontend-ai/ai-inference-visualization-design-patterns ↔ frontend-ai/real-time-ai-interactive-frontend-components
-- frontend-ai/ai-inference-visualization-design-patterns ↔ frontend-ai/realtime-llm-output-frontend-ux-design
 - frontend-ai/ai-personalized-ux-frontend-design-patterns ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/ai-personalized-ux-frontend-design-patterns ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
 - frontend-ai/ai-personalized-ux-frontend-design-patterns ↔ prompt-engineering/multi-turn-prompt-design-complex-intent-clarification
@@ -4381,8 +4378,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/ai-powered-ux-frontend-design-patterns ↔ project-ops/ai-project-scope-management-complexity-change
 - frontend-ai/ai-powered-ux-frontend-design-patterns ↔ frontend-ai/claude-code-html-output-ux-enhancement
 - frontend-ai/ai-powered-ux-frontend-design-patterns ↔ infrastructure/nextjs-segment-level-notfound-trust-signal-systematic-coverage
-- frontend-ai/ai-powered-ux-frontend-design-patterns ↔ frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns
-- frontend-ai/ai-powered-ux-frontend-design-patterns ↔ frontend-ai/realtime-llm-output-frontend-ux-design
 - frontend-ai/claude-code-html-output-ux-enhancement ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/claude-code-html-output-ux-enhancement ↔ infrastructure/claude-code-ctx-plugin-context-persistence
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
@@ -4392,7 +4387,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/nextjs-og-imagereponse-edge-dynamic-social-card
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization
 - frontend-ai/dynamic-frontend-generative-ui-implementation ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
-- frontend-ai/dynamic-frontend-generative-ui-implementation ↔ frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns
 - frontend-ai/dynamic-frontend-generative-ui-implementation ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/dynamic-frontend-generative-ui-implementation ↔ harness-engineering/llm-app-deployment-scaling-design-patterns
 - frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop ↔ project-ops/react-doctor-ai-code-validation-pipeline
@@ -4451,6 +4445,8 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/react-useoptimistic-optimistic-ui-update-pattern ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/real-time-ai-interactive-frontend-components ↔ harness-engineering/realtime-feedback-ai-deployment-harness
 - frontend-ai/real-time-ai-interactive-frontend-components ↔ harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows
+- frontend-ai/real-time-ai-interactive-frontend-components ↔ harness-engineering/realtime-llm-latency-optimization-patterns
+- frontend-ai/real-time-ai-interactive-frontend-components ↔ infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary
 - frontend-ai/realtime-ai-interaction-frontend-patterns ↔ frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns
 - frontend-ai/realtime-ai-interaction-frontend-patterns ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
 - frontend-ai/realtime-ai-interaction-frontend-patterns ↔ frontend-ai/generative-ai-ui-ux-design-patterns
@@ -4473,14 +4469,22 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/realtime-ai-response-streaming-frontend-implementation ↔ harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows
 - frontend-ai/realtime-ai-response-streaming-frontend-implementation ↔ frontend-ai/realtime-llm-output-frontend-ux-design
 - frontend-ai/realtime-ai-response-streaming-frontend-implementation ↔ harness-engineering/llm-cost-optimization-token-streaming-caching-systems
+- frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns ↔ frontend-ai/ai-inference-visualization-design-patterns
 - frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns ↔ frontend-ai/ai-personalized-ux-frontend-design-patterns
+- frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
+- frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns ↔ android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns
 - frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns ↔ infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary
-- frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns ↔ frontend-ai/realtime-llm-output-frontend-ux-design
+- frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns ↔ frontend-ai/dynamic-frontend-generative-ui-implementation
 - frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns ↔ frontend-ai/remote-ai-agent-mobile-control-web-ui
+- frontend-ai/realtime-llm-output-frontend-ux-design ↔ frontend-ai/ai-inference-visualization-design-patterns
+- frontend-ai/realtime-llm-output-frontend-ux-design ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
 - frontend-ai/realtime-llm-output-frontend-ux-design ↔ frontend-ai/real-time-ai-interactive-frontend-components
+- frontend-ai/realtime-llm-output-frontend-ux-design ↔ frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns
+- frontend-ai/realtime-llm-output-frontend-ux-design ↔ evaluation/llm-ux-evaluation-metrics-design-measurement
 - frontend-ai/realtime-llm-output-frontend-ux-design ↔ harness-engineering/realtime-llm-latency-optimization-patterns
 - frontend-ai/remote-ai-agent-mobile-control-web-ui ↔ harness-engineering/oh-my-portal-browser-ai-agent-remote-control
+- frontend-ai/remote-ai-agent-mobile-control-web-ui ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/remote-ai-agent-mobile-control-web-ui ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - frontend-ai/typescript-satisfies-operator-type-narrowing-without-widening ↔ infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary
 - frontend-ai/typescript-satisfies-operator-type-narrowing-without-widening ↔ infrastructure/nextjs-hmac-cookie-private-site-auth
@@ -4796,7 +4800,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/ai-model-router-cost-performance-optimization ↔ harness-engineering/dynamic-prompt-routing-llm-orchestration-patterns
 - harness-engineering/ai-model-router-cost-performance-optimization ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
 - harness-engineering/ai-model-router-cost-performance-optimization ↔ harness-engineering/multi-llm-integration-claude-code-harness-proxy
-- harness-engineering/ai-model-router-cost-performance-optimization ↔ harness-engineering/llm-cost-optimization-design-patterns
+- harness-engineering/ai-model-router-cost-performance-optimization ↔ harness-engineering/llm-harness-token-cost-optimization
 - harness-engineering/ai-team-management-chief-agent-operator-principles ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - harness-engineering/ai-team-management-chief-agent-operator-principles ↔ project-ops/ai-sre-principles-project-control-tower-enhancement
 - harness-engineering/ai-team-management-chief-agent-operator-principles ↔ reports/ai-model-performance-metrics-dashboard-design-guide
@@ -5121,7 +5125,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/dynamic-llm-routing-system-implementation-patterns ↔ harness-engineering/multi-llm-api-standardization-harness-architecture
 - harness-engineering/dynamic-llm-routing-system-implementation-patterns ↔ harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving
 - harness-engineering/dynamic-llm-routing-system-implementation-patterns ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
-- harness-engineering/dynamic-llm-routing-system-implementation-patterns ↔ harness-engineering/llm-cost-optimization-design-patterns
 - harness-engineering/dynamic-llm-routing-system-implementation-patterns ↔ harness-engineering/llm-harness-token-cost-optimization
 - harness-engineering/dynamic-llm-routing-system-implementation-patterns ↔ harness-engineering/realtime-llm-latency-optimization-patterns
 - harness-engineering/dynamic-llm-routing-system-implementation-patterns ↔ harness-engineering/mercury-3-llm-evaluation-integration
@@ -5189,7 +5192,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/gemini-model-efficiency-review-optimal-transition ↔ harness-engineering/llm-api-performance-optimization-patterns
 - harness-engineering/gemini-model-efficiency-review-optimal-transition ↔ harness-engineering/gemini-flash-model-upgrade-optimization
 - harness-engineering/gemini-model-efficiency-review-optimal-transition ↔ agents/gemini-4-carbon-llm-backend-agent-upgrade
-- harness-engineering/gemini-model-efficiency-review-optimal-transition ↔ harness-engineering/llm-cost-optimization-design-patterns
 - harness-engineering/gemini-model-efficiency-review-optimal-transition ↔ evaluation/abto-llm-ab-testing-output-quality-cost-optimization
 - harness-engineering/generative-ai-guardrails-secure-deployment-patterns ↔ harness-engineering/claude-code-auto-mode-agent-harness-integration
 - harness-engineering/generative-ai-guardrails-secure-deployment-patterns ↔ infrastructure/github-actions-oidc-audience-restriction-security
@@ -5477,8 +5479,12 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/llm-continuous-performance-validation ↔ harness-engineering/llm-application-testing-debugging-harness-patterns
 - harness-engineering/llm-cost-optimization-design-patterns ↔ harness-engineering/llm-cost-optimization-token-streaming-caching-systems
 - harness-engineering/llm-cost-optimization-design-patterns ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
+- harness-engineering/llm-cost-optimization-design-patterns ↔ harness-engineering/ai-model-router-cost-performance-optimization
 - harness-engineering/llm-cost-optimization-design-patterns ↔ prompt-engineering/llm-prompt-caching-cost-optimization-patterns
+- harness-engineering/llm-cost-optimization-design-patterns ↔ harness-engineering/dynamic-llm-routing-system-implementation-patterns
+- harness-engineering/llm-cost-optimization-design-patterns ↔ evaluation/abto-llm-ab-testing-output-quality-cost-optimization
 - harness-engineering/llm-cost-optimization-design-patterns ↔ harness-engineering/llm-harness-token-cost-optimization
+- harness-engineering/llm-cost-optimization-design-patterns ↔ agents/multi-agent-redundancy-detection-cost-optimization
 - harness-engineering/llm-cost-optimization-design-patterns ↔ harness-engineering/realtime-llm-latency-optimization-patterns
 - harness-engineering/llm-cost-optimization-design-patterns ↔ harness-engineering/large-scale-ai-model-serving-harness-optimization
 - harness-engineering/llm-cost-optimization-design-patterns ↔ project-ops/ai-api-quota-monitoring-integrated-dashboard
@@ -5489,6 +5495,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/llm-cost-optimization-token-streaming-caching-systems ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - harness-engineering/llm-cost-optimization-token-streaming-caching-systems ↔ prompt-engineering/llm-prompt-caching-cost-optimization-patterns
 - harness-engineering/llm-cost-optimization-token-streaming-caching-systems ↔ harness-engineering/realtime-llm-latency-optimization-patterns
+- harness-engineering/llm-cost-optimization-token-streaming-caching-systems ↔ harness-engineering/llm-harness-token-cost-optimization
 - harness-engineering/llm-cost-optimization-token-streaming-caching-systems ↔ harness-engineering/llm-inference-latency-optimization-realtime-strategies
 - harness-engineering/llm-deployment-caching-strategies-inference-optimization ↔ prompt-engineering/llm-prompt-caching-cost-optimization-patterns
 - harness-engineering/llm-deployment-caching-strategies-inference-optimization ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
@@ -5515,6 +5522,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/llm-function-calling-interface-design-strategy ↔ harness-engineering/llm-tooling-harness-complex-api-integration
 - harness-engineering/llm-function-calling-interface-design-strategy ↔ harness-engineering/multi-llm-external-tool-orchestration-patterns
 - harness-engineering/llm-gpu-inference-optimization-cost-management ↔ harness-engineering/on-device-llm-agent-harness-efficiency-maximization
+- harness-engineering/llm-gpu-inference-optimization-cost-management ↔ harness-engineering/llm-harness-token-cost-optimization
 - harness-engineering/llm-gpu-inference-optimization-cost-management ↔ harness-engineering/llm-inference-latency-optimization-realtime-strategies
 - harness-engineering/llm-gpu-inference-optimization-cost-management ↔ harness-engineering/realtime-llm-latency-optimization-patterns
 - harness-engineering/llm-gpu-inference-optimization-cost-management ↔ harness-engineering/mercury-3-llm-evaluation-integration
@@ -5548,8 +5556,8 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/llm-harness-sandbox-hardening-microvm-principles ↔ infrastructure/sandbox-integrity-worker-llm-execution-environments
 - harness-engineering/llm-harness-token-cost-optimization ↔ harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns
 - harness-engineering/llm-harness-token-cost-optimization ↔ prompt-engineering/llm-prompt-caching-cost-optimization-patterns
-- harness-engineering/llm-harness-token-cost-optimization ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
 - harness-engineering/llm-harness-token-cost-optimization ↔ harness-engineering/multi-llm-api-standardization-harness-architecture
+- harness-engineering/llm-harness-token-cost-optimization ↔ project-ops/ai-api-quota-monitoring-integrated-dashboard
 - harness-engineering/llm-inference-cloud-infra-optimization-strategies ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
 - harness-engineering/llm-inference-cloud-infra-optimization-strategies ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/llm-inference-cloud-infra-optimization-strategies ↔ harness-engineering/llm-inference-distributed-load-balancing-architecture
@@ -5974,7 +5982,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/wiki-journal-append-only-lint-false-positive-status ↔ context-engineering/wiki-jit-search-blind-spot-diagnosis
 - harness-engineering/wiki-journal-append-only-lint-false-positive-status ↔ context-engineering/agentic-wiki-confidence-lifecycle
 - infrastructure/agent-otel-kit-llm-monitoring-observability ↔ evaluation/llm-agent-observability-spanlens-trace-monitoring
-- infrastructure/agent-otel-kit-llm-monitoring-observability ↔ harness-engineering/llm-cost-optimization-design-patterns
+- infrastructure/agent-otel-kit-llm-monitoring-observability ↔ harness-engineering/llm-harness-token-cost-optimization
 - infrastructure/agent-otel-kit-llm-monitoring-observability ↔ harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns
 - infrastructure/agent-otel-kit-llm-monitoring-observability ↔ project-ops/ai-api-quota-monitoring-integrated-dashboard
 - infrastructure/agent-otel-kit-llm-monitoring-observability ↔ agents/ai-agent-runaway-cost-prevention-control-systems
@@ -6110,7 +6118,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - infrastructure/gemini-api-http-status-key-health-classification ↔ infrastructure/vercel-deploy-rate-limit-auto-merge-blocked
 - infrastructure/gemini-api-http-status-key-health-classification ↔ infrastructure/github-actions-monitoring-smoke-alert-isolation
 - infrastructure/gemini-custom-agent-token-cost-4x-increase-mitigation ↔ agents/ai-agent-runaway-cost-prevention-control-systems
-- infrastructure/gemini-custom-agent-token-cost-4x-increase-mitigation ↔ harness-engineering/llm-cost-optimization-design-patterns
+- infrastructure/gemini-custom-agent-token-cost-4x-increase-mitigation ↔ harness-engineering/llm-harness-token-cost-optimization
 - infrastructure/gemini-custom-agent-token-cost-4x-increase-mitigation ↔ harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns
 - infrastructure/gemini-custom-agent-token-cost-4x-increase-mitigation ↔ evaluation/llm-api-dependency-risk-mitigation-strategy
 - infrastructure/gemini-custom-agent-token-cost-4x-increase-mitigation ↔ prompt-engineering/llm-api-cost-optimization-harness-design-patterns
@@ -6217,7 +6225,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - infrastructure/nextjs-parallel-intercepting-routes-modal-pattern ↔ infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary
 - infrastructure/nextjs-parallel-intercepting-routes-modal-pattern ↔ infrastructure/nextjs-og-imagereponse-edge-dynamic-social-card
 - infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary ↔ infrastructure/nextjs-hmac-cookie-private-site-auth
-- infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - infrastructure/nextjs-server-actions-form-mutation-api-route-alternative ↔ infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization
 - infrastructure/nextjs-server-actions-form-mutation-api-route-alternative ↔ infrastructure/nextjs-turbopack-dev-production-build-migration
 - infrastructure/nextjs-turbopack-dev-production-build-migration ↔ infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary
@@ -6505,7 +6512,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - project-ops/mlops-pipeline-design-ai-model-deployment-monitoring ↔ reports/automated-ai-performance-reports
 - project-ops/mlops-pipeline-design-ai-model-deployment-monitoring ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
 - project-ops/mlops-pipeline-design-ai-model-deployment-monitoring ↔ project-ops/twelve-factor-app-playbook-worker-integration
-- project-ops/moat-llm-api-cost-optimization-evaluation ↔ harness-engineering/llm-cost-optimization-design-patterns
 - project-ops/moat-llm-api-cost-optimization-evaluation ↔ harness-engineering/llm-harness-token-cost-optimization
 - project-ops/moat-llm-api-cost-optimization-evaluation ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
 - project-ops/moat-llm-api-cost-optimization-evaluation ↔ prompt-engineering/llm-api-cost-optimization-harness-design-patterns
@@ -6730,6 +6736,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - prompt-engineering/llm-scalable-service-architecture-patterns ↔ project-ops/ai-service-high-availability-fallback-retry-strategies
 - prompt-engineering/llm-scalable-service-architecture-patterns ↔ prompt-engineering/llm-api-cost-optimization-harness-design-patterns
 - prompt-engineering/llm-scalable-service-architecture-patterns ↔ harness-engineering/llm-inference-cloud-infra-optimization-strategies
+- prompt-engineering/llm-tool-calling-accuracy-cost-optimization ↔ harness-engineering/llm-harness-token-cost-optimization
 - prompt-engineering/llm-workflow-orchestration-business-logic-patterns ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
 - prompt-engineering/llm-workflow-orchestration-business-logic-patterns ↔ prompt-engineering/multimodal-harness-design-complex-llm-workflows
 - prompt-engineering/local-llm-hanja-mixture-prevention-logit-bias ↔ prompt-engineering/llm-output-validation-prompt-constraints-robustness
