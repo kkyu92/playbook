@@ -143,6 +143,33 @@ export function findSemanticDuplicatePairs(entries, minScore = SEMANTIC_MIN_SCOR
 }
 
 /**
+ * 저장 전 후보 entry 와 가장 닮은 기존 entry 1건 (cycle 1719 — gap-pull 생성 게이트용).
+ *
+ * 배경: 생성 게이트는 slug 토큰 Jaccard 만 봤고 lint 검출은 본문을 봐서, 게이트를 통과한 엔트리가
+ * 그대로 lint 대기열에 쌓였다. 실측 (2026-12-15, gap-pull 360건 중 나중에 중복으로 통합된 103건을
+ * 생성일 순서로 재현 · 통합 대상 본문은 통합 직전 커밋으로 되돌림): slug 게이트가 잡는 것은 28건 (27%),
+ * 본문 최근접 ≥ 0.28 은 83건 (81%) · ≥ 0.30 은 70건 (68%).
+ * 같은 기준에서 아직 활성인 233건 중 102건 (44%) 도 걸리는데, 그중 66건은 lint 대기열의 미판정 쌍이고
+ * "다른 주제" 판정 이력이 있는 것은 6건 — 실제 오차단 비율은 재지 못했다 (상한 44%).
+ * 상호 최근접이 아니라 단방향 최근접이다 — 후보는 아직 목록에 없어 "상호" 를 물을 수 없다.
+ * @param {{frontmatter: object, body: string}} candidate
+ * @param {{slug: string, frontmatter: object, body: string}[]} entries — 호출측에서 archived/journal/reports 제외
+ * @returns {{slug: string, score: number} | null}
+ */
+export function findNearestSemantic(candidate, entries) {
+  if (entries.length === 0) return null;
+  // 후보를 같은 말뭉치에 넣어 idf 를 계산 — lint 가 저장 뒤에 계산할 점수와 같은 조건
+  const vecs = buildVectors([...entries, candidate]);
+  const cv = vecs[entries.length];
+  let best = null;
+  for (let i = 0; i < entries.length; i++) {
+    const score = cosine(cv, vecs[i]);
+    if (!best || score > best.score) best = { slug: entries[i].slug, score };
+  }
+  return best;
+}
+
+/**
  * 검토 대기열 순서 — 통합될 가능성이 높은 쌍을 앞으로 (cycle 1711).
  *
  * 실측 (2026-12-15, 통합 103쌍 · distinct 판정 51쌍): 둘 다 confidence 1 인 쌍은 81% 가 통합됐고

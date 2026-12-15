@@ -23,6 +23,8 @@ import { validateMdxContent, detectCollapsedBody, detectTruncatedBody, normalize
 import { fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
 import { generateWithValidation } from "./lib/llm-gen-validate.mjs";
 import { findNearDuplicateSlug, formatExistingTitlesForPrompt } from "./lib/entry-dedup.mjs";
+import { findNearestSemantic, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
+import { isArchived } from "./lib/entry-status.mjs";
 import { activeSlugs } from "./lib/archived-links.mjs";
 import { findUnsourcedIdentifiers, findUnsourcedClaims } from "./lib/unsourced-identifiers.mjs";
 import { stripYearAnchorCliche } from "./lib/year-anchor-cliche.mjs";
@@ -425,6 +427,13 @@ function buildFrontmatter({ payload, category, connections, source, sourceUrl })
   };
 }
 
+/** 본문 중복 비교 대상 — lint checkSemanticDuplicates 의 활성 목록과 같은 조건. */
+function semanticDupPool() {
+  return loadMdxEntries(CONTENT_DIR).filter(
+    (e) => !e.slug.startsWith("journal/") && !e.slug.startsWith("reports/") && !isArchived(e),
+  );
+}
+
 // ─── 공용 entry 생성 흐름 (export) ────────────────────────────
 
 /**
@@ -496,6 +505,18 @@ export async function generateCustomEntry({ topicText, category, extraContext, s
     source,
     sourceUrl,
   });
+
+  // gap-pull 본문 중복 차단 (cycle 1719) — slug 는 다르지만 본문이 기존 entry 와 닮은 경우.
+  // 기준은 lint Semantic Dup 과 같은 상수: lint 가 저장 뒤 대기열에 올릴 엔트리는 저장 전에 막는다.
+  // 생성 호출 1회는 이미 썼지만, 통과시키면 curate 가 본문 비교·통합에 쓰는 비용이 더 크다
+  // (직전 20 사이클 중 9회가 curate). 근거 수치는 findNearestSemantic 주석.
+  if (source === "gap-pull") {
+    const near = findNearestSemantic({ frontmatter, body: payload.body }, semanticDupPool());
+    if (near && near.score >= SEMANTIC_MIN_SCORE) {
+      console.log(`⏭️  본문 중복 skip: ${newSlug} ≈ ${near.slug} (score ${near.score.toFixed(2)} ≥ ${SEMANTIC_MIN_SCORE})`);
+      return { skipped: true, slug: newSlug, duplicateOf: near.slug };
+    }
+  }
 
   const newEntry = {
     slug: newSlug,

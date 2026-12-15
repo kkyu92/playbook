@@ -8,6 +8,7 @@ import {
   buildVectors,
   cosine,
   findSemanticDuplicatePairs,
+  findNearestSemantic,
   rankByMergeLikelihood,
   groupPairsByTopic,
   takeWholeGroups,
@@ -237,5 +238,29 @@ describe("takeWholeGroups", () => {
   it("기준이 전체보다 크면 전부, 0 이면 없음", () => {
     expect(takeWholeGroups([g(2), g(1)], 99)).toHaveLength(2);
     expect(takeWholeGroups([g(2)], 0)).toEqual([]);
+  });
+});
+
+describe("findNearestSemantic", () => {
+  const pool = [
+    e("a/retry", "retry backoff jitter", "exponential backoff jitter retry budget"),
+    e("a/cache", "cache layer eviction", "lru eviction cache warmup"),
+    e("b/queue", "queue consumer lag", "consumer lag partition rebalance"),
+  ];
+  it("가장 닮은 기존 entry 와 점수를 돌려준다", () => {
+    const hit = findNearestSemantic(e("", "retry backoff budget", "jitter retry exponential"), pool);
+    expect(hit?.slug).toBe("a/retry");
+    expect(hit!.score).toBeGreaterThan(0.5);
+  });
+  it("겹치는 말이 없으면 점수 0", () => {
+    expect(findNearestSemantic(e("", "vector sharding", "shard replica"), pool)?.score).toBe(0);
+  });
+  it("비교 대상이 없으면 null", () => {
+    expect(findNearestSemantic(e("", "retry"), [])).toBeNull();
+  });
+  it("후보를 넣어도 기존 목록은 그대로", () => {
+    const before = pool.length;
+    findNearestSemantic(e("", "retry"), pool);
+    expect(pool).toHaveLength(before);
   });
 });

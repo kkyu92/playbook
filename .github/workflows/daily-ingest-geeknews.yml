@@ -124,6 +124,7 @@ jobs:
 
           ### Daily gap-pull (Step 2)
           - coverage-analyzer 기반 갭 충전 (source=\`gap-pull\`)
+          - 생성 **${{ steps.gappull.outputs.entries_created || '0' }}** / 중복 skip **${{ steps.gappull.outputs.skipped_duplicates || '0' }}** (slug·본문 게이트)
 
           ### Changes
           - 신규 파일: ${NEW_FILES}
@@ -154,7 +155,7 @@ jobs:
             echo "|---|---|"
             echo "| Scout (playbook entries) | ${{ steps.scout.outputs.entries_created || '0' }} |"
             echo "| Scout (워커 신규 issue / 재등장) | ${{ steps.scout.outputs.dispatch_count || '0' }} / ${{ steps.scout.outputs.reappear_count || '0' }} |"
-            echo "| Gap-pull entries | (auto mode) |"
+            echo "| Gap-pull (생성 / 중복 skip / 대상) | ${{ steps.gappull.outputs.entries_created || '0' }} / ${{ steps.gappull.outputs.skipped_duplicates || '0' }} / ${{ steps.gappull.outputs.topics_targeted || '0' }} |"
             echo "| 변경 감지 | ${{ steps.changes.outputs.has_changes }} |"
             if [ "${{ steps.pr.outputs.pr_url }}" != "" ]; then
               echo "| PR | ${{ steps.pr.outputs.pr_url }} |"
