@@ -2,7 +2,7 @@
 
 코드 게이트 승격: ✅ 완료 — `.claude/commands/ci-github-actions-guard.md` (2026-05-07, cycle 141)
 
-## 종합 (15건, 최종 갱신 2026-12-15)
+## 종합 (16건, 최종 갱신 2026-12-16)
 
 - **재발 횟수**: 28건+ (notify-workers 계열 4건 + billing-block 3 레포 + MockResult<T> type 재발 6건 + PR branch old-base audit 1건 + push race BRANCHED block 5건 + compareModels-shadow test sync gap 1건 + knip cleanup lockfile drift 1건 + worker unconditional inject test mismatch 5건 + issue body control chars jq parse 2건 + heredoc column-0 회귀 20+ 연속 + moneyball combo-check timeout 2건 + unpushed fix 재발 4건+)
 - **현재 최선 해결책**: `docs/solutions/ci-github-actions/` 개별 solution 참조
@@ -60,6 +60,7 @@
 13. [2026-11-09 — unpushed fix recurs on origin-based branches](2026-11-09-unpushed-fix-recurs-on-origin-based-branches.md) — 로컬 fix 미push → 매일 재발 + auto-ingest PR 41건 적체
 14. [2026-12-14 — push policy dependent workflow silent death](2026-12-14-push-policy-dependent-workflow-silent-death.md) — PR 트리거 소멸 + 얕은 checkout, 워커 push 채널 6개월 정지 (cycle 1694). PR 전용 트리거 게이트화 (cycle 1696)
 15. [2026-12-15 — notify-workers label create error swallowed](2026-12-15-notify-workers-label-create-error-swallowed.md) — 같은 워크플로 오류 삼킴 2회째. 워커별 실패 격리 + `only_worker` 재전달 + 단계 실행 테스트 (cycle 1705)
+16. [2026-12-16 — audit step `|| true` hid critical advisories](2026-12-16-audit-step-or-true-hid-critical-advisories.md) — "오류 삼킴으로 신호 소실" 3회째 (#14·#15 에 이어). 일시 장애용 `|| true` 가 되돌릴 조건 없이 5개월 남아 운영 의존성 critical 5건을 가림. 운영 의존성 critical 만 막는 CI 단계 추가 (cycle 1741)
 
 ## 승격 후보 분석
 
@@ -77,3 +78,5 @@
 > - **heredoc hook** → ✅ 아래 정정대로 vitest 로 대체.
 >
 > 2026-12-14 정정: "heredoc 은 행동 패턴 교정됨" 판단은 틀렸다 — 2026-07-06 에 4회째 재발 (#11). 규칙 문서로는 못 막아 YAML 파싱 테스트로 자동화 (hook 대신 vitest — `batch-push.sh` 가 push 전에 vitest 를 돌리므로 같은 효과).
+>
+> 2026-12-16 게이트 판단 (cycle 1744) — #16 은 기존 게이트로 못 막는다. YAML 파싱 테스트와 guard skip cascade 테스트는 구문과 `if` 조건만 보고, 명령 끝의 `|| true` 는 보지 않는다. cycle 1741 이 넣은 CI 단계는 감사(audit) 한 곳만 덮는다. 워크플로 전체에 `|| true` 36곳, `continue-on-error` 3곳이 있어 (2026-12-16 `grep -c` 실측) 일괄 금지 테스트는 넣지 않았다 — 36곳 중 어느 것이 신호를 가리는지는 아직 하나씩 보지 않았다.

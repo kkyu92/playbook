@@ -11,7 +11,7 @@ tags:
   - interoperability
   - agents
 confidence: 1
-connections: [agents/multi-agent-task-orchestration-delegation-patterns, agents/multi-agent-system-efficient-interaction-design-patterns, context-engineering/agentic-multi-agent-chain-pool-ecosystem-specialization, agents/gstack-framework-ai-agent-collaboration-architecture, agents/multi-agent-system-efficient-communication-collaboration, agents/multi-agent-communication-conflict-resolution-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, agents/multi-agent-workflow-design-business-automation, agents/production-multi-ai-agent-collaboration-system-design]
+connections: [agents/multi-agent-task-orchestration-delegation-patterns, agents/multi-agent-system-efficient-interaction-design-patterns, context-engineering/agentic-multi-agent-chain-pool-ecosystem-specialization, agents/gstack-framework-ai-agent-collaboration-architecture, agents/multi-agent-communication-conflict-resolution-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, agents/multi-agent-workflow-design-business-automation, agents/production-multi-ai-agent-collaboration-system-design, harness-engineering/agent-state-context-evidence-propagation-mechanisms]
 status: draft
 description: 고도화된 AI 에이전트 시스템의 효율적인 상호작용을 위한 통신 프로토콜 및 협업 조정 메커니즘 설계 전략을 탐구합니다.
 type: entry
@@ -43,6 +43,23 @@ AI 에이전트들이 각자의 전문성을 가지고 독립적으로 작동하
 *   **강건성 (Robustness)**: 예외 상황, 에이전트 실패, 통신 오류에도 시스템이 안정적으로 동작해야 한다.
 *   **확장성 (Scalability)**: 에이전트 수나 태스크가 늘어도 성능이 무너지지 않아야 한다.
 *   **보안 (Security)**: 통신 내용의 기밀성, 무결성, 가용성을 보장해야 한다.
+
+## 통신 패턴과 협업 구조 고르기
+
+프로토콜이 풀어야 하는 어려움은 다섯 가지로 모인다. 에이전트마다 내부 구조와 능력이 다르고(이질성), 각자 판단하므로 중앙에서 일일이 통제하기 어렵고(자율성), 메시지가 늦거나 순서가 바뀌어 도착하며(비동기성), 에이전트가 수시로 들어오고 나가고(동적 환경), 같은 용어를 서로 다르게 해석한다(의미론적 불일치).
+
+통신 패턴은 상황에 따라 고른다.
+
+*   **직접 메시징 (Point-to-Point)**: REST, gRPC, RPC 처럼 특정 에이전트에게 바로 보낸다. 상대가 정해져 있고 즉시 응답이 필요할 때 쓴다.
+*   **발행-구독 (Publish-Subscribe)**: 브로커의 토픽에 발행하고 관심 있는 에이전트가 구독한다. 발신자와 수신자가 서로를 몰라도 되므로 에이전트를 추가하기 쉽다.
+*   **공유 지식 기반 (Blackboard)**: 모든 에이전트가 읽고 쓰는 저장소를 통해 간접적으로 상호작용한다. 저장소로 지식 그래프를 쓰면 에이전트가 발견한 사실이 관계 단위로 쌓여 공통 세계 모델이 되고, 다른 에이전트는 갱신된 관계를 읽어 다음 행동을 정한다.
+*   **구조화 메시지**: LLM 에이전트에서는 FIPA-ACL 대신 JSON Schema 기반 Function Calling / Tool Use 형식으로 메시지 구조를 강제하는 경우가 많다. 긴 작업 흐름에서는 대화 전체가 아니라 핵심 요약만 넘겨 상대 에이전트의 컨텍스트 윈도우를 아낀다.
+
+협업 구조는 흐름을 누가 쥐느냐로 갈린다.
+
+*   **오케스트레이션 (Orchestration)**: 감독 에이전트가 단계별 진행과 에러 처리를 한곳에서 관리한다. LLM 시스템에서는 Planner 에이전트가 Worker 에이전트들을 조율하는 형태가 흔하다.
+*   **코레오그래피 (Choreography)**: 중앙 제어 없이 각 에이전트가 이벤트에 반응해 움직인다. 확장성과 견고성은 좋지만 전체 흐름을 한눈에 파악하기 어렵다.
+*   **역할 기반 협업**: 데이터 수집, 분석, 의사결정처럼 역할을 나누고 정해진 인터페이스로만 주고받는다. LLM 에이전트에 페르소나를 부여하는 방식이 여기에 해당한다.
 
 ## 통신 프로토콜 예시: Redis Pub/Sub을 활용한 비동기 통신
 
@@ -231,6 +248,7 @@ sequenceDiagram
 *   **표준 프로토콜 vs. 맞춤형 프로토콜**
     *   **언제 좋은가 (표준)**: FIPA-ACL 같은 표준은 상호운용성을 높이고 검증된 패턴을 그대로 쓸 수 있습니다.
     *   **언제 나쁜가 (표준)**: 도메인 고유 요구를 다 담지 못하거나 불필요한 오버헤드를 만듭니다.
+    *   **맞춤형 (Custom JSON / Protobuf)**: 요구사항에 딱 맞춰 오버헤드를 줄일 수 있지만, 다른 구현과 연결하기 어렵고 문서화와 유지보수를 직접 떠안습니다.
 *   **자동화된 협상 vs. 인간 개입**
     *   **언제 좋은가 (자동)**: 속도와 처리량을 극대화해 대규모 태스크를 24시간 처리합니다.
     *   **언제 나쁜가 (자동)**: 고위험 의사결정이나 예측 밖 상황에서는 사람의 승인 단계가 필요합니다. 설명 가능성이 낮으면 문제 발생 시 책임 소재가 흐려집니다.
@@ -241,6 +259,8 @@ sequenceDiagram
 
 - [ ] **에이전트 역할 및 책임 명확화**: 각 에이전트의 주요 역할(Role)과 책임(Responsibility)이 명확히 정의되어 있으며, 이들이 통신 프로토콜 설계에 반영되었는가?
 - [ ] **메시지 스키마 정의**: 에이전트 간 교환되는 모든 메시지에 대해 명확하고 일관된 데이터 스키마(Data Schema)가 JSON Schema 또는 Protocol Buffers 등으로 정의되어 있으며, 버전 관리(Versioning)되고 있는가?
+- [ ] **런타임 스키마 검증**: 스키마가 정의만 되어 있지 않고, 메시지를 받을 때마다 실제로 유효성 검증이 이루어지는가?
+- [ ] **에이전트 식별자**: 모든 에이전트에 고유한 ID 가 있어 메시지의 발신자와 대상을 로그에서 추적할 수 있는가?
 - [ ] **통신 채널 선택의 합리성**: 시스템의 확장성, 지연 시간, 장애 허용성 요구사항을 고려하여 Redis Pub/Sub, Kafka, RPC 등 적절한 통신 채널이 선택되었는가?
 - [ ] **오류 처리 및 재시도 전략**: 메시지 전송 실패, 에이전트 응답 없음 등 통신 관련 오류에 대한 강력한 처리 로직과 재시도(Retry) 전략이 구현되어 있는가? 데드 레터 큐(Dead Letter Queue) 사용 여부도 확인한다.
 - [ ] **보안 프로토콜 적용**: 에이전트 통신 채널에 대한 인증(Authentication), 인가(Authorization), 암호화(Encryption) 등의 보안 메커니즘이 적용되어 민감 정보 노출 위험을 최소화하는가?

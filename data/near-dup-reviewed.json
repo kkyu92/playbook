@@ -414,6 +414,12 @@
       "b": "harness-engineering/realtime-ai-service-automated-deployment-rollback",
       "reason": "앞쪽은 운영 중 모델의 데이터·모델 드리프트 감지와 그에 따른 롤백 트리거, 뒤쪽은 실시간 서비스의 배포 전략(Canary/Blue-Green)·헬스 체크·즉시 롤백 파이프라인. 롤백 전략 소절이 겹치지만 축이 다름 (모델 품질 저하 vs 배포 사고)",
       "cycle": 1740
+    },
+    {
+      "a": "agents/collaboration-conflict-resolution-multi-agent-systems",
+      "b": "agents/multi-agent-task-orchestration-delegation-patterns",
+      "reason": "앞쪽은 충돌 해결(협상·합의, 중재, 투표, 자원 예약)이 중심이고, 뒤쪽은 태스크 위임 3종과 조정 6종이 중심. 블랙보드·계약망·계층 구조 설명이 겹침. 앞쪽은 도입~충돌 해결 소절 앞부분, 뒤쪽은 소제목만 보고 판정 — 본문 전체는 읽지 않음",
+      "cycle": 1744
     }
   ]
 }
