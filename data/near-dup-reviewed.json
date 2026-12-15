@@ -360,6 +360,18 @@
       "b": "harness-engineering/llm-app-deployment-scaling-design-patterns",
       "reason": "앞쪽은 요청을 어느 모델·인스턴스로 보낼지(라우팅 신호, 게이트웨이, 배치·테넌시), 뒤쪽은 배포·스케일링 전반(마이크로서비스, 비동기 큐, 캐싱, 서빙 엔진, 급증 대응). 로드밸런싱 소절만 겹침",
       "cycle": 1720
+    },
+    {
+      "a": "data-engineering/vector-db-embedding-data-optimization-patterns",
+      "b": "harness-engineering/rag-pipeline-performance-cost-optimization-patterns",
+      "reason": "앞쪽은 Vector DB 에 넣는 임베딩 데이터 관리(양자화·압축, 증분 업데이트, 버전·수명 주기, 소스 큐레이션), 뒤쪽은 RAG 파이프라인 전체의 성능·비용(Generation 단계 LLM 라우팅·프롬프트, 분산 처리, A/B 테스트 포함). Retrieval 전처리·임베딩 소절만 겹침. 목차 기준 판정",
+      "cycle": 1723
+    },
+    {
+      "a": "data-engineering/rag-embedding-update-pipeline-realtime-strategies",
+      "b": "data-engineering/vector-db-embedding-data-optimization-patterns",
+      "reason": "앞쪽은 임베딩 업데이트 파이프라인 한 주제의 상세(소스·추출·생성·DB 업데이트·오케스트레이션·모니터링, 구현 예시), 뒤쪽은 임베딩 데이터 관리 전반의 개요로 업데이트는 한 소절이며 앞쪽을 상세 문서로 가리킴. 개요-상세 관계. 목차 기준 판정",
+      "cycle": 1723
     }
   ]
 }

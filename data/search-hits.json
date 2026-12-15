@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1310,
+  "totalInvocations": 1311,
   "skipped": 33,
-  "searched": 1277,
-  "hit": 665,
+  "searched": 1278,
+  "hit": 666,
   "noMatch": 612,
-  "lastUpdated": "2026-12-15T00:33:02.421Z",
+  "lastUpdated": "2026-12-15T00:39:41.292Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -395,7 +395,7 @@
     "agents/llm-agent-tool-utilization-optimization": 1,
     "agents/llm-agent-tool-use-design-patterns": 1,
     "data-engineering/embedding-data-preprocessing-for-rag-efficiency": 2,
-    "data-engineering/rag-data-preprocessing-embedding-optimization-strategies": 2,
+    "data-engineering/rag-data-preprocessing-embedding-optimization-strategies": 3,
     "solutions/mdx/2026-06-29-comparison-operator-jsx-tag-trap": 1,
     "prompt-engineering/multimodal-prompt-engineering-complex-problem-solving": 1,
     "harness-engineering/generative-ai-guardrails-secure-deployment-patterns": 2,
@@ -425,7 +425,7 @@
     "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 3,
     "agents/multi-agent-task-orchestration-delegation-patterns": 1,
     "harness-engineering/distributed-harness-patterns-for-llm-applications": 1,
-    "data-engineering/vector-db-embedding-data-optimization-patterns": 1,
+    "data-engineering/vector-db-embedding-data-optimization-patterns": 2,
     "reports/week-2026-43": 1,
     "reports/week-2026-32": 1,
     "reports/week-2026-44": 1,
@@ -433,7 +433,8 @@
     "agents/multi-agent-system-efficient-communication-collaboration": 1,
     "harness-engineering/glm52-zcode-multi-agent-harness-playbook-enhancement": 1,
     "harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns": 1,
-    "harness-engineering/llm-app-deployment-scaling-design-patterns": 1
+    "harness-engineering/llm-app-deployment-scaling-design-patterns": 1,
+    "data-engineering/rag-unstructured-data-preprocessing-optimization": 1
   },
   "noMatchQueries": [
     {
@@ -555,6 +556,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 89,
-  "totalQueries": 1354
+  "keywordSearched": 90,
+  "totalQueries": 1355
 }

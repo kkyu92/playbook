@@ -13,7 +13,7 @@ tags:
 confidence: 1
 connections: [data-engineering/rag-embedding-update-pipeline-realtime-strategies, data-engineering/llm-data-acquisition-high-quality-datasets, data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement, context-engineering/ambient-knowledge-injection, agents/ouroboros-agent-performance-cost-optimization, evaluation/rag-application-evaluation-retrieval-generation-quality, frontend-ai/kuku-concepts-playbook-local-markdown-enhancement, agents/llm-autonomous-agents-long-term-memory-learning-system, agents/llm-agent-long-term-memory-tool-use-patterns, data-engineering/rag-unstructured-data-preprocessing-optimization]
 status: draft
-description: RAG 시스템의 성능 향상을 위한 벡터 DB 임베딩 데이터의 품질 및 효율성 관리 패턴을 다룹니다.
+description: RAG 시스템의 성능 향상을 위한 벡터 DB 임베딩 데이터의 품질 및 효율성 관리 패턴을 다룹니다. (cycle 1723 에서 임베딩 데이터셋 구축 엔트리 통합)
 type: entry
 source: gap-pull
 ---
@@ -65,7 +65,7 @@ def simple_recursive_chunking(text: str, max_chunk_size: int, overlap: int) -> l
 ### 3. 임베딩 모델 선택 및 미세 조정 (Embedding Model Selection and Fine-tuning)
 특정 도메인이나 태스크에 최적화된 임베딩 모델 선택이 중요하다. 도메인 특화 모델 사용이나 소규모 데이터셋으로 미세 조정하여 품질을 향상시킨다.
 
-*   **LLM 기반 임베딩 모델**: OpenAI `text-embedding-3-large`, Google `gemini-pro-text-embedding` 등 고성능 모델은 복잡한 의미론적 관계를 잘 포착한다.
+*   **LLM 기반 임베딩 모델**: OpenAI `text-embedding-3-large`, Google `gemini-embedding-001` 등 고성능 모델은 복잡한 의미론적 관계를 잘 포착한다.
 *   **경량 모델**: Edge 환경이나 비용 제약 시 Sentence-BERT 계열 또는 양자화된 모델이 선호된다.
 *   **도메인 특화 Fine-tuning**: 특정 산업 데이터로 모델을 미세 조정하여 해당 도메인의 고유 용어와 맥락을 더 잘 이해하도록 한다. 이는 `data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement` 전략과 시너지를 낸다.
 
@@ -80,7 +80,7 @@ def simple_recursive_chunking(text: str, max_chunk_size: int, overlap: int) -> l
 실시간에 가까운 최신 정보를 RAG 시스템에 반영하려면 임베딩 데이터를 주기적 또는 이벤트 기반으로 업데이트하는 파이프라인이 필요하다. `data-engineering/rag-embedding-update-pipeline-realtime-strategies`는 이 패턴의 중요성을 강조한다.
 
 *   **CDC (Change Data Capture)**: 원본 DB의 변경 사항을 실시간 감지하여 해당 부분만 임베딩 재생성 및 Vector DB 업데이트.
-*   **增分更新 (Incremental Updates)**: 특정 시간 간격으로 신규/변경 데이터만 식별하여 임베딩 추가/수정.
+*   **증분 업데이트 (Incremental Updates)**: 특정 시간 간격으로 신규/변경 데이터만 식별하여 임베딩 추가/수정.
 *   **Soft Delete / Hard Delete**: 유효하지 않은 임베딩 처리 전략으로 검색 관련성 유지.
 
 ### 6. 하이브리드 검색 (Hybrid Search)
@@ -99,6 +99,14 @@ def simple_recursive_chunking(text: str, max_chunk_size: int, overlap: int) -> l
 - **버전 관리와 롤백**: 임베딩 모델, 청킹 전략, 전처리 로직이 바뀌면 임베딩 데이터도 버전을 나눠 보관한다. 성능 비교와 이전 버전 복귀가 가능해야 한다.
 - **신선도**: 데이터 변경 주기에 맞춰 배치 업데이트와 스트리밍 업데이트를 섞는다.
 - **모니터링**: Recall, Precision, Latency, 비용을 계속 측정하고 임베딩 품질 저하 (embedding drift) 를 감지하는 장치를 둔다.
+
+### 8. 소스 큐레이션·증강·피드백 루프
+
+임베딩 데이터의 품질은 색인 이전과 이후 양쪽에서 관리한다.
+
+- **소스 큐레이션**: 무엇을 색인할지부터 고른다. 신뢰할 수 있고 최신 상태가 유지되는 소스만 넣고, 도메인 전문가의 판단과 자동 품질 검증 스크립트를 함께 쓴다. 정제는 이미 들어온 데이터를 고치는 일이고, 큐레이션은 들어올 데이터를 정하는 일이다.
+- **데이터 증강**: 패러프레이징, 문서에서 Q&A 쌍 생성, 합성 데이터 생성. 임베딩 모델 미세 조정용 학습 쌍이 부족할 때 주로 쓴다.
+- **피드백 루프**: 실제 사용 로그의 검색 실패 사례, 사용자 피드백, A/B 테스트 결과를 모아 청킹·메타데이터·소스 목록을 주기적으로 고친다. 한 번 만든 데이터셋을 그대로 두면 질의 패턴이 바뀔 때 품질이 떨어진다.
 
 #### Mermaid Diagram: RAG 임베딩 최적화 파이프라인
 ```mermaid
@@ -176,6 +184,8 @@ graph TD
 *   [ ] **양자화/압축 전략 검토**: 대규모 Vector DB 운영 시 저장 공간 및 검색 속도 향상을 위해 양자화 또는 압축 기법 도입 타당성을 검토하고 정확도 손실 허용 범위를 설정했는가?
 *   [ ] **동적 업데이트 파이프라인 설계**: 데이터 변경 주기가 짧거나 실시간 정보 반영이 필요한 경우, CDC 또는 증분 업데이트를 고려한 파이프라인을 설계했는가? (`data-engineering/rag-embedding-update-pipeline-realtime-strategies` 참조).
 *   [ ] **하이브리드 검색 구현 및 평가**: 벡터 유사도 검색만으로 불충분할 때 키워드 검색과 결합한 하이브리드 검색을 구현하고, A/B 테스트로 RAG 성능 향상을 검증했는가?
+*   [ ] **데이터 소스 정합성 검증**: 색인 대상 소스가 신뢰할 수 있고 최신 상태인지 정기적으로 확인하는 절차가 있는가?
+*   [ ] **피드백 루프**: 검색 실패 사례와 사용자 피드백을 수집해 임베딩 데이터 개선에 반영하는 경로가 있는가?
 *   [ ] **정기적인 임베딩 모델 및 데이터 재평가**: 임베딩 모델의 성능 저하(Drift)나 데이터 변화에 대응하기 위해 주기적으로 임베딩 품질 및 RAG 시스템 성능을 재평가하는 프로세스를 구축했는가? (`context-engineering/drift-detection-methodology`와 연계).
 
 #### Conclusion
