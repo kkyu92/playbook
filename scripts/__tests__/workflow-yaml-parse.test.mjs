@@ -134,3 +134,51 @@ describe("workflow PR 전용 트리거 (Push 정책 사각지대)", () => {
     }
   });
 });
+
+// 워크플로 11개가 각자 node-version: "20" 을 적어 둔 채 로컬은 24 로 올라가 있었다 (cycle 1717).
+// Node 20 은 2026-04 지원 종료. 버전을 파일마다 적으면 한 곳만 올리고 나머지가 남는다 —
+// .nvmrc 한 곳만 보게 하고, package.json engines(Vercel 빌드가 읽음)·@types/node 도 같은 major 인지 묶어 검사.
+function findNodePinGaps(doc) {
+  const gaps = [];
+  for (const [jobName, job] of Object.entries(doc?.jobs || {})) {
+    const steps = job?.steps || [];
+    steps.forEach((step, i) => {
+      if (!String(step.uses ?? "").startsWith("actions/setup-node@")) return;
+      const w = step.with || {};
+      if (w["node-version"] != null) gaps.push({ job: jobName, why: "node-version 직접 지정" });
+      else if (w["node-version-file"] !== ".nvmrc") gaps.push({ job: jobName, why: "node-version-file 이 .nvmrc 가 아님" });
+      // .nvmrc 는 체크아웃된 뒤에야 존재한다
+      const checkedOut = steps.slice(0, i).some((s) => String(s.uses ?? "").startsWith("actions/checkout@") && !s.with?.path);
+      if (!checkedOut) gaps.push({ job: jobName, why: "setup-node 앞에 repo 루트 checkout 없음" });
+    });
+  }
+  return gaps;
+}
+
+describe("workflow node 버전 단일 출처 (.nvmrc)", () => {
+  it.each(files)("%s 의 setup-node 는 .nvmrc 를 읽음", (f) => {
+    const doc = yaml.load(fs.readFileSync(path.join(WORKFLOWS_DIR, f), "utf-8"));
+    expect(findNodePinGaps(doc)).toEqual([]);
+  });
+
+  it(".nvmrc · engines.node · @types/node 의 major 가 같음", () => {
+    const major = (s) => String(s).match(/\d+/)?.[0];
+    const nvmrc = major(fs.readFileSync(path.join(process.cwd(), ".nvmrc"), "utf-8"));
+    const pkg = JSON.parse(fs.readFileSync(path.join(process.cwd(), "package.json"), "utf-8"));
+    expect(nvmrc).toBeTruthy();
+    expect(major(pkg.engines?.node)).toBe(nvmrc);
+    expect(major(pkg.devDependencies["@types/node"])).toBe(nvmrc);
+  });
+
+  it("직접 지정 · checkout 누락을 잡음 (회귀 재현)", () => {
+    const job = (steps) => ({ jobs: { a: { steps } } });
+    const co = { uses: "actions/checkout@v5" };
+    const ok = { uses: "actions/setup-node@v5", with: { "node-version-file": ".nvmrc" } };
+    expect(findNodePinGaps(job([co, ok]))).toEqual([]);
+    expect(findNodePinGaps(job([co, { uses: "actions/setup-node@v5", with: { "node-version": "20" } }]))).toEqual([
+      { job: "a", why: "node-version 직접 지정" },
+    ]);
+    expect(findNodePinGaps(job([ok]))).toEqual([{ job: "a", why: "setup-node 앞에 repo 루트 checkout 없음" }]);
+    expect(findNodePinGaps(job([{ uses: "actions/checkout@v5", with: { path: "sub" } }, ok]))).toHaveLength(1);
+  });
+});
