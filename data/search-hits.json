@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1316,
+  "totalInvocations": 1317,
   "skipped": 33,
-  "searched": 1283,
-  "hit": 671,
+  "searched": 1284,
+  "hit": 672,
   "noMatch": 612,
-  "lastUpdated": "2026-12-15T18:40:03.764Z",
+  "lastUpdated": "2026-12-15T18:44:27.332Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -352,9 +352,9 @@
     "retros/2026-05-20-cycle-905": 1,
     "harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration": 1,
     "project-ops/ai-code-accountability-platform-regulation-guardrails": 1,
-    "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 10,
+    "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 11,
     "solutions/monitoring/2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase": 5,
-    "solutions/monitoring/_compiled-truth": 5,
+    "solutions/monitoring/_compiled-truth": 6,
     "journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy": 1,
     "journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final": 1,
     "harness-engineering/wiki-journal-append-only-lint-false-positive-status": 1,
@@ -375,7 +375,7 @@
     "harness-engineering/stable-ai-model-canary-deployment-harness": 1,
     "harness-engineering/ai-model-performance-monitoring-automated-rollback": 1,
     "agents/multi-agent-reliability-conflict-resolution-patterns": 1,
-    "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 5,
+    "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 6,
     "infrastructure/claude-code-commit-message-hermes-md-monitoring-remediation": 1,
     "journal/playbook-journal-010-title-outdated-title-b": 2,
     "reports/automated-ai-performance-reports": 1,
@@ -562,6 +562,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 95,
-  "totalQueries": 1360
+  "keywordSearched": 96,
+  "totalQueries": 1361
 }
