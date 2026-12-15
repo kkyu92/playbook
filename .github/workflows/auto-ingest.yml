@@ -279,6 +279,23 @@ jobs:
           RAW_FILE="raw-sources/_archive/$(basename "$RAW_FILE")"
           echo "📦 raw archived: $RAW_FILE"
 
+          # 3-1. 재발 raw 중복 저장 차단 (cycle 1731 fix-incident)
+          # 같은 fingerprint 의 직전 raw 와 날짜·run id 만 다르면 새로 저장하지 않는다.
+          # 이전: 재발마다 run_url 두 줄만 바뀐 채 덮어써 "변경 없음 → push 생략" 이
+          # 한 번도 걸리지 않음 → 외부 장애(402) 동안 하루 ~13 커밋 + CI 13회
+          # (2026-12-11~15 5일간 61 커밋). 재발 일시와 run URL 은 Issue 코멘트에 남는다.
+          norm_raw() { sed -E 's#actions/runs/[0-9]+#actions/runs/N#g; /^date: /d' "$@"; }
+          PREV_RAW=$(git ls-files "raw-sources/_archive/*-${SLUG}-${FP_SHORT}.md" | sort | tail -1)
+          if [ -n "$PREV_RAW" ] && [ "$(git show "HEAD:$PREV_RAW" | norm_raw)" = "$(norm_raw "$RAW_FILE")" ]; then
+            if [ "$PREV_RAW" = "$RAW_FILE" ]; then
+              git checkout -- "$RAW_FILE"
+            else
+              rm -f "$RAW_FILE"
+            fi
+            RAW_FILE="$PREV_RAW"
+            echo "♻️ 직전 raw 와 내용 동일 (날짜·run id 제외) — 새로 저장 안 함: $RAW_FILE"
+          fi
+
           # git config — 모든 경로 공통
           git config user.name "kkyu92"
           git config user.email "kyusikkyu@gmail.com"
