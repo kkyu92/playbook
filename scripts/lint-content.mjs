@@ -20,7 +20,7 @@ const WORKERS_CONFIG = path.join(process.cwd(), "workers.config.json");
 const HITS_FILE = path.join(process.cwd(), "data", "search-hits.json");
 const NEAR_DUP_REVIEWED_FILE = path.join(process.cwd(), "data", "near-dup-reviewed.json");
 const STALE_DAYS = 30;
-const SEMANTIC_SHOW_TOP = 15; // 오탐 섞인 검토 대기열 — 통합 가능성순 상위만 출력 (curate 1회분 + 여유)
+const SEMANTIC_SHOW_TOP = 15; // 오탐 섞인 검토 대기열 — 통합 가능성순 상위만 출력 (curate 1회분 + 여유). 전체는 --full
 const BULK_SHOW_TOP = SEMANTIC_SHOW_TOP; // Stale / JIT Unused 기본 출력 건수 — 검토 대기열과 같은 1회분. 전체는 --full
 const PATTERN_MIN_COUNT = 3;
 const UNUSED_WARN_DAYS = 30;   // hit=0 + 이 일수 경과 → 미사용 경고
@@ -350,7 +350,8 @@ function main() {
   const semanticTopics = semanticGroups.filter((g) => g.length > 1);
   // 묶음은 통째로 보여준다 — 상위 SEMANTIC_SHOW_TOP 쌍을 채우는 묶음까지. 주제 묶음에는 번호를 붙인다.
   let topicNo = 0;
-  const semanticShown = takeWholeGroups(semanticGroups, SEMANTIC_SHOW_TOP).flatMap((g) => {
+  const full = process.argv.includes("--full");
+  const semanticShown = takeWholeGroups(semanticGroups, full ? Infinity : SEMANTIC_SHOW_TOP).flatMap((g) => {
     const label = g.length > 1 ? `[주제 ${++topicNo} · ${g.length}쌍] ` : "";
     return g.map((d) => ({ ...d, label }));
   });
@@ -358,7 +359,6 @@ function main() {
   const ctDrift = (scanSolutionCategories(path.join(process.cwd(), "docs", "solutions")) ?? [])
     .flatMap((c) => c.unreflected.map((f) => `${c.name}/${f}`));
   const date = new Date().toISOString().slice(0, 10);
-  const full = process.argv.includes("--full");
 
   const sym = (n) => (n === 0 ? "✓" : "⚠");
 

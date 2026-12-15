@@ -29,9 +29,19 @@ describe("archived 엔트리 공개 노출 정책", () => {
   });
 
   it("연쇄 통합(A→B→C)도 최종 공개 엔트리로 간다", () => {
-    expect(resolveMergeTarget("agents/multi-agent-collaboration-design-patterns-2186")).toBe(
-      "agents/multi-agent-collaboration-system-design-patterns",
-    );
+    // 특정 slug 를 기대값으로 고정하지 않는다 — 최종 대상이 다시 통합되면 연쇄가 길어져 값이 바뀐다 (cycle 1714)
+    const archived = new Set(archivedSlugs);
+    const chained = archivedSlugs.filter((s) => {
+      const direct = getMergedInto(getEntry(s)?.frontmatter.description);
+      return direct !== null && archived.has(direct);
+    });
+    expect(chained.length).toBeGreaterThan(0);
+    for (const s of chained) {
+      const direct = getMergedInto(getEntry(s)?.frontmatter.description);
+      const target = resolveMergeTarget(s);
+      expect(target, `${s} → ${direct} → ${target}`).not.toBe(direct);
+      expect(target && !archived.has(target), `${s} → ${target}`).toBe(true);
+    }
   });
 });
 
