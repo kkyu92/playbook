@@ -42,6 +42,9 @@ export const SERIES_LABELS: Record<string, { label: string; icon: string }> = {
   "playbook-journal": { label: "Playbook Journal", icon: "📓" },
 };
 
+// 카테고리 색 HEX (다크 기준). CSS 변수를 못 읽는 곳 전용 — 캔버스(지식 그래프)·OG 이미지.
+// 화면(DOM) 에서는 아래 categoryColor() 를 쓴다 (라이트 테마에서 어두운 값으로 바뀜).
+// ⚠️ SYNC WITH src/app/globals.css `--cat-<slug>` — tests/category-colors-sync.test.ts 가 일치 검증.
 export const CATEGORY_COLORS: Record<string, string> = {
   "prompt-engineering": "#ffd700",
   "context-engineering": "#00bfff",
@@ -55,6 +58,11 @@ export const CATEGORY_COLORS: Record<string, string> = {
   "android-ai": "#3ddc84",
   reports: "#9ca3af",
 };
+
+/** DOM 용 카테고리 색 — 테마를 따르는 CSS 변수 참조. 색이 없는 카테고리(journal 등)는 undefined. */
+export function categoryColor(category: string): string | undefined {
+  return Object.hasOwn(CATEGORY_COLORS, category) ? `var(--cat-${category})` : undefined;
+}
 
 // 사이드바용 카테고리 그룹. 엔트리 수가 늘어나면서 10 카테고리가 한꺼번에 펼쳐지면
 // 시각적으로 힘들어서 상위 그룹(서브메뉴)으로 묶는다. 그룹 자체도 접이식.

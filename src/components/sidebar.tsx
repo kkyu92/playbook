@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { CATEGORY_LABELS, CATEGORY_COLORS, CATEGORY_GROUPS, SERIES_LABELS, CONFIDENCE_RANGE } from "@/lib/schema";
+import { CATEGORY_LABELS, categoryColor, CATEGORY_GROUPS, SERIES_LABELS, CONFIDENCE_RANGE } from "@/lib/schema";
 import type { SidebarCategory, SidebarEntry } from "@/lib/content";
 
 
@@ -215,7 +215,7 @@ export function Sidebar({ data }: SidebarProps) {
                         >
                           <span
                             className="h-1.5 w-1.5 rounded-full shrink-0"
-                            style={{ background: CATEGORY_COLORS[category] }}
+                            style={{ background: categoryColor(category) }}
                           />
                           <span className="flex-1 text-left">{catLabel}</span>
                           {catTotal > 0 && (

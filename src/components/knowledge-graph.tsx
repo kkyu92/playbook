@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import { useGraphSearch } from "@/contexts/graph-search-context";
-import { CATEGORY_COLORS } from "@/lib/schema";
+import { CATEGORY_COLORS, categoryColor } from "@/lib/schema";
 import { trackEvent } from "@/lib/analytics";
 
 const ForceGraph2D = dynamic(() => import("react-force-graph-2d"), {
@@ -275,7 +275,7 @@ export function KnowledgeGraph({ nodes, edges }: KnowledgeGraphProps) {
         graphData={graphData}
         width={dimensions.width}
         height={dimensions.height}
-        backgroundColor="#0a0a0f"
+        backgroundColor="#0e0f12"
         nodeCanvasObject={nodeCanvasObject as never}
         nodePointerAreaPaint={nodePointerAreaPaint as never}
         linkColor={((link: Record<string, unknown>) =>
@@ -306,7 +306,7 @@ export function KnowledgeGraph({ nodes, edges }: KnowledgeGraphProps) {
             <span
               className="h-2 w-2 rounded-full"
               style={{
-                background: CATEGORY_COLORS[tooltipNode.category] || "#6b6b80",
+                background: categoryColor(tooltipNode.category) || "var(--muted)",
               }}
             />
             <span className="text-xs text-muted font-code">

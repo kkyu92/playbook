@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getManifest } from "@/lib/content";
-import { CATEGORY_LABELS, CATEGORY_COLORS } from "@/lib/schema";
+import { CATEGORY_LABELS, categoryColor } from "@/lib/schema";
 import { Header } from "@/components/header";
 import { GraphSearchProvider } from "@/contexts/graph-search-context";
 import { SearchDialog } from "@/components/search-dialog";
@@ -116,8 +116,8 @@ export default function TimelinePage() {
                                   <span
                                     className="inline-block rounded-full px-2 py-0.5 text-xs font-semibold font-code"
                                     style={{
-                                      background: `color-mix(in srgb, ${CATEGORY_COLORS[cat]} 15%, transparent)`,
-                                      color: CATEGORY_COLORS[cat],
+                                      background: `color-mix(in srgb, ${categoryColor(cat)} 15%, transparent)`,
+                                      color: categoryColor(cat),
                                     }}
                                   >
                                     {CATEGORY_LABELS[cat] || cat}

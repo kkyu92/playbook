@@ -14,17 +14,18 @@
 | 역할 | Font | Weight | 로드 방식 |
 |---|---|---|---|
 | Display (heading) | Satoshi | 700 / 900 | Fontshare CDN `<link>` (layout.tsx) |
-| Body (한글 우선) | Pretendard Variable | 100~900 | jsDelivr CDN `<link>` (layout.tsx) |
-| Body (라틴 fallback) | Geist Sans | — | next/font (자동) |
+| Body (한글·라틴 공통) | Pretendard Variable | 100~900 | jsDelivr CDN `<link>` (layout.tsx) |
 | Code | JetBrains Mono | 400 / 600 | `next/font/google` (PR #155) |
-| Code (fallback) | Geist Mono | — | next/font (자동) |
-| Data (지표/숫자) | Geist Mono | — | `--font-data` 별 변수 |
+| 대시보드 본문 | Inter | — | `next/font/google` (`src/lib/fonts.ts`, `/dashboard` 전용) |
+| 대시보드 숫자·지표 | JetBrains Mono | — | `next/font/google` (`src/lib/fonts.ts`, `/dashboard` 전용) |
 
 CSS 변수 (`globals.css` `@theme inline`):
-- `--font-display: 'Satoshi', 'Geist Sans', system-ui, sans-serif`
-- `--font-body: 'Geist Sans', 'Pretendard Variable', sans-serif`
-- `--font-code: var(--font-jetbrains-mono), 'Geist Mono', monospace`
-- `--font-data: 'Geist Mono', monospace`
+- `--font-display: 'Satoshi', 'Pretendard Variable', system-ui, sans-serif`
+- `--font-body: 'Pretendard Variable', system-ui, sans-serif`
+- `--font-code: var(--font-jetbrains-mono), ui-monospace, monospace`
+- 대시보드: `--font-dashboard-sans` / `--font-dashboard-mono` (`dashboard.module.css` 에서만 참조)
+
+> 2026-12-16 (cycle 1735): Geist Sans / Geist Mono 를 폰트 목록에서 뺐다. 패키지도 `<link>` 도 없어 한 번도 로드된 적이 없고, 그 폰트가 설치된 PC 에서만 글꼴이 달라지는 이름이었다. 쓰는 곳이 0 이던 `--font-data` 도 함께 삭제.
 
 ## 3. Color
 
@@ -56,28 +57,36 @@ CSS 변수 (`globals.css` `@theme inline`):
 
 ### 3c. Category (Neon Terminal)
 
-| Category | Token | HEX |
-|---|---|---|
-| prompt-engineering | `--cat-prompt` | #ffd700 |
-| context-engineering | `--cat-context` | #00bfff |
-| harness-engineering | `--cat-harness` | #ff4757 |
-| agents | `--cat-agents` | #00ff88 |
-| evaluation | `--cat-eval` | #ccff00 |
-| infrastructure | `--cat-infra` | #708090 |
-| frontend-ai | `--cat-frontend-ai` | #ffa07a |
-| project-ops | `--cat-project-ops` | #ff6348 |
-| data-engineering | `--cat-data-eng` | #ff69b4 |
+| Category | Token | Dark | Light |
+|---|---|---|---|
+| prompt-engineering | `--cat-prompt-engineering` | #ffd700 | #756300 |
+| context-engineering | `--cat-context-engineering` | #00bfff | #006d91 |
+| harness-engineering | `--cat-harness-engineering` | #ff4757 | #c40011 |
+| agents | `--cat-agents` | #00ff88 | #00733d |
+| evaluation | `--cat-evaluation` | #ccff00 | #586e00 |
+| infrastructure | `--cat-infrastructure` | #708090 | #5a6673 |
+| frontend-ai | `--cat-frontend-ai` | #ffa07a | #b73400 |
+| project-ops | `--cat-project-ops` | #ff6348 | #c01c00 |
+| data-engineering | `--cat-data-engineering` | #ff69b4 | #c00060 |
+| android-ai | `--cat-android-ai` | #3ddc84 | #15733f |
+| reports | `--cat-reports` | #9ca3af | #5e6775 |
+
+규칙:
+- 토큰 이름 = `--cat-<카테고리 slug>`. 화면(DOM)은 `categoryColor(slug)` (`src/lib/schema.ts`) 로 이 변수를 참조한다 — 테마를 따라 바뀐다.
+- CSS 변수를 못 읽는 곳(지식 그래프 캔버스, OG 이미지)만 `CATEGORY_COLORS` HEX 를 쓴다. 두 곳의 다크 값 일치는 `tests/category-colors-sync.test.ts` 가 검증한다. 카테고리 추가 시 `schema.ts` + `globals.css` (`:root`, `[data-theme="light"]`, `@theme`) 를 같이 고친다.
+- Light 값은 Dark 와 같은 색상(hue)을 어둡게 한 것. 기준: 흰 바탕 위 15% 틴트 칩에서 글자 대비 4.5:1 이상 (계산값, 화면 확인 전). 바꾸기 전에는 네온 색이 그대로 나가 대비가 1.13~3.88 이었다.
+- 알려진 한계: Light 에서 harness-engineering ↔ project-ops, agents ↔ android-ai 가 거의 같은 색으로 모인다 (Dark 에서도 앞 쌍은 가깝다). 색만으로 구분해야 하는 곳은 라벨이 같이 나오는지 확인.
 
 ### 3d. Semantic
 
-| 의미 | Token | HEX |
-|---|---|---|
-| success | `--success` | #00ff88 (= cat-agents) |
-| warning | `--warning` | #ffd700 (= cat-prompt) |
-| error | `--error` | #ff4757 (= cat-harness) |
-| info | `--info` | #00bfff (= cat-context) |
+| 의미 | Token | Dark | Light |
+|---|---|---|---|
+| success | `--success` | #00ff88 (= cat-agents) | #059669 |
+| warning | `--warning` | #ffd700 (= cat-prompt-engineering) | #d97706 |
+| error | `--error` | #ff4757 (= cat-harness-engineering) | #dc2626 |
+| info | `--info` | #00bfff (= cat-context-engineering) | #2563eb |
 
-> 의도: semantic 색이 카테고리 색과 충돌하지 않도록 매핑. 하지만 "agents 카테고리 = success 색" 같은 동등시는 의도하지 않은 시각 혼동 가능. 공개 대비 lens 에서 재검토 필요.
+> Dark 에서 semantic 색은 카테고리 색과 값이 같다 ("agents 카테고리 = success 색"). 시각 혼동 가능 — 공개 대비 lens 에서 재검토 필요. `--info` 는 현재 쓰는 곳 0.
 
 ## 4. Spacing & Radius
 
@@ -94,27 +103,22 @@ Spacing scale: Tailwind 기본 scale 사용 (4px 단위).
 - `body`: `min-h-screen antialiased pb-14 lg:pb-0` (모바일 하단 nav 공간 확보)
 - 데스크탑: `MobileNav` hidden (lg+), 데스크탑 nav 는 페이지별 Header
 
-Container max-width 토큰 (`globals.css`):
+Container 폭 — 토큰 없음, Tailwind 기본 scale 직접 사용 (현행):
 
-| Token | px | 용도 |
-|---|---|---|
-| `--container-narrow` | 720 | reading-first (위키 본문 단일 컬럼) |
-| `--container-default` | 960 | 카드/그리드 페이지 |
-| `--container-wide` | 1200 | 대시보드/관제 페이지 |
+| 폭 | 쓰는 곳 |
+|---|---|
+| `max-w-3xl` (768px) | 위키 본문, 타임라인 |
+| `max-w-4xl` (896px) | 프로젝트, 하네스 저널 |
+| `max-w-5xl` (1024px) | 어드민 |
+| 1440px (`dashboard.module.css .container`) | 대시보드 |
 
-페이지에서 `max-width: var(--container-*)` 또는 Tailwind arbitrary value 로 호출.
+> 2026-12-16 (cycle 1735): `--container-narrow/default/wide` (720/960/1200) 토큰 삭제. 2026-05 에 정의만 하고 쓰는 곳이 0 이었고, 실제 페이지 폭과 어느 값도 맞지 않았다.
 
 ## 6. Motion
 
-`disableTransitionOnChange` (theme switch 깜박임 방지) + 토큰화된 duration / easing.
+`disableTransitionOnChange` (theme switch 깜박임 방지). 전환은 Tailwind `transition-colors` 기본값 (150ms) 을 그대로 쓴다 — 47곳. 그 외 `transition-transform` 3곳, `transition-opacity` 2곳, 대시보드 행 hover `0.15s ease` 1곳.
 
-| Token | 값 | 용도 |
-|---|---|---|
-| `--duration-fast` | 120ms | hover / focus / 마이크로 |
-| `--duration-normal` | 200ms | 패널/모달/dropdown |
-| `--duration-slow` | 320ms | 페이지 전환/큰 영역 |
-| `--easing-standard` | cubic-bezier(0.4, 0, 0.2, 1) | 일반 |
-| `--easing-emphasized` | cubic-bezier(0.2, 0, 0, 1) | 강조 (CTA / 알림) |
+> 2026-12-16 (cycle 1735): `--duration-*` / `--easing-*` 토큰 삭제. 2026-05 에 정의만 하고 쓰는 곳이 0 이었다. 전환 시간을 여러 단계로 나눌 일이 생기면 그때 다시 정의한다.
 
 Magnetic mode / Cursor glow / Neon glow effect 는 과거 사양 — 현행 코드 0건 grep 확인 후 **폐기**.
 
@@ -128,10 +132,18 @@ Magnetic mode / Cursor glow / Neon glow effect 는 과거 사양 — 현행 코�
 - blockquote: accent 좌측 보더 3px, italic muted
 - table: 2px bottom border (th), 1px (td)
 
-## 8. Reference
+## 8. 알려진 어긋남 (미해결)
+
+- **Mermaid 다이어그램**: `mermaid-renderer.tsx` 가 `theme: "dark"` + 옛 파란 팔레트 (#3b82f6 등) 고정. amber 팔레트와 안 맞고 라이트 테마에서도 어두운 색으로 그려진다. 다이어그램 723개에 영향이라 화면 확인과 함께 바꿔야 한다.
+- **지식 그래프 캔버스**: 배경·링크 색이 HEX 고정이라 라이트 테마에서도 어둡게 나온다.
+- **OG 이미지**: 다크 팔레트 값을 `PALETTE` 상수로 복사해 둔 것 (CSS 변수 못 읽음). `globals.css` 다크 값을 바꾸면 같이 고친다.
+
+## 9. Reference
 
 - `src/app/globals.css` — CSS 변수 source of truth
+- `src/lib/schema.ts` — `CATEGORY_COLORS` (HEX) / `categoryColor()` (CSS 변수 참조)
 - `src/app/layout.tsx` — font loading (Satoshi / Pretendard / JetBrains Mono)
+- `src/lib/fonts.ts` — 대시보드 전용 폰트 (Inter / JetBrains Mono)
 - `src/app/dashboard/dashboard.module.css` — 대시보드 `--d-*` 변수 (SYNC 필수)
 - PR #155 — JetBrains Mono next/font 마이그레이션
 - 본 문서 갱신 ≥ 4주 시 `develop-cycle-hub design-system` chain trigger

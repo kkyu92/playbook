@@ -1,5 +1,5 @@
 import type { Frontmatter } from "@/lib/schema";
-import { CATEGORY_LABELS, CATEGORY_COLORS, CONFIDENCE_LABELS, CONFIDENCE_RANGE } from "@/lib/schema";
+import { CATEGORY_LABELS, categoryColor, CONFIDENCE_LABELS, CONFIDENCE_RANGE } from "@/lib/schema";
 
 interface SummaryCardProps {
   frontmatter: Frontmatter;
@@ -8,7 +8,7 @@ interface SummaryCardProps {
 }
 
 export function SummaryCard({ frontmatter, slug, readingTime }: SummaryCardProps) {
-  const catColor = CATEGORY_COLORS[frontmatter.category] || "var(--accent)";
+  const catColor = categoryColor(frontmatter.category) || "var(--accent)";
 
   return (
     <div

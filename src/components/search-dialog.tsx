@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useGraphSearch } from "@/contexts/graph-search-context";
-import { CATEGORY_COLORS } from "@/lib/schema";
+import { categoryColor } from "@/lib/schema";
 import { trackEvent } from "@/lib/analytics";
 
 interface SearchEntry {
@@ -182,7 +182,7 @@ export function SearchDialog({ entries }: SearchDialogProps) {
                   <span
                     className="h-2 w-2 rounded-full shrink-0"
                     style={{
-                      background: CATEGORY_COLORS[entry.category] || "var(--accent)",
+                      background: categoryColor(entry.category) || "var(--accent)",
                     }}
                   />
                   <div className="min-w-0 flex-1">

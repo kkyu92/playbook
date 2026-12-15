@@ -13,19 +13,8 @@ import { ScrollProgress } from "@/components/scroll-progress";
 import { Quiz } from "@/components/quiz";
 import { MermaidRenderer } from "@/components/mermaid-renderer";
 import Link from "next/link";
-import { CONFIDENCE_RANGE } from "@/lib/schema";
+import { CONFIDENCE_RANGE, categoryColor } from "@/lib/schema";
 
-const CATEGORY_COLORS: Record<string, string> = {
-  "prompt-engineering": "var(--cat-prompt)",
-  "context-engineering": "var(--cat-context)",
-  "harness-engineering": "var(--cat-harness)",
-  agents: "var(--cat-agents)",
-  evaluation: "var(--cat-eval)",
-  infrastructure: "var(--cat-infra)",
-  "frontend-ai": "var(--cat-frontend-ai)",
-  "project-ops": "var(--cat-project-ops)",
-  "data-engineering": "var(--cat-data-eng)",
-};
 
 export function generateStaticParams() {
   const slugs = getAllSlugs();
@@ -248,8 +237,8 @@ export default async function WikiEntryPage({
                   <span
                     className="inline-block rounded-full px-2 py-0.5 text-xs font-semibold font-code"
                     style={{
-                      background: `color-mix(in srgb, ${CATEGORY_COLORS[conn.category] || "var(--accent)"} 15%, transparent)`,
-                      color: CATEGORY_COLORS[conn.category] || "var(--accent)",
+                      background: `color-mix(in srgb, ${categoryColor(conn.category) || "var(--accent)"} 15%, transparent)`,
+                      color: categoryColor(conn.category) || "var(--accent)",
                     }}
                   >
                     {conn.category.replace(/-/g, " ")}

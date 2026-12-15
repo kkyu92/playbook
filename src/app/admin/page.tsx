@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CATEGORY_COLORS } from "@/lib/schema";
+import { categoryColor } from "@/lib/schema";
 
 interface Entry {
   slug: string;
@@ -117,7 +117,7 @@ export default function AdminDashboard() {
             }`}
             style={
               cat === filter
-                ? { borderColor: CATEGORY_COLORS[cat], color: CATEGORY_COLORS[cat] }
+                ? { borderColor: categoryColor(cat), color: categoryColor(cat) }
                 : {}
             }
           >
@@ -136,7 +136,7 @@ export default function AdminDashboard() {
             <span
               className="h-3 w-3 rounded-full shrink-0"
               style={{
-                background: CATEGORY_COLORS[entry.frontmatter.category],
+                background: categoryColor(entry.frontmatter.category),
               }}
             />
             <div className="flex-1 min-w-0">

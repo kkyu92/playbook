@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ContentManifest } from "@/lib/schema";
-import { CATEGORY_LABELS, CATEGORY_COLORS } from "@/lib/schema";
+import { CATEGORY_LABELS, categoryColor } from "@/lib/schema";
 
 
 interface MobileCategoriesProps {
@@ -33,7 +33,7 @@ export function MobileCategories({ manifest }: MobileCategoriesProps) {
           <div className="flex items-center gap-2 mb-2">
             <span
               className="h-2.5 w-2.5 rounded-full"
-              style={{ background: CATEGORY_COLORS[category] }}
+              style={{ background: categoryColor(category) }}
             />
             <h2 className="text-sm font-semibold text-muted uppercase tracking-wider">
               {CATEGORY_LABELS[category] || category}

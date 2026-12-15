@@ -1,39 +1,17 @@
 import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
+import { CATEGORY_COLORS, CATEGORY_LABELS } from "@/lib/schema";
 
 export const runtime = "edge";
 
-const CATEGORY_COLORS: Record<string, string> = {
-  "prompt-engineering": "#ffd700",
-  "context-engineering": "#00bfff",
-  "harness-engineering": "#ff4757",
-  agents: "#00ff88",
-  evaluation: "#ccff00",
-  infrastructure: "#708090",
-  "frontend-ai": "#ffa07a",
-  "project-ops": "#ff6348",
-  "data-engineering": "#ff69b4",
-  reports: "#9ca3af",
-};
-
-const CATEGORY_LABELS: Record<string, string> = {
-  "prompt-engineering": "Prompt Engineering",
-  "context-engineering": "Context Engineering",
-  "harness-engineering": "Harness Engineering",
-  agents: "Agents",
-  evaluation: "Evaluation",
-  infrastructure: "Infrastructure",
-  "frontend-ai": "Frontend + AI",
-  "project-ops": "Project Ops",
-  "data-engineering": "Data Engineering",
-  reports: "Reports",
-};
+// OG 이미지는 CSS 변수를 못 읽는다 — globals.css 다크 팔레트 값을 그대로 옮겨 둔다 (DESIGN.md §3a).
+const PALETTE = { bg: "#0e0f12", text: "#e8e9eb", muted: "#8a8e96", accent: "#d4a04a" };
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const title = searchParams.get("title") || "Playbook Hub";
   const category = searchParams.get("category") || "";
-  const accentColor = CATEGORY_COLORS[category] || "#06b6d4";
+  const accentColor = CATEGORY_COLORS[category] || PALETTE.accent;
   const categoryLabel = CATEGORY_LABELS[category] || "";
 
   let font: ArrayBuffer | undefined;
@@ -65,7 +43,7 @@ export async function GET(req: NextRequest) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "60px",
-          background: "#0a0f1a",
+          background: PALETTE.bg,
           fontFamily: font ? "Noto Sans KR" : "sans-serif",
         }}
       >
@@ -115,7 +93,7 @@ export async function GET(req: NextRequest) {
           style={{
             fontSize: title.length > 30 ? "42px" : "52px",
             fontWeight: 700,
-            color: "#d0dbe8",
+            color: PALETTE.text,
             lineHeight: 1.3,
             maxWidth: "900px",
           }}
@@ -131,10 +109,10 @@ export async function GET(req: NextRequest) {
             justifyContent: "space-between",
           }}
         >
-          <div style={{ color: "#8899aa", fontSize: "22px", fontWeight: 700 }}>
+          <div style={{ color: PALETTE.muted, fontSize: "22px", fontWeight: 700 }}>
             Playbook Hub
           </div>
-          <div style={{ color: "#8899aa", fontSize: "18px" }}>
+          <div style={{ color: PALETTE.muted, fontSize: "18px" }}>
             playbook-virid-xi.vercel.app
           </div>
         </div>

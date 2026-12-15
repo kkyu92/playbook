@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getManifest } from "@/lib/content";
-import { CATEGORIES, CATEGORY_LABELS, CATEGORY_COLORS, CONFIDENCE_LABELS, CONFIDENCE_RANGE } from "@/lib/schema";
+import { CATEGORIES, CATEGORY_LABELS, categoryColor, CONFIDENCE_LABELS, CONFIDENCE_RANGE } from "@/lib/schema";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -42,7 +42,7 @@ export default function WikiIndexPage() {
           <div className="flex items-center gap-2 mb-4">
             <span
               className="h-3 w-3 rounded-full"
-              style={{ background: CATEGORY_COLORS[category] }}
+              style={{ background: categoryColor(category) }}
             />
             <h2 className="font-display text-xl font-bold">
               {CATEGORY_LABELS[category] || category}
@@ -61,8 +61,8 @@ export default function WikiIndexPage() {
                   <span
                     className="inline-block rounded-full px-2 py-0.5 text-xs font-semibold font-code"
                     style={{
-                      background: `color-mix(in srgb, ${CATEGORY_COLORS[category]} 15%, transparent)`,
-                      color: CATEGORY_COLORS[category],
+                      background: `color-mix(in srgb, ${categoryColor(category)} 15%, transparent)`,
+                      color: categoryColor(category),
                     }}
                   >
                     {CATEGORY_LABELS[category]}
@@ -128,7 +128,7 @@ export default function WikiIndexPage() {
                   <div className="flex items-center gap-2 mb-3">
                     <span
                       className="h-3 w-3 rounded-full opacity-50"
-                      style={{ background: CATEGORY_COLORS[category] }}
+                      style={{ background: categoryColor(category) }}
                     />
                     <span className="font-display text-lg font-bold text-muted">
                       {CATEGORY_LABELS[category] || category}
