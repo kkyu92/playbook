@@ -59,17 +59,17 @@ CSS 변수 (`globals.css` `@theme inline`):
 
 | Category | Token | Dark | Light |
 |---|---|---|---|
-| prompt-engineering | `--cat-prompt-engineering` | #ffd700 | #756300 |
+| prompt-engineering | `--cat-prompt-engineering` | #ffd700 | #815c0a |
 | context-engineering | `--cat-context-engineering` | #00bfff | #006d91 |
 | harness-engineering | `--cat-harness-engineering` | #ff4757 | #c40011 |
-| agents | `--cat-agents` | #00ff88 | #00733d |
+| agents | `--cat-agents` | #00ff88 | #13684b |
 | evaluation | `--cat-evaluation` | #ccff00 | #586e00 |
-| infrastructure | `--cat-infrastructure` | #708090 | #5a6673 |
-| frontend-ai | `--cat-frontend-ai` | #ffa07a | #b73400 |
-| project-ops | `--cat-project-ops` | #ff6348 | #c01c00 |
+| infrastructure | `--cat-infrastructure` | #708090 | #364a5c |
+| frontend-ai | `--cat-frontend-ai` | #ffa07a | #663124 |
+| project-ops | `--cat-project-ops` | #ff6348 | #903a03 |
 | data-engineering | `--cat-data-engineering` | #ff69b4 | #c00060 |
-| android-ai | `--cat-android-ai` | #3ddc84 | #15733f |
-| reports | `--cat-reports` | #9ca3af | #5e6775 |
+| android-ai | `--cat-android-ai` | #3ddc84 | #1c500e |
+| reports | `--cat-reports` | #9ca3af | #636363 |
 
 규칙:
 - 토큰 이름 = `--cat-<카테고리 slug>`. 화면(DOM)은 `categoryColor(slug)` (`src/lib/schema.ts`) 로 이 변수를 참조한다 — 테마를 따라 바뀐다.
@@ -136,7 +136,7 @@ Magnetic mode / Cursor glow / Neon glow effect 는 과거 사양 — 현행 코�
 
 - **코드 블록**: 라이트 테마에서도 어두운 배경 그대로 (Shiki 다크 테마 고정). 읽는 데 문제는 없어 그대로 둠.
 - **OG 이미지**: 다크 팔레트 값을 `PALETTE` 상수로 복사해 둔 것 (CSS 변수 못 읽음). `globals.css` 다크 값을 바꾸면 같이 고친다.
-- **라이트 카테고리 색 겹침**: harness-engineering ↔ project-ops (둘 다 붉은색), agents ↔ android-ai (둘 다 초록) 가 라이트에서 거의 같은 색. 지식 그래프에서 구분이 안 된다.
+- **라이트 카테고리 색 구분 (cycle 1738 조정)**: 명도만 일괄로 내렸을 때 harness-engineering ↔ project-ops, agents ↔ android-ai, infrastructure ↔ reports 가 거의 같은 색이 돼서 7개 값을 벌렸다. 기준은 "라이트에서 가장 가까운 쌍이 다크에서 가장 가까운 쌍보다 멀 것" (테스트로 고정). 다만 project-ops·frontend-ai 는 둘 다 갈색 계열, agents·android-ai 는 둘 다 초록 계열이라 작은 점(사이드바·그래프)에서는 여전히 비슷해 보일 수 있다 — 칩 비교 이미지로만 확인했고 지식 그래프 화면에서는 보지 않았다.
 
 ### 캔버스·SVG 가 테마를 따르는 방식 (cycle 1736, 화면 캡처로 확인)
 

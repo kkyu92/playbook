@@ -28,6 +28,45 @@ function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
+// OKLab 좌표 — 두 색이 눈에 얼마나 달라 보이는지 거리로 비교하기 위함.
+function oklab(hex: string): [number, number, number] {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [
+    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+  ];
+}
+
+function closestPair(colors: Record<string, string>): { pair: string; distance: number } {
+  const keys = Object.keys(colors);
+  let best = { pair: "", distance: Infinity };
+  for (let i = 0; i < keys.length; i++) {
+    for (let j = i + 1; j < keys.length; j++) {
+      const [a, b] = [oklab(colors[keys[i]]), oklab(colors[keys[j]])];
+      const distance = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+      if (distance < best.distance) best = { pair: `${keys[i]} ↔ ${keys[j]}`, distance };
+    }
+  }
+  return best;
+}
+
+function tint(fg: string, bg: string, alpha: number): string {
+  return (
+    "#" +
+    [1, 3, 5]
+      .map((i) => Math.round(parseInt(fg.slice(i, i + 2), 16) * alpha + parseInt(bg.slice(i, i + 2), 16) * (1 - alpha)))
+      .map((v) => v.toString(16).padStart(2, "0"))
+      .join("")
+  );
+}
+
 describe("카테고리 색 — schema.ts ↔ globals.css", () => {
   const dark = block(":root");
   const light = block('[data-theme="light"]');
@@ -44,6 +83,20 @@ describe("카테고리 색 — schema.ts ↔ globals.css", () => {
     for (const [slug, hex] of Object.entries(light)) {
       expect(contrast(hex, "#fafafa"), slug).toBeGreaterThanOrEqual(4.5);
     }
+  });
+
+  it("라이트 값은 자기 색 15% 틴트 칩 위에서도 글자 대비 4.5:1 이상", () => {
+    for (const [slug, hex] of Object.entries(light)) {
+      expect(contrast(hex, tint(hex, "#ffffff", 0.15)), slug).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  // 기준을 고정 숫자가 아니라 다크 팔레트로 잡는다: 라이트에서 가장 헷갈리는 쌍이 다크에서 가장 헷갈리는 쌍보다
+  // 더 비슷하면 안 된다. cycle 1735 가 명도만 일괄로 내려 세 쌍이 사실상 같은 색이 됐던 것을 막는다.
+  it("라이트에서 가장 가까운 두 색도 다크의 가장 가까운 두 색보다 멀다", () => {
+    const d = closestPair(dark);
+    const l = closestPair(light);
+    expect(l.distance, `라이트 ${l.pair} vs 다크 ${d.pair}`).toBeGreaterThanOrEqual(d.distance);
   });
 
   it("categoryColor() 는 정의된 CSS 변수만 가리킨다", () => {

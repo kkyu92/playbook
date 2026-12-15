@@ -52,18 +52,21 @@
   --error: #dc2626;
   --info: #2563eb;
 
-  /* Category — 같은 색상(hue)을 밝은 배경용으로 어둡게. 흰 바탕 위 15% 틴트 칩에서 글자 대비 4.5:1 이상 (계산값). */
-  --cat-prompt-engineering: #756300;
+  /* Category — 다크 색을 밝은 배경용으로 어둡게. 흰 바탕 위 15% 틴트 칩에서 글자 대비 4.5:1 이상.
+     명도를 전부 같게 내리면 비슷한 색상끼리 구분이 사라져서(harness↔project-ops, agents↔android-ai,
+     infrastructure↔reports) 일부는 명도·채도·색상을 벌렸다. 서로 가장 가까운 쌍도 다크의 가장 가까운 쌍보다
+     멀어야 한다 — tests/category-colors-sync.test.ts 가 검증. */
+  --cat-prompt-engineering: #815c0a;
   --cat-context-engineering: #006d91;
   --cat-harness-engineering: #c40011;
-  --cat-agents: #00733d;
+  --cat-agents: #13684b;
   --cat-evaluation: #586e00;
-  --cat-infrastructure: #5a6673;
-  --cat-frontend-ai: #b73400;
-  --cat-project-ops: #c01c00;
+  --cat-infrastructure: #364a5c;
+  --cat-frontend-ai: #663124;
+  --cat-project-ops: #903a03;
   --cat-data-engineering: #c00060;
-  --cat-android-ai: #15733f;
-  --cat-reports: #5e6775;
+  --cat-android-ai: #1c500e;
+  --cat-reports: #636363;
 }
 
 @theme inline {
