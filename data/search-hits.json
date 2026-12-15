@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1319,
+  "totalInvocations": 1320,
   "skipped": 33,
-  "searched": 1286,
-  "hit": 674,
+  "searched": 1287,
+  "hit": 675,
   "noMatch": 612,
-  "lastUpdated": "2026-12-15T18:50:23.346Z",
+  "lastUpdated": "2026-12-15T18:54:48.287Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -441,7 +441,8 @@
     "frontend-ai/ai-powered-personalized-ux-implementation": 1,
     "infrastructure/high-availability-llm-disaster-recovery-retry-patterns": 1,
     "harness-engineering/large-scale-llm-workflow-stability-efficiency-harness": 1,
-    "project-ops/mlops-pipeline-design-ai-model-deployment-monitoring": 1
+    "project-ops/mlops-pipeline-design-ai-model-deployment-monitoring": 1,
+    "agents/multimodal-agent-vision-language-reasoning-patterns": 1
   },
   "noMatchQueries": [
     {
@@ -563,6 +564,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 98,
-  "totalQueries": 1363
+  "keywordSearched": 99,
+  "totalQueries": 1364
 }

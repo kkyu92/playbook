@@ -402,6 +402,12 @@
       "b": "project-ops/mlops-pipeline-design-ai-model-deployment-monitoring",
       "reason": "앞쪽은 운영 중 모델의 성능 저하 감지와 자동 롤백 한 구간(드리프트·비즈니스 지표, 복합 롤백 트리거 조건, 아티팩트 버전, 롤백 실패 시 DR)을 다루고, 뒤쪽은 레지스트리·CI/CD·피처 스토어·배포 전략·모니터링·재학습까지 파이프라인 전체를 훑는 글. 뒤쪽의 모니터링은 항목 나열 수준이라 앞쪽이 하위 주제 상세로 남을 가치가 있음. 드리프트 정의와 Canary/Blue-Green 설명이 겹침. 본문(코드 제외) 읽고 판정",
       "cycle": 1733
+    },
+    {
+      "a": "agents/designing-multimodal-agent-systems",
+      "b": "prompt-engineering/multimodal-prompt-engineering-complex-problem-solving",
+      "reason": "앞쪽은 인지·융합·추론·액션·메모리 모듈로 나눈 에이전트 시스템 아키텍처와 의도 파악 흐름을 다루고, 뒤쪽은 모델에 넣을 입력을 구성하는 쪽(이미지 base64·음성 전사 결합 페이로드, 필요한 모달리티 선별, 모델 API 호환성, 비용 분석)을 다룸. 초기/후기/하이브리드 융합 설명과 지연 시간 트레이드오프가 겹침. 본문(코드 제외) 읽고 판정",
+      "cycle": 1734
     }
   ]
 }
