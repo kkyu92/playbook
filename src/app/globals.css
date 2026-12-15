@@ -206,6 +206,13 @@ body {
   margin-bottom: 1.5rem;
   font-size: 0.875rem;
 }
+.prose-custom .table-scroll {
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+.prose-custom .table-scroll table {
+  margin-bottom: 0;
+}
 .prose-custom th {
   text-align: left;
   font-weight: 600;

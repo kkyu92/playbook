@@ -50,7 +50,7 @@ export default function WikiIndexPage() {
             <span className="text-sm text-muted">({entries.length})</span>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {entries.map((entry) => (
               <Link
                 key={entry.slug}
@@ -74,7 +74,7 @@ export default function WikiIndexPage() {
                   )}
                 </div>
 
-                <h3 className="font-display text-lg font-bold mb-1 group-hover:text-accent transition-colors">
+                <h3 className="font-display text-lg font-bold mb-1 break-words group-hover:text-accent transition-colors">
                   {entry.frontmatter.title}
                 </h3>
 
@@ -117,7 +117,7 @@ export default function WikiIndexPage() {
           <h2 className="font-display text-xl font-bold mb-4 text-muted">
             Coming Soon
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {emptyCategories.map((category) => {
               const topics = COMING_SOON_TOPICS[category];
               return (

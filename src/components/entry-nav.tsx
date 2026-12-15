@@ -9,7 +9,7 @@ export function EntryNav({ prev, next }: EntryNavProps) {
   if (!prev && !next) return null;
 
   return (
-    <div className="mt-12 border-t border-border pt-6 grid gap-4 sm:grid-cols-2">
+    <div className="mt-12 border-t border-border pt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
       {prev ? (
         <Link
           href={`/wiki/${prev.slug}`}

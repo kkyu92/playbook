@@ -272,3 +272,24 @@
   0%, 100% { opacity: 0.5; }
   50% { opacity: 0.8; }
 }
+
+/* 좁은 화면 — 원래 mockup 은 데스크톱 전용이라 열 수가 고정돼 있었다.
+   끊는 폭은 사이트 나머지(Tailwind lg 1024 / sm 640)와 같게 맞춘다. */
+.main > *, .bottom > * { min-width: 0; }
+/* 카드가 좁아지면 긴 카테고리 이름이 배지를 카드 밖으로 밀어낸다 — 이름 칸이 줄어들고 줄바꿈되게 한다. */
+.catTopRow > :first-child { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 1023px) {
+  .main, .bottom { grid-template-columns: minmax(0, 1fr); }
+  .catGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 639px) {
+  .root { padding: 20px 16px; }
+  .top { flex-wrap: wrap; gap: 4px 12px; }
+  .statusStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catCard { padding: 14px; min-height: 148px; }
+  .panelHeader { flex-wrap: wrap; gap: 4px 12px; }
+  .staleFull { flex-wrap: wrap; gap: 8px 12px; }
+}

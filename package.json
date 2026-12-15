@@ -20,6 +20,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
     "lint:wiki": "node scripts/lint-content.mjs",
+    "ui-smoke": "node scripts/ui-smoke.mjs",
     "new-entry": "node scripts/new-entry.mjs",
     "generate-lesson": "node scripts/generate-lesson.mjs",
     "embed-content": "node scripts/embed-content.mjs",

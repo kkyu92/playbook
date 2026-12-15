@@ -1,0 +1,258 @@
+#!/usr/bin/env node
+/**
+ * 실화면 smoke — 떠 있는 서버를 headless Chrome 으로 열어 lint·타입·테스트가 못 보는 것만 확인한다.
+ *
+ *   1. 테마 전환: 지식 그래프 배경이 --bg 를 따라 바뀌는가
+ *   2. 검색창: Cmd+K 열기 → 입력 → 화살표 선택 → 추가 입력 시 선택 초기화 → 다시 열면 빈 검색어 → Enter 이동
+ *   3. 엔트리: Mermaid 가 두 테마에서 모두 그려지는가, 코드 복사 버튼·표 스크롤 래퍼가 붙었는가
+ *   4. 좁은 화면: 지정한 폭에서 페이지가 옆으로 넘치지 않는가
+ *
+ * 사용:  pnpm dev -p 3457  (다른 터미널)
+ *        node scripts/ui-smoke.mjs [--base http://localhost:3457] [--width 390] [--shots <dir>]
+ *
+ * 의존성 없음 — Node 22+ 내장 WebSocket 으로 Chrome DevTools Protocol 을 직접 쓴다.
+ * Chrome 은 CHROME_PATH → Playwright 캐시의 headless shell → 설치된 Google Chrome 순으로 찾는다.
+ * 실패 항목이 있으면 exit 1.
+ */
+import { spawn } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
+import { join } from "node:path";
+
+const args = process.argv.slice(2);
+const opt = (name, fallback) => {
+  const i = args.indexOf(`--${name}`);
+  return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
+};
+const BASE = opt("base", "http://localhost:3457").replace(/\/$/, "");
+const NARROW = Number(opt("width", "390")); // 기본 390 = 현행 아이폰 기본 폭. 다른 폭은 --width 로.
+const SHOTS = opt("shots", null);
+const MERMAID_ENTRY = opt("entry", "/wiki/prompt-engineering/llm-prompt-caching-cost-optimization-patterns");
+const NARROW_PAGES = ["/", "/wiki", MERMAID_ENTRY, "/dashboard"];
+
+function findChrome() {
+  if (process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH)) return process.env.CHROME_PATH;
+  const cache = join(homedir(), "Library/Caches/ms-playwright");
+  if (existsSync(cache)) {
+    for (const dir of readdirSync(cache).filter((d) => d.startsWith("chromium_headless_shell-")).sort().reverse()) {
+      for (const sub of readdirSync(join(cache, dir))) {
+        const bin = join(cache, dir, sub, "chrome-headless-shell");
+        if (existsSync(bin)) return bin;
+      }
+    }
+  }
+  const app = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+  return existsSync(app) ? app : null;
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const results = [];
+const check = (name, ok, detail = "") => {
+  results.push({ name, ok });
+  console.log(`${ok ? "✅" : "❌"} ${name}${detail ? ` — ${detail}` : ""}`);
+};
+
+const chromePath = findChrome();
+if (!chromePath) {
+  console.error("Chrome 을 찾지 못했습니다. CHROME_PATH 를 지정하세요.");
+  process.exit(2);
+}
+try {
+  await fetch(BASE, { signal: AbortSignal.timeout(10000) });
+} catch {
+  console.error(`${BASE} 에 연결할 수 없습니다. 먼저 서버를 띄우세요 (예: pnpm dev -p 3457).`);
+  process.exit(2);
+}
+
+const profile = mkdtempSync(join(tmpdir(), "ui-smoke-"));
+const chrome = spawn(
+  chromePath,
+  ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"],
+  { stdio: ["ignore", "ignore", "pipe"] },
+);
+let ws;
+let seq = 0;
+const pending = new Map();
+const pageErrors = [];
+
+const send = (method, params = {}) =>
+  new Promise((resolve, reject) => {
+    const n = ++seq;
+    pending.set(n, { resolve, reject });
+    ws.send(JSON.stringify({ id: n, method, params }));
+  });
+const ev = async (expression) => {
+  const r = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
+  if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
+  return r.result.value;
+};
+const evJson = async (expression) => JSON.parse(await ev(`JSON.stringify(${expression})`));
+const shot = async (name) => {
+  if (!SHOTS) return;
+  mkdirSync(SHOTS, { recursive: true });
+  const r = await send("Page.captureScreenshot", { format: "png" });
+  writeFileSync(join(SHOTS, name), Buffer.from(r.data, "base64"));
+};
+const key = async (k, code, vk, modifiers = 0) => {
+  await send("Input.dispatchKeyEvent", { type: "keyDown", key: k, code, windowsVirtualKeyCode: vk, modifiers });
+  await send("Input.dispatchKeyEvent", { type: "keyUp", key: k, code, windowsVirtualKeyCode: vk, modifiers });
+};
+/** 조건이 참이 될 때까지 기다린다. 끝내 안 되면 false. */
+const until = async (expression, tries = 60) => {
+  for (let i = 0; i < tries; i++) {
+    if (await ev(expression).catch(() => false)) return true;
+    await sleep(500);
+  }
+  return false;
+};
+const go = async (path, readyExpr) => {
+  await send("Page.navigate", { url: BASE + path });
+  const ok = await until(`document.readyState === 'complete' && (${readyExpr})`);
+  await sleep(1000);
+  return ok;
+};
+const setWidth = (width, mobile) =>
+  send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile });
+const toggleTheme = () => ev(`document.querySelector('button[aria-label="Toggle theme"]').click()`);
+
+const GRAPH = `(() => {
+  const c = document.querySelector('canvas');
+  const norm = (v) => { const d = document.createElement('i'); d.style.color = v; document.body.append(d); const o = getComputedStyle(d).color; d.remove(); return o; };
+  return { theme: document.documentElement.getAttribute('data-theme'),
+    canvasBg: c ? getComputedStyle(c).backgroundColor : null,
+    bg: norm(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()) };
+})()`;
+const DIALOG = `(() => {
+  const input = document.querySelector('input[placeholder="검색..."]');
+  if (!input) return { open: false };
+  const rows = [...input.closest('.relative').querySelectorAll('.max-h-80 button')];
+  return { open: true, query: input.value, focused: document.activeElement === input, n: rows.length,
+    selected: rows.findIndex((b) => b.className.split(' ').includes('bg-surface')) };
+})()`;
+const MERMAID = `({ rendered: document.querySelectorAll('.mermaid-rendered svg').length,
+  pending: document.querySelectorAll('.mermaid-block').length,
+  failed: [...document.querySelectorAll('p')].filter((p) => p.textContent === 'Mermaid 에러').length,
+  bg: getComputedStyle(document.querySelector('.mermaid-rendered') ?? document.body).backgroundColor })`;
+
+try {
+  // --remote-debugging-port=0 → Chrome 이 고른 포트를 stderr 에서 읽는다 (고정 포트 충돌 방지)
+  const wsUrl = await new Promise((resolve, reject) => {
+    let buf = "";
+    const timer = setTimeout(() => reject(new Error("Chrome 이 디버깅 포트를 열지 않았습니다")), 15000);
+    chrome.stderr.on("data", (d) => {
+      buf += d;
+      const m = buf.match(/DevTools listening on (ws:\/\/\S+)/);
+      if (m) {
+        clearTimeout(timer);
+        resolve(m[1]);
+      }
+    });
+  });
+  const port = new URL(wsUrl).port;
+  const page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page");
+  ws = new WebSocket(page.webSocketDebuggerUrl);
+  await new Promise((r) => (ws.onopen = r));
+  ws.onmessage = (m) => {
+    const d = JSON.parse(m.data);
+    if (d.id && pending.has(d.id)) {
+      const p = pending.get(d.id);
+      pending.delete(d.id);
+      if (d.error) p.reject(new Error(d.error.message));
+      else p.resolve(d.result);
+    } else if (d.method === "Runtime.exceptionThrown") {
+      const x = d.params.exceptionDetails;
+      pageErrors.push((x.exception?.description ?? x.text).slice(0, 200));
+    } else if (d.method === "Runtime.consoleAPICalled" && d.params.type === "error") {
+      pageErrors.push(d.params.args.map((a) => a.value ?? a.description ?? "").join(" ").slice(0, 200));
+    }
+  };
+  await send("Runtime.enable");
+  await send("Page.enable");
+
+  // 1. 테마 전환 — 지식 그래프
+  await setWidth(1280, false);
+  check("홈: 지식 그래프 캔버스가 뜬다", await go("/", "!!document.querySelector('canvas')"));
+  await sleep(1500);
+  const g1 = await evJson(GRAPH);
+  await toggleTheme();
+  await sleep(1200);
+  const g2 = await evJson(GRAPH);
+  await shot("graph-toggled.png");
+  await toggleTheme();
+  await sleep(1200);
+  const g3 = await evJson(GRAPH);
+  check("테마 전환: data-theme 이 바뀐다", g1.theme !== g2.theme && g1.theme === g3.theme, `${g1.theme} → ${g2.theme} → ${g3.theme}`);
+  check(
+    "테마 전환: 그래프 배경이 매번 --bg 와 같다",
+    [g1, g2, g3].every((g) => g.canvasBg === g.bg) && g1.canvasBg !== g2.canvasBg,
+    `${g1.canvasBg} → ${g2.canvasBg} → ${g3.canvasBg}`,
+  );
+
+  // 2. 검색창
+  await key("k", "KeyK", 75, 4);
+  await sleep(400);
+  const s1 = await evJson(DIALOG);
+  check("검색창: Cmd+K 로 열리고 입력칸에 포커스", s1.open && s1.focused && s1.query === "");
+  await send("Input.insertText", { text: "claude" });
+  await sleep(400);
+  await key("ArrowDown", "ArrowDown", 40);
+  await key("ArrowDown", "ArrowDown", 40);
+  await sleep(200);
+  const s2 = await evJson(DIALOG);
+  check("검색창: 화살표로 선택이 움직인다", s2.n > 2 && s2.selected === 2, `결과 ${s2.n}건, 선택 ${s2.selected}`);
+  await send("Input.insertText", { text: " code" });
+  await sleep(400);
+  const s3 = await evJson(DIALOG);
+  check("검색창: 더 입력하면 선택이 첫 줄로 돌아간다", s3.selected === 0 && s3.query === "claude code");
+  await key("Escape", "Escape", 27);
+  await sleep(300);
+  const closed = !(await evJson(DIALOG)).open;
+  await key("k", "KeyK", 75, 4);
+  await sleep(400);
+  const s4 = await evJson(DIALOG);
+  check("검색창: ESC 로 닫히고 다시 열면 빈 검색어", closed && s4.open && s4.query === "" && s4.selected === 0);
+  await send("Input.insertText", { text: "claude" });
+  await sleep(400);
+  await key("Enter", "Enter", 13);
+  check("검색창: Enter 로 엔트리로 이동", await until("location.pathname.startsWith('/wiki/')", 40), await ev("location.pathname"));
+
+  // 3. 엔트리 — Mermaid 두 테마, 코드 복사 버튼, 표 래퍼
+  check("엔트리: Mermaid 가 그려진다", await go(MERMAID_ENTRY, "!!document.querySelector('.mermaid-rendered svg')"));
+  const m1 = await evJson(MERMAID);
+  await toggleTheme();
+  await sleep(2500);
+  const m2 = await evJson(MERMAID);
+  await shot("entry-toggled.png");
+  check(
+    "엔트리: 테마를 바꿔도 Mermaid 가 에러 없이 다시 그려진다",
+    m1.rendered > 0 && m2.rendered === m1.rendered && m1.failed + m2.failed + m2.pending === 0 && m1.bg !== m2.bg,
+    `${m1.rendered}개, 배경 ${m1.bg} → ${m2.bg}`,
+  );
+  const mdx = await evJson(`({ pre: document.querySelectorAll('.prose-custom pre').length,
+    copy: [...document.querySelectorAll('.prose-custom .group > button')].length,
+    table: document.querySelectorAll('.prose-custom table').length,
+    wrapped: document.querySelectorAll('.prose-custom .table-scroll > table').length })`);
+  check("엔트리: 코드 블록마다 복사 버튼이 붙는다", mdx.pre > 0 && mdx.copy === mdx.pre, `코드 ${mdx.pre} / 버튼 ${mdx.copy}`);
+  check("엔트리: 표가 스크롤 래퍼 안에 있다", mdx.table === mdx.wrapped, `표 ${mdx.table} / 래퍼 ${mdx.wrapped}`);
+
+  // 4. 좁은 화면 — 문서 폭이 화면 폭을 넘지 않는가 (mobile 에뮬레이션은 넘치면 화면을 넓혀 버려 숨긴다 → 끈 채로 잰다)
+  await setWidth(NARROW, false);
+  for (const path of NARROW_PAGES) {
+    await go(path, "!!document.querySelector('main, canvas')");
+    const o = await evJson("({ vw: document.documentElement.clientWidth, sw: document.documentElement.scrollWidth })");
+    await shot(`narrow${path.replace(/\//g, "_")}.png`);
+    check(`좁은 화면 ${NARROW}px: ${path} 가 옆으로 넘치지 않는다`, o.sw <= o.vw, o.sw > o.vw ? `${o.sw - o.vw}px 넘침` : "");
+  }
+
+  check("페이지 콘솔 에러 없음", pageErrors.length === 0, pageErrors.slice(0, 3).join(" | "));
+} catch (e) {
+  check("smoke 실행", false, e.message);
+} finally {
+  chrome.kill();
+  await sleep(300);
+  rmSync(profile, { recursive: true, force: true });
+}
+
+const failed = results.filter((r) => !r.ok).length;
+console.log(`\n${results.length - failed}/${results.length} 통과`);
+process.exit(failed ? 1 : 0);
