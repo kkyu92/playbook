@@ -380,7 +380,7 @@ function main() {
   console.log(`${sym(stale.length)} Stale:               ${stale.length}건 (confidence<3, ${STALE_DAYS}일+)`);
   console.log(`${sym(inProgress.length)} Long In-Progress:    ${inProgress.length}건 (${STALE_DAYS}일+)`);
   console.log(`${sym(invalidStatus.length)} Invalid Status:      ${invalidStatus.length}건 (schema enum 밖, journal 제외)`);
-  console.log(`${sym(malformedBody.length)} Malformed Body:      ${malformedBody.length}건 (줄바꿈 소실 / 중첩 헤딩 / 열린 펜스, journal·archived 제외)`);
+  console.log(`${sym(malformedBody.length)} Malformed Body:      ${malformedBody.length}건 (줄바꿈 소실 / 중첩 헤딩 / 잘림(열린 펜스·빈 끝 소절·문장 중간), journal·archived 제외)`);
   console.log(`${sym(nearDups.length)} Near-Duplicate:      ${nearDups.length}쌍 (slug 의미 토큰 Jaccard ≥ ${NEAR_DUP_THRESHOLD}, 같은 카테고리)`);
   console.log(`${sym(semanticDups.length)} Semantic Dup:        ${semanticDups.length}쌍 (본문 TF-IDF 상호 최근접 ≥ ${SEMANTIC_MIN_SCORE}, 카테고리 무관 — 오탐 포함 검토 대기열, 주제 묶음 ${semanticTopics.length}개에 ${semanticTopics.flat().length}쌍 · 남은 일: 미판정 ${semanticBacklog.pairs}쌍 / 엔트리 ${semanticBacklog.entries}개 — 판정마다 줄어드는 숫자는 이쪽)`);
   console.log(`${sym(unused.length)} JIT Unused:          ${unused.length}건 (hit=0, ${UNUSED_WARN_DAYS}일+) — search-hits.json 기반`);

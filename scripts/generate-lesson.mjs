@@ -397,7 +397,7 @@ ${slugList || "(없음)"}
         // includes("## ") 는 개행 전부 사라진 본문도 통과 → 별도 탐지 (cycle 1632: 6개월간 12건 누적)
         const collapsed = detectCollapsedBody(payload.body);
         if (collapsed) issues.push(collapsed);
-        // 열린 채 끝난 코드 펜스 = 중도 잘림 (MDX 컴파일은 통과함 — cycle 1669: 활성 77건 누적)
+        // 중도 잘림 — 열린 펜스 (cycle 1669: 활성 77건) + 헤딩/문장 중간으로 끝남 (cycle 1727: 활성 4건). MDX 컴파일은 통과함
         const truncated = detectTruncatedBody(payload.body);
         if (truncated) issues.push(truncated);
         if (!payload.body.includes("```")) issues.push("코드 블록 누락");

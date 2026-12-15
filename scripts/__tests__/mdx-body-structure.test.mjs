@@ -70,3 +70,38 @@ describe("detectTruncatedBody (cycle 1669)", () => {
     expect(detectTruncatedBody("## 체크리스트\n\n- [ ] a\n```")).toMatch(/4행/);
   });
 });
+
+describe("detectTruncatedBody — 펜스 밖 끊김 (cycle 1727, 실측 활성 4건)", () => {
+  it("마지막 줄이 헤딩이면 빈 소절로 끝난 것", () => {
+    expect(detectTruncatedBody("## 원리\n\n설명입니다.\n\n## 설계 원칙\n")).toMatch(/헤딩으로 끝남/);
+  });
+
+  it("쉼표·여는 괄호·등호로 끝나는 마지막 줄 탐지", () => {
+    expect(detectTruncatedBody("## a\n\n이해도를 높여준다. 예를 들어,")).toMatch(/문장 중간/);
+    expect(detectTruncatedBody("## a\n\n실제 환경에서는 `storage_type=")).toMatch(/문장 중간/);
+    expect(detectTruncatedBody("## a\n\n모든 데이터는 데이터베이스(")).toMatch(/문장 중간/);
+  });
+
+  it("연결어미·조사로 끝나는 마지막 줄 탐지 (실측: `사용자가 이미지를 업로드하고`)", () => {
+    expect(detectTruncatedBody("## a\n\n* **멀티모달**: 사용자가 이미지를 업로드하고")).toMatch(/문장 중간/);
+    expect(detectTruncatedBody("## a\n\n이를 기반으로 UI를")).toMatch(/문장 중간/);
+  });
+
+  it("마침표 없는 목록·링크·표·URL·닫는 펜스로 끝나는 완결 본문은 null", () => {
+    const ok = [
+      "## a\n\n4. **압축 없는 장기 운영**: 메모리 효율 최저, 비용 최고",
+      "## a\n\n- [x](/wiki/a/b): git log로 복구",
+      "## a\n\n- [[a/b]] — 재분배 실행 런북",
+      "## a\n\n| 항목 | 값 |\n|---|---|\n| a | b |",
+      "## a\n\n- https://example.com/docs/",
+      "## a\n\n- [ ] 실험 환경을 구축 완료",
+      "## a\n\n- 측정한 결과",
+      "## a\n\n```js\nconst a = [\n```\n",
+    ];
+    for (const body of ok) expect(detectTruncatedBody(body), body).toBeNull();
+  });
+
+  it("코드 블록 안의 `#` 주석 줄은 헤딩으로 보지 않음", () => {
+    expect(detectTruncatedBody("## a\n\n```bash\n# 마지막 주석\n```")).toBeNull();
+  });
+});

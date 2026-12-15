@@ -83,7 +83,7 @@ export function detectCollapsedBody(body) {
 }
 
 /**
- * 본문 중도 잘림 탐지 — 코드 펜스가 열린 채 본문이 끝나는 실패 모드.
+ * 본문 중도 잘림 탐지 — (1) 코드 펜스가 열린 채 끝남 (2) 헤딩으로 끝남 (3) 마지막 줄이 문장 중간에서 끝남.
  * CommonMark 는 닫히지 않은 펜스를 "문서 끝까지 코드" 로 허용 → MDX 컴파일·`includes("```")` 검사 모두 통과.
  * 실측 (cycle 1669): 활성 77건이 줄 중간 (`A[`, `f"`) 에서 잘린 채 누적 — auto-ingest PR 브랜치 원본부터 잘림 = 생성 단계 결함.
  * 펜스 규칙: 같은 문자(` 또는 ~) + 여는 길이 이상 + info string 없음 일 때만 닫힘 (````md 안 ``` 중첩 오탐 차단).
@@ -109,8 +109,25 @@ export function detectTruncatedBody(body) {
   if (open) {
     return `본문 잘림 — ${open.line}행 코드 펜스가 닫히지 않은 채 끝남 (응답이 중간에 끊김: 본문을 끝까지 완성하고 모든 펜스를 닫을 것)`;
   }
+  // 펜스 밖에서 끊긴 경우 — 펜스가 모두 닫혔으므로 마지막 비어 있지 않은 줄은 펜스 줄이거나 본문 줄.
+  let lastIdx = lines.length - 1;
+  while (lastIdx >= 0 && !lines[lastIdx].trim()) lastIdx--;
+  if (lastIdx < 0) return null;
+  const last = lines[lastIdx].trim();
+  if (/^(`{3,}|~{3,})/.test(last)) return null; // 닫는 펜스로 끝남 = 완결
+  if (/^#{1,6}\s/.test(last)) {
+    return `본문 잘림 — ${lastIdx + 1}행 헤딩으로 끝남 (마지막 소절이 비어 있음: 소절 본문을 채우거나 헤딩을 지울 것)`;
+  }
+  if (DANGLING_END.test(last)) {
+    return `본문 잘림 — ${lastIdx + 1}행이 문장 중간에서 끝남 (응답이 중간에 끊김: 마지막 문장을 완성할 것)`;
+  }
   return null;
 }
+
+// 마지막 줄이 이걸로 끝나면 문장이 이어지다 끊긴 것. 마침표 없는 목록 항목은 정상이라 "종결 부호 없음" 은 쓰지 않음.
+// 실측 (cycle 1727, 활성 1,150건): 이 패턴 4건 전부 실제 끊김, 오탐 0. `의/와/과/이/가` 는 정의·결과·효과 같은
+// 명사 끝과 겹쳐 제외, `/` 는 URL 끝과 겹쳐 제외.
+const DANGLING_END = /([,，(\[{=]|하고|이며|하며|그리고|또는|및|을|를|은|는|에서|으로|에게)$/;
 
 /**
  * 중첩 헤딩 마커 정규화 — LLM 이 prompt 의 `"## 트레이드오프"` 리터럴을 다른 헤딩/볼드로 감싸는 패턴.
