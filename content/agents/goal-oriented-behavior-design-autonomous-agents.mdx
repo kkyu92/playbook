@@ -11,9 +11,9 @@ tags:
   - PredictableAI
   - agents
 confidence: 1
-connections: [agents/autonomous-agent-behavioral-planning-reasoning-system-design, agents/autonomous-ai-agent-task-planning-execution-patterns, agents/llm-agent-goal-achievement-planning-patterns, prompt-engineering/goal-oriented-prompting-llm-harness-strategy, agents/autonomous-agent-complex-decision-logic-patterns, agents/llm-autonomous-agents-goal-attainment-task-decomposition, agents/goal-oriented-behavior-control-complex-autonomous-agents]
+connections: [agents/autonomous-agent-behavioral-planning-reasoning-system-design, agents/autonomous-ai-agent-task-planning-execution-patterns, agents/llm-agent-goal-achievement-planning-patterns, prompt-engineering/goal-oriented-prompting-llm-harness-strategy, agents/autonomous-agent-complex-decision-logic-patterns, agents/llm-autonomous-agents-goal-attainment-task-decomposition, agents/llm-agent-persistent-goal-management-long-term-tasks, agents/ai-agent-control-validation-mechanisms]
 status: draft
-description: 점점 복잡해지는 에이전트 시스템에서 예측 가능하고 효율적인 행동 설계를 위한 목표 지향적 디자인 방법론과 핵심 전략을 제시합니다.
+description: 점점 복잡해지는 에이전트 시스템에서 예측 가능하고 효율적인 행동 설계를 위한 목표 지향적 디자인 방법론과 핵심 전략을 제시합니다. (cycle 1726 에서 행동 제어 엔트리 통합)
 type: entry
 source: gap-pull
 ---
@@ -25,6 +25,12 @@ source: gap-pull
 
 ### 1. 목표 정의 (Goal Definition)
 에이전트가 달성해야 할 구체적이고 측정 가능한 상태 또는 결과입니다. 목표는 계층적으로 정의될 수 있으며, 상위 목표가 하위 목표들로 분해될 수 있습니다.
+
+목표를 담는 형식은 시스템 성격에 따라 고릅니다.
+
+*   **기호 기반**: PDDL(Planning Domain Definition Language)처럼 환경 상태와 행동을 명시적으로 정의하는 언어. 계획기가 그대로 입력으로 씁니다.
+*   **구조 기반**: 계층적 목표 네트워크(Hierarchical Goal Network)나 유한 상태 기계(FSM).
+*   **자연어 기반**: LLM 에이전트는 프롬프트 안에 고수준 목표와 제약 조건을 적어 목표를 표현합니다.
 
 ### 2. 인지 및 상태 표현 (Perception & State Representation)
 에이전트가 주변 환경을 어떻게 인지하고 내부적으로 모델링하는지에 대한 부분입니다. 이를 통해 에이전트는 현재 상황(Beliefs)을 형성하고, 목표 달성에 필요한 정보를 추출합니다.
@@ -51,6 +57,9 @@ Behavior Trees는 에이전트의 행동 로직을 그래픽적으로 표현하�
 
 ### LLM 기반 동적 계획 및 반성
 최근 LLM은 자율 에이전트의 목표 지향적 행동 설계에 혁신적인 변화를 가져오고 있습니다. LLM은 자연어 프롬프트를 통해 고수준의 목표를 동적으로 이해하고, 상황에 맞는 계획을 생성하며, 실행 과정에서 발생하는 오류를 분석하고 자체 수정(Self-correction)하는 능력을 보입니다. 이는 기존의 기호 기반(Symbolic) 계획 시스템의 한계를 보완하고, 에이전트의 적응성과 범용성을 크게 향상시킵니다.
+
+### 학습 기반 계획: 심층 강화 학습 (DRL)
+위 방법론이 계획을 명시적으로 만드는 쪽이라면, 심층 강화 학습(Deep Reinforcement Learning)은 시행착오로 행동 정책 자체를 학습합니다. 규칙을 명시하기 어렵고 불확실성이 큰 환경에 맞지만, 학습이 길고 샘플 효율과 탐색-활용(Exploration-Exploitation) 균형이 문제가 됩니다. 전통적인 탐색 알고리즘(A*, RRT)은 상태 공간이 작고 잘 정의된 문제에서 여전히 쓰입니다.
 
 ## 에이전트 제어 흐름 (Agent Control Flow)
 
@@ -172,6 +181,14 @@ my_agent.run()
 *   **언제 좋고 (결정론적)**: 성능과 안정성이 critical하고, 가능한 상태 공간이 제한적인 환경(예: 산업 자동화 로봇)에서 예측 가능한 행동을 보장해야 할 때 유용합니다.
 *   **언제 좋고 (LLM 기반)**: 새로운 문제나 비정형적인 상황에 대한 유연한 대응이 필요하고, 빠르게 변화하는 요구사항에 맞춰 계획을 동적으로 수정해야 할 때(예: 사용자 요청에 따른 동적 워크플로우 생성 에이전트) 강점을 보입니다.
 
+### 5. 중앙 집중식 제어 vs. 분산형 제어
+*   **언제 좋고 (중앙 집중식)**: 에이전트가 하나이거나 소수일 때. 계획의 일관성과 전체 최적화를 확보하기 쉽습니다.
+*   **언제 좋고 (분산형)**: 많은 에이전트가 협력하는 시스템. 중앙 계획기가 병목이 되는 것을 피할 수 있지만, 각 에이전트의 자율성과 상호작용 프로토콜 설계가 복잡해집니다.
+
+### 6. 강화 학습 기반 행동 vs. 규칙 기반 행동
+*   **언제 좋고 (강화 학습)**: 명시적 규칙을 쓰기 어렵고 장기적인 성능 향상이 중요한 환경.
+*   **언제 좋고 (규칙 기반)**: 안정적이고 제약이 뚜렷한 환경, 초기 개발과 디버깅 단계. 예측 가능하고 개발이 빠르지만 환경 변화에 약합니다.
+
 ## 실전 체크리스트
 
 *   [ ] 핵심 비즈니스 목표가 구체적이고 측정 가능한 에이전트 목표로 명확하게 변환되었으며, 목표 간의 우선순위가 정의되었는지 확인합니다.
@@ -181,3 +198,6 @@ my_agent.run()
 *   [ ] 에이전트의 행동이 예상치 못한 부작용(Side Effects)을 발생시키지 않는지, 그리고 이러한 부작용이 전체 시스템의 안정성이나 다른 목표 달성을 저해하지 않는지 평가합니다.
 *   [ ] 에이전트의 목표 달성 과정을 설명할 수 있는 로깅 및 모니터링 시스템이 구축되어 있어, 행동 이해 및 디버깅이 용이하고 감사(Audit)가 가능한지 확인합니다.
 *   [ ] LLM 기반의 계획 또는 반성 컴포넌트를 사용하는 경우, 프롬프트 엔지니어링이 목표와 의도에 정확히 부합하도록 최적화되었으며, 불필요한 토큰 사용으로 인한 비용 비효율이 발생하지 않는지 주기적으로 감사합니다.
+*   [ ] 행동 실행이 실시간으로 모니터링되고, 실패 시 재시도·대체 경로·에러 처리로 복구되는지 확인합니다.
+*   [ ] 에이전트의 행동이 안전 제약 조건(Safety Constraints)과 비즈니스 규칙을 항상 지키도록 막는 제어 장치가 있는지 확인합니다.
+*   [ ] 과거 실패를 분석해 지식 베이스나 행동 정책에 반영하는 학습 루프가 실제로 돌아가는지 확인합니다.

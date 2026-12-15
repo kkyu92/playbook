@@ -372,6 +372,12 @@
       "b": "data-engineering/vector-db-embedding-data-optimization-patterns",
       "reason": "앞쪽은 임베딩 업데이트 파이프라인 한 주제의 상세(소스·추출·생성·DB 업데이트·오케스트레이션·모니터링, 구현 예시), 뒤쪽은 임베딩 데이터 관리 전반의 개요로 업데이트는 한 소절이며 앞쪽을 상세 문서로 가리킴. 개요-상세 관계. 목차 기준 판정",
       "cycle": 1723
+    },
+    {
+      "a": "agents/goal-oriented-behavior-design-autonomous-agents",
+      "b": "agents/multi-stage-agent-decision-logic-design",
+      "reason": "앞쪽은 목표를 어떻게 정의·표현하고 계획하느냐(BDI·HTN·행동 트리·강화 학습, 목표 표현 형식), 뒤쪽은 여러 단계에 걸친 의사결정 로직의 구현(컨텍스트·메모리 관리, 도구 오케스트레이션, 상태 머신). 행동 트리·목표 기반 계획 소절만 겹침. 목차 기준 판정",
+      "cycle": 1726
     }
   ]
 }

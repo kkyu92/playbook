@@ -11,9 +11,9 @@ tags:
   - Personalization
   - frontend-ai
 confidence: 1
-connections: [frontend-ai/ai-powered-ux-frontend-design-patterns, frontend-ai/llm-dynamic-ui-ux-frontend-implementation-patterns, frontend-ai/ai-powered-personalized-ux-implementation, frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns, frontend-ai/ai-personalized-ux-frontend-design-patterns, frontend-ai/real-time-ai-interactive-frontend-components, harness-engineering/llm-app-deployment-scaling-design-patterns]
+connections: [frontend-ai/ai-powered-ux-frontend-design-patterns, frontend-ai/ai-powered-personalized-ux-implementation, frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns, frontend-ai/ai-personalized-ux-frontend-design-patterns, frontend-ai/real-time-ai-interactive-frontend-components, harness-engineering/llm-app-deployment-scaling-design-patterns]
 status: draft
-description: AI 기반 Generative UI를 활용하여 동적이고 개인화된 프런트엔드 경험을 구현하는 구체적인 방법론과 최신 트렌드를 제시합니다.
+description: AI 기반 Generative UI를 활용하여 동적이고 개인화된 프런트엔드 경험을 구현하는 구체적인 방법론과 최신 트렌드를 제시합니다. (cycle 1726 에서 LLM 동적 UI 구현 패턴 엔트리 통합)
 type: entry
 source: gap-pull
 ---
@@ -57,6 +57,25 @@ graph TD
         B --> C
     end
 ```
+
+## LLM 출력 형태별 구현 패턴
+
+위 워크플로우의 3단계에서 LLM 이 무엇을 내놓게 하느냐에 따라 프런트엔드 쪽 구현이 갈립니다.
+
+### 1. 함수 호출 (Function Calling) 기반 컴포넌트 오케스트레이션
+LLM 이 UI 코드를 직접 쓰지 않고 "어떤 컴포넌트를 어떤 인자로 렌더링하라"는 함수 호출을 돌려줍니다. 프런트엔드는 요청에 `tools`(함수 스키마)를 함께 보내고, 응답의 함수 이름과 인자를 파싱해 미리 만들어 둔 컴포넌트 라이브러리에서 골라 렌더링하거나 클라이언트 로직을 실행합니다. 렌더링할 수 있는 범위가 스키마로 묶이므로 환각 위험이 줄고 프런트엔드가 제어권을 유지합니다.
+
+### 2. 스트리밍 HTML / 마크다운 렌더링
+LLM 이 HTML 스니펫이나 마크다운을 생성해 스트리밍으로 보내고, 프런트엔드는 받은 만큼 점진적으로 파싱해 DOM 에 반영합니다. 가장 유연하지만 출력이 그대로 화면에 들어가므로 새니타이즈(XSS 방어)와 스타일 일관성 관리가 필요합니다. React Server Components 는 이런 스트리밍 방식과 잘 맞습니다.
+
+### 3. 구조화된 UI 스키마 생성 및 해석
+LLM 이 `type`, `props`, `children` 으로 이루어진 JSON 스키마를 내놓고, 프런트엔드의 범용 렌더러가 매핑 규칙에 따라 실제 컴포넌트를 조립합니다. 아래 코드 예제가 이 패턴입니다. 임의의 HTML 을 받는 위험 없이 레이아웃까지 동적으로 바꿀 수 있습니다.
+
+| 패턴 | 유연성 | 프런트엔드 제어 | 주된 위험 |
+|---|---|---|---|
+| 함수 호출 | 낮음 (정의된 컴포넌트만) | 높음 | 스키마에 없는 요구는 표현 못 함 |
+| 스트리밍 HTML/마크다운 | 높음 | 낮음 | XSS, 스타일 불일치 |
+| UI 스키마 | 중간 | 중간 | 스키마 위반 출력 → 런타임 검증 필요 |
 
 ## 코드 예제: AI 스펙 기반 동적 컴포넌트 렌더링 (React)
 
