@@ -23,5 +23,8 @@ jobs:
       - name: Run pnpm audit
         if: ${{ !startsWith(github.head_ref, 'auto-ingest/') }}
         run: pnpm audit --audit-level high || true
+      # next build 보다 먼저, 빌드 산출물(.next/types) 없이 도는 검사 — 테스트 파일 타입 오류까지 잡는다
+      - run: pnpm typecheck
+      - run: pnpm lint
       - run: pnpm test
       - run: pnpm build

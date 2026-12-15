@@ -119,4 +119,18 @@ describe("workflow PR 전용 트리거 (Push 정책 사각지대)", () => {
     expect(isPrOnly({ on: { pull_request: {}, push: { branches: ["main"] } } })).toBe(false);
     expect(isPrOnly({ on: { workflow_dispatch: {} } })).toBe(false);
   });
+
+  // tsc 가 CI 에 없던 동안 테스트 파일 타입 오류가 방치됐다 (cycle 1713).
+  // 빌드보다 먼저 돌아야 몇 분짜리 build 전에 실패한다.
+  it("ci.yml 이 build 전에 typecheck · lint · test 를 돈다", () => {
+    const doc = yaml.load(fs.readFileSync(path.join(WORKFLOWS_DIR, "ci.yml"), "utf-8"));
+    const runs = Object.values(doc.jobs).flatMap((j) => (j.steps || []).map((s) => s.run).filter(Boolean));
+    const at = (cmd) => runs.findIndex((r) => r.trim() === cmd);
+    const build = at("pnpm build");
+    expect(build).toBeGreaterThan(-1);
+    for (const cmd of ["pnpm typecheck", "pnpm lint", "pnpm test"]) {
+      expect(at(cmd), cmd).toBeGreaterThan(-1);
+      expect(at(cmd), cmd).toBeLessThan(build);
+    }
+  });
 });
