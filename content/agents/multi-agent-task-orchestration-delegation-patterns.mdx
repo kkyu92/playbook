@@ -11,7 +11,7 @@ tags:
   - AutonomousAgents
   - agents
 confidence: 1
-connections: [agents/llm-multi-agent-system-design-orchestration-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, agents/multi-agent-task-decomposition-coordination-patterns, agents/agent-collaboration-pattern-design, agents/optimizing-multi-agent-interaction-collaboration, agents/autonomous-ai-agent-task-planning-execution-patterns, agents/multi-agent-system-efficient-communication-collaboration, agents/multi-agent-task-orchestration-workflow-patterns, agents/multi-agent-collaboration-system-design-patterns]
+connections: [agents/llm-multi-agent-system-design-orchestration-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, agents/multi-agent-task-decomposition-coordination-patterns, agents/autonomous-ai-agent-task-planning-execution-patterns, agents/multi-agent-system-efficient-communication-collaboration, agents/multi-agent-task-orchestration-workflow-patterns]
 status: draft
 description: 복잡한 자율 에이전트 시스템의 효율성과 안정성을 극대화하기 위한 태스크 위임 및 조정 핵심 패턴을 탐구합니다.
 type: entry
@@ -216,6 +216,23 @@ graph TD
 - **파이프라인 협업 (Pipeline Collaboration)**: 에이전트를 순차로 연결해 앞 에이전트의 출력을 다음 에이전트의 입력으로 쓴다. 데이터 처리 워크플로나 단계별 문제 해결처럼 흐름이 고정된 작업에 맞고, 구조가 단순해 동작을 예측하기 쉽다.
 - **충돌 해결 (Conflict Resolution)**: 목표, 리소스 접근, 행동이 에이전트 사이에서 어긋날 때 이를 감지하고 푸는 규칙을 미리 정한다. 우선순위 기반, 협상 기반, 중재자(Mediator) 에이전트 방식 중에서 고른다.
 - **통신 수단**: 메시지 큐, Pub/Sub, 공유 메모리 중 무엇으로 정보를 주고받을지 정한다. 통신 규칙이 명확할수록 오해와 지연이 줄어든다.
+
+### 중개 구조와 실패 경로 설계
+
+위 패턴에 더해 자주 쓰이는 중개 구조 세 가지.
+
+- **브로커 (Broker)**: 요청 에이전트와 제공 에이전트 사이에 중개자를 둔다. 요청자는 누가 처리할지 몰라도 되고, 브로커가 그 태스크를 처리할 수 있는 에이전트를 찾아 연결한다. 에이전트끼리 직접 의존하지 않아 교체가 쉽지만 브로커가 병목이자 단일 장애점이 된다.
+- **컨덕터 (Conductor)**: 감독자가 태스크를 나눠 주는 데서 그치지 않고 단계 사이의 의존성과 순서까지 워크플로로 정의해 관리한다. 단계마다 필요한 에이전트를 실행 중에 고른다. 워크플로 정의가 특정 도메인에 묶이기 쉽다.
+- **리더-팔로워 (Leader-Follower)**: 리더 하나가 결정과 조정을 맡고 팔로워가 수행한다. 리더가 죽으면 팔로워 중 하나가 역할을 이어받도록 선출 절차를 두어야 중앙 집중식의 단일 장애점 문제가 풀린다. 선출 절차 자체가 구현 부담이다.
+
+구조를 정한 뒤에는 실패 경로를 설계한다.
+
+- **통신 실패**: 메시지 전달 실패·지연·유실에 대한 재시도, 타임아웃, 오류 처리 규칙을 프로토콜에 넣는다. 메시지 유형(inform, request, propose)과 의미를 정해 둔 FIPA ACL 같은 표준을 쓰면 해석 차이가 줄어든다.
+- **공유 상태 일관성**: 블랙보드·DB 같은 공유 자원에는 동시성 제어 방식(락, 트랜잭션, 버전 관리)을 명시한다. 모든 에이전트가 항상 최신 상태를 보게 하려면 통신량과 지연이 늘어난다 — 데이터 무결성이 우선인 작업에만 강한 일관성을 쓰고 나머지는 최종 일관성(eventual consistency)으로 둔다.
+- **실패 격리와 복구**: 헬스 체크 → 재시작 → 태스크 재할당 순서를 정해 한 에이전트의 실패가 전체로 번지지 않게 한다.
+- **명시적 통신과 암묵적 통신**: 메시지로 의도를 직접 전하면 디버깅이 쉽지만 통신량이 늘어난다. 공유 환경의 변화를 보고 반응하게 하면 통신량은 적지만 의도를 추적하기 어렵고 예상하지 못한 부작용이 생긴다.
+- **컨텍스트 비용**: 에이전트끼리 긴 컨텍스트를 넘기면 협업은 깊어지지만 비용이 급증한다. 필요한 정보만 압축해 넘긴다.
+- **측정**: 에이전트 간 메시지 수, 태스크 완료율, 충돌 빈도와 해결 시간을 수집해 조정 방식이 실제로 작동하는지 본다.
 
 ## 트렌드와 고려사항
 2026년 멀티 에이전트 시스템은 단순히 태스크를 분배하고 조정하는 것을 넘어, 동적인 환경 변화에 지능적으로 대응하며 자율성을 극대화하는 방향으로 발전하고 있습니다. 특히 LLM (Large Language Models) 기반 에이전트의 등장은 위임 및 조정 패턴에 새로운 가능성을 제시합니다.

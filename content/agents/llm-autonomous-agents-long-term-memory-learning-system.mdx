@@ -11,7 +11,7 @@ tags:
   - SelfCorrection
   - agents
 confidence: 1
-connections: [agents/autonomous-agent-long-term-memory-reflection-design, agents/llm-agent-planning-reflection-autonomous-problem-solving, agents/mass-pattern-agent-recursive-self-improvement-workflow-desig]
+connections: [agents/llm-agent-planning-reflection-autonomous-problem-solving, agents/mass-pattern-agent-recursive-self-improvement-workflow-desig]
 status: draft
 description: LLM 기반 자율 에이전트의 성능 향상을 위한 장기 기억 아키텍처 및 지속적인 학습 메커니즘 설계 전략을 다룹니다.
 type: entry
@@ -106,6 +106,19 @@ class AgentMemorySystem:
 ### 4. 지속적인 Fine-tuning (Continual Fine-tuning)
 
 일부 고급 시나리오에서는 에이전트가 특정 도메인이나 태스크에 특화된 새로운 데이터로 LLM 자체를 지속적으로 Fine-tuning하여 절차 기억을 강화할 수 있습니다. 그러나 이 방법은 비용이 많이 들고, '파국적 망각 (Catastrophic Forgetting)'의 위험이 있어 신중한 접근이 필요합니다.
+
+### 5. 성찰 트리거와 절차, 계층적 메모리
+
+성찰은 LLM 호출 비용이 들기 때문에 아무 때나 돌리지 않고 트리거를 정한다.
+
+- **실패 시**: 목표 달성 실패나 오류가 났을 때.
+- **새 정보 발견 시**: 기존 지식과 모순되거나 중요한 새 패턴이 감지됐을 때.
+- **주기적 검토**: 일정 시간 또는 일정 작업 수마다 과거 경험을 일괄 검토.
+- **사용자 요청**: 운영자가 명시적으로 요청했을 때.
+
+절차는 네 단계다: (1) 트리거와 관련된 과거 기억을 검색한다, (2) LLM 이 그 기억과 현재 상황으로 자기 성찰 질문을 만든다 ("무엇이 잘못됐나", "다른 접근은 무엇이었나"), (3) 질문에 답해 통찰이나 개선 방안을 뽑는다, (4) 그 통찰을 장기 기억에 저장한다.
+
+**계층적 메모리 (Hierarchical Memory)**: 원시 기록과 별도로 요약·핵심 개념을 위 계층에 저장한다. 검색은 요약 계층에서 먼저 하고 필요할 때만 원시 기록으로 내려가 검색 비용을 줄인다. 성찰로 얻은 통찰이 이 요약 계층에 들어간다.
 
 ## 통합 아키텍처
 

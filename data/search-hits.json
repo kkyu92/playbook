@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1305,
+  "totalInvocations": 1306,
   "skipped": 33,
-  "searched": 1272,
-  "hit": 661,
+  "searched": 1273,
+  "hit": 662,
   "noMatch": 611,
-  "lastUpdated": "2026-12-14T23:54:32.641Z",
+  "lastUpdated": "2026-12-15T00:03:42.892Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -425,7 +425,10 @@
     "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 3,
     "agents/multi-agent-task-orchestration-delegation-patterns": 1,
     "harness-engineering/distributed-harness-patterns-for-llm-applications": 1,
-    "data-engineering/vector-db-embedding-data-optimization-patterns": 1
+    "data-engineering/vector-db-embedding-data-optimization-patterns": 1,
+    "reports/week-2026-43": 1,
+    "reports/week-2026-32": 1,
+    "reports/week-2026-44": 1
   },
   "noMatchQueries": [
     {
@@ -540,6 +543,6 @@
     "journal weekly report isolated nodes no connections exempt": 1,
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1
   },
-  "keywordSearched": 84,
-  "totalQueries": 1349
+  "keywordSearched": 85,
+  "totalQueries": 1350
 }
