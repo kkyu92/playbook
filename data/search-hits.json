@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1307,
+  "totalInvocations": 1308,
   "skipped": 33,
-  "searched": 1274,
-  "hit": 663,
+  "searched": 1275,
+  "hit": 664,
   "noMatch": 611,
-  "lastUpdated": "2026-12-15T00:12:30.701Z",
+  "lastUpdated": "2026-12-15T00:18:31.864Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -15,7 +15,7 @@
     "evaluation/llm-output-validation-quality-metrics-design": 5,
     "infrastructure/vercel-breach-third-party-ai-oauth-supply-chain-security": 4,
     "project-ops/question-own-defaults": 6,
-    "agents/gstack-framework-ai-agent-collaboration-architecture": 1,
+    "agents/gstack-framework-ai-agent-collaboration-architecture": 2,
     "evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth": 1,
     "project-ops/generative-ai-mlops-pipeline-design-patterns": 1,
     "agents/gpt-5-5-agent-model-evaluation-integration-strategies": 1,
@@ -429,7 +429,9 @@
     "reports/week-2026-43": 1,
     "reports/week-2026-32": 1,
     "reports/week-2026-44": 1,
-    "infrastructure/critical-database-backup-recovery-validation-system": 1
+    "infrastructure/critical-database-backup-recovery-validation-system": 1,
+    "agents/multi-agent-system-efficient-communication-collaboration": 1,
+    "harness-engineering/glm52-zcode-multi-agent-harness-playbook-enhancement": 1
   },
   "noMatchQueries": [
     {
@@ -544,6 +546,6 @@
     "journal weekly report isolated nodes no connections exempt": 1,
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1
   },
-  "keywordSearched": 86,
-  "totalQueries": 1351
+  "keywordSearched": 87,
+  "totalQueries": 1352
 }

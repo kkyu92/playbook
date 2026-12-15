@@ -11,7 +11,7 @@ tags:
   - AutonomousAgents
   - agents
 confidence: 1
-connections: [agents/llm-multi-agent-system-design-orchestration-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, agents/multi-agent-task-decomposition-coordination-patterns, agents/autonomous-ai-agent-task-planning-execution-patterns, agents/multi-agent-system-efficient-communication-collaboration, agents/multi-agent-task-orchestration-workflow-patterns]
+connections: [agents/llm-multi-agent-system-design-orchestration-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, agents/multi-agent-task-decomposition-role-assignment, agents/autonomous-ai-agent-task-planning-execution-patterns, agents/multi-agent-system-efficient-communication-collaboration, agents/claude-fable-multi-agent-collaboration-patterns]
 status: draft
 description: 복잡한 자율 에이전트 시스템의 효율성과 안정성을 극대화하기 위한 태스크 위임 및 조정 핵심 패턴을 탐구합니다.
 type: entry
@@ -234,6 +234,20 @@ graph TD
 - **컨텍스트 비용**: 에이전트끼리 긴 컨텍스트를 넘기면 협업은 깊어지지만 비용이 급증한다. 필요한 정보만 압축해 넘긴다.
 - **측정**: 에이전트 간 메시지 수, 태스크 완료율, 충돌 빈도와 해결 시간을 수집해 조정 방식이 실제로 작동하는지 본다.
 
+### 분배 방식 보강 — 부하 분산·전문 풀·안무
+
+- **부하 분산 (Load Balancing)**: 같은 역량의 에이전트가 여럿이면 라운드 로빈, 최소 연결, 가중치 기반으로 태스크를 고르게 나눈다. 실시간 부하를 보고 가장 여유 있는 에이전트에 넘기면 처리량이 오르지만 모니터링과 제어가 복잡해진다. 부하가 안정적이면 고정 할당으로 충분하다.
+- **전문 풀과 일반 풀**: 전문 에이전트는 특화된 태스크를 잘 처리하지만 태스크 종류가 적으면 놀게 된다. 일반 풀은 유연하지만 태스크별 최적 성능을 보장하지 못한다.
+- **분류와 우선순위**: 들어오는 태스크를 중요도, 복잡성, 요구 역량으로 분류하고 우선순위를 매긴다. 처리 중인 에이전트는 사용 중 상태로 표시해 같은 태스크가 두 번 할당되지 않게 한다.
+- **안무 (Choreography)**: 중앙 오케스트레이터 없이 각 에이전트가 다른 에이전트의 완료 이벤트를 구독해 자기 작업을 시작한다. 확장하기 쉽지만 전체 흐름이 한곳에 보이지 않아 디버깅이 어렵다.
+- **계층형 오케스트레이션**: 최상위 오케스트레이터는 큰 단계만 관리하고, 각 단계는 하위 오케스트레이터나 전문 에이전트 그룹이 자체 방식으로 나눠 처리한다.
+- **스웜 (Swarm Intelligence)**: 에이전트가 단순한 지역 규칙만 따르고 그 상호작용에서 전체 행동이 나온다. 최적화·탐색 같은 일부 문제에 맞는다.
+- **합의 메커니즘**: 분산된 에이전트가 특정 결정이나 상태에 동의해야 할 때 Paxos, Raft 같은 분산 합의 절차를 쓴다.
+- **공유 지식 기반**: Vector DB, Graph DB 같은 공통 저장소에 정보를 쓰고 읽어 에이전트 사이의 컨텍스트를 일관되게 유지한다.
+- **관측값을 분배 결정에 쓰기**: 에이전트별 처리 시간, 진행 상황, 자원 사용량을 수집해 분배 결정의 입력으로 쓰면 병목과 오류를 실행 중에 잡을 수 있다.
+
+구체 사례: 리드 에이전트 하나가 수백 개 헬퍼에게 작업을 나누고 Git 브랜치와 공유 DB 테이블로 상태를 주고받는 구성은 `agents/claude-fable-multi-agent-collaboration-patterns` 참조.
+
 ## 트렌드와 고려사항
 2026년 멀티 에이전트 시스템은 단순히 태스크를 분배하고 조정하는 것을 넘어, 동적인 환경 변화에 지능적으로 대응하며 자율성을 극대화하는 방향으로 발전하고 있습니다. 특히 LLM (Large Language Models) 기반 에이전트의 등장은 위임 및 조정 패턴에 새로운 가능성을 제시합니다.
 
@@ -265,3 +279,6 @@ graph TD
 - [ ] **모니터링 및 로깅 체계 구축**: 각 에이전트의 태스크 수행 상태, 위임/조정 과정, 자원 사용량 등을 실시간으로 모니터링하고 로깅하는 시스템이 마련되어 있는지 확인합니다. 이상 감지 시 알림(alert) 기능이 포함되어 있는가?
 - [ ] **실패 복구 및 복원력 테스트**: 개별 에이전트 또는 조정 메커니즘의 실패가 전체 시스템에 미치는 영향을 시뮬레이션하고, 시스템이 자동으로 복구되거나 안정적인 상태로 전환되는지 검증합니다. 감독 에이전트의 장애 시 대비책(failover)이 있는가?
 - [ ] **확장성 및 성능 벤치마킹**: 에이전트 수 또는 태스크 부하 증가에 따라 시스템의 처리량(throughput)과 응답 시간(response time)이 어떻게 변화하는지 벤치마킹하여 확장성을 평가합니다. 예상되는 최대 부하에서도 시스템이 안정적으로 작동하는가?
+- [ ] **워크플로 상태 관리**: 전체 워크플로의 진행 상황과 태스크별 상태를 저장하고 추적하는 방식이 정해져 있는가? 상태 변경의 일관성이 보장되는가?
+- [ ] **타임아웃과 에스컬레이션**: 태스크 타임아웃, 비정상 결과에 대해 재시도 후에도 실패하면 어디로 넘길지(다른 에이전트, 사람) 정해져 있는가?
+- [ ] **분류와 중복 할당 방지**: 태스크 분류·우선순위 기준이 있고, 처리 중인 태스크가 다른 에이전트에 다시 할당되지 않는가?

@@ -348,6 +348,12 @@
       "b": "agents/rag-autonomous-agent-decision-logic-design-patterns",
       "reason": "앞쪽은 결정 트리·FSM·행동 트리 등 의사결정 로직 구조, 뒤쪽은 인지·계획·행동·반성 각 단계에 검색(RAG)을 끼워 넣는 방식",
       "cycle": 1712
+    },
+    {
+      "a": "agents/collaboration-conflict-resolution-multi-agent-systems",
+      "b": "agents/multi-agent-collaboration-protocol-design",
+      "reason": "앞쪽은 충돌 해결(협상·중재·투표·자원 예약, 사전 예방 vs 사후 대응), 뒤쪽은 통신 프로토콜 설계(메시지 구조·채널·동기/비동기·보안, Pub/Sub 작업 분배 주의). 계약망 프로토콜만 겹침",
+      "cycle": 1718
     }
   ]
 }
