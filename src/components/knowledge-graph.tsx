@@ -3,9 +3,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
+import { useTheme } from "next-themes";
 import { useGraphSearch } from "@/contexts/graph-search-context";
 import { CATEGORY_COLORS, categoryColor } from "@/lib/schema";
 import { trackEvent } from "@/lib/analytics";
+import { toHex6 } from "@/lib/color-contrast";
 
 const ForceGraph2D = dynamic(() => import("react-force-graph-2d"), {
   ssr: false,
@@ -26,6 +28,30 @@ function isRoadmapLink(link: Record<string, unknown>): boolean {
   return Boolean((srcId && srcId.startsWith("roadmap/")) || (tgtId && tgtId.startsWith("roadmap/")));
 }
 
+
+/** 캔버스는 CSS 변수를 못 읽으므로 테마가 바뀔 때 globals.css 값을 읽어 둔다. 초기값 = 다크. */
+interface GraphPalette {
+  bg: string;
+  muted: string;
+  text: string;
+  category: Record<string, string>;
+}
+
+const DARK_PALETTE: GraphPalette = { bg: "#0e0f12", muted: "#8a8e96", text: "#e8e9eb", category: CATEGORY_COLORS };
+
+function readPalette(): GraphPalette {
+  const cs = getComputedStyle(document.documentElement);
+  // toHex6: 빌드가 `#00ff88` 을 `#0f8` 로 줄여 내보낸다 — 아래에서 투명도 두 자리를 붙이므로 6자리로 맞춘다.
+  const v = (name: string, fallback: string) => toHex6(cs.getPropertyValue(name)) ?? fallback;
+  const category: Record<string, string> = {};
+  for (const [slug, hex] of Object.entries(CATEGORY_COLORS)) category[slug] = v(`--cat-${slug}`, hex);
+  return {
+    bg: v("--bg", DARK_PALETTE.bg),
+    muted: v("--muted", DARK_PALETTE.muted),
+    text: v("--text", DARK_PALETTE.text),
+    category,
+  };
+}
 
 interface GraphNode {
   id: string;
@@ -57,6 +83,17 @@ export function KnowledgeGraph({ nodes, edges }: KnowledgeGraphProps) {
   const highlightedRef = useRef<Set<string>>(new Set());
   const [tooltipNode, setTooltipNode] = useState<GraphNode | null>(null);
   const graphRef = useRef<{ d3ReheatSimulation?: () => void }>(null);
+  const { resolvedTheme } = useTheme();
+  const paletteRef = useRef<GraphPalette>(DARK_PALETTE);
+  const [palette, setPalette] = useState<GraphPalette>(DARK_PALETTE);
+
+  // 테마 전환 시 색을 다시 읽는다. 노드 그리기는 ref 를 읽고 (콜백 재생성 없이), 배경·링크는 state 로 다시 그린다.
+  useEffect(() => {
+    if (!resolvedTheme) return;
+    const next = readPalette();
+    paletteRef.current = next;
+    setPalette(next);
+  }, [resolvedTheme]);
 
   // Sync highlights to ref (avoid re-renders in canvas paint)
   useEffect(() => {
@@ -141,7 +178,8 @@ export function KnowledgeGraph({ nodes, edges }: KnowledgeGraphProps) {
       // (단순 ctx.arc는 NaN을 조용히 무시하지만 gradient는 아님)
       if (!Number.isFinite(node.x) || !Number.isFinite(node.y)) return;
 
-      const color = CATEGORY_COLORS[node.category] || "#6b6b80";
+      const pal = paletteRef.current;
+      const color = pal.category[node.category] || pal.muted;
       const hovered = hoveredNodeRef.current;
       const isHovered = hovered?.id === node.id;
       const isHighlighted = highlightedRef.current.size > 0 && highlightedRef.current.has(node.id);
@@ -187,7 +225,7 @@ export function KnowledgeGraph({ nodes, edges }: KnowledgeGraphProps) {
         ctx.fillStyle = `${color}15`;
         ctx.fill();
       } else if (isDangling) {
-        ctx.strokeStyle = "#6b6b80";
+        ctx.strokeStyle = pal.muted;
         ctx.lineWidth = 1;
         ctx.setLineDash([2, 2]);
         ctx.stroke();
@@ -229,13 +267,13 @@ export function KnowledgeGraph({ nodes, edges }: KnowledgeGraphProps) {
           );
         }
 
-        ctx.fillStyle = isDimmed
-          ? "rgba(232,232,237,0.25)"
-          : isActive
-          ? "#ffffff"
-          : isRoadmap
-          ? "rgba(232,232,237,0.4)"
-          : "rgba(232,232,237,0.75)";
+        // 활성 라벨은 어두운 알약 배경 위라 흰색 고정. 나머지는 테마 글자색을 투명도로 조절 (바깥 globalAlpha 와 곱해짐).
+        if (isActive) {
+          ctx.fillStyle = "#ffffff";
+        } else {
+          ctx.fillStyle = pal.text;
+          ctx.globalAlpha = opacity * (isDimmed ? 0.25 : isRoadmap ? 0.4 : 0.75);
+        }
         ctx.fillText(labelText, node.x, node.y + size + 6);
       }
 
@@ -275,11 +313,11 @@ export function KnowledgeGraph({ nodes, edges }: KnowledgeGraphProps) {
         graphData={graphData}
         width={dimensions.width}
         height={dimensions.height}
-        backgroundColor="#0e0f12"
+        backgroundColor={palette.bg}
         nodeCanvasObject={nodeCanvasObject as never}
         nodePointerAreaPaint={nodePointerAreaPaint as never}
         linkColor={((link: Record<string, unknown>) =>
-          isRoadmapLink(link) ? "rgba(107, 107, 128, 0.25)" : "rgba(107, 107, 128, 0.5)"
+          `${palette.muted}${isRoadmapLink(link) ? "40" : "80"}`
         ) as never}
         linkLineDash={((link: Record<string, unknown>) =>
           isRoadmapLink(link) ? [4, 4] : null

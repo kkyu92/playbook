@@ -50,8 +50,9 @@ export function TableOfContents() {
 
   if (headings.length < 3) return null;
 
+  // data-toc: wiki/layout.tsx 가 목차가 있을 때만 본문 오른쪽을 비운다 (xl 폭에서 본문과 겹치던 문제).
   return (
-    <nav aria-label="목차" className="hidden xl:block fixed right-8 top-20 w-56 max-h-[calc(100vh-120px)] overflow-y-auto">
+    <nav data-toc aria-label="목차" className="hidden xl:block fixed right-4 top-20 w-52 max-h-[calc(100vh-120px)] overflow-y-auto">
       <p className="text-xs font-semibold text-muted mb-3 tracking-wider">목차</p>
       <ul className="space-y-1">
         {headings.map((h) => (

@@ -134,9 +134,17 @@ Magnetic mode / Cursor glow / Neon glow effect 는 과거 사양 — 현행 코�
 
 ## 8. 알려진 어긋남 (미해결)
 
-- **Mermaid 다이어그램**: `mermaid-renderer.tsx` 가 `theme: "dark"` + 옛 파란 팔레트 (#3b82f6 등) 고정. amber 팔레트와 안 맞고 라이트 테마에서도 어두운 색으로 그려진다. 다이어그램 723개에 영향이라 화면 확인과 함께 바꿔야 한다.
-- **지식 그래프 캔버스**: 배경·링크 색이 HEX 고정이라 라이트 테마에서도 어둡게 나온다.
+- **코드 블록**: 라이트 테마에서도 어두운 배경 그대로 (Shiki 다크 테마 고정). 읽는 데 문제는 없어 그대로 둠.
 - **OG 이미지**: 다크 팔레트 값을 `PALETTE` 상수로 복사해 둔 것 (CSS 변수 못 읽음). `globals.css` 다크 값을 바꾸면 같이 고친다.
+- **라이트 카테고리 색 겹침**: harness-engineering ↔ project-ops (둘 다 붉은색), agents ↔ android-ai (둘 다 초록) 가 라이트에서 거의 같은 색. 지식 그래프에서 구분이 안 된다.
+
+### 캔버스·SVG 가 테마를 따르는 방식 (cycle 1736, 화면 캡처로 확인)
+
+CSS 변수를 직접 못 쓰는 두 곳은 테마가 바뀔 때 `getComputedStyle` 로 `globals.css` 값을 읽는다.
+
+- **Mermaid** (`mermaid-renderer.tsx`): `base` 테마 + `--bg/--surface/--text/--muted` 등에서 만든 변수. 테마 전환 시 `data-chart` 에 둔 원본으로 다시 그린다. 그린 뒤 노드마다 실제 채움색을 읽어 글자색을 고른다 (`src/lib/color-contrast.ts`) — 엔트리 다수가 `style X fill:#f9f` 처럼 밝은 채움색만 지정해 테마 글자색으로는 묻히기 때문.
+- **지식 그래프** (`knowledge-graph.tsx`): 배경·링크·노드·라벨 색을 같은 방식으로 읽는다. 읽은 값은 `toHex6` 로 6자리로 맞춘다 — 빌드가 `#00ff88` 을 `#0f8` 로 줄여 내보내는데 뒤에 투명도 두 자리를 붙여 쓰기 때문.
+- **엔트리 목차** (`toc.tsx`): 목차가 있으면 `wiki/layout.tsx` 가 `has-[[data-toc]]` 로 본문 오른쪽을 비운다. 이전엔 1280~1570px 폭에서 목차가 본문 위에 겹쳤다.
 
 ## 9. Reference
 
