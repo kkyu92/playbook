@@ -11,6 +11,14 @@
 **추적 이슈 (cycle 1660)**: #6208 을 `blocked-external` 라벨로 열어둠 — 재발은 여기 코멘트로 쌓이고 새 이슈가 안 생김. 402 해소 확인 후 close.
 **감지 (cycle 1656)**: 허브 자기 사이트 확인 job 추가 — `gemini-key-health.yml` `hub-prod` (매일 KST 08:00, Cloudflare dispatch). 실패 시 `hub-prod-health` 라벨 issue 1개 유지, 200 회복 시 자동 close → 해소 여부를 사람이 따로 확인할 필요 없음. batch push 후 첫 실행부터 동작.
 
+## [P1] GH_PAT 에 silver-autopilot 쓰기 권한 없음 — 허브→워커 알림 매번 실패 (cycle 1725 진단, 2026-12-16)
+
+**상태**: 🔴 OPEN — 토큰 범위 변경은 사용자 영역 (secret).
+**증상**: `notify-workers.yml` 이 silver-autopilot 에 이슈 코멘트를 달 때 `Resource not accessible by personal access token (addComment)` 로 실패 (run #65, 이슈 #6218). blog-autopilot·moneyball 은 정상 전달. run #64 의 "label not found" 도 같은 뿌리.
+**Action (사용자)**: GitHub → Settings → Developer settings → Personal access tokens 에서 허브 `GH_PAT` 로 쓰는 토큰의 Repository access 에 `kkyu92/silver-autopilot` 추가 + Issues: Read and write. 고친 뒤 #6218 close.
+**그때까지**: content 가 바뀌는 push 마다 이 워커 전달만 실패하고 #6218 에 코멘트가 쌓인다 (이제 사유 포함). 누락분은 사이클이 로컬 인증으로 수동 전달 — 1705(21건), 1725(16건) 전달 완료.
+**관련**: `docs/solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed.md`
+
 ## [DONE 2026-12-10] pnpm 12 정식 마이그레이션 (cycle 1612 진단 → cycle 1637 해소)
 
 **해소 (cycle 1637)**: overrides / onlyBuiltDependencies 를 `pnpm-workspace.yaml` 로 이전, package.json "pnpm" field 제거, workflow 12개 pnpm `version: 10` → 12. **lockfile 무변경** (lockfileVersion 9.0 을 pnpm 10.34.9 / 12.26.0 둘 다 `--frozen-lockfile` 로 수용 — scratch 복사본 실측). `verifyDepsBeforeRun: false` 우회 제거 (설정이 보이니 검사 통과).

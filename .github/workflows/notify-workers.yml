@@ -170,19 +170,38 @@ jobs:
 
           # 한 워커 전달. 실패 사유를 삼키지 않고 그대로 찍는다 — run #64 는
           # `gh label create ... 2>/dev/null || true` 가 사유를 지워 "label not found" 만 남았다.
+          # 실패 사유는 LAST_ERR 에도 남긴다 — run #65 는 사유(PAT 권한)가 로그에만 있고
+          # self-report 이슈에는 워커 이름뿐이라 이슈만 봐서는 무엇을 고칠지 알 수 없었다 (cycle 1725).
+          LAST_ERR=""
+          gh_keep_err() {
+            local out
+            if out=$("$@" 2>&1); then
+              echo "$out"
+              return 0
+            fi
+            echo "$out"
+            LAST_ERR="$out"
+            return 1
+          }
+
           notify_one() {
             local repo="$1" count="$2" body="$3" existing err
-            existing=$(gh issue list \
+            LAST_ERR=""
+            if ! existing=$(gh issue list \
               --repo "$repo" \
               --state open \
               --label "hub-update" \
               --limit 1 \
               --json number \
-              --jq '.[0].number // empty') || return 1
+              --jq '.[0].number // empty' 2>&1); then
+              echo "$existing"
+              LAST_ERR="$existing"
+              return 1
+            fi
 
             if [ -n "$existing" ]; then
               echo "  ↳ 기존 open issue #$existing 에 comment append"
-              gh issue comment "$existing" --repo "$repo" --body "$body" || return 1
+              gh_keep_err gh issue comment "$existing" --repo "$repo" --body "$body" || return 1
               return 0
             fi
 
@@ -193,11 +212,12 @@ jobs:
                 --color "0075ca" \
                 --description "허브에서 흡수 대상 변경" 2>&1); then
                 echo "::error::$repo 에 hub-update 라벨이 없고 생성도 실패 (GH_PAT 의 이 레포 쓰기 권한 확인): $err"
+                LAST_ERR="$err"
                 return 1
               fi
             fi
 
-            gh issue create \
+            gh_keep_err gh issue create \
               --repo "$repo" \
               --title "📣 hub-update — ${count} entries 흡수 대기 ($(date -u +%Y-%m-%d))" \
               --label "hub-update" \
@@ -209,6 +229,7 @@ jobs:
           # 한 워커 실패가 나머지 전달을 막지 않도록 끝까지 돌고 마지막에 실패 처리 (cycle 1705)
           FAILED=()
           : > /tmp/notify-failed.txt
+          : > /tmp/notify-failed-reasons.txt
           for worker in $(jq -r 'keys[]' /tmp/buckets.json); do
             if [ -n "${ONLY_WORKER:-}" ] && [ "$worker" != "$ONLY_WORKER" ]; then
               continue
@@ -252,6 +273,12 @@ jobs:
               echo "::error::$worker ($repo) 전달 실패"
               FAILED+=("$worker")
               echo "$worker" >> /tmp/notify-failed.txt
+              REASON=$(printf '%s' "$LAST_ERR" | tr '\n' ' ' | cut -c1-300)
+              HINT=""
+              if printf '%s' "$LAST_ERR" | grep -qiE 'not accessible by personal access token|HTTP 403'; then
+                HINT=" → GH_PAT 에 $repo 의 Issues 쓰기 권한이 없음 (토큰 설정에서 이 레포 추가 필요)"
+              fi
+              echo "- $worker ($repo): ${REASON:-사유 미상 — run 로그 확인}$HINT" >> /tmp/notify-failed-reasons.txt
             fi
           done
 
@@ -278,9 +305,11 @@ jobs:
             --jq '.[0].number // empty')
 
           FAILED_WORKERS=$(paste -sd, /tmp/notify-failed.txt 2>/dev/null || true)
+          REASONS=$(cat /tmp/notify-failed-reasons.txt 2>/dev/null || true)
           BODY="🚨 notify-workers.yml run #${GITHUB_RUN_NUMBER} 실패 — Push channel 차질.
 
           전달 실패 워커: ${FAILED_WORKERS:-(알림 단계 이전 실패 — run 로그 확인)}
+          ${REASONS:-(사유 기록 없음)}
           재전달: \`gh workflow run notify-workers.yml -f base_sha=${BASE_SHA} -f only_worker=<worker>\`
 
           Run: ${RUN_URL}"

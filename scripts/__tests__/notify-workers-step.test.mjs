@@ -14,7 +14,9 @@ const FAKE_GH = `#!/bin/bash
 args="$*"
 echo "$1 $2 $(echo "$args" | grep -o 'kkyu92/[a-z-]*' | head -1)" >> "$GH_LOG"
 case "$args" in
+  "issue list"*"$COMMENT_FAIL_REPO"*) echo 2; exit 0;;
   "issue list"*) exit 0;;
+  "issue comment"*"$COMMENT_FAIL_REPO"*) echo "GraphQL: Resource not accessible by personal access token (addComment)" >&2; exit 1;;
   "api repos/$FAIL_REPO/labels/hub-update"*) exit 1;;
   "api "*) exit 0;;
   "label create"*"$FAIL_REPO"*) echo "HTTP 403: Resource not accessible by personal access token" >&2; exit 1;;
@@ -43,6 +45,7 @@ function runStep(env) {
       HUB_HEAD: "h",
       ONLY_WORKER: "",
       FAIL_REPO: "none/none",
+      COMMENT_FAIL_REPO: "none/none",
       ...env,
     },
   });
@@ -74,6 +77,25 @@ describe("notify-workers.yml — Notify worker repos 단계", () => {
     expect(r.calls).toContain("issue create kkyu92/silver-autopilot");
     expect(r.calls).not.toContain("issue create kkyu92/blog-autopilot");
     expect(fs.readFileSync(path.join(dir, "notify-failed.txt"), "utf-8").trim()).toBe("blog-autopilot");
+  });
+
+  // run #65 (2026-12-15): 라벨은 있었지만 기존 이슈에 코멘트를 다는 호출이 PAT 권한으로 거부됐다.
+  // 사유가 run 로그에만 있고 self-report 이슈에는 워커 이름뿐이었다.
+  it("코멘트 추가가 권한으로 거부되면 사유와 조치 안내를 reasons 파일에 남긴다", () => {
+    const r = runStep({ COMMENT_FAIL_REPO: "kkyu92/silver-autopilot" });
+    expect(r.status).toBe(1);
+    expect(r.calls).toContain("issue create kkyu92/blog-autopilot");
+    expect(r.calls).toContain("issue comment kkyu92/silver-autopilot");
+    const reasons = fs.readFileSync(path.join(dir, "notify-failed-reasons.txt"), "utf-8");
+    expect(reasons).toContain("silver-autopilot (kkyu92/silver-autopilot)");
+    expect(reasons).toContain("Resource not accessible by personal access token (addComment)");
+    expect(reasons).toContain("GH_PAT 에 kkyu92/silver-autopilot 의 Issues 쓰기 권한이 없음");
+  });
+
+  it("라벨 생성 실패도 사유가 reasons 파일에 남는다", () => {
+    runStep({ FAIL_REPO: "kkyu92/blog-autopilot" });
+    const reasons = fs.readFileSync(path.join(dir, "notify-failed-reasons.txt"), "utf-8");
+    expect(reasons).toContain("blog-autopilot (kkyu92/blog-autopilot): HTTP 403");
   });
 
   it("전부 성공하면 exit 0", () => {
