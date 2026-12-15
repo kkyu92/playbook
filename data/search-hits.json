@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1322,
+  "totalInvocations": 1324,
   "skipped": 33,
-  "searched": 1289,
-  "hit": 677,
+  "searched": 1291,
+  "hit": 679,
   "noMatch": 612,
-  "lastUpdated": "2026-12-15T19:23:08.727Z",
+  "lastUpdated": "2026-12-15T19:27:54.651Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -280,7 +280,7 @@
     "evaluation/ml-pipeline-normalization-range-assumption": 1,
     "agents/agentic-context-compaction-trigger-heuristics": 2,
     "context-engineering/e5-multilingual-embedding-query-passage-prefix-requirement": 4,
-    "project-ops/open-source-supply-chain-security-llm-tools-hardening": 2,
+    "project-ops/open-source-supply-chain-security-llm-tools-hardening": 3,
     "infrastructure/nextjs-instrumentation-location": 3,
     "journal/playbook-journal-006-next-js-16-src-app-instrumentation-ts-silent-sentr": 1,
     "frontend-ai/generative-ai-ui-ux-design-patterns": 3,
@@ -429,7 +429,7 @@
     "reports/week-2026-43": 1,
     "reports/week-2026-32": 1,
     "reports/week-2026-44": 1,
-    "infrastructure/critical-database-backup-recovery-validation-system": 2,
+    "infrastructure/critical-database-backup-recovery-validation-system": 3,
     "agents/multi-agent-system-efficient-communication-collaboration": 1,
     "harness-engineering/glm52-zcode-multi-agent-harness-playbook-enhancement": 1,
     "harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns": 1,
@@ -442,7 +442,8 @@
     "infrastructure/high-availability-llm-disaster-recovery-retry-patterns": 1,
     "harness-engineering/large-scale-llm-workflow-stability-efficiency-harness": 1,
     "project-ops/mlops-pipeline-design-ai-model-deployment-monitoring": 1,
-    "agents/multimodal-agent-vision-language-reasoning-patterns": 1
+    "agents/multimodal-agent-vision-language-reasoning-patterns": 1,
+    "journal/playbook-journal-062-ci-pnpm-audit-410-gone-npm-endpoint-incident-25-fi": 1
   },
   "noMatchQueries": [
     {
@@ -564,6 +565,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 101,
-  "totalQueries": 1366
+  "keywordSearched": 103,
+  "totalQueries": 1368
 }

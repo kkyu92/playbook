@@ -139,10 +139,10 @@ jobs:
         env:
           SITE: ${{ vars.HUB_SITE_URL || 'https://playbook-virid-xi.vercel.app' }}
         run: |
-          # /login = 인증 없이 열리는 페이지. 2회 시도 (일시 오류 흡수)
+          # /admin/login = 인증 없이 열리는 페이지 (/login 은 없는 경로라 회복 후에도 404). 2회 시도 (일시 오류 흡수)
           CODE=000
           for i in 1 2; do
-            CODE=$(curl -s -o /tmp/hub.txt -w "%{http_code}" --max-time 20 "$SITE/login" || echo 000)
+            CODE=$(curl -s -o /tmp/hub.txt -w "%{http_code}" --max-time 20 "$SITE/admin/login" || echo 000)
             [ "$CODE" = "200" ] && break
             sleep 15
           done
@@ -171,7 +171,7 @@ jobs:
           RUN_URL="https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
           if [ "$CODE" = "200" ]; then
             if [ -n "$EXISTING" ]; then
-              gh issue close "$EXISTING" --comment "✅ 허브 prod 회복 확인 ($SITE/login → 200). [run]($RUN_URL)"
+              gh issue close "$EXISTING" --comment "✅ 허브 prod 회복 확인 ($SITE/admin/login → 200). [run]($RUN_URL)"
             fi
             exit 0
           fi

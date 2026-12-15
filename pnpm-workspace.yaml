@@ -10,8 +10,17 @@
 # Lockfile stays lockfileVersion 9.0 — pnpm 10 and 12 both accept it frozen.
 overrides:
   protobufjs: '>=8.4.1'
-  shell-quote: '>=1.8.4'
-  undici: '>=7.28.0'
+  shell-quote: '>=1.11.0'
+  undici: '>=8.12.2'
+  dompurify: '>=3.5.0'
+  cross-spawn: '^7.1.1'
+  'brace-expansion@1': '^1.1.20'
+  'brace-expansion@5': '^5.0.11'
+  'js-yaml@3': '^3.15.2'
+  'postcss@8': '^8.5.18'
+  'nanoid@3': '^3.3.18'
+  browserslist: '^4.28.7'
+  source-map-js: '^1.2.2'
 
 onlyBuiltDependencies:
   - sharp

@@ -295,6 +295,7 @@
 
 **What**: moneyball dependabot 브랜치들 (`dependabot/npm_and_yarn/lint-format-*`, `dependabot/github_actions/*` 등) 이 2026-06-11 부터 미머지 누적 (8개+ open PR, gh pr list 확인). 각 브랜치 자체 CI 실패가 매번 hub inbound incident 로 전파 — main 브랜치와 무관한 구조적 노이즈.
 **Why**: ws/vite 취약점 항목(위)과 동일 계열이나 별도 그룹(lint-format). #3067, #2842 (cycle 1464) triage 시 발견 — 근본 해결 없이는 계속 재발.
+**실측 (2026-12-16, cycle 1741)**: dependabot PR 10건 여전히 open (가장 오래된 것 2026-07-20 #2801). 다만 dependabot 브랜치발 hub inbound 는 2026-09-29 #4273 이 마지막 — 확인한 5건의 CI `check` 는 모두 성공. 허브 쪽 잡음은 멈췄고 남은 건 워커 리포의 미처리 PR 뿐이라 P1 → P3 로 봐도 됨 (제목은 그대로 둠).
 **Action (사용자 영역 — moneyball repo)**: dependabot PR 일괄 리뷰 후 머지/close. 8개+ 누적 (types, sentry/nextjs, supabase/ssr, lucide-react, actions/checkout, actions/setup-node, pnpm/action-setup 등).
 
 ## [DONE 2026-07-22 cycle 1461] Vercel 인바운드 이슈 abbreviated SHA → incident-auto-close 자동 skip
@@ -305,11 +306,16 @@
 
 ---
 
-## [P1] moneyball CI fix — ws/vite 취약점 (2026-06-16, 반복 누적 135건)
+## [P1] moneyball 의존성 감사가 가려진 채 critical 4건 — 구 "ws/vite 취약점" 항목 (2026-06-16 → 2026-12-16 cycle 1741 실측)
 
-**What**: moneyball `pnpm audit --audit-level=high` 실패. ws <8.21.0 (Memory exhaustion DoS) + vite <=8.0.15 (server.fs.deny bypass).
-**Why**: CI 전체 블로킹. 허브 batch-close 누적: 164건(1110-1190) + 19건(1201) + **80건(1210)** + **1건(#2220, cycle 1310)** + **60건(cycle 1390, #2245-#2361)** = **324건 총 close** (2026-07-08 갱신). playbook 자체는 cycle 1112 fix 완료.
-**Action (사용자 영역)**: moneyball 레포에서 `pnpm update ws vite` → CI 재확인 → push.
+**상태**: 🔴 OPEN — 워커 리포 코드 변경 (moneyball 자체 사이클 또는 사용자).
+**실측 (2026-12-16, moneyball `origin/main` 5714f433 에서 `pnpm audit` 직접 실행)**: critical 4 / high 27 / moderate 43.
+- critical: `@sentry/nextjs` 10.64.0 (패치 10.75.2+), `next` 16.4.0 ×2 (패치 16.4.1+) — 둘 다 `packages/kbo-data` 경로. `cross-spawn` 7.0.6 (eslint 경로, Windows 한정).
+- 앱 본체 `apps/moneyball` 은 `next` 16.4.5 로 이미 패치 범위.
+- 원래 항목의 `ws` 는 8.21.3 으로 당시 기준(8.21.0)은 넘겼으나 새 권고(8.23.0 미만)에 다시 해당. `vite` 8.0.8 도 해당.
+**왜 조용했나**: moneyball `ci.yml` 의 "Dependency audit" 단계가 2026-07-16 부터 `continue-on-error: true` — 실패해도 CI 는 초록이라 허브 inbound 도 0건. "CI 전체 블로킹" 이라던 기존 설명은 7월 이후 사실이 아니었다.
+**Action (moneyball)**: `packages/kbo-data` 의 `@sentry/nextjs`·`next` 정리 → overrides 로 전이 의존성 패치 → 감사 단계를 "운영 의존성 critical 만 차단" 으로 교체. 허브가 같은 작업을 한 기록: `docs/solutions/ci-github-actions/2026-12-16-audit-step-or-true-hid-critical-advisories.md`.
+**이력**: 허브 batch-close 누적 324건 (2026-07-08 까지). 허브 자체는 cycle 1112 → cycle 1741 에서 다시 정리.
 
 ---
 

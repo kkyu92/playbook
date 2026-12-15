@@ -23,6 +23,25 @@ jobs:
       - name: Run pnpm audit
         if: ${{ !startsWith(github.head_ref, 'auto-ingest/') }}
         run: pnpm audit --audit-level high || true
+      # 위 단계는 참고용 (실패해도 통과). 아래는 실제로 배포되는 의존성의 critical 만 막는다.
+      # 감사 서버 응답을 못 읽으면 (endpoint 장애 등) 경고만 남기고 통과 — 2026-07 410 사고 재발 방지.
+      - name: 운영 의존성 critical 취약점 차단
+        if: ${{ !startsWith(github.head_ref, 'auto-ingest/') }}
+        run: |
+          CRIT=$(pnpm audit --prod --json 2>/dev/null | node -e '
+            let s=""; process.stdin.on("data",d=>s+=d).on("end",()=>{
+              try { const n=JSON.parse(s).metadata.vulnerabilities.critical; console.log(Number.isInteger(n)?n:-1); }
+              catch { console.log(-1); }
+            });' || echo -1)
+          if [ "$CRIT" = "-1" ]; then
+            echo "::warning::pnpm audit 응답을 해석하지 못해 critical 검사를 건너뜀"
+          elif [ "$CRIT" -gt 0 ]; then
+            echo "::error::운영 의존성에 critical 취약점 ${CRIT}건 — pnpm audit --prod 로 확인 후 버전을 올리세요"
+            pnpm audit --prod --audit-level critical || true
+            exit 1
+          else
+            echo "운영 의존성 critical 0건"
+          fi
       # next build 보다 먼저, 빌드 산출물(.next/types) 없이 도는 검사 — 테스트 파일 타입 오류까지 잡는다
       - run: pnpm typecheck
       - run: pnpm lint
