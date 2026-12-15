@@ -9,6 +9,8 @@ import {
   cosine,
   findSemanticDuplicatePairs,
   rankByMergeLikelihood,
+  groupPairsByTopic,
+  takeWholeGroups,
   describePair,
 } from "../scripts/lib/semantic-dup.mjs";
 import { findMdxFiles } from "../scripts/lib/fs-helpers.mjs";
@@ -111,7 +113,7 @@ describe("실 위키 회귀 — 수동 통합 8쌍 재현", () => {
     const { data, content } = matter(fs.readFileSync(f, "utf-8"));
     return { slug: path.relative(ROOT, f).replace(/\.mdx$/, ""), frontmatter: data, body: content };
   });
-  const bySlug = new Map(all.map((x: { slug: string }) => [x.slug, x]));
+  const bySlug = new Map(all.map((x: (typeof all)[number]) => [x.slug, x]));
   const active = all.filter(
     (x: { slug: string; frontmatter: { status?: string } }) =>
       !x.slug.startsWith("journal/") && !x.slug.startsWith("reports/") && x.frontmatter.status !== "archived",
@@ -119,7 +121,7 @@ describe("실 위키 회귀 — 수동 통합 8쌍 재현", () => {
   const present = PAIRS.filter(([a, b]) => bySlug.has(a) && bySlug.has(b));
 
   it.skipIf(present.length === 0)("원본을 되살린 풀에서 8쌍 전부 상호 최근접 ≥ 기본 임계값", () => {
-    const pool = [...active, ...present.map(([a]) => bySlug.get(a))];
+    const pool = [...active, ...present.flatMap(([a]) => bySlug.get(a) ?? [])];
     const found = new Set(findSemanticDuplicatePairs(pool).map((p) => [p.a, p.b].sort().join(" ")));
     const missed = present.filter(([a, b]) => !found.has([a, b].sort().join(" ")));
     expect(missed).toEqual([]);
@@ -163,5 +165,77 @@ describe("rankByMergeLikelihood", () => {
   it("describePair 는 confidence 와 source 를 쌍 순서대로 붙인다", () => {
     expect(describePair(pairs[2], bySlug)).toBe("c1+c3 · gap-pull+manual");
     expect(describePair(pairs[1], bySlug)).toBe("c1+c? · scout+?");
+  });
+});
+
+describe("groupPairsByTopic", () => {
+  // 주제 2개: retry (r1~r4) 와 cache (c1,c2). 쌍은 엔트리가 겹치지 않는다 (상호 최근접 계약).
+  const entries = [
+    e("a/r1", "retry backoff jitter", "retry backoff jitter exponential"),
+    e("a/r2", "retry backoff jitter", "retry backoff jitter exponential"),
+    e("b/r3", "retry backoff", "retry backoff jitter deadline"),
+    e("b/r4", "retry backoff", "retry backoff jitter deadline"),
+    e("c/c1", "cache eviction ttl", "cache eviction ttl invalidation"),
+    e("c/c2", "cache eviction ttl", "cache eviction ttl invalidation"),
+    e("d/x1", "sqlite vacuum wal", "sqlite vacuum wal checkpoint"),
+  ];
+  const pRetry1 = { a: "a/r1", b: "a/r2", score: 0.9 };
+  const pCache = { a: "c/c1", b: "c/c2", score: 0.8 };
+  const pRetry2 = { a: "b/r3", b: "b/r4", score: 0.7 };
+
+  it("쌍 사이 엔트리가 닮았으면 한 묶음 — 묶음 동료를 가장 앞선 쌍 뒤로 당긴다", () => {
+    const groups = groupPairsByTopic([pRetry1, pCache, pRetry2], entries, 0.28);
+    expect(groups).toEqual([[pRetry1, pRetry2], [pCache]]);
+  });
+
+  it("입력 순서가 묶음 사이 순서를 정한다", () => {
+    const groups = groupPairsByTopic([pCache, pRetry2, pRetry1], entries, 0.28);
+    expect(groups).toEqual([[pCache], [pRetry2, pRetry1]]);
+  });
+
+  it("'다른 주제' 로 판정한 엔트리 쌍을 거쳐서는 잇지 않는다", () => {
+    const cross = ["a/r1", "a/r2"].flatMap((a) => ["b/r3", "b/r4"].map((b) => ({ a, b })));
+    expect(groupPairsByTopic([pRetry1, pRetry2], entries, 0.28, cross)).toEqual([[pRetry1], [pRetry2]]);
+    // 교차 4개 중 하나라도 남으면 이어진다
+    expect(groupPairsByTopic([pRetry1, pRetry2], entries, 0.28, cross.slice(1))).toEqual([[pRetry1, pRetry2]]);
+  });
+
+  it("사슬로 이어진 쌍은 한 묶음 (A-B, B-C 면 A·B·C)", () => {
+    const chain = [
+      e("a/1", "alpha beta", "alpha beta alpha beta"),
+      e("a/2", "alpha beta", "alpha beta alpha beta"),
+      e("b/1", "beta gamma", "beta gamma beta gamma"),
+      e("b/2", "beta gamma", "beta gamma beta gamma"),
+      e("c/1", "gamma delta", "gamma delta gamma delta"),
+      e("c/2", "gamma delta", "gamma delta gamma delta"),
+      e("z/1", "omega", "omega psi"),
+      e("z/2", "sigma", "sigma tau"),
+    ];
+    const pa = { a: "a/1", b: "a/2", score: 0.9 };
+    const pb = { a: "b/1", b: "b/2", score: 0.8 };
+    const pc = { a: "c/1", b: "c/2", score: 0.7 };
+    // pa 와 pc 는 공유 토큰이 없지만 pb 를 거쳐 이어진다. 순서를 섞어도 루트는 가장 앞선 쌍.
+    expect(groupPairsByTopic([pa, pc, pb], chain, 0.28)).toEqual([[pa, pc, pb]]);
+  });
+
+  it("쌍 0~1개 · 활성 목록에 없는 slug 는 그대로 통과", () => {
+    expect(groupPairsByTopic([], entries)).toEqual([]);
+    expect(groupPairsByTopic([pCache], entries)).toEqual([[pCache]]);
+    const ghost = { a: "gone/1", b: "gone/2", score: 0.5 };
+    expect(groupPairsByTopic([pCache, ghost], entries, 0.28)).toEqual([[pCache], [ghost]]);
+  });
+});
+
+describe("takeWholeGroups", () => {
+  const g = (n: number) => Array.from({ length: n }, (_, i) => ({ a: `a${i}`, b: `b${i}`, score: 0 }));
+  it("쌍 수가 기준에 닿을 때까지 묶음을 통째로", () => {
+    const groups = [g(1), g(3), g(2), g(1)];
+    expect(takeWholeGroups(groups, 3).map((x) => x.length)).toEqual([1, 3]);
+    expect(takeWholeGroups(groups, 4).map((x) => x.length)).toEqual([1, 3]);
+    expect(takeWholeGroups(groups, 5).map((x) => x.length)).toEqual([1, 3, 2]);
+  });
+  it("기준이 전체보다 크면 전부, 0 이면 없음", () => {
+    expect(takeWholeGroups([g(2), g(1)], 99)).toHaveLength(2);
+    expect(takeWholeGroups([g(2)], 0)).toEqual([]);
   });
 });

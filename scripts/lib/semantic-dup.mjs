@@ -158,6 +158,71 @@ export function rankByMergeLikelihood(pairs, bySlug) {
   return [...pairs.filter(bothDraft), ...pairs.filter((p) => !bothDraft(p))];
 }
 
+/**
+ * 쌍들을 주제 묶음으로 — 쌍 단위로만 보면 같은 주제를 여러 curate 에 걸쳐 반복 판정한다 (cycle 1713).
+ *
+ * 상호 최근접 쌍은 엔트리당 하나라 서로 겹치지 않는다. 그래서 "multi-agent 협업" 처럼 엔트리 6~8개가
+ * 한 주제에 몰려 있으면 쌍 3~4개로 흩어져 대기열 여기저기에 뜨고, 한 쌍을 통합하면 남은 엔트리끼리
+ * 새 쌍이 다시 올라온다 (cycle 1709·1712 연속 관찰). 서로 다른 쌍의 엔트리끼리 유사도가 minScore
+ * 이상이면 같은 묶음으로 잇는다 (연결 요소).
+ * 잇는 기준 = 대기열 진입 기준과 같은 값. 실측 (2026-12-15, 활성 820건 · 85쌍): 0.28 → 묶음 11개
+ * (7·6·3·3쌍 + 2쌍 7개, 33쌍 포함), 0.30 → 4개, 0.33 → 0개. 따로 둘 임계값이 없다.
+ * "다른 주제" 로 판정한 엔트리 쌍 (excludePairs) 을 거쳐서는 잇지 않는다.
+ *
+ * 순서: 입력 순서를 보존하되 묶음 동료를 바로 뒤로 당긴다 — 묶음은 가장 앞선 쌍의 자리에 놓이고
+ * 묶음 안은 입력 순서. 통합 가능성순 입력이면 그 순서가 묶음 사이에서 유지된다.
+ * @param {{a: string, b: string, score: number}[]} pairs
+ * @param {{slug: string, frontmatter: object, body: string}[]} entries — 쌍을 찾은 것과 같은 활성 목록 (idf 동일)
+ * @param {number} [minScore]
+ * @param {{a: string, b: string}[]} [excludePairs]
+ * @returns {{a: string, b: string, score: number}[][]} 묶음 배열 (쌍 1개짜리 묶음 포함)
+ */
+export function groupPairsByTopic(pairs, entries, minScore = SEMANTIC_MIN_SCORE, excludePairs = []) {
+  if (pairs.length < 2) return pairs.map((p) => [p]);
+  const vecs = buildVectors(entries);
+  const indexOf = new Map(entries.map((e, i) => [e.slug, i]));
+  const excluded = new Set(excludePairs.flatMap(({ a, b }) => [`${a}\n${b}`, `${b}\n${a}`]));
+  const linked = (p, q) => {
+    for (const x of [p.a, p.b]) {
+      for (const y of [q.a, q.b]) {
+        const i = indexOf.get(x);
+        const j = indexOf.get(y);
+        if (i === undefined || j === undefined || excluded.has(`${x}\n${y}`)) continue;
+        if (cosine(vecs[i], vecs[j]) >= minScore) return true;
+      }
+    }
+    return false;
+  };
+  const parent = pairs.map((_, i) => i);
+  const find = (i) => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+  for (let p = 0; p < pairs.length; p++) {
+    for (let q = p + 1; q < pairs.length; q++) {
+      // 작은 인덱스를 루트로 — 루트가 곧 묶음에서 가장 앞선 쌍
+      const [lo, hi] = [find(p), find(q)].sort((x, y) => x - y);
+      if (lo !== hi && linked(pairs[p], pairs[q])) parent[hi] = lo;
+    }
+  }
+  const groups = new Map(); // 루트 인덱스 → 쌍[] (Map 은 삽입순 = 가장 앞선 쌍 순)
+  pairs.forEach((pair, i) => {
+    const root = find(i);
+    if (!groups.has(root)) groups.set(root, []);
+    groups.get(root).push(pair);
+  });
+  return [...groups.values()];
+}
+
+/** 쌍 수가 minPairs 에 닿을 때까지 묶음을 통째로 — 묶음 중간에서 자르지 않는다. */
+export function takeWholeGroups(groups, minPairs) {
+  const taken = [];
+  let count = 0;
+  for (const g of groups) {
+    if (count >= minPairs) break;
+    taken.push(g);
+    count += g.length;
+  }
+  return taken;
+}
+
 /** 쌍의 confidence · source 요약 — 예: "c1+c3 · gap-pull+manual". 없는 값은 "?". */
 export function describePair(pair, bySlug) {
   const fm = (slug) => bySlug.get(slug)?.frontmatter ?? {};
