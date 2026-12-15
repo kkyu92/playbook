@@ -384,6 +384,18 @@
       "b": "harness-engineering/stable-ai-model-canary-deployment-harness",
       "reason": "앞쪽은 운영 중인 모델의 성능 저하를 어떻게 감지하느냐(데이터·모델 드리프트, 비즈니스 지표, 롤백 임계값, 버전·아티팩트 관리), 뒤쪽은 새 버전을 내보내는 Canary 릴리즈 하네스의 구성(트래픽 라우터, 피처 스토어 일관성, 릴리즈 워크플로). 자동 롤백 소절만 겹침. 목차 기준 판정",
       "cycle": 1729
+    },
+    {
+      "a": "agents/designing-multimodal-agent-systems",
+      "b": "agents/multimodal-agent-vision-language-reasoning-patterns",
+      "reason": "앞쪽은 멀티모달 에이전트 시스템 전체 구성(인지·융합·추론·액션·메모리 5모듈과 운영 패턴), 뒤쪽은 그중 융합 한 계층만 파고든 글(초기/후기/교차-모달 어텐션의 선택 기준, 데이터 요구량·지연 시간 트레이드오프, LMM 선정). 앞쪽의 융합 소절은 세 전략을 한 줄씩 소개하는 수준이라 뒤쪽이 하위 주제 상세로 따로 남을 가치가 있음. 본문(코드 제외) 읽고 판정",
+      "cycle": 1730
+    },
+    {
+      "a": "agents/ai-agent-vm-isolation-security-hardening",
+      "b": "harness-engineering/llm-harness-sandbox-hardening-microvm-principles",
+      "reason": "앞쪽은 자율 에이전트의 VM 탈출을 위협 모델로 두고 제어 플레인과 실행 환경 분리, 측면 이동·유출 차단을 다룸. 뒤쪽은 LLM 이 생성한 코드를 돌리는 샌드박스의 MicroVM 원칙(전용 게스트 커널, 커널 최소화, eBPF/LSM 관찰, 자격 증명 외부 통제)과 컨테이너 적용법. 서로 다른 기사에서 나온 scout 엔트리이고 KVM·seccomp·egress 필터링 언급만 겹침. 앞부분 본문과 목차 기준 판정(뒤쪽 절반은 목차만 봄)",
+      "cycle": 1730
     }
   ]
 }

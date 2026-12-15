@@ -11,7 +11,7 @@ tags:
   - Microservices
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/llm-engine-integration-harness-design-patterns, prompt-engineering/multi-llm-routing-design-patterns-cost-performance, harness-engineering/ai-model-router-cost-performance-optimization, harness-engineering/llm-api-dependency-reassessment-model-diversification, harness-engineering/multi-llm-inference-load-balancing-failover-design, infrastructure/high-availability-llm-disaster-recovery-retry-patterns, harness-engineering/llm-prompt-routing-dynamic-optimization, harness-engineering/multi-llm-foundation-model-unified-harness-patterns, harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration]
+connections: [harness-engineering/llm-engine-integration-harness-design-patterns, prompt-engineering/multi-llm-routing-design-patterns-cost-performance, harness-engineering/ai-model-router-cost-performance-optimization, harness-engineering/llm-api-dependency-reassessment-model-diversification, harness-engineering/multi-llm-inference-load-balancing-failover-design, infrastructure/high-availability-llm-disaster-recovery-retry-patterns, harness-engineering/llm-prompt-routing-dynamic-optimization, harness-engineering/multi-llm-foundation-model-unified-harness-patterns, harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration, harness-engineering/multi-llm-external-tool-orchestration-patterns, agents/llm-agent-dynamic-tool-selection-optimization, harness-engineering/dynamic-ai-model-routing-cost-performance, agents/advanced-ai-agent-tool-use-patterns, harness-engineering/deepseek-harness-plugin-architecture-playbook-enhancement, harness-engineering/llm-hallucination-reduction-data-tool-harness-patterns]
 status: draft
 description: 다양한 LLM API를 표준화된 인터페이스로 통합하여 유연성, 안정성, 비용 효율성을 극대화하는 하네스 아키텍처 구현 전략을 제시합니다.
 type: entry
@@ -65,6 +65,14 @@ LLM 만이 아니라 외부 API 도 같은 하네스로 묶을 때 추가되는 
 - **관측**: 요청·응답뿐 아니라 라우팅 결정과 에러도 로그로 남긴다.
 
 단일 LLM 만 쓰거나 외부 API 연동이 거의 없는 단순한 프로젝트라면 하네스의 초기 설계·구현 비용이 이득보다 크다.
+
+### 7. 도구 오케스트레이터와 컨텍스트 관리
+
+LLM 이 외부 도구를 직접 고르고 호출하는 구성에서는 6번의 어댑터 위에 두 가지가 더 필요하다.
+
+- **도구 오케스트레이터 (Tool Orchestrator)**: LLM 의 도구 사용 요청을 받아 해당 도구의 API 호출로 바꿔 실행하고, 결과를 LLM 이 이해할 수 있는 형식으로 되돌린다. 도구 사용의 안전성 검사와 비용 제어 로직을 여기에 둘 수 있다.
+- **컨텍스트 관리 (Context Management)**: 여러 LLM·도구 호출 사이에서 대화 상태와 필요한 정보를 일관되게 유지한다. 장기 기억, 세션 컨텍스트, 관련 문서 검색(RAG)을 맡는다.
+- **보안**: 연결되는 LLM 과 도구가 늘수록 민감 정보 노출 경로도 늘어난다. API 키 관리와 접근 제어에 더해 프롬프트 인젝션 방어를 하네스 수준에서 다룬다.
 
 ## LLM 하네스 아키텍처 다이어그램
 
@@ -254,6 +262,8 @@ LLM 하네스 아키텍처는 많은 이점을 제공하지만, 고려해야 할
 *   **유지보수 및 업데이트 부담 vs. 통합된 관리 경험**: 여러 LLM API가 변경될 때마다 해당 어댑터를 업데이트해야 하는 유지보수 부담이 발생합니다. 언제 좋은가: 다양한 LLM의 통합과 관리가 중앙 집중화되어 장기적으로 개발 및 운영의 효율성을 높일 수 있을 때 좋습니다. 언제 나쁜가: 팀의 리소스가 제한적이고, LLM API 변경 빈도가 매우 낮을 것으로 예상되는 경우 각 어댑터의 개별적인 유지보수가 부담이 될 수 있습니다.
 *   **맞춤형 기능 구현 vs. 표준화 제약**: 하네스 내에서 특정 LLM의 고유한 기능을 완벽히 추상화하기 어려울 수 있으며, 최신 기능 반영이 늦어질 수 있습니다. 언제 좋은가: 대부분의 LLM이 공통적으로 제공하는 핵심 기능(예: 텍스트 생성, 임베딩)을 주로 사용하며, 인터페이스의 일관성이 중요한 경우 좋습니다. 언제 나쁜가: 특정 LLM의 독점적인 고급 기능(예: 복잡한 function calling, 멀티모달 입력)을 적극적으로 활용해야 하며, 이를 하네스 계층으로 완전히 캡슐화하기 어려운 경우 제약이 될 수 있습니다.
 
+*   **중앙 집중식 제어 vs. 분산된 자율성**: 하네스는 LLM 과 도구의 선택, 실행 순서, 컨텍스트 흐름을 중앙에서 제어하는 경향이 있습니다. 언제 좋은가: 시스템의 일관성과 관리 용이성이 중요할 때. 언제 나쁜가: 개별 에이전트가 스스로 결정하고 적응해야 하는 고도로 자율적인 에이전트 시스템에서는 중앙 제어가 병목이 됩니다.
+
 ## 실전 체크리스트
 
 LLM 하네스 아키텍처를 프로젝트에 성공적으로 적용하기 위한 실전 체크리스트입니다.
@@ -265,3 +275,4 @@ LLM 하네스 아키텍처를 프로젝트에 성공적으로 적용하기 위�
 *   - [ ] **보안 및 인증 관리 강화**: 각 LLM 벤더의 API 키를 환경 변수, Secrets Manager 등으로 안전하게 관리하고, 하네스 자체에 대한 접근 제어 및 인증/인가 메커니즘을 견고하게 설계했는가?
 *   - [ ] **캐싱 전략 적용 및 효과 측정**: 반복적인 프롬프트나 예측 가능한 응답에 대한 캐싱 메커니즘(예: Redis)을 구현하고, 캐시 적중률(hit ratio) 및 비용 절감 효과를 지속적으로 모니터링하여 최적화하고 있는가?
 *   - [ ] **성능 및 부하 테스트 수행**: 하네스 계층이 추가됨으로 인한 성능 저하를 최소화하기 위해 충분한 부하 테스트를 수행하고, SLA(Service Level Agreement)를 충족하는지 검증했는가?
+*   - [ ] **외부 도구 추상화 계층 분리**: 각 외부 도구의 어댑터 인터페이스가 분리되어 있어, 새 도구를 추가할 때 기존 코드를 고치지 않고 확장할 수 있는지 확인합니다.
