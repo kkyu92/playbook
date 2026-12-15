@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1308,
+  "totalInvocations": 1309,
   "skipped": 33,
-  "searched": 1275,
-  "hit": 664,
+  "searched": 1276,
+  "hit": 665,
   "noMatch": 611,
-  "lastUpdated": "2026-12-15T00:18:31.864Z",
+  "lastUpdated": "2026-12-15T00:27:57.419Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -431,7 +431,9 @@
     "reports/week-2026-44": 1,
     "infrastructure/critical-database-backup-recovery-validation-system": 1,
     "agents/multi-agent-system-efficient-communication-collaboration": 1,
-    "harness-engineering/glm52-zcode-multi-agent-harness-playbook-enhancement": 1
+    "harness-engineering/glm52-zcode-multi-agent-harness-playbook-enhancement": 1,
+    "harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns": 1,
+    "harness-engineering/llm-app-deployment-scaling-design-patterns": 1
   },
   "noMatchQueries": [
     {
@@ -546,6 +548,6 @@
     "journal weekly report isolated nodes no connections exempt": 1,
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1
   },
-  "keywordSearched": 87,
-  "totalQueries": 1352
+  "keywordSearched": 88,
+  "totalQueries": 1353
 }

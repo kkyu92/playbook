@@ -11,7 +11,7 @@ tags:
   - CI/CD
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/llm-app-deployment-scaling-design-patterns, harness-engineering/scalable-ai-model-deployment-best-practices, harness-engineering/realtime-large-scale-ai-model-serving-harness-patterns, harness-engineering/llm-inference-distributed-load-balancing-architecture, harness-engineering/llm-application-mlops-pipeline-build-strategy, harness-engineering/ai-model-performance-monitoring-automated-rollback, harness-engineering/llm-gpu-inference-optimization-cost-management, harness-engineering/llm-inference-dynamic-load-balancing-resource-management, harness-engineering/llm-deployment-caching-strategies-inference-optimization, harness-engineering/large-scale-ai-model-serving-harness-optimization]
+connections: [harness-engineering/llm-app-deployment-scaling-design-patterns, harness-engineering/scalable-ai-model-deployment-best-practices, harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving, harness-engineering/llm-application-mlops-pipeline-build-strategy, harness-engineering/ai-model-performance-monitoring-automated-rollback, harness-engineering/llm-gpu-inference-optimization-cost-management, harness-engineering/llm-deployment-caching-strategies-inference-optimization, harness-engineering/large-scale-ai-model-serving-harness-optimization]
 status: draft
 description: 대규모 언어 모델(LLM) 애플리케이션의 안정적이고 효율적인 배포를 위한 MLOps 파이프라인 구축 전략을 다룹니다.
 type: entry
@@ -151,6 +151,36 @@ graph TD
 
 카나리·Blue/Green 으로 점진 배포할 때는 "언제 되돌릴지"를 사람 판단에 맡기지 말고 지표 임계값으로 정해 둔다. 새 모델 버전이나 프롬프트 변경 뒤 응답 품질 점수, 오류율, 지연이 임계값을 넘으면 자동 롤백하거나 담당 팀에 즉시 알림이 가야 한다. 롤백 대상에는 코드뿐 아니라 프롬프트·모델 설정 버전도 포함된다.
 
+## 모델 레지스트리와 재현성
+
+코드·프롬프트와 별개로, 학습된 모델 자체를 레지스트리(MLflow, BentoML, Kubeflow 등)에서 관리한다. 모델 아티팩트와 함께 학습 데이터셋, 파라미터, 성능 지표를 버전마다 기록하고 각 버전을 특정 배포와 연결해 둔다. 이 연결이 있어야 "지금 프로덕션에 있는 버전이 무엇으로 만들어졌는가" 를 답할 수 있고, 같은 버전을 다시 만들거나 되돌릴 수 있다. 감사 대응에도 같은 기록을 쓴다.
+
+## 데이터 파이프라인과 피드백 루프
+
+배포 파이프라인은 모델과 코드만 흐르지 않는다.
+
+- **데이터 쪽**: RAG 를 쓰는 서비스는 수집 → 정제 → 임베딩 생성 → 벡터 스토어 갱신이 계속 돌아야 한다. 이 흐름에 데이터 품질 검증과 드리프트 감지를 넣는다.
+- **평가 쪽**: 오프라인 평가(배포 전 평가셋)와 온라인 평가(실 트래픽 지표)를 둘 다 두고, 환각·편향처럼 지표로 잡기 어려운 문제는 사람이 검토하는 단계로 보완한다.
+- **되먹임**: 모니터링과 사용자 피드백에서 나온 결과가 데이터 개선이나 재학습 파이프라인의 입력으로 이어져야 한다. 성능 저하를 감지하고도 사람이 수동으로 데이터를 모아야 한다면 루프가 닫히지 않은 것이다.
+
+## 배포 대상 선택
+
+같은 파이프라인이라도 어디에 올리느냐에 따라 운영 방식이 달라진다.
+
+| 대상 | 맞는 경우 | 주의할 점 |
+|---|---|---|
+| Kubernetes + GitOps(Argo CD, FluxCD) | 지속적인 트래픽, 클라우드·온프레미스 간 이식성이 필요할 때 | 클러스터 운영 인력이 필요하다 |
+| 서버리스(Lambda, Cloud Run 등) | 간헐적이거나 예측하기 어려운 트래픽. 유휴 시 비용이 없다 | 콜드 스타트, 대형 모델·GPU 제약 |
+| 엣지 | 저지연, 데이터가 기기를 벗어나면 안 될 때, 대역폭이 좁을 때 | 경량 모델과 온디바이스 런타임(ONNX Runtime, TFLite)이 전제 |
+| 하이브리드·멀티 클라우드 | 벤더 종속 회피, 재해 복구, 규제 대응 | 환경마다 다른 부분을 감싸는 공통 계층이 없으면 복잡도가 그대로 드러난다 |
+
+## 조직 규모와 거버넌스
+
+- **배포 통제를 어디에 둘 것인가**: 팀이 작거나 규제가 엄격하면 배포 정책과 인프라를 중앙에서 관리하는 편이 일관성과 보안을 지키기 쉽다. 여러 팀이 서로 다른 서비스를 만드는 조직에서는 중앙 통제가 병목이 되므로 팀별 파이프라인을 허용하되 공통 기준만 중앙에 둔다.
+- **공통 템플릿 vs 서비스별 전략**: 임베딩·분류처럼 형태가 비슷한 모델을 여러 개 배포할 때는 공통 템플릿이 속도와 관리 비용에 유리하다. 실시간 LLM 서비스, 엣지 배포, 멀티모달처럼 요구가 특수한 경우에는 템플릿만으로 부족하다.
+- **규정 준수**: 개인정보 규정(GDPR, CCPA), 모델 사용 정책, 접근 기록을 파이프라인 설계 단계에서 반영한다. 모델 아티팩트·파이프라인·추론 엔드포인트에 최소 권한을 적용하고 접근을 감사할 수 있게 남긴다. 보안 절차가 엄격할수록 배포·테스트 과정이 번거로워지므로 서비스 민감도에 맞춰 수준을 정한다.
+- **비용**: 예측 가능한 부하는 예약 인스턴스, 지연을 허용하는 배치 작업은 스팟 인스턴스나 서버리스로 돌리고, 쓰지 않는 모델은 자원을 반납한다. 지연이 중요한 서비스에 같은 방식을 적용하면 품질이 떨어진다.
+
 ## 트레이드오프
 
 대규모 LLM 배포 파이프라인을 구축할 때 고려해야 할 주요 트레이드오프는 다음과 같습니다.
@@ -178,6 +208,11 @@ graph TD
 ## 실전 체크리스트
 
 LLM 배포 파이프라인을 구축하거나 개선할 때 다음 항목들을 검증해야 합니다.
+
+*   [ ] 모델 아티팩트와 학습 메타데이터가 **모델 레지스트리**에 버전별로 등록되고, 특정 버전을 데이터셋과 코드로부터 다시 만들 수 있는가?
+*   [ ] 카나리 전환에 **수치 기준**이 있는가? (예: 트래픽 5% 로 시작해 1시간 동안 오류율 0.1% 미만이면 확대)
+*   [ ] 사용자 피드백과 평가 결과가 데이터 개선·재학습 파이프라인으로 **자동 연결**되는가?
+*   [ ] 장애 복구 목표(**RTO/RPO**)가 숫자로 정해져 있는가?
 
 *   [ ] LLM 모델 및 프롬프트 변경 시, **자동화된 테스트 스위트** (Hallucination, 안전성, 성능, 정확성)가 성공적으로 실행되고 결과를 보고하는가?
 *   [ ] 배포 파이프라인이 컨테이너화된 LLM 서비스를 프로덕션 환경에 **15분 이내에 배포**하고 필요 시 이전 버전으로 **롤백**할 수 있는가?

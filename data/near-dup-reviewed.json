@@ -354,6 +354,12 @@
       "b": "agents/multi-agent-collaboration-protocol-design",
       "reason": "앞쪽은 충돌 해결(협상·중재·투표·자원 예약, 사전 예방 vs 사후 대응), 뒤쪽은 통신 프로토콜 설계(메시지 구조·채널·동기/비동기·보안, Pub/Sub 작업 분배 주의). 계약망 프로토콜만 겹침",
       "cycle": 1718
+    },
+    {
+      "a": "harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving",
+      "b": "harness-engineering/llm-app-deployment-scaling-design-patterns",
+      "reason": "앞쪽은 요청을 어느 모델·인스턴스로 보낼지(라우팅 신호, 게이트웨이, 배치·테넌시), 뒤쪽은 배포·스케일링 전반(마이크로서비스, 비동기 큐, 캐싱, 서빙 엔진, 급증 대응). 로드밸런싱 소절만 겹침",
+      "cycle": 1720
     }
   ]
 }

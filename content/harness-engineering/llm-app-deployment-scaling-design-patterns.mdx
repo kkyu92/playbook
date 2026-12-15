@@ -11,7 +11,7 @@ tags:
   - Architecture
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/efficient-large-scale-llm-deployment-mlops, infrastructure/high-availability-llm-disaster-recovery-retry-patterns, harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving, project-ops/mlops-pipeline-design-ai-model-deployment-monitoring, harness-engineering/microservice-harness-architecture-large-scale-ai, harness-engineering/llm-inference-distributed-load-balancing-architecture, harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns, harness-engineering/llm-workflow-orchestration-harness-production-patterns, frontend-ai/dynamic-frontend-generative-ui-implementation]
+connections: [harness-engineering/efficient-large-scale-llm-deployment-mlops, infrastructure/high-availability-llm-disaster-recovery-retry-patterns, harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving, project-ops/mlops-pipeline-design-ai-model-deployment-monitoring, harness-engineering/microservice-harness-architecture-large-scale-ai, harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns, harness-engineering/llm-workflow-orchestration-harness-production-patterns, frontend-ai/dynamic-frontend-generative-ui-implementation]
 status: draft
 description: 대규모 언어 모델(LLM) 기반 애플리케이션의 안정적이고 효율적인 배포 및 스케일링을 위한 핵심 디자인 패턴과 전략을 탐구합니다.
 type: entry
@@ -267,6 +267,21 @@ graph TD
 - **관측 가능성**: 로그·메트릭·추적을 갖춰 컴포넌트별 지연과 병목을 본다. 피크 트래픽 부하 테스트로 오토스케일링이 실제로 따라오는지 확인한다.
 - **배포 일관성**: 인프라·애플리케이션 설정을 Git 으로 관리하고 CI/CD 로만 배포한다 (GitOps).
 
+### 서빙 엔진과 GPU 자원
+
+- **서빙 엔진 선택**: NVIDIA Triton Inference Server, Seldon Core, KServe 같은 범용 엔진은 한 인스턴스에서 여러 모델을 서비스하고(멀티 모델 서빙), 요청을 묶어 추론하며(배치), 필요에 따라 모델을 올리고 내린다. 여러 종류의 모델을 운영하는 플랫폼에 맞다. 단일 LLM 에서 성능을 끝까지 끌어내야 하면 vLLM 같은 특화 스택이 더 빠르지만 다른 모델로 넓히기 어렵다.
+- **GPU 스케줄링**: Kubernetes 에서는 NVIDIA GPU Operator 로 GPU 를 할당하고, 작은 추론 워크로드는 GPU 한 장을 여러 인스턴스로 나누는 MIG(Multi-Instance GPU)로 활용률을 올린다. 설정과 운영에 Kubernetes·GPU Operator 지식이 필요하다.
+- **추론 최적화**: ONNX Runtime, TensorRT, OpenVINO 같은 최적화 엔진과 양자화로 모델 크기와 추론 시간을 줄인다. 스케일 아웃 전에 인스턴스당 처리량부터 올리는 수단이다.
+
+### 트래픽 급증 대응
+
+급증은 두 가지로 나뉜다. 갑작스러운 유입(스파이크)은 큐로 받아 내고 미리 띄워 둔 인스턴스로 버티는 문제이고, 지속적인 증가는 용량 계획과 오토스케일링 기준을 다시 잡는 문제다.
+
+- **큐와 백프레셔**: 메시지 큐가 요청을 버퍼링해 백엔드가 처리 가능한 속도로만 받게 한다. 큐 길이와 컨슈머 지연(consumer lag)을 지켜봐야 밀리기 시작한 시점을 안다. 큐 길이 기준 오토스케일링(KEDA)과 짝을 이룬다.
+- **콜드 스타트**: 모델 로딩이 길어 인스턴스를 새로 띄워도 바로 받지 못한다. 피크 전에 미리 띄워 두는 사전 워밍업을 스케일링 정책에 넣는다.
+- **엣지·CDN 캐싱**: 결과가 같은 요청은 인메모리 캐시뿐 아니라 CDN 이나 엣지에서 돌려줄 수 있다.
+- **분산 트레이싱**: 서비스가 나뉘면 어디서 느려졌는지 지표만으로 찾기 어렵다. OpenTelemetry·Jaeger 로 요청 흐름을 따라가 병목을 찾는다.
+
 ## 트레이드오프 (Trade-offs)
 
 LLM 애플리케이션의 배포 및 스케일링 디자인 패턴은 여러 요소를 복합적으로 고려해야 합니다. 각 패턴에는 장단점이 명확하며, 프로젝트의 특성과 요구사항에 따라 적절한 선택이 필요합니다.
@@ -301,4 +316,8 @@ LLM 기반 애플리케이션을 성공적으로 배포하고 스케일링하기
 - [ ] **캐싱 전략 구현 및 검증:** 자주 사용되는 LLM 응답, 임베딩, 또는 중간 처리 결과를 캐시하고, 캐시 무효화(cache invalidation) 정책은 명확하며 올바르게 동작하는가?
 - [ ] **지능형 로드 밸런싱 및 라우팅 구성:** 여러 LLM 인스턴스 또는 다양한 LLM 모델 간에 트래픽을 효율적으로 분산하고, 특정 조건에 따라 동적으로 라우팅하는 시스템을 구축했는가? (예: 비용, 성능 기준)
 - [ ] **모델 버전 관리 및 A/B 테스트 파이프라인:** 새로운 LLM 모델 버전 또는 파인튜닝된 모델을 안전하게 배포하고 A/B 테스트를 통해 성능을 검증할 수 있는 MLOps 파이프라인이 준비되었는가?
+- [ ] **지연 시간 예산:** 엔드포인트별 P90/P99 지연 목표를 정하고 실제 값을 계속 재고 있는가?
+- [ ] **한계 부하 테스트:** 예상 최대 트래픽보다 높은 부하로 시스템이 어디서 꺾이는지 확인하고, 스케일링 임계값을 그 결과에 맞췄는가?
+- [ ] **큐 밀림 감시:** 큐 길이와 컨슈머 지연에 알림이 걸려 있는가?
+- [ ] **캐시 효과 측정:** 캐시 히트율과 캐싱 전후 응답 시간을 실제로 재 보았는가?
 - [ ] **모니터링 및 알림 시스템 구축:** LLM 서비스의 지연 시간, 처리량, 에러율, 비용 등을 실시간으로 모니터링하고, 이상 징후 발생 시 자동으로 알림을 받을 수 있는 시스템이 구축되었는가?
