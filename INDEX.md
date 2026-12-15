@@ -1,5 +1,5 @@
 # Playbook Wiki Index
-Updated: 2026-12-15T00:38:00.443Z
+Updated: 2026-12-15T00:41:43.089Z
 
 ## 엔트리 (1150개)
 
@@ -414,7 +414,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [RAG Chunking Strategies: Maximizing Retrieval Relevance](wiki/harness-engineering/rag-chunking-strategies-retrieval-relevance-optimization) — confidence: 1, status: archived
 - [RAG Pipeline Optimization - Performance and Cost Efficiency Patterns](wiki/harness-engineering/rag-pipeline-performance-cost-optimization-patterns) — confidence: 1, status: draft
 - [실시간 RAG 데이터 관리 — 업데이트 및 캐싱 전략](wiki/harness-engineering/rag-realtime-data-updates-caching) — confidence: 1, status: draft
-- [RAG 시스템 최적화 — 청크 전략 및 임베딩 기법](wiki/harness-engineering/rag-system-chunking-embedding-optimization) — confidence: 1, status: draft
+- [RAG 시스템 최적화 — 청크 전략 및 임베딩 기법](wiki/harness-engineering/rag-system-chunking-embedding-optimization) — confidence: 1, status: archived
 - [실시간 AI 서비스 Latency 최적화: Harness 구성 및 배포 전략](wiki/harness-engineering/realtime-ai-latency-optimization-harness-deployment) — confidence: 1, status: draft
 - [AI Model Safety & Reliability — Real-time Stream Validation Harness Pattern](wiki/harness-engineering/realtime-ai-model-safety-validation-stream-harness) — confidence: 1, status: draft
 - [Real-time AI Services: Automated Deployment and Rollback for Stability](wiki/harness-engineering/realtime-ai-service-automated-deployment-rollback) — confidence: 1, status: draft
@@ -1133,7 +1133,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [RAG 임베딩 데이터 최적화 — 고성능 검색을 위한 관리 패턴](wiki/data-engineering/rag-embedding-data-optimization-management-patterns) — confidence: 1, status: archived
 - [RAG 시스템 임베딩 업데이트 파이프라인 — 실시간 정보 반영 및 성능 유지 전략](wiki/data-engineering/rag-embedding-update-pipeline-realtime-strategies) — confidence: 1, status: draft
 - [RAG Search Performance Evaluation - Designing Robust Metrics](wiki/data-engineering/rag-search-performance-evaluation-metrics-design) — confidence: 1, status: archived
-- [RAG System Optimization — Embedding Dataset Construction Patterns](wiki/data-engineering/rag-system-embedding-dataset-optimization-patterns) — confidence: 1, status: draft
+- [RAG System Optimization — Embedding Dataset Construction Patterns](wiki/data-engineering/rag-system-embedding-dataset-optimization-patterns) — confidence: 1, status: archived
 - [RAG 비정형 데이터 전처리 — AI 모델 활용 최적화 전략](wiki/data-engineering/rag-unstructured-data-preprocessing-optimization) — confidence: 1, status: draft
 - [Multi-Source Document to Markdown Conversion Pipeline — Leveraging rdocs2md for LLM Data Preparation](wiki/data-engineering/rdocs2md-document-to-markdown-pipeline) — confidence: 1, status: draft
 - [Rust Low-Memory File Search and MCP Integration — Architecture Patterns for Local AI Agents](wiki/data-engineering/rust-low-memory-file-search-mcp-integration) — confidence: 1, status: archived
@@ -1490,7 +1490,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-rag-integration-hallucination-reduction ↔ agents/rag-autonomous-agent-decision-logic-design-patterns
 - agents/ai-agent-rag-integration-hallucination-reduction ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
 - agents/ai-agent-rag-integration-hallucination-reduction ↔ agents/rag-agent-local-data-source-integration-extension
-- agents/ai-agent-rag-integration-hallucination-reduction ↔ harness-engineering/rag-system-chunking-embedding-optimization
 - agents/ai-agent-rag-integration-hallucination-reduction ↔ context-engineering/llm-knowledge-propagation-connection-mechanisms
 - agents/ai-agent-rag-integration-hallucination-reduction ↔ context-engineering/rag-agent-memory-version-control-lambdadb
 - agents/ai-agent-rag-integration-hallucination-reduction ↔ context-engineering/weft-macos-semantic-search-index-agent-integration
@@ -3524,7 +3523,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - context-engineering/jit-embedding-retrieval-context-cost-scale-invariant ↔ context-engineering/llm-output-validation-drift-jit-semantic-search
 - context-engineering/jit-embedding-retrieval-context-cost-scale-invariant ↔ context-engineering/llm-data-bias-context-engineering-knowledge-graph-enhancemen
 - context-engineering/jit-embedding-retrieval-context-cost-scale-invariant ↔ context-engineering/rust-turbovec-jit-semantic-search-embedding-optimization
-- context-engineering/jit-embedding-retrieval-context-cost-scale-invariant ↔ harness-engineering/rag-system-chunking-embedding-optimization
+- context-engineering/jit-embedding-retrieval-context-cost-scale-invariant ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
 - context-engineering/jit-embedding-retrieval-context-cost-scale-invariant ↔ context-engineering/llm-knowledge-propagation-connection-mechanisms
 - context-engineering/jit-embedding-retrieval-context-cost-scale-invariant ↔ harness-engineering/llm-harness-token-cost-optimization
 - context-engineering/jit-embedding-retrieval-context-cost-scale-invariant ↔ context-engineering/weft-macos-semantic-search-index-agent-integration
@@ -3771,9 +3770,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - data-engineering/on-device-vector-db-jit-semantic-search-lsm-hnsw ↔ context-engineering/rust-turbovec-jit-semantic-search-embedding-optimization
 - data-engineering/rag-data-preprocessing-embedding-optimization-strategies ↔ data-engineering/rag-unstructured-data-preprocessing-optimization
 - data-engineering/rag-data-preprocessing-embedding-optimization-strategies ↔ harness-engineering/rag-pipeline-performance-cost-optimization-patterns
-- data-engineering/rag-data-preprocessing-embedding-optimization-strategies ↔ harness-engineering/rag-system-chunking-embedding-optimization
 - data-engineering/rag-data-preprocessing-embedding-optimization-strategies ↔ data-engineering/vector-db-embedding-data-optimization-patterns
-- data-engineering/rag-data-preprocessing-embedding-optimization-strategies ↔ data-engineering/rag-system-embedding-dataset-optimization-patterns
 - data-engineering/rag-data-preprocessing-embedding-optimization-strategies ↔ data-engineering/url-tracking-parameter-cleansing-knowledge-hub
 - data-engineering/rag-data-preprocessing-embedding-optimization-strategies ↔ harness-engineering/ai-application-performance-bottleneck-diagnosis-resolution
 - data-engineering/rag-data-preprocessing-embedding-optimization-strategies ↔ reports/llm-enhanced-project-reporting-data-driven-insights
@@ -3811,6 +3808,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - data-engineering/rag-search-performance-evaluation-metrics-design ↔ evaluation/rag-application-evaluation-retrieval-generation-quality
 - data-engineering/rag-search-performance-evaluation-metrics-design ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
 - data-engineering/rag-search-performance-evaluation-metrics-design ↔ reports/llm-service-ux-data-performance-reporting-patterns
+- data-engineering/rag-system-embedding-dataset-optimization-patterns ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
 - data-engineering/rag-system-embedding-dataset-optimization-patterns ↔ data-engineering/rag-embedding-update-pipeline-realtime-strategies
 - data-engineering/rag-system-embedding-dataset-optimization-patterns ↔ data-engineering/vector-db-embedding-data-optimization-patterns
 - data-engineering/rag-system-embedding-dataset-optimization-patterns ↔ data-engineering/llm-data-acquisition-high-quality-datasets
@@ -3827,7 +3825,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - data-engineering/rdocs2md-document-to-markdown-pipeline ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
 - data-engineering/rdocs2md-document-to-markdown-pipeline ↔ context-engineering/ai-agent-context-management-project-memory
 - data-engineering/rdocs2md-document-to-markdown-pipeline ↔ data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement
-- data-engineering/rdocs2md-document-to-markdown-pipeline ↔ data-engineering/rag-system-embedding-dataset-optimization-patterns
+- data-engineering/rdocs2md-document-to-markdown-pipeline ↔ data-engineering/vector-db-embedding-data-optimization-patterns
 - data-engineering/rdocs2md-document-to-markdown-pipeline ↔ data-engineering/llm-data-acquisition-high-quality-datasets
 - data-engineering/rust-low-memory-file-search-mcp-integration ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
 - data-engineering/rust-low-memory-file-search-mcp-integration ↔ data-engineering/rag-search-performance-evaluation-metrics-design
@@ -4336,7 +4334,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/rag-application-evaluation-retrieval-generation-quality ↔ frontend-ai/nextjs-security-patching-defense-logic-reinforcement
 - evaluation/rag-application-evaluation-retrieval-generation-quality ↔ project-ops/bifrost-high-speed-enterprise-ai-gateway-integration
 - evaluation/rag-application-evaluation-retrieval-generation-quality ↔ harness-engineering/claude-cookbook-agent-rag-harness-patterns
-- evaluation/rag-application-evaluation-retrieval-generation-quality ↔ harness-engineering/rag-system-chunking-embedding-optimization
+- evaluation/rag-application-evaluation-retrieval-generation-quality ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
 - evaluation/rag-application-evaluation-retrieval-generation-quality ↔ evaluation/realtime-hallucination-evaluation-production-metrics
 - evaluation/rag-application-evaluation-retrieval-generation-quality ↔ evaluation/real-time-llm-hallucination-evaluation-pipeline
 - evaluation/rag-application-evaluation-retrieval-generation-quality ↔ evaluation/real-time-llm-production-performance-evaluation-automation
@@ -5869,10 +5867,13 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/rag-pipeline-performance-cost-optimization-patterns ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
 - harness-engineering/rag-pipeline-performance-cost-optimization-patterns ↔ prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation
 - harness-engineering/rag-pipeline-performance-cost-optimization-patterns ↔ agents/ai-agent-rag-integration-hallucination-reduction
-- harness-engineering/rag-pipeline-performance-cost-optimization-patterns ↔ harness-engineering/rag-system-chunking-embedding-optimization
 - harness-engineering/rag-pipeline-performance-cost-optimization-patterns ↔ harness-engineering/rag-realtime-data-updates-caching
 - harness-engineering/rag-realtime-data-updates-caching ↔ harness-engineering/realtime-data-stream-ai-harness-design-patterns
+- harness-engineering/rag-system-chunking-embedding-optimization ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
+- harness-engineering/rag-system-chunking-embedding-optimization ↔ harness-engineering/rag-pipeline-performance-cost-optimization-patterns
 - harness-engineering/rag-system-chunking-embedding-optimization ↔ prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation
+- harness-engineering/rag-system-chunking-embedding-optimization ↔ agents/ai-agent-rag-integration-hallucination-reduction
+- harness-engineering/rag-system-chunking-embedding-optimization ↔ context-engineering/jit-embedding-retrieval-context-cost-scale-invariant
 - harness-engineering/realtime-ai-latency-optimization-harness-deployment ↔ harness-engineering/llm-app-deployment-scaling-design-patterns
 - harness-engineering/realtime-ai-latency-optimization-harness-deployment ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
 - harness-engineering/realtime-ai-latency-optimization-harness-deployment ↔ harness-engineering/realtime-llm-latency-optimization-patterns
@@ -6758,6 +6759,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - prompt-engineering/prompt-injection-defense-hidden-command-hardening ↔ evaluation/ai-vulnerability-guard-test-enhancement
 - prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation ↔ agents/llm-autonomous-agents-long-term-memory-learning-system
 - prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation ↔ agents/ai-agent-rag-integration-hallucination-reduction
+- prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
 - prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation ↔ reports/llm-enhanced-project-reporting-data-driven-insights
 - prompt-engineering/rag-prompt-optimization-techniques ↔ prompt-engineering/llm-prompt-optimization-role-definition-constraint-design
 - prompt-engineering/rag-prompt-optimization-techniques ↔ prompt-engineering/prompt-versioning-and-testing
