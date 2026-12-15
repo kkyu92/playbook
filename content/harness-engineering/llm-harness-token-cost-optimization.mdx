@@ -10,9 +10,9 @@ tags:
   - resource-management
   - ai-efficiency
 confidence: 1
-connections: [harness-engineering/llm-cost-optimization-design-patterns, harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns, prompt-engineering/llm-prompt-caching-cost-optimization-patterns, harness-engineering/claude-code-harness-token-efficiency-optimization, harness-engineering/dynamic-llm-routing-system-implementation-patterns, harness-engineering/llm-gpu-inference-optimization-cost-management, context-engineering/jit-embedding-retrieval-context-cost-scale-invariant, agents/minimax-m3-1-flash-agent-performance-cost-optimization, context-engineering/llm-context-engineering-drift-detection-optimization, harness-engineering/multi-llm-api-standardization-harness-architecture]
+connections: [harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns, prompt-engineering/llm-prompt-caching-cost-optimization-patterns, harness-engineering/claude-code-harness-token-efficiency-optimization, harness-engineering/dynamic-llm-routing-system-implementation-patterns, harness-engineering/llm-gpu-inference-optimization-cost-management, context-engineering/jit-embedding-retrieval-context-cost-scale-invariant, agents/minimax-m3-1-flash-agent-performance-cost-optimization, context-engineering/llm-context-engineering-drift-detection-optimization, harness-engineering/multi-llm-api-standardization-harness-architecture, harness-engineering/llm-cost-optimization-token-streaming-caching-systems, harness-engineering/ai-model-router-cost-performance-optimization, project-ops/ai-api-quota-monitoring-integrated-dashboard]
 status: draft
-description: LLM 기반 Harness 솔루션의 지속 가능한 운영을 위해 토큰 사용량 절감 및 비용 효율화 전략을 심층 분석합니다.
+description: LLM 기반 Harness 솔루션의 지속 가능한 운영을 위해 토큰 사용량 절감 및 비용 효율화 전략을 심층 분석합니다. (cycle 1728 에서 비용 최적화 설계 패턴 엔트리 통합)
 type: entry
 source: gap-pull
 ---
@@ -26,6 +26,7 @@ LLM(Large Language Model) 기반 솔루션의 확산과 함께, 토큰 사용량
 프롬프트 엔지니어링은 LLM의 행동을 유도하는 가장 기본적인 방법이지만, 토큰 사용량에 직접적인 영향을 미칩니다. 2026년의 최신 트렌드는 단순한 길이 축소를 넘어, 컨텍스트의 관련성과 압축률을 극대화하는 방향으로 진화하고 있습니다.
 
 *   **컨텍스트 윈도우 최적화 (Context Window Optimization)**: 모든 관련 정보를 통째로 전달하기보다, RAG(Retrieval Augmented Generation) 패턴을 통해 필요한 정보만 선별적으로 주입하고, 장기적인 대화는 요약(summarization) 또는 캐싱(caching)을 활용하여 이전 대화의 핵심만 전달합니다. Agentic Context Compaction Trigger Heuristics와 같은 전략이 유용합니다.
+*   **입력 문서 사전 요약 (Content Summarization)**: 긴 문서는 LLM 에 넘기기 전에 더 저렴한 요약 모델이나 자체 알고리즘(키워드 추출 등)으로 줄입니다. RAG 를 쓴다면 검색된 문서의 개수와 길이에 상한을 두는 것이 같은 효과를 냅니다.
 *   **명령어 압축 및 명확화 (Instruction Compression and Clarification)**: LLM이 동일한 작업을 수행하는 데 필요한 토큰 수를 최소화하면서도, 명확하고 모호함 없는 지시를 제공하여 불필요한 반복이나 추론을 줄입니다. 불필요한 서론이나 수식어를 제거하고, 핵심 키워드 중심으로 프롬프트를 구성합니다.
 *   **Few-shot 학습 예제 최적화 (Few-shot Learning Example Optimization)**: Few-shot 예제를 사용할 경우, 가장 대표적이고 모델이 학습할 수 있는 패턴을 효과적으로 보여주는 최소한의 예제만 사용합니다. 각 예제의 길이 또한 면밀히 검토하여 토큰 낭비를 줄입니다.
 
