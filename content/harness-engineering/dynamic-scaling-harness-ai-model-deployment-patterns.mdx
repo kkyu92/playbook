@@ -11,9 +11,9 @@ tags:
   - CloudNative
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/scalable-ai-model-deployment-best-practices, harness-engineering/large-scale-ai-model-serving-harness-optimization, harness-engineering/llm-app-deployment-scaling-design-patterns, harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving, harness-engineering/dynamic-ai-model-routing-cost-performance, harness-engineering/ai-model-router-cost-performance-optimization, harness-engineering/llm-gpu-inference-optimization-cost-management, harness-engineering/realtime-ai-latency-optimization-harness-deployment, harness-engineering/llm-service-realtime-monitoring-auto-scaling]
+connections: [harness-engineering/scalable-ai-model-deployment-best-practices, harness-engineering/large-scale-ai-model-serving-harness-optimization, harness-engineering/llm-app-deployment-scaling-design-patterns, harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving, harness-engineering/dynamic-ai-model-routing-cost-performance, harness-engineering/ai-model-router-cost-performance-optimization, harness-engineering/llm-gpu-inference-optimization-cost-management, harness-engineering/realtime-ai-latency-optimization-harness-deployment, harness-engineering/llm-app-performance-monitoring-system, harness-engineering/realtime-llm-app-performance-monitoring-optimization, evaluation/llm-agent-observability-spanlens-trace-monitoring, harness-engineering/large-scale-llm-harness-deployment-operation-patterns]
 status: draft
-description: AI 모델 추론 워크로드의 자원 활용도와 응답성을 최적화하기 위한 동적 스케일링 하네스 구현 아키텍처 패턴을 탐구합니다.
+description: AI 모델 추론 워크로드의 자원 활용도와 응답성을 최적화하기 위한 동적 스케일링 하네스 구현 아키텍처 패턴을 탐구합니다. (cycle 1729 에서 LLM 서비스 모니터링·자동 스케일링 엔트리 통합)
 type: entry
 source: gap-pull
 ---
@@ -38,6 +38,16 @@ AI 모델 추론(inference) 서비스는 종종 예측 불가능한 트래픽 �
 *   **Memory Usage**: 메모리 사용량
 *   **Queue Length**: 처리 대기 중인 요청 큐 길이 (비동기 워크로드의 경우)
 
+LLM 서빙이라면 일반 메트릭만으로는 부하가 보이지 않으므로 다음을 함께 수집합니다.
+
+*   **TTFT (Time to First Token)** / **전체 응답 시간**: 첫 토큰까지의 시간과 마지막 토큰까지의 시간. 평균보다 P95/P99 를 봅니다.
+*   **TPS (Tokens Per Second)**: 요청 수가 같아도 응답 길이에 따라 부하가 달라지므로 토큰 단위 처리량을 따로 봅니다.
+*   **입력/출력 토큰 수**: 비용과 직결되며 컨텍스트 윈도우를 얼마나 쓰는지 보여 줍니다.
+*   **GPU 메모리 사용량**: 사용률과 별개로 OOM 을 막는 데 필요합니다.
+*   **에러율**: API 실패, 모델 오류, 응답 파싱 오류.
+
+요청 하나가 게이트웨이에서 추론까지 어디서 시간을 쓰는지는 OpenTelemetry 같은 분산 트레이싱으로 따라갑니다.
+
 Prometheus, Grafana, CloudWatch, Stackdriver 같은 도구들이 활용됩니다.
 
 ### 2. 스케일링 트리거 (Scaling Triggers)
@@ -47,6 +57,9 @@ Prometheus, Grafana, CloudWatch, Stackdriver 같은 도구들이 활용됩니다
 *   **임계값 기반 (Threshold-based)**: CPU 사용률이 70%를 초과하면 스케일 아웃(Scale-out)
 *   **대상 추적 기반 (Target Tracking-based)**: 특정 메트릭(예: QPS)을 목표 값(예: 100 QPS/Instance)으로 유지하도록 스케일링
 *   **예측 기반 (Predictive)**: 과거 트래픽 패턴을 학습하여 미래 트래픽을 예측하고 미리 자원을 프로비저닝(pre-provisioning)
+*   **큐 깊이 기반 (Queue Depth-based)**: 로드 밸런서나 API 게이트웨이 대기열에 쌓인 요청 수로 결정. 사용률보다 사용자 요청 부하를 직접 반영
+
+LLM 컨테이너는 모델 로딩 때문에 워밍업이 길어서, 임계값을 넘은 뒤 파드를 늘리면 이미 늦는 경우가 많습니다. 수평 확장은 예측 기반과 함께 쓰고, 모델이 요구하는 최소 자원을 맞추는 일은 수직 확장(인스턴스의 CPU·메모리·GPU 증설)으로 따로 다룹니다.
 
 ### 3. 스케일링 정책 (Scaling Policies)
 
@@ -148,6 +161,14 @@ graph TD
     *   **언제 좋고**: 스케일링 정책의 반응성을 높여 트래픽 변화에 즉각적으로 대응해야 할 때 좋습니다. 빠르게 자원을 확보하여 서비스 품질 저하를 방지할 수 있습니다.
     *   **언제 나쁜지**: 너무 민감하게 반응하는 스케일링 정책은 '스래싱(Thrashing)' 현상(잦은 스케일 업/다운 반복)을 유발하여 시스템 불안정성과 불필요한 비용 증가를 초래할 수 있습니다.
 
+*   **정교한 메트릭 vs. 모니터링 오버헤드 (Granular Metrics vs. Monitoring Overhead)**
+    *   **언제 좋고**: 토큰 단위 지연, GPU 메모리 같은 세밀한 메트릭은 스케일링 기준을 실제 부하에 가깝게 맞추게 해 줍니다.
+    *   **언제 나쁜지**: 수집·저장·전송 비용이 늘고 모니터링 시스템 자체가 부하가 됩니다. 스케일링 결정에 쓰지 않는 메트릭은 분석만 복잡하게 만듭니다.
+
+*   **GPU 공유 vs. 전용 GPU (GPU Sharing vs. Dedicated GPU)**
+    *   **언제 좋고**: 여러 모델이나 추론 요청이 GPU 하나를 나눠 쓰면 활용률이 올라가고 비용이 줄어듭니다.
+    *   **언제 나쁜지**: 워크로드 격리가 어려워 한쪽 부하가 다른 쪽 지연으로 번지고, 지연 시간을 예측하기 어려워집니다.
+
 ## 실전 체크리스트
 
 AI 모델 배포를 위한 동적 스케일링 하네스를 프로젝트에 적용할 때 다음 항목들을 검증해야 합니다.
@@ -159,3 +180,6 @@ AI 모델 배포를 위한 동적 스케일링 하네스를 프로젝트에 적�
 - [ ] **비용 효율성 모니터링**: 유휴 자원 회수(resource reclamation) 메커니즘이 정상적으로 동작하는지, 불필요한 자원 낭비가 없는지 정기적으로 모니터링하고 분석하는 체계가 갖춰져 있는가?
 - [ ] **AI 모델 버전 관리 및 A/B 테스트 통합**: 새로운 AI 모델 버전 배포 또는 A/B 테스트 환경에서 동적 스케일링이 원활하게 통합되어 작동하는지, 자원 할당이 공정하게 이루어지는지 테스트하였는가?
 - [ ] **장애 복구 및 롤백 전략**: 스케일링 과정 또는 모델 자체의 문제로 서비스 장애가 발생했을 때, 안정적인 롤백(rollback) 및 페일오버(failover) 전략이 수립되어 있으며 실제 재해 복구 훈련(DR drill)을 통해 검증되었는가?
+- [ ] **경고 설정**: 핵심 메트릭이 임계값을 넘으면 담당 팀에 알림이 가는가? 같은 경고가 켜졌다 꺼졌다 반복될 때 묶어 주는 억제 설정이 있는가?
+- [ ] **분산 트레이싱**: 요청의 전체 흐름을 추적해 추론 내부의 병목(토큰 생성, 캐시 적중률)을 볼 수 있는가?
+- [ ] **가용 영역 장애 연동**: 특정 가용 영역이나 리전이 내려갔을 때 스케일링이 다른 영역으로의 페일오버와 맞물려 동작하는가?

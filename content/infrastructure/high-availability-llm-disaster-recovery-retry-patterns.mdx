@@ -11,9 +11,9 @@ tags:
   - reliability
   - harness-engineering
 confidence: 1
-connections: [project-ops/api-harness-large-scale-ai-service-integration, project-ops/ai-service-high-availability-fallback-retry-strategies, harness-engineering/scalable-ai-model-deployment-best-practices, harness-engineering/llm-gpu-inference-optimization-cost-management, harness-engineering/llm-application-mlops-pipeline-build-strategy, harness-engineering/efficient-large-scale-llm-deployment-mlops, harness-engineering/reliable-ai-orchestration-layer-patterns, project-ops/twelve-factor-app-playbook-worker-integration, infrastructure/critical-database-backup-recovery-validation-system, harness-engineering/realtime-llm-parallel-processing-harness-design, harness-engineering/realtime-llm-pipeline-robust-error-recovery-patterns, harness-engineering/llm-api-reliability-policy-retry-logic-implementation, harness-engineering/large-scale-ai-model-serving-harness-optimization, harness-engineering/multi-llm-api-standardization-harness-architecture, data-engineering/vector-database-sharding-strategy-rag-optimization]
+connections: [project-ops/api-harness-large-scale-ai-service-integration, harness-engineering/scalable-ai-model-deployment-best-practices, harness-engineering/llm-gpu-inference-optimization-cost-management, harness-engineering/llm-application-mlops-pipeline-build-strategy, harness-engineering/efficient-large-scale-llm-deployment-mlops, harness-engineering/reliable-ai-orchestration-layer-patterns, project-ops/twelve-factor-app-playbook-worker-integration, infrastructure/critical-database-backup-recovery-validation-system, harness-engineering/realtime-llm-parallel-processing-harness-design, harness-engineering/realtime-llm-pipeline-robust-error-recovery-patterns, harness-engineering/llm-api-reliability-policy-retry-logic-implementation, harness-engineering/large-scale-ai-model-serving-harness-optimization, harness-engineering/multi-llm-api-standardization-harness-architecture, data-engineering/vector-database-sharding-strategy-rag-optimization, agents/concurrent-fault-tolerant-ai-workflow-design-patterns, prompt-engineering/llm-call-orchestration-reliability-enhancement, infrastructure/operational-resilience-emergency-management-tooling, evaluation/llm-api-dependency-risk-mitigation-strategy, harness-engineering/llm-app-deployment-scaling-design-patterns, harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving, harness-engineering/realtime-ai-service-automated-deployment-rollback]
 status: draft
-description: LLM 기반 서비스의 예측 불가능한 오류에 대응하여 안정적인 운영을 보장하는 장애 복구 및 재시도 전략을 다룹니다.
+description: LLM 기반 서비스의 예측 불가능한 오류에 대응하여 안정적인 운영을 보장하는 장애 복구 및 재시도 전략을 다룹니다. (cycle 1729 에서 AI 서비스 폴백·재시도 엔트리 통합)
 type: entry
 source: gap-pull
 ---
@@ -137,6 +137,13 @@ graph TD
 
 자주 요청되는 질문이나 중요하지만 실시간 응답이 필수적이지 않은 시나리오에서는 LLM 응답을 캐싱하여 API 호출 횟수를 줄이고, LLM 서비스 장애 시 캐시된 응답을 제공할 수 있습니다. 또한, 예측 불가능한 LLM 오류 발생 시 사용자 경험 저하를 최소화하기 위해 미리 정의된 폴백(Fallback) 응답을 제공하는 것이 중요합니다. 이는 "지금은 서비스를 이용할 수 없습니다"와 같은 일반적인 메시지부터, 특정 도메인에 특화된 정적 응답까지 다양하게 구성할 수 있습니다.
 
+폴백은 응답 품질을 얼마나 내주느냐에 따라 네 단계로 나눠 설계합니다.
+
+*   **정적 폴백 (Static Fallback)**: 미리 정해 둔 기본값이나 고정 응답을 돌려줍니다. 추천이 실패하면 인기 상품 목록을 보여 주는 식입니다.
+*   **캐시 폴백 (Cache Fallback)**: 이전에 성공한 같은 요청의 결과를 돌려줍니다. 최신은 아니지만 유효한 정보입니다.
+*   **간소화된 모델 폴백 (Simplified Model Fallback)**: 더 작고 빠른 모델, 온디바이스 모델, 규칙 기반 시스템으로 내려갑니다. 클라우드까지의 네트워크가 끊겨도 동작하도록 에지·클라이언트 기기의 경량 모델을 이 단계에 두기도 합니다.
+*   **동적 폴백 (Dynamic Fallback)**: 여러 벤더·인스턴스 가운데 지금 응답 가능한 곳을 골라 보냅니다. 위의 다중 모델/벤더 전략이 이 단계입니다.
+
 ### 능동적 모니터링 및 AI 기반 예측 (Proactive Monitoring and AI-driven Prediction)
 
 2026년에는 LLM 애플리케이션의 안정성을 위해 AI 기반의 예측 모니터링 시스템이 더욱 중요해질 것입니다. 이는 LLM API 응답 시간, 오류율, 토큰 사용량 등을 실시간으로 분석하여 잠재적 장애 징후를 사전에 감지하고, 심지어는 특정 모델의 성능 저하나 아웃티지를 예측하여 선제적으로 트래픽을 다른 모델로 라우팅하는 데 활용됩니다. 이상 감지(Anomaly Detection) 모델이 LLM 응답의 품질 저하를 조기에 파악하여 장애 복구 프로세스를 자동 트리거할 수도 있습니다.
@@ -160,6 +167,9 @@ LLM 애플리케이션의 고가용성 전략을 설계할 때는 다음과 같�
 *   **모델 다양성 vs. 일관성 (Model Diversity vs. Consistency)**:
     *   **언제 좋은가**: 여러 모델을 사용하는 전략은 특정 모델의 편향, 성능 저하, 또는 중단에 대응할 수 있는 유연성을 제공합니다.
     *   **언제 나쁜가**: 다른 LLM 모델들은 응답 스타일, 품질, 심지어 안전성 가이드라인이 다를 수 있습니다. 이로 인해 사용자에게 일관되지 않은 경험을 제공하거나, 후처리 로직의 복잡성을 증가시킬 수 있습니다.
+*   **데이터 신선도 vs. 폴백 효용 (Data Freshness vs. Fallback Efficacy)**:
+    *   **언제 좋은가**: 실시간성이 중요하지 않거나 내용이 자주 바뀌지 않는 맥락에서는 캐시 폴백과 간소화된 모델 폴백이 서비스 중단보다 훨씬 낫습니다.
+    *   **언제 나쁜가**: 캐시된 응답과 작은 모델의 응답은 주 모델의 최신 정보를 반영하지 못합니다. 시세·재고처럼 오래된 답이 틀린 답이 되는 영역에서는 폴백 대신 명시적인 실패를 돌려주는 편이 안전합니다.
 
 ## 실전 체크리스트 (Practical Checklist)
 
@@ -172,3 +182,6 @@ LLM 애플리케이션에 장애 복구 및 재시도 패턴을 적용할 때 �
 *   [ ] **모니터링 및 알림 시스템 구축**: LLM API 호출 성공률, 오류율, 응답 시간, 재시도 횟수 등을 실시간으로 모니터링하고, 특정 임계값 초과 시 즉시 담당자에게 알림을 전송하는 시스템이 구축되어 있는가?
 *   [ ] **부하 테스트 및 스트레스 테스트**: LLM 애플리케이션이 예상되는 최대 트래픽 및 그 이상의 부하에서 재시도 및 장애 복구 메커니즘이 안정적으로 작동하는지 부하 테스트와 스트레스 테스트를 통해 검증되었는가?
 *   [ ] **멱등성(Idempotency) 보장**: 재시도 시 동일한 요청이 여러 번 실행되어도 시스템의 상태가 중복되거나 예상치 못한 부작용을 일으키지 않도록 LLM 호출과 관련된 데이터 처리 로직의 멱등성이 보장되었는가?
+*   [ ] **RTO/RPO 정의**: 핵심 기능별 목표 복구 시간(RTO)과 목표 복구 시점(RPO)이 정해져 있고, 재시도·폴백 설정이 그 목표를 충족하는지 평가했는가?
+*   [ ] **성능 영향 분석**: 재시도와 폴백이 응답 시간과 리소스 사용량에 얼마나 더하는지 측정했고, 허용 범위 안인지 주기적으로 확인하는가?
+*   [ ] **정책 문서화**: 컴포넌트별 재시도·폴백 정책과 설정값, 폴백이 켜졌을 때의 예상 동작이 문서로 남아 있는가?

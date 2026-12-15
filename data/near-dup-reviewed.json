@@ -378,6 +378,12 @@
       "b": "agents/multi-stage-agent-decision-logic-design",
       "reason": "앞쪽은 목표를 어떻게 정의·표현하고 계획하느냐(BDI·HTN·행동 트리·강화 학습, 목표 표현 형식), 뒤쪽은 여러 단계에 걸친 의사결정 로직의 구현(컨텍스트·메모리 관리, 도구 오케스트레이션, 상태 머신). 행동 트리·목표 기반 계획 소절만 겹침. 목차 기준 판정",
       "cycle": 1726
+    },
+    {
+      "a": "harness-engineering/ai-model-performance-monitoring-automated-rollback",
+      "b": "harness-engineering/stable-ai-model-canary-deployment-harness",
+      "reason": "앞쪽은 운영 중인 모델의 성능 저하를 어떻게 감지하느냐(데이터·모델 드리프트, 비즈니스 지표, 롤백 임계값, 버전·아티팩트 관리), 뒤쪽은 새 버전을 내보내는 Canary 릴리즈 하네스의 구성(트래픽 라우터, 피처 스토어 일관성, 릴리즈 워크플로). 자동 롤백 소절만 겹침. 목차 기준 판정",
+      "cycle": 1729
     }
   ]
 }
