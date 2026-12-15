@@ -284,7 +284,11 @@ jobs:
           # 이전: 재발마다 run_url 두 줄만 바뀐 채 덮어써 "변경 없음 → push 생략" 이
           # 한 번도 걸리지 않음 → 외부 장애(402) 동안 하루 ~13 커밋 + CI 13회
           # (2026-12-11~15 5일간 61 커밋). 재발 일시와 run URL 은 Issue 코멘트에 남는다.
-          norm_raw() { sed -E 's#actions/runs/[0-9]+#actions/runs/N#g; /^date: /d' "$@"; }
+          # 워커 head sha (`Commit: <40hex>` 줄) 도 비교에서 뺀다 (cycle 1732) — 워커에 커밋이
+          # 쌓이는 동안 같은 실패가 이어지면 이 줄만 바뀐다 (12월 실측: 걸러지지 않은 10건 중 8건,
+          # 전부 mlb-schedule-status-backfill). sha 는 재발 코멘트에 남긴다.
+          norm_raw() { sed -E 's#actions/runs/[0-9]+#actions/runs/N#g; s#^Commit: [0-9a-f]{40}$#Commit: SHA#; /^date: /d' "$@"; }
+          WORKER_SHA=$(printf '%s\n' "$BODY" | sed -nE 's#^Commit: ([0-9a-f]{40})$#\1#p' | head -1)
           PREV_RAW=$(git ls-files "raw-sources/_archive/*-${SLUG}-${FP_SHORT}.md" | sort | tail -1)
           if [ -n "$PREV_RAW" ] && [ "$(git show "HEAD:$PREV_RAW" | norm_raw)" = "$(norm_raw "$RAW_FILE")" ]; then
             if [ "$PREV_RAW" = "$RAW_FILE" ]; then
@@ -403,6 +407,7 @@ jobs:
           - Fingerprint: \`${FINGERPRINT:-(generated)}\`
           - Severity: \`${SEVERITY:-(none)}\`
           ${RUN_URL:+- Run: ${RUN_URL}}
+          ${WORKER_SHA:+- Commit: \`${WORKER_SHA}\`}
           COMMENTEND
           )
               gh issue comment "$EXISTING_ISSUE" --body "$COMMENT_BODY"
