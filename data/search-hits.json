@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1309,
+  "totalInvocations": 1310,
   "skipped": 33,
-  "searched": 1276,
+  "searched": 1277,
   "hit": 665,
-  "noMatch": 611,
-  "lastUpdated": "2026-12-15T00:27:57.419Z",
+  "noMatch": 612,
+  "lastUpdated": "2026-12-15T00:33:02.421Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -526,6 +526,12 @@
       "timestamp": "2026-12-14T23:32:26.171Z",
       "topScore": 0.2482,
       "mode": "keyword"
+    },
+    {
+      "query": "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io",
+      "timestamp": "2026-12-15T00:33:02.420Z",
+      "topScore": 0.4429,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -546,8 +552,9 @@
     "TODOS carry-over item stale decay obsolete cleanup lifecycle management": 1,
     "diagnosis phase time budget minimal scan fast vs thorough tradeoff": 1,
     "journal weekly report isolated nodes no connections exempt": 1,
-    "scout-idea 기각 사유 피드백 프롬프트 반영": 1
+    "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
+    "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 88,
-  "totalQueries": 1353
+  "keywordSearched": 89,
+  "totalQueries": 1354
 }
