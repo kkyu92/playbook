@@ -82,7 +82,7 @@ def missing_names(code, tree, earlier):
 
 PAREN_EXPR = re.compile(r"(?<!\\w)\\(([A-Za-z_]\\w*)(?:\\.\\w+|\\[[^\\]]*\\])*(?:\\s*[-+*/]\\s*\\w+)?\\)")
 
-def lost_placeholder(tree):
+def lost_placeholders(tree):
     names = set()
     for n in ast.walk(tree):
         if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store):
@@ -102,8 +102,38 @@ def lost_placeholder(tree):
             for m in PAREN_EXPR.finditer(part.value):
                 label = m.group(0) == f"({m.group(1)})" and m.group(1) in shown
                 if m.group(1) in names and not label:
-                    return [n.lineno, f"f-string 안의 {m.group(0)} 는 값이 아니라 글자로 나옴 — 중괄호로"]
+                    yield n, m.group(0)
+
+def lost_placeholder(tree):
+    for n, text in lost_placeholders(tree):
+        return [n.lineno, f"f-string 안의 {text} 는 값이 아니라 글자로 나옴 — 중괄호로"]
     return None
+
+def restore_placeholders(code):
+    # 해당 f-string 범위 안에서만 바꾼다 — 같은 줄의 다른 괄호는 건드리지 않음. 고친 결과가 파싱 안 되면 원본 유지
+    fixed, count = code, 0
+    while True:
+        try:
+            tree = ast.parse(fixed)
+        except (SyntaxError, ValueError):
+            return [code, 0]
+        hit = next(lost_placeholders(tree), None)
+        if hit is None:
+            return [fixed, count]
+        n, text = hit
+        raw = fixed.encode()  # ast 의 col_offset 은 UTF-8 바이트 기준
+        starts = [0]
+        for line in raw.split(b"\\n"):
+            starts.append(starts[-1] + len(line) + 1)
+        a, b = starts[n.lineno - 1] + n.col_offset, starts[n.end_lineno - 1] + n.end_col_offset
+        segment = raw[a:b].replace(text.encode(), ("{" + text[1:-1] + "}").encode())
+        if segment == raw[a:b]:
+            return [code, 0]
+        fixed, count = (raw[:a] + segment + raw[b:]).decode(), count + 1
+
+if sys.argv[1:] == ["--fix"]:
+    json.dump([restore_placeholders(code) for _, code in json.load(sys.stdin)], sys.stdout)
+    sys.exit()
 
 out = []
 scopes = {}
@@ -119,8 +149,8 @@ json.dump(out, sys.stdout)
 `;
 
 /** @param {Array<[number, string]>} codes - [글 번호, 코드]. 같은 글의 앞 블록에서 정의한 이름은 이어 쓸 수 있다 */
-function checkPython(codes) {
-  const r = spawnSync("python3", ["-I", "-c", PY_CHECK], {
+function checkPython(codes, args = []) {
+  const r = spawnSync("python3", ["-I", "-c", PY_CHECK, ...args], {
     input: JSON.stringify(codes),
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
@@ -175,4 +205,29 @@ export async function findCodeSyntaxErrors(bodies) {
     python.forEach((p, k) => add(p.i, p.block, errs[k]));
   }
   return results;
+}
+
+/**
+ * python 예제의 f-string 에서 `(name)` 으로 바뀐 값을 `{name}` 으로 되돌린다 (cycle 1765).
+ * 생성 모델은 오류를 알려 줘도 같은 실수를 반복해, 재시도 3회를 모두 쓰고 글이 버려질 수 있다.
+ * @param {string} body
+ * @returns {{fixed: string, count: number}} count = 고친 자리 수 (같은 f-string 의 같은 표기는 한 번으로 센다)
+ */
+export function restoreFStringPlaceholders(body) {
+  const blocks = extractCodeBlocks(body).filter((b) => b.lang === "python" || b.lang === "py");
+  if (blocks.length === 0) return { fixed: body, count: 0 };
+  const results = checkPython(blocks.map((b) => [0, b.code]), ["--fix"]);
+  const lines = body.split("\n");
+  let count = 0;
+  blocks.forEach((b, k) => {
+    if (!results[k]?.[1]) return;
+    count += results[k][1];
+    const before = b.code.split("\n");
+    // 줄 수는 그대로다. 바뀐 줄만 교체하고 펜스 들여쓰기는 원래 줄에서 가져온다
+    results[k][0].split("\n").forEach((line, i) => {
+      const at = b.line + i;
+      if (line !== before[i]) lines[at] = lines[at].slice(0, lines[at].length - before[i].length) + line;
+    });
+  });
+  return { fixed: lines.join("\n"), count };
 }

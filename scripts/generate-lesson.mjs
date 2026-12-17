@@ -22,13 +22,12 @@ import { CATEGORIES, CATEGORY_LABELS } from "./lib/categories.mjs";
 import { validateMdxContent, detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
 import { parseMermaid } from "./lib/mermaid-parse.mjs";
-import { findCodeSyntaxErrors } from "./lib/code-syntax.mjs";
+import { findCodeSyntaxErrors, restoreFStringPlaceholders } from "./lib/code-syntax.mjs";
 import { CURRENT_MODEL_IDS, findRetiredModelUsage } from "./lib/retired-models.mjs";
 import { generateWithValidation } from "./lib/llm-gen-validate.mjs";
 import { findNearDuplicateSlug, formatExistingTitlesForPrompt } from "./lib/entry-dedup.mjs";
 import { findNearestSemantic, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
-import { isArchived } from "./lib/entry-status.mjs";
-import { activeSlugs } from "./lib/archived-links.mjs";
+import { activeSlugs, duplicatePool, resolveMergeTarget } from "./lib/archived-links.mjs";
 import { findUnsourcedIdentifiers, findUnsourcedClaims } from "./lib/unsourced-identifiers.mjs";
 import { stripYearAnchorCliche } from "./lib/year-anchor-cliche.mjs";
 
@@ -384,6 +383,15 @@ ${slugList || "(없음)"}
         }
         return { autoFixed: count > 0, issues: [] };
       },
+      // f-string 의 {name} 이 (name) 으로 바뀐 것 복구 (cycle 1765 — 오류를 알려 줘도 3회 연속 반복)
+      (payload) => {
+        const { fixed, count } = restoreFStringPlaceholders(payload.body);
+        if (count > 0) {
+          payload.body = fixed;
+          console.log(`   🔧 f-string 중괄호 ${count}건 복구`);
+        }
+        return { autoFixed: count > 0, issues: [] };
+      },
       // Mermaid 블록 autoFix — validate-content.mjs 의 체크를 생성 루프에 당김
       // (mermaid subgraph 공백 2건이 CI 에서만 잡혀 수동 수정 필요했던 드리프트 차단)
       (payload) => {
@@ -447,11 +455,17 @@ function buildFrontmatter({ payload, category, connections, source, sourceUrl })
   };
 }
 
-/** 본문 중복 비교 대상 — lint checkSemanticDuplicates 의 활성 목록과 같은 조건. */
+/** 본문 중복 비교 대상 — lint checkSemanticDuplicates 의 활성 목록 + 통합된 보관 글 (duplicatePool 주석). */
 function semanticDupPool() {
-  return loadMdxEntries(CONTENT_DIR).filter(
-    (e) => !e.slug.startsWith("journal/") && !e.slug.startsWith("reports/") && !isArchived(e),
+  return duplicatePool(loadMdxEntries(CONTENT_DIR)).filter(
+    (e) => !e.slug.startsWith("journal/") && !e.slug.startsWith("reports/"),
   );
+}
+
+/** 걸린 글이 보관 글이면 통합된 활성 글까지 함께 보여준다 — 로그만 보고 어느 글과 겹쳤는지 알 수 있게. */
+function describeDuplicate(slug, bySlug) {
+  const target = resolveMergeTarget(slug, bySlug);
+  return target ? `${slug} (→ ${target} 로 통합됨)` : slug;
 }
 
 // ─── 공용 entry 생성 흐름 (export) ────────────────────────────
@@ -473,6 +487,7 @@ export async function generateCustomEntry({ topicText, category, extraContext, s
   // 신규 entry 가 무덤에 연결되고, 공개 화면은 archived 를 빼므로 그 연결이 조용히 사라짐)
   const existingSlugs = manifest.entries.map((e) => e.slug);
   const connectionPool = activeSlugs(manifest.entries);
+  const bySlug = new Map(manifest.entries.map((e) => [e.slug, e]));
   const cat = category || inferCategoryFromText(topicText);
 
   console.log(`\n🎓 생성: ${topicText}`);
@@ -505,9 +520,9 @@ export async function generateCustomEntry({ topicText, category, extraContext, s
   // 붙여 저장하던 경로가 중복 22건 (archived) 의 주 유입로였음. scout/manual 은 외부 기사·사용자
   // 지정이라 기존 동작 유지.
   if (source === "gap-pull") {
-    const dup = findNearDuplicateSlug(`${cat}/${topicSlug}`, connectionPool);
+    const dup = findNearDuplicateSlug(`${cat}/${topicSlug}`, duplicatePool(manifest.entries).map((e) => e.slug));
     if (dup) {
-      console.log(`⏭️  근사 중복 skip: ${cat}/${topicSlug} ≈ ${dup.slug} (score ${dup.score.toFixed(2)})`);
+      console.log(`⏭️  근사 중복 skip: ${cat}/${topicSlug} ≈ ${describeDuplicate(dup.slug, bySlug)} (score ${dup.score.toFixed(2)})`);
       return { skipped: true, slug: `${cat}/${topicSlug}`, duplicateOf: dup.slug };
     }
   }
@@ -533,7 +548,7 @@ export async function generateCustomEntry({ topicText, category, extraContext, s
   if (source === "gap-pull") {
     const near = findNearestSemantic({ frontmatter, body: payload.body }, semanticDupPool());
     if (near && near.score >= SEMANTIC_MIN_SCORE) {
-      console.log(`⏭️  본문 중복 skip: ${newSlug} ≈ ${near.slug} (score ${near.score.toFixed(2)} ≥ ${SEMANTIC_MIN_SCORE})`);
+      console.log(`⏭️  본문 중복 skip: ${newSlug} ≈ ${describeDuplicate(near.slug, bySlug)} (score ${near.score.toFixed(2)} ≥ ${SEMANTIC_MIN_SCORE})`);
       return { skipped: true, slug: newSlug, duplicateOf: near.slug };
     }
   }

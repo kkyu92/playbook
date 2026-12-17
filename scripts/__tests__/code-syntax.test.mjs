@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { describe, it, expect } from "vitest";
-import { extractCodeBlocks, findCodeSyntaxErrors } from "../lib/code-syntax.mjs";
+import { extractCodeBlocks, findCodeSyntaxErrors, restoreFStringPlaceholders } from "../lib/code-syntax.mjs";
 
 const check = async (lang, code) => (await findCodeSyntaxErrors([`본문\n\n\`\`\`${lang}\n${code}\n\`\`\`\n`]))[0];
 
@@ -75,4 +75,27 @@ describe("content/ 활성 글", () => {
     const failures = results.flatMap((errs, i) => errs.map((e) => `${files[i].f}:${e.line} [${e.lang}] ${e.message}`));
     expect(failures).toEqual([]);
   }, 30_000);
+});
+
+describe("restoreFStringPlaceholders", () => {
+  const md = (code, indent = "") => `본문 (goal)\n\n${indent}\`\`\`python\n${code.split("\n").map((l) => indent + l).join("\n")}\n${indent}\`\`\`\n`;
+
+  it("f-string 안의 값만 중괄호로 되돌리고 본문과 다른 괄호는 그대로 둔다", async () => {
+    const { fixed, count } = restoreFStringPlaceholders(
+      md(`def f(goal, task):\n    x = (goal) + f"목표 (goal) / 작업 (task['id'])"\n    return f"""여러 줄\n(goal) 끝"""`),
+    );
+    expect(fixed).toBe(md(`def f(goal, task):\n    x = (goal) + f"목표 {goal} / 작업 {task['id']}"\n    return f"""여러 줄\n{goal} 끝"""`));
+    expect(count).toBe(3);
+    expect((await findCodeSyntaxErrors([fixed]))[0]).toEqual([]);
+  });
+
+  it("목록 안에 들여쓴 코드 블록도 들여쓰기를 유지한다", () => {
+    expect(restoreFStringPlaceholders(md(`a = 1\nprint(f"값 (a)")`, "  ")).fixed).toBe(md(`a = 1\nprint(f"값 {a}")`, "  "));
+  });
+
+  it("고칠 것이 없거나 파싱이 안 되면 원본 그대로", () => {
+    for (const code of [`a = 1\nprint(f"값 (a): {a}")`, `a = 1\nprint(f"(a)"`, `print("(a)")`]) {
+      expect(restoreFStringPlaceholders(md(code))).toEqual({ fixed: md(code), count: 0 });
+    }
+  });
 });

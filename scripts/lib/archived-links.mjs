@@ -84,6 +84,30 @@ export function activeSlugs(entries) {
   return entries.filter((e) => !isArchived(e)).map((e) => e.slug);
 }
 
+/**
+ * 생성 차단 (gap-pull) 의 비교 대상 — 활성 entry + 다른 글로 통합돼 보관된 entry (cycle 1765).
+ *
+ * 활성만 비교하면 통합할수록 차단이 약해진다: 15편을 1편으로 합치면 비교할 글이 15개에서 1개로 줄고,
+ * 새로 쓴 통합 글은 원래 글들과 말이 달라 최근접으로 안 잡힌다. 실측 (2026-12-18, slug + 본문 차단을
+ * 함께 적용, 통합된 gap-pull 글 172편을 하나씩 새 후보로 놓고 재현): 활성만 131편 차단 (76%),
+ * 통합된 글 포함 162편 (94%). 계획·의사결정 묶음은 17편 중 3 → 15편, 도구 사용 묶음은 15편 중 3 → 8편.
+ * 활성 gap-pull 163편에 적용하면 31편이 새로 걸린다. 16편은 걸린 글을 흡수한 통합 글 자신이고,
+ * 나머지 15편은 제목만 봤다 (본문 확인 안 함) — 새 오차단의 상한 15편 (9%). idf 가 바뀌어 6편은 풀린다.
+ * 통합 표기 없는 보관 글은 뺀다 — 보관 이유가 중복이 아닐 수 있다.
+ * 통합 표기 문구는 비교에서 지운다 (보관 글끼리만 공유하는 말이라 점수를 왜곡).
+ */
+export function duplicatePool(entries) {
+  const out = [];
+  for (const e of entries) {
+    if (!isArchived(e)) out.push(e);
+    else if (getMergedInto(e.frontmatter?.description)) {
+      const description = e.frontmatter.description.replace(/\s*\(중복\s*—[^)]*\)/g, "");
+      out.push({ ...e, frontmatter: { ...e.frontmatter, description } });
+    }
+  }
+  return out;
+}
+
 /** 활성 entry → archived entry 연결 목록 [{ from, to }] */
 export function findArchivedLinks(entries) {
   const archived = new Set(entries.filter(isArchived).map((e) => e.slug));

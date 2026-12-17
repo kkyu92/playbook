@@ -45,7 +45,7 @@
 3. [2026-04-23 model-tier-quota-per-account](2026-04-23-model-tier-quota-per-account.md) — 신규 계정 legacy 모델 free tier quota 0. listModels + cross-model 진단 체크리스트, MODELS 단일 모델 통일
 4. [2026-04-26 mermaid-subgraph-invalid-id-bracket-label](2026-04-26-mermaid-subgraph-invalid-id-bracket-label.md) — invalid id (공백/특수문자) + bracket label 형식 5회째 재발 → AUTO-FIX #2b 추가 (id normalize + label 결합)
 5. [2026-05-19 agent-seed-connection-path-doubling](2026-05-19-agent-seed-connection-path-doubling.md) — agent 일괄 생성 entry 의 connections 가 `category/category/slug` 로 중복 (orphan 80건). 게이트: lint Orphan 탐지 + `lint:wiki --fix-orphans` 가 basename 으로 자동 교정 (2026-12-14 반영)
-6. [2026-12-10 gap-pull-near-duplicate-topics](2026-12-10-gap-pull-near-duplicate-topics.md) — gap-pull 이 기존 entry 를 안 보고 같은 주제 반복 생성 (archived 22건). 프롬프트에 기존 제목 + slug Jaccard 0.8 생성 차단 + lint Near-Duplicate 가드
+6. [2026-12-10 gap-pull-near-duplicate-topics](2026-12-10-gap-pull-near-duplicate-topics.md) — gap-pull 이 기존 entry 를 안 보고 같은 주제 반복 생성 (archived 22건). 프롬프트에 기존 제목 + slug Jaccard 0.8 생성 차단 + lint Near-Duplicate 가드. 통합된 보관 글도 비교 대상에 포함 (cycle 1765 — 통합할수록 차단이 약해지던 문제)
 7. [2026-12-10 collapsed-body-nested-heading](2026-12-10-collapsed-body-nested-heading.md) — LLM 본문 줄바꿈 소실 + 중첩 헤딩 (cycle 1632)
 8. [2026-12-10 unsourced-identifiers-claims](2026-12-10-unsourced-identifiers-claims.md) — 원문에 없는 CVE/GHSA (1647) → 버전명·퍼센트·달러 (1650) 2회 재발. `unsourced-identifiers.mjs` 로 원문 대조 후 재생성. 첫 수정이 증상 형태 1개만 막아 형제 형태가 재발한 사례
 9. [2026-12-14 truncated-body-unclosed-fence](2026-12-14-truncated-body-unclosed-fence.md) — 열린 코드 펜스로 끝난 잘린 본문 77건 (MDX 컴파일 통과). finishReason 검사 + 펜스 균형 validator + lint. 같은 계열 (구조 결함 표면 통과) 3번째
