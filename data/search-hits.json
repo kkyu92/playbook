@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1364,
+  "totalInvocations": 1366,
   "skipped": 33,
-  "searched": 1331,
-  "hit": 719,
+  "searched": 1333,
+  "hit": 721,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T19:50:10.757Z",
+  "lastUpdated": "2026-12-17T20:03:57.793Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -406,7 +406,7 @@
     "harness-engineering/rag-system-chunking-embedding-optimization": 2,
     "context-engineering/claude-code-session-context-persistence-ctx-plugin": 1,
     "context-engineering/on-device-vector-db-jit-semantic-search": 2,
-    "data-engineering/llm-data-acquisition-high-quality-datasets": 1,
+    "data-engineering/llm-data-acquisition-high-quality-datasets": 2,
     "agents/multi-agent-interaction-patterns-design-methodologies": 1,
     "agents/multi-agent-system-interaction-collaboration-patterns": 1,
     "android-ai/on-device-llm-quantization-android-benchmarking": 2,
@@ -494,7 +494,11 @@
     "harness-engineering/realtime-llm-app-performance-monitoring-optimization": 1,
     "harness-engineering/llm-app-performance-monitoring-system": 1,
     "journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve": 1,
-    "reports/ai-roi-business-value-report-generation": 1
+    "reports/ai-roi-business-value-report-generation": 1,
+    "project-ops/claude-api-key-security-audit-usage-pattern-validation": 1,
+    "harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns": 1,
+    "project-ops/ai-coding-agent-worktree-cleanup-automation": 1,
+    "context-engineering/agent-parallel-execution-isolation-git-worktree-patterns": 1
   },
   "noMatchQueries": [
     {
@@ -616,6 +620,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 143,
-  "totalQueries": 1408
+  "keywordSearched": 145,
+  "totalQueries": 1410
 }
