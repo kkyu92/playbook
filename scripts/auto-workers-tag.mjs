@@ -15,6 +15,9 @@ import {
   buildPrompt,
   RESPONSE_SCHEMA,
 } from "./lib/workers-tag.mjs";
+import { checkArgs } from "./lib/cli-args.mjs";
+
+checkArgs({ flags: ["--dry-run"], positional: true, usage: "node scripts/auto-workers-tag.mjs [--dry-run] [파일.mdx ...]  (파일이 없으면 stdin 목록)" });
 
 // 한 번 호출에 넣을 entry 수. 고정 상한이 아니라 chunk 크기 — 입력이 많으면 여러 번 호출.
 const CHUNK = Number(process.env.WORKERS_TAG_CHUNK || 20);

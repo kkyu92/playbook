@@ -11,6 +11,9 @@ import { isArchived } from "./lib/entry-status.mjs";
 import { scanSolutionCategories } from "./lib/solution-scan.mjs";
 import { absorbedBy, findArchivedLinks, findBrokenMergeChains, planArchivedLinkRewire, replaceConnectionsLine } from "./lib/archived-links.mjs";
 import { categoryBreakdown, bulkView } from "./lib/lint-report.mjs";
+import { checkArgs } from "./lib/cli-args.mjs";
+
+checkArgs({ flags: ["--full", "--strict", "--fix-orphans", "--fix-archived-links"], usage: "node scripts/lint-content.mjs [--full] [--strict] [--fix-orphans | --fix-archived-links]" });
 
 // /lint 의 결정론적 검사 부분.
 // 의미 판단 (중복 감지, 패턴 → wiki 승격 권장) 은 Claude 가 /lint 호출 시 추가로 수행.
@@ -420,8 +423,7 @@ function main() {
   console.log(`Frontmatter 검증 + INDEX 동기화 + Workers 이름 검증은 generate-content-manifest.mjs 에서 처리.`);
 
   // --strict 모드 — orphan/isolated > 0 이면 exit 1 (회귀 가드)
-  // A2 Phase 1 진입 base. subagent finding #4 (lint:wiki 통과 강제) 의 진짜 fix.
-  // CI/workflow 에서 strict 모드 사용 → LLM hallucination (잘못된 connections) 자동 차단
+  // ci.yml 이 PR 과 main push 마다 실행 → LLM 이 만든 잘못된 connections·깨진 본문 차단
   const strict = process.argv.includes("--strict");
   if (strict && (orphans.length > 0 || isolated.length > 0 || archivedLinks.length > 0 || brokenChains.length > 0 || connPrefixWarnings.length > 0 || invalidStatus.length > 0 || malformedBody.length > 0)) {
     console.error("");

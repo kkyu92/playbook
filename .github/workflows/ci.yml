@@ -46,4 +46,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm test
+      # 글 연결·상태·본문 구조 위반 차단. --strict 는 전부터 있었지만 부르는 곳이 없었다 (cycle 1757).
+      # 실패하면 출력 마지막 줄의 0 이 아닌 항목을 고친다: pnpm run lint:wiki --strict
+      - run: pnpm run lint:wiki --strict
       - run: pnpm build

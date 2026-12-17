@@ -28,6 +28,9 @@ import { normalizeOpenIssues, formatBacklogForPrompt } from "./lib/scout-dedup.m
 import { normalizeRejectedIssues, formatRejectionsForPrompt } from "./lib/scout-rejections.mjs";
 import { buildScoutPrompt } from "./lib/scout-prompt.mjs";
 import { planScoutActions, generateSummary } from "./lib/scout-plan.mjs";
+import { checkArgs } from "./lib/cli-args.mjs";
+
+checkArgs({ flags: ["--dry-run"], usage: "node scripts/scout-geeknews.mjs [--dry-run]  (인자가 없으면 글과 이슈를 바로 생성)" });
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");

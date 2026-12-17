@@ -9,6 +9,9 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { findMdxFiles } from "./lib/fs-helpers.mjs";
+import { checkArgs } from "./lib/cli-args.mjs";
+
+checkArgs({ flags: ["--dry-run"], usage: "node scripts/raw-archive.mjs [--dry-run]  (인자가 없으면 raw-sources/ 파일을 바로 이동)" });
 
 const RAW_DIR = path.join(process.cwd(), "raw-sources");
 const ARCHIVE_DIR = path.join(RAW_DIR, "_archive");

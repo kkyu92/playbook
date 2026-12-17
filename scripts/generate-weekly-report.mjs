@@ -1,6 +1,9 @@
 import fs from "fs";
 import path from "path";
 import { execSync } from "child_process";
+import { checkArgs } from "./lib/cli-args.mjs";
+
+checkArgs({ usage: "node scripts/generate-weekly-report.mjs (인자 없음 — 주간 리포트를 바로 생성)" });
 
 const MANIFEST_PATH = path.join(process.cwd(), "src", "generated", "content-manifest.json");
 const CONTENT_DIR = path.join(process.cwd(), "content");

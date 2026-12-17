@@ -15,6 +15,9 @@ import os from "os";
 import { execSync } from "child_process";
 import matter from "gray-matter";
 import { chainDistribution, chainsZeroInLastN, shipCount, consecutiveFail } from "./lib/cycle-metrics.mjs";
+import { checkArgs } from "./lib/cli-args.mjs";
+
+checkArgs({ flags: ["--dry-run"], usage: "node scripts/dashboard-update.mjs [--dry-run]  (인자가 없으면 대시보드 글을 바로 수정)" });
 
 const DASHBOARD = path.join(process.cwd(), "content", "reports", "closed-loop-health.mdx");
 const CYCLES_DIR = path.join(os.homedir(), ".develop-cycle-hub", "cycles");

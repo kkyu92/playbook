@@ -11,6 +11,9 @@
 import { execFileSync } from "child_process";
 import path from "path";
 import { findUnrecovered, isReported, issueTitle } from "./lib/failing-workflows.mjs";
+import { checkArgs } from "./lib/cli-args.mjs";
+
+checkArgs({ flags: ["--dry-run"], usage: "node scripts/find-failing-workflows.mjs [--dry-run]  (인자가 없으면 이슈를 바로 생성)" });
 
 // 이 검사가 하루 1회라 24시간이면 다음 검사까지 스스로 복구할 시간을 준다.
 const GRACE_HOURS = 24;

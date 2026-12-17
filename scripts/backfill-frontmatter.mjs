@@ -17,6 +17,9 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { findMdxFiles } from "./lib/fs-helpers.mjs";
+import { checkArgs } from "./lib/cli-args.mjs";
+
+checkArgs({ flags: ["--apply"], usage: "node scripts/backfill-frontmatter.mjs [--apply]  (인자가 없으면 미리보기)" });
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT_DIR = path.join(__dirname, "../content");
