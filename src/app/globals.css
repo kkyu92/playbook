@@ -162,6 +162,16 @@ body {
   margin-bottom: 1rem;
   padding-left: 1.5rem;
 }
+/* Tailwind preflight 가 목록 표시를 지우므로 되살린다. class 있는 목록(체크리스트, 컴포넌트)은 제외 */
+.prose-custom ul:not([class]) {
+  list-style-type: disc;
+}
+.prose-custom ul:not([class]) ul:not([class]) {
+  list-style-type: circle;
+}
+.prose-custom ol:not([class]) {
+  list-style-type: decimal;
+}
 .prose-custom li {
   margin-bottom: 0.25rem;
 }

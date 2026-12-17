@@ -234,6 +234,16 @@ try {
     .map((c) => ({ rows: c.textContent.replace(/\\n$/, '').split('\\n').length, h: c.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(c).lineHeight) }))
     .filter((c) => c.rows >= 5).map((c) => c.h / (c.rows * c.lh))`);
   check("엔트리: 코드 블록 줄 간격이 한 줄 높이와 같다", pitch.length > 0 && pitch.every((r) => r > 0.8 && r < 1.2), `높이 비율 ${pitch.map((r) => r.toFixed(2)).join(", ")}`);
+  // Tailwind preflight 가 목록 표시를 지운다. 엔트리마다 목록 종류가 달라 본문에 직접 넣어 계산된 값을 본다 (cycle 1775)
+  const lists = await evJson(`(() => {
+    const box = document.createElement('div');
+    box.innerHTML = '<ul><li>a</li></ul><ol><li>b</li></ol><ul class="contains-task-list"><li>c</li></ul>';
+    document.querySelector('.prose-custom').append(box);
+    const styles = [...box.children].map((el) => getComputedStyle(el).listStyleType);
+    box.remove();
+    return styles;
+  })()`);
+  check("엔트리: 목록에 글머리표와 번호가 보인다", lists.join() === "disc,decimal,none", lists.join(", "));
   const mdx = await evJson(`({ pre: document.querySelectorAll('.prose-custom pre').length,
     copy: [...document.querySelectorAll('.prose-custom .group > button')].length,
     table: document.querySelectorAll('.prose-custom table').length,
