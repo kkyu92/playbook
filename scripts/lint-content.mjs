@@ -11,6 +11,7 @@ import { isArchived } from "./lib/entry-status.mjs";
 import { scanSolutionCategories } from "./lib/solution-scan.mjs";
 import { absorbedBy, findArchivedLinks, findBrokenMergeChains, planArchivedLinkRewire, replaceConnectionsLine } from "./lib/archived-links.mjs";
 import { categoryBreakdown, bulkView } from "./lib/lint-report.mjs";
+import { findMissingRawSources } from "./lib/raw-source.mjs";
 import { checkArgs } from "./lib/cli-args.mjs";
 
 checkArgs({ flags: ["--full", "--strict", "--fix-orphans", "--fix-archived-links"], usage: "node scripts/lint-content.mjs [--full] [--strict] [--fix-orphans | --fix-archived-links]" });
@@ -353,6 +354,7 @@ function main() {
   const statusEnum = loadStatusEnum();
   const invalidStatus = checkInvalidStatus(entries, statusEnum);
   const malformedBody = checkMalformedBody(entries);
+  const missingRaw = findMissingRawSources(entries);
   const hits = loadHits();
   const unused = checkUnusedEntries(entries, hits);
   const grave = findGraveCandidates(entries, hits, { staleDays: STALE_DAYS, unusedDays: UNUSED_WARN_DAYS });
@@ -387,6 +389,7 @@ function main() {
   console.log(`${sym(inProgress.length)} Long In-Progress:    ${inProgress.length}건 (${STALE_DAYS}일+)`);
   console.log(`${sym(invalidStatus.length)} Invalid Status:      ${invalidStatus.length}건 (schema enum 밖, journal 제외)`);
   console.log(`${sym(malformedBody.length)} Malformed Body:      ${malformedBody.length}건 (줄바꿈 소실 / 중첩 헤딩 / 잘림(열린 펜스·빈 끝 소절·문장 중간), journal·archived 제외)`);
+  console.log(`${sym(missingRaw.length)} Missing Raw Source:  ${missingRaw.length}건 (raw_source 가 가리키는 원본 파일 없음)`);
   console.log(`${sym(nearDups.length)} Near-Duplicate:      ${nearDups.length}쌍 (slug 의미 토큰 Jaccard ≥ ${NEAR_DUP_THRESHOLD}, 같은 카테고리)`);
   console.log(`${sym(semanticDups.length)} Semantic Dup:        ${semanticDups.length}쌍 (본문 TF-IDF 상호 최근접 ≥ ${SEMANTIC_MIN_SCORE}, 카테고리 무관 — 오탐 포함 검토 대기열, 주제 묶음 ${semanticTopics.length}개에 ${semanticTopics.flat().length}쌍 · 남은 일: 미판정 ${semanticBacklog.pairs}쌍 / 엔트리 ${semanticBacklog.entries}개 — 판정마다 줄어드는 숫자는 이쪽)`);
   console.log(`   Topic Clusters:      ${topicClusters.length}묶음 / ${topicClusters.flatMap((c) => c.slugs).length}편 (비슷한 초안 ${TOPIC_MIN_MEMBERS}편+ 밀집 — 여러 편을 한 편으로 합칠 출발점)`);
@@ -421,6 +424,7 @@ function main() {
   printSection("Long In-Progress (status 변경 또는 보강)", inProgress, (s) => `${s.slug} — ${s.days}일 전 작성, 여전히 in-progress`);
   printSection("Invalid Status (schema enum 밖)", invalidStatus, (s) => `${s.slug} — status: ${s.status} (허용: ${[...statusEnum].join("/")})`);
   printSection("Malformed Body (LLM 본문 구조 결함)", malformedBody, (m) => `${m.slug} — ${m.issue}`);
+  printSection("Missing Raw Source (원본 파일 없음)", missingRaw, (m) => `${m.slug} → ${m.raw}`, "💡 글만 옮기고 원본을 빠뜨린 경우 — 원래 PR 브랜치 (refs/pull/<번호>/head) 나 git history 에서 raw-sources/ 파일을 복구");
   printSection("Near-Duplicate (통합 후보 — 한쪽 status: archived)", nearDups, (d) => `${d.a} ≈ ${d.b} (${d.score.toFixed(2)})`);
   printBulkSection("JIT Unused (검색 hit 0, 사각지대 의심)", unused, (s) => `${s.slug} — ${s.days}일 전 작성, JIT 검색 한 번도 안 걸림`, "💡 실 활용 없으면 wiki 에서 archive 또는 connections 재검토 권장", full);
   printSection("Pattern Promotion Candidates", patterns, (p) =>
@@ -436,9 +440,9 @@ function main() {
   // --strict 모드 — orphan/isolated > 0 이면 exit 1 (회귀 가드)
   // ci.yml 이 PR 과 main push 마다 실행 → LLM 이 만든 잘못된 connections·깨진 본문 차단
   const strict = process.argv.includes("--strict");
-  if (strict && (orphans.length > 0 || isolated.length > 0 || archivedLinks.length > 0 || brokenChains.length > 0 || connPrefixWarnings.length > 0 || invalidStatus.length > 0 || malformedBody.length > 0)) {
+  if (strict && (orphans.length > 0 || isolated.length > 0 || archivedLinks.length > 0 || brokenChains.length > 0 || connPrefixWarnings.length > 0 || invalidStatus.length > 0 || malformedBody.length > 0 || missingRaw.length > 0)) {
     console.error("");
-    console.error(`❌ STRICT MODE FAIL — orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}, archived-links=${archivedLinks.length}, broken-merge-chain=${brokenChains.length}, invalid-status=${invalidStatus.length}, malformed-body=${malformedBody.length}`);
+    console.error(`❌ STRICT MODE FAIL — orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}, archived-links=${archivedLinks.length}, broken-merge-chain=${brokenChains.length}, invalid-status=${invalidStatus.length}, malformed-body=${malformedBody.length}, missing-raw=${missingRaw.length}`);
     console.error("   회귀 가드: connections 변경 후 재검증 필요. orphan/isolated/conn-prefix 0 이어야 통과.");
     process.exit(1);
   }
