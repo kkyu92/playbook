@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1369,
+  "totalInvocations": 1371,
   "skipped": 33,
-  "searched": 1336,
-  "hit": 724,
+  "searched": 1338,
+  "hit": 726,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T20:28:26.532Z",
+  "lastUpdated": "2026-12-17T20:39:16.779Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -438,7 +438,7 @@
     "solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed": 2,
     "frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns": 2,
     "frontend-ai/real-time-ai-interactive-frontend-components": 1,
-    "frontend-ai/ai-powered-personalized-ux-implementation": 1,
+    "frontend-ai/ai-powered-personalized-ux-implementation": 2,
     "infrastructure/high-availability-llm-disaster-recovery-retry-patterns": 1,
     "harness-engineering/large-scale-llm-workflow-stability-efficiency-harness": 1,
     "project-ops/mlops-pipeline-design-ai-model-deployment-monitoring": 1,
@@ -503,7 +503,11 @@
     "infrastructure/gemini-custom-agent-token-cost-4x-increase-mitigation": 1,
     "context-engineering/rag-agent-memory-version-control-lambdadb": 1,
     "harness-engineering/multi-llm-api-standardization-harness-architecture": 1,
-    "infrastructure/claude-code-ctx-plugin-context-persistence": 1
+    "infrastructure/claude-code-ctx-plugin-context-persistence": 1,
+    "agents/agent-malfunction-cost-overrun-prevention-guard-test": 2,
+    "agents/ai-agent-runaway-cost-prevention-control-systems": 1,
+    "agents/antigravity-managed-agents-api-integration-review": 1,
+    "harness-engineering/codex-responses-api-persistent-mode-review": 1
   },
   "noMatchQueries": [
     {
@@ -625,6 +629,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 148,
-  "totalQueries": 1413
+  "keywordSearched": 150,
+  "totalQueries": 1415
 }
