@@ -102,15 +102,16 @@ def lost_placeholders(tree):
             for m in PAREN_EXPR.finditer(part.value):
                 label = m.group(0) == f"({m.group(1)})" and m.group(1) in shown
                 if m.group(1) in names and not label:
-                    yield n, m.group(0)
+                    yield part, m.group(0)
 
 def lost_placeholder(tree):
-    for n, text in lost_placeholders(tree):
-        return [n.lineno, f"f-string 안의 {text} 는 값이 아니라 글자로 나옴 — 중괄호로"]
+    for part, text in lost_placeholders(tree):
+        return [part.lineno, f"f-string 안의 {text} 는 값이 아니라 글자로 나옴 — 중괄호로"]
     return None
 
 def restore_placeholders(code):
-    # 해당 f-string 범위 안에서만 바꾼다 — 같은 줄의 다른 괄호는 건드리지 않음. 고친 결과가 파싱 안 되면 원본 유지
+    # f-string 의 글자 부분만 바꾼다. {n * (i + 1)} 처럼 식 안의 같은 표기를 바꾸면 문법은 맞고 뜻이 달라진다.
+    # 글자 부분의 위치는 Python 3.12 부터 정확하다 (CI 와 로컬 모두 3.12 이상). 고친 결과가 파싱 안 되면 원본 유지
     fixed, count = code, 0
     while True:
         try:
@@ -120,16 +121,17 @@ def restore_placeholders(code):
         hit = next(lost_placeholders(tree), None)
         if hit is None:
             return [fixed, count]
-        n, text = hit
+        part, text = hit
         raw = fixed.encode()  # ast 의 col_offset 은 UTF-8 바이트 기준
         starts = [0]
         for line in raw.split(b"\\n"):
             starts.append(starts[-1] + len(line) + 1)
-        a, b = starts[n.lineno - 1] + n.col_offset, starts[n.end_lineno - 1] + n.end_col_offset
-        segment = raw[a:b].replace(text.encode(), ("{" + text[1:-1] + "}").encode())
-        if segment == raw[a:b]:
+        a, b = starts[part.lineno - 1] + part.col_offset, starts[part.end_lineno - 1] + part.end_col_offset
+        literal = raw[a:b].decode()
+        segment = re.sub(r"(?:(?<!\\w)|(?<=\\\\[nrt]))" + re.escape(text), lambda _: "{" + text[1:-1] + "}", literal)
+        if segment == literal:
             return [code, 0]
-        fixed, count = (raw[:a] + segment + raw[b:]).decode(), count + 1
+        fixed, count = raw[:a].decode() + segment + raw[b:].decode(), count + 1
 
 if sys.argv[1:] == ["--fix"]:
     json.dump([restore_placeholders(code) for _, code in json.load(sys.stdin)], sys.stdout)
@@ -211,7 +213,7 @@ export async function findCodeSyntaxErrors(bodies) {
  * python 예제의 f-string 에서 `(name)` 으로 바뀐 값을 `{name}` 으로 되돌린다 (cycle 1765).
  * 생성 모델은 오류를 알려 줘도 같은 실수를 반복해, 재시도 3회를 모두 쓰고 글이 버려질 수 있다.
  * @param {string} body
- * @returns {{fixed: string, count: number}} count = 고친 자리 수 (같은 f-string 의 같은 표기는 한 번으로 센다)
+ * @returns {{fixed: string, count: number}} count = 고친 자리 수 (값 사이의 글자 부분 하나에서 같은 표기는 한 번으로 센다)
  */
 export function restoreFStringPlaceholders(body) {
   const blocks = extractCodeBlocks(body).filter((b) => b.lang === "python" || b.lang === "py");

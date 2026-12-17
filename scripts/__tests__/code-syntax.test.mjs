@@ -93,6 +93,14 @@ describe("restoreFStringPlaceholders", () => {
     expect(restoreFStringPlaceholders(md(`a = 1\nprint(f"값 (a)")`, "  ")).fixed).toBe(md(`a = 1\nprint(f"값 {a}")`, "  "));
   });
 
+  it("같은 표기가 식 안이나 함수 표기에 있으면 그쪽은 건드리지 않는다", () => {
+    const fix = (code) => restoreFStringPlaceholders(md(code)).fixed;
+    expect(fix(`n = i = 1\nprint(f"한글 {n * (i + 1)}번째 (i + 1)")`)).toBe(md(`n = i = 1\nprint(f"한글 {n * (i + 1)}번째 {i + 1}")`));
+    expect(fix(`d = [1]\nprint(f"{len(d[0])} (d[0])")`)).toBe(md(`d = [1]\nprint(f"{len(d[0])} {d[0]}")`));
+    expect(fix(`name = 1\nprint(f"run(name) 에 (name)")`)).toBe(md(`name = 1\nprint(f"run(name) 에 {name}")`));
+    expect(fix(`a = 1\nprint(f"줄바꿈\\n(a)")`)).toBe(md(`a = 1\nprint(f"줄바꿈\\n{a}")`));
+  });
+
   it("고칠 것이 없거나 파싱이 안 되면 원본 그대로", () => {
     for (const code of [`a = 1\nprint(f"값 (a): {a}")`, `a = 1\nprint(f"(a)"`, `print("(a)")`]) {
       expect(restoreFStringPlaceholders(md(code))).toEqual({ fixed: md(code), count: 0 });
