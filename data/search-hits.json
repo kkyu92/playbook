@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1344,
+  "totalInvocations": 1345,
   "skipped": 33,
-  "searched": 1311,
-  "hit": 699,
+  "searched": 1312,
+  "hit": 700,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T00:59:58.311Z",
+  "lastUpdated": "2026-12-17T01:15:38.496Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -191,7 +191,7 @@
     "harness-engineering/skill-evolution-skip-condition-mode-dependency": 3,
     "harness-engineering/e5-multilingual-embedding-query-passage-prefix-requirement": 1,
     "infrastructure/cross-fork-ci-failure-fix-propagation-boundary": 5,
-    "solutions/develop-cycle-hub/2026-06-11-index-md-rebase-conflict-auto-regenerate": 1,
+    "solutions/develop-cycle-hub/2026-06-11-index-md-rebase-conflict-auto-regenerate": 2,
     "retros/2026-05-13-cycle-456": 2,
     "journal/playbook-journal-052-5-21-ci-silent-drift-feat-test-push-7": 1,
     "solutions/ci-github-actions/2026-05-01-notify-workers-heredoc-eof-gap": 6,
@@ -219,7 +219,7 @@
     "infrastructure/github-actions-monitoring-smoke-alert-isolation": 4,
     "journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958": 2,
     "journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig": 1,
-    "context-engineering/agentic-wiki-connection-graph-health-metrics": 5,
+    "context-engineering/agentic-wiki-connection-graph-health-metrics": 6,
     "context-engineering/agentic-explore-idea-topic-discovery-friction-coverage-signal": 11,
     "context-engineering/embedding-index-staleness-detection-after-slug-migration": 5,
     "journal/playbook-journal-014-sentry-webhook-sub-path-3-no-relay-fp-vercel-deplo": 3,
@@ -587,6 +587,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 123,
-  "totalQueries": 1388
+  "keywordSearched": 124,
+  "totalQueries": 1389
 }

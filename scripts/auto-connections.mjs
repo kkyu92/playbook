@@ -1,142 +1,48 @@
 #!/usr/bin/env node
 /**
- * auto-connections — auto-ingest 생성 journal entry 의 connections 자동 생성
+ * auto-connections — 새 글의 connections 에 관련 글을 추가 (기존 값과 합집합)
  *
- * 사용: node scripts/auto-connections.mjs <journal_file_path> [topK=8]
+ * 사용: node scripts/auto-connections.mjs <content/category/name.mdx> [topK=8]
  *
- * 동작:
- *  1. journal 파일에서 title + description 읽기
- *  2. embeddings.json 에 Xenova 모델로 쿼리 임베딩
- *  3. 코사인 유사도 Top-K 슬러그 추출 (자기 자신 제외)
- *  4. journal frontmatter connections: [] 교체
- *  5. 연결된 entry 에 journal slug 양방향 추가
+ * 대상 글만 고친다. 상대 글에 역방향으로 쓰지 않는 이유: 위키 화면이 들어오는 연결을 직접 계산하고,
+ * 기존 글을 건드리는 자동 PR 은 밀리면 서로 충돌한다 (cycle 1626, 41건).
+ *
+ * 실패하면 exit 1 — 호출하는 쪽이 경고로 바꾼다. 예전에는 할 일을 못 해도 exit 0 이라
+ * auto-ingest 에서 한 번도 동작하지 않은 것이 드러나지 않았다 (cycle 1754).
  */
 
 import fs from "fs";
 import path from "path";
-import { loadEmbedder } from "./lib/embedding-model.mjs";
+import matter from "gray-matter";
+import { collectChunks } from "./lib/content-chunks.mjs";
+import { replaceConnectionsLine } from "./lib/archived-links.mjs";
+import { connectionQuery, pickConnections } from "./lib/pick-connections.mjs";
 
-const INDEX_FILE = path.join(process.cwd(), "public", "embeddings.json");
-const CONTENT_DIR = path.join(process.cwd(), "content");
-const MIN_SCORE = 0.5;
+const fail = (msg) => {
+  console.error(`❌ auto-connections: ${msg}`);
+  process.exit(1);
+};
 
-function cosineSimilarity(a, b) {
-  let dot = 0;
-  for (let i = 0; i < a.length; i++) dot += a[i] * b[i];
-  return dot;
+const file = process.argv[2];
+const topK = parseInt(process.argv[3] || "8", 10);
+if (!file || !fs.existsSync(file)) fail("사용법: node scripts/auto-connections.mjs <mdx 파일> [topK=8]");
+
+const raw = fs.readFileSync(file, "utf-8");
+const { data } = matter(raw);
+if (!connectionQuery(data.title)) fail(`title 없음 (${file})`);
+
+const selfSlug = path.relative(path.resolve("content"), path.resolve(file))
+  .replace(/\.mdx$/, "").split(path.sep).join("/");
+const existing = data.connections ?? [];
+const added = pickConnections({ title: data.title, selfSlug, chunks: collectChunks().chunks, existing, topK });
+
+if (added.length === 0) {
+  console.log("🔗 auto-connections: 추가할 관련 글 없음 — 기존 connections 유지");
+  process.exit(0);
 }
 
-function parseFrontmatter(content) {
-  const match = content.match(/^---\n([\s\S]*?)\n---/);
-  if (!match) return {};
-  const fm = {};
-  for (const line of match[1].split("\n")) {
-    const m = line.match(/^(\w[\w_-]*):\s*"?([^"]*)"?\s*$/);
-    if (m) fm[m[1]] = m[2];
-  }
-  return fm;
-}
-
-// connections: [...] 라인에 slug 추가 (inline array 형식만)
-function addConnectionToFile(filePath, newSlug) {
-  if (!fs.existsSync(filePath)) return false;
-  const content = fs.readFileSync(filePath, "utf-8");
-  if (content.includes(newSlug)) return false;
-  if (/^connections: \[\]$/m.test(content)) {
-    const updated = content.replace(/^connections: \[\]$/m, `connections: [${newSlug}]`);
-    fs.writeFileSync(filePath, updated);
-    return true;
-  }
-  if (/^connections: \[/m.test(content)) {
-    const updated = content.replace(/^connections: \[/m, `connections: [${newSlug}, `);
-    fs.writeFileSync(filePath, updated);
-    return true;
-  }
-  return false;
-}
-
-async function main() {
-  const journalPath = process.argv[2];
-  const topK = parseInt(process.argv[3] || "8", 10);
-
-  if (!journalPath || !fs.existsSync(journalPath)) {
-    console.error(`Usage: node scripts/auto-connections.mjs <journal_file> [topK=8]`);
-    process.exit(1);
-  }
-
-  if (!fs.existsSync(INDEX_FILE)) {
-    console.error("❌ embeddings.json 없음 — connections skip");
-    process.exit(0);
-  }
-
-  const journalContent = fs.readFileSync(journalPath, "utf-8");
-  const fm = parseFrontmatter(journalContent);
-  const query = [fm.title, fm.description].filter(Boolean).join(" ");
-
-  if (!query.trim()) {
-    console.error("❌ title/description 추출 실패 — connections skip");
-    process.exit(0);
-  }
-
-  console.log(`🔗 auto-connections: "${query.slice(0, 60)}..."`);
-
-  const index = JSON.parse(fs.readFileSync(INDEX_FILE, "utf-8"));
-
-  const extractor = await loadEmbedder(index.model);
-  const queryOutput = await extractor(query, { pooling: "mean", normalize: true });
-  const queryVec = Array.from(queryOutput.data);
-
-  // self-slug (category/slug 형식)
-  const journalRel = path.relative(CONTENT_DIR, journalPath).replace(/\.mdx$/, "");
-  const journalSlug = path.basename(journalPath, ".mdx");
-
-  const scored = index.chunks
-    .filter((c) => c.slug !== journalSlug)
-    .map((c) => ({ ...c, score: cosineSimilarity(queryVec, c.vector) }));
-  scored.sort((a, b) => b.score - a.score);
-
-  // 슬러그 중복 제거 후 top-K
-  const seen = new Set();
-  const topSlugs = [];
-  for (const r of scored) {
-    if (!seen.has(r.slug) && r.score >= MIN_SCORE) {
-      seen.add(r.slug);
-      topSlugs.push({ slug: r.slug, category: r.category, score: r.score });
-      if (topSlugs.length >= topK) break;
-    }
-  }
-
-  if (topSlugs.length === 0) {
-    console.log(`⚠️ 유사도 ≥ ${MIN_SCORE} connections 없음 — connections: [] 유지`);
-    process.exit(0);
-  }
-
-  const connStrings = topSlugs.map((r) => `${r.category}/${r.slug}`);
-  const connLine = `connections: [${connStrings.join(", ")}]`;
-
-  // journal frontmatter 업데이트
-  const updated = journalContent.replace(/^connections: \[\]$/m, connLine);
-  fs.writeFileSync(journalPath, updated);
-  console.log(`✅ connections 생성: ${topSlugs.length}건`);
-  for (const r of topSlugs) {
-    console.log(`   ${r.score.toFixed(3)} ${r.category}/${r.slug}`);
-  }
-
-  // 양방향 연결: 연결된 entry 에도 journal slug 추가
-  let biUpdated = 0;
-  for (const r of topSlugs) {
-    const targetFile = path.join(CONTENT_DIR, r.category, `${r.slug}.mdx`);
-    if (addConnectionToFile(targetFile, journalRel)) {
-      biUpdated++;
-      console.log(`   🔗 양방향: ${r.category}/${r.slug} ← ${journalRel}`);
-    }
-  }
-  if (biUpdated > 0) {
-    console.log(`✅ 양방향 연결 ${biUpdated}건 완료`);
-  }
-}
-
-main().catch((err) => {
-  console.error("auto-connections 실패:", err.message);
-  process.exit(0); // 실패해도 auto-ingest 전체를 막지 않음
-});
+const updated = replaceConnectionsLine(raw, [...existing, ...added.map((a) => a.slug)]);
+if (updated === null) fail(`connections 줄을 고칠 수 없는 형식 (${file})`);
+fs.writeFileSync(file, updated);
+console.log(`🔗 auto-connections: ${added.length}건 추가`);
+for (const a of added) console.log(`   ${a.coverage.toFixed(2)} ${a.slug}`);

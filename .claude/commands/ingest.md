@@ -87,16 +87,16 @@ $ /ingest
 
 **Step 3a-2 — auto-connections 결정론 보강 (필수, 신규 entry 한정)**
 
-신규 `.mdx` 파일 저장 직후 의미 기반 connections 자동 채움:
+신규 `.mdx` 파일 저장 직후 제목 키워드로 connections 자동 채움:
 
 ```bash
 node scripts/auto-connections.mjs content/<category>/<slug>.mdx 8
 ```
 
-- 임베딩 유사도 ≥ 0.5 Top-8 자동 박기 + 양방향 (대상 entry 에도 역링크 추가)
+- 제목으로 키워드 (BM25) 검색해 관련 글 최대 8개 추가. 대상 글만 수정 — 역방향은 위키 화면이 직접 계산
 - LLM 가 Step 2 에서 박은 connections 와 합집합. 이미 있는 slug 는 skip
 - 결정론 단계라 LLM 누락 보완. **무덤 (orphan) 차단 마지막 방어선** — 진단 결과 zero-hit entries 의 94%가 connections 0 이라 추가됨 (cycle 494)
-- embeddings.json 이 없으면 자동 skip 후 진행
+- 실패하면 exit 1 — 원인을 고치고 다시 실행
 
 **Step 3b — 기존 주제 → 기존 엔트리 보강**
 

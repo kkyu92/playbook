@@ -61,6 +61,7 @@
 14. [2026-12-14 — push policy dependent workflow silent death](2026-12-14-push-policy-dependent-workflow-silent-death.md) — PR 트리거 소멸 + 얕은 checkout, 워커 push 채널 6개월 정지 (cycle 1694). PR 전용 트리거 게이트화 (cycle 1696)
 15. [2026-12-15 — notify-workers label create error swallowed](2026-12-15-notify-workers-label-create-error-swallowed.md) — 같은 워크플로 오류 삼킴 2회째. 워커별 실패 격리 + `only_worker` 재전달 + 단계 실행 테스트 (cycle 1705)
 16. [2026-12-16 — audit step `|| true` hid critical advisories](2026-12-16-audit-step-or-true-hid-critical-advisories.md) — "오류 삼킴으로 신호 소실" 3회째 (#14·#15 에 이어). 일시 장애용 `|| true` 가 되돌릴 조건 없이 5개월 남아 운영 의존성 critical 5건을 가림. 운영 의존성 critical 만 막는 CI 단계 추가 (cycle 1741)
+17. [2026-12-17 — auto-connections never ran (exit 0)](2026-12-17-auto-connections-never-ran-exit-0.md) — 결함 3개가 겹쳐 자동 연결이 한 번도 동작하지 않았는데 success 로 표시. 실패를 exit 1 로 바꾸고 워크플로와 같은 입력으로 통째로 실행하는 테스트 추가 (cycle 1754)
 
 ## 승격 후보 분석
 

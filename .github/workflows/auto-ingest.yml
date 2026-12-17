@@ -77,12 +77,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Cache Xenova transformers model
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/huggingface
-          key: xenova-multilingual-e5-small-v1
-
       - name: Auto-ingest — route by event type
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -595,9 +589,9 @@ jobs:
             } > "$JOURNAL_FILE"
             echo "✅ Journal draft: $JOURNAL_FILE"
 
-            # auto-connections: semantic search 기반 connections 자동 생성 + 양방향 연결
-            # 실패 시 fallback connection (journal-000-bootstrap) 으로 CLAUDE.md 규칙 보장
-            node scripts/auto-connections.mjs "$JOURNAL_FILE" 8 || echo "⚠️ auto-connections 실패 — fallback connection 유지"
+            # auto-connections: 키워드 검색으로 관련 글을 connections 에 추가 (새 저널만 수정)
+            # 실패해도 기본 연결 (journal-000-bootstrap) 이 남아 CLAUDE.md 규칙은 지켜진다
+            node scripts/auto-connections.mjs "$JOURNAL_FILE" 8 || echo "::warning::auto-connections 실패 — 기본 connection 만 유지"
 
             # manifest 재생성
             node scripts/generate-content-manifest.mjs
