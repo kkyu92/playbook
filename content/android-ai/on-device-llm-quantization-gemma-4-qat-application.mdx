@@ -56,7 +56,7 @@ graph TD
 
 ### Kotlin 코드 예시: 양자화 TFLite 모델 로드 및 실행 (개념)
 
-아래 코드는 Android에서 TFLite 모델을 로드하고 추론하는 간략화된 Kotlin 예시이다. 실제 양자화 모델은 입력/출력 텐서의 자료형이 `Float` 대신 `Byte` 또는 `Int`가 될 수 있으며, 이에 맞춰 전처리/후처리 로직이 필요하다. NPU 가속을 위해 Delegate를 추가할 수 있다.
+아래 코드는 Android에서 TFLite 모델을 로드하고 추론하는 간략화된 Kotlin 예시이다. 실제 양자화 모델은 입력/출력 텐서의 자료형이 `Float` 대신 `Byte` 또는 `Int`가 될 수 있으며, 이에 맞춰 전처리/후처리 로직이 필요하다. NPU 가속에 쓰던 NNAPI 는 Android 15 에서 지원 중단됐으므로 새로 붙이지 않는다. Gemma 로 텍스트를 생성하려면 이 `Interpreter` 예시 대신 LiteRT-LM 을 쓴다 ([Kotlin 예시](/wiki/prompt-engineering/on-device-llm-inference-efficiency-patterns)).
 
 ```kotlin
 import android.content.Context
@@ -71,8 +71,6 @@ class QuantizedLlmRunner(private val context: Context) {
     fun runInference(modelPath: String, inputFeature: ByteBuffer): ByteBuffer {
         val tfliteModel = loadModelFile(context, modelPath)
         val tfliteOptions = Interpreter.Options()
-        // NPU 가속기 활성화 (예: NNAPI Delegate)
-        // tfliteOptions.addDelegate(NnApiDelegate())
 
         val tflite = Interpreter(tfliteModel, tfliteOptions)
 
@@ -123,7 +121,7 @@ class QuantizedLlmRunner(private val context: Context) {
 - [ ] **모델 양자화 형식 선택 및 적용**: Gemma 4 QAT 모델의 권장 양자화(예: int8, int4) 형식을 확인하고, 애플리케이션 요구사항에 맞춰 적용했는가?
 - [ ] **정확도 손실(Accuracy Drop) 검증**: 양자화된 모델이 원래의 float32 모델 대비 유의미한 정확도 저하 없이 핵심 태스크를 수행하는지 정량적으로 평가했는가?
 - [ ] **온디바이스 벤치마킹**: 실제 Android 디바이스에서 추론 지연 시간(inference latency), 메모리 사용량(memory footprint), 전력 소비량(power consumption)을 측정하고 목표치를 달성했는가?
-- [ ] **NPU (Neural Processing Unit) 활용 확인**: 디바이스의 NPU가 양자화 모델 추론에 제대로 활용되고 있는지 (예: NNAPI Delegate 활성화 및 성능 모니터링) 확인했는가?
+- [ ] **NPU (Neural Processing Unit) 활용 확인**: 디바이스의 NPU가 양자화 모델 추론에 제대로 활용되고 있는지 (예: LiteRT NPU 가속을 켠 경우와 CPU 의 속도 비교) 확인했는가?
 - [ ] **앱 번들 크기 변화 모니터링**: 양자화 모델 적용 후 최종 APK/AAB 파일 크기 변화를 측정하고, 허용 가능한 범위 내에 있는지 확인했는가?
 - [ ] **배포 파이프라인 통합**: 양자화 모델의 빌드 및 배포 과정이 CI/CD 파이프라인에 자동화되어 일관된 품질을 보장하는가?
 - [ ] **에러 핸들링 및 폴백 전략**: 특정 디바이스에서 NPU 가속이 불가능할 경우, CPU 폴백 또는 클라우드 API 호출과 같은 적절한 에러 핸들링 및 폴백 전략을 구현했는가?

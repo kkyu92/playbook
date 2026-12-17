@@ -7,7 +7,7 @@
  *   3. 엔트리: Mermaid 가 두 테마에서 모두 그려지는가, 코드 복사 버튼·표 스크롤 래퍼가 붙었는가
  *   4. 좁은 화면: 지정한 폭에서 페이지가 옆으로 넘치지 않는가
  *
- * 사용:  pnpm dev -p 3457  (다른 터미널)
+ * 사용:  pnpm exec next dev -p 3457  (다른 터미널)
  *        node scripts/ui-smoke.mjs [--base http://localhost:3457] [--width 390] [--shots <dir>]
  *
  * 의존성 없음 — Node 22+ 내장 WebSocket 으로 Chrome DevTools Protocol 을 직접 쓴다.
@@ -60,7 +60,7 @@ if (!chromePath) {
 try {
   await fetch(BASE, { signal: AbortSignal.timeout(10000) });
 } catch {
-  console.error(`${BASE} 에 연결할 수 없습니다. 먼저 서버를 띄우세요 (예: pnpm dev -p 3457).`);
+  console.error(`${BASE} 에 연결할 수 없습니다. 먼저 서버를 띄우세요 (예: pnpm exec next dev -p 3457).`);
   process.exit(2);
 }
 

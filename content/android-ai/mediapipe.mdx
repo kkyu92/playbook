@@ -8,7 +8,7 @@ tags:
   - GoogleAIEdge
   - OnDevice
 confidence: 1
-connections: [android-ai/android-ai-edge-vs-cloud-decision-framework, frontend-ai/real-time-ai-interactive-frontend-components, harness-engineering/llm-application-mlops-pipeline-build-strategy, frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop, evaluation/llm-input-output-data-pipeline-design-patterns, android-ai/gomodel-llm-gateway-introduction-strategy, project-ops/mlops-pipeline-design-ai-model-deployment-monitoring, prompt-engineering/on-device-llm-inference-efficiency-patterns, android-ai/android-local-ai-model-integration-stack, android-ai/recly-on-device-ai-watch-app-pattern-analysis]
+connections: [android-ai/android-ai-edge-vs-cloud-decision-framework, frontend-ai/real-time-ai-interactive-frontend-components, harness-engineering/llm-application-mlops-pipeline-build-strategy, frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop, evaluation/llm-input-output-data-pipeline-design-patterns, android-ai/gomodel-llm-gateway-introduction-strategy, project-ops/mlops-pipeline-design-ai-model-deployment-monitoring, prompt-engineering/on-device-llm-inference-efficiency-patterns, android-ai/on-device-llm-quantization-patterns-android, android-ai/recly-on-device-ai-watch-app-pattern-analysis]
 status: draft
 description: MediaPipe 는 Vision/Audio/Text/GenAI 4 도메인의 사전 학습 모델과 실시간 미디어 처리 파이프라인을 Android·iOS·Web·Python 에 통일 API 로 제공하는 Google AI Edge 의 핵심 컴포넌트다.
 type: entry
@@ -37,14 +37,16 @@ source: agent-seed
 - **Text** — Text Classification, Text Embedding, Language Detection
 - **GenAI** — LLM Inference API (on-device LLM 추론), RAG, Function Calling
 
-특히 **LLM Inference API** 는 Gemma·Phi·Falcon 같은 open model 을 `.task` 번들 포맷으로 패키징해 phone/web 에서 fully on-device 로 실행한다. cloud round-trip 없는 텍스트 생성·문서 요약·정보 검색이 가능하다.
+> **LLM Inference API 는 새로 쓰지 않는다.** Android 의 `LlmInference` 클래스에 지원 중단 표시가 붙었고 LiteRT-LM 으로 옮기라고 안내한다 (2026-12-17 저장소 확인). 새 코드는 [LiteRT-LM Kotlin 예시](/wiki/prompt-engineering/on-device-llm-inference-efficiency-patterns) 로 시작한다. Vision·Audio·Text Task 는 이 안내와 무관하다.
+
+기존 **LLM Inference API** 는 Gemma·Phi·Falcon 같은 open model 을 `.task` 번들 포맷으로 패키징해 phone/web 에서 fully on-device 로 실행한다. cloud round-trip 없는 텍스트 생성·문서 요약·정보 검색이 가능하다.
 
 ## 활용 사례
 
 - **실시간 카메라 효과** — Hand landmark + Gesture recognition 으로 AR 필터/제스처 컨트롤
 - **피트니스/헬스** — Pose landmark 로 운동 자세 분석 (offline)
 - **접근성** — 실시간 화자/언어 감지 후 자막 생성
-- **챗봇/요약 앱** — LLM Inference API 로 on-device Gemma 운용
+- **챗봇/요약 앱** — on-device Gemma 운용. 새로 만든다면 LiteRT-LM 사용
 - **이미지 검색** — Image Embedding 으로 갤러리 의미 검색 인덱스
 
 ```kotlin

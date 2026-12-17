@@ -11,7 +11,7 @@ tags:
   - MobileAI
   - harness-engineering
 confidence: 1
-connections: [agents/ouroboros-agent-performance-cost-optimization, harness-engineering/agentic-loop-analytical-chain-lite-mode, data-engineering/llm-data-acquisition-high-quality-datasets, frontend-ai/ai-inference-visualization-design-patterns, infrastructure/claude-code-ctx-plugin-context-persistence, android-ai/ml-kit, android-ai/on-device-llm-quantization-patterns-android, android-ai/on-device-llm-quantization-android-benchmarking, frontend-ai/client-side-small-llm-optimization-web-utilization, android-ai/on-device-llm-memory-optimization-inference, harness-engineering/on-device-llm-agent-harness-efficiency-maximization, harness-engineering/llm-gpu-inference-optimization-cost-management, context-engineering/on-device-vector-db-jit-semantic-search, android-ai/gemini-nano, android-ai/needle-2-on-device-agentic-llm-android-application, android-ai/recly-on-device-ai-watch-app-pattern-analysis, android-ai/android-ai-edge-vs-cloud-decision-framework, android-ai/on-device-llm-quantization-gemma-4-qat-application, android-ai/mediapipe, android-ai/android-local-ai-model-integration-stack, android-ai/native-first-android-ai-development-strategy]
+connections: [agents/ouroboros-agent-performance-cost-optimization, harness-engineering/agentic-loop-analytical-chain-lite-mode, data-engineering/llm-data-acquisition-high-quality-datasets, frontend-ai/ai-inference-visualization-design-patterns, infrastructure/claude-code-ctx-plugin-context-persistence, android-ai/ml-kit, android-ai/on-device-llm-quantization-patterns-android, android-ai/on-device-llm-quantization-android-benchmarking, frontend-ai/client-side-small-llm-optimization-web-utilization, android-ai/on-device-llm-memory-optimization-inference, harness-engineering/llm-gpu-inference-optimization-cost-management, context-engineering/on-device-vector-db-jit-semantic-search, android-ai/gemini-nano, android-ai/needle-2-on-device-agentic-llm-android-application, android-ai/recly-on-device-ai-watch-app-pattern-analysis, android-ai/android-ai-edge-vs-cloud-decision-framework, android-ai/on-device-llm-quantization-gemma-4-qat-application, android-ai/mediapipe, android-ai/native-first-android-ai-development-strategy, agents/lfm2-5-24b-a2b-local-ai-agent-inference-optimization, agents/ai-agent-harness-feature-extension-integration-strategy, harness-engineering/claude-code-harness-performance-optimization-info-seeking]
 status: draft
 description: 경량화된 LLM을 모바일 및 엣지 디바이스에서 효율적으로 실행하기 위한 추론 엔진 최적화 및 배포 디자인 패턴을 제시합니다.
 type: entry
@@ -53,6 +53,16 @@ python convert_hf_to_gguf.py ./models/my-small-llm --outfile my-small-llm-f16.gg
 
 양자화 수준 (Q8_0 / Q5_K_M / Q4_K_M / Q3_K 등) 마다 **같은 평가 세트로 정확도를 다시 재야** 한다. 비트 수가 같아도 모델·태스크마다 손실 폭이 다르고, 3비트 이하는 소형 모델에서 급격히 무너지는 경우가 많다.
 
+**올라가는지부터 계산한다.** 가중치 크기는 대략 `파라미터 수 × 비트 수 ÷ 8` 이고, 여기에 KV 캐시와 실행 버퍼가 더 붙는다.
+
+| 모델 | 4비트 | 2비트 | 24GB GPU 한 장 |
+|---|---|---|---|
+| 3B | 약 1.5GB | 약 0.8GB | 여유 |
+| 30B | 약 15GB | 약 7.5GB | 4비트로 가능, 컨텍스트 길이는 제한 |
+| 125B | 약 63GB | 약 31GB | **2비트로도 다 안 올라감** |
+
+마지막 줄처럼 넘치면 일부 층을 CPU 메모리에 두는 오프로딩이 필요하고, 그만큼 느려진다. "100B 이상을 24GB 한 장에서 돌린다" 는 소개를 보면 오프로딩이나 MoE 를 쓴 것인지, 초당 몇 토큰이 나오는지부터 확인한다.
+
 ### 2. 가지치기 (Pruning)
 
 가지치기는 모델의 중요도가 낮은 가중치를 제거하여 파라미터 수를 줄이는 기법입니다. 모델의 희소성 (Sparsity)을 증가시켜 압축률을 높이고 연산량을 줄일 수 있습니다.
@@ -74,15 +84,16 @@ python convert_hf_to_gguf.py ./models/my-small-llm --outfile my-small-llm-f16.gg
 양자화된 모델을 효율적으로 실행하기 위해 특정 하드웨어에 최적화된 런타임 엔진을 활용합니다.
 
 *   **ONNX Runtime:** 다양한 하드웨어 백엔드 (CPU, GPU, NPU 등)에서 높은 성능을 제공하는 교차 플랫폼 추론 엔진입니다.
-*   **TensorFlow Lite (TFLite):** 모바일 및 엣지 디바이스를 위해 설계된 TensorFlow의 경량 버전입니다.
+*   **LiteRT (옛 TensorFlow Lite):** 모바일·엣지용 Google 런타임. 기존 TFLite 패키지와 `Interpreter` API 는 유지보수 모드라 새 코드는 LiteRT 의 Compiled Model API 로 시작한다.
 *   **Core ML (Apple):** Apple 기기 전용으로, Metal을 활용하여 신경망 추론을 가속화합니다.
 *   **llama.cpp (GGUF):** CPU 위주 + Metal/Vulkan 가속. 크로스 플랫폼 텍스트 생성 LLM 에서 가장 흔한 경로.
-*   **MediaPipe LLM Inference API (Android/iOS/Web):** Gemma 계열 등 지원 모델을 앱에 바로 붙이는 Google 의 생성형 LLM 런타임 (아래 Android 예시).
+*   **LiteRT-LM (Android/iOS/Web/데스크톱):** LiteRT 위에서 생성형 LLM 을 돌리는 Google 런타임 (아래 Android 예시). 이전에 쓰던 MediaPipe 의 `LlmInference` 클래스는 지원 중단 표시가 붙었고 LiteRT-LM 으로 옮기라고 안내한다.
 
 | 산출물 포맷 | 주 런타임 | 비고 |
 |---|---|---|
 | `.gguf` | llama.cpp (및 그 바인딩) | 양자화 수준 선택 폭이 넓음 |
-| `.tflite` / `.task` | TFLite(LiteRT), MediaPipe | Android NPU/GPU delegate |
+| `.litertlm` | LiteRT-LM | 생성형 LLM 용. CPU/GPU/NPU 백엔드 선택 |
+| `.tflite` | LiteRT | 분류·비전 등 일반 모델 |
 | `.onnx` | ONNX Runtime | 크로스 플랫폼, 실행 공급자로 가속기 선택 |
 | `.mlpackage` | Core ML | Apple Neural Engine 활용 |
 
@@ -108,36 +119,78 @@ LLM의 자기 회귀 (Auto-regressive) 특성상, 이전 토큰에서 계산된 
 
 1. **모델 선택** — Gemini Nano (Android AICore 경유 시스템 모델), Gemma 2B/1B 계열, Phi-3-mini, TinyLlama 등. 도메인 특화가 필요하면 파인튜닝을 먼저 하고 **양자화는 마지막**에 한다 (양자화 후 학습은 QAT 가 아닌 이상 피함).
 2. **최적화·변환** — 양자화/가지치기/증류 후 위 표의 대상 런타임 포맷으로 변환. PTQ 로 시작해 정확도가 목표 미달일 때만 QAT 로 간다.
-3. **추론 엔진 통합** — Android: MediaPipe LLM Inference 또는 llama.cpp JNI, iOS: Core ML 또는 llama.cpp(Metal), 크로스 플랫폼: ONNX Runtime.
+3. **추론 엔진 통합** — Android: LiteRT-LM 또는 llama.cpp 의 Android 바인딩, iOS: Core ML 또는 llama.cpp(Metal), 크로스 플랫폼: ONNX Runtime.
 4. **앱 통합·배포** — 수백 MB~수 GB 모델을 APK/IPA 에 넣지 말고 첫 실행 시 다운로드 (Play Asset Delivery / On-Demand Resources). 모델 버전 관리, 이전 버전 롤백, 저장 공간 부족 처리를 같이 설계한다.
 
 ### Android (Kotlin) 생성형 LLM 추론 예시
 
-이전 판은 TFLite Task Library 의 `NLClassifier` 를 "경량 LLM 추론" 예시로 들었지만, `NLClassifier` 는 텍스트를 라벨로 **분류**하는 API 라 텍스트 생성이 안 된다. 생성형 추론은 MediaPipe LLM Inference API 를 쓴다:
+LiteRT-LM Kotlin API 로 텍스트를 생성한다. 이전 판의 MediaPipe `LlmInference` 예시는 그 클래스가 지원 중단되어 교체했다.
 
 ```kotlin
-// build.gradle (app): implementation("com.google.mediapipe:tasks-genai:<최신 버전>")
+// build.gradle.kts: implementation("com.google.ai.edge.litertlm:litertlm-android:0.20.1")
 import android.content.Context
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.google.ai.edge.litertlm.Backend
+import com.google.ai.edge.litertlm.ConversationConfig
+import com.google.ai.edge.litertlm.Engine
+import com.google.ai.edge.litertlm.EngineConfig
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.withContext
 
-class OnDeviceLlm(context: Context, modelPath: String) : AutoCloseable {
-    // modelPath: 앱 전용 저장소로 내려받은 .task / .bin 모델 파일 (APK 에 번들 X)
-    private val llm: LlmInference = LlmInference.createFromOptions(
-        context,
-        LlmInference.LlmInferenceOptions.builder()
-            .setModelPath(modelPath)
-            .setMaxTokens(512)   // 입력 + 출력 합계 상한 — 기기 메모리에 맞춰 조정
-            .build()
-    )
+class OnDeviceLlm private constructor(private val engine: Engine) : AutoCloseable {
 
-    // 블로킹 호출: 반드시 메인 스레드 밖 (예: Dispatchers.Default) 에서 부를 것
-    fun generate(prompt: String): String = llm.generateResponse(prompt)
+    // 요청마다 새 대화를 연다 — 이전 대화가 컨텍스트에 쌓이지 않게
+    fun generate(prompt: String, maxOutputTokens: Int = 256): Flow<String> = flow {
+        engine.createConversation(ConversationConfig(maxOutputToken = maxOutputTokens)).use { chat ->
+            chat.sendMessageAsync(prompt).collect { emit(it.toString()) }
+        }
+    }.flowOn(Dispatchers.Default)
 
-    override fun close() = llm.close()
+    override fun close() = engine.close()
+
+    companion object {
+        // modelPath: 앱 전용 저장소로 내려받은 .litertlm 파일
+        // preferGpu: 직접 확인한 기기에서만 true. GPU 초기화가 실패하면 CPU 로 되돌린다
+        suspend fun load(context: Context, modelPath: String, preferGpu: Boolean): OnDeviceLlm =
+            withContext(Dispatchers.Default) {
+                val gpu = if (preferGpu) {
+                    runCatching { open(context, modelPath, Backend.GPU()) }.getOrNull()
+                } else null
+                OnDeviceLlm(gpu ?: open(context, modelPath, Backend.CPU()))
+            }
+
+        private fun open(context: Context, path: String, backend: Backend): Engine {
+            val engine = Engine(
+                EngineConfig(
+                    modelPath = path,
+                    backend = backend,
+                    maxNumTokens = 2048, // 입력 + 출력 합계 = KV 캐시 크기. 기기 메모리에 맞춰 조정
+                    cacheDir = context.cacheDir.path,
+                )
+            )
+            engine.initialize() // 모델 로드. 10초쯤 걸릴 수 있어 메인 스레드 금지
+            return engine
+        }
+    }
 }
 ```
 
-주의: 모델 로드는 수 초가 걸리고 메모리를 크게 잡으므로 앱 생명주기당 한 번만 만들고 재사용한다. Google 은 이 계열 런타임을 LiteRT 쪽으로 옮기는 중이라, 의존성 좌표와 API 는 도입 시점 공식 문서로 재확인한다.
+*   **공식 문서와 배포판의 함수 이름이 다를 수 있다.** 2026-12-17 기준 저장소 문서는 `sendMessageStream` 을 쓰지만 배포된 0.20.1 에는 `sendMessageAsync` 만 있다. 버전을 올릴 때 이름을 바꾼다.
+*   **엔진은 한 번만 만든다.** 모델 로드가 느리고 메모리를 크게 잡으므로 앱에서 하나를 재사용하고, 열린 대화를 모두 닫은 뒤 엔진을 닫는다.
+*   **GPU 는 매니페스트 선언이 필요하다.** `<application>` 안에 `libOpenCL.so`, `libvndksupport.so` 를 `uses-native-library` (`required="false"`) 로 적는다.
+*   위 코드는 0.20.1 라이브러리로 컴파일까지만 확인했다. 실제 기기에서 모델을 돌려 보지는 않았다.
+
+## 에이전트 하네스에 로컬 모델을 붙일 때
+
+한 번 묻고 끝나는 요약과 달리, 에이전트는 도구 결과를 붙여 가며 같은 대화를 여러 번 돌린다. 그래서 확인할 곳이 다르다.
+
+1. **컨텍스트가 단계마다 길어진다.** KV 캐시 메모리와 프롬프트 처리 시간이 같이 는다. 첫 단계가 아니라 **마지막 단계의 길이**로 메모리와 지연을 잰다. 시스템 프롬프트와 도구 정의를 앞에 고정해 두면 앞부분 캐시를 다시 쓸 수 있다.
+2. **도구 호출 형식이 자주 깨진다.** 작은 모델일수록 JSON 이 어긋나기 쉽다. 런타임의 출력 제약 기능 (llama.cpp 의 GBNF 문법, LiteRT-LM 의 응답 형식 지정) 으로 형식을 강제하고, 값이 맞는지는 하네스가 따로 검증한다.
+3. **단계별로 모델을 나눈다.** 분류·추출·짧은 도구 선택은 로컬에, 긴 계획이나 어려운 추론은 큰 모델에 맡긴다. 전부 로컬로 옮기는 것을 목표로 삼지 않는다.
+4. **클라우드 폴백은 데이터 정책 결정이다.** 로컬을 고른 이유가 프라이버시라면 실패했을 때 조용히 클라우드로 넘기면 안 된다. 넘길 수 있는 데이터를 미리 정하고 사용자에게 알린다.
+5. **토큰 속도가 아니라 작업 성공률로 비교한다.** 양자화 손실은 단계마다 쌓인다. 한 단계 성공률이 95% 면 10단계를 모두 통과할 확률은 약 60% 다.
 
 ## 온디바이스 LLM 추론 파이프라인 (트렌드)
 
@@ -205,7 +258,7 @@ graph TD
 온디바이스 LLM 추론 효율화 패턴을 프로젝트에 적용할 때 다음 항목들을 검토하십시오.
 
 - [ ] **모델 선택 및 경량화 전략:** 대상 디바이스의 하드웨어 스펙과 요구되는 LLM 성능 (정확도, 지연 시간)을 고려하여 적절한 경량 모델 (예: Phi-3-mini, Gemma 2B)을 선택하고, 양자화 (INT8/INT4), 가지치기, 지식 증류 중 최적의 조합을 적용했는가?
-- [ ] **런타임 엔진 호환성 및 최적화:** 대상 디바이스의 OS 및 하드웨어 가속기 (NPU, GPU)를 지원하는 추론 엔진 (ONNX Runtime, TFLite, Core ML)을 선택하고, 해당 엔진의 최적화 옵션 (예: 그래프 최적화, 커스텀 커널)을 최대한 활용했는가?
+- [ ] **런타임 엔진 호환성 및 최적화:** 대상 디바이스의 OS 및 하드웨어 가속기 (NPU, GPU)를 지원하는 추론 엔진 (ONNX Runtime, LiteRT-LM, llama.cpp, Core ML)을 선택하고, 해당 엔진의 최적화 옵션 (예: 그래프 최적화, 커스텀 커널)을 최대한 활용했는가?
 - [ ] **가속기 점유 크기:** PLE 구조 모델이면 전체 파일 크기가 아니라 가속기·RAM 에 실제로 올라가는 크기를 재서 비교했는가?
 - [ ] **KV 캐싱 구현 및 메모리 관리:** LLM의 토큰 생성 과정에서 KV 캐시를 효율적으로 사용하여 추론 속도를 높이고, 디바이스의 제한된 메모리 내에서 캐시 크기를 동적으로 관리하는 전략을 수립했는가?
 - [ ] **동적 배치 처리 구현:** 동시에 들어오는 여러 추론 요청을 효율적으로 처리하기 위해 동적 배치 (Dynamic Batching) 기능을 구현하고, 배치 크기 변화에 따른 성능 변화를 측정했는가?
@@ -214,4 +267,5 @@ graph TD
 - [ ] **배포 크기와 다운로드:** 모델을 앱 번들에서 분리해 첫 실행 다운로드로 돌리고, 저장 공간 부족·다운로드 중단을 처리했는가?
 - [ ] **오프라인 데이터 경로:** 오프라인에서 필요한 검색/컨텍스트를 로컬 벡터 DB (`context-engineering/on-device-vector-db-jit-semantic-search`) 나 캐시로 확보했는가?
 - [ ] **모델 버전 관리 및 CI/CD 파이프라인:** 경량화된 모델의 여러 버전과 관련 스크립트 (양자화, 컴파일)를 체계적으로 관리하고, 온디바이스 배포를 위한 CI/CD (Continuous Integration/Continuous Deployment) 파이프라인을 구축하여 자동화했는가? 이전 모델 버전으로의 롤백 경로가 있는가?
+- [ ] **에이전트 용도 측정:** 에이전트에 쓴다면 마지막 단계의 컨텍스트 길이로 메모리·지연을 재고, 같은 작업 세트로 전체 성공률을 비교했는가?
 - [ ] **폴백 (Fallback) 전략:** 온디바이스 추론이 실패하거나 성능 저하가 발생할 경우, 클라우드 기반 LLM으로 전환하는 폴백 메커니즘을 설계하고 테스트했는가?

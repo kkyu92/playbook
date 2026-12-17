@@ -8,14 +8,14 @@ tags:
   - GGUF
   - on-device LLM
 confidence: 1
-connections: [android-ai/android-ai-edge-vs-cloud-decision-framework, prompt-engineering/on-device-llm-inference-efficiency-patterns, reports/mid-review-2026-04-28, evaluation/llm-api-dependency-risk-mitigation-strategy, prompt-engineering/llm-call-orchestration-reliability-enhancement, frontend-ai/real-time-ai-interactive-frontend-components, android-ai/on-device-llm-quantization-android-benchmarking, android-ai/on-device-llm-memory-optimization-inference]
+connections: [android-ai/android-ai-edge-vs-cloud-decision-framework, prompt-engineering/on-device-llm-inference-efficiency-patterns, reports/mid-review-2026-04-28, evaluation/llm-api-dependency-risk-mitigation-strategy, prompt-engineering/llm-call-orchestration-reliability-enhancement, frontend-ai/real-time-ai-interactive-frontend-components, android-ai/on-device-llm-quantization-android-benchmarking, android-ai/on-device-llm-memory-optimization-inference, android-ai/gemini-nano, android-ai/mediapipe, android-ai/native-first-android-ai-development-strategy, android-ai/android-background-ai-workflow-workmanager]
 status: draft
-description: Android 온디바이스 LLM 배포 시 GGUF(Q4_K_M)·ONNX·TFLite/LiteRT 양자화 포맷의 성능·메모리 트레이드오프와 NNAPI/CPU 위임 전략, 실측 토큰 처리량 기준을 정리합니다.
+description: Android 온디바이스 LLM 배포 시 GGUF·ONNX·LiteRT 포맷과 런타임 선택 기준, 지원 중단된 NNAPI 를 대신할 가속 경로, 공개 측정치와 메모리 운영 패턴을 정리합니다.
 type: entry
 source: agent-seed
 ---
 
-Android 에서 LLM 을 온디바이스로 실행하려면 모델 크기·메모리·발열 세 가지 제약을 동시에 만족해야 합니다. 2026 년 기준 가장 성숙한 선택지는 **GGUF Q4_K_M + llama.cpp/MediaPipe** 또는 **ONNX Runtime + NNAPI**, 그리고 **TensorFlow Lite/LiteRT** 입니다. 어떤 포맷이 정답이라기보다, 모델 크기·하드웨어·UX 요구(첫 토큰 지연 vs 총 처리량)에 따라 다른 선택지가 최적입니다.
+Android 에서 LLM 을 온디바이스로 실행하려면 모델 크기·메모리·발열 세 가지 제약을 동시에 만족해야 합니다. 2026 년 기준 주요 선택지는 **GGUF + llama.cpp**, **LiteRT-LM**, **ONNX Runtime** 세 가지입니다. 어떤 포맷이 정답이라기보다, 모델 크기·하드웨어·UX 요구(첫 토큰 지연 vs 총 처리량)에 따라 다른 선택지가 최적입니다.
 
 ## 핵심 개념
 
@@ -24,55 +24,69 @@ Android 에서 LLM 을 온디바이스로 실행하려면 모델 크기·메모�
 세 가지 주요 포맷:
 
 - **GGUF** — llama.cpp 생태계, HuggingFace 에 13.5만+ 모델, mmap 로 메모리 효율적
-- **ONNX** — ONNX Runtime + NNAPI delegate, GPTQ/AWQ INT4 지원, 다양한 HW 백엔드
-- **TFLite/LiteRT** — Google 표준, MediaPipe GenAI Tasks, Gemini Nano 와 결합 자연스러움
+- **ONNX** — ONNX Runtime. GPTQ/AWQ INT4 지원, 기본은 CPU 이고 Snapdragon 은 QNN 으로 NPU 사용
+- **LiteRT (옛 TFLite)** — Google 런타임. 생성형 LLM 은 `.litertlm` 파일과 LiteRT-LM 으로 돌림
 
-## 주요 기능
+받은 파일이 위 세 포맷이 아닐 때:
 
-GGUF Q4_K_M 실측 (Pixel 8 Pro, LLaMA 3B):
+- **Safetensors** — 가중치를 안전하게 주고받는 저장 포맷입니다. 위 런타임에서 바로 돌리는 용도가 아니므로 GGUF·`.litertlm`·ONNX 로 변환합니다.
+- **MLX** — Apple Silicon 용이라 Android 에서는 쓰지 않습니다. 같은 모델의 GGUF 나 `.litertlm` 판을 찾습니다.
 
-| 포맷 | 모델 크기 | RAM | tokens/sec |
-|------|----------|------|-----------|
-| Q4_K_M | 1.7 GB | 2.1 GB | 11.2 |
-| Q4_0   | 1.5 GB | 1.9 GB | 12.8 (품질 저하 체감) |
-| FP16   | 6.4 GB | 7.0 GB | 2.2 (실사용 어려움) |
+기기에 들어 있는 시스템 모델로 충분하면 포맷을 고를 필요 없이 AICore 의 [Gemini Nano](/wiki/android-ai/gemini-nano) 를 먼저 봅니다.
 
-Q4_K_M 은 FP16 대비 **5배 처리량 + 8.5% perplexity 증가**로 균형이 가장 좋습니다. Q4_0 이 약간 빠르지만 사용자 체감 품질이 명확히 떨어집니다.
+## NNAPI 는 새로 쓰지 않는다
 
-NNAPI GPU 위임은 칩셋별 편차가 큽니다:
-- Snapdragon 8 Gen 2, Tensor G3: 지연 변동 ±12-15% (수용 가능)
-- Exynos 2400: ±52% (예측 불가, CPU 위임 권장)
+NNAPI 는 **Android 15 에서 지원 중단**됐습니다. 이 글의 이전 판은 "ONNX Runtime + NNAPI" 를 권했지만 지금은 맞지 않습니다. ONNX Runtime 의 NNAPI 문서에는 이 안내가 없어서 그 문서만 보면 놓치기 쉽습니다.
 
-따라서 GPU 위임은 **칩셋 allowlist** 로 운용하고 기본값은 CPU 가 안전합니다.
+| 하려는 것 | 쓸 것 |
+|---|---|
+| LiteRT 로 NPU 사용 | LiteRT 의 NPU 가속 (Google Tensor, MediaTek, Qualcomm, Samsung S.LSI 등 지원) |
+| ONNX 로 NPU 사용 | QNN 실행 공급자. Snapdragon 전용, NPU 백엔드는 양자화 모델만, 입력 크기가 고정된 모델만 |
+| GPU 사용 | LiteRT GPU 가속 (OpenCL/OpenGL) |
+| 나머지 기기 | CPU |
 
-## 활용 사례
+## 공개 측정치
 
-llama.cpp Android 바인딩 예 (JNI 호출):
+아래는 개발자 블로그 한 곳이 Pixel 8 Pro 에서 3B LLaMA 계열 모델로 쟀다고 밝힌 값입니다 (참고 자료 첫 번째). 런타임 버전·스레드 수·프롬프트 길이를 공개하지 않았으므로 **포맷 사이의 상대 차이**만 참고하고 절대값은 직접 잽니다.
+
+| 포맷 | 모델 크기 | RAM | tokens/sec | perplexity |
+|------|----------|------|-----------|-----------|
+| FP16   | 6.0 GB | 7.2 GB | 2.1 | 8.2 |
+| Q8_0   | 3.2 GB | 4.1 GB | 5.4 | 8.4 |
+| Q4_K_M | 1.7 GB | 2.1 GB | 11.2 | 8.9 |
+| Q4_0   | 1.5 GB | 1.9 GB | 12.8 | 9.6 |
+
+Q4_K_M 은 FP16 보다 약 5배 빠르고 perplexity 는 8.5% 높습니다. Q4_0 은 조금 더 빠른 대신 17% 높아집니다.
+
+같은 글은 GPU 위임의 P95 지연 변동 폭을 Snapdragon 8 Gen 2 ±12%, Tensor G3 ±15%, Dimensity 9200 ±38%, Exynos 2400 ±52% 로 적었습니다. 측정 방법은 없지만 칩셋마다 편차가 크다는 점은 설계에 반영할 만합니다. 가속은 **직접 확인한 칩셋 목록**에서만 켜고 기본값은 CPU 로 둡니다.
+
+## 구현
+
+생성형 LLM 을 Kotlin 에서 부르는 전체 예시는 [온디바이스 LLM 추론 효율화 패턴](/wiki/prompt-engineering/on-device-llm-inference-efficiency-patterns) 의 LiteRT-LM 코드를 씁니다. GGUF 를 쓸 때는 JNI 를 직접 짜지 말고 llama.cpp 저장소의 `examples/llama.android` 바인딩에서 시작합니다.
+
+ONNX Runtime 에서 Snapdragon NPU 를 쓰는 경우:
 
 ```kotlin
-class OnDeviceLlm(modelPath: String) {
-    init { System.loadLibrary("llama") }
-    external fun loadModel(path: String): Long
-    external fun generate(handle: Long, prompt: String, maxTokens: Int): String
+// implementation("com.microsoft.onnxruntime:onnxruntime-android-qnn:1.29.0")
+import ai.onnxruntime.OrtEnvironment
+import ai.onnxruntime.OrtSession
 
-    private val handle = loadModel(modelPath)
-
-    suspend fun summarize(text: String): String = withContext(Dispatchers.Default) {
-        generate(handle, "Summarize: $text", 256)
+fun openSession(modelPath: String, useQnn: Boolean): OrtSession {
+    val env = OrtEnvironment.getEnvironment()
+    val options = OrtSession.SessionOptions().apply {
+        if (useQnn) addQnn(mapOf("backend_path" to "libQnnHtp.so")) // Snapdragon 확인 후에만
     }
+    return env.createSession(modelPath, options) // 파일 경로로 연다 (byte[] 로 읽으면 힙에 통째로 올라감)
 }
 ```
 
-ONNX Runtime + NNAPI:
+`OrtSession` 은 그래프를 한 번 실행할 뿐이라 토큰 반복 생성과 KV 캐시는 직접 처리해야 합니다. 생성형 모델이면 별도 라이브러리인 ONNX Runtime GenAI 를 먼저 검토합니다. 위 코드는 컴파일까지만 확인했고 기기에서 돌려 보지는 않았습니다.
 
-```kotlin
-val options = OrtSession.SessionOptions().apply {
-    addNnapi() // 단, 칩셋 allowlist 확인 후 enable
-}
-val session = OrtEnvironment.getEnvironment().createSession(modelBytes, options)
-```
+### 런타임을 여러 개 지원한다면
 
-메모리 운영 패턴 3가지(Android 디바이스 63% 가 6GB RAM 이하):
+앱 코드가 런타임 API 를 직접 부르지 않게 `load / generate / close` 만 가진 인터페이스를 앞에 둡니다. 그러면 런타임 교체나 CPU 폴백이 한 곳에서 끝납니다. 다만 런타임마다 네이티브 라이브러리가 앱에 들어가므로, 모델이 하나면 런타임도 하나만 넣습니다.
+
+### 메모리 운영 패턴
 
 1. **mmap 로딩** — GGUF 의 mmap 지원으로 모델 파일을 페이지 캐시로 처리
 2. **onTrimMemory 모니터링** — 시스템 압박 시 KV 캐시 즉시 해제
@@ -82,9 +96,10 @@ val session = OrtEnvironment.getEnvironment().createSession(modelBytes, options)
 
 ## 한계 및 고려사항
 
+- **실패 경로를 먼저 정함**: 모델 파일 손상, 가속기 초기화 실패, 메모리 부족을 각각 처리. 가속기 실패는 CPU 로 되돌리고, 내려받은 파일은 해시로 확인한 뒤 교체
 - **합성 벤치마크 함정**: tokens/sec 평균값이 아니라 **첫 토큰까지 시간(target &lt;400ms)**, **P95 지연**, **지속 추론 후 thermal throttle 회복 시간**을 측정해야 함
 - **메모리 압박 동시 측정**: 다른 앱이 백그라운드에 있을 때 실 사용 메모리 측정 필수
-- **모델 다운로드 UX**: 1-3GB 모델을 어떻게 다운로드/업데이트할지 (WorkManager + UNMETERED 제약 조합 권장 — 본 위키 [WorkManager 항목](#) 참조)
+- **모델 다운로드 UX**: 1-3GB 모델을 어떻게 다운로드/업데이트할지 (WorkManager + UNMETERED 제약 조합 권장 — 본 위키 [WorkManager 항목](/wiki/android-ai/android-background-ai-workflow-workmanager) 참조)
 - **발열·배터리**: 지속 추론 1-2분 후 throttle 진입, 짧은 burst 작업으로 분할 권장
 - **모델 라이선스**: Llama·Gemma 등 라이선스 조건(상업 사용·attribution) 사전 검토
 - **양자화 손실 평가**: 도메인 특화 평가셋으로 Q4_K_M ↔ FP16 비교, blanket 적용 금지
@@ -95,3 +110,7 @@ val session = OrtEnvironment.getEnvironment().createSession(modelBytes, options)
 - [GGUF Quantization Explained: Q4_K_M vs Q8_0 vs F16](https://vucense.com/dev-corner/gguf-quantization-explained-q4-k-m-vs-q8-0-vs-f16-2026/)
 - [Deploying LLM models on Mobile device using Google LiteRT — Medium](https://kednaik.medium.com/deploying-llm-models-on-mobile-device-using-google-litert-c0ec5be4bab9)
 - [awesome-mobile-ai (GitHub)](https://github.com/umitkacar/awesome-mobile-ai)
+- [NNAPI 이전 안내 (Android 공식)](https://developer.android.com/ndk/guides/neuralnetworks/migration-guide)
+- [LiteRT — 플랫폼별 가속 지원표 (GitHub)](https://github.com/google-ai-edge/LiteRT)
+- [LiteRT-LM Kotlin API (GitHub)](https://github.com/google-ai-edge/LiteRT-LM/blob/main/docs/api/kotlin/getting_started.md)
+- [ONNX Runtime — QNN 실행 공급자](https://onnxruntime.ai/docs/execution-providers/QNN-ExecutionProvider.html)
