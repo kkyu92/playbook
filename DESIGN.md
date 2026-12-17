@@ -135,6 +135,9 @@ Magnetic mode / Cursor glow / Neon glow effect 는 과거 사양 — 현행 코�
 `.prose-custom` 클래스로 위키 본문 스타일링. 주요 규칙:
 - h2: 1.5rem 700, display font, letter-spacing -0.02em
 - h3: 1.25rem 700, display font
+- h4: 1.125rem 700, display font / h5·h6: 1rem 700
+- h1 은 h2 와 같은 모양 (페이지 제목은 요약 카드가 그린다)
+- 제목 scroll-margin-top 80px: 앵커 이동 시 고정 헤더에 가리지 않게
 - code (인라인): 0.875em, surface bg, border
 - pre: shiki 인라인 bg 보존 + radius-md
 - blockquote: accent 좌측 보더 3px, italic muted

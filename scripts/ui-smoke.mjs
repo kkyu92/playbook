@@ -244,6 +244,27 @@ try {
     return styles;
   })()`);
   check("엔트리: 목록에 글머리표와 번호가 보인다", lists.join() === "disc,decimal,none", lists.join(", "));
+  // preflight 는 제목의 크기와 굵기도 지운다. h4 는 본문과 구별되지 않았다 (cycle 1778)
+  const heads = await evJson(`(() => {
+    const box = document.createElement('div');
+    box.innerHTML = '<h1>a</h1><h2>a</h2><h3>a</h3><h4>a</h4><h5>a</h5><p>a</p>';
+    document.querySelector('.prose-custom').append(box);
+    const styles = [...box.children].map((el) => ({ size: parseFloat(getComputedStyle(el).fontSize), weight: Number(getComputedStyle(el).fontWeight) }));
+    box.remove();
+    return styles;
+  })()`);
+  const bodyText = heads.pop();
+  check(
+    "엔트리: 제목이 단계마다 본문과 구별된다",
+    heads.every((h, i) => h.weight > bodyText.weight && h.size >= bodyText.size && (i === 0 || h.size <= heads[i - 1].size)),
+    heads.map((h, i) => `h${i + 1} ${h.size}px/${h.weight}`).join(", "),
+  );
+  // 목차로 이동한 제목이 화면 위에 붙은 헤더 뒤로 숨지 않는가 (cycle 1778)
+  await ev(`document.querySelectorAll('nav[data-toc] a')[1].click()`);
+  await sleep(1500);
+  const jump = await evJson(`({ header: document.querySelector('header').getBoundingClientRect().bottom,
+    top: document.querySelectorAll('.prose-custom h2, .prose-custom h3')[1].getBoundingClientRect().top })`);
+  check("엔트리: 목차로 이동한 제목이 헤더에 가리지 않는다", jump.top >= jump.header && jump.top < 450, `헤더 아래끝 ${jump.header}px, 제목 ${Math.round(jump.top)}px`);
   const mdx = await evJson(`({ pre: document.querySelectorAll('.prose-custom pre').length,
     copy: [...document.querySelectorAll('.prose-custom .group > button')].length,
     table: document.querySelectorAll('.prose-custom table').length,

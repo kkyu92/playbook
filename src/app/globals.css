@@ -129,7 +129,11 @@ body {
 }
 
 /* MDX prose styles */
-.prose-custom h2 {
+/* 앵커로 이동한 제목이 화면 위에 붙은 헤더(56px)에 가리지 않게 한다. toc.tsx 의 관찰 여백 80px 과 같은 값 */
+.prose-custom :is(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-top: 80px;
+}
+.prose-custom h1, .prose-custom h2 {
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 700;
@@ -144,6 +148,21 @@ body {
   font-weight: 700;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
+  color: var(--text);
+}
+.prose-custom h4 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+.prose-custom h5, .prose-custom h6 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
   color: var(--text);
 }
 .prose-custom p {
@@ -174,6 +193,11 @@ body {
 }
 .prose-custom li {
   margin-bottom: 0.25rem;
+}
+/* 안쪽 목록이 문단 여백을 물려받으면 다음 항목과 벌어진다 */
+.prose-custom li > :is(ul, ol) {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
 }
 .prose-custom strong {
   font-weight: 600;

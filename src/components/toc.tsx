@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { headingIds } from "@/lib/heading-ids";
 
 interface TocItem {
   id: string;
@@ -16,17 +17,11 @@ export function TableOfContents() {
     const article = document.querySelector(".prose-custom");
     if (!article) return;
 
-    const elements = article.querySelectorAll("h2, h3");
-    const items: TocItem[] = [];
-
-    elements.forEach((el) => {
-      const id = el.textContent?.toLowerCase().replace(/[^a-z0-9가-힣\s]/g, "").replace(/\s+/g, "-") || "";
-      el.id = id;
-      items.push({
-        id,
-        text: el.textContent || "",
-        level: el.tagName === "H2" ? 2 : 3,
-      });
+    const elements = [...article.querySelectorAll("h2, h3")];
+    const ids = headingIds(elements.map((el) => el.textContent ?? ""));
+    const items: TocItem[] = elements.map((el, i) => {
+      el.id = ids[i];
+      return { id: ids[i], text: el.textContent ?? "", level: el.tagName === "H2" ? 2 : 3 };
     });
 
     // DOM 에서 읽은 heading 목록을 mount 시 한 번 setState — effect 외부에서 못 함
