@@ -11,7 +11,7 @@ tags:
   - MobileAI
   - harness-engineering
 confidence: 1
-connections: [agents/ouroboros-agent-performance-cost-optimization, harness-engineering/agentic-loop-analytical-chain-lite-mode, data-engineering/llm-data-acquisition-high-quality-datasets, frontend-ai/ai-inference-visualization-design-patterns, infrastructure/claude-code-ctx-plugin-context-persistence, android-ai/ml-kit, android-ai/on-device-llm-quantization-patterns-android, android-ai/on-device-llm-quantization-android-benchmarking, frontend-ai/client-side-small-llm-optimization-web-utilization, android-ai/on-device-llm-memory-optimization-inference, harness-engineering/on-device-llm-agent-harness-efficiency-maximization, android-ai/on-device-llm-optimization-android-strategies, harness-engineering/llm-gpu-inference-optimization-cost-management, context-engineering/on-device-vector-db-jit-semantic-search, android-ai/gemini-nano, android-ai/needle-2-on-device-agentic-llm-android-application, android-ai/recly-on-device-ai-watch-app-pattern-analysis]
+connections: [agents/ouroboros-agent-performance-cost-optimization, harness-engineering/agentic-loop-analytical-chain-lite-mode, data-engineering/llm-data-acquisition-high-quality-datasets, frontend-ai/ai-inference-visualization-design-patterns, infrastructure/claude-code-ctx-plugin-context-persistence, android-ai/ml-kit, android-ai/on-device-llm-quantization-patterns-android, android-ai/on-device-llm-quantization-android-benchmarking, frontend-ai/client-side-small-llm-optimization-web-utilization, android-ai/on-device-llm-memory-optimization-inference, harness-engineering/on-device-llm-agent-harness-efficiency-maximization, harness-engineering/llm-gpu-inference-optimization-cost-management, context-engineering/on-device-vector-db-jit-semantic-search, android-ai/gemini-nano, android-ai/needle-2-on-device-agentic-llm-android-application, android-ai/recly-on-device-ai-watch-app-pattern-analysis, android-ai/android-ai-edge-vs-cloud-decision-framework, android-ai/on-device-llm-quantization-gemma-4-qat-application, android-ai/mediapipe, android-ai/android-local-ai-model-integration-stack, android-ai/native-first-android-ai-development-strategy]
 status: draft
 description: 경량화된 LLM을 모바일 및 엣지 디바이스에서 효율적으로 실행하기 위한 추론 엔진 최적화 및 배포 디자인 패턴을 제시합니다.
 type: entry
@@ -61,7 +61,15 @@ python convert_hf_to_gguf.py ./models/my-small-llm --outfile my-small-llm-f16.gg
 
 지식 증류는 크고 성능 좋은 '교사 (Teacher)' 모델의 지식을 작고 효율적인 '학생 (Student)' 모델에게 전달하여, 학생 모델이 교사 모델에 근접하는 성능을 내도록 학습시키는 기법입니다. 온디바이스 환경에서 배포될 경량 모델 학습에 매우 효과적입니다.
 
-### 4. 모델 컴파일 및 런타임 최적화
+### 4. 레이어별 임베딩 (Per-Layer Embeddings, PLE)
+
+임베딩 테이블을 레이어마다 따로 두고, 그 부분을 가속기 메모리 밖에 두는 **모델 구조**다. Gemma 3n 은 이 임베딩을 CPU 쪽으로 내려 가속기 메모리를 아낀다. 임베딩은 행렬 곱이 아니라 토큰 번호로 행을 찾는 조회라서, 느린 메모리에 둬도 손해가 작다.
+
+*   **"모든 레이어 가중치를 필요할 때마다 불러오는 기법" 이 아니다.** 내려 두는 것은 임베딩이고, 어텐션·FFN 가중치는 매 토큰 전부 읽으므로 빠른 메모리에 있어야 한다.
+*   **배포할 때 켜는 옵션이 아니다.** 그 구조로 학습된 모델을 골라야 쓸 수 있다. 양자화처럼 기존 모델에 나중에 적용할 수 없다.
+*   그래서 모델을 비교할 때는 전체 파라미터 수와 **가속기에 실제로 올라가는 크기**를 따로 본다.
+
+### 5. 모델 컴파일 및 런타임 최적화
 
 양자화된 모델을 효율적으로 실행하기 위해 특정 하드웨어에 최적화된 런타임 엔진을 활용합니다.
 
@@ -198,6 +206,7 @@ graph TD
 
 - [ ] **모델 선택 및 경량화 전략:** 대상 디바이스의 하드웨어 스펙과 요구되는 LLM 성능 (정확도, 지연 시간)을 고려하여 적절한 경량 모델 (예: Phi-3-mini, Gemma 2B)을 선택하고, 양자화 (INT8/INT4), 가지치기, 지식 증류 중 최적의 조합을 적용했는가?
 - [ ] **런타임 엔진 호환성 및 최적화:** 대상 디바이스의 OS 및 하드웨어 가속기 (NPU, GPU)를 지원하는 추론 엔진 (ONNX Runtime, TFLite, Core ML)을 선택하고, 해당 엔진의 최적화 옵션 (예: 그래프 최적화, 커스텀 커널)을 최대한 활용했는가?
+- [ ] **가속기 점유 크기:** PLE 구조 모델이면 전체 파일 크기가 아니라 가속기·RAM 에 실제로 올라가는 크기를 재서 비교했는가?
 - [ ] **KV 캐싱 구현 및 메모리 관리:** LLM의 토큰 생성 과정에서 KV 캐시를 효율적으로 사용하여 추론 속도를 높이고, 디바이스의 제한된 메모리 내에서 캐시 크기를 동적으로 관리하는 전략을 수립했는가?
 - [ ] **동적 배치 처리 구현:** 동시에 들어오는 여러 추론 요청을 효율적으로 처리하기 위해 동적 배치 (Dynamic Batching) 기능을 구현하고, 배치 크기 변화에 따른 성능 변화를 측정했는가?
 - [ ] **벤치마킹 및 성능 측정:** 다양한 실제 사용 시나리오에서 모델 크기, 추론 지연 시간, 메모리 사용량, 전력 소모량을 정량적으로 측정하고 목표 성능 지표를 충족하는지 확인했는가?

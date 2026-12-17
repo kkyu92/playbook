@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1334,
+  "totalInvocations": 1335,
   "skipped": 33,
-  "searched": 1301,
-  "hit": 689,
+  "searched": 1302,
+  "hit": 690,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T00:20:53.613Z",
+  "lastUpdated": "2026-12-17T00:27:05.068Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -450,9 +450,10 @@
     "prompt-engineering/cot-prompting-complex-reasoning-patterns": 1,
     "harness-engineering/claude-code-prompt-performance-degradation-prevention": 1,
     "prompt-engineering/claude-fable-5-safeguards-prompt-engineering-recalibration": 1,
-    "android-ai/on-device-llm-quantization-gemma-4-qat-application": 1,
-    "prompt-engineering/on-device-llm-inference-efficiency-patterns": 1,
-    "agents/llm-autonomous-agents-strategic-tool-orchestration": 1
+    "android-ai/on-device-llm-quantization-gemma-4-qat-application": 2,
+    "prompt-engineering/on-device-llm-inference-efficiency-patterns": 2,
+    "agents/llm-autonomous-agents-strategic-tool-orchestration": 1,
+    "context-engineering/local-llm-integration-playbook-knowledge-hub": 1
   },
   "noMatchQueries": [
     {
@@ -574,6 +575,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 113,
-  "totalQueries": 1378
+  "keywordSearched": 114,
+  "totalQueries": 1379
 }
