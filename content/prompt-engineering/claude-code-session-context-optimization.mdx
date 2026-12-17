@@ -89,7 +89,7 @@ class ClaudeCodeSessionOptimizer:
         while len(self.session_context) > max_context_items:
             self.session_context.pop(0)
 
-    def chat(self, user_prompt, model="claude-3-opus-20240229", max_tokens=1024):
+    def chat(self, user_prompt, model="claude-opus-5-5", max_tokens=16000):
         self._add_to_context("user", user_prompt)
         
         cache_key = self._generate_cache_key(user_prompt, model)
@@ -104,7 +104,7 @@ class ClaudeCodeSessionOptimizer:
                 max_tokens=max_tokens,
                 messages=messages
             )
-            assistant_response = response.content[0].text
+            assistant_response = next(b.text for b in response.content if b.type == "text")
             self._add_to_context("assistant", assistant_response)
 
             if self.cache_enabled:

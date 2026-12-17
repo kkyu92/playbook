@@ -51,14 +51,14 @@ def get_claude_response_with_system_prompt(user_message: str) -> str:
     )
 
     response = client.messages.create(
-        model="claude-3-5-sonnet-20240620", # Or other suitable Claude model
-        max_tokens=1024,
+        model="claude-sonnet-5-5", # Or other suitable Claude model
+        max_tokens=16000,
         system=system_prompt,
         messages=[
             {"role": "user", "content": user_message}
         ]
     )
-    return response.content[0].text
+    return next(b.text for b in response.content if b.type == "text")
 
 # Example usage:
 # user_query = "Write a React component for a counter with increment and decrement buttons."

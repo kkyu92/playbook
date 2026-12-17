@@ -125,7 +125,7 @@ class PlaybookAgent:
         self.agent_id = agent_id
 
     @log_ai_action("llm_call", "claude_code_harness_001")
-    async def invoke_llm(self, prompt: str, model: str = "claude-3-opus-20240229"):
+    async def invoke_llm(self, prompt: str, model: str = "claude-opus-5-5"):
         """LLM 호출 시뮬레이션"""
         await asyncio.sleep(0.1) # Simulate API call latency
         if "fail_on_purpose" in prompt:

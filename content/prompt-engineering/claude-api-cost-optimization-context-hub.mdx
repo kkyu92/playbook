@@ -80,14 +80,14 @@ ns_hub = ClaudeNsHubClient(
 def generate_code_with_hub(prompt: str, system_message: str):
     try:
         response = ns_hub.messages.create(
-            model="claude-3-opus-20240229",
-            max_tokens=1024,
+            model="claude-opus-5-5",
+            max_tokens=16000,
             messages=[
                 {"role": "user", "content": prompt}
             ],
             system=system_message
         )
-        return response.content[0].text
+        return next(b.text for b in response.content if b.type == "text")
     except Exception as e:
         print(f"Error generating code: {e}")
         return None

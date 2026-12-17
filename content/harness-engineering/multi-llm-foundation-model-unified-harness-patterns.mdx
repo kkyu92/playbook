@@ -85,13 +85,13 @@ class AnthropicAdapter(LLMAdapter):
             "anthropic-version": "2023-06-01"
         }
         data = {
-            "model": model_params.get("model", "claude-3-5-sonnet-20240620"),
+            "model": model_params.get("model", "claude-sonnet-5-5"),
             "messages": [{"role": "user", "content": prompt}],
-            "max_tokens": model_params.get("max_tokens", 500)
+            "max_tokens": model_params.get("max_tokens", 16000)
         }
         response = requests.post(self.endpoint, headers=headers, data=json.dumps(data))
         response.raise_for_status()
-        return response.json()["content"][0]["text"]
+        return next(b["text"] for b in response.json()["content"] if b["type"] == "text")
 
 class UnifiedLLMHarness:
     def __init__(self, adapters_config):
@@ -158,7 +158,7 @@ graph TD
     C --> D{Context Management & Pre-processing};
     D --> E{Dynamic Router: Select Model Strategy};
 
-    E -- Cost-optimized --> F["Model A (e.g., GPT-3.5, Claude Sonnet)"];
+    E -- Cost-optimized --> F["Model A (e.g., GPT-5.6 Terra, Claude Haiku)"];
     E -- Performance-critical --> G["Model B (e.g., GPT-4o, Claude Opus)"];
     E -- Capability-specific --> H["Model C (e.g., Gemini Pro, specialized open-source)"];
     E -- Fallback / Load Balance --> I[Backup Model / Other Instance];

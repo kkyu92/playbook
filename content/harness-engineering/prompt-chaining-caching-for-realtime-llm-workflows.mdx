@@ -79,7 +79,7 @@ import json
 import time
 
 # 가상의 LLM API 클라이언트
-def mock_llm_api_call(prompt: str, model_name: str = "gpt-4") -> str:
+def mock_llm_api_call(prompt: str, model_name: str = "gpt-5.6-sol") -> str:
     print(f"[LLM CALL] Model: {model_name}, Prompt: {prompt[:50]}...")
     time.sleep(0.5) # Simulate API latency
     return f"Response to '{prompt[:30]}...' from {model_name}"
@@ -126,7 +126,7 @@ class LLMPromptChain:
         print(f"\n--- Executing Chain: {self.name} ---")
         for i, step in enumerate(self.steps):
             step_prompt_template = step["prompt_template"]
-            step_model = step.get("model", "gpt-3.5-turbo")
+            step_model = step.get("model", "gpt-5.6-terra")
             
             # Dynamically format prompt for current step
             # Assuming templates like "Translate the following: {input}"
@@ -170,8 +170,8 @@ harness = LLMHarness()
 translate_summarize_chain = LLMPromptChain(
     name="Translation and Summarization",
     steps=[
-        {"prompt_template": "Translate the following Korean text to English: '{input}'", "model": "gpt-4"},
-        {"prompt_template": "Summarize the following English text in one sentence: '{input}'", "model": "gpt-3.5-turbo"}
+        {"prompt_template": "Translate the following Korean text to English: '{input}'", "model": "gpt-5.6-sol"},
+        {"prompt_template": "Summarize the following English text in one sentence: '{input}'", "model": "gpt-5.6-terra"}
     ]
 )
 harness.register_chain("korean_to_english_summary", translate_summarize_chain)

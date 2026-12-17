@@ -83,14 +83,14 @@ class EngineerAgent(Agent):
     role = "Implements code based on design specs."
     goal = "Deliver high-quality code."
     skill_packs = [CodeGenerationSkillPack]
-    llm_model = "claude-3-opus-20240229"
+    llm_model = "claude-opus-5-5"
 
 class QAAgent(Agent):
     name = "QA"
     role = "Ensures code quality."
     goal = "Validate code correctness."
     skill_packs = [CodeReviewSkillPack]
-    llm_model = "claude-3-sonnet-20240229"
+    llm_model = "claude-sonnet-5-5"
 ```
 
 이 예시는 GStack이 에이전트와 스킬 팩을 정의하는 방식을 보여준다. 실제 GStack은 오케스트레이션 로직, 메모리 관리, 피드백 루프 등을 내장한다.

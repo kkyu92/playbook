@@ -85,12 +85,13 @@ def optimize_claude_opus_prompt(
     ]
 
     response = client.messages.create(
-        model="claude-3-opus-20240229", # Using the current Opus model name for illustration
-        max_tokens=2048, # Increased max_tokens for high complexity tasks
+        model="claude-opus-5-5",
+        max_tokens=16000, # thinking 토큰도 이 한도에 포함된다
+        output_config={"effort": complexity_hint}, # 추론 깊이는 프롬프트 문구가 아니라 이 파라미터가 정한다
         messages=messages,
         system=system_prefix
     )
-    return response.content[0].text
+    return next(b.text for b in response.content if b.type == "text")
 
 # Example Usage 1: High complexity task requiring deep thought and tool use (conceptual)
 # Imagine a tool that fetches real-time market data or academic papers.

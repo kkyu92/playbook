@@ -51,7 +51,7 @@ CACHE_DIR = "claude_cache"
 os.makedirs(CACHE_DIR, exist_ok=True)
 
 class ClaudeCodeOptimizer:
-    def __init__(self, api_key: str, model: str = "claude-3-opus-20240229"):
+    def __init__(self, api_key: str, model: str = "claude-opus-5-5"):
         self.client = anthropic.Anthropic(api_key=api_key)
         self.model = model
 
@@ -71,7 +71,7 @@ class ClaudeCodeOptimizer:
         with open(cache_file, "w", encoding="utf-8") as f:
                 json.dump(data, f, ensure_ascii=False, indent=2)
 
-    def generate_code_optimized(self, prompt: str, system_message: str = "", max_tokens: int = 2000, use_cache: bool = True):
+    def generate_code_optimized(self, prompt: str, system_message: str = "", max_tokens: int = 16000, use_cache: bool = True):
         cache_key = self._generate_cache_key(prompt, system_message, max_tokens) if use_cache else None
 
         if use_cache and cache_key:
@@ -90,7 +90,7 @@ class ClaudeCodeOptimizer:
                 ],
                 system=system_message
             )
-            response_content = message.content[0].text
+            response_content = next(b.text for b in message.content if b.type == "text")
             if use_cache and cache_key:
                 self._save_to_cache(cache_key, {"content": response_content})
             return response_content
@@ -103,13 +103,13 @@ class ClaudeCodeOptimizer:
 # optimizer = ClaudeCodeOptimizer(api_key)
 #
 # code_request_1 = "Python 함수를 작성해줘: 주어진 리스트에서 짝수만 필터링하는 함수"
-# print(optimizer.generate_code_optimized(code_request_1, max_tokens=100))
+# print(optimizer.generate_code_optimized(code_request_1))
 #
 # # 동일 요청 -> 캐시 히트
-# print(optimizer.generate_code_optimized(code_request_1, max_tokens=100))
+# print(optimizer.generate_code_optimized(code_request_1))
 #
 # code_request_2 = "JavaScript에서 배열의 모든 요소를 제곱하는 함수를 작성해줘"
-# print(optimizer.generate_code_optimized(code_request_2, max_tokens=150))
+# print(optimizer.generate_code_optimized(code_request_2))
 ```
 
 ```mermaid

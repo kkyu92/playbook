@@ -130,14 +130,14 @@ type ModelRegistry struct {
 func NewModelRegistry() *ModelRegistry {
 	return &ModelRegistry{
 		models: map[string]ModelInfo{
-			"gpt-3.5-turbo": {
-				ID: "gpt-3.5-turbo", Name: "GPT-3.5 Turbo", CostPerToken: 0.000002, LatencyMS: 200, Capability: "text-generation", ContextWindow: 16000,
+			"gpt-5.6-terra": {
+				ID: "gpt-5.6-terra", Name: "GPT-5.6 Terra", CostPerToken: 0.000002, LatencyMS: 200, Capability: "text-generation", ContextWindow: 16000,
 			},
-			"claude-3-haiku": {
-				ID: "claude-3-haiku", Name: "Claude 3 Haiku", CostPerToken: 0.00000025, LatencyMS: 150, Capability: "text-generation", ContextWindow: 200000,
+			"claude-haiku-5-5": {
+				ID: "claude-haiku-5-5", Name: "Claude Haiku 5.5", CostPerToken: 0.0000001, LatencyMS: 150, Capability: "text-generation", ContextWindow: 1000000,
 			},
-			"gemini-1.5-flash": {
-				ID: "gemini-1.5-flash", Name: "Gemini 1.5 Flash", CostPerToken: 0.00000035, LatencyMS: 100, Capability: "multimodal", ContextWindow: 1000000,
+			"gemini-flash-latest": {
+				ID: "gemini-flash-latest", Name: "Gemini Flash", CostPerToken: 0.00000035, LatencyMS: 100, Capability: "multimodal", ContextWindow: 1000000,
 			},
 			"custom-vision-model": {
 				ID: "custom-vision-model", Name: "Custom Vision", CostPerToken: 0.000005, LatencyMS: 300, Capability: "image-analysis", ContextWindow: 0,

@@ -50,7 +50,7 @@ class ClaudeSonnetClient:
     def __init__(self):
         self.cost_per_token = 0.015
     def complete(self, prompt: str, max_tokens: int = 100) -> str:
-        return f"Claude 3.5 Sonnet response to '{prompt[:50]}'"
+        return f"Claude Sonnet 5.5 response to '{prompt[:50]}'"
 
 class LLMHarness:
     def __init__(self):
@@ -59,7 +59,7 @@ class LLMHarness:
         self.claude_sonnet = ClaudeSonnetClient()
         self.model_costs = {
             "gpt-4o": self.gpt4o.cost_per_token,
-            "claude-3.5-sonnet": self.claude_sonnet.cost_per_token,
+            "claude-sonnet-5-5": self.claude_sonnet.cost_per_token,
         }
 
     def _generate_cache_key(self, prompt: str, model_name: str) -> str:
@@ -67,7 +67,7 @@ class LLMHarness:
 
     def _determine_model(self, prompt: str) -> str:
         if len(prompt) < 100 and "complex calculation" not in prompt.lower():
-            return "claude-3.5-sonnet"
+            return "claude-sonnet-5-5"
         return "gpt-4o"
 
     def query_llm(self, prompt: str, model_override: Optional[str] = None) -> str:
@@ -80,7 +80,7 @@ class LLMHarness:
         response = ""
         if selected_model_name == "gpt-4o":
             response = self.gpt4o.complete(prompt)
-        elif selected_model_name == "claude-3.5-sonnet":
+        elif selected_model_name == "claude-sonnet-5-5":
             response = self.claude_sonnet.complete(prompt)
         else:
             raise ValueError(f"Unsupported model: {selected_model_name}")
@@ -99,7 +99,7 @@ graph TD
     C -- Cache Miss --> E{Prompt Optimization};
     E --> F{Dynamic Routing Logic};
     F -- Model Selection (e.g., GPT-4o) --> G1[LLM Provider A API Call];
-    F -- Model Selection (e.g., Claude 3.5 Sonnet) --> G2[LLM Provider B API Call];
+    F -- Model Selection (e.g., Claude Sonnet 5.5) --> G2[LLM Provider B API Call];
     G1 --> H[LLM Response];
     G2 --> H;
     H --> I{Response Post-processing / Monitoring};

@@ -58,7 +58,7 @@ def extract_knowledge(text: str, llm_client: OpenAI):
     """
     
     response = llm_client.chat.completions.create(
-        model="gpt-4o", # Replace with actual LLM model, e.g., "gemini-1.5-flash"
+        model="gpt-4o", # Replace with actual LLM model, e.g., "gemini-flash-latest"
         messages=[
             {"role": "system", "content": "You are a highly skilled knowledge extraction AI."},
             {"role": "user", "content": prompt}

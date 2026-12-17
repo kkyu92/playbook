@@ -33,7 +33,7 @@ Moat가 제공하는 모델 목록은 현재 playbook에서 활용하는 LLM의 
 기존 LLM 호출 로직과의 API 호환성은 서비스 전환 비용을 결정하는 핵심 요소이다. Moat가 OpenAI API 표준을 따르는지, 혹은 자체적인 SDK나 라이브러리를 제공하여 통합 과정을 간소화하는지 평가해야 한다. 매끄러운 통합은 개발 공수를 최소화하고 빠른 전환을 가능하게 한다.
 
 ### 3. 가격 구조 분석 및 비용 절감 효과
-Moat의 가격 구조를 상세히 분석하여 현재 Gemini API 사용 패턴과 비교해야 한다. 단순히 단가 비교를 넘어, 월별/연간 멤버십 비용, 토큰 사용량에 따른 실제 청구액, 그리고 장기적인 사용량 예측을 기반으로 총 소유 비용(TCO: Total Cost of Ownership)을 산출해야 한다. 현재 LLM 워크로드에서 Gemini 1.5 Flash와 같은 저비용 고성능 모델의 사용이 일반화되고 있으므로, Moat가 제공하는 할인율이 이러한 모델들의 비용 효율성을 뛰어넘을 수 있는지 정밀하게 분석해야 한다.
+Moat의 가격 구조를 상세히 분석하여 현재 Gemini API 사용 패턴과 비교해야 한다. 단순히 단가 비교를 넘어, 월별/연간 멤버십 비용, 토큰 사용량에 따른 실제 청구액, 그리고 장기적인 사용량 예측을 기반으로 총 소유 비용(TCO: Total Cost of Ownership)을 산출해야 한다. 현재 LLM 워크로드에서 Gemini Flash와 같은 저비용 고성능 모델의 사용이 일반화되고 있으므로, Moat가 제공하는 할인율이 이러한 모델들의 비용 효율성을 뛰어넘을 수 있는지 정밀하게 분석해야 한다.
 
 ## LLM API 호출 흐름 비교
 Moat 서비스 도입 시 LLM API 호출 흐름의 변화는 다음과 같이 시각화할 수 있다.
@@ -97,7 +97,7 @@ def call_llm_via_moat(model_name: str, prompt: str, temperature: float = 0.7, ma
         return None
 
 # Example Usage:
-# model_to_use = "claude-3-haiku-20240307" # Example model offered by Moat
+# model_to_use = "claude-haiku-5-5" # Example model offered by Moat
 # user_prompt = "Explain zero-shot learning in the context of LLMs."
 # response_text = call_llm_via_moat(model_to_use, user_prompt)
 

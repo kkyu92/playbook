@@ -143,7 +143,7 @@ def validate_code_output(generated_code: str) -> bool:
     return True
 
 # LLM API 호출 예시 (Conceptual)
-def call_llm_api(prompt: str, model_name: str = "claude-3-opus-20240229") -> Optional[str]:
+def call_llm_api(prompt: str, model_name: str = "claude-opus-5-5") -> Optional[str]:
     """
     실제 LLM API 호출 로직 (Anthropic 또는 다른 LLM)
     """
@@ -157,7 +157,7 @@ def call_llm_api(prompt: str, model_name: str = "claude-3-opus-20240229") -> Opt
     #         {"role": "user", "content": prompt}
     #     ]
     # )
-    # return response.content[0].text
+    # return next(b.text for b in response.content if b.type == "text")
 
     # 데모를 위한 더미 응답
     if "파일 삭제" in prompt:

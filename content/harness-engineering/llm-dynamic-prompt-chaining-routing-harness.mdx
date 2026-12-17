@@ -109,8 +109,8 @@ class PromptTemplate:
         return self.template_string.format(**kwargs)
 
 # Example Usage:
-# openai_gpt4 = OpenAIModel("gpt-4-turbo", "sk-...", 0.03)
-# intro_prompt = PromptTemplate("intro_gen", "Generate an introduction for {topic}.", "gpt-4-turbo")
+# openai_gpt4 = OpenAIModel("gpt-5.6-sol", "sk-...", 0.03)
+# intro_prompt = PromptTemplate("intro_gen", "Generate an introduction for {topic}.", "gpt-5.6-sol")
 # print(intro_prompt.format(topic="dynamic prompting"))
 ```
 
@@ -131,13 +131,13 @@ class DynamicRouter:
         if task_type == "summarization":
             if len(input_data.get("text", "")) < 200:
                 selected_prompt_id = "short_summary"
-                selected_model_name = "gpt-3.5-turbo" # 짧은 텍스트에 저렴한 모델
+                selected_model_name = "gpt-5.6-terra" # 짧은 텍스트에 저렴한 모델
             else:
                 selected_prompt_id = "long_summary"
-                selected_model_name = "gpt-4-turbo" # 긴 텍스트에 더 유능한 모델
+                selected_model_name = "gpt-5.6-sol" # 긴 텍스트에 더 유능한 모델
         elif task_type == "qa":
             selected_prompt_id = "qa_answer"
-            selected_model_name = "gpt-4-turbo"
+            selected_model_name = "gpt-5.6-sol"
         else:
             raise ValueError(f"Unknown task type: {task_type}")
 
@@ -153,13 +153,13 @@ class DynamicRouter:
 
 # Initialize components
 models = {
-    "gpt-3.5-turbo": OpenAIModel("gpt-3.5-turbo", "sk-...", 0.001),
-    "gpt-4-turbo": OpenAIModel("gpt-4-turbo", "sk-...", 0.03)
+    "gpt-5.6-terra": OpenAIModel("gpt-5.6-terra", "sk-...", 0.001),
+    "gpt-5.6-sol": OpenAIModel("gpt-5.6-sol", "sk-...", 0.03)
 }
 prompts = {
-    "short_summary": PromptTemplate("short_summary", "Summarize this in one sentence: {text}", "gpt-3.5-turbo"),
-    "long_summary": PromptTemplate("long_summary", "Provide a detailed summary of: {text}", "gpt-4-turbo"),
-    "qa_answer": PromptTemplate("qa_answer", "Answer the question: {question} based on context: {context}", "gpt-4-turbo")
+    "short_summary": PromptTemplate("short_summary", "Summarize this in one sentence: {text}", "gpt-5.6-terra"),
+    "long_summary": PromptTemplate("long_summary", "Provide a detailed summary of: {text}", "gpt-5.6-sol"),
+    "qa_answer": PromptTemplate("qa_answer", "Answer the question: {question} based on context: {context}", "gpt-5.6-sol")
 }
 
 router = DynamicRouter(models, prompts)

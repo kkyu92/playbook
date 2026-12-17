@@ -84,7 +84,7 @@ class LLMOutputValidator:
             try:
                 gemini_response = self.gemini_client.generate_content(
                     contents=[{"parts": [{"text": validation_prompt}]}],
-                    model="gemini-pro"
+                    model="gemini-pro-latest"
                 ).candidates[0].content.parts[0].text
                 # Parse gemini_response into score and reasoning
                 # For simplicity, assume parsing yields {'score': int, 'reasoning': str}

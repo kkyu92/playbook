@@ -32,8 +32,8 @@ source: scout
 `Claude` 의존도를 줄이기 위한 대안으로, 다양한 상용 및 오픈 가중치 LLM이 고려된다.
 
 ### Google Gemini 계열
-*   **Gemini 1.5 Flash**: 저비용, 고효율, 낮은 지연 시간을 요구하는 작업에 적합하다. 대량의 트래픽을 처리하며 비용 효율성을 높일 수 있다.
-*   **Gemini 1.5 Pro**: 복잡한 추론, 긴 컨텍스트 처리, 고품질 코드 생성 등 `Claude`의 고급 기능을 대체할 수 있는 강력한 대안이다. Google Cloud Platform (GCP) 및 `Vertex AI`와의 긴밀한 통합은 운영 편의성을 제공한다.
+*   **Gemini Flash**: 저비용, 고효율, 낮은 지연 시간을 요구하는 작업에 적합하다. 대량의 트래픽을 처리하며 비용 효율성을 높일 수 있다.
+*   **Gemini Pro**: 복잡한 추론, 긴 컨텍스트 처리, 고품질 코드 생성 등 `Claude`의 고급 기능을 대체할 수 있는 강력한 대안이다. Google Cloud Platform (GCP) 및 `Vertex AI`와의 긴밀한 통합은 운영 편의성을 제공한다.
 
 ### 오픈 가중치 모델 (Open-weight Models)
 *   **Mistral, Llama, Qwen**: 이러한 모델들은 자체 호스팅 또는 특정 클라우드 환경에서 배포하여 데이터 주권, 높은 커스터마이징 가능성, 그리고 장기적인 비용 예측 가능성을 확보할 수 있다. 특히, `Agentic Coding` 워크로드에 특화된 파인튜닝을 통해 특정 도메인 성능을 극대화할 수 있다.
@@ -127,7 +127,7 @@ func (r *LLMRouter) RouteAndCall(req LLMRequest) (LLMResponse, error) {
 	// Simple routing: try Gemini first, then Claude as fallback
 	// In a real scenario, this would involve more sophisticated logic (cost, latency, capacity)
 	for _, client := range r.Clients {
-		if client.Name() == "Gemini" && req.Model == "gemini-pro" {
+		if client.Name() == "Gemini" && req.Model == "gemini-pro-latest" {
 			resp, err := client.Call(req)
 			if err == nil {
 				return resp, nil
@@ -138,7 +138,7 @@ func (r *LLMRouter) RouteAndCall(req LLMRequest) (LLMResponse, error) {
 
 	// Fallback to Claude for specific models or if Gemini failed
 	for _, client := range r.Clients {
-		if client.Name() == "Claude" && (req.Model == "claude-3-opus-20240229" || req.Model == "gemini-pro") { // Also handle Gemini fallback here
+		if client.Name() == "Claude" && (req.Model == "claude-opus-5-5" || req.Model == "gemini-pro-latest") { // Also handle Gemini fallback here
 			resp, err := client.Call(req)
 			if err == nil {
 				return resp, nil
@@ -168,7 +168,7 @@ func main() {
 	}
 
 	// Test case 1: Successful Gemini call
-	req1 := LLMRequest{Model: "gemini-pro", Prompt: "Explain quantum physics", MaxTokens: 100}
+	req1 := LLMRequest{Model: "gemini-pro-latest", Prompt: "Explain quantum physics", MaxTokens: 100}
 	resp1, err1 := router.RouteAndCall(req1)
 	if err1 != nil {
 		fmt.Printf("Error: %v\n", err1)
@@ -177,7 +177,7 @@ func main() {
 	}
 
 	// Test case 2: Gemini fails, falls back to Claude
-	req2 := LLMRequest{Model: "gemini-pro", Prompt: "fail_gemini", MaxTokens: 100}
+	req2 := LLMRequest{Model: "gemini-pro-latest", Prompt: "fail_gemini", MaxTokens: 100}
 	resp2, err2 := router.RouteAndCall(req2)
 	if err2 != nil {
 		fmt.Printf("Error: %v\n", err2)
@@ -186,7 +186,7 @@ func main() {
 	}
 
 	// Test case 3: Claude only model
-	req3 := LLMRequest{Model: "claude-3-opus-20240229", Prompt: "Write a haiku about clouds", MaxTokens: 50}
+	req3 := LLMRequest{Model: "claude-opus-5-5", Prompt: "Write a haiku about clouds", MaxTokens: 50}
 	resp3, err3 := router.RouteAndCall(req3)
 	if err3 != nil {
 		fmt.Printf("Error: %v\n", err3)
@@ -201,8 +201,8 @@ func main() {
 graph TD
     A[User Request] --> B{LLM Gateway / Router};
     B -- Request Type / Cost / Latency --> C{Routing Logic};
-    C -- High Speed / Low Cost --> D[Gemini 1.5 Flash API];
-    C -- Complex Reasoning / High Quality --> E[Claude 3 Opus API];
+    C -- High Speed / Low Cost --> D[Gemini Flash API];
+    C -- Complex Reasoning / High Quality --> E[Claude Opus 5.5 API];
     C -- Custom Fine-tune / Data Privacy --> F[Self-Hosted Open-weight LLM];
     C -- Fallback / Redundancy --> G[GPT-4o API];
     D --> H[LLM Response];
@@ -221,7 +221,7 @@ graph TD
     *   **언제 좋은가:** 단일 공급자 종속성을 회피하고, 시스템의 견고성과 유연성을 극대화할 때 유용하다. 다양한 LLM의 특장점을 활용하여 특정 워크로드에 최적화된 모델을 선택할 수 있다.
     *   **언제 나쁜가:** 소규모 프로젝트나 `Minimum Viable Product` (MVP) 단계에서는 불필요한 오버헤드가 될 수 있다. 초기 개발 속도 저하 및 유지보수 비용 증가를 야기한다.
 *   **성능 vs. 비용 (Performance vs. Cost)**
-    *   **언제 좋은가:** 동적 라우팅을 통해 특정 요청은 저비용 고효율 모델(예: `Gemini 1.5 Flash`), 고품질 또는 복잡한 요청은 고비용 고성능 모델(예: `Claude 3 Opus`, `Gemini 1.5 Pro`)로 분산하여 전체 `Total Cost of Ownership` (TCO)를 최적화할 수 있다.
+    *   **언제 좋은가:** 동적 라우팅을 통해 특정 요청은 저비용 고효율 모델(예: `Gemini Flash`), 고품질 또는 복잡한 요청은 고비용 고성능 모델(예: `Claude Opus 5.5`, `Gemini Pro`)로 분산하여 전체 `Total Cost of Ownership` (TCO)를 최적화할 수 있다.
     *   **언제 나쁜가:** `LLM Gateway` 자체의 지연 시간(latency)이 추가될 수 있으며, 라우팅 로직의 비효율성은 예상치 못한 비용 증가나 성능 저하로 이어질 수 있다. 모델 전환 시 컨텍스트 불일치 문제가 발생할 수 있다.
 *   **관리 오버헤드 (Management Overhead)**
     *   **언제 좋은가:** 여러 LLM을 중앙에서 관리하고 모니터링하여 `API Key` 관리, 요금 추적, 장애 감지 및 복구 프로세스를 일관되게 적용할 수 있다. 새로운 LLM 통합 및 테스트가 용이해진다.
@@ -235,7 +235,7 @@ graph TD
 
 ## 실전 체크리스트
 *   - [ ] 현재 `Claude Code Harness`의 `API` 호출 패턴 및 `Token Usage`를 분석하여 주요 비용 및 성능 병목 지점을 식별했는가?
-*   - [ ] 대체 `LLM` (예: `Gemini 1.5 Flash/Pro`, `Mistral`, `Qwen`)을 최소 2개 이상 선정하고, `Proof of Concept` (PoC) 단계에서 `Agentic Coding` 및 `Context Handling` 성능을 정량적으로 평가했는가?
+*   - [ ] 대체 `LLM` (예: `Gemini Flash/Pro`, `Mistral`, `Qwen`)을 최소 2개 이상 선정하고, `Proof of Concept` (PoC) 단계에서 `Agentic Coding` 및 `Context Handling` 성능을 정량적으로 평가했는가?
 *   - [ ] `LLM Gateway` 또는 `Dynamic Routing` 계층을 도입하여 모델 선택 로직, `Fallback` 메커니즘, `Rate Limiting`, `Caching` 기능을 설계하고 구현했는가?
 *   - [ ] 각 `LLM`에 대한 `API Key` 및 `Credential` 관리 방안, 그리고 `Personally Identifiable Information` (PII) 처리 등 보안 및 규정 준수(예: `GDPR`, `CCPA`) 전략을 명확히 수립했는가?
 *   - [ ] `A/B Testing` 또는 `Canary Deployment`를 통해 새로운 `LLM` 조합 또는 라우팅 전략이 프로덕션 환경에서 기존 성능 지표(예: 응답 시간, 성공률, `Total Cost of Ownership`)에 미치는 영향을 측정할 계획을 수립했는가?

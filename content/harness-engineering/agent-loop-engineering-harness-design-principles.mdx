@@ -75,7 +75,7 @@ class AgentHarness:
     def _call_llm(self, prompt: str) -> str:
         # 실제 LLM API 호출 로직 (예: Anthropic Claude, OpenAI GPT)
         response = self.llm_client.generate(prompt=prompt)
-        return response.text # 또는 content[0].text
+        return response.text
 
     def _parse_llm_output(self, output: str) -> Dict[str, Any]:
         # LLM 출력을 파싱하여 도구 호출 명령 추출

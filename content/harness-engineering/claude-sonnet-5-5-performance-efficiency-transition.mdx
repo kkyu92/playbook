@@ -37,8 +37,8 @@ import anthropic
 # 기존 Opus 5.5 모델 사용
 # client = anthropic.Anthropic(api_key="YOUR_ANTHROPIC_API_KEY")
 # response = client.messages.create(
-#    model="claude-3-opus-20240229",
-#    max_tokens=1024,
+#    model="claude-opus-5-5",
+#    max_tokens=16000,
 #    messages=[{"role": "user", "content": "Refactor this code: ..."}]
 # )
 
@@ -46,12 +46,12 @@ import anthropic
 def call_sonnet_5_5(prompt: str, system_message: str = "You are a helpful assistant.") -> str:
     client = anthropic.Anthropic(api_key="YOUR_ANTHROPIC_API_KEY")
     response = client.messages.create(
-        model="claude-3-sonnet-20240229", # 모델 이름 변경
-        max_tokens=2048, # 필요에 따라 max_tokens 조정
+        model="claude-sonnet-5-5", # 모델 이름 변경
+        max_tokens=16000, # thinking 토큰 포함 — 작게 잡으면 답변 전에 잘린다
         system=system_message,
         messages=[{"role": "user", "content": prompt}]
     )
-    return response.content[0].text
+    return next(b.text for b in response.content if b.type == "text")
 
 # 예시 사용
 code_refactor_prompt = "Given the following Python code, identify and fix any bugs, and improve its readability:" \

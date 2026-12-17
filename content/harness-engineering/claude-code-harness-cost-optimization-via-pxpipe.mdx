@@ -69,10 +69,9 @@ def send_code_via_pxpipe_to_claude(code_content: str, prompt: str) -> str:
         ]}
     ]
     claude_payload = {
-        "model": "claude-3-opus-20240229",
-        "max_tokens": 4000,
-        "messages": claude_messages,
-        "temperature": 0.1
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "messages": claude_messages
     }
     claude_headers = {
         "x-api-key": ANTHROPIC_API_KEY,
@@ -128,7 +127,7 @@ graph TD
 
 ### 트렌드와 pxpipe의 역할
 
-2026년에도 LLM 비용 최적화는 AI 서비스의 상업적 생존과 직결되는 문제입니다. Claude 3 Opus와 같은 고성능 모델의 경우, 고비용 모델을 효율적으로 활용하는 전략이 중요합니다. `pxpipe`와 같은 기술은 단순히 토큰 비용을 줄이는 것을 넘어, LLM이 처리할 수 있는 컨텍스트의 '실질적' 크기를 확장합니다. 이는 AI 에이전트가 더 넓은 범위의 코드와 문서를 한 번에 "보고" 복잡한 추론을 수행할 수 있도록 지원하여, 'Agentic Cycle Chain Diversity Rebalancing' 및 'Agentic Skill Evolution Convergence'와 같은 고도화된 에이전트 시스템 구축에 필수적인 요소로 작용합니다. 이러한 접근 방식은 'Hub-Worker Compounding Automation'의 경제적 지속 가능성을 보장하는 핵심 전략이 될 것입니다.
+2026년에도 LLM 비용 최적화는 AI 서비스의 상업적 생존과 직결되는 문제입니다. Claude Opus 5.5와 같은 고성능 모델의 경우, 고비용 모델을 효율적으로 활용하는 전략이 중요합니다. `pxpipe`와 같은 기술은 단순히 토큰 비용을 줄이는 것을 넘어, LLM이 처리할 수 있는 컨텍스트의 '실질적' 크기를 확장합니다. 이는 AI 에이전트가 더 넓은 범위의 코드와 문서를 한 번에 "보고" 복잡한 추론을 수행할 수 있도록 지원하여, 'Agentic Cycle Chain Diversity Rebalancing' 및 'Agentic Skill Evolution Convergence'와 같은 고도화된 에이전트 시스템 구축에 필수적인 요소로 작용합니다. 이러한 접근 방식은 'Hub-Worker Compounding Automation'의 경제적 지속 가능성을 보장하는 핵심 전략이 될 것입니다.
 
 ## 트레이드오프
 

@@ -106,7 +106,7 @@ class DeliberativeModule:
         Generate a step-by-step plan to achieve the goal.
         """
         response = self.llm_client.chat.completions.create(
-            model="gpt-4o", # 또는 claude-3-opus-20240229 등
+            model="gpt-4o", # 또는 claude-opus-5-5 등
             messages=[{"role": "user", "content": prompt}]
         )
         # 실제 구현에서는 LLM 응답을 파싱하여 구조화된 계획으로 변환

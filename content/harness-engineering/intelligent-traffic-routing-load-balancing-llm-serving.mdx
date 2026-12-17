@@ -34,7 +34,7 @@ LLM은 다른 마이크로서비스나 스테이트리스(Stateless) API와는 �
 지능형 트래픽 라우팅 및 부하 분산 시스템은 전통적인 L4/L7 로드밸런싱을 넘어, LLM의 특성과 비즈니스 로직을 이해하고 요청을 최적의 엔드포인트로 유도하는 아키텍처를 의미합니다. 주요 디자인 패턴은 다음과 같습니다.
 
 ### 1. 모델 인지 라우팅 (Model-Aware Routing)
-요청된 모델의 종류, 버전, 또는 특정 모델의 가중치(Weight)에 따라 트래픽을 분산합니다. 예를 들어, `gpt-4o` 요청은 최신 GPU 클러스터로, `claude-3-haiku` 요청은 CPU 기반의 비용 효율적인 엔드포인트로 라우팅할 수 있습니다. 이는 Model Registry와 연동되어 최신 모델 정보를 반영합니다.
+요청된 모델의 종류, 버전, 또는 특정 모델의 가중치(Weight)에 따라 트래픽을 분산합니다. 예를 들어, `gpt-4o` 요청은 최신 GPU 클러스터로, `claude-haiku-5-5` 요청은 CPU 기반의 비용 효율적인 엔드포인트로 라우팅할 수 있습니다. 이는 Model Registry와 연동되어 최신 모델 정보를 반영합니다.
 
 ### 2. 비용/성능 기반 라우팅 (Cost/Performance-Based Routing)
 사용자 요청의 중요도, 응답 시간 SLA, 또는 예상 비용에 따라 라우팅 전략을 동적으로 변경합니다. 실시간 대화 시스템에는 저지연 고성능 모델을, 배치 처리나 내부 도구에는 비용 효율적인 모델을 할당하는 식입니다. 이는 LLM API의 토큰 가격, GPU 자원 사용량 등을 실시간으로 모니터링하여 결정됩니다.
@@ -168,8 +168,8 @@ func main() {
 	initialEndpoints := []LLMEndpoint{
 		{ID: "ep1", Model: "gpt-4o", BaseURL: "http://llm-gpt4o-fast.svc", CostPerK: 0.03, LatencyMs: 500, Load: 10},
 		{ID: "ep2", Model: "gpt-4o", BaseURL: "http://llm-gpt4o-med.svc", CostPerK: 0.02, LatencyMs: 800, Load: 15},
-		{ID: "ep3", Model: "claude-3-haiku", BaseURL: "http://llm-haiku-cpu.svc", CostPerK: 0.005, LatencyMs: 1200, Load: 5},
-		{ID: "ep4", Model: "claude-3-haiku", BaseURL: "http://llm-haiku-gpu.svc", CostPerK: 0.01, LatencyMs: 700, Load: 8}
+		{ID: "ep3", Model: "claude-haiku-5-5", BaseURL: "http://llm-haiku-cpu.svc", CostPerK: 0.005, LatencyMs: 1200, Load: 5},
+		{ID: "ep4", Model: "claude-haiku-5-5", BaseURL: "http://llm-haiku-gpu.svc", CostPerK: 0.01, LatencyMs: 700, Load: 8}
 	}
 	r.UpdateEndpoints(initialEndpoints)
 
@@ -186,7 +186,7 @@ func main() {
 	}
 
 	// Simulate a scenario where only a high-cost/low-latency model is suitable
-	requestedModel = "claude-3-haiku"
+	requestedModel = "claude-haiku-5-5"
 	latencyTolerance = 800 * time.Millisecond
 	maxCostPerK = 0.008
 

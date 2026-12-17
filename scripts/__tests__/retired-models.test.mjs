@@ -1,0 +1,60 @@
+/**
+ * 종료된 모델 ID 검사 (cycle 1752) — 활성 글 예제가 404 나는 모델을 부르는데 문법 검사는 통과하던 사각지대.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { describe, it, expect } from "vitest";
+import matter from "gray-matter";
+import { findRetiredModelUsage } from "../lib/retired-models.mjs";
+import { findMdxFiles } from "../lib/fs-helpers.mjs";
+
+const py = (code) => "본문\n\n```python\n" + code + "\n```\n";
+const hits = (code, opts) => findRetiredModelUsage(py(code), opts);
+
+describe("findRetiredModelUsage", () => {
+  it.each([
+    "claude-3-opus-20240229", "claude-3-opus", "claude-3-5-sonnet-20240620", "claude-3.5-sonnet", "claude-3-7-sonnet-latest",
+    "claude-3-haiku-20240307", "claude-sonnet-4-20250514", "claude-sonnet-4-5-20250929", "claude-opus-4-1-20250805", "claude-2.1",
+    "claude-5-fable", "claude-3-fable-5-1-202607xx", "claude-5-sonnet",
+    "gemini-pro", "gemini-1.5-pro-002", "gemini-1.5-pro-latest", "gemini-1.5-flash", "gemini-2.0-flash",
+    "gpt-4", "gpt-4-turbo", "gpt-4-0613", "gpt-4-1106-preview", "gpt-3.5-turbo", "gpt-3.5-turbo-instruct", "gpt-4o-2024-05-13",
+  ])("%s 는 잡는다", (id) => {
+    expect(hits(`model = "${id}"`)).toHaveLength(1);
+  });
+
+  it.each([
+    "claude-opus-5-5", "claude-opus-4-8", "claude-sonnet-4-6", "claude-haiku-4-5", "claude-opus-4-5",
+    "gemini-pro-latest", "gemini-flash-latest", "gemini-2.5-flash", "gemini-3.8-flash", "gpt-4.1", "gpt-4o", "gpt-4o-mini", "gpt-5.6-sol",
+  ])("%s 는 통과한다", (id) => {
+    expect(hits(`model = "${id}"`)).toEqual([]);
+  });
+
+  it("종료 예정 모델은 includeRetiring 일 때만 잡는다", () => {
+    expect(hits('model = "gpt-4o-mini"', { includeRetiring: true })[0].message).toContain("2027-01-14");
+  });
+
+  it("본문 문장의 언급은 보지 않고, 줄 번호는 본문 기준이다", () => {
+    expect(findRetiredModelUsage("`claude-3-opus` 는 종료됐다.\n")).toEqual([]);
+    expect(hits('a = 1\nm = "gemini-pro"')[0].line).toBe(5);
+  });
+
+  it("Claude 응답의 content[0].text 를 잡고, 다른 API 는 건드리지 않는다", () => {
+    expect(hits("import anthropic\nprint(r.content[0].text)")).toHaveLength(1);
+    expect(hits(`d = {"model": "claude-opus-5-5"}\nprint(r["content"][0]["text"])`)).toHaveLength(1);
+    expect(hits("print(result.content[0].text)")).toEqual([]);
+  });
+});
+
+it("활성 엔트리의 코드 예제가 종료된 모델을 부르지 않는다", () => {
+  const dir = path.join(process.cwd(), "content");
+  const errors = [];
+  for (const file of findMdxFiles(dir)) {
+    const rel = path.relative(dir, file);
+    const raw = fs.readFileSync(file, "utf8");
+    const { data, content } = matter(raw);
+    if (data.status === "archived" || rel.startsWith("journal/")) continue; // journal 은 append-only 기록
+    const offset = raw.slice(0, raw.length - content.length).split("\n").length - 1;
+    for (const e of findRetiredModelUsage(content)) errors.push(`${rel}:${offset + e.line} ${e.message}`);
+  }
+  expect(errors).toEqual([]);
+});

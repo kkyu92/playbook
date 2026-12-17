@@ -112,7 +112,7 @@ class WorkerAgent:
 
         # Step 1: LLM generates potential actions
         response = openai.chat.completions.create(
-            model="gpt-4-turbo", # Or any suitable LLM
+            model="gpt-5.6-sol", # Or any suitable LLM
             messages=[
                 {"role": "system", "content": "You are a helpful assistant."},
                 {"role": "user", "content": f"Given the current state '{self.current_state}' and task '{task_description}', suggest 3 distinct actions in JSON format. Each action should have a 'name' and 'description'."}

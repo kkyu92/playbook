@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1341,
+  "totalInvocations": 1342,
   "skipped": 33,
-  "searched": 1308,
-  "hit": 696,
+  "searched": 1309,
+  "hit": 697,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T00:47:38.732Z",
+  "lastUpdated": "2026-12-17T00:49:28.065Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -412,7 +412,7 @@
     "android-ai/on-device-llm-quantization-android-benchmarking": 2,
     "harness-engineering/lightweight-llm-on-device-app-development-strategies": 1,
     "harness-engineering/branched-state-cherry-pick-orphan-connection-cascade": 1,
-    "harness-engineering/realtime-llm-latency-optimization-patterns": 1,
+    "harness-engineering/realtime-llm-latency-optimization-patterns": 2,
     "harness-engineering/llm-inference-latency-optimization-realtime-strategies": 1,
     "infrastructure/nextjs-mdx-remote-shiki-syntax-highlight-config": 5,
     "solutions/llm-generation/2026-04-23-mermaid-subgraph-space-autofix": 3,
@@ -583,6 +583,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 120,
-  "totalQueries": 1385
+  "keywordSearched": 121,
+  "totalQueries": 1386
 }

@@ -47,13 +47,13 @@ def claude_api_keyword_guard(payload_data: dict, sensitive_keywords: list) -> bo
 
 sensitive_list = ["OpenClaw", "malicious_payload"]
 
-safe_request = {"model": "claude-3-opus-20240229", "messages": [{"role": "user", "content": "Hello, Claude!"}]}
+safe_request = {"model": "claude-opus-5-5", "messages": [{"role": "user", "content": "Hello, Claude!"}]}
 if claude_api_keyword_guard(safe_request, sensitive_list):
     print("페이로드 검사 통과. API 호출 진행.") # Simplified logging
 else:
     print("API 호출이 키워드 가드에 의해 차단되었습니다.")
 
-unsafe_request = {"model": "claude-3-opus-20240229", "messages": [{"role": "user", "content": "Test with OpenClaw."}]}
+unsafe_request = {"model": "claude-opus-5-5", "messages": [{"role": "user", "content": "Test with OpenClaw."}]}
 if claude_api_keyword_guard(unsafe_request, sensitive_list):
     print("페이로드 검사 통과. API 호출 진행.")
 else:

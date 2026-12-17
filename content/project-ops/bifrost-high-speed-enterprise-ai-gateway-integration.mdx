@@ -104,7 +104,7 @@ def generate_response_via_bifrost(prompt: str, model_name: str = "gpt-4o"):
     """
     try:
         response = client.chat.completions.create(
-            model=model_name, # Bifrost가 라우팅할 모델 이름 (예: gpt-4o, claude-3-opus, gemini-1.5-pro)
+            model=model_name, # Bifrost가 라우팅할 모델 이름 (예: gpt-4o, claude-opus-5-5, gemini-pro-latest)
             messages=[
                 {"role": "system", "content": "You are a helpful AI assistant."},
                 {"role": "user", "content": prompt}

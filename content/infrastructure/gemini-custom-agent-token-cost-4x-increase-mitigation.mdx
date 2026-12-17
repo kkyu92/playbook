@@ -49,7 +49,7 @@ Gemini Custom Agent의 토큰 소모를 줄이기 위한 핵심은 `필요한 �
 *   **Deterministic Output**: 동일 입력에 대해 동일 출력을 기대하는 경우, 캐싱 정책을 적극적으로 활용합니다.
 
 #### 5. 모델 선택 및 대체
-*   **태스크별 모델 분리**: 복잡한 태스크에는 고비용 모델(Gemini 1.5 Pro), 간단한 태스크에는 저비용 모델(Gemini 1.5 Flash, 경량 오픈소스 모델)을 사용합니다.
+*   **태스크별 모델 분리**: 복잡한 태스크에는 고비용 모델(Gemini Pro), 간단한 태스크에는 저비용 모델(Gemini Flash, 경량 오픈소스 모델)을 사용합니다.
 *   **Fallback 전략**: 할당량 초과 시 다른 모델(예: Claude) 또는 경량 Gemini 모델로 자동 전환하는 시스템을 구축합니다.
 
 ```python
@@ -58,24 +58,27 @@ from anthropic import Anthropic
 import os
 
 genai.configure(api_key=os.environ["GEMINI_API_KEY"])
-gemini_pro = genai.GenerativeModel('gemini-1.5-pro')
-gemini_flash = genai.GenerativeModel('gemini-1.5-flash')
+gemini_pro = genai.GenerativeModel('gemini-pro-latest')
+gemini_flash = genai.GenerativeModel('gemini-flash-latest')
 claude_client = Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
-def get_token_count(text, model_name="gemini-1.5-pro"):
+def get_token_count(text, model_name="gemini-pro-latest"):
     """텍스트의 토큰 수를 계산합니다."""
     if "gemini" in model_name:
         model = genai.GenerativeModel(model_name)
         return model.count_tokens(text).total_tokens
     elif "claude" in model_name:
-        return claude_client.count_tokens(text)
+        result = claude_client.messages.count_tokens(
+            model=model_name, messages=[{"role": "user", "content": text}]
+        )
+        return result.input_tokens
     else:
         return len(text.split()) # Fallback for unknown models
 
 def generate_with_cost_awareness(prompt, agent_type="custom", max_effective_tokens=5000):
     """비용을 고려하여 LLM 응답을 생성합니다."""
     effective_multiplier = 4 if agent_type == "custom" else 1
-    prompt_tokens = get_token_count(prompt, "gemini-1.5-pro")
+    prompt_tokens = get_token_count(prompt, "gemini-pro-latest")
     
     if (prompt_tokens * effective_multiplier) > max_effective_tokens:
         print(f"경고: 예상 입력 토큰 ({prompt_tokens * effective_multiplier})이 최대 허용치 ({max_effective_tokens})를 초과. Fallback.")
@@ -90,13 +93,13 @@ def generate_with_cost_awareness(prompt, agent_type="custom", max_effective_toke
         print(f"사용 모델: {model_to_use.model_name}, 총 토큰: {prompt_tokens + output_tokens}, 유효 토큰: {total_effective_tokens}")
         return response.text
     except Exception as e:
-        print(f"LLM 호출 오류: {e}. Claude 3 Sonnet으로 Fallback...")
+        print(f"LLM 호출 오류: {e}. Claude Sonnet 5.5으로 Fallback...")
         try:
             claude_response = claude_client.messages.create(
-                model="claude-3-sonnet-20240229", max_tokens=1024, messages=[{"role": "user", "content": prompt}]
+                model="claude-sonnet-5-5", max_tokens=16000, messages=[{"role": "user", "content": prompt}]
             )
-            print(f"사용 모델: Claude 3 Sonnet, 응답 성공.")
-            return claude_response.content[0].text
+            print("사용 모델: Claude Sonnet 5.5, 응답 성공.")
+            return next(b.text for b in claude_response.content if b.type == "text")
         except Exception as claude_e:
             print(f"Claude 호출 오류: {claude_e}. 응답 실패.")
             return "Error: Could not generate content from any model."
@@ -112,7 +115,7 @@ graph TD
     C -- High/Critical --> E{예상 유효 토큰 소모량};
     C -- Low/Trivial --> F[저비용 모델 고려];
     E -- 임계치 초과 --> F;
-    E -- 임계치 내 --> G[Gemini 1.5 Pro Custom Agent];
+    E -- 임계치 내 --> G[Gemini Pro Custom Agent];
     F --> H["Fallback 모델 (e.g., Gemini Flash, Claude) 또는 프롬프트 재구성"];
     D --> I[응답 반환];
     G --> I;

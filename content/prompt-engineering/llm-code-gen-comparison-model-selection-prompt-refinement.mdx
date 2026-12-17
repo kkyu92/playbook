@@ -69,7 +69,7 @@ class LLMCodeGenerator:
     def __init__(self, model_name):
         self.model_name = model_name
 
-    def generate_code(self, prompt, max_tokens=2000):
+    def generate_code(self, prompt, max_tokens=16000):
         # 실제 모델 API 호출 로직
         if "gpt" in self.model_name.lower():
             response = openai.chat.completions.create(
@@ -79,12 +79,12 @@ class LLMCodeGenerator:
             )
             return response.choices[0].message.content
         elif "claude" in self.model_name.lower():
-            response = anthropic.messages.create(
+            response = anthropic.Anthropic().messages.create(
                 model=self.model_name,
                 max_tokens=max_tokens,
                 messages=[{"role": "user", "content": prompt}]
             )
-            return response.content[0].text
+            return next(b.text for b in response.content if b.type == "text")
         else:
             return f"Unsupported model: {self.model_name}"
 
@@ -151,7 +151,7 @@ def run_comparison(models, scenarios, num_trials=5):
     return results
 
 if __name__ == "__main__":
-    MODELS_TO_COMPARE = ["gpt-4o", "claude-3-opus-20240229"] # 2026년 가상의 최신 모델명으로 가정
+    MODELS_TO_COMPARE = ["gpt-4o", "claude-opus-5-5"]
     
     print("Starting LLM Code Generation Comparison...")
     comparison_results = run_comparison(MODELS_TO_COMPARE, SCENARIOS, num_trials=3)

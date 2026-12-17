@@ -136,11 +136,12 @@ def chat_with_claude_agent(user_message: str):
 
     try:
         response = client.messages.create(
-            model="claude-3-5-sonnet-20240620", # Or claude-3-opus-20240229 for Max sessions
-            max_tokens=1024,
+            model="claude-sonnet-5-5", # Or claude-opus-5-5 for Max sessions
+            max_tokens=16000,
             messages=messages,
             tools=tools,
-            tool_choice={"type": "auto"} # Allow Claude to decide tool use
+            # 도구 사용 여부는 모델이 정하되 한 번에 하나만 (아래 루프가 첫 도구 호출만 처리)
+            tool_choice={"type": "auto", "disable_parallel_tool_use": True}
         )
 
         for content_block in response.content:
@@ -152,7 +153,7 @@ def chat_with_claude_agent(user_message: str):
                 print(f"Tool execution result (simulated Auto Mode check): {tool_result}")
 
                 # Send tool result back to Claude
-                messages.append(response.content[0]) # Add Claude's tool_use message
+                messages.append({"role": "assistant", "content": response.content}) # thinking 블록까지 그대로 돌려보낸다
                 messages.append({
                     "role": "user",
                     "content": [
@@ -166,16 +167,18 @@ def chat_with_claude_agent(user_message: str):
                 
                 # Continue conversation with tool result
                 final_response = client.messages.create(
-                    model="claude-3-5-sonnet-20240620",
-                    max_tokens=1024,
+                    model="claude-sonnet-5-5",
+                    max_tokens=16000,
                     messages=messages,
                     tools=tools # Pass tools again for potential subsequent tool calls
                 )
-                print(f"Final response after tool use: {final_response.content[0].text}")
-                return final_response.content[0].text
-            elif content_block.type == "text":
-                print(f"Claude's response: {content_block.text}")
-                return content_block.text
+                print(f"Final response after tool use: {next(b.text for b in final_response.content if b.type == 'text')}")
+                return next(b.text for b in final_response.content if b.type == "text")
+
+        # 도구 호출이 없으면 텍스트 응답 (도구 호출 앞에 짧은 text 블록이 올 수 있어 루프 안에서 바로 반환하지 않는다)
+        text = "".join(b.text for b in response.content if b.type == "text")
+        print(f"Claude's response: {text}")
+        return text
 
     except anthropic.APIError as e:
         print(f"Anthropic API Error: {e}")

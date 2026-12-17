@@ -106,8 +106,8 @@ class ModelRegistry:
     def __init__(self):
         self.models = {
             "gpt-4o-mini": {"endpoint": "api.openai.com/gpt-4o-mini", "cost_per_m_token": 0.15, "latency_avg_ms": 300, "capabilities": ["general_purpose", "summarization"]},
-            "claude-3-opus": {"endpoint": "api.anthropic.com/claude-3-opus", "cost_per_m_token": 15.0, "latency_avg_ms": 500, "capabilities": ["general_purpose", "code_gen", "long_text_processing"]},
-            "gemini-1.5-flash": {"endpoint": "api.google.com/gemini-1.5-flash", "cost_per_m_token": 0.5, "latency_avg_ms": 200, "capabilities": ["general_purpose", "summarization", "code_gen"]},
+            "claude-opus-5-5": {"endpoint": "api.anthropic.com/claude-opus-5-5", "cost_per_m_token": 4.0, "latency_avg_ms": 500, "capabilities": ["general_purpose", "code_gen", "long_text_processing"]},
+            "gemini-flash-latest": {"endpoint": "api.google.com/gemini-flash-latest", "cost_per_m_token": 0.5, "latency_avg_ms": 200, "capabilities": ["general_purpose", "summarization", "code_gen"]},
             "custom-code-gen-model": {"endpoint": "internal.api.com/code-gen", "cost_per_m_token": 5.0, "latency_avg_ms": 250, "capabilities": ["code_gen"]}
         }
     
@@ -153,9 +153,9 @@ class RoutingStrategyEngine:
             sorted_by_latency = sorted([m for m in candidate_models if "code_gen" in m[1]["capabilities"]], key=lambda x: x[1]["latency_avg_ms"])
             if sorted_by_latency: return sorted_by_latency[0][0]
 
-        # Default fallback: pick a general purpose model with good balance, e.g., gemini-1.5-flash
-        if "gemini-1.5-flash" in [m[0] for m in candidate_models]:
-            return "gemini-1.5-flash"
+        # Default fallback: pick a general purpose model with good balance, e.g., gemini-flash-latest
+        if "gemini-flash-latest" in [m[0] for m in candidate_models]:
+            return "gemini-flash-latest"
         
         return "gpt-4o-mini" # Final fallback
 

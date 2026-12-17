@@ -273,7 +273,7 @@ class CachedAgentRunner:
         print(f"Cache: read={usage.cache_read_input_tokens}, "
               f"written={usage.cache_creation_input_tokens}")
 
-        assistant_message = response.content[0].text
+        assistant_message = next(b.text for b in response.content if b.type == "text")
         self.conversation_history.append({
             "role": "assistant",
             "content": assistant_message
@@ -292,7 +292,7 @@ import datetime
 
 # 대용량 문서 캐싱 (예: 전체 코드베이스, 긴 매뉴얼)
 cache = caching.CachedContent.create(
-    model="gemini-1.5-pro-002",
+    model="gemini-pro-latest",
     display_name="product_documentation",
     contents=[{
         "role": "user",

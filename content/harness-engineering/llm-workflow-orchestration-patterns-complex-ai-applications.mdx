@@ -55,7 +55,7 @@ LLM의 출력, 외부 시스템의 상태, 또는 특정 비즈니스 로직에 
 import asyncio
 from typing import Dict, Any, List
 
-async def call_llm(prompt: str, model_name: str = "gpt-4") -> str:
+async def call_llm(prompt: str, model_name: str = "gpt-5.6-sol") -> str:
     """Simulates an asynchronous LLM call."""
     print(f"Calling LLM ({model_name}) with: {prompt[:50]}...")
     await asyncio.sleep(0.5) # Simulate API latency
@@ -84,7 +84,7 @@ async def execute_complex_llm_workflow(user_query: str, user_id: str) -> str:
     context = {"user_query": user_query, "user_id": user_id}
 
     # Step 1: Parallel processing for initial data and profile analysis
-    summary_task = asyncio.create_task(call_llm(f"Summarize the user query: {user_query}", model_name="claude-3-5-sonnet"))
+    summary_task = asyncio.create_task(call_llm(f"Summarize the user query: {user_query}", model_name="claude-sonnet-5-5"))
     profile_task = asyncio.create_task(analyze_user_profile(user_id))
 
     summary = await summary_task
@@ -103,7 +103,7 @@ async def execute_complex_llm_workflow(user_query: str, user_id: str) -> str:
         print("Routing to Personalization Agent.")
         personalized_response = await call_llm(
             f"Generate a personalized recommendation for '{user_query}' based on {user_profile} and summary '{summary}'.",
-            model_name="gemini-1.5-flash"
+            model_name="gemini-flash-latest"
         )
         final_output = f"Personalized: {personalized_response}"
     else:
@@ -117,7 +117,7 @@ async def execute_complex_llm_workflow(user_query: str, user_id: str) -> str:
 
     # Step 3: Final validation and refinement (Agentic approach)
     validation_prompt = f"Validate and refine the following response: {final_output}. Ensure it addresses '{user_query}'."
-    refined_output = await call_llm(validation_prompt, model_name="claude-3-opus")
+    refined_output = await call_llm(validation_prompt, model_name="claude-opus-5-5")
 
     print("--- LLM Workflow Completed ---")
     return refined_output

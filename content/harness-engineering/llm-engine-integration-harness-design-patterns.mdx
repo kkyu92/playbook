@@ -64,7 +64,7 @@ class AnthropicAdapter(LLMService):
         # Assume Anthropic client exists and is initialized here
         self.client = "AnthropicClient(api_key=api_key)"
 
-    def generate_text(self, prompt: str, model: str = "claude-3-5-sonnet-20240620", max_tokens: int = 1024) -> str:
+    def generate_text(self, prompt: str, model: str = "claude-sonnet-5-5", max_tokens: int = 1024) -> str:
         # Simulate API call
         print(f"Anthropic: Generating text for '{prompt}' with model {model}")
         return "Generated text from Anthropic"
@@ -95,7 +95,7 @@ class LLMRouter:
 # router = LLMRouter({"openai": openai_adapter, "anthropic": anthropic_adapter})
 
 # response_gpt = router.route_and_generate("Write a poem about AI.", preferred_llm="openai", model="gpt-4o")
-# response_claude = router.route_and_generate("Summarize this document.", preferred_llm="anthropic", model="claude-3-5-sonnet-20240620")
+# response_claude = router.route_and_generate("Summarize this document.", preferred_llm="anthropic", model="claude-sonnet-5-5")
 ```
 
 ### 3. Circuit Breaker & Fallback Pattern (서킷 브레이커 및 페일오버 패턴)
@@ -151,7 +151,7 @@ Mermaid 다이어그램은 클라이언트 애플리케이션이 LLM 라우터�
 프로젝트에 LLM Harness를 적용할 때 다음 항목들을 검증하십시오.
 
 - [ ] **LLM Adapter 구현 완료**: 현재 사용하는 모든 LLM Provider (OpenAI, Anthropic, Google 등)에 대한 공통 인터페이스 `LLMService` 구현이 완료되었는가?
-- [ ] **라우팅 정책 정의 및 테스트**: 비용, 성능, 기능, 가용성 등 기준에 따라 요청을 라우팅하는 `LLMRouter`의 정책이 명확하게 정의되고 각 시나리오별로 올바르게 동작하는지 테스트되었는가? (예: 특정 태스크는 `Claude 3.5 Sonnet`, 일반적인 채팅은 `GPT-4o`로 라우팅)
+- [ ] **라우팅 정책 정의 및 테스트**: 비용, 성능, 기능, 가용성 등 기준에 따라 요청을 라우팅하는 `LLMRouter`의 정책이 명확하게 정의되고 각 시나리오별로 올바르게 동작하는지 테스트되었는가? (예: 특정 태스크는 `Claude Sonnet 5.5`, 일반적인 채팅은 `GPT-4o`로 라우팅)
 - [ ] **캐싱 전략 구현 및 효과 측정**: 반복적인 LLM 요청에 대한 캐싱(Redis 또는 Memcached 등)이 구현되었고, 캐시 적중률 및 Latency 감소 효과가 측정되었는가?
 - [ ] **페일오버 및 재시도 메커니즘**: 특정 LLM Provider에 장애가 발생했을 때, 자동으로 다른 LLM으로 전환되거나 요청이 재시도되는 로직이 구현 및 테스트되었는가? (Circuit Breaker 패턴 포함)
 - [ ] **모니터링 및 로깅 설정**: 각 LLM의 응답 시간, 오류율, 비용, 사용량 등을 실시간으로 모니터링하고 로깅하는 시스템(Prometheus, Grafana, ELK Stack 등)이 구축되어 대시보드로 시각화되는가?

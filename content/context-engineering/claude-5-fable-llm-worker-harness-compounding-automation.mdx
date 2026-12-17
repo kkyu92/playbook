@@ -47,28 +47,26 @@ from typing import List, Dict, Any
 class FableHarness:
     def __init__(self, api_key: str):
         self.client = anthropic.Anthropic(api_key=api_key)
-        self.history: List[Dict[str, str]] = []
+        self.history: List[Dict[str, Any]] = []
 
     def start_long_task(self, sys_p: str, user_p: str) -> Dict[str, Any]:
         """Initiates a long-running task with Claude 5 Fable."""
         self.history = [{"role": "user", "content": user_p}]
         resp = self.client.messages.create(
-            model="claude-5-fable", max_tokens=4000, system=sys_p, messages=self.history,
-            metadata={"duration_hint_hours": 12}
+            model="claude-fable-5", max_tokens=16000, system=sys_p, messages=self.history
         )
-        self.history.append({"role": "assistant", "content": resp.content[0].text})
-        return {"session_id": "fable-task-xyz", "init_resp": resp.content[0].text}
+        self.history.append({"role": "assistant", "content": resp.content})  # thinking 블록 포함 그대로
+        return {"session_id": "fable-task-xyz", "init_resp": next(b.text for b in resp.content if b.type == "text")}
 
     def provide_single_feedback(self, session_id: str, feedback_p: str) -> Dict[str, Any]:
         """Applies single feedback after task completion for refinement."""
         self.history.append({"role": "user", "content": feedback_p})
         resp = self.client.messages.create(
-            model="claude-5-fable", max_tokens=4000,
-            system="Refine work based on feedback.", messages=self.history,
-            metadata={"session_id": session_id}
+            model="claude-fable-5", max_tokens=16000,
+            system="Refine work based on feedback.", messages=self.history
         )
-        self.history.append({"role": "assistant", "content": resp.content[0].text})
-        return {"status": "refined", "output": resp.content[0].text}
+        self.history.append({"role": "assistant", "content": resp.content})  # thinking 블록 포함 그대로
+        return {"status": "refined", "output": next(b.text for b in resp.content if b.type == "text")}
 
 # Usage:
 # harness = FableHarness(api_key="YOUR_ANTHROPIC_API_KEY")

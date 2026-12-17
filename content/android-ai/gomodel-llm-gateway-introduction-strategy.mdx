@@ -115,7 +115,7 @@ try:
 
     # 또는 Gemini Pro 호출 (GoModel이 라우팅)
     gemini_completion = client.chat.completions.create(
-        model="gemini-pro",
+        model="gemini-pro-latest",
         messages=[{"role": "user", "content": "Generate a short poem about stars."}]
     )
     print(gemini_completion.choices[0].message.content)

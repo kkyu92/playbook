@@ -126,7 +126,7 @@ if __name__ == "__main__":
     manager = PlaybookAgentManager("http://localhost:8080/api/v1/agent-view") # 가상 Agent View API 엔드포인트
 
     # 1. moneyballscore 워커 시작
-    moneyball_config = {"model": "claude-3-opus", "task": "financial-analysis", "environment": "production"}
+    moneyball_config = {"model": "claude-opus-5-5", "task": "financial-analysis", "environment": "production"}
     print("\nLaunching moneyballscore agent...")
     launch_result = manager.launch_agent("moneyballscore-001", moneyball_config)
     print(f"Launch Result: {json.dumps(launch_result, indent=2)}")
@@ -134,7 +134,7 @@ if __name__ == "__main__":
     time.sleep(2) # 에이전트 시작 대기
 
     # 2. blog-autopilot 워커 시작
-    blog_config = {"model": "claude-3-sonnet", "task": "content-generation", "topic": "ai-trends"}
+    blog_config = {"model": "claude-sonnet-5-5", "task": "content-generation", "topic": "ai-trends"}
     print("\nLaunching blog-autopilot agent...")
     manager.launch_agent("blog-autopilot-002", blog_config)
 

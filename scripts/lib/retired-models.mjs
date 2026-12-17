@@ -1,0 +1,77 @@
+/**
+ * 코드 예제의 종료된 모델 ID 검사 (cycle 1752) — 그대로 실행하면 API 가 404 를 준다.
+ *
+ * 문법은 맞아서 code-syntax 검사를 통과한다. 생성 모델이 학습 시점의 옛 ID 를 쓰는 것이 원인이라 생성기에서도 거부한다.
+ *
+ * 출처 (2026-12-17 확인):
+ * - Claude: https://platform.claude.com/docs/en/about-claude/model-deprecations
+ * - Gemini: models.list 에 없음 + generateContent 404 실측
+ * - OpenAI: https://developers.openai.com/api/docs/deprecations
+ *
+ * 본문 문장은 보지 않는다 — 과거 모델을 이력으로 언급하는 것은 정상이다.
+ */
+import { extractCodeBlocks } from "./code-syntax.mjs";
+
+// ID 뒤에 -·.·글자가 이어지면 다른 모델이다 (gemini-pro vs gemini-pro-latest, gpt-4 vs gpt-4.1)
+const END = "(?![\\w-]|\\.\\d)";
+const START = "(?<![\\w-])";
+const rule = (body, replacement, shutdown) => ({ re: new RegExp(START + body + END, "g"), replacement, shutdown });
+
+export const RETIRED_MODELS = [
+  rule("claude-(?:3-opus|opus-4(?:-[01])?|2(?:\\.[01])?)(?:-\\d{8}|-latest)?", "claude-opus-5-5"),
+  rule("claude-(?:3(?:[-.][57])?-sonnet|sonnet-4(?:-[05])?)(?:-\\d{8}|-latest)?", "claude-sonnet-5-5"),
+  rule("claude-(?:3(?:[-.]5)?-haiku|instant[\\w.-]*)(?:-\\d{8}|-latest)?", "claude-haiku-5-5"),
+  // 지어낸 순서 (claude-5-fable, claude-3-fable-5-1-...) — 실제 ID 는 claude-fable-5-2 처럼 이름이 버전 앞에 온다
+  rule("claude-\\d[\\d.-]*-(?:fable|mythos)[\\w.-]*", "claude-fable-5-2"),
+  rule("claude-[4-9](?:[.-]\\d)?-(?:opus|sonnet|haiku)(?:-\\d{8})?", "claude-<이름>-<버전> 순서의 실제 ID"),
+  rule("gemini-(?:1\\.0-pro|1\\.5-pro|pro)(?:-\\d{3}|-vision)?", "gemini-pro-latest"),
+  rule("gemini-1\\.5-pro-latest", "gemini-pro-latest"),
+  rule("gemini-(?:1\\.5|2\\.0)-flash(?:-8b|-lite)?(?:-\\d{3}|-latest)?", "gemini-flash-latest"),
+  rule("gpt-3\\.5-turbo(?:-instruct|-16k)?(?:-\\d{4})?", "gpt-5.6-terra"),
+  rule("gpt-4(?:-turbo(?:-preview)?|-32k)?(?:-\\d{4}(?:-\\d{2}-\\d{2})?)?(?:-preview)?", "gpt-5.6-sol"),
+  rule("gpt-4o-2024-05-13", "gpt-5.6-sol"),
+];
+
+/**
+ * 종료가 예고된 모델 — 새 글에만 금지한다.
+ * 날짜가 지나면 자동으로 실패하게 하지 않는다 (코드를 안 바꿨는데 CI 가 깨지는 날이 생긴다). 종료 뒤 위 목록으로 옮길 것.
+ */
+export const RETIRING_MODELS = [
+  rule("gpt-4o(?:-mini)?(?:-2024-\\d{2}-\\d{2})?", "gpt-6-luna", "2027-01-14"),
+  rule("claude-opus-4-5(?:-\\d{8})?", "claude-opus-5-5", "2027-01-22"),
+];
+
+/** 생성 프롬프트에 넣는 현행 ID */
+export const CURRENT_MODEL_IDS =
+  "Claude: claude-opus-5-5 / claude-sonnet-5-5 / claude-haiku-5-5, Gemini: gemini-pro-latest / gemini-flash-latest, OpenAI: gpt-6-luna / gpt-5.6-sol";
+
+/**
+ * 현행 Claude 는 thinking 이 기본이라 content[0] 이 thinking 블록일 수 있다 → .text 접근이 실패한다.
+ * 응답 변수명은 제각각이라 anthropic 을 쓰는 블록의 content[0].text 를 전부 본다.
+ */
+const FIRST_BLOCK_TEXT = /\bcontent(?:\[0\]\.text\b|["']\]\[0\]\[["']text["']\])/;
+
+/**
+ * @param {string} body - 본문 (frontmatter 제외)
+ * @param {{ includeRetiring?: boolean }} [options]
+ * @returns {Array<{ line: number, message: string }>} line 은 본문 기준 1-based
+ */
+export function findRetiredModelUsage(body, { includeRetiring = false } = {}) {
+  const rules = includeRetiring ? [...RETIRED_MODELS, ...RETIRING_MODELS] : RETIRED_MODELS;
+  const found = [];
+  for (const block of extractCodeBlocks(body)) {
+    const usesClaude = /anthropic|claude/i.test(block.code);
+    for (const [k, text] of block.code.split("\n").entries()) {
+      const line = block.line + k + 1;
+      for (const { re, replacement, shutdown } of rules) {
+        for (const [id] of text.matchAll(re)) {
+          found.push({ line, message: `${shutdown ? `${shutdown} 종료 예정인` : "종료된"} 모델 ID ${id} → ${replacement}` });
+        }
+      }
+      if (usesClaude && FIRST_BLOCK_TEXT.test(text)) {
+        found.push({ line, message: 'content[0].text 는 thinking 블록에서 실패 → type 이 "text" 인 블록을 골라 읽기' });
+      }
+    }
+  }
+  return found;
+}
