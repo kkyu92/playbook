@@ -23,26 +23,26 @@ source: manual
 | 버전 | Turbopack 상태 |
 |---|---|
 | Next.js 13 | `--turbo` 플래그로 실험적 dev 지원 시작 |
-| Next.js 14 | dev 모드 안정화 |
-| Next.js 15 | dev 모드 **기본값** (`next dev --turbopack`) |
-| Next.js 16 | production 빌드 지원 안정화 |
+| Next.js 15.0 | dev 모드 안정화 (`next dev --turbopack` 으로 선택) |
+| Next.js 15.3 / 15.5 | production 빌드 실험 → 베타 |
+| Next.js 16 | production 빌드 안정화. dev·build 모두 **기본 번들러** |
 
-## dev 모드 (Next.js 15+)
+## dev 모드 (Next.js 16+)
 
 ```bash
-# 자동 (Next.js 15+ 기본)
+# 기본값이 Turbopack
 next dev
 
-# 명시적 비활성화 (webpack fallback)
-next dev --no-turbopack
+# webpack 으로 실행
+next dev --webpack
 ```
 
 `package.json`:
 ```json
 {
   "scripts": {
-    "dev": "next dev",               // Turbopack 사용
-    "dev:webpack": "next dev --no-turbopack"  // 디버깅용 fallback
+    "dev": "next dev",
+    "dev:webpack": "next dev --webpack"
   }
 }
 ```
@@ -68,18 +68,17 @@ next build  # Turbopack으로 production 빌드
 ```typescript
 // next.config.ts — Turbopack 전용 설정
 const config: NextConfig = {
-  experimental: {
-    turbo: {
-      resolveAlias: {
-        // webpack의 resolve.alias 대응
-        '@/components': './src/components',
-      },
-      rules: {
-        // webpack의 module.rules 대응
-        '*.svg': {
-          loaders: ['@svgr/webpack'],
-          as: '*.js',
-        },
+  // Next.js 15.3 부터 최상위 옵션 (이전 이름: experimental.turbo)
+  turbopack: {
+    resolveAlias: {
+      // webpack의 resolve.alias 대응
+      '@/components': './src/components',
+    },
+    rules: {
+      // webpack의 module.rules 대응
+      '*.svg': {
+        loaders: ['@svgr/webpack'],
+        as: '*.js',
       },
     },
   },
@@ -116,8 +115,8 @@ next dev
 # 2. 빌드 테스트
 next build
 
-# 3. 에러 발생 시 webpack fallback으로 비교
-next dev --no-turbopack
+# 3. 에러 발생 시 webpack 으로 비교
+next dev --webpack
 
 # 4. Turbopack 전용 설정 마이그레이션 (resolveAlias, rules)
 ```

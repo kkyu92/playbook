@@ -60,13 +60,13 @@ client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
 def generate_python_function(prompt: str) -> str:
     """Claude Code를 이용하여 Python 함수를 생성합니다."""
     messages = [
-        {"role": "user", "content": f"Generate a Python function that accomplishes the following task:
+        {"role": "user", "content": f"""Generate a Python function that accomplishes the following task:
 {prompt}
-Ensure the function is well-commented and includes type hints. Do not include any explanation or additional text, only the code block."}
+Ensure the function is well-commented and includes type hints. Do not include any explanation or additional text, only the code block."""}
     ]
     try:
         response = client.messages.create(
-            model="claude-3-opus-20240229",
+            model="claude-opus-5-5",
             max_tokens=1024,
             messages=messages
         )

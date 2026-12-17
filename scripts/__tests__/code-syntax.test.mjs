@@ -1,0 +1,53 @@
+/**
+ * 코드 블록 문법 검사 (cycle 1750) — 활성 글 42건이 깨진 예제·잘못된 언어 표기로 통과하던 사각지대.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+import { describe, it, expect } from "vitest";
+import { extractCodeBlocks, findCodeSyntaxErrors } from "../lib/code-syntax.mjs";
+
+const check = async (lang, code) => (await findCodeSyntaxErrors([`본문\n\n\`\`\`${lang}\n${code}\n\`\`\`\n`]))[0];
+
+describe("findCodeSyntaxErrors", () => {
+  it("언어별 오류를 본문 기준 줄 번호와 함께 돌려준다", async () => {
+    expect(await check("python", "import os\nclass A(Base:\n    x: int")).toMatchObject([{ lang: "python", line: 5 }]);
+    expect(await check("json", '{\n  "a": 1 // 주석\n}')).toHaveLength(1);
+    expect(await check("typescript", "const n = < 5;")).toMatchObject([{ lang: "typescript", line: 4 }]);
+  });
+
+  it("정상 코드, 검사 대상이 아닌 언어, 생략 표기는 통과", async () => {
+    expect(await check("python", 'x = f"{1}"')).toEqual([]);
+    expect(await check("typescript", "const f = ({ a, ...rest }) => <p {...rest}>{a}</p>;")).toEqual([]);
+    expect(await check("ts", "await db.insert({ ... });")).toEqual([]);
+    expect(await check("jsonc", "{} // 주석")).toEqual([]);
+    expect(await check("text", "A → B")).toEqual([]);
+  });
+
+  it("본문 여러 개의 결과가 섞이지 않는다", async () => {
+    const bad = "```python\nx = (\n```";
+    const ok = "```python\nx = 1\n```";
+    expect((await findCodeSyntaxErrors([ok, bad, ok])).map((r) => r.length)).toEqual([0, 1, 0]);
+  });
+});
+
+describe("extractCodeBlocks", () => {
+  it("백틱 4개 펜스 안의 3개 펜스는 내용으로 본다", () => {
+    const blocks = extractCodeBlocks('````python\nx = """\n```js\n1\n```\n"""\n````\n\n```json\n{}\n```');
+    expect(blocks.map((b) => [b.lang, b.line])).toEqual([["python", 1], ["json", 9]]);
+  });
+});
+
+describe("content/ 활성 글", () => {
+  it("코드 예제가 모두 표기한 언어로 파싱된다", async () => {
+    const root = path.join(process.cwd(), "content");
+    const files = fs
+      .readdirSync(root, { recursive: true })
+      .filter((f) => f.endsWith(".mdx"))
+      .map((f) => ({ f, raw: fs.readFileSync(path.join(root, f), "utf8") }))
+      .filter(({ raw }) => matter(raw).data.status !== "archived");
+    const results = await findCodeSyntaxErrors(files.map(({ raw }) => raw));
+    const failures = results.flatMap((errs, i) => errs.map((e) => `${files[i].f}:${e.line} [${e.lang}] ${e.message}`));
+    expect(failures).toEqual([]);
+  }, 30_000);
+});

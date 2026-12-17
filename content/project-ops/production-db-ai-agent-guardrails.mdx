@@ -56,7 +56,7 @@ def validate_sql_query(query: str, is_production: bool = True) -> bool:
         destructive_patterns = [
             r"\bDROP\s+(TABLE|DATABASE|SCHEMA|INDEX|VIEW|FUNCTION|PROCEDURE|TRIGGER)\b",
             r"\bALTER\s+TABLE\s+.*\s+DROP\s+COLUMN\b",
-            r"\bDELETE\s+FROM\b(?![\s;]*WHERE)", # WHERE 절 없는 DELETE
+            r"\bDELETE\s+FROM\s+[\w.\"`]+\s*(;|$)", # WHERE 절 없는 DELETE
             r"\bTRUNCATE\s+TABLE\b",
         ]
         for pattern in destructive_patterns:
@@ -69,10 +69,10 @@ def validate_sql_query(query: str, is_production: bool = True) -> bool:
     return True
 
 def llm_semantic_check(query: str, context: dict) -> bool:
-    """LLM을 호출하여 쿼리의 의미론적 안전성을 검증합니다."
+    """LLM을 호출하여 쿼리의 의미론적 안전성을 검증합니다."""
     # 실제 LLM API 호출 로직이 필요. 여기서는 시뮬레이션.
     print(f"DEBUG: Sending query to LLM for semantic safety check: {query[:70]}...")
-    if context.get("environment") == "production" and "DELETE FROM users" in query.upper():
+    if context.get("environment") == "production" and "DELETE FROM USERS" in query.upper():
         return False # LLM이 프로덕션 환경에서 사용자 테이블 전체 삭제를 위험하다고 판단
     return True
 
@@ -84,7 +84,7 @@ agent_sql_create = "CREATE TABLE new_data (id INT PRIMARY KEY, name VARCHAR(255)
 
 print(f"Prod check for '{agent_sql_prod_delete}': {validate_sql_query(agent_sql_prod_delete, is_production=True)}")
 print(f"LLM semantic check for '{agent_sql_prod_delete}' in production: {llm_semantic_check(agent_sql_prod_delete, {'environment': 'production'})}")
-print(f"Prod check for '{agent_sql_drop}': {validate_sql_query(agent_sql_prod_drop, is_production=True)}")
+print(f"Prod check for '{agent_sql_prod_drop}': {validate_sql_query(agent_sql_prod_drop, is_production=True)}")
 print(f"Prod check for '{agent_sql_staging_delete}': {validate_sql_query(agent_sql_staging_delete, is_production=True)}")
 print(f"Prod check for '{agent_sql_create}': {validate_sql_query(agent_sql_create, is_production=True)}")
 ```

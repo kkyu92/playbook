@@ -59,7 +59,7 @@ catalogs:
 
 ### 2. package.json에서 catalog 참조
 
-```json
+```jsonc
 {
   "dependencies": {
     "react": "catalog:",       // 기본 catalog 참조
@@ -91,7 +91,7 @@ catalogs:
 
 **이중 지정 방지**: 직접 의존성은 catalog, 전이 의존성은 overrides. 같은 패키지에 둘 다 X.
 
-```json
+```jsonc
 // ❌ 이중 지정 — lockfile mismatch 위험
 {
   "devDependencies": { "turbo": "^2.10.4" },

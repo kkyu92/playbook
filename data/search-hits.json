@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1336,
+  "totalInvocations": 1339,
   "skipped": 33,
-  "searched": 1303,
-  "hit": 691,
+  "searched": 1306,
+  "hit": 694,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T00:30:03.833Z",
+  "lastUpdated": "2026-12-17T00:40:26.410Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -361,7 +361,7 @@
     "infrastructure/wiki-journal-append-only-lint-false-positive-status": 1,
     "agents/autonomous-agent-long-term-memory-reflection-design": 1,
     "infrastructure/self-hosted-runner-security-hardening-checklist": 2,
-    "harness-engineering/claude-code-harness-maximization-strategy": 1,
+    "harness-engineering/claude-code-harness-maximization-strategy": 2,
     "prompt-engineering/zero-few-shot-prompt-design-patterns-llm": 1,
     "context-engineering/llm-agent-context-sensitive-data-leakage-prevention": 1,
     "infrastructure/deployed-site-vulnerability-scan-automation": 1,
@@ -402,7 +402,7 @@
     "project-ops/production-db-ai-agent-guardrails": 2,
     "agents/ai-agent-control-accountability-guardrails": 1,
     "infrastructure/cloud-cost-runaway-guardrails-sentry-alerting": 1,
-    "harness-engineering/llm-cost-optimization-token-streaming-caching-systems": 1,
+    "harness-engineering/llm-cost-optimization-token-streaming-caching-systems": 2,
     "harness-engineering/rag-system-chunking-embedding-optimization": 2,
     "context-engineering/claude-code-session-context-persistence-ctx-plugin": 1,
     "context-engineering/on-device-vector-db-jit-semantic-search": 2,
@@ -453,7 +453,13 @@
     "android-ai/on-device-llm-quantization-gemma-4-qat-application": 3,
     "prompt-engineering/on-device-llm-inference-efficiency-patterns": 3,
     "agents/llm-autonomous-agents-strategic-tool-orchestration": 1,
-    "context-engineering/local-llm-integration-playbook-knowledge-hub": 1
+    "context-engineering/local-llm-integration-playbook-knowledge-hub": 1,
+    "harness-engineering/llm-deployment-caching-strategies-inference-optimization": 1,
+    "harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows": 1,
+    "project-ops/ai-native-engineering-workflow-automation-quality": 1,
+    "project-ops/ai-agent-workflow-automated-verification-streamlining": 1,
+    "evaluation/eval-driven-development-llm-output-validation": 1,
+    "solutions/mdx/_compiled-truth": 1
   },
   "noMatchQueries": [
     {
@@ -575,6 +581,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 115,
-  "totalQueries": 1380
+  "keywordSearched": 118,
+  "totalQueries": 1383
 }

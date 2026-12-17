@@ -36,12 +36,12 @@ import json
 
 def extract_knowledge_graph(text: str) -> dict:
     prompt = f"""
-    You are an expert in knowledge graph extraction. Read the following text and extract entities and their relationships to form a knowledge graph. Represent the output as a JSON object with 'nodes' (list of {'id', 'label', 'type'}) and 'entities'}) and 'edges' (list of {'source', 'target', 'label', 'type'}). Focus on key concepts and their connections.
+    You are an expert in knowledge graph extraction. Read the following text and extract entities and their relationships to form a knowledge graph. Represent the output as a JSON object with 'nodes' (list of {{'id', 'label', 'type'}}) and 'edges' (list of {{'source', 'target', 'label', 'type'}}). Focus on key concepts and their connections.
 
     Text: {text}
 
     Example Output:
-    { "nodes": [ { "id": "LLM", "label": "LLM", "type": "Concept" } ], "edges": [] }
+    {{ "nodes": [ {{ "id": "LLM", "label": "LLM", "type": "Concept" }} ], "edges": [] }}
     """
     # Placeholder for actual LLM API call
     # response = openai.chat.completions.create(

@@ -96,7 +96,7 @@ def create_claude_agent_prompt(task_description: str, agents_md_content: str) ->
     """
     AGENTS.md 내용을 포함하여 Claude 에이전트를 위한 프롬프트를 생성합니다.
     """
-system_prompt = f"""
+    system_prompt = f"""
 You are an AI assistant. Follow these guidelines for your task:
 
 <agents_md_instructions>
@@ -130,7 +130,7 @@ if __name__ == "__main__":
     # from anthropic import Anthropic
     # client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
     # response = client.messages.create(
-    #     model="claude-3-opus-20240229",
+    #     model="claude-opus-5-5",
     #     max_tokens=1000,
     #     system=final_prompt,
     #     messages=[

@@ -133,7 +133,7 @@ class AgentHarness:
         # 전체 컨텍스트와 사용 가능한 도구 목록을 포함한 프롬프트 생성
         # 실제 구현에서는 더 복잡한 프롬프트 템플릿 사용
         prompt_parts = []
-        prompt_parts.append("You are an AI assistant. Your goal is to help the user. Use the provided tools if necessary. Respond with <tool_code>{"tool_name": "your_tool", "args": {}}</tool_code> to use a tool, or provide a final response.")
+        prompt_parts.append('You are an AI assistant. Your goal is to help the user. Use the provided tools if necessary. Respond with <tool_code>{"tool_name": "your_tool", "args": {}}</tool_code> to use a tool, or provide a final response.')
         prompt_parts.append("\nAvailable tools:")
         for name, tool_func in self.tools.items():
             prompt_parts.append(f"- {name}: {tool_func.__doc__}")

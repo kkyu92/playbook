@@ -93,14 +93,14 @@ plugins: [require('@tailwindcss/typography')]
 
 ### 임의값 CSS 변수 참조
 
-```tsx
-// v3: arbitrary values
-<div className="text-[#0066cc]" />
+```html
+<!-- v3: arbitrary values -->
+<div class="text-[#0066cc]"></div>
 
-// v4: CSS 변수 직접 참조
-<div className="text-(--color-brand)" />
-// 또는 @theme 에서 --color-brand 정의 후
-<div className="text-brand" />
+<!-- v4: CSS 변수 직접 참조 -->
+<div class="text-(--color-brand)"></div>
+<!-- 또는 @theme 에서 --color-brand 정의 후 -->
+<div class="text-brand"></div>
 ```
 
 ## content 경로 설정 제거

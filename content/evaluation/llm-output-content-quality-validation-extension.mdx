@@ -48,13 +48,14 @@ graph TD
 3.  **반복적 개선 (Gemini Retry)**: 기존에 `Gemini retry` 패턴을 사용하여 구조적 오류를 수정했듯이, 이제는 품질 검증 LLM의 피드백을 기반으로 콘텐츠를 반복적으로 수정하고 재시도하는 로직을 통합할 수 있습니다. 이는 콘텐츠가 모든 품질 기준을 충족할 때까지 자동화된 개선 루프를 형성합니다.
 
 ```python
-import os
-from google.generativeai import GenerativeModel
+import json
+
+from google import genai
 
 class LLMContentQualityValidator:
-    def __init__(self, api_key: str, model_name: str = "gemini-1.5-flash"):
-        os.environ["GOOGLE_API_KEY"] = api_key
-        self.model = GenerativeModel(model_name)
+    def __init__(self, api_key: str, model_name: str = "gemini-2.5-flash"):
+        self.client = genai.Client(api_key=api_key)
+        self.model_name = model_name
 
     def validate_content_quality(self, content: str, guidelines: str) -> dict:
         prompt = f"""
@@ -64,10 +65,14 @@ class LLMContentQualityValidator:
         The output should be in JSON format.
 
         Content to evaluate:
-        """{content}"""
+        <content>
+        {content}
+        </content>
 
         Quality Guidelines:
-        """{guidelines}"""
+        <guidelines>
+        {guidelines}
+        </guidelines>
 
         Example JSON Output (for acceptable content):
         {{
@@ -95,9 +100,12 @@ class LLMContentQualityValidator:
         }}
         """
         try:
-            response = self.model.generate_content(prompt)
-            # Assuming the model is prompted to return valid JSON
-            return response.text
+            response = self.client.models.generate_content(
+                model=self.model_name,
+                contents=prompt,
+                config={"response_mime_type": "application/json"},
+            )
+            return json.loads(response.text)
         except Exception as e:
             print(f"Error during LLM quality assessment: {e}")
             return {"score": 1, "summary": "Validation failed due to internal error", "issues": []}

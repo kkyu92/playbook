@@ -33,108 +33,71 @@ source: scout
 
 ## GitHub Actions 워크플로 통합 예제
 
-`redfirst` 방법론은 CI/CD 파이프라인에 쉽게 통합될 수 있습니다. 다음은 GitHub Actions를 활용한 예시 워크플로입니다. 이 워크플로는 PR이 열리거나 업데이트될 때 실행되어, 변경된 테스트 파일만을 분리하고, PR의 핵심 코드 변경을 롤백한 후 테스트를 재실행합니다. 본 예시에서는 `git diff`와 `git checkout` 명령어를 활용하여 변경된 파일 목록을 식별하고 코드를 임시로 되돌립니다.
+`redfirst` 방법론은 CI/CD 파이프라인에 쉽게 통합될 수 있습니다. 다음은 GitHub Actions를 활용한 예시 워크플로입니다. 이 워크플로(Python/pytest 기준)는 PR이 열리거나 업데이트될 때 실행되어, 테스트가 아닌 코드만 PR 이전으로 되돌린 뒤 바뀐 테스트를 다시 실행합니다. 본 예시에서는 `git diff`와 `git checkout` 명령어를 활용하여 변경된 파일 목록을 식별하고 코드를 임시로 되돌립니다.
 
 ```yaml
 name: PR Test Validation (redfirst)
 on:
   pull_request:
-    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
 
 jobs:
-  validate-pr-tests:
+  redfirst:
     runs-on: ubuntu-latest
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
     steps:
-      - name: Checkout base branch
-        uses: actions/checkout(v4)
+      - uses: actions/checkout@v7
         with:
-          ref: (github.base_ref)
           fetch-depth: 0
-          path: base_repo
-
-      - name: Checkout PR branch
-        uses: actions/checkout(v4)
+      - uses: actions/setup-python@v7
         with:
-          ref: (github.event.pull_request.head.sha)
-          fetch-depth: 0
-          path: pr_repo
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
 
-      - name: Setup Python
-        uses: actions/setup-python(v5)
-        with:
-          python-version: '3.x'
-          cache: 'pip'
-
-      - name: Install dependencies
-        working-directory: ./pr_repo
-        run: |
-          pip install -r requirements.txt
-
-      - name: Get changed files
-        id: get_changed_files
-        run: |
-          cd pr_repo
-          CHANGED_FILES=$(git diff --name-only (github.base_ref) (github.event.pull_request.head.sha))
-          echo "Changed files: $CHANGED_FILES"
-          CHANGED_TEST_FILES=$(echo "$CHANGED_FILES" | grep 'test_.*\\.py\\|\\.test\\.js\\|spec_.*\\.rb') # Adjust regex for your test file patterns
-          echo "CHANGED_TEST_FILES=$CHANGED_TEST_FILES" >> "$GITHUB_OUTPUT"
-          CHANGED_CODE_FILES=$(echo "$CHANGED_FILES" | grep -v 'test_.*\\.py\\|\\.test\\.js\\|spec_.*\\.rb')
-          echo "CHANGED_CODE_FILES=$CHANGED_CODE_FILES" >> "$GITHUB_OUTPUT"
+      - name: 바뀐 테스트가 수정 전 코드에서 실패하는지 확인
         shell: bash
-
-      - name: Revert code changes to base state
-        working-directory: ./pr_repo
         run: |
-          # Revert only non-test code files to base branch state
-          for file in $(echo "(steps.get_changed_files.outputs.CHANGED_CODE_FILES)" | xargs -n1);
-          do
-            if [ -f "../base_repo/$file" ]; then
-              cp "../base_repo/$file" "$file"
-              echo "Reverted $file"
+          base=$(git merge-base "$BASE_SHA" HEAD)
+          tests=(); code=()
+          while IFS= read -r -d '' f; do
+            case "$f" in
+              tests/*|*/tests/*|test_*.py|*/test_*.py)
+                # 삭제된 테스트와 fixture 는 실행 대상이 아님
+                [[ -f "$f" && "$(basename "$f")" == test_*.py ]] && tests+=("$f") ;;
+              *.py) code+=("$f") ;;
+            esac
+          done < <(git diff --name-only --no-renames -z "$base" HEAD)
+
+          if (( ${#tests[@]} == 0 || ${#code[@]} == 0 )); then
+            echo "바뀐 테스트 또는 코드가 없음 — 건너뜀"; exit 0
+          fi
+
+          # 테스트가 아닌 코드만 PR 이전으로 되돌린다 (새로 생긴 파일은 삭제)
+          for f in "${code[@]}"; do
+            if git cat-file -e "$base:$f" 2>/dev/null; then
+              git checkout "$base" -- "$f"
             else
-              # If file didn't exist in base, delete it from pr_repo
-              rm -f "$file"
-              echo "Deleted new file $file"
+              rm -f -- "$f"
             fi
           done
-        shell: bash
 
-      - name: Run only changed tests
-        working-directory: ./pr_repo
-        run: |
-          if [ -z "(steps.get_changed_files.outputs.CHANGED_TEST_FILES)" ]; then
-            echo "No new or modified test files found. Skipping test validation."
-            exit 0
-          fi
-
-          TEST_COMMAND_PREFIX=""
-          # Example for Python pytest. Adjust for your test runner.
-          if [[ "(steps.get_changed_files.outputs.CHANGED_TEST_FILES)" == *\\.py* ]]; then
-            TEST_COMMAND_PREFIX="pytest"
-          elif [[ "(steps.get_changed_files.outputs.CHANGED_TEST_FILES)" == *\\.js* ]]; then
-            TEST_COMMAND_PREFIX="npm test"
-          fi
-
-          if [ -z "$TEST_COMMAND_PREFIX" ]; then
-            echo "Unknown test file type. Cannot run specific tests. Failing validation."
-            exit 1
-          fi
-
-          FAILED_TESTS=0
-          for test_file in $(echo "(steps.get_changed_files.outputs.CHANGED_TEST_FILES)" | xargs -n1);
-          do
-            echo "Running test: $test_file"
-            $TEST_COMMAND_PREFIX "$test_file" || FAILED_TESTS=$((FAILED_TESTS + 1))
+          weak=0
+          for t in "${tests[@]}"; do
+            rc=0; python -m pytest -q "$t" || rc=$?
+            case $rc in
+              0) echo "::error file=$t::수정 전 코드에서도 통과 — 이 PR 의 변경을 검사하지 않음"; weak=1 ;;
+              1) echo "$t: 수정 전 코드에서 실패 (정상)" ;;
+              2) echo "::warning file=$t::수집 단계에서 중단 — 새 모듈을 import 하면 정상, 오타면 문제" ;;
+              *) echo "::error file=$t::pytest 실행 오류 (rc=$rc)"; weak=1 ;;
+            esac
           done
-
-          if [ "$FAILED_TESTS" -eq 0 ]; then
-            echo "Validation failed: All new/modified tests passed WITHOUT PR code changes. This means the tests do not effectively guard the changes."
-            exit 1
-          else
-            echo "Validation successful: New/modified tests failed as expected when code changes were reverted."
-          fi
-        shell: bash
+          exit "$weak"
 ```
+
+판정은 파일 단위입니다. 한 파일에 테스트가 여러 개면 하나만 실패해도 정상으로 봅니다. 리팩터링이나 테스트 정리만 한 PR은 수정 전에도 통과하는 것이 맞으므로, 이런 PR은 라벨 등으로 제외해야 합니다.
 
 ### 워크플로 다이어그램
 

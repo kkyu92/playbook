@@ -22,6 +22,7 @@ import { CATEGORIES, CATEGORY_LABELS } from "./lib/categories.mjs";
 import { validateMdxContent, detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
 import { parseMermaid } from "./lib/mermaid-parse.mjs";
+import { findCodeSyntaxErrors } from "./lib/code-syntax.mjs";
 import { generateWithValidation } from "./lib/llm-gen-validate.mjs";
 import { findNearDuplicateSlug, formatExistingTitlesForPrompt } from "./lib/entry-dedup.mjs";
 import { findNearestSemantic, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
@@ -330,6 +331,8 @@ ${slugList || "(없음)"}
      * {중괄호} 는 인라인 코드(\`) 로 감싸거나 괄호()로 교체 (JSX expression 파싱 방지)
      * <숫자 (예: <3) 는 공백 추가(< 3) 또는 인라인 코드
      * Mermaid subgraph 이름 공백은 id ["Label"] 형식
+     * 위 중괄호·부등호 규칙은 본문에만 적용한다. 코드 블록 안은 원래 문법 그대로 쓴다 (\${{ github.sha }}, actions/checkout@v7, i < 5)
+   - 코드 블록은 표기한 언어의 문법에 맞아야 한다 (생성 후 검사에서 거부됨). 의사코드는 \`\`\`text, 주석 있는 JSON 은 \`\`\`jsonc. 코드 안에 \`\`\` 가 들어가면 바깥 펜스를 백틱 4개로
 
 2. title: 구어체/요청문 제거, "핵심 키워드 — 부제" 형식
 3. description: 한 줄 요약
@@ -397,6 +400,10 @@ ${slugList || "(없음)"}
         for (const [, code] of payload.body.matchAll(/```mermaid\n([\s\S]*?)```/g)) {
           const err = await parseMermaid(code);
           if (err) issues.push(`Mermaid 구문 에러 (블록 ${err.line}번째 줄): ${err.message}`);
+        }
+        // 코드 예제 문법 — 활성 글 42건이 깨진 채 통과했음 (cycle 1750)
+        for (const e of (await findCodeSyntaxErrors([payload.body]))[0]) {
+          issues.push(`${e.lang} 코드 블록 문법 에러 (${e.line}행): ${e.message}`);
         }
         if (!payload.body.includes("## ")) issues.push("## 헤딩 누락");
         // includes("## ") 는 개행 전부 사라진 본문도 통과 → 별도 탐지 (cycle 1632: 6개월간 12건 누적)

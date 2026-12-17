@@ -39,7 +39,7 @@ Claude Code 하네스 에이전트가 코드베이스를 탐색하고 수정하�
 
 에이전트의 각 액션은 시간, 파일 경로, 액션 타입 (읽기, 쓰기, 검색, 실행 등), 그리고 해당 액션에 대한 LLM의 간단한 추론 (`reasoning`)을 포함해야 합니다. JSONL 형식은 이러한 구조화된 로그를 저장하는 데 적합합니다.
 
-```json
+```jsonl
 {"timestamp": "2026-07-20T10:00:01Z", "action": "read", "file": "src/components/Button.tsx", "reasoning": "Identifying existing button styles."}
 {"timestamp": "2026-07-20T10:00:05Z", "action": "search", "query": "interface ITheme", "files": ["src/theme/types.ts"], "reasoning": "Locating theme interface for new component."}
 {"timestamp": "2026-07-20T10:00:15Z", "action": "write", "file": "src/components/NewFeature.tsx", "reasoning": "Implementing initial component structure."}

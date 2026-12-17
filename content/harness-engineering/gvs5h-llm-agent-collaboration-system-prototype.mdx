@@ -133,7 +133,7 @@ def orchestrator_task():
     current_plan = agent_read("Agent-CodeGen", "plan.md")
     # Assume 'data.json' exists for context (or created by another agent)
     # For this example, let's create a dummy data.json
-    agent_write("Orchestrator", "data.json", "{"items": [{"id": 1, "value": 10}, {"id": 2, "value": 20}]}")
+    agent_write("Orchestrator", "data.json", '{"items": [{"id": 1, "value": 10}, {"id": 2, "value": 20}]}')
 
     generated_class_code = """
 class DataProcessor:

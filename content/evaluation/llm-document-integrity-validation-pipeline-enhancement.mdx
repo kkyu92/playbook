@@ -56,29 +56,29 @@ DELEGATE-52는 LLM이 긴 문서 편집 작업을 수행할 때 문서의 충실
 
 다음은 Python에서 `Pydantic`과 `markdown-it-py`를 활용한 간략한 검증 파이프라인 예시입니다. 여기서는 구조적 유효성 검사와 더불어, 간단한 의미적 검사를 시뮬레이션합니다.
 
-```python
+````python
 from pydantic import BaseModel, ValidationError, Field
 from markdown_it import MarkdownIt
 from typing import List, Optional
 import json
 
 # 1. 문서 구조 스키마 정의 (Zod의 Python 버전인 Pydantic 활용)
-class CodeBlock(BaseModel:
+class CodeBlock(BaseModel):
     lang: str
     content: str
 
-class Heading(BaseModel:
+class Heading(BaseModel):
     level: int
     text: str
 
-class DocumentSegment(BaseModel:
+class DocumentSegment(BaseModel):
     type: str
     content: str
     children: Optional[List['DocumentSegment']] = None
     code_block_info: Optional[CodeBlock] = None
     heading_info: Optional[Heading] = None
 
-class LLMGeneratedDocument(BaseModel:
+class LLMGeneratedDocument(BaseModel):
     title: str = Field(min_length=10, max_length=100)
     description: str = Field(min_length=50, max_length=300)
     sections: List[DocumentSegment]
@@ -116,26 +116,22 @@ def validate_llm_document(raw_md_output: str, expected_keyword: str) -> dict:
         # MDX/Markdown 파싱 (구조적 검사의 일부)
         parsed_segments = parse_markdown_to_segments(raw_md_output)
 
-        # 예시: LLM 출력이 특정 구조화된 메타데이터를 포함한다고 가정
-        # 실제로는 LLM이 JSON preamble이나 특정 형식으로 메타데이터를 제공해야 함
-        meta_data_str = "" # Extract meta-data from MD_output if it's there, e.g., JSON frontmatter
-        # For demonstration, let's create a dummy meta-data
-        dummy_meta = {
-            "title": "Example Article on LLM Validation",
-            "description": "This article discusses validation pipelines for LLM outputs.",
-            "main_keyword": "LLM Validation",
+        # 제목은 첫 헤딩, 설명은 첫 문단에서 가져옴 (frontmatter 가 있으면 그쪽을 쓸 것)
+        meta = {
+            "title": next((s.content for s in parsed_segments if s.type == "heading"), ""),
+            "description": next((s.content for s in parsed_segments if s.type == "paragraph"), ""),
+            "main_keyword": expected_keyword,
             "sections": parsed_segments
         }
         
         # Pydantic 스키마 검증
-        validated_doc = LLMGeneratedDocument(**dummy_meta)
+        validated_doc = LLMGeneratedDocument(**meta)
 
         # 의미적 일관성 검사 (간단한 키워드 매칭)
-        if expected_keyword.lower() not in validated_doc.description.lower() and \
-           expected_keyword.lower() not in validated_doc.main_keyword.lower():
+        if expected_keyword.lower() not in raw_md_output.lower():
             raise ValueError(f"Semantic inconsistency: Keyword '{expected_keyword}' missing.")
 
-        return {"status": "success", "message": "Document is valid.", "document": validated_doc.dict()}
+        return {"status": "success", "message": "Document is valid.", "document": validated_doc.model_dump()}
 
     except ValidationError as e:
         return {"status": "failed", "message": f"Schema validation error: {e.errors()}"}
@@ -184,9 +180,7 @@ print(json.dumps(result_valid, indent=2, ensure_ascii=False))
 print("\n--- Invalid Document (Short Title) Test ---")
 result_invalid_title = validate_llm_document(invalid_md_content_short_title, "LLM Validation")
 print(json.dumps(result_invalid_title, indent=2, ensure_ascii=False))
-
-# Mermaid Diagram demonstrating the enhanced validation pipeline
-```
+````
 
 ### 강화된 검증 파이프라인의 흐름
 

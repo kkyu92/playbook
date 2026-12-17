@@ -98,7 +98,7 @@ async function executeWorkerAgentTask(task: AgentTask): Promise<AgentResult> {
   const logs: string[] = [];
 
   try {
-    const maxIterations = < 5; // 무한 루프 방지
+    const maxIterations = 5; // 무한 루프 방지
     for (let i = 0; i < maxIterations; i++) {
       const response = await agent.run(task.objective, currentContext);
       logs.push(`Iteration ${i}: ${response.log}`);

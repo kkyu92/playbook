@@ -39,8 +39,11 @@ lancet "fn process_data" . --type rust
 # 변경된 파일 내에서 특정 키워드 검색 (실시간 최신 결과)
 lancet "async_queue_processor" . --auto
 
-# AI 에이전트가 코드 컨텍스트를 가져오기 위한 스크립트
-# agent_script.sh
+```
+
+AI 에이전트가 코드 컨텍스트를 가져오는 스크립트 (`agent_script.sh`):
+
+```bash
 #!/bin/bash
 QUERY="$1"
 FILE_TYPES="$2" # 예: "rust,md,py"
@@ -51,9 +54,11 @@ else
     # 파일 타입 지정 검색
     lancet "$QUERY" . --type "$FILE_TYPES" --max-files 50 | head -n 1000
 fi
+```
 
-# AI 에이전트에서 호출 예시 (Python 가상 시나리오)
-# agent.py
+에이전트에서 호출하는 예시 (`agent.py`, 가상 시나리오):
+
+```python
 import subprocess
 
 def search_code_for_agent(query, file_types=None):

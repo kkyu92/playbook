@@ -76,7 +76,7 @@ prompts/
 
 위 예시처럼 `v1`, `v2` 등의 디렉토리로 메이저 버전을 구분하거나, 프롬프트 파일 자체에 버전 정보를 포함할 수 있습니다.
 
-```json
+```jsonc
 // prompts/chat_assistant_system.json
 {
   "version": "1.0.0",
@@ -117,7 +117,7 @@ prompts/
 
 효과적인 프롬프트 테스트의 핵심은 신뢰할 수 있는 "골든 데이터셋"입니다. 골든 데이터셋은 특정 입력에 대해 LLM이 생성해야 할 "정답" 또는 "기대 응답" 쌍의 모음입니다.
 
-```json
+```jsonc
 // golden_dataset/summarization_tests.json
 [
   {

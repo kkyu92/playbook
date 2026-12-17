@@ -83,7 +83,7 @@ def validate_schema(data: Dict[str, Any]) -> None:
 
 def refine_prompt_for_retry(original_prompt: str, error_message: str) -> str:
     """Refines prompt based on validation error for retry."""
-    return f"{original_prompt}\n\nPrevious error: {error_message}. Please correct the output format and content according to the schema: {{"name": str, "age": int, "email": str}}."
+    return f"{original_prompt}\n\nPrevious error: {error_message}. Please correct the output format and content according to the schema: {{'name': str, 'age': int, 'email': str}}."
 
 def llm_validation_pipeline(
     initial_prompt: str,

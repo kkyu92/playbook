@@ -70,7 +70,7 @@ event.fingerprint = ['pii-guard-b-v2-beforeSend']
 
 신규 배선 검증 전용 라우트 1개. 프로덕션에서 호출 가능하되 결과만 노출 (원본 페이로드 X). 예:
 
-```ts
+```text
 // /api/_diag/sentry
 GET → { clientInitialized: !!Sentry.getClient(), flushed: await Sentry.flush(1000) }
 ```

@@ -166,11 +166,11 @@ def proxy_anthropic_messages():
 
             # Translate Gemini response back to Anthropic format
             anthropic_response_data = {
-                "id": "gemini-" + gemini_response_data.get("candidates", [{}])[0].get("tokenCount", "unknown"), # Dummy ID
+                "id": "gemini-" + gemini_response_data.get("responseId", "unknown"),
                 "type": "message",
                 "role": "assistant",
                 "model": "gemini-pro",
-                "content": [{"type": "text", "text": gemini_response_data.get("candidates", [{}])[0].get("content", {}).get("parts", [{}])[0].get("text", "")]},
+                "content": [{"type": "text", "text": gemini_response_data.get("candidates", [{}])[0].get("content", {}).get("parts", [{}])[0].get("text", "")}],
                 "stop_reason": gemini_response_data.get("candidates", [{}])[0].get("finishReason", "stop")
             }
             return jsonify(anthropic_response_data), response.status_code

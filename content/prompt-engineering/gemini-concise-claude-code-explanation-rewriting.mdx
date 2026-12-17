@@ -121,7 +121,10 @@ def rewrite_explanation_with_gemini(original_explanation: str) -> str:
     rewrite_prompt = f"""
     다음 코드 설명을 개발자가 빠르게 이해할 수 있도록 간결하고 핵심적인 내용으로 재작성해주세요.
     장황한 표현, 반복적인 내용, 불필요한 서술은 제거하고, 코드의 기능과 중요한 구현 세부사항에 집중해주세요.
-    원본 설명: """{original_explanation}"""
+
+    <original_explanation>
+    {original_explanation}
+    </original_explanation>
     """
     
     try:

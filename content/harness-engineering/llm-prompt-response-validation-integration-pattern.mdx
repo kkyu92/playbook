@@ -46,11 +46,11 @@ from pydantic import BaseModel, ValidationError
 from openai import OpenAI
 
 # 1. 응답 유효성 검증을 위한 Pydantic 스키마 정의
-class ReportSection(BaseModel:
+class ReportSection(BaseModel):
     title: str
     content: str
 
-class FinancialReport(BaseModel:
+class FinancialReport(BaseModel):
     report_title: str
     date: str
     sections: List[ReportSection]

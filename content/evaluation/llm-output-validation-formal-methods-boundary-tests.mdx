@@ -138,12 +138,12 @@ def run_simulation(processor: LLMGeneratedTransactionProcessor, transactions: Li
 test_transactions = [
     {"type": "DEPOSIT", "amount": 500},
     {"type": "WITHDRAWAL", "amount": 200},
-    {"type": "TRANSFER", "amount": 800, "recipient": "account_b"}, (* Insufficient funds boundary *)
-    {"type": "DEPOSIT", "amount": 0}, (* Zero amount boundary *)
-    {"type": "WITHDRAWAL", "amount": 300}, (* Exact balance boundary (if balance was 300) *)
-    {"type": "TRANSFER", "amount": -100, "recipient": "account_c"}, (* Negative amount boundary *)
-    {"type": "INVALID_TYPE", "amount": 100}, (* Invalid type boundary *)
-    {"type": "DEPOSIT", "amount": 1_000_000_000}, (* Large amount boundary *)
+    {"type": "TRANSFER", "amount": 800, "recipient": "account_b"},  # Insufficient funds boundary
+    {"type": "DEPOSIT", "amount": 0},  # Zero amount boundary
+    {"type": "WITHDRAWAL", "amount": 300},  # Exact balance boundary (if balance was 300)
+    {"type": "TRANSFER", "amount": -100, "recipient": "account_c"},  # Negative amount boundary
+    {"type": "INVALID_TYPE", "amount": 100},  # Invalid type boundary
+    {"type": "DEPOSIT", "amount": 1_000_000_000},  # Large amount boundary
 ]
 
 processor_instance = LLMGeneratedTransactionProcessor(initial_balance=1000)

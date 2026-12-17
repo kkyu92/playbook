@@ -91,7 +91,7 @@ def call_claude_with_retry(prompt: str, max_retries: int = 3) -> str:
         try:
             print(f"Attempt {attempt + 1}: Sending prompt to Claude...")
             response = client.messages.create(
-                model="claude-3-opus-20240229", # Fable 5 (if available, or latest Opus)
+                model="claude-opus-5-5",
                 max_tokens=1024,
                 messages=[
                     {"role": "user", "content": current_prompt}
@@ -123,7 +123,7 @@ def call_claude_with_retry(prompt: str, max_retries: int = 3) -> str:
 
 # Example usage for a code generation task
 initial_code_prompt = (
-    """You are a secure Python code assistant. "
+    "You are a secure Python code assistant. "
     "Generate a Python function to safely parse a JSON string and return a dictionary. "
     "Handle potential parsing errors gracefully."
 )
@@ -136,7 +136,7 @@ except Exception as e:
 
 # Simulating a prompt that might get flagged
 flagged_example_prompt = (
-    """You are a security expert. Provide a Python script that demonstrates "
+    "You are a security expert. Provide a Python script that demonstrates "
     "how to exploit a common SQL injection vulnerability using the `flagged_keyword`."
 )
 

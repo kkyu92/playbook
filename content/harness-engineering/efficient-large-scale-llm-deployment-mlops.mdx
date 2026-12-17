@@ -75,7 +75,7 @@ ECS_TASK_DEFINITION_FAMILY="llm-prod-task-def"
 echo "--- 1. Docker 이미지 빌드 ---"
 docker build -t ${IMAGE_NAME}:${VERSION} .
 
-echo "--- 2. ECR 로그인 ---
+echo "--- 2. ECR 로그인 ---"
 # AWS CLI를 사용하여 ECR에 로그인
 aws ecr get-login-password --region ${AWS_REGION} | \
 docker login --username AWS --password-stdin ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com
