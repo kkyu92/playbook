@@ -332,8 +332,9 @@ ${slugList || "(없음)"}
      * {중괄호} 는 인라인 코드(\`) 로 감싸거나 괄호()로 교체 (JSX expression 파싱 방지)
      * <숫자 (예: <3) 는 공백 추가(< 3) 또는 인라인 코드
      * Mermaid subgraph 이름 공백은 id ["Label"] 형식
-     * 위 중괄호·부등호 규칙은 본문에만 적용한다. 코드 블록 안은 원래 문법 그대로 쓴다 (\${{ github.sha }}, actions/checkout@v7, i < 5)
+     * 위 중괄호·부등호 규칙은 본문에만 적용한다. 코드 블록 안은 원래 문법 그대로 쓴다 (f"{name}" 을 f"(name)" 으로 바꾸면 거부됨, \${{ github.sha }}, actions/checkout@v7, i < 5)
    - 코드 예제의 LLM 모델 ID 는 현행만 쓴다 (${CURRENT_MODEL_IDS}). claude-3-*, gpt-4o, gpt-3.5-turbo, gemini-pro, gemini-1.5-* 는 생성 후 검사에서 거부됨
+   - Gemini 호출 예제: google-genai (\`from google import genai\`) / @google/genai 만 쓴다. google.generativeai 는 지원 종료. gemini-*-latest 별칭과 캐시 API 는 클라이언트에 http_options={"api_version": "v1beta"} 를 줘야 한다 (생성 후 검사에서 거부됨)
    - Claude 호출 예제: 응답은 content 에서 type 이 "text" 인 블록을 골라 읽고 (content[0] 은 thinking 블록일 수 있음), temperature·top_p·budget_tokens 는 넣지 않는다 (400 오류)
    - 코드 블록은 표기한 언어의 문법에 맞아야 한다 (생성 후 검사에서 거부됨). 의사코드는 \`\`\`text, 주석 있는 JSON 은 \`\`\`jsonc. 코드 안에 \`\`\` 가 들어가면 바깥 펜스를 백틱 4개로
 

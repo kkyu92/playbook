@@ -66,10 +66,10 @@ LLM 애플리케이션은 종종 넓은 범위의 사용 사례를 커버해야 
 import json
 
 def model_a_handler(prompt: str) -> str:
-    return f"Model A processed: (prompt)"
+    return f"Model A processed: {prompt}"
 
 def model_b_handler(prompt: str) -> str:
-    return f"Model B processed with extra context: (prompt) (additional info)"
+    return f"Model B processed with extra context: {prompt} (additional info)"
 
 def classify_intent_mock_llm(user_input: str) -> str:
     # Simulate an LLM classifying user intent
@@ -103,7 +103,7 @@ def dynamic_llm_router(user_input: str) -> str:
 
     final_prompt = prompt_template.replace("(user_input)", user_input)
     response = target_model_handler(final_prompt)
-    return f"Intent: (intent), Response: (response)"
+    return f"Intent: {intent}, Response: {response}"
 
 # Test cases
 print(dynamic_llm_router("Where is my order?"))

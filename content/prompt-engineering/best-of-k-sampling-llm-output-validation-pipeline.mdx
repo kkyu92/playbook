@@ -78,14 +78,14 @@ graph TD
 import json
 from typing import List, Dict, Any, Optional
 from pydantic import BaseModel, Field, ValidationError
-# from google.generativeai.client import GenerativeModel (가정)
+# from google import genai
 # from mdx_parser import validate_mdx_frontmatter (가정)
 
 # 1. Zod 스키마를 Pydantic으로 구현하여 구조적 유효성 검사
 class BlogFrontmatter(BaseModel):
     title: str = Field(min_length=5, max_length=100)
     description: str = Field(min_length=10, max_length=200)
-    tags: List[str] = Field(min_items=3, max_items=6)
+    tags: List[str] = Field(min_length=3, max_length=6)
     category: str
 
 class BlogEntry(BaseModel):
@@ -100,12 +100,12 @@ def generate_llm_output(prompt: str, k: int = 3) -> List[str]:
     dummy_outputs = [
         json.dumps({
             "frontmatter": {
-                "title": f"제목 {i}: LLM과 Best-of-K 샘플링",
-                "description": f"LLM 출력을 검증하는 Best-of-K 샘플링 기법 소개 {i}.",
+                "title": "후보 1: LLM과 Best-of-K 샘플링",
+                "description": "LLM 출력을 검증하는 Best-of-K 샘플링 기법 소개.",
                 "tags": ["LLM", "BestOfK", "Validation"],
                 "category": "PromptEngineering"
             },
-            "body": f"## 소개\nLLM은 강력하지만, 항상 완벽한 결과만 내는 것은 아닙니다. {i}번 째 시도는 이 문제 해결을 위한 것입니다. " * 20
+            "body": "## 소개\nLLM은 강력하지만, 항상 완벽한 결과만 내는 것은 아닙니다. 첫 번째 시도는 이 문제 해결을 위한 것입니다. " * 20
         }),
         json.dumps({
             "frontmatter": {
@@ -143,12 +143,12 @@ def best_of_k_validation_pipeline(
             output_json = json.loads(output_str)
             # Zod (Pydantic) 스키마 검증
             validated_entry = BlogEntry(**output_json)
-            print(f"Output (i + 1) validated by Zod schema.")
+            print(f"Output {i + 1} validated by Zod schema.")
 
             # 가상의 MDX 검증 (실제로는 MDX 파서 라이브러리 사용)
             # if not validate_mdx_frontmatter(validated_entry.frontmatter.model_dump()):
             #    raise ValueError("MDX frontmatter validation failed")
-            # print(f"Output (i + 1) passed MDX frontmatter validation.")
+            # print(f"Output {i + 1} passed MDX frontmatter validation.")
 
             # 점수 계산: 여기서는 유효한 출력에 가중치를 부여
             score = 1 # 기본 점수
@@ -163,7 +163,7 @@ def best_of_k_validation_pipeline(
                 best_result = output_json
 
         except (json.JSONDecodeError, ValidationError, ValueError) as e:
-            print(f"Output (i + 1) failed validation: {e}")
+            print(f"Output {i + 1} failed validation: {e}")
             continue
 
     return best_result

@@ -27,7 +27,7 @@ LLM API 비용의 60–80%는 시스템 프롬프트와 긴 컨텍스트의 반�
 |---|---|---|---|---|
 | **Claude (Anthropic)** | `cache_control: ephemeral` 마커 | 5분 (TTL 연장 가능) | 입력 토큰 90% 절감 | 1,024 tokens |
 | **OpenAI** | 자동 캐싱 (구조 기반) | 1시간 | 입력 토큰 50% 절감 | 1,024 tokens |
-| **Gemini** | 명시적 Context Caching API | 60분 (최대 수일) | 입력 토큰 75% 절감 | 32,768 tokens |
+| **Gemini** | 명시적 Context Caching API | 60분 (최대 수일) | 입력 토큰 75% 절감 | 1,024 tokens |
 
 ### Claude 프롬프트 캐싱 작동 원리
 
@@ -277,27 +277,32 @@ class CachedAgentRunner:
 
 ## Gemini Context Caching
 
-Gemini는 별도 API로 대용량 컨텍스트를 명시적으로 캐시합니다. 32K+ 토큰의 매우 긴 문서에 적합합니다.
+Gemini는 별도 API로 대용량 컨텍스트를 명시적으로 캐시합니다. 1,024 토큰부터 만들 수 있지만 저장 시간만큼 요금이 붙으므로, 여러 번 다시 읽는 긴 문서에 적합합니다. 무료 등급은 캐시 저장 한도가 0 이라 429 오류가 납니다.
 
 ```python
-import google.generativeai as genai
-from google.generativeai import caching
-import datetime
+from google import genai
+
+# 캐시 API 와 -latest 별칭은 v1beta 에만 있다 (SDK 기본값은 v1)
+client = genai.Client(http_options={"api_version": "v1beta"})  # GEMINI_API_KEY 환경변수 사용
+MODEL = "gemini-pro-latest"
 
 # 대용량 문서 캐싱 (예: 전체 코드베이스, 긴 매뉴얼)
-cache = caching.CachedContent.create(
-    model="gemini-pro-latest",
-    display_name="product_documentation",
-    contents=[{
-        "role": "user",
-        "parts": [{"text": very_long_document}]  # 32K+ tokens
-    }],
-    ttl=datetime.timedelta(hours=1)
+cache = client.caches.create(
+    model=MODEL,
+    config={
+        "display_name": "product_documentation",
+        "contents": [very_long_document],  # 1,024 토큰 이상
+        "ttl": "3600s",
+    },
 )
 
-# 캐시 재사용
-model = genai.GenerativeModel.from_cached_content(cached_content=cache)
-response = model.generate_content("이 문서에서 X 정보를 찾아줘")
+# 캐시 재사용 — 캐시를 만든 모델과 같은 모델이어야 한다
+response = client.models.generate_content(
+    model=MODEL,
+    contents="이 문서에서 X 정보를 찾아줘",
+    config={"cached_content": cache.name},
+)
+print(response.text, response.usage_metadata.cached_content_token_count)
 ```
 
 ## 아키텍처 다이어그램
@@ -335,7 +340,7 @@ graph TD
 ## 트레이드오프
 
 - **언제 좋은가**: 시스템 프롬프트 ≥ 1K 토큰 + 동일 prefix 반복 ≥ 3회 이상인 모든 프로덕션 시스템. 멀티에이전트, RAG, 챗봇에서 특히 ROI가 높음
-- **언제 나쁜가**: 매 요청마다 시스템 프롬프트가 완전히 달라지는 one-shot API 사용 패턴. Gemini의 경우 32K 미만 단기 컨텍스트는 최소 캐시 길이 미달로 캐싱 불가
+- **언제 나쁜가**: 매 요청마다 시스템 프롬프트가 완전히 달라지는 one-shot API 사용 패턴. Gemini의 경우 1,024 토큰 미만 단기 컨텍스트는 최소 캐시 길이 미달로 캐싱 불가
 - **숨겨진 비용**: 캐시 생성은 일반 입력 대비 +25% 비쌈. 히트율이 낮으면 오히려 손해 — 쓰기 1.25배·읽기 0.1배면 손익분기는 히트율 약 22% (1.25 − 1.15h < 1). 30% 미만이면 점검 대상
 
 ## 실전 체크리스트

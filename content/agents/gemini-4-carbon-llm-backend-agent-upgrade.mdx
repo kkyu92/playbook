@@ -41,18 +41,17 @@ Gemini 4 Carbon으로 백엔드를 업그레이드하는 과정은 API 연동과
 Google Cloud에서 제공하는 Gemini API를 통해 시스템에 통합할 수 있다. Python, Node.js 등 다양한 언어의 SDK를 활용하여 기존 LLM 호출 로직을 Gemini 4 Carbon으로 전환한다. 이때, 인증(Authentication), 속도 제한(Rate Limiting) 관리, 그리고 오류 처리(Error Handling)가 중요하다.
 
 ```python
-import google.generativeai as genai
+from google import genai
 
 # Configure API key (consider environment variables or secure key management)
-genai.configure(api_key="YOUR_GEMINI_API_KEY")
+client = genai.Client(api_key="YOUR_GEMINI_API_KEY")
 
 def get_gemini_response(prompt_text, model_name="gemini-4-carbon"):
-    model = genai.GenerativeModel(model_name)
     try:
-        response = model.generate_content(prompt_text)
+        response = client.models.generate_content(model=model_name, contents=prompt_text)
         return response.text
     except Exception as e:
-        print(f"Error generating content: (e)")
+        print(f"Error generating content: {e}")
         return None
 
 # Example usage for a coding agent task
@@ -66,15 +65,16 @@ if generated_code:
     print("--- Generated Code ---")
     print(generated_code)
 
-code_refactoring_prompt = (
-    "Refactor the following Python code for better readability and performance. "
-    "Identify potential bugs or inefficiencies.\n\n" + generated_code
-)
+    # 생성에 실패하면 None 이므로 성공했을 때만 이어간다
+    code_refactoring_prompt = (
+        "Refactor the following Python code for better readability and performance. "
+        "Identify potential bugs or inefficiencies.\n\n" + generated_code
+    )
 
-refactored_code = get_gemini_response(code_refactoring_prompt)
-if refactored_code:
-    print("--- Refactored Code ---")
-    print(refactored_code)
+    refactored_code = get_gemini_response(code_refactoring_prompt)
+    if refactored_code:
+        print("--- Refactored Code ---")
+        print(refactored_code)
 ```
 
 ### 프롬프트 엔지니어링 및 에이전트 로직 최적화

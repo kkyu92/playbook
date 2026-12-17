@@ -37,7 +37,7 @@ LLM(Large Language Model) 기반 시스템은 개발 생산성을 혁신적으�
 ```typescript
 import { z } from "zod";
 // 실제 환경에서는 LLM SDK를 사용하여 경량 LLM 모델을 호출합니다.
-// import { GoogleGenerativeAI } from "@google/generative-ai";
+// import { GoogleGenAI } from "@google/genai";
 
 const mdxContentSchema = z.object({
   title: z.string().min(10),
@@ -49,12 +49,15 @@ const mdxContentSchema = z.object({
 async function llmQualityFilter(content: string): Promise<{ isAcceptable: boolean; reason?: string }> {
   try {
     const parsed = mdxContentSchema.parse(JSON.parse(content));
-    // 실제 LLM 호출 로직 (경량 LLM 모델 사용 예: gemini-flash)
-    // const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
-    // const model = genAI.getGenerativeModel({ model: "gemini-flash" });
+    // 실제 LLM 호출 로직 (경량 LLM 모델 사용 예: gemini-3.5-flash-lite)
+    // const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
     // const prompt = `Evaluate the quality of this tech blog body for 'fluent garbage': ${parsed.body.substring(0, 500)}`;
-    // const response = await model.generateContent(prompt);
-    // const evaluation = JSON.parse(response.text()); // { isAcceptable: boolean, reason: string } 예상
+    // const response = await ai.models.generateContent({
+    //   model: "gemini-3.5-flash-lite",
+    //   contents: prompt,
+    //   config: { responseMimeType: "application/json" },
+    // });
+    // const evaluation = JSON.parse(response.text ?? "{}"); // { isAcceptable: boolean, reason: string } 예상
 
     // 임시 더미 로직: 실제 LLM 대신 특정 문자열 포함 여부로 품질 판단
     if (parsed.body.includes("불완전한 내용") || parsed.body.includes("관련성 없음")) {
@@ -63,7 +66,7 @@ async function llmQualityFilter(content: string): Promise<{ isAcceptable: boolea
     return { isAcceptable: true };
   } catch (error: any) {
     if (error instanceof z.ZodError) {
-      return { isAcceptable: false, reason: `Schema validation failed: ${error.errors[0].message}` };
+      return { isAcceptable: false, reason: `Schema validation failed: ${error.issues[0].message}` };
     }
     return { isAcceptable: false, reason: `Content parsing error: ${error.message}` };
   }

@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1349,
+  "totalInvocations": 1350,
   "skipped": 33,
-  "searched": 1316,
-  "hit": 704,
+  "searched": 1317,
+  "hit": 705,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T01:53:04.619Z",
+  "lastUpdated": "2026-12-17T02:08:06.230Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -288,7 +288,7 @@
     "infrastructure/nextjs-dynamic-route-param-validation-bot-literal-url-guard": 3,
     "context-engineering/enriching-local-data-with-description-md-sidecars": 2,
     "android-ai/gomodel-llm-gateway-introduction-strategy": 1,
-    "prompt-engineering/llm-prompt-caching-cost-optimization-patterns": 2,
+    "prompt-engineering/llm-prompt-caching-cost-optimization-patterns": 3,
     "frontend-ai/claude-code-html-output-ux-enhancement": 5,
     "frontend-ai/ai-inference-visualization-design-patterns": 1,
     "frontend-ai/kuku-concepts-playbook-local-markdown-enhancement": 1,
@@ -470,7 +470,9 @@
     "harness-engineering/llm-prompt-routing-fallback-strategies": 1,
     "harness-engineering/prompt-orchestration-patterns-large-scale-ai-systems": 1,
     "harness-engineering/multi-llm-foundation-model-unified-harness-patterns": 1,
-    "harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration": 1
+    "harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration": 1,
+    "android-ai/ml-kit": 1,
+    "android-ai/genkit-android-backend-genai-framework": 1
   },
   "noMatchQueries": [
     {
@@ -592,6 +594,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 128,
-  "totalQueries": 1393
+  "keywordSearched": 129,
+  "totalQueries": 1394
 }

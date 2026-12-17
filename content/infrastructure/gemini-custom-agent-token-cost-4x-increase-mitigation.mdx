@@ -53,20 +53,20 @@ Gemini Custom Agent의 토큰 소모를 줄이기 위한 핵심은 `필요한 �
 *   **Fallback 전략**: 할당량 초과 시 다른 모델(예: Claude) 또는 경량 Gemini 모델로 자동 전환하는 시스템을 구축합니다.
 
 ```python
-import google.generativeai as genai
+from google import genai
 from anthropic import Anthropic
 import os
 
-genai.configure(api_key=os.environ["GEMINI_API_KEY"])
-gemini_pro = genai.GenerativeModel('gemini-pro-latest')
-gemini_flash = genai.GenerativeModel('gemini-flash-latest')
+# -latest 별칭은 v1beta 에만 있다 (SDK 기본값은 v1)
+gemini_client = genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options={"api_version": "v1beta"})
+GEMINI_PRO = "gemini-pro-latest"
+GEMINI_FLASH = "gemini-flash-latest"
 claude_client = Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
-def get_token_count(text, model_name="gemini-pro-latest"):
+def get_token_count(text, model_name=GEMINI_PRO):
     """텍스트의 토큰 수를 계산합니다."""
     if "gemini" in model_name:
-        model = genai.GenerativeModel(model_name)
-        return model.count_tokens(text).total_tokens
+        return gemini_client.models.count_tokens(model=model_name, contents=text).total_tokens
     elif "claude" in model_name:
         result = claude_client.messages.count_tokens(
             model=model_name, messages=[{"role": "user", "content": text}]
@@ -78,19 +78,19 @@ def get_token_count(text, model_name="gemini-pro-latest"):
 def generate_with_cost_awareness(prompt, agent_type="custom", max_effective_tokens=5000):
     """비용을 고려하여 LLM 응답을 생성합니다."""
     effective_multiplier = 4 if agent_type == "custom" else 1
-    prompt_tokens = get_token_count(prompt, "gemini-pro-latest")
+    prompt_tokens = get_token_count(prompt, GEMINI_PRO)
     
     if (prompt_tokens * effective_multiplier) > max_effective_tokens:
         print(f"경고: 예상 입력 토큰 ({prompt_tokens * effective_multiplier})이 최대 허용치 ({max_effective_tokens})를 초과. Fallback.")
-        model_to_use = gemini_flash
+        model_to_use = GEMINI_FLASH
     else:
-        model_to_use = gemini_pro
+        model_to_use = GEMINI_PRO
 
     try:
-        response = model_to_use.generate_content(prompt)
-        output_tokens = get_token_count(response.text, model_to_use.model_name)
+        response = gemini_client.models.generate_content(model=model_to_use, contents=prompt)
+        output_tokens = get_token_count(response.text, model_to_use)
         total_effective_tokens = (prompt_tokens + output_tokens) * effective_multiplier
-        print(f"사용 모델: {model_to_use.model_name}, 총 토큰: {prompt_tokens + output_tokens}, 유효 토큰: {total_effective_tokens}")
+        print(f"사용 모델: {model_to_use}, 총 토큰: {prompt_tokens + output_tokens}, 유효 토큰: {total_effective_tokens}")
         return response.text
     except Exception as e:
         print(f"LLM 호출 오류: {e}. Claude Sonnet 5.5으로 Fallback...")

@@ -43,6 +43,10 @@ describe("findRetiredModelUsage", () => {
     "r = openai.ChatCompletion.create(model=m)",
     "llm = OpenAI(temperature=0)",
     "llm = ChatOpenAI(temperature=0)",
+    "import google.generativeai as genai",
+    "from google.generativeai import caching",
+    "# pip install google-generativeai",
+    'import { GoogleGenerativeAI } from "@google/generative-ai";',
   ])("사라진 SDK 호출을 잡는다: %s", (code) => {
     expect(hits(code)).toHaveLength(1);
   });
@@ -57,6 +61,18 @@ describe("findRetiredModelUsage", () => {
     "o1 = 1",
   ])("현행 SDK 호출은 통과한다: %s", (code) => {
     expect(hits(code)).toEqual([]);
+  });
+
+  it("google-genai 에서 v1beta 없이 -latest 별칭이나 캐시를 쓰면 잡는다", () => {
+    const call = (opts, rest) => `from google import genai\nc = genai.Client(${opts})\n${rest}`;
+    const beta = 'http_options={"api_version": "v1beta"}';
+    const alias = 'c.models.generate_content(model="gemini-flash-latest", contents=p)';
+    const cache = 'c.caches.create(model="gemini-3.8-flash", config=cfg)';
+    expect(hits(call("", alias))[0].message).toContain("v1beta");
+    expect(hits(call("", cache))).toHaveLength(1);
+    expect(hits(call(beta, `${alias}\n${cache}`))).toEqual([]);
+    expect(hits(call("", 'c.models.generate_content(model="gemini-3.8-flash", contents=p)'))).toEqual([]);
+    expect(hits('r = gateway.chat(model="gemini-pro-latest")')).toEqual([]);
   });
 
   it("본문 문장의 언급은 보지 않고, 줄 번호는 본문 기준이다", () => {

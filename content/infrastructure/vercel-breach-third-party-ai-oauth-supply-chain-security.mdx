@@ -70,7 +70,7 @@ def validate_oauth_token(token: str, public_key: str, audience: str, issuer: str
             issuer=issuer,
             options={"verify_signature": True, "verify_exp": True, "verify_aud": True, "verify_iss": True}
         )
-        print(f"Token successfully validated for user: (payload['sub'])")
+        print(f"Token successfully validated for user: {payload['sub']}")
         return payload
     except jwt.exceptions.ExpiredSignatureError:
         print("Token has expired.")
@@ -82,13 +82,13 @@ def validate_oauth_token(token: str, public_key: str, audience: str, issuer: str
         print("Invalid issuer.")
         raise ValueError("Invalid Issuer")
     except jwt.exceptions.InvalidTokenError as e:
-        print(f"Invalid token: (e)")
-        raise ValueError(f"Invalid Token: (e)")
+        print(f"Invalid token: {e}")
+        raise ValueError(f"Invalid Token: {e}")
 
 # 안전한 AI API 호출 함수
 def call_ai_service(ai_endpoint: str, api_key: str, data: dict) -> dict:
     headers = {
-        "Authorization": f"Bearer (api_key)",
+        "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json"
     }
     try:
@@ -99,10 +99,10 @@ def call_ai_service(ai_endpoint: str, api_key: str, data: dict) -> dict:
         print("AI service call successful.")
         return response.json()
     except requests.exceptions.RequestException as e:
-        print(f"Error calling AI service: (e)")
-        raise ConnectionError(f"AI Service Connection Error: (e)")
+        print(f"Error calling AI service: {e}")
+        raise ConnectionError(f"AI Service Connection Error: {e}")
     except ValueError as e:
-        print(f"Data preprocessing error: (e)")
+        print(f"Data preprocessing error: {e}")
         raise
 
 def preprocess_for_ai(data: dict) -> dict:
@@ -140,15 +140,15 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyYt7oK0kOQ8s...
 
     try:
         validated_payload = validate_oauth_token(mock_access_token, MOCK_PUBLIC_KEY, MOCK_AUDIENCE, MOCK_ISSUER)
-        print(f"Validated payload: (validated_payload)")
+        print(f"Validated payload: {validated_payload}")
 
         # AI 서비스 호출
         ai_input_data = {"text": "Analyze this document for sentiment.", "personal_info": "John Doe"}
         ai_response = call_ai_service(MOCK_AI_ENDPOINT, MOCK_AI_API_KEY, ai_input_data)
-        print(f"AI service response: (ai_response)")
+        print(f"AI service response: {ai_response}")
 
     except (ValueError, ConnectionError) as e:
-        print(f"An error occurred: (e)")
+        print(f"An error occurred: {e}")
 ```
 
 ## 서드파티 AI/OAuth 보안 점검 워크플로우

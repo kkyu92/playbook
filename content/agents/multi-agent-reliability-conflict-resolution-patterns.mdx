@@ -60,20 +60,20 @@ class ResourceArbiter:
     def acquire_resource(self, agent_id):
         if self.lock.acquire(blocking=False):
             self.resource_owner = agent_id
-            print(f"Agent (agent_id) acquired Resource X.")
+            print(f"Agent {agent_id} acquired Resource X.")
             return True
         else:
-            print(f"Agent (agent_id) could not acquire Resource X. Currently owned by (self.resource_owner).")
+            print(f"Agent {agent_id} could not acquire Resource X. Currently owned by {self.resource_owner}.")
             return False
 
     def release_resource(self, agent_id):
         if self.resource_owner == agent_id:
             self.resource_owner = None
             self.lock.release()
-            print(f"Agent (agent_id) released Resource X.")
+            print(f"Agent {agent_id} released Resource X.")
             return True
         else:
-            print(f"Agent (agent_id) tried to release Resource X, but is not the owner.")
+            print(f"Agent {agent_id} tried to release Resource X, but is not the owner.")
             return False
 
 class Agent(threading.Thread):
@@ -85,12 +85,12 @@ class Agent(threading.Thread):
     def run(self):
         for _ in range(3):
             time.sleep(random.uniform(0.1, 0.5))
-            print(f"Agent (self.agent_id) attempting to acquire Resource X.")
+            print(f"Agent {self.agent_id} attempting to acquire Resource X.")
             if self.arbiter.acquire_resource(self.agent_id):
                 time.sleep(random.uniform(0.5, 1.0)) # Simulate using resource
                 self.arbiter.release_resource(self.agent_id)
             else:
-                print(f"Agent (self.agent_id) will retry later.")
+                print(f"Agent {self.agent_id} will retry later.")
 
 # 시스템 실행
 arbiter = ResourceArbiter()

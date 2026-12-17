@@ -94,7 +94,7 @@ class ClaudeCodeSessionOptimizer:
         
         cache_key = self._generate_cache_key(user_prompt, model)
         if self.cache_enabled and cache_key in self.prompt_cache:
-            print(f"DEBUG: Cache hit for (user_prompt)")
+            print(f"DEBUG: Cache hit for {user_prompt}")
             return self.prompt_cache[cache_key]
 
         try:
@@ -112,7 +112,7 @@ class ClaudeCodeSessionOptimizer:
 
             return assistant_response
         except anthropic.APIError as e:
-            print(f"API Error: (e)")
+            print(f"API Error: {e}")
             return "An error occurred."
 
 # 예시 사용법

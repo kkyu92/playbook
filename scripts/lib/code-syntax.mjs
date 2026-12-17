@@ -6,6 +6,8 @@
  * - python → `python3` 의 ast.parse, json → JSON.parse, js/ts → typescript
  * - python 은 추가로 import 누락(표준 라이브러리·np·pd)과 null/true/false 를 잡는다 (cycle 1753). 그 밖의 정의 안 된 이름은
  *   일부러 줄인 조각이 많아 보지 않는다.
+ * - python f-string 의 `{e}` 가 `(e)` 로 바뀐 것을 잡는다 (cycle 1760). 생성 모델이 본문용 "중괄호는 괄호로" 규칙을 코드에도 적용해
+ *   문법은 맞는데 값 대신 글자 그대로 나온다 (`"Bearer (api_key)"` 는 인증 실패).
  * - 의사코드는 ```text, 주석 있는 JSON 은 ```jsonc, 한 줄에 하나인 JSON 은 ```jsonl 로 표기하면 대상에서 빠진다.
  * - js/ts 는 `{ ... }` 같은 생략 표기가 든 블록을 건너뛴다 (일부러 줄인 조각).
  * - bash 는 `<자리표시자>` 가 리다이렉션으로 읽혀 오탐이 대부분이라 보지 않는다.
@@ -38,7 +40,7 @@ export function extractCodeBlocks(body) {
 }
 
 const PY_CHECK = `
-import ast, importlib, json, symtable, sys, warnings
+import ast, importlib, json, re, symtable, sys, warnings
 warnings.simplefilter("ignore")
 STDLIB = set(sys.stdlib_module_names) - {"antigravity", "this"}  # import 하면 부작용이 있는 모듈 제외
 JSON_LITERALS = {"null": "None", "true": "True", "false": "False"}
@@ -78,12 +80,34 @@ def missing_names(code, tree, earlier):
                 return [n.lineno, f"{name}.{n.attr} 를 쓰는데 {name} import 가 없음"]
     return None
 
+PAREN_EXPR = re.compile(r"(?<!\\w)\\(([A-Za-z_]\\w*)(?:\\.\\w+|\\[[^\\]]*\\])*(?:\\s*[-+*/]\\s*\\w+)?\\)")
+
+def lost_placeholder(tree):
+    names = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store):
+            names.add(n.id)
+        elif isinstance(n, ast.arg):
+            names.add(n.arg)
+        elif isinstance(n, ast.ExceptHandler) and n.name:
+            names.add(n.name)
+    for n in ast.walk(tree):
+        if not isinstance(n, ast.JoinedStr):
+            continue
+        for part in n.values:
+            if not (isinstance(part, ast.Constant) and isinstance(part.value, str)):
+                continue
+            for m in PAREN_EXPR.finditer(part.value):
+                if m.group(1) in names:
+                    return [n.lineno, f"f-string 안의 {m.group(0)} 는 값이 아니라 글자로 나옴 — 중괄호로"]
+    return None
+
 out = []
 scopes = {}
 for doc, code in json.load(sys.stdin):
     try:
         tree = ast.parse(code)
-        out.append(missing_names(code, tree, scopes.setdefault(doc, set())))
+        out.append(missing_names(code, tree, scopes.setdefault(doc, set())) or lost_placeholder(tree))
     except SyntaxError as e:
         out.append([e.lineno or 1, e.msg])
     except ValueError as e:

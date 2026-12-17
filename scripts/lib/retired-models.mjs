@@ -56,7 +56,15 @@ const REMOVED_APIS = [
   [/\bopenai\.(?:Chat)?Completion\.create\b/, "openai 1.0 에서 제거 → client.chat.completions.create"],
   [/(?<![\w.])OpenAI\((?=[^)]*\b(?:temperature|openai_api_key)\s*=)(?![^)]*\bmodel(?:_name)?\s*=)/, "모델을 지정하지 않은 LangChain OpenAI() 의 기본값은 종료된 gpt-3.5-turbo-instruct → ChatOpenAI(model=...)"],
   [/(?<![\w.])ChatOpenAI\((?![^)]*\bmodel(?:_name)?\s*=)[^)]*\)/, "모델을 지정하지 않은 ChatOpenAI() 의 기본값은 종료된 gpt-3.5-turbo → model=... 지정"],
+  [/\bgoogle\.generativeai\b|\bgoogle-generativeai\b|@google\/generative-ai\b/, "지원이 끝난 Gemini SDK → google-genai (from google import genai) / @google/genai"],
 ];
+
+/**
+ * google-genai 3.x 의 기본 API 버전은 v1 인데 -latest 별칭과 캐시 API 는 v1beta 에만 있다 → 지정하지 않으면 404.
+ * google-genai · @google/genai 3.11.1 로 실제 API 를 호출해 확인 (2026-12-17, cycle 1760).
+ */
+const GENAI_SDK = /\bfrom google import genai\b|\bgoogle\.genai\b|@google\/genai\b/;
+const V1BETA_ONLY = /["'`]gemini-(?:pro|flash|flash-lite)-latest["'`]|\bcaches\.create\b/;
 
 /** 생성 프롬프트에 넣는 현행 ID */
 export const CURRENT_MODEL_IDS =
@@ -78,6 +86,7 @@ export function findRetiredModelUsage(body, { includeRetiring = false } = {}) {
   const found = [];
   for (const block of extractCodeBlocks(body)) {
     const usesClaude = /anthropic|claude/i.test(block.code);
+    const needsV1beta = GENAI_SDK.test(block.code) && !block.code.includes("v1beta");
     for (const [k, text] of block.code.split("\n").entries()) {
       const line = block.line + k + 1;
       for (const { re, replacement, shutdown } of rules) {
@@ -86,6 +95,9 @@ export function findRetiredModelUsage(body, { includeRetiring = false } = {}) {
         }
       }
       for (const [re, message] of REMOVED_APIS) if (re.test(text)) found.push({ line, message });
+      if (needsV1beta && V1BETA_ONLY.test(text)) {
+        found.push({ line, message: 'gemini -latest 별칭·캐시 API 는 v1beta 에만 있음 → genai.Client(http_options={"api_version": "v1beta"})' });
+      }
       if (usesClaude && FIRST_BLOCK_TEXT.test(text)) {
         found.push({ line, message: 'content[0].text 는 thinking 블록에서 실패 → type 이 "text" 인 블록을 골라 읽기' });
       }

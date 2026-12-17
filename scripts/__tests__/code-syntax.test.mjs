@@ -31,6 +31,14 @@ describe("findCodeSyntaxErrors", () => {
     expect(await check("python", "df = pd.DataFrame()")).toHaveLength(1);
   });
 
+  it("Python: f-string 의 중괄호가 괄호로 바뀐 것을 잡는다", async () => {
+    expect(await check("python", 'def f(api_key):\n    return f"Bearer (api_key)"')).toMatchObject([{ line: 5 }]);
+    expect(await check("python", 'try:\n    g()\nexcept E as e:\n    print(f"코드 (e.returncode)")')).toHaveLength(1);
+    expect(await check("python", 'for i in x:\n    print(f"{i}: (i + 1)")')).toHaveLength(1);
+    // 값이 아닌 괄호: 정의되지 않은 낱말, 함수 표기, 중괄호로 쓴 값, f 가 없는 문자열
+    expect(await check("python", 'def f(path):\n    return f"{path} (optional), read(path), ({path})" + "(path)"')).toEqual([]);
+  });
+
   it("Python: 조각 코드와 앞 블록에서 이어지는 이름은 통과", async () => {
     expect(await check("python", "queue.append(task)\nrouter.run(request)")).toEqual([]);
     expect(await check("python", "def f(time):\n    return time.time()")).toEqual([]);

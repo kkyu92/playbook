@@ -107,16 +107,16 @@ class ClaudeAdapter(LLMClient):
         return "Claude Opus 5.5"
 
 # gemini_adapter.py
-# import google.generativeai as genai
+# from google import genai
 
 class GeminiAdapter(LLMClient):
     def __init__(self, api_key: str):
-        # genai.configure(api_key=api_key)
-        # self.model = genai.GenerativeModel('gemini-pro-latest')
+        # -latest 별칭은 v1beta 에만 있다
+        # self.client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
         self.api_key = api_key # Mocking for example
 
     def generate_text(self, prompt: str, **kwargs) -> str:
-        # response = self.model.generate_content(prompt)
+        # response = self.client.models.generate_content(model="gemini-pro-latest", contents=prompt)
         print(f"[Gemini] Generating for: {prompt[:30]}...")
         return f"Gemini's response to '{prompt[:20]}...'"
 
