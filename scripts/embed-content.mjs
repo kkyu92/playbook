@@ -7,6 +7,7 @@ import fs from "fs";
 import path from "path";
 import { SOURCES, collectChunks } from "./lib/content-chunks.mjs";
 import { EMBEDDING_MODEL, PASSAGE_PREFIX, EMBEDDING_VERSION } from "./lib/embedding-config.mjs";
+import { loadEmbedder } from "./lib/embedding-model.mjs";
 
 const OUTPUT_FILE = path.join(process.cwd(), "public", "embeddings.json");
 
@@ -24,8 +25,7 @@ async function main() {
   console.log(`📦 Loading embedding model (${EMBEDDING_MODEL})...`);
   console.log("   첫 실행 시 ~120MB 다운로드 (이후 캐시)");
 
-  const { pipeline } = await import("@xenova/transformers");
-  const extractor = await pipeline("feature-extraction", EMBEDDING_MODEL);
+  const extractor = await loadEmbedder();
 
   const { chunks: allChunks, sourceCounts } = collectChunks();
   const totalChunks = allChunks.length;

@@ -30,6 +30,7 @@ import fs from "fs";
 import path from "path";
 import { routeQuery } from "./lib/query-router.mjs";
 import { QUERY_PREFIX, EMBEDDING_VERSION as EXPECTED_EMBEDDING_VERSION } from "./lib/embedding-config.mjs";
+import { loadEmbedder } from "./lib/embedding-model.mjs";
 import { collectChunks } from "./lib/content-chunks.mjs";
 import { clearResolvedQuery } from "./lib/no-match-ledger.mjs";
 import { keywordSearch, DEFAULT_MIN_COVERAGE } from "./lib/keyword-search.mjs";
@@ -184,8 +185,7 @@ async function main() {
 
   let extractor;
   try {
-    const { pipeline } = await import("@xenova/transformers");
-    extractor = await pipeline("feature-extraction", index.model);
+    extractor = await loadEmbedder(index.model);
   } catch (err) {
     return runKeyword(query, topK, injectMode, `모델 로드 실패: ${err?.message ?? err}`);
   }

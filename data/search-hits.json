@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1339,
+  "totalInvocations": 1341,
   "skipped": 33,
-  "searched": 1306,
-  "hit": 694,
+  "searched": 1308,
+  "hit": 696,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T00:40:26.410Z",
+  "lastUpdated": "2026-12-17T00:47:38.732Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -14,7 +14,7 @@
     "agents/qwen3-6-max-preview-llm-agentic-coding-evaluation": 1,
     "evaluation/llm-output-validation-quality-metrics-design": 5,
     "infrastructure/vercel-breach-third-party-ai-oauth-supply-chain-security": 4,
-    "project-ops/question-own-defaults": 6,
+    "project-ops/question-own-defaults": 7,
     "agents/gstack-framework-ai-agent-collaboration-architecture": 2,
     "evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth": 1,
     "project-ops/generative-ai-mlops-pipeline-design-patterns": 1,
@@ -59,7 +59,7 @@
     "retros/2026-05-13-cycles-410-411": 2,
     "retros/2026-05-12-cycles-302-303": 4,
     "context-engineering/drift-detection-methodology": 6,
-    "journal/playbook-journal-008-github-repo-rename-self-hosted-runner": 7,
+    "journal/playbook-journal-008-github-repo-rename-self-hosted-runner": 8,
     "infrastructure/fail-loud-partial-adoption-escape-hatch-trap": 3,
     "prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation": 3,
     "retros/2026-05-12-cycles-334-341": 7,
@@ -451,7 +451,7 @@
     "harness-engineering/claude-code-prompt-performance-degradation-prevention": 1,
     "prompt-engineering/claude-fable-5-safeguards-prompt-engineering-recalibration": 1,
     "android-ai/on-device-llm-quantization-gemma-4-qat-application": 3,
-    "prompt-engineering/on-device-llm-inference-efficiency-patterns": 3,
+    "prompt-engineering/on-device-llm-inference-efficiency-patterns": 4,
     "agents/llm-autonomous-agents-strategic-tool-orchestration": 1,
     "context-engineering/local-llm-integration-playbook-knowledge-hub": 1,
     "harness-engineering/llm-deployment-caching-strategies-inference-optimization": 1,
@@ -459,7 +459,9 @@
     "project-ops/ai-native-engineering-workflow-automation-quality": 1,
     "project-ops/ai-agent-workflow-automated-verification-streamlining": 1,
     "evaluation/eval-driven-development-llm-output-validation": 1,
-    "solutions/mdx/_compiled-truth": 1
+    "solutions/mdx/_compiled-truth": 1,
+    "android-ai/aicore": 1,
+    "project-ops/llm-privacy-setting-drift-detection-monitoring": 1
   },
   "noMatchQueries": [
     {
@@ -581,6 +583,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 118,
-  "totalQueries": 1383
+  "keywordSearched": 120,
+  "totalQueries": 1385
 }

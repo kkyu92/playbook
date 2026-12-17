@@ -14,6 +14,7 @@
 
 import fs from "fs";
 import path from "path";
+import { loadEmbedder } from "./lib/embedding-model.mjs";
 
 const INDEX_FILE = path.join(process.cwd(), "public", "embeddings.json");
 const CONTENT_DIR = path.join(process.cwd(), "content");
@@ -81,8 +82,7 @@ async function main() {
 
   const index = JSON.parse(fs.readFileSync(INDEX_FILE, "utf-8"));
 
-  const { pipeline } = await import("@xenova/transformers");
-  const extractor = await pipeline("feature-extraction", index.model);
+  const extractor = await loadEmbedder(index.model);
   const queryOutput = await extractor(query, { pooling: "mean", normalize: true });
   const queryVec = Array.from(queryOutput.data);
 
