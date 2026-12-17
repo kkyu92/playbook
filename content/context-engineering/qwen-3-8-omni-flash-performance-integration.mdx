@@ -11,7 +11,7 @@ tags:
   - AIModels
   - context-engineering
 confidence: 1
-connections: [agents/multimodal-ai-agent-tool-usage-design, harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration, context-engineering/llm-knowledge-graph-automation-unstructured-text, harness-engineering/llm-harness-external-model-dynamic-integration, harness-engineering/llm-performance-cost-benchmarking-harness-design]
+connections: [agents/multimodal-ai-agent-tool-usage-design, harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration, context-engineering/llm-knowledge-graph-automation-unstructured-text, harness-engineering/multi-llm-api-standardization-harness-architecture, harness-engineering/llm-performance-cost-benchmarking-harness-design]
 status: draft
 description: Evaluates Qwen 3.8 Omni Flash's multimodal capabilities and 1M token context, exploring its integration into LLM validation and knowledge processing workflows for enhanced performance.
 type: entry
@@ -108,7 +108,7 @@ graph TD
 *   **언제 나쁜지**: 옴니모달 입력 처리 자체가 텍스트 단일 모달 모델보다 높은 컴퓨팅 자원을 요구하며, API 비용이 더 높을 수 있습니다. 또한, 모달리티 간의 미묘한 의미 차이 또는 노이즈가 있는 경우 의도하지 않은 결과가 발생할 가능성이 있습니다.
 
 ### 3. 통합 및 학습 곡선
-*   **언제 좋고**: 기존 `harness-engineering/llm-harness-external-model-dynamic-integration` 패턴을 통해 새로운 모델을 통합할 때, Qwen 3.8 Omni Flash의 강력한 기본 기능 덕분에 특정 도메인에 대한 추가적인 미세 조정(fine-tuning) 필요성이 줄어들 수 있습니다.
+*   **언제 좋고**: 기존 `harness-engineering/multi-llm-api-standardization-harness-architecture` 패턴을 통해 새로운 모델을 통합할 때, Qwen 3.8 Omni Flash의 강력한 기본 기능 덕분에 특정 도메인에 대한 추가적인 미세 조정(fine-tuning) 필요성이 줄어들 수 있습니다.
 *   **언제 나쁜지**: 새로운 모델 아키텍처와 API에 대한 이해가 필요하며, 기존 워크플로우를 옴니모달 입력에 맞게 재설계하는 데 초기 학습 및 개발 비용이 발생할 수 있습니다. Gemini 대비 성능 우위를 검증하는 과정도 필요합니다.
 
 ## 실전 체크리스트

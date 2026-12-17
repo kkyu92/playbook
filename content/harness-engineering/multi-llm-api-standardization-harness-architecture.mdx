@@ -1,5 +1,5 @@
 ---
-title: "Multi-LLM API Integration: Standardized Harness Architecture Guide"
+title: 여러 LLM API 를 한 인터페이스로 — 어댑터 범위, 공급자별 차이, 모델 교체 절차
 category: harness-engineering
 date: "2026-08-15"
 tags:
@@ -8,271 +8,247 @@ tags:
   - HarnessArchitecture
   - Standardization
   - Orchestration
-  - Microservices
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/llm-engine-integration-harness-design-patterns, prompt-engineering/multi-llm-routing-design-patterns-cost-performance, harness-engineering/ai-model-router-cost-performance-optimization, harness-engineering/llm-api-dependency-reassessment-model-diversification, harness-engineering/multi-llm-inference-load-balancing-failover-design, infrastructure/high-availability-llm-disaster-recovery-retry-patterns, harness-engineering/multi-llm-foundation-model-unified-harness-patterns, harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration, harness-engineering/multi-llm-external-tool-orchestration-patterns, agents/ai-agent-external-tool-integration-patterns, harness-engineering/dynamic-ai-model-routing-cost-performance, harness-engineering/deepseek-harness-plugin-architecture-playbook-enhancement, harness-engineering/llm-hallucination-reduction-data-tool-harness-patterns]
+connections: [prompt-engineering/multi-llm-routing-design-patterns-cost-performance, evaluation/llm-api-dependency-risk-mitigation-strategy, harness-engineering/llm-api-reliability-policy-retry-logic-implementation, harness-engineering/multi-llm-inference-load-balancing-failover-design, agents/ai-agent-external-tool-integration-patterns, harness-engineering/multi-llm-external-tool-orchestration-patterns, harness-engineering/multi-llm-integration-claude-code-harness-proxy, android-ai/gomodel-llm-gateway-introduction-strategy, harness-engineering/secure-proxy-for-llm-api-integration, harness-engineering/ai-model-router-cost-performance-optimization, infrastructure/high-availability-llm-disaster-recovery-retry-patterns]
 status: draft
-description: 다양한 LLM API를 표준화된 인터페이스로 통합하여 유연성, 안정성, 비용 효율성을 극대화하는 하네스 아키텍처 구현 전략을 제시합니다.
+description: 여러 LLM 공급자를 공통 인터페이스로 묶을지 판단하는 기준, 감춰야 할 API 차이와 드러내야 할 차이, 계층을 둘 위치, 모델을 바꾸는 절차와 실행되는 어댑터 예제.
 type: entry
 source: gap-pull
 ---
 
-현대 AI 애플리케이션 개발에서 단일 LLM(Large Language Model)에 의존하는 것은 더 이상 최적의 전략이 아닙니다. 2026년 기준, 다양한 LLM 벤더(OpenAI, Anthropic, Google, Mistral 등)는 각기 다른 성능 특성, 가격 모델, 특화된 강점(예: 장문 컨텍스트, 코드 생성, 멀티모달)을 제공합니다. 이러한 다중 LLM 환경을 효과적으로 활용하기 위해서는 각 API의 상이한 인터페이스를 추상화하고 표준화된 방식으로 관리하는 'LLM 하네스(Harness)' 아키텍처가 필수적입니다. 이 엔트리는 LLM 하네스 아키텍처를 구현하기 위한 가이드와 실전 전략을 제시합니다.
+공통 인터페이스가 해결하는 것은 **코드를 바꾸지 않고 다른 API 를 부르는 일**까지다. 같은 프롬프트가 다른 모델에서 같은 품질을 낸다는 보장은 없다. 그래서 어댑터만큼 중요한 것이 모델을 바꿔도 되는지 확인하는 평가 세트다.
 
-## LLM 하네스 아키텍처의 필요성
+## 필요한지 먼저 판단
 
-LLM 시장은 빠르게 진화하고 있으며, 특정 벤더에 대한 종속성(vendor lock-in)은 기술 스택의 유연성을 저해하고 비용 효율성을 악화시킬 수 있습니다. LLM 하네스는 다음과 같은 핵심적인 문제들을 해결합니다:
+| 상황 | 선택 |
+|---|---|
+| 공급자 하나, 바꿀 계획 없음 | 공급자 SDK 를 직접 쓴다. 호출 위치만 함수 하나로 모아 둔다 |
+| 장애에 대비해 예비 공급자 하나가 필요하다 | 어댑터 2개와 폴백. 라우터는 두지 않는다 |
+| 작업마다 다른 모델을 쓴다 | 어댑터와 라우팅. 고르는 기준은 [다중 LLM 라우팅](/wiki/prompt-engineering/multi-llm-routing-design-patterns-cost-performance) 참고 |
+| 여러 팀·언어가 함께 쓰고 키와 예산을 한곳에서 관리해야 한다 | 게이트웨이 서비스 |
 
-*   **인터페이스 표준화 (Interface Standardization)**: 각기 다른 LLM API 요청/응답 스키마를 단일하고 일관된 형식으로 통합합니다. 이는 개발자가 새로운 LLM을 쉽게 플러그인하고 교체할 수 있게 합니다.
-*   **라우팅 및 로드 밸런싱 (Routing & Load Balancing)**: 특정 요청의 특성(예: 비용 민감도, 지연 시간 요구사항, 컨텍스트 길이, 모델 특화 기능)에 따라 가장 적합한 LLM으로 트래픽을 지능적으로 라우팅합니다. 이를 통해 비용을 최적화하고 성능을 향상시킬 수 있습니다.
-*   **폴백 및 재시도 (Fallback & Retry)**: 특정 LLM API의 장애 발생 시, 다른 LLM으로 자동으로 전환하거나 재시도 로직을 구현하여 서비스의 가용성(availability)과 안정성(reliability)을 높입니다.
-*   **관측 가능성 (Observability)**: 모든 LLM 호출에 대한 중앙 집중식 로깅, 모니터링, 추적을 통해 성능 병목 현상, 비용 분석, 오류 진단 등을 용이하게 합니다.
-*   **보안 및 인증 (Security & Authentication)**: 다양한 LLM API 키를 안전하게 관리하고, 통일된 인증/인가 계층을 제공하여 보안을 강화합니다.
-*   **캐싱 (Caching)**: 반복적인 또는 예측 가능한 요청에 대한 LLM 응답을 캐싱하여 지연 시간을 줄이고 API 호출 비용을 절감합니다.
+공급자 하나의 고유 기능에 크게 기대는 제품이라면 공통 인터페이스가 손해일 수 있다. 공통으로 묶는 순간 모든 공급자가 지원하는 기능만 남기 쉽다.
 
-## 핵심 아키텍처 컴포넌트
+## 계층을 어디에 둘 것인가
 
-LLM 하네스 아키텍처는 주로 다음 컴포넌트들로 구성됩니다.
+| 위치 | 장점 | 단점 |
+|---|---|---|
+| 라이브러리 (앱 안) | 추가 네트워크 구간이 없고 디버깅이 쉽다 | 언어마다 따로 만들고, 고치면 앱을 다시 배포한다 |
+| 사이드카 (앱 옆 프로세스) | 언어에 상관없이 쓴다 | 인스턴스마다 자원을 쓰고, 예산 같은 전체 상태를 나눠 갖기 어렵다 |
+| 게이트웨이 (별도 서비스) | 키, 한도, 로그를 한곳에서 관리한다 | 이것이 멈추면 모든 LLM 호출이 멈춘다. 이중화가 필요하다 |
 
-### 1. API Gateway / 프록시
+앱이 하나라면 라이브러리로 시작한다. 인터페이스가 같으면 나중에 게이트웨이로 옮겨도 호출하는 코드는 그대로다.
 
-모든 외부 LLM 요청의 단일 진입점 역할을 합니다. 인증, 인가, 로깅, 기본적인 트래픽 관리 등을 담당합니다.
+## 감춰야 할 공급자별 차이
 
-### 2. LLM 어댑터 (Adapter) 레이어
+이름만 다른 필드는 쉽다. 문제는 **이름이 비슷한데 뜻이 다른 값**이다. 아래는 2026년 12월 공식 Python SDK (anthropic 2.22, openai 3.72, google-genai 3.11) 의 타입 정의와 공식 문서에서 확인했고, Gemini 의 종료 사유와 추론 토큰은 실제 호출로도 확인했다.
 
-각 LLM 벤더의 API에 특화된 인터페이스를 표준화된 내부 인터페이스로 변환하는 역할을 합니다. 예를 들어, `openai.ChatCompletion`과 `anthropic.messages.create` 호출을 `HarnessLLM.generate`와 같은 단일 메서드 호출로 추상화합니다.
+| 항목 | Anthropic Messages | OpenAI Chat Completions | Gemini generateContent |
+|---|---|---|---|
+| 시스템 지시 | 최상위 `system` | `messages` 안의 `developer` 역할 | 최상위 `systemInstruction` |
+| 모델 쪽 역할 이름 | `assistant` | `assistant` | `model` |
+| 출력 한도 | `max_tokens` (필수) | `max_completion_tokens` (`max_tokens` 는 지원 중단 예정) | `maxOutputTokens` |
+| 도구 인자 | 객체 | **JSON 문자열** | 객체 |
+| 도구를 불렀을 때 종료 사유 | `tool_use` | `tool_calls` | **`STOP`** (따로 표시하지 않는다) |
+| 입력 토큰 수 | 캐시에서 읽고 쓴 토큰을 **빼고** 센다 | 캐시 포함 | 캐시 포함 |
+| 출력 토큰 수 | 추론 포함 | 추론 포함 | 추론은 `thoughtsTokenCount` 로 **따로** 센다 |
 
-### 3. LLM 라우터 / 오케스트레이터
+마지막 두 줄을 놓치면 비용 비교가 틀린다. 캐시가 잘 맞을수록 Anthropic 의 입력이 실제보다 적어 보이고, 추론이 길수록 Gemini 의 출력이 적어 보인다.
 
-들어오는 요청을 분석하여 어떤 LLM 어댑터를 사용할지 결정합니다. 이는 정적(pre-configured rules)일 수도 있고, 동적(runtime evaluation based on latency, cost, load)일 수도 있습니다.
+### 감추지 말고 드러낼 것
 
-### 4. 캐싱 & 토큰 관리
+- **지원하지 않는 매개변수**: 조용히 버리지 말고 호출 전에 오류를 낸다. 예를 들어 위 버전의 Anthropic SDK 는 `temperature` 인자를 받지 않는다. 공통 인터페이스에 `temperature` 를 두고 어댑터가 무시하면 호출한 쪽은 적용된 줄 안다.
+- **모르는 종료 사유**: `done` 으로 뭉개지 말고 원래 값을 함께 남긴다. 공급자는 종료 사유를 계속 추가한다.
+- **실제로 답한 모델**: 폴백이 일어났다면 응답에 적는다. 없으면 품질이 달라진 원인을 찾을 수 없다.
+- **고유 기능**: 공급자 전용 설정을 넘길 통로를 하나 두고, 쓰는 곳을 검색할 수 있게 이름을 붙인다. 그 통로를 쓴 호출은 다른 공급자로 폴백하지 않는다.
 
-자주 사용되는 프롬프트나 예측 가능한 응답을 캐시하고, 각 LLM의 토큰 사용량을 모니터링하여 비용을 제어합니다.
+## 어댑터 예제
 
-### 5. 폴백 및 재시도 모듈
-
-API 호출 실패 시 정의된 폴백 전략(다른 LLM으로 전환, 재시도)을 실행합니다.
-
-### 6. 외부 API 어댑터와 응답 취합
-
-LLM 만이 아니라 외부 API 도 같은 하네스로 묶을 때 추가되는 컴포넌트다.
-
-- **외부 API 어댑터**: 데이터베이스, 검색 엔진, 비즈니스 애플리케이션 호출을 캡슐화하고 인증·에러 처리·데이터 변환을 맡는다.
-- **응답 취합 (Response Aggregator)**: 여러 LLM·API 호출을 병렬 또는 직렬로 실행하고 결과를 모아 최종 응답을 만든다.
-- **회로 차단기 (Circuit Breaker)**: 재시도·폴백에 더해, 계속 실패하는 외부 서비스로 가는 호출을 일정 시간 끊는다.
-- **관측**: 요청·응답뿐 아니라 라우팅 결정과 에러도 로그로 남긴다.
-
-단일 LLM 만 쓰거나 외부 API 연동이 거의 없는 단순한 프로젝트라면 하네스의 초기 설계·구현 비용이 이득보다 크다.
-
-### 7. 도구 오케스트레이터와 컨텍스트 관리
-
-LLM 이 외부 도구를 직접 고르고 호출하는 구성에서는 6번의 어댑터 위에 두 가지가 더 필요하다.
-
-- **도구 오케스트레이터 (Tool Orchestrator)**: LLM 의 도구 사용 요청을 받아 해당 도구의 API 호출로 바꿔 실행하고, 결과를 LLM 이 이해할 수 있는 형식으로 되돌린다. 도구 사용의 안전성 검사와 비용 제어 로직을 여기에 둘 수 있다.
-- **컨텍스트 관리 (Context Management)**: 여러 LLM·도구 호출 사이에서 대화 상태와 필요한 정보를 일관되게 유지한다. 장기 기억, 세션 컨텍스트, 관련 문서 검색(RAG)을 맡는다.
-- **보안**: 연결되는 LLM 과 도구가 늘수록 민감 정보 노출 경로도 늘어난다. API 키 관리와 접근 제어에 더해 프롬프트 인젝션 방어를 하네스 수준에서 다룬다.
-
-## LLM 하네스 아키텍처 다이어그램
-
-```mermaid
-graph TD
-    UserApp[사용자 애플리케이션] --> A[API Gateway/Proxy]
-    A --> B{LLM 라우터/오케스트레이터}
-
-    B --> C1[OpenAI 어댑터]
-    B --> C2[Anthropic 어댑터]
-    B --> C3[Google Gemini 어댑터]
-    B --> C4[Mistral 어댑터]
-    B -- 기타 --> C5[다른 LLM 어댑터]
-
-    C1 --> OpenAI[OpenAI API]
-    C2 --> Anthropic[Anthropic API]
-    C3 --> Google[Google Gemini API]
-    C4 --> Mistral[Mistral API]
-    C5 --> OtherLLM[다른 LLM API]
-
-    subgraph "Core Harness Services"
-        B
-        Cache[캐싱 시스템]
-        Monitor[모니터링 & 로깅]
-        Auth[보안 & 인증]
-        Fallback[폴백 & 재시도]
-    end
-
-    B --> Cache
-    B --> Monitor
-    B --> Auth
-    B --> Fallback
-    C1 --> Monitor
-    C2 --> Monitor
-    C3 --> Monitor
-    C4 --> Monitor
-    C5 --> Monitor
-```
-
-## 구현 예제: Python LLM 하네스 (간소화)
-
-Python을 사용한 간소화된 LLM 하네스 예제입니다. 각 LLM 벤더에 대한 어댑터를 정의하고, 단일 인터페이스를 통해 호출하는 방법을 보여줍니다.
+요청을 만드는 함수와 응답을 읽는 함수만 둔다. 네트워크 호출을 섞지 않으면 저장해 둔 응답으로 테스트할 수 있다. 표준 라이브러리만으로 실행된다.
 
 ```python
-import os
-from abc import ABC, abstractmethod
-from typing import Dict, Any, Optional
-import openai
-import anthropic
+import json
+from dataclasses import dataclass
 
-# 1. 표준화된 LLM 인터페이스 정의
-class LLMAdapter(ABC):
-    """모든 LLM 어댑터가 구현해야 할 추상 인터페이스."""
-    @abstractmethod
-    def generate(self, prompt: str, model: str, **kwargs) -> Dict[str, Any]:
-        pass
 
-    @abstractmethod
-    def get_model_capabilities(self, model: str) -> Dict[str, Any]:
-        pass
+@dataclass
+class Reply:
+    text: str
+    tool_calls: list[dict]  # [{"id", "name", "args"}]. args 는 항상 dict
+    stop: str  # done / length / tool / blocked / other
+    raw_stop: str  # 공급자가 준 값 그대로. other 를 조사할 때 쓴다
+    input_tokens: int  # 캐시에서 읽은 토큰까지 포함한 전체 입력
+    cached_tokens: int
+    output_tokens: int  # 추론 토큰 포함
 
-# 2. OpenAI 어댑터 구현
-class OpenAIAdapter(LLMAdapter):
-    def __init__(self, api_key: str):
-        openai.api_key = api_key
 
-    def generate(self, prompt: str, model: str, **kwargs) -> Dict[str, Any]:
-        try:
-            response = openai.chat.completions.create(
-                model=model,
-                messages=[{"role": "user", "content": prompt}],
-                **kwargs
-            )
-            return {
-                "text": response.choices[0].message.content,
-                "model": model,
-                "usage": response.usage.model_dump()
-            }
-        except Exception as e:
-            return {"error": str(e)}
+class Anthropic:
+    STOPS = {"end_turn": "done", "stop_sequence": "done", "max_tokens": "length",
+             "model_context_window_exceeded": "length", "tool_use": "tool", "refusal": "blocked"}
 
-    def get_model_capabilities(self, model: str) -> Dict[str, Any]:
-        # 실제 API 호출 또는 정적 메타데이터 반환
-        if model == "gpt-5.6-sol": return {"cost_tier": "high"}
-        if model == "gpt-5.6-terra": return {"cost_tier": "medium"}
-        return {}
+    def request(self, model, system, turns, tools, max_output):
+        body = {"model": model, "max_tokens": max_output, "system": system,
+                "messages": [{"role": role, "content": text} for role, text in turns]}
+        if tools:
+            body["tools"] = [{"name": t["name"], "description": t["description"],
+                              "input_schema": t["schema"]} for t in tools]
+        return body
 
-# 3. Anthropic 어댑터 구현
-class AnthropicAdapter(LLMAdapter):
-    def __init__(self, api_key: str):
-        self.client = anthropic.Anthropic(api_key=api_key)
+    def reply(self, r):
+        # 첫 블록이 thinking 일 수 있으므로 content[0] 이 아니라 type 으로 고른다
+        text = "".join(b["text"] for b in r["content"] if b["type"] == "text")
+        calls = [{"id": b["id"], "name": b["name"], "args": b["input"]}
+                 for b in r["content"] if b["type"] == "tool_use"]
+        u = r["usage"]
+        cached = u.get("cache_read_input_tokens") or 0
+        written = u.get("cache_creation_input_tokens") or 0
+        return Reply(text, calls, self.STOPS.get(r["stop_reason"], "other"), r["stop_reason"],
+                     u["input_tokens"] + cached + written, cached, u["output_tokens"])
 
-    def generate(self, prompt: str, model: str, **kwargs) -> Dict[str, Any]:
-        try:
-            response = self.client.messages.create(
-                model=model,
-                max_tokens=kwargs.pop('max_tokens', 16000), # Anthropic requires max_tokens
-                messages=[{"role": "user", "content": prompt}],
-                **kwargs
-            )
-            return {
-                "text": next(b.text for b in response.content if b.type == "text"),
-                "model": model,
-                "usage": {"input_tokens": response.usage.input_tokens, "output_tokens": response.usage.output_tokens}
-            }
-        except Exception as e:
-            return {"error": str(e)}
 
-    def get_model_capabilities(self, model: str) -> Dict[str, Any]:
-        if model.startswith("claude-"): return {"max_tokens": 128000, "cost_tier": "high"}
-        return {}
+class OpenAIChat:
+    STOPS = {"stop": "done", "length": "length", "tool_calls": "tool", "content_filter": "blocked"}
 
-# 4. LLM 라우터 / 하네스 오케스트레이터
-class LLMHarness:
-    def __init__(self):
-        self.adapters: Dict[str, LLMAdapter] = {}
-        self._load_adapters()
+    def request(self, model, system, turns, tools, max_output):
+        body = {"model": model, "max_completion_tokens": max_output,
+                "messages": [{"role": "developer", "content": system}]
+                + [{"role": role, "content": text} for role, text in turns]}
+        if tools:
+            body["tools"] = [{"type": "function", "function": {
+                "name": t["name"], "description": t["description"],
+                "parameters": t["schema"]}} for t in tools]
+        return body
 
-    def _load_adapters(self):
-        # 환경 변수에서 API 키를 로드하여 어댑터 초기화
-        if os.getenv("OPENAI_API_KEY"):
-            self.adapters["openai"] = OpenAIAdapter(os.getenv("OPENAI_API_KEY"))
-        if os.getenv("ANTHROPIC_API_KEY"):
-            self.adapters["anthropic"] = AnthropicAdapter(os.getenv("ANTHROPIC_API_KEY"))
-        # 추가 LLM 어댑터 로드
+    def reply(self, r):
+        choice = r["choices"][0]
+        msg = choice["message"]
+        calls = [{"id": c["id"], "name": c["function"]["name"],
+                  "args": json.loads(c["function"]["arguments"])}  # 인자가 JSON 문자열로 온다
+                 for c in msg.get("tool_calls") or []]
+        u = r["usage"]
+        cached = (u.get("prompt_tokens_details") or {}).get("cached_tokens") or 0
+        return Reply(msg.get("content") or "", calls, self.STOPS.get(choice["finish_reason"], "other"),
+                     choice["finish_reason"], u["prompt_tokens"], cached, u["completion_tokens"])
 
-    def route_and_generate(self, prompt: str, preferred_llm: Optional[str] = None, **kwargs) -> Dict[str, Any]:
-        if preferred_llm and preferred_llm in self.adapters:
-            # 명시적으로 지정된 LLM 사용
-            return self.adapters[preferred_llm].generate(prompt, **kwargs)
 
-        # 동적 라우팅 로직 (예: 가장 저렴하거나, 특정 모델 capability를 가진 LLM 선택)
-        # 여기서는 간단히 첫 번째 사용 가능한 LLM 사용
-        for adapter_name, adapter in self.adapters.items():
-            model_name = kwargs.get('model') or 'default'
-            capabilities = adapter.get_model_capabilities(model_name)
-            if capabilities:
-                print(f"Using {adapter_name} with capabilities: {capabilities}")
-                return adapter.generate(prompt, **kwargs)
-        
-        return {"error": "No suitable LLM adapter found."}
+class Gemini:
+    STOPS = {"STOP": "done", "MAX_TOKENS": "length", "SAFETY": "blocked", "PROHIBITED_CONTENT": "blocked"}
 
-# 사용 예시
-if __name__ == "__main__":
-    # 실제 사용 시 환경 변수 설정 필요
-    # os.environ["OPENAI_API_KEY"] = "sk-..."
-    # os.environ["ANTHROPIC_API_KEY"] = "sk-..."
+    def request(self, model, system, turns, tools, max_output):
+        body = {"systemInstruction": {"parts": [{"text": system}]},
+                "contents": [{"role": "model" if role == "assistant" else role,
+                              "parts": [{"text": text}]} for role, text in turns],
+                "generationConfig": {"maxOutputTokens": max_output}}  # 모델 이름은 URL 에 들어간다
+        if tools:
+            body["tools"] = [{"functionDeclarations": [
+                {"name": t["name"], "description": t["description"],
+                 "parametersJsonSchema": t["schema"]} for t in tools]}]
+        return body
 
-    harness = LLMHarness()
+    def reply(self, r):
+        u = r["usageMetadata"]
+        cached = u.get("cachedContentTokenCount") or 0
+        output = (u.get("candidatesTokenCount") or 0) + (u.get("thoughtsTokenCount") or 0)
+        if not r.get("candidates"):  # 입력이 차단되면 후보가 아예 없다
+            raw = r.get("promptFeedback", {}).get("blockReason", "NO_CANDIDATE")
+            return Reply("", [], "blocked", raw, u["promptTokenCount"], cached, output)
+        c = r["candidates"][0]
+        parts = c.get("content", {}).get("parts", [])
+        text = "".join(p["text"] for p in parts if "text" in p and not p.get("thought"))
+        calls = [{"id": p["functionCall"].get("id"), "name": p["functionCall"]["name"],
+                  "args": p["functionCall"].get("args", {})} for p in parts if "functionCall" in p]
+        # 도구를 불러도 finishReason 은 STOP 이다
+        stop = "tool" if calls else self.STOPS.get(c["finishReason"], "other")
+        return Reply(text, calls, stop, c["finishReason"], u["promptTokenCount"], cached, output)
 
-    # OpenAI를 통해 요청
-    if "openai" in harness.adapters:
-        response_openai = harness.route_and_generate(
-            prompt="Tell me a short story about a brave knight.",
-            preferred_llm="openai",
-            model="gpt-5.6-terra"
-        )
-        print("\n--- OpenAI Response ---")
-        print(response_openai.get("text", response_openai.get("error")))
 
-    # Anthropic을 통해 요청
-    if "anthropic" in harness.adapters:
-        response_anthropic = harness.route_and_generate(
-            prompt="Describe the benefits of LLM harness architecture.",
-            preferred_llm="anthropic",
-            model="claude-opus-5-5",
-            max_tokens=16000
-        )
-        print("\n--- Anthropic Response ---")
-        print(response_anthropic.get("text", response_anthropic.get("error")))
+# 같은 상황(입력 1,000 토큰 중 800 은 캐시, 출력 50, 도구 호출 1건)의 공급자별 응답
+SAMPLES = {
+    Anthropic(): {
+        "content": [{"type": "thinking", "thinking": "", "signature": "s"},
+                    {"type": "tool_use", "id": "t1", "name": "weather", "input": {"city": "서울"}}],
+        "stop_reason": "tool_use",
+        "usage": {"input_tokens": 200, "cache_read_input_tokens": 800, "output_tokens": 50}},
+    OpenAIChat(): {
+        "choices": [{"finish_reason": "tool_calls", "message": {"content": None, "tool_calls": [
+            {"id": "t1", "type": "function",
+             "function": {"name": "weather", "arguments": "{\"city\": \"서울\"}"}}]}}],
+        "usage": {"prompt_tokens": 1000, "completion_tokens": 50,
+                  "prompt_tokens_details": {"cached_tokens": 800}}},
+    Gemini(): {
+        "candidates": [{"finishReason": "STOP", "content": {"parts": [
+            {"functionCall": {"id": "t1", "name": "weather", "args": {"city": "서울"}}}]}}],
+        "usageMetadata": {"promptTokenCount": 1000, "cachedContentTokenCount": 800,
+                          "candidatesTokenCount": 20, "thoughtsTokenCount": 30}},
+}
 
-    # 라우터에 맡김 (현재는 첫 번째 가능한 어댑터 사용)
-    response_routed = harness.route_and_generate(
-        prompt="What is the capital of France?",
-        model="gpt-5.6-terra" # 또는 claude-haiku-5-5 등
-    )
-    print("\n--- Routed Response ---")
-    print(response_routed.get("text", response_routed.get("error")))
+replies = [adapter.reply(sample) for adapter, sample in SAMPLES.items()]
+for adapter, r in zip(SAMPLES, replies):
+    print(f"{type(adapter).__name__:<11}{r.stop} ({r.raw_stop}) {r.tool_calls[0]['args']} "
+          f"입력 {r.input_tokens} (캐시 {r.cached_tokens}) 출력 {r.output_tokens}")
+
+same = {(r.stop, str(r.tool_calls), r.input_tokens, r.cached_tokens, r.output_tokens) for r in replies}
+print("공통 형식이 같은가:", len(same) == 1)
 ```
+
+```text
+Anthropic  tool (tool_use) {'city': '서울'} 입력 1000 (캐시 800) 출력 50
+OpenAIChat tool (tool_calls) {'city': '서울'} 입력 1000 (캐시 800) 출력 50
+Gemini     tool (STOP) {'city': '서울'} 입력 1000 (캐시 800) 출력 50
+공통 형식이 같은가: True
+```
+
+`SAMPLES` 는 응답 형식을 따라 손으로 만든 값이다. 실제로 쓸 때는 공급자마다 진짜 응답을 저장해 같은 검사를 돌린다. 텍스트만 있는 응답, 도구 호출, 길이 초과, 거부까지 최소 네 가지를 둔다.
+
+예제에 없는 것도 있다. 도구 실행 결과를 돌려주는 대화, 스트리밍, 이미지 입력이다. 특히 여러 차례 이어지는 도구 대화는 공급자마다 이전 응답의 추론 블록이나 서명을 그대로 돌려보내야 할 수 있어, 공통 형식으로 바꾼 기록만 남기면 이어 갈 수 없다. 원본 응답도 함께 저장한다.
+
+## 재시도와 폴백을 두는 순서
+
+1. **같은 모델 재시도**: 429, 5xx, 시간 초과만 다시 부른다. SDK 에도 재시도가 들어 있으니 바깥에서 또 감싸면 횟수가 곱해진다. 한쪽만 켠다.
+2. **다른 공급자로 폴백**: 재시도까지 실패했을 때만 넘긴다. 400 처럼 요청이 잘못된 오류는 넘겨도 원인이 남는다.
+3. **대화 중간에는 바꾸지 않는다**: 도구 호출이 진행 중인 대화는 처음부터 다시 하거나 실패로 끝낸다.
+
+예비 공급자는 평소에도 조금씩 부른다. 장애가 났을 때 처음 부르면 만료된 키와 부족한 한도를 그때 알게 된다.
+
+자세한 구현은 [재시도 정책](/wiki/harness-engineering/llm-api-reliability-policy-retry-logic-implementation) 과 [부하 분산·페일오버](/wiki/harness-engineering/multi-llm-inference-load-balancing-failover-design) 에 있다.
+
+## 외부 도구까지 같은 계층에 묶을 때
+
+도구의 정의와 실행은 모델 어댑터와 나눈다. 모델 어댑터는 "어떤 도구를 어떤 인자로 부르려 하는가" 까지만 알려 주고, 실행과 권한 검사는 도구 쪽이 맡는다. 그래야 모델을 바꿔도 도구의 권한 규칙이 그대로 남는다. 도구 정의와 오류 전달은 [외부 도구 연동](/wiki/agents/ai-agent-external-tool-integration-patterns) 에 정리돼 있다.
+
+## 모델을 바꾸는 절차
+
+공급자 종속은 API 형식보다 프롬프트, 응답 파싱, 도구 설명이 한 모델에 맞춰진 데서 더 크게 생긴다. 가격 인상, 약관 변경, 모델 종료 때문에 바꿔야 할 때는 다음 순서로 한다.
+
+1. 실제 요청에서 평가 세트를 뽑고 지금 모델의 점수, 비용, 지연을 기록한다.
+2. 프롬프트를 그대로 두고 새 모델을 돌린다. 떨어진 항목만 프롬프트를 고친다.
+3. 프롬프트는 모델별로 버전을 나눈다. 하나로 둘 다 맞추려 하면 양쪽이 조금씩 나빠진다.
+4. 일부 요청만 새 모델로 보내고 비교한 뒤 늘린다. 되돌리는 방법은 설정값 하나여야 한다.
+5. 모델 ID 는 설정 파일 한 곳에 둔다. 종료 예정일도 함께 적는다.
+
+당장 바꿀 계획이 없어도 1번은 해 둘 가치가 있다. 모델이 예고 없이 종료되거나 품질이 달라졌을 때 판단 근거가 된다.
 
 ## 트레이드오프
 
-LLM 하네스 아키텍처는 많은 이점을 제공하지만, 고려해야 할 트레이드오프도 존재합니다.
-
-*   **초기 복잡성 증가 vs. 장기적 유연성 및 안정성**: LLM 하네스를 구축하는 것은 단일 LLM API를 직접 사용하는 것보다 초기 설계 및 구현에 더 많은 시간과 노력이 필요합니다. 언제 좋은가: 다수의 LLM을 사용하거나 향후 확장 가능성이 높은 프로젝트에서, 벤더 종속성을 피하고 싶을 때 좋습니다. 언제 나쁜가: PoC(Proof of Concept) 단계이거나, 단일 LLM으로 충분하며 요구사항이 명확하고 변경 가능성이 낮은 소규모 프로젝트에는 과도한 오버헤드가 될 수 있습니다.
-*   **성능 오버헤드 vs. 최적화 및 복원력**: 하네스 계층이 추가되면 API 호출 경로가 길어져 미미한 지연 시간(latency) 증가가 발생할 수 있습니다. 언제 좋은가: 동적 라우팅, 캐싱, 폴백 메커니즘을 통해 전반적인 시스템의 복원력과 비용 효율성을 높일 수 있을 때 좋습니다. 언제 나쁜가: 극도로 낮은 지연 시간이 핵심 요구사항이며, 단일 LLM의 직접 호출이 성능에 결정적인 영향을 미치는 경우 추가 계층이 부담될 수 있습니다.
-*   **유지보수 및 업데이트 부담 vs. 통합된 관리 경험**: 여러 LLM API가 변경될 때마다 해당 어댑터를 업데이트해야 하는 유지보수 부담이 발생합니다. 언제 좋은가: 다양한 LLM의 통합과 관리가 중앙 집중화되어 장기적으로 개발 및 운영의 효율성을 높일 수 있을 때 좋습니다. 언제 나쁜가: 팀의 리소스가 제한적이고, LLM API 변경 빈도가 매우 낮을 것으로 예상되는 경우 각 어댑터의 개별적인 유지보수가 부담이 될 수 있습니다.
-*   **맞춤형 기능 구현 vs. 표준화 제약**: 하네스 내에서 특정 LLM의 고유한 기능을 완벽히 추상화하기 어려울 수 있으며, 최신 기능 반영이 늦어질 수 있습니다. 언제 좋은가: 대부분의 LLM이 공통적으로 제공하는 핵심 기능(예: 텍스트 생성, 임베딩)을 주로 사용하며, 인터페이스의 일관성이 중요한 경우 좋습니다. 언제 나쁜가: 특정 LLM의 독점적인 고급 기능(예: 복잡한 function calling, 멀티모달 입력)을 적극적으로 활용해야 하며, 이를 하네스 계층으로 완전히 캡슐화하기 어려운 경우 제약이 될 수 있습니다.
-
-*   **중앙 집중식 제어 vs. 분산된 자율성**: 하네스는 LLM 과 도구의 선택, 실행 순서, 컨텍스트 흐름을 중앙에서 제어하는 경향이 있습니다. 언제 좋은가: 시스템의 일관성과 관리 용이성이 중요할 때. 언제 나쁜가: 개별 에이전트가 스스로 결정하고 적응해야 하는 고도로 자율적인 에이전트 시스템에서는 중앙 제어가 병목이 됩니다.
+| 얻는 것 | 치르는 것 |
+|---|---|
+| 공급자를 바꿔도 호출하는 코드가 그대로다 | 새 기능이 나올 때마다 어댑터를 고쳐야 쓸 수 있다 |
+| 비용과 오류를 같은 기준으로 비교한다 | 공급자마다 다른 뜻을 맞추는 코드를 계속 확인해야 한다 |
+| 한 공급자가 멈춰도 서비스가 이어진다 | 예비 모델의 품질과 한도를 평소에 관리해야 한다 |
 
 ## 실전 체크리스트
 
-LLM 하네스 아키텍처를 프로젝트에 성공적으로 적용하기 위한 실전 체크리스트입니다.
+- [ ] 공급자를 둘 이상 쓸 이유가 실제로 있는가
+- [ ] 저장해 둔 실제 응답으로 어댑터를 테스트하는가 (텍스트, 도구 호출, 길이 초과, 거부)
+- [ ] 입력·출력 토큰이 캐시와 추론까지 같은 기준으로 집계되는가
+- [ ] 지원하지 않는 매개변수를 받으면 오류를 내는가
+- [ ] 폴백이 일어난 응답에 실제로 답한 모델이 적히는가
+- [ ] 예비 공급자를 평소에도 부르고 있는가
+- [ ] 모델 교체를 판단할 평가 세트가 있는가
 
-*   - [ ] **LLM API 호환성 매트릭스 정의**: 현재 사용 중이거나 잠재적으로 사용할 LLM API들의 핵심 기능(텍스트 생성, function calling, 멀티모달 등) 및 파라미터 호환성을 분석하여 표준화된 인터페이스 스펙을 정의했는가?
-*   - [ ] **라우팅 정책 최적화 및 검증**: 비용, 지연 시간, 성능, 가용성을 기준으로 동적 라우팅 정책(예: Cheapest First, Lowest Latency, Capability-based)을 구현하고, 실제 워크로드에서 해당 정책의 효과를 벤치마킹하여 최적화했는가?
-*   - [ ] **폴백 및 재시도 전략 구현 및 테스트**: 주 LLM API 장애 시 자동으로 다른 LLM으로 전환되는 폴백 메커니즘과 재시도 로직을 구현하고, 다양한 장애 시나리오에 대해 End-to-End 테스트를 완료했는가?
-*   - [ ] **중앙 집중식 Observability 구축**: 모든 LLM 호출에 대한 로그(요청/응답, 소요 시간, 토큰 사용량, 오류 코드), 메트릭(API별 성공률, 지연 시간, 비용), 트레이싱(요청 흐름 추적)을 중앙 집중식으로 수집하고 대시보드를 구축했는가?
-*   - [ ] **보안 및 인증 관리 강화**: 각 LLM 벤더의 API 키를 환경 변수, Secrets Manager 등으로 안전하게 관리하고, 하네스 자체에 대한 접근 제어 및 인증/인가 메커니즘을 견고하게 설계했는가?
-*   - [ ] **캐싱 전략 적용 및 효과 측정**: 반복적인 프롬프트나 예측 가능한 응답에 대한 캐싱 메커니즘(예: Redis)을 구현하고, 캐시 적중률(hit ratio) 및 비용 절감 효과를 지속적으로 모니터링하여 최적화하고 있는가?
-*   - [ ] **성능 및 부하 테스트 수행**: 하네스 계층이 추가됨으로 인한 성능 저하를 최소화하기 위해 충분한 부하 테스트를 수행하고, SLA(Service Level Agreement)를 충족하는지 검증했는가?
-*   - [ ] **외부 도구 추상화 계층 분리**: 각 외부 도구의 어댑터 인터페이스가 분리되어 있어, 새 도구를 추가할 때 기존 코드를 고치지 않고 확장할 수 있는지 확인합니다.
+## 출처
+
+- [Anthropic 프롬프트 캐싱 — 사용량 필드와 전체 입력 계산식](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+- 공식 Python SDK 타입 정의: `anthropic.types.Message`, `openai.types.chat.ChatCompletion`, `google.genai.types.GenerateContentResponse`
+- 계층 위치, 폴백 순서, 교체 절차는 출처가 있는 수치가 아니라 설계 판단이다.

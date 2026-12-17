@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1353,
+  "totalInvocations": 1355,
   "skipped": 33,
-  "searched": 1320,
-  "hit": 708,
+  "searched": 1322,
+  "hit": 710,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T02:30:13.317Z",
+  "lastUpdated": "2026-12-17T02:38:38.078Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -477,7 +477,13 @@
     "agents/multi-tool-ai-agent-design-patterns-orchestration": 1,
     "agents/autonomous-agent-complex-decision-logic-patterns": 1,
     "agents/autonomous-agent-uncertainty-decision-patterns": 1,
-    "agents/multi-stage-agent-task-planning-execution-patterns": 1
+    "agents/multi-stage-agent-task-planning-execution-patterns": 1,
+    "agents/autonomous-agent-reasoning-debugging-optimization": 1,
+    "agents/multi-agent-redundancy-detection-cost-optimization": 1,
+    "solutions/mdx/2026-12-17-mermaid-regex-validator-missed-broken-diagrams": 1,
+    "harness-engineering/llm-api-reliability-policy-retry-logic-implementation": 1,
+    "solutions/mdx/2026-12-17-code-examples-never-parsed": 1,
+    "prompt-engineering/llm-output-quality-agent-guidelines": 1
   },
   "noMatchQueries": [
     {
@@ -599,6 +605,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 132,
-  "totalQueries": 1397
+  "keywordSearched": 134,
+  "totalQueries": 1399
 }
