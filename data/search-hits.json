@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1351,
+  "totalInvocations": 1353,
   "skipped": 33,
-  "searched": 1318,
-  "hit": 706,
+  "searched": 1320,
+  "hit": 708,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T02:19:45.358Z",
+  "lastUpdated": "2026-12-17T02:30:13.317Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -166,7 +166,7 @@
     "infrastructure/develop-cycle-feature-branch-vercel-dispatch-noise": 8,
     "context-engineering/hub-pull-evidence-tracking-from-hub-convention": 9,
     "harness-engineering/claude-max-subscription-github-actions-self-hosted-runner-pattern": 1,
-    "agents/autonomous-ai-agent-decision-logic-implementation-patterns": 3,
+    "agents/autonomous-ai-agent-decision-logic-implementation-patterns": 4,
     "agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti": 2,
     "solutions/ci-github-actions/2026-05-13-knip-cleanup-lockfile-drift": 11,
     "evaluation/llm-output-hallucination-detection-pipeline-enhancement": 2,
@@ -474,7 +474,10 @@
     "android-ai/ml-kit": 1,
     "android-ai/genkit-android-backend-genai-framework": 1,
     "agents/advanced-ai-agent-tool-use-patterns": 1,
-    "agents/multi-tool-ai-agent-design-patterns-orchestration": 1
+    "agents/multi-tool-ai-agent-design-patterns-orchestration": 1,
+    "agents/autonomous-agent-complex-decision-logic-patterns": 1,
+    "agents/autonomous-agent-uncertainty-decision-patterns": 1,
+    "agents/multi-stage-agent-task-planning-execution-patterns": 1
   },
   "noMatchQueries": [
     {
@@ -596,6 +599,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 130,
-  "totalQueries": 1395
+  "keywordSearched": 132,
+  "totalQueries": 1397
 }
