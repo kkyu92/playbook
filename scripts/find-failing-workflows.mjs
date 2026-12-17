@@ -17,6 +17,7 @@ checkArgs({ flags: ["--dry-run"], usage: "node scripts/find-failing-workflows.mj
 
 // 이 검사가 하루 1회라 24시간이면 다음 검사까지 스스로 복구할 시간을 준다.
 const GRACE_HOURS = 24;
+const RUN_LIMIT = 20; // gh 기본값. 더 자주 도는 작업은 findUnrecovered 가 따로 판단한다
 const dryRun = process.argv.includes("--dry-run");
 
 const gh = (...args) => execFileSync("gh", args, { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
@@ -28,13 +29,13 @@ const workflows = ghJson("workflow", "list", "--limit", "100", "--json", "name,p
   .map((w) => {
     const file = path.basename(w.path);
     const runs = ghJson(
-      "run", "list", "--workflow", file, "--branch", "main", "--limit", "20",
+      "run", "list", "--workflow", file, "--branch", "main", "--limit", String(RUN_LIMIT),
       "--json", "conclusion,createdAt,databaseId,url",
     );
     return { file, name: w.name, runs };
   });
 
-const failing = findUnrecovered(workflows, Date.now(), GRACE_HOURS);
+const failing = findUnrecovered(workflows, Date.now(), GRACE_HOURS, RUN_LIMIT);
 console.log(`워크플로 ${workflows.length}개 확인 — 실패 후 미복구 ${failing.length}개`);
 
 if (failing.length > 0) {
@@ -50,7 +51,7 @@ if (failing.length > 0) {
     const body = [
       f.latest.url,
       "",
-      `${f.name} 이 ${f.since} 부터 성공한 적이 없습니다 (최근 실행 중 실패 ${f.count}회).`,
+      `${f.name} 이 늦어도 ${f.since} 부터 성공한 적이 없습니다 (최근 실행 중 실패 ${f.count}회).`,
       "",
       `로그: \`gh run view ${f.latest.databaseId} --log-failed\``,
       `고친 뒤 확인: \`gh workflow run ${f.file}\` — 다음 예약 실행이 먼 작업은 직접 돌려 보고 닫기`,

@@ -94,11 +94,14 @@ def lost_placeholder(tree):
     for n in ast.walk(tree):
         if not isinstance(n, ast.JoinedStr):
             continue
+        # 같은 문자열이 값을 중괄호로도 쓰면 (name) 은 라벨 — f"정확도 (accuracy): {accuracy}"
+        shown = {x.id for p in n.values if isinstance(p, ast.FormattedValue) for x in ast.walk(p.value) if isinstance(x, ast.Name)}
         for part in n.values:
             if not (isinstance(part, ast.Constant) and isinstance(part.value, str)):
                 continue
             for m in PAREN_EXPR.finditer(part.value):
-                if m.group(1) in names:
+                label = m.group(0) == f"({m.group(1)})" and m.group(1) in shown
+                if m.group(1) in names and not label:
                     return [n.lineno, f"f-string 안의 {m.group(0)} 는 값이 아니라 글자로 나옴 — 중괄호로"]
     return None
 

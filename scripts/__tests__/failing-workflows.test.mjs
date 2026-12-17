@@ -16,6 +16,14 @@ describe("findUnrecovered", () => {
     expect(findUnrecovered(wf(runs), NOW, 24)).toHaveLength(1);
   });
 
+  it("조회한 실행이 전부 실패면 첫 실패 시각을 알 수 없으니 바로 잡는다", () => {
+    // 매시간 실패하는 작업은 최근 3회만 보면 늘 2시간 전에 시작한 것처럼 보인다
+    const runs = [20, 19, 18].map((h) => run("failure", `2026-11-03T${h}:00:00Z`));
+    expect(findUnrecovered(wf(runs), NOW, 24, 3)).toMatchObject([{ count: 3 }]);
+    expect(findUnrecovered(wf(runs), NOW, 24, 4)).toEqual([]);
+    expect(findUnrecovered(wf([...runs.slice(0, 2), run("success", "2026-11-03T18:00:00Z")]), NOW, 24, 3)).toEqual([]);
+  });
+
   it("방금 실패했거나 이미 복구된 작업은 뺀다", () => {
     expect(findUnrecovered(wf([run("failure", "2026-11-03T20:00:00Z")]), NOW, 24)).toEqual([]);
     expect(findUnrecovered(wf([run("success", "2026-11-02T00:00:00Z"), run("failure", "2026-11-01T00:00:00Z")]), NOW, 24)).toEqual([]);

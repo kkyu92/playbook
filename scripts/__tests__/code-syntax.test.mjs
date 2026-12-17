@@ -35,6 +35,9 @@ describe("findCodeSyntaxErrors", () => {
     expect(await check("python", 'def f(api_key):\n    return f"Bearer (api_key)"')).toMatchObject([{ line: 5 }]);
     expect(await check("python", 'try:\n    g()\nexcept E as e:\n    print(f"코드 (e.returncode)")')).toHaveLength(1);
     expect(await check("python", 'for i in x:\n    print(f"{i}: (i + 1)")')).toHaveLength(1);
+    // 같은 문자열에서 값을 중괄호로 따로 쓰면 괄호는 라벨이다
+    expect(await check("python", 'accuracy = 0.9\nprint(f"정확도 (accuracy): {accuracy:.2f}")')).toEqual([]);
+    expect(await check("python", 'a = b = 1\nprint(f"(a) / {b}")')).toHaveLength(1);
     // 값이 아닌 괄호: 정의되지 않은 낱말, 함수 표기, 중괄호로 쓴 값, f 가 없는 문자열
     expect(await check("python", 'def f(path):\n    return f"{path} (optional), read(path), ({path})" + "(path)"')).toEqual([]);
   });

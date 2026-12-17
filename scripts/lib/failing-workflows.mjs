@@ -15,13 +15,17 @@ export function failureStreak(runs) {
 /**
  * 첫 실패 뒤 graceHours 가 지나도록 성공이 없는 워크플로.
  * 횟수가 아니라 시간으로 잰다 — 월 1회 작업은 "3회 연속" 이면 석 달 뒤에야 걸린다.
+ *
+ * runLimit = 워크플로마다 조회한 실행 수. 그만큼 꽉 찼는데 성공이 없으면 첫 실패는 조회 범위 밖이라
+ * 시간을 기다리지 않는다 — 하루에 runLimit 회 넘게 도는 작업은 계속 실패해도 늘 24시간 안쪽으로 보인다 (cycle 1763).
  */
-export function findUnrecovered(workflows, now, graceHours) {
+export function findUnrecovered(workflows, now, graceHours, runLimit = Infinity) {
   return workflows.flatMap(({ file, name, runs }) => {
     const streak = failureStreak(runs);
     if (streak.length === 0) return [];
     const since = streak.at(-1).createdAt;
-    if (now - Date.parse(since) < graceHours * 3_600_000) return [];
+    const startUnknown = runs.length >= runLimit && !runs.some((r) => r.conclusion === "success");
+    if (!startUnknown && now - Date.parse(since) < graceHours * 3_600_000) return [];
     return [{ file, name, count: streak.length, since, latest: streak[0] }];
   });
 }
