@@ -1,6 +1,6 @@
 # [llm-generation] Compiled Truth
 
-## 종합 (9건, 최종 갱신 2026-12-14)
+## 종합 (9건, 최종 갱신 2026-12-18)
 
 - **재발 횟수**: 카테고리 내 7건 (2026-04 4건 + 2026-12 생성기 품질 3건). 승격 임계 재충족 → **공통 lib (`llm-gen-validate.mjs`) 추출 완료** (Issue #41).
 - **현재 최선 해결책**:
@@ -27,6 +27,7 @@
 - **fail-loud > silent broken** — validation 실패 시 workflow 자체 실패시켜 Issue 가 broken 상태로 닫히지 않게 해야 사용자 재시도 가능.
 - **detect-only → auto-fix 승격 임계: 3회 재발** — 같은 실수가 3회 LLM 재생성을 통과하면 prompt 로 막을 수 없음 입증. lib level auto-fix 로 내려야 함 (건 #2).
 - **후행 fix 의 누적 비용** — auto-fix 추가 후에도 LLM 이 변형된 invalid 패턴 (#4) 을 또 만들어냄. `mermaid-fix.mjs` 가 #2 → #2b 로 두꺼워지는 중. **6회+ 재발 시** 후행 fix 의 누적 비용 vs prompt 재설계 (mermaid 출력 안 시키기 / 제한적 chart 만 허용) 의 비용 비교 필요.
+- **코드가 든 긴 글은 JSON 문자열로 받지 않는다** — 이스케이프 안 된 `"` 하나가 본문을 닫고 STOP 으로 끝난다. 메타만 JSON, 본문은 구분선 사이 원문 (`entry-response.mjs`, 건 #9).
 - **환각 차단은 토큰 종류가 아니라 원인 단위로** — CVE 만 막자 3사이클 뒤 버전명·수치로 재발 (건 #7). 차단 추가 시 같은 원인의 형제 형태를 함께 검토하고, 검사 범위는 오탐 실측으로 정한다.
 - **외부 API quota 는 시간축 정책** — 같은 에러 메시지가 시기마다 다른 의미. "자격 없음" 같은 최종 결론 전에 **cross-test (read-only API + 다른 모델)** 로 범위 좁히기 (건 #3).
 - **신규 vs 기존 계정 이중 정책 존재** — 기존 키만 테스트 → "작동" 결론이 신규 키 보장 안 함. Multi-account rotation 설계 시 **각 키에 대해 개별 smoke test** 필요 (건 #3).
@@ -48,7 +49,7 @@
 6. [2026-12-10 gap-pull-near-duplicate-topics](2026-12-10-gap-pull-near-duplicate-topics.md) — gap-pull 이 기존 entry 를 안 보고 같은 주제 반복 생성 (archived 22건). 프롬프트에 기존 제목 + slug Jaccard 0.8 생성 차단 + lint Near-Duplicate 가드. 통합된 보관 글도 비교 대상에 포함 (cycle 1765 — 통합할수록 차단이 약해지던 문제)
 7. [2026-12-10 collapsed-body-nested-heading](2026-12-10-collapsed-body-nested-heading.md) — LLM 본문 줄바꿈 소실 + 중첩 헤딩 (cycle 1632)
 8. [2026-12-10 unsourced-identifiers-claims](2026-12-10-unsourced-identifiers-claims.md) — 원문에 없는 CVE/GHSA (1647) → 버전명·퍼센트·달러 (1650) 2회 재발. `unsourced-identifiers.mjs` 로 원문 대조 후 재생성. 첫 수정이 증상 형태 1개만 막아 형제 형태가 재발한 사례
-9. [2026-12-14 truncated-body-unclosed-fence](2026-12-14-truncated-body-unclosed-fence.md) — 열린 코드 펜스로 끝난 잘린 본문 77건 (MDX 컴파일 통과). finishReason 검사 + 펜스 균형 validator + lint. 같은 계열 (구조 결함 표면 통과) 3번째
+9. [2026-12-14 truncated-body-unclosed-fence](2026-12-14-truncated-body-unclosed-fence.md) — 열린 코드 펜스로 끝난 잘린 본문 77건 (MDX 컴파일 통과). finishReason 검사 + 펜스 균형 validator + lint. 같은 계열 (구조 결함 표면 통과) 3번째. 잘리는 원인은 JSON 문자열 안의 코드 따옴표 — 본문을 JSON 밖에서 받도록 수정 (cycle 1766)
 
 ## 향후 확장 예정
 

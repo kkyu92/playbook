@@ -25,6 +25,7 @@ import { parseMermaid } from "./lib/mermaid-parse.mjs";
 import { findCodeSyntaxErrors, restoreFStringPlaceholders } from "./lib/code-syntax.mjs";
 import { CURRENT_MODEL_IDS, findRetiredModelUsage } from "./lib/retired-models.mjs";
 import { generateWithValidation } from "./lib/llm-gen-validate.mjs";
+import { ENTRY_FORMAT_INSTRUCTIONS, parseEntryResponse } from "./lib/entry-response.mjs";
 import { findNearDuplicateSlug, formatExistingTitlesForPrompt } from "./lib/entry-dedup.mjs";
 import { findNearestSemantic, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
 import { activeSlugs, duplicatePool, resolveMergeTarget } from "./lib/archived-links.mjs";
@@ -266,7 +267,7 @@ export function resolveCollisionSlug(topicSlug, cat, existingSlugs, fileExists) 
 }
 
 /**
- * Gemini 1 call 로 본문 + 메타 전부 생성. responseSchema JSON 강제.
+ * Gemini 1 call 로 본문 + 메타 전부 생성. 본문은 JSON 밖에서 받는다 (이유는 lib/entry-response.mjs).
  *
  * 입력: topicText, category, existingSlugs (pool for connections), extraContext (scout 시 RSS 정보)
  * 출력: { title, description, tags, slug, connections, body }
@@ -274,28 +275,6 @@ export function resolveCollisionSlug(topicSlug, cat, existingSlugs, fileExists) 
 async function generateEntryPayload({ topicText, category, existingSlugs, extraContext }) {
   const catLabel = CATEGORY_LABELS[category] || category;
   const slugList = existingSlugs.map((s) => `- ${s}`).join("\n");
-
-  const schema = {
-    type: "object",
-    properties: {
-      title: { type: "string", description: "기술 블로그 스타일 정제 제목. 구어체 제거, 핵심 키워드 + 부제" },
-      description: { type: "string", description: "한 줄 설명" },
-      tags: { type: "array", items: { type: "string" }, minItems: 3, maxItems: 6 },
-      slug: { type: "string", description: "kebab-case 영문 slug (최대 60자)" },
-      connections: {
-        type: "array",
-        items: { type: "string" },
-        minItems: 3,
-        maxItems: 7,
-        description: "아래 existing slug 리스트 중에서 관련성 높은 5~7개. 정확한 slug (category/slug) 형식",
-      },
-      body: {
-        type: "string",
-        description: "마크다운 본문 2000-3000자, ## / ### 헤딩, 코드 블록, Mermaid 1개 이상, ## 트레이드오프 + ## 실전 체크리스트 섹션 포함",
-      },
-    },
-    required: ["title", "description", "tags", "slug", "connections", "body"],
-  };
 
   const basePrompt = `당신은 기술 블로그 작가입니다. 아래 주제로 위키 엔트리를 작성하세요.
 
@@ -341,19 +320,18 @@ ${slugList || "(없음)"}
 3. description: 한 줄 요약
 4. tags: 영문 키워드 3-6개 (카테고리 자동 추가되므로 생략), 한국어 금지
 5. slug: kebab-case 영문 60자 이내. **카테고리명 (${category}) 은 slug 에 절대 포함 금지** — 파일 경로는 자동으로 \`${category}/slug\` 로 구성됨. 예: category=harness-engineering 인데 주제가 "Claude Harness 책임감 있는 코딩" 이면 slug 는 "responsible-coding-with-claude" (o), "harness-engineering-responsible-coding" (x)
-6. connections: 위 existing slugs 리스트에서 관련성 높은 것 **5~7개 선택**. 정확한 형식 (category/topic-slug). 리스트에 없는 slug 는 절대 생성하지 말 것. 최소 3개 필수.`;
+6. connections: 위 existing slugs 리스트에서 관련성 높은 것 **5~7개 선택**. 정확한 형식 (category/topic-slug). 리스트에 없는 slug 는 절대 생성하지 말 것. 최소 3개 필수.
+
+${ENTRY_FORMAT_INSTRUCTIONS}`;
 
   return await generateWithValidation({
     basePrompt,
     generate: (prompt) =>
       generateStructured({
         prompt,
-        responseSchema: schema,
+        parse: parseEntryResponse,
         validate: (p) => {
-          if (!p || typeof p !== "object") return "not object";
-          if (!p.body || typeof p.body !== "string") return "body missing";
-          if (!Array.isArray(p.connections)) return "connections not array";
-          if (!Array.isArray(p.tags)) return "tags not array";
+          if (!p.body) return "body missing";
           // 원문에 없는 CVE/GHSA → 재생성 (cycle 1647 — cycle 1646 의 지어낸 CVE entry 재발 차단)
           const sourceText = `${topicText}\n${extraContext || ""}`;
           const unsourced = findUnsourcedIdentifiers(p, sourceText);
