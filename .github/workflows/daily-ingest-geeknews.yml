@@ -176,20 +176,21 @@ jobs:
             --label "inbound" \
             --assignee kkyu92
 
-      # 부분 실패: 한쪽 step 실패 but PR 은 생성됨 → silent failure 방지
+      # 부분 실패: 한쪽 step 만 실패, 또는 둘 다 실패했지만 변경은 있음 → silent failure 방지
+      # 변경 0건도 포함 — 한쪽 실패 + 다른 쪽이 정상 0건(중복 skip)이면 위 "완전 실패" 에도 안 걸린다
       - name: Partial failure Issue (E6)
-        if: always() && steps.changes.outputs.has_changes == 'true' && (steps.scout.outcome == 'failure' || steps.gappull.outcome == 'failure')
+        if: always() && (steps.scout.outcome == 'failure' || steps.gappull.outcome == 'failure') && !(steps.changes.outputs.has_changes == 'false' && steps.scout.outcome == 'failure' && steps.gappull.outcome == 'failure')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           DATE=$(TZ=Asia/Seoul date +%Y-%m-%d)
           SCOUT_OUT="${{ steps.scout.outcome }}"
           GAP_OUT="${{ steps.gappull.outcome }}"
-          PR_URL="${{ steps.pr.outputs.pr_url }}"
+          PR_URL="${{ steps.pr.outputs.pr_url || '없음 (변경 0건)' }}"
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
           BODY=$(cat <<ISSUEBODY
-          일부 step 실패 (PR 은 부분 성공 entries 로 생성됨).
+          일부 step 실패 (성공한 step 의 결과가 있으면 PR 로 생성됨).
 
           - Scout outcome: \`${SCOUT_OUT}\`
           - Gap-pull outcome: \`${GAP_OUT}\`
