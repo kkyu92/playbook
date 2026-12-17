@@ -19,24 +19,24 @@ description: >-
   develop-cycle-hub 자율 사이클의 4차원 metric 자동 박제 페이지. cycle retro 끝 + cron daily 자동
   갱신.
 auto_updated: true
-last_updated: '2026-12-17T19:46:45.167Z'
-last_cycle: 1773
+last_updated: '2026-12-17T19:49:04.459Z'
+last_cycle: 1774
 source: manual
 ---
 # Closed-Loop Health Dashboard
 
 > **자동 갱신** — develop-cycle-hub 매 사이클 retro 끝 + cron daily.
-> 직전 cycle: **1773**. 마지막 update: 2026-12-17T19:46:45.164Z.
+> 직전 cycle: **1774**. 마지막 update: 2026-12-17T19:49:04.457Z.
 
 ## 4차원 Metric
 
 | 차원 | Metric | 현재 |
 |---|---|---|
 | **Input** | dispatch 누적 (lesson / meta-pattern / chain-evolution) | 17 / 29 / 1 |
-| **Process** | chain pool 분포 (직전 20) | curate=9 / fix-incident=5 / review-code=4 / polish-ui=1 / closed-loop-design=1 |
+| **Process** | chain pool 분포 (직전 20) | curate=9 / fix-incident=5 / review-code=3 / polish-ui=1 / closed-loop-design=1 / skill-evolution=1 |
 | **Process** | retro-only 비율 | 0/20 (0%) |
-| **Output** | ship — PR 또는 main 직접 커밋 (직전 10) | 10 |
-| **Feedback** | 0회 chain (직전 20) | explore-idea, worker-incident-triage, dimension-cycle, expand-scope, design-system, skill-evolution |
+| **Output** | ship — PR 또는 main 직접 커밋 (직전 10) | 9 |
+| **Feedback** | 0회 chain (직전 20) | explore-idea, worker-incident-triage, dimension-cycle, expand-scope, design-system |
 
 ## skill-evolution Trigger 평가
 
@@ -44,19 +44,19 @@ source: manual
 |---|---|---|---|---|
 | 1 | `chain-evolution` commit 누적 | 1 | 5 | ❌ |
 | 2 | 같은 chain 5회 연속 fail | 없음 | 5 | ❌ |
-| 3 | `cycle_n % 50 == 0` (milestone) | 1773 | 50 | ❌ |
+| 3 | `cycle_n % 50 == 0` (milestone) | 1774 | 50 | ❌ |
 | 4 | `meta-pattern` body "SKILL 갱신 필요" | 감지됨 | 1 | ✅ |
-| 5 | 0회 chain (직전 20) + skip 조건 미충족 | 6 | 자율 | ✅ |
+| 5 | 0회 chain (직전 20) + skip 조건 미충족 | 5 | 자율 | ✅ |
 
 ## 최근 Cycles (직전 5)
 
 | Cycle | Chain | Outcome | PR |
 |---|---|---|---|
+| 1774 | skill-evolution | success | — |
 | 1773 | closed-loop-design | success | — |
 | 1772 | curate | success | — |
 | 1771 | fix-incident | success | — |
 | 1770 | review-code | success | — |
-| 1769 | curate | success | — |
 
 ## Methodology
 
