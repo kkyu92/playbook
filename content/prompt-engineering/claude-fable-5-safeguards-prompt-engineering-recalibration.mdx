@@ -11,7 +11,7 @@ tags:
   - LLMHarness
   - prompt-engineering
 confidence: 1
-connections: [prompt-engineering/llm-prompt-optimization-role-definition-constraint-design, prompt-engineering/llm-prompt-injection-defense-rules-implementation, harness-engineering/claude-code-harness-containment-risk-mitigation, harness-engineering/llm-api-reliability-policy-retry-logic-implementation, evaluation/llm-output-safety-reliability-validation-enhancement, agents/ai-agent-safety-constraint-control-design-patterns, context-engineering/agentic-coding-claude-harness-playbook-strategy, context-engineering/claude-5-context-engineering-prompt-optimization, prompt-engineering/claude-fable-5-1-prompt-reevaluation-optimization]
+connections: [prompt-engineering/llm-prompt-optimization-role-definition-constraint-design, prompt-engineering/llm-prompt-injection-defense-rules-implementation, agents/ai-agent-harness-security-sandboxing-external-control, harness-engineering/llm-api-reliability-policy-retry-logic-implementation, evaluation/llm-output-safety-reliability-validation-enhancement, agents/ai-agent-safety-constraint-control-design-patterns, context-engineering/agentic-coding-claude-harness-playbook-strategy, context-engineering/claude-5-context-engineering-prompt-optimization, prompt-engineering/claude-fable-5-1-prompt-reevaluation-optimization]
 status: draft
 description: Anthropic의 Claude Fable 5 업데이트로 강화된 사이버 보안 보호장치에 대응하여 기존 프롬프트의 잠재적 플래그 발생을 최소화하고 재시도 로직을 통합하는 전략.
 type: entry
@@ -153,7 +153,7 @@ except Exception as e:
 
 Fable 5 보호장치에 대응하기 위한 프롬프트 엔지니어링 전략 재조정에는 다음과 같은 트레이드오프가 존재한다.
 
-*   **프롬프트 복잡성 증가 vs. 안정성 향상**: 명시적인 제약 조건과 단계별 추론을 추가하면 프롬프트가 길고 복잡해지지만, 이는 모델의 오탐을 줄이고 응답의 안정성을 높이는 데 기여한다. 이는 보안이 중요한 `harness-engineering/claude-code-harness-containment-risk-mitigation` 같은 시나리오에서 유리하지만, 빠른 프로토타이핑이나 창의적 탐색에는 불리할 수 있다.
+*   **프롬프트 복잡성 증가 vs. 안정성 향상**: 명시적인 제약 조건과 단계별 추론을 추가하면 프롬프트가 길고 복잡해지지만, 이는 모델의 오탐을 줄이고 응답의 안정성을 높이는 데 기여한다. 이는 보안이 중요한 `agents/ai-agent-harness-security-sandboxing-external-control` 같은 시나리오에서 유리하지만, 빠른 프로토타이핑이나 창의적 탐색에는 불리할 수 있다.
 *   **개발 시간 및 비용 증가 vs. 운영 리스크 감소**: 재시도 로직, 대체 프롬프트, 그리고 응답 후처리 단계를 구현하는 데는 추가적인 개발 노력과 테스트 시간이 필요하다. 또한, 더 긴 프롬프트는 `prompt-engineering/claude-api-cost-optimization-context-hub`와 같이 토큰 사용량 증가로 이어져 비용이 상승할 수 있다. 그러나 이는 프로덕션 환경에서 예기치 않은 서비스 중단이나 유해한 콘텐츠 생성과 같은 운영 리스크를 현저히 줄인다.
 *   **모델의 자율성 제한 vs. 제어 가능성 증대**: 보호장치 우회를 위한 프롬프트 강화는 모델의 자유로운 추론이나 창의성을 일부 제한할 수 있다. 이는 `agents/ai-agent-self-correction-design-principles`와 같은 자율 에이전트 설계에서 모델의 독립적인 문제 해결 능력을 저해할 수 있다. 반면, `llm-prompt-optimization-role-definition-constraint-design`과 같이 예측 가능한 동작과 안전한 출력이 중요한 경우 강력한 제어 메커니즘을 제공한다.
 *   **엄격한 유효성 검사 vs. 유연성 감소**: 모든 입력과 출력에 대해 엄격한 유효성 검사를 적용하면 시스템의 견고성은 향상되지만, 새로운 유형의 작업이나 예상치 못한 입력에 대한 유연한 대응 능력이 저하될 수 있다. `evaluation/llm-output-safety-reliability-validation-enhancement` 관점에서 검증은 필수적이나, 과도한 검증은 혁신을 저해할 수 있다.

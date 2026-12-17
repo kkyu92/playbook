@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1356,
+  "totalInvocations": 1357,
   "skipped": 33,
-  "searched": 1323,
-  "hit": 711,
+  "searched": 1324,
+  "hit": 712,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T18:24:48.842Z",
+  "lastUpdated": "2026-12-17T18:41:53.013Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -465,7 +465,7 @@
     "harness-engineering/claude-code-harness-responsiveness-prompt-tool-optimization": 1,
     "agents/multi-agent-system-error-minimization-patterns": 1,
     "evaluation/llm-output-validation-pipeline-enhancement": 1,
-    "infrastructure/sandbox-integrity-worker-llm-execution-environments": 1,
+    "infrastructure/sandbox-integrity-worker-llm-execution-environments": 2,
     "prompt-engineering/multi-llm-routing-design-patterns-cost-performance": 1,
     "harness-engineering/llm-prompt-routing-fallback-strategies": 1,
     "harness-engineering/prompt-orchestration-patterns-large-scale-ai-systems": 1,
@@ -483,7 +483,12 @@
     "solutions/mdx/2026-12-17-mermaid-regex-validator-missed-broken-diagrams": 1,
     "harness-engineering/llm-api-reliability-policy-retry-logic-implementation": 1,
     "solutions/mdx/2026-12-17-code-examples-never-parsed": 1,
-    "prompt-engineering/llm-output-quality-agent-guidelines": 1
+    "prompt-engineering/llm-output-quality-agent-guidelines": 1,
+    "harness-engineering/ai-agent-sandbox-evasion-data-exfiltration-prevention": 1,
+    "agents/ai-agent-harness-security-sandboxing-external-control": 1,
+    "harness-engineering/opensandbox-ai-agent-runtime-security-isolation": 1,
+    "harness-engineering/ai-agent-sandbox-evasion-data-leakage-prevention": 1,
+    "harness-engineering/claude-opus-auto-mode-security-hardening": 1
   },
   "noMatchQueries": [
     {
@@ -605,6 +610,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 135,
-  "totalQueries": 1400
+  "keywordSearched": 136,
+  "totalQueries": 1401
 }

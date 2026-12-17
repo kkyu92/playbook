@@ -114,6 +114,14 @@
 **Action**: 3개 카테고리 머지(하나를 다른 것의 하위로 통합) 여부 — taxonomy 설계 결정이라 자동화 범위 밖. 보류 중에는 월간 보고가 차이 큰 순 상위 20건만 싣는다 (cycle 1755, 임계값 방식 폐기).
 **cycle 1584 조치**: 명백한 오분류 4건만 개별 이동 (`infrastructure/*` → `frontend-ai/*`: react-useoptimistic, css-container-queries, typescript-satisfies, zod-v4-runtime) + issue #4001 close.
 
+## [P2] 허브 무인 회전이 격리 없이 실행됨 (cycle 1767 진단, 2026-12-18)
+
+**상태**: 🟡 OPEN — 사용자 결정 영역 (실행 환경 변경, 잘못 좁히면 회전이 멈춤).
+**What**: `watch.sh`·`daily-fire.sh` 가 `claude --dangerously-skip-permissions` 를 샌드박스 없이 실행한다. 공식 문서는 이 옵션을 항상 컨테이너·VM·sandbox runtime 안에서 쓰라고 안내한다. 회전 세션은 외부 글에서 온 이슈 본문을 읽으므로, 그 안의 지시가 먹히면 이 장비의 모든 파일과 토큰에 닿는다.
+**실측 (2.1.352)**: `sandbox.enabled` 만 켜면 무인 모드에서 허용하지 않은 호스트 연결과 밖에서 재실행이 그대로 통과. `allowUnsandboxedCommands: false` + `network.strictAllowlist: true` 까지 켜야 막힘.
+**선택지**: (a) 회전 세션에만 `--settings` 로 엄격 설정 — 작지만 파일 도구·훅은 여전히 밖 / (b) `srt claude` 로 전체 프로세스 격리 — 범위가 넓지만 베타. 둘 다 gh·pnpm·Vercel·Gemini 호스트와 `~/.develop-cycle-hub`, 스킬 폴더 쓰기를 허용 목록에 넣고 하루 돌려 봐야 한다.
+**관련**: `content/agents/ai-agent-harness-security-sandboxing-external-control.mdx`
+
 ## [P2] 워커 보안 — PII 스크러빙/접근키/OAuth 토큰 관리 재점검 (scout-idea 4건 누적, cycle 1576)
 
 **상태**: 🟡 OPEN — 사용자 결정 영역 (워커 리포 `moneyballscore`/`blog-autopilot` 코드 변경, hub 권한 밖).
