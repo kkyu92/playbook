@@ -1,5 +1,5 @@
 ---
-title: AI 프로젝트 ROI 분석 및 보고 — 비즈니스 가치 극대화 전략
+title: AI 도입 효과를 돈으로 계산하기 — 시간 측정부터 ROI 보고서까지
 category: reports
 date: "2026-08-10"
 tags:
@@ -11,178 +11,232 @@ tags:
   - StrategicDecision
   - reports
 confidence: 1
-connections: [reports/ai-project-value-measurement-performance-reporting, reports/ai-project-kpi-dashboard-building-strategy, reports/automated-ai-performance-reports, evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth, project-ops/ai-project-planning-roadmap-initial-strategy, harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns, reports/llm-service-business-value-assessment-reporting-methodology]
+connections: [reports/automated-ai-performance-reports, evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth, project-ops/ai-project-planning-roadmap-initial-strategy, harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns]
 status: draft
-description: AI 이니셔티브의 실제 비즈니스 기여도를 측정하고 효과적인 ROI 보고서를 작성하여 투자 정당성을 확보하는 전략.
+description: AI 사용 전후 업무 시간을 재서 순이익·ROI·회수 기간을 구간으로 계산하는 스크립트와, 효과를 부풀리는 계산 방식 다섯 가지를 실측 결과와 함께 정리합니다.
 type: entry
 source: gap-pull
 ---
 
-AI 프로젝트에 대한 투자는 단순한 기술 도입을 넘어 실질적인 비즈니스 가치 창출로 이어져야 합니다. 이러한 기여도를 명확히 측정하고 보고하는 것은 지속적인 투자 정당성을 확보하고 전략적 의사결정을 지원하는 데 필수적입니다. 본 위키 엔트리는 AI 이니셔티브의 투자 수익률(ROI)을 측정하고 비즈니스 가치 보고서를 효과적으로 작성하는 방법에 대해 다룹니다.
+AI 도입 효과 보고서에서 가장 큰 숫자는 대개 가정에서 나옵니다. 같은 측정 기록이라도 줄어든 시간을 모두 이익으로 치면 ROI 가 97% 이고, 절반만 치면 -1% 입니다. (아래 예제로 계산한 값)
 
-## AI 프로젝트 ROI의 핵심 개념
+이 글은 업무 시간을 재서 이익과 비용을 계산하는 방법과, 그 계산을 틀리게 만드는 방식 다섯 가지를 다룹니다. 응답 품질과 호출 비용의 주간 변화는 [LLM 주간 보고서](/wiki/reports/automated-ai-performance-reports)에 있습니다.
 
-AI 프로젝트의 ROI는 투자된 자원 대비 얻어진 재정적, 비재정적 이익의 비율을 의미합니다. 이는 단순한 비용 절감뿐만 아니라 생산성 향상, 새로운 수익원 창출, 고객 경험 개선 등 광범위한 비즈니스 영향을 포함합니다.
+## 먼저 정할 것
 
-### ROI 측정의 중요성
+측정하기 전에 세 가지를 적어 둡니다. 결과를 본 뒤에 정하면 좋은 쪽으로 고르게 됩니다.
 
-1.  **투자 정당성 확보 (Justifying Investment)**: AI 프로젝트는 상당한 초기 투자와 운영 비용을 수반합니다. 명확한 ROI 분석은 이 투자가 기업 목표에 부합하며 재정적으로 타당하다는 것을 입증합니다.
-2.  **전략적 의사결정 지원 (Supporting Strategic Decisions)**: 어떤 AI 프로젝트를 우선순위로 둘지, 어떤 영역에 더 투자할지, 또는 어떤 프로젝트를 축소하거나 중단할지 결정하는 데 중요한 근거를 제공합니다.
-3.  **성과 관리 및 개선 (Performance Management & Improvement)**: AI 시스템의 실제 성과를 비즈니스 목표와 연결하여 지속적인 모니터링 및 최적화 기회를 식별합니다.
+- **결정**: 계속 쓸지, 넓힐지, 멈출지. 보고서가 답할 질문은 이것 하나입니다.
+- **기준**: 예를 들어 "12개월 안에 본전이 안 되면 멈춘다".
+- **돈이 되는 경로**: 줄어든 시간이 어떻게 이익이 되는지. 외주비가 줄거나, 예정된 채용을 안 하거나, 밀린 일을 처리해 매출이 늘어야 합니다. 경로를 적을 수 없으면 이익은 0원으로 두고 시간만 보고합니다.
 
-### 정량적 및 정성적 지표
+정확도나 응답 시간은 이 보고서의 성과가 아닙니다. 왜 시간이 줄었거나 안 줄었는지 설명할 때만 씁니다.
 
-AI 프로젝트의 가치는 정량적(Quantitative) 및 정성적(Qualitative) 지표를 모두 고려하여 측정해야 합니다.
+## 시간을 재는 방법
 
-*   **정량적 지표 (Quantitative Metrics)**:
-    *   **비용 절감 (Cost Savings)**: 운영 효율성 증대(자동화), 인력 비용 절감, 오류 감소.
-    *   **수익 증대 (Revenue Uplift)**: 신규 제품/서비스 출시, 개인화된 추천을 통한 판매 증대, 고객 유지율 향상.
-    *   **생산성 향상 (Productivity Gains)**: 작업 처리 시간 단축, 처리량 증가, 리소스 활용 최적화.
-    *   **위험 감소 (Risk Reduction)**: 사기 탐지율 향상, 규제 준수 강화, 보안 위협 감소.
-*   **정성적 지표 (Qualitative Metrics)**:
-    *   **고객 만족도 (Customer Satisfaction)**: 챗봇을 통한 빠른 응대, 맞춤형 서비스 제공.
-    *   **직원 만족도 (Employee Satisfaction)**: 반복 업무 자동화로 인한 직원 역량 강화 및 고부가가치 업무 집중.
-    *   **브랜드 이미지 (Brand Image)**: 혁신 기업으로서의 이미지 제고.
-    *   **시장 경쟁력 (Market Competitiveness)**: 데이터 기반 의사결정으로 경쟁 우위 확보.
+1. 업무를 종류별로 나눕니다. 환불과 계약 문의처럼 걸리는 시간이 다르면 따로 셉니다.
+2. 건마다 AI 를 쓸지 **무작위로** 정합니다. 담당자가 고르면 안 됩니다. (아래 1번)
+3. 시작부터 끝까지 잽니다. AI 답을 검토하고 고치는 시간, 잘못 나가서 다시 처리한 시간도 넣습니다.
+4. 종류마다 AI 사용·미사용을 각각 20건 이상 모읍니다. 20건은 계산을 시작할 최소치이고, 결론을 내리기에는 부족할 때가 많습니다.
 
-## ROI 측정 및 비즈니스 가치 보고서 작성 방법
+기록은 한 건에 한 줄입니다.
 
-### 1. 목표 설정 및 기준선 확립 (Goal Setting & Baseline Establishment)
+```text
+kind,ai,minutes
+환불,no,8.9
+환불,yes,8.1
+```
 
-프로젝트 시작 전, 달성하고자 하는 비즈니스 목표를 명확히 하고, 현재 상태의 기준선(Baseline) 데이터를 수집해야 합니다. 예를 들어, "AI 기반 고객 서비스 챗봇 도입을 통해 문의 처리 시간 20% 단축 및 고객 만족도 10% 향상"과 같은 구체적이고 측정 가능한 목표를 설정합니다. 현재 문의 처리 시간과 고객 만족도 점수가 기준선이 됩니다.
+## 계산하는 코드
 
-### 2. 데이터 수집 및 분석 (Data Collection & Analysis)
+추가로 설치할 패키지는 없습니다. `plan.json` 에는 가정을 모아 둡니다. 금액은 모두 원입니다.
 
-AI 솔루션 배포 후, 정의된 KPI에 따라 데이터를 지속적으로 수집하고 분석합니다.
+```json
+{
+  "months": 12,
+  "monthly_volume": {"환불": 1500, "계약 문의": 300},
+  "hourly_cost": 35000,
+  "realized": 0.5,
+  "build_cost": 20000000,
+  "monthly_cost": 900000
+}
+```
+
+- `hourly_cost`: 담당자의 시간당 인건비
+- `realized`: 줄어든 시간 중 실제로 돈이 되는 비율. 위에서 적은 경로를 근거로 정합니다.
+- `build_cost`: 개발, 연동, 교육에 든 인건비까지 포함한 초기 비용
+- `monthly_cost`: API 요금, 구독료, 유지보수 인건비
 
 ```python
-import pandas as pd
+import csv
+import json
+import random
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import mean
 
-def calculate_ai_roi(
-    initial_investment_cost,  # 초기 투자 비용
-    operational_costs,        # AI 시스템 운영 비용 (월별/연간)
-    revenue_increase,         # AI로 인한 추가 수익
-    cost_savings              # AI로 인한 비용 절감
-):
-    """
-    AI 프로젝트의 ROI를 계산합니다.
-    (예시: 월별 데이터 기준)
-    """
-    total_benefits = revenue_increase + cost_savings
-    total_costs = initial_investment_cost + operational_costs
 
-    if total_costs == 0:
-        return float('inf')  # 비용이 없으면 ROI는 무한대
+def read_tasks(path):
+    """업무 종류별로 (AI 없이 걸린 분, AI 로 걸린 분) 목록을 만든다."""
+    groups = defaultdict(lambda: {"no": [], "yes": []})
+    with open(path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            groups[row["kind"]][row["ai"]].append(float(row["minutes"]))
+    return groups
 
-    roi = ((total_benefits - total_costs) / total_costs) * 100
-    return roi
 
-# 예시 데이터 (월별)
-initial_investment = 500000  # 50만 달러
-monthly_operational_cost = 10000 # 1만 달러/월
-monthly_revenue_increase = 30000 # 3만 달러/월
-monthly_cost_savings = 25000 # 2.5만 달러/월
+def monthly_hours_saved(groups, volume):
+    """종류마다 평균 차이를 구하고 한 달 건수를 곱한다. 음수면 오히려 느려진 것이다."""
+    return sum((mean(g["no"]) - mean(g["yes"])) * volume[kind] for kind, g in groups.items()) / 60
 
-# 12개월 후 ROI 계산
-total_investment_12m = initial_investment + (monthly_operational_cost * 12)
-total_benefits_12m = (monthly_revenue_increase + monthly_cost_savings) * 12
 
-roi_12m = calculate_ai_roi(initial_investment, monthly_operational_cost * 12, monthly_revenue_increase * 12, monthly_cost_savings * 12)
+def interval(groups, volume, rounds=2000):
+    """기록을 다시 뽑아 계산하기를 반복해 95% 구간을 구한다 (부트스트랩)."""
+    rng = random.Random(0)
+    results = sorted(
+        monthly_hours_saved({k: {arm: rng.choices(v, k=len(v)) for arm, v in g.items()}
+                             for k, g in groups.items()}, volume)
+        for _ in range(rounds))
+    return results[int(rounds * 0.025)], results[int(rounds * 0.975)]
 
-print(f"총 투자 (12개월): ${total_investment_12m:,.2f}")
-print(f"총 이익 (12개월): ${total_benefits_12m:,.2f}")
-print(f"AI 프로젝트 ROI (12개월): {roi_12m:.2f}%")
 
-# 데이터프레임을 활용한 시계열 ROI 추적
-data = {
-    'Month': range(1, 13),
-    'Operational_Cost': [10000] * 12,
-    'Revenue_Increase': [30000, 31000, 32000, 33000, 34000, 35000, 36000, 37000, 38000, 39000, 40000, 41000],
-    'Cost_Savings': [25000] * 12
-}
-df = pd.DataFrame(data)
+def money(hours, plan):
+    """절약 시간 중 실제로 돈이 되는 비율(realized)만 이익으로 센다."""
+    benefit = hours * plan["hourly_cost"] * plan["realized"]
+    months, build, run = plan["months"], plan["build_cost"], plan["monthly_cost"]
+    cost = build + run * months
+    net = benefit - run
+    return {"net": benefit * months - cost, "roi": (benefit * months - cost) / cost,
+            "payback": build / net if net > 0 else None}
 
-df['Cumulative_Operational_Cost'] = df['Operational_Cost'].cumsum()
-df['Cumulative_Revenue_Increase'] = df['Revenue_Increase'].cumsum()
-df['Cumulative_Cost_Savings'] = df['Cost_Savings'].cumsum()
 
-df['Cumulative_Total_Benefits'] = df['Cumulative_Revenue_Increase'] + df['Cumulative_Cost_Savings']
-df['Cumulative_Total_Costs'] = initial_investment + df['Cumulative_Operational_Cost']
-df['ROI'] = ((df['Cumulative_Total_Benefits'] - df['Cumulative_Total_Costs']) / df['Cumulative_Total_Costs']) * 100
+def report(groups, plan):
+    volume = plan["monthly_volume"]
+    if set(groups) != set(volume):
+        raise SystemExit(f"기록과 계획의 업무 종류가 다릅니다: {sorted(set(groups) ^ set(volume))}")
+    for kind, g in groups.items():
+        if min(len(g["no"]), len(g["yes"])) < 20:
+            raise SystemExit(f"{kind}: AI 사용·미사용 기록이 각각 20건은 있어야 합니다")
 
-print("\n--- 월별 누적 ROI ---")
-print(df[['Month', 'Cumulative_Total_Benefits', 'Cumulative_Total_Costs', 'ROI']].tail())
+    low, high = interval(groups, volume)
+    cases = [("낮게 볼 때", low), ("측정값", monthly_hours_saved(groups, volume)), ("높게 볼 때", high)]
+    out = [f"{plan['months']}개월 기준, 절약 시간의 {plan['realized']:.0%} 만 이익으로 계산", "",
+           "| | 월 절약 시간 | 순이익 | ROI | 회수 기간 |", "|---|---|---|---|---|"]
+    for name, hours in cases:
+        m = money(hours, plan)
+        payback = f"{m['payback']:.1f}개월" if m["payback"] else "회수 못 함"
+        out.append(f"| {name} | {hours:.0f}시간 | {m['net'] / 10_000:,.0f}만 원 | {m['roi']:.0%} | {payback} |")
+
+    need = (plan["build_cost"] / plan["months"] + plan["monthly_cost"]) / (plan["hourly_cost"] * plan["realized"])
+    out += ["", f"본전이 되려면 한 달에 {need:.0f}시간을 줄여야 합니다."]
+    return "\n".join(out)
+
+
+if __name__ == "__main__":
+    plan = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+    print(report(read_tasks(sys.argv[1]), plan))
 ```
 
-### 3. 비즈니스 가치 보고서 작성 (Business Value Report Generation)
-
-보고서는 이해 관계자들이 AI 프로젝트의 가치를 명확히 이해할 수 있도록 구성되어야 합니다. 2026년 트렌드는 단순 수치 나열을 넘어, AI의 설명 가능성(XAI)과 미래 전략적 함의를 강조합니다.
-
-#### 보고서 구조:
-
-*   **Executive Summary (경영진 요약)**:
-    *   프로젝트의 핵심 목표, 달성된 ROI, 주요 성과, 그리고 주요 권고 사항을 간결하게 요약합니다.
-*   **Project Overview (프로젝트 개요)**:
-    *   AI 프로젝트의 배경, 목표, 범위 및 도입된 AI 기술(예: 머신러닝 모델, LLM)을 설명합니다.
-*   **Methodology (측정 방법론)**:
-    *   ROI 측정에 사용된 지표, 데이터 수집 방법, 분석 모델, 그리고 기준선 설정 과정을 상세히 기술합니다.
-*   **Results & Analysis (결과 및 분석)**:
-    *   **정량적 성과**: 앞서 계산된 ROI, 비용 절감액, 수익 증대액, 생산성 향상률 등을 시각화된 그래프와 함께 제시합니다.
-    *   **정성적 성과**: 고객 및 직원 만족도 조사 결과, 브랜드 인지도 변화, 혁신 기여도 등을 사례와 함께 설명합니다.
-    *   **2026 트렌드**: AI의 의사결정 과정이 어떻게 비즈니스 결과에 영향을 미쳤는지 설명 가능성(Explainability)을 제공하고, 모델의 지속적인 학습 및 개선 프로세스를 명시합니다.
-*   **Challenges & Mitigations (도전 과제 및 완화 방안)**:
-    *   프로젝트 진행 중 발생한 어려움(예: 데이터 부족, 모델 성능 저하)과 이를 해결하기 위한 노력을 보고합니다.
-*   **Recommendations & Future Outlook (권고 사항 및 향후 전망)**:
-    *   AI 솔루션의 추가 개선 방안, 새로운 적용 분야, 그리고 장기적인 비즈니스 가치 창출 전략을 제시합니다.
-    *   연속적인 ROI 추적 및 비즈니스 변화에 따른 AI 전략 업데이트의 중요성을 강조합니다.
-
-### 4. 시각화 및 커뮤니케이션 (Visualization & Communication)
-
-데이터 시각화는 복잡한 정보를 직관적으로 전달하는 데 매우 중요합니다. 대시보드, 그래프, Mermaid 다이어그램 등을 활용하여 보고서의 가독성을 높입니다.
-
-```mermaid
-graph TD
-    A[AI 프로젝트 시작] --> B(비즈니스 목표 설정 및 KPI 정의);
-    B --> C{"기준선(Baseline) 데이터 수집"};
-    C --> D[AI 솔루션 개발 및 배포];
-    D --> E(AI 운영 및 데이터 수집);
-    E --> F(데이터 분석 및 ROI 계산);
-    F --> G{비즈니스 가치 보고서 작성};
-    G --> H(이해 관계자 보고 및 피드백);
-    H --> I(AI 솔루션 최적화 및 전략 반영);
-
-    subgraph "지속적 가치 추적"
-        E --- J(실시간 성능 모니터링);
-        J --- F;
-    end
+```bash
+python3 ai_value.py tasks.csv plan.json
 ```
 
-## 트레이드오프
+ROI 는 `(이익 - 전체 비용) / 전체 비용` 으로 계산합니다. 전체 비용은 초기 비용과 기간 중 운영비의 합입니다.
 
-### 1. 단순성 vs. 세분화된 지표 (Simplicity vs. Granularity of Metrics)
-*   **언제 좋음**: 초기 단계의 AI 프로젝트나 경영진 보고 시, 핵심 지표 몇 가지로 명확하고 신속하게 ROI를 전달하는 데 유리합니다.
-*   **언제 나쁨**: AI 모델의 미세 조정이나 특정 기능의 상세한 성과 분석이 필요할 때, 단순 지표만으로는 깊이 있는 인사이트를 얻기 어렵습니다. 너무 단순하면 실제 문제의 원인 파악이 어렵습니다.
+### 실행 결과
 
-### 2. 단기 ROI vs. 장기 전략적 가치 (Short-term ROI vs. Long-term Strategic Value)
-*   **언제 좋음**: 빠른 투자 회수가 중요한 단기 프로젝트나, 신기술 도입의 즉각적인 효과를 입증해야 할 때 유용합니다.
-*   **언제 나쁨**: AI의 진정한 가치는 종종 데이터 축적, 모델 개선, 조직 문화 변화 등 장기적인 관점에서 발현됩니다. 단기 ROI에만 집중하면 혁신적인 장기 프로젝트가 저평가되거나 조기 중단될 위험이 있습니다.
+종류마다 60건씩 만든 가상 기록입니다. 실제 절약 시간이 한 달 120시간이 되도록 설정했습니다.
 
-### 3. 직접적 vs. 간접적 영향 (Direct vs. Indirect Impact)
-*   **언제 좋음**: 자동화로 인한 인건비 절감과 같이 AI의 직접적인 비용 절감 효과나 수익 증대분을 명확히 계산하여 보고할 때 효과적입니다.
-*   **언제 나쁨**: 브랜드 이미지 개선, 직원 만족도 향상, 혁신 문화 조성 등 AI가 가져오는 간접적이고 비재무적인 가치는 측정하기 어렵습니다. 이러한 간접 효과를 간과하면 AI의 전체 가치가 과소평가될 수 있습니다.
+```text
+12개월 기준, 절약 시간의 50% 만 이익으로 계산
 
-### 4. 맞춤형 측정 시스템 vs. 상용 분석 도구 (Custom Measurement System vs. Off-the-shelf Analytics Tools)
-*   **언제 좋음**: 고유한 비즈니스 모델이나 복잡한 AI 아키텍처를 가진 경우, 맞춤형 시스템은 가장 정확하고 세밀한 데이터를 제공합니다.
-*   **언제 나쁨**: 개발 및 유지보수 비용과 시간이 많이 소요됩니다. 표준적인 AI 애플리케이션의 경우, 상용 분석 도구가 더 빠르고 비용 효율적인 솔루션을 제공할 수 있습니다.
+| | 월 절약 시간 | 순이익 | ROI | 회수 기간 |
+|---|---|---|---|---|
+| 낮게 볼 때 | 85시간 | -1,294만 원 | -42% | 34.0개월 |
+| 측정값 | 145시간 | -45만 원 | -1% | 12.3개월 |
+| 높게 볼 때 | 210시간 | 1,322만 원 | 43% | 7.2개월 |
 
-## 실전 체크리스트
+본전이 되려면 한 달에 147시간을 줄여야 합니다.
+```
 
-AI 프로젝트의 ROI 측정 및 비즈니스 가치 보고서 작성을 위한 실전 체크리스트입니다.
+시간이 줄어든 것은 확인됐습니다. 85~210시간 구간이 0 보다 위에 있습니다. 그러나 본전인 147시간이 구간 안에 있으므로, 이익이 나는지는 아직 알 수 없습니다. 이때 할 일은 기록을 더 모으거나, 운영비를 낮추거나, 줄어든 시간을 쓸 곳을 먼저 정하는 것입니다.
 
-- [ ] AI 프로젝트 시작 전 명확하고 측정 가능한 비즈니스 목표(KPI 포함)가 정의되었는가?
-- [ ] AI 도입 전후의 성과를 비교할 수 있는 기준선(Baseline) 데이터가 충분히 수집되었는가?
-- [ ] 정량적 지표(비용 절감, 수익 증대, 생산성 향상)와 정성적 지표(고객/직원 만족도, 브랜드 가치)를 모두 포함하는 측정 계획이 수립되었는가?
-- [ ] ROI 계산에 필요한 모든 데이터(투자 비용, 운영 비용, 수익 변화, 절감액)를 추적하고 수집하는 자동화된 파이프라인이 구축되었는가?
-- [ ] 보고서는 경영진 요약, 프로젝트 개요, 측정 방법론, 정량/정성적 성과, 도전 과제, 권고 사항을 포함하는 표준화된 구조를 따르는가?
-- [ ] AI 모델의 설명 가능성(XAI) 관련 인사이트가 보고서에 포함되어 비즈니스 의사결정에 기여하는가? (2026 트렌드 반영)
-- [ ] ROI 및 비즈니스 가치 보고서가 정기적으로 업데이트되고 이해 관계자들에게 효과적으로 커뮤니케이션되는 프로세스가 있는가?
+표에는 측정 오차만 들어 있습니다. `realized` 와 한 달 건수가 틀릴 가능성은 들어 있지 않으므로, 두 값은 바꿔 가며 다시 실행해 봅니다.
+
+## 계산을 틀리게 만드는 방식 다섯 가지
+
+### 1. AI 를 쓴 건과 안 쓴 건을 그냥 비교한다
+
+담당자는 쉬운 일부터 AI 에 맡깁니다. AI 효과가 전혀 없는 가상 기록 2만 건으로 확인했습니다.
+
+| 비교 방법 | 줄어든 것처럼 보이는 시간 |
+|---|---|
+| 쉬운 종류의 80%, 어려운 종류의 20% 를 AI 로 처리하고 전체 평균 비교 | 49% |
+| 같은 기록을 종류별로 나눠 비교 | 약 2% |
+| 종류는 같지만, 담당자가 그 안에서 쉬운 건을 골라 맡김 | 38% |
+
+종류별로 나누면 첫 번째 문제는 사라지지만 세 번째는 남습니다. 무작위로 정하는 것 말고는 막을 방법이 없습니다. 도입 전후 비교도 그사이 업무 구성이나 담당자가 바뀌면 같은 식으로 틀립니다.
+
+### 2. 얼마나 빨라졌는지 물어본다
+
+[METR 의 2025년 실험](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)은 숙련된 오픈소스 개발자 16명의 작업 246건에 AI 사용 여부를 무작위로 배정했습니다. 개발자들은 끝난 뒤 20% 빨라졌다고 답했지만, 실제로는 19% 더 걸렸습니다.
+
+이 결과를 "AI 를 쓰면 느려진다" 는 근거로 쓰면 안 됩니다. METR 은 [2026년 2월 글](https://metr.org/blog/2026-02-24-uplift-update/)에서 지금은 그때보다 빨라졌을 가능성이 높다고 했고, AI 없이 일하기를 거부하는 개발자가 늘어 새 측정값도 믿기 어렵다고 밝혔습니다. 여기서 가져올 것은 체감과 측정이 반대일 수 있다는 점입니다.
+
+### 3. 줄어든 시간을 모두 돈으로 친다
+
+하루 10분씩 줄어도 급여는 그대로 나갑니다. 위와 같은 기록에서 `realized` 만 바꾼 결과입니다.
+
+| 돈이 되는 비율 | 12개월 순이익 | ROI |
+|---|---|---|
+| 100% | 2,990만 원 | 97% |
+| 50% | -45만 원 | -1% |
+| 25% | -1,562만 원 | -51% |
+
+결론을 정하는 값이므로 보고서 첫 줄에 적습니다.
+
+### 4. API 요금만 비용으로 센다
+
+이 글에 합치기 전의 예제 하나는 토큰 요금만 비용으로 잡았습니다. 그 글의 예시 데이터를 넣으면 ROI 가 약 333억% 로 나옵니다. 개발, 연동, 검토, 유지보수에 든 인건비가 빠졌기 때문입니다.
+
+토큰 수를 `len(text.split())` 로 센 것도 문제였습니다. 이 함수는 띄어쓰기로 나눈 단어 수를 셉니다. 토큰 수는 API 응답의 사용량 값을 쓰고, 금액은 청구서와 맞춰 봅니다.
+
+### 5. 공식을 밝히지 않고 ROI 를 비교한다
+
+초기 비용 5천만 원, 운영비 1천만 원, 이익 8천만 원을 예로 들면 다음과 같습니다.
+
+| 나누는 값 | ROI |
+|---|---|
+| 초기 비용 + 운영비 | 33% |
+| 초기 비용만 | 40% |
+
+합치기 전의 두 글이 실제로 이렇게 서로 다른 공식을 쓰고 있었습니다. 프로젝트끼리 비교할 때는 공식과 기간을 먼저 맞춥니다.
+
+## 보고서에 쓸 내용
+
+한 쪽이면 됩니다.
+
+1. **제안**: 계속, 확대, 중단 중 하나와 그 이유 한 문장
+2. **결과 표**: 낮게 볼 때와 높게 볼 때를 함께. 측정값 하나만 쓰지 않습니다.
+3. **가정**: 돈이 되는 비율과 근거, 기간, 한 달 건수, 공식
+4. **측정 방법**: 무작위로 정했는지, 종류별 건수, 빠진 기록
+5. **돈으로 바꾸지 않은 변화**: 오류율, 고객 만족도 등. 근거 없이 금액을 붙이지 않고 원래 단위로 적습니다.
+6. **다음 확인 날짜**: 무엇이 얼마면 멈출지
+
+## 이 방법이 맞지 않는 경우
+
+- **한 건의 시간을 잴 수 없는 일**: 기획이나 연구처럼 끝이 분명하지 않으면 시간 비교가 의미를 잃습니다.
+- **매출을 노린 기능**: 추천이나 검색 개선은 업무 시간 대신 사용자를 무작위로 나눠 전환율을 비교합니다.
+- **효과에 비해 측정이 비싼 도구**: 월 몇만 원짜리 구독이면 본전 시간만 계산해 봅니다. 시간당 35,000원에 월 35,000원이면 실제로 돈이 되는 시간이 한 달에 1시간만 있으면 됩니다.
+
+구간도 완벽하지 않습니다. 같은 조건으로 300번씩 다시 만들어 보니 95% 구간이 실제 값을 포함한 비율은 종류·방식마다 20건일 때 92%, 60건일 때 92%, 200건일 때 94% 였습니다. 20건에서는 시간이 실제로 줄었는데도 구간이 0 을 포함한 경우가 35% 였습니다.
+
+## 체크리스트
+
+- [ ] 측정 전에 결정 기준과 돈이 되는 경로를 적었다
+- [ ] AI 사용 여부를 담당자가 아니라 무작위로 정했다
+- [ ] 검토하고 고치고 다시 처리한 시간을 포함했다
+- [ ] 개발·교육·유지보수 인건비를 비용에 넣었다
+- [ ] 결과를 구간으로 쓰고, 본전 시간과 비교했다
+- [ ] 공식, 기간, 돈이 되는 비율을 보고서에 적었다

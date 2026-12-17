@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1363,
+  "totalInvocations": 1364,
   "skipped": 33,
-  "searched": 1330,
-  "hit": 718,
+  "searched": 1331,
+  "hit": 719,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T19:43:40.638Z",
+  "lastUpdated": "2026-12-17T19:50:10.757Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -306,7 +306,7 @@
     "prompt-engineering/llm-output-xpia-defense-pipeline-strengthening": 1,
     "evaluation/llm-output-validation-automation-failure-prevention": 4,
     "evaluation/llm-output-validation-operational-discipline-enhancement": 1,
-    "reports/ai-project-value-measurement-performance-reporting": 1,
+    "reports/ai-project-value-measurement-performance-reporting": 2,
     "agents/long-term-memory-management-systems-ai-agents": 1,
     "frontend-ai/client-side-small-llm-optimization-web-utilization": 1,
     "harness-engineering/llm-api-dependency-reassessment-model-diversification": 1,
@@ -493,7 +493,8 @@
     "evaluation/llm-api-dependency-risk-mitigation-strategy": 1,
     "harness-engineering/realtime-llm-app-performance-monitoring-optimization": 1,
     "harness-engineering/llm-app-performance-monitoring-system": 1,
-    "journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve": 1
+    "journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve": 1,
+    "reports/ai-roi-business-value-report-generation": 1
   },
   "noMatchQueries": [
     {
@@ -615,6 +616,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 142,
-  "totalQueries": 1407
+  "keywordSearched": 143,
+  "totalQueries": 1408
 }
