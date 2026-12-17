@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1348,
+  "totalInvocations": 1349,
   "skipped": 33,
-  "searched": 1315,
-  "hit": 703,
+  "searched": 1316,
+  "hit": 704,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T01:26:55.886Z",
+  "lastUpdated": "2026-12-17T01:53:04.619Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -467,7 +467,10 @@
     "evaluation/llm-output-validation-pipeline-enhancement": 1,
     "infrastructure/sandbox-integrity-worker-llm-execution-environments": 1,
     "prompt-engineering/multi-llm-routing-design-patterns-cost-performance": 1,
-    "harness-engineering/llm-prompt-routing-fallback-strategies": 1
+    "harness-engineering/llm-prompt-routing-fallback-strategies": 1,
+    "harness-engineering/prompt-orchestration-patterns-large-scale-ai-systems": 1,
+    "harness-engineering/multi-llm-foundation-model-unified-harness-patterns": 1,
+    "harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration": 1
   },
   "noMatchQueries": [
     {
@@ -589,6 +592,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 127,
-  "totalQueries": 1392
+  "keywordSearched": 128,
+  "totalQueries": 1393
 }

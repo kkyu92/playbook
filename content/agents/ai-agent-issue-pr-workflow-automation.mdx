@@ -89,7 +89,7 @@ def get_issue_details(repo, issue_number):
 
 def generate_code_with_llm(prompt):
     response = LLM_CLIENT.chat.completions.create(
-        model="gpt-4o", # Example LLM
+        model="gpt-6-luna", # Example LLM
         messages=[
             {"role": "system", "content": "You are an expert software engineer."}, 
             {"role": "user", "content": prompt}

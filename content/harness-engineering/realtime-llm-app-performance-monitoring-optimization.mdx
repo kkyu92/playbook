@@ -91,7 +91,7 @@ class LLMPerformanceMonitor:
 monitor = LLMPerformanceMonitor()
 
 class LLMClient:
-    def query(self, prompt: str, model_name: str = "gpt-4o-mini") -> str:
+    def query(self, prompt: str, model_name: str = "gpt-6-luna") -> str:
         start_time = time.perf_counter()
         input_tokens = len(prompt.split())
         
@@ -113,9 +113,9 @@ class LLMClient:
 
 # Usage example
 llm_client = LLMClient()
-llm_client.query("What is the capital of France?", "gpt-4o-mini")
+llm_client.query("What is the capital of France?", "gpt-6-luna")
 llm_client.query("Explain quantum physics in simple terms.", "llama3-8b")
-llm_client.query("Summarize this article: [long article text here]", "gpt-4o-mini")
+llm_client.query("Summarize this article: [long article text here]", "gpt-6-luna")
 
 print("\n--- LLM Performance Summary ---")
 print(monitor.get_summary("llm_latency_ms"))
@@ -130,7 +130,7 @@ print(monitor.get_summary("llm_cost_estimate"))
 
 1.  **캐싱 (Caching)**: 동일하거나 유사한 Prompt에 대해 이전에 생성된 응답을 재활용하여 레이턴시와 비용을 절감합니다. Exact match 캐싱과 Semantic 캐싱(`context-engineering/jit-embedding-retrieval-context-cost-scale-invariant`) 기법이 있습니다.
 2.  **배칭 (Batching)**: 여러 개의 요청을 묶어 한 번의 LLM API 호출로 처리함으로써 쓰루풋을 증가시키고 GPU 활용률을 높입니다. 스트리밍 환경에서는 `prompt-chaining-caching-for-realtime-llm-workflows` 와의 트레이드오프가 존재합니다.
-3.  **동적 모델 라우팅 (Dynamic Model Routing)**: 요청의 복잡도, 중요도, 비용 제약 등에 따라 최적의 LLM (예: `gpt-4o-mini`, `llama3-8b`)으로 라우팅합니다. (`harness-engineering/llm-dynamic-routing-harness-model-switching`)
+3.  **동적 모델 라우팅 (Dynamic Model Routing)**: 요청의 복잡도, 중요도, 비용 제약 등에 따라 최적의 LLM (예: `gpt-6-luna`, `llama3-8b`)으로 라우팅합니다. (`harness-engineering/llm-dynamic-routing-harness-model-switching`)
 4.  **프롬프트 최적화 (Prompt Optimization)**: 불필요한 토큰을 제거하고, Chain of Thought (CoT)와 같은 효율적인 프롬프트 엔지니어링 기법을 사용하여 응답 품질을 유지하면서 토큰 사용량과 레이턴시를 줄입니다. (`prompt-engineering/llm-prompt-optimization-role-definition-constraint-design`)
 5.  **모델 경량화 및 퀀타이제이션 (Quantization)**: Fine-tuning 또는 모델 자체의 경량화를 통해 모델 크기를 줄이고, 퀀타이제이션 (예: INT8, FP8)을 적용하여 메모리 사용량과 추론 속도를 개선합니다. 온디바이스 LLM(`android-ai/on-device-llm-optimization-android-strategies`)에서 특히 중요합니다.
 6.  **RAG (Retrieval Augmented Generation) 최적화**: Retrieval 단계의 속도와 정확도를 높여 LLM이 처리해야 할 context window를 최소화합니다. (`data-engineering/rag-data-preprocessing-for-performance-gain`)

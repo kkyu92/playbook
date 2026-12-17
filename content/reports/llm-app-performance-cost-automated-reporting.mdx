@@ -93,7 +93,7 @@ def llm_metric_logger(model_name: str):
         return wrapper
     return decorator
 
-@llm_metric_logger(model_name="gpt-4o-mini")
+@llm_metric_logger(model_name="gpt-6-luna")
 def call_llm(prompt: str, max_tokens: int = 100) -> str:
     # 실제 LLM API 호출 로직 (생략)
     time.sleep(0.5) # Simulate API call latency

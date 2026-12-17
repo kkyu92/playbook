@@ -111,7 +111,7 @@ async def execute_complex_llm_workflow(user_query: str, user_id: str) -> str:
         db_results = await search_database(user_query)
         standard_response = await call_llm(
             f"Answer '{user_query}' using summary '{summary}' and DB results {db_results}.",
-            model_name="gpt-4o"
+            model_name="gpt-6-luna"
         )
         final_output = f"Standard: {standard_response}"
 

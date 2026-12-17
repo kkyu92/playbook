@@ -78,7 +78,7 @@ def call_llm_with_validation(user_prompt: str, max_retries: int = 3) -> dict or 
             print(f"--- LLM Call Attempt {attempt + 1}/{max_retries} ---")
             # 2. LLM 호출
             response = client.chat.completions.create(
-                model="gpt-4o", # 2026년 최신 모델 사용 예시
+                model="gpt-6-luna",
                 messages=messages,
                 response_format={"type": "json_object"} # JSON 형식 강제
             )

@@ -65,7 +65,8 @@ def generate_report_with_llm(project_data):
     client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
     prompt = f"AI 프로젝트 주간 진행 보고서 (Markdown):\n## 요약\n## 성과\n## 이슈 및 계획\n프로젝트 데이터: {project_data}"
     response = client.chat.completions.create(
-        model="gpt-4o-mini", messages=[{"role": "user", "content": prompt}], max_tokens=300, temperature=0.6)
+        model="gpt-6-luna", messages=[{"role": "user", "content": prompt}],
+        reasoning_effort="none", max_completion_tokens=300, temperature=0.6)
     return response.choices[0].message.content
 
 # Example usage (not part of final output body)

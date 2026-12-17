@@ -78,14 +78,15 @@ print(f"Hetzner 응답: {hetzner_response}")
 # 실제 배포에서는 OPENAI_API_KEY를 환경 변수에서 로드해야 합니다.
 primary_llm_client = OpenAI(api_key=os.getenv("OPENAI_API_KEY")) 
 
-def reliable_llm_call(prompt, primary_model="gpt-4o-mini", fallback_model="glm-5.3-flash"):
+def reliable_llm_call(prompt, primary_model="gpt-6-luna", fallback_model="glm-5.3-flash"):
     """주 LLM 호출 실패 시 Hetzner로 폴백하는 로직을 구현합니다."""
     try:
         # 주 LLM 호출 시도
         primary_response = primary_llm_client.chat.completions.create(
             model=primary_model,
             messages=[{"role": "user", "content": prompt}],
-            max_tokens=150,
+            reasoning_effort="none",  # 추론 토큰도 아래 한도에 포함된다
+            max_completion_tokens=150,
             temperature=0.7,
         )
         return primary_response.choices[0].message.content

@@ -142,7 +142,7 @@ class LLMServiceProxy:
                     response = await client.post(
                         f"{provider_endpoint}/v1/chat/completions", # 실제 LLM API 엔드포인트 경로
                         json={
-                            "model": "gpt-4o", # 모델 이름은 동적으로 변경 가능
+                            "model": "gpt-6-luna", # 모델 이름은 동적으로 변경 가능
                             "messages": [{"role": "user", "content": prompt}]
                         }
                     )

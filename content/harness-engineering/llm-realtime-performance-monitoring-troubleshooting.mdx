@@ -107,7 +107,7 @@ LLM_REQUESTS_TOTAL = Counter('llm_requests_total', 'Total LLM requests', ['model
 LLM_HALLUCINATION_SCORE = Gauge('llm_hallucination_score', 'Hallucination score of LLM responses', ['model_name'])
 
 class MockLLMService:
-    def __init__(self, model_name="gpt-4o-2026"):
+    def __init__(self, model_name="gpt-6-luna"):
         self.model_name = model_name
 
     def process_request(self, prompt: str, endpoint: str):

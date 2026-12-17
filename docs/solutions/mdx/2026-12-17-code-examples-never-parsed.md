@@ -37,7 +37,7 @@ related_commits: []
 - **원인**: 생성 모델이 학습 시점의 ID 를 쓰고, 그 ID 가 살아 있는지 보는 단계가 없었다.
 - **ID 만 바꾸면 안 된다**: 현행 Claude 는 thinking 블록이 먼저 올 수 있어 `content[0].text` 가 실패하고, `temperature` 는 400 이며, `max_tokens` 에 thinking 토큰이 포함된다. 도구 호출 턴은 `content` 전체를 돌려보내야 한다.
 - **차단**: `scripts/lib/retired-models.mjs` — 생성기(종료 예정 모델 포함)와 vitest(이미 종료된 모델만)에서 검사. 날짜로 자동 실패하게 하지 않은 이유는 코드 변경 없이 CI 가 깨지는 날을 만들지 않기 위해서다.
-- **목록은 손으로 갱신한다**: 공급자 종료 공지를 자동으로 읽지 않는다. 다음 종료는 `gpt-4o`·`gpt-4o-mini` (2027-01-14) → 그 전에 활성 글 교체 후 `RETIRED_MODELS` 로 옮길 것.
+- **목록은 손으로 갱신한다**: 공급자 종료 공지를 자동으로 읽지 않는다. `gpt-4o`·`gpt-4.1` 계열(2027-01-14)은 cycle 1759 에 교체했고, 종료 예고 목록도 활성 글 검사에 포함된다.
 - **확인 방법**: 공식 SDK + 요청 형식을 검사하는 로컬 서버로 예제를 실행. 파서와 ID 검사로는 안 잡히는 잘못된 `role`·누락된 `tool_result` 는 호출부를 읽으면서 고쳤다.
 
 ## 후속 (cycle 1753) — 파싱은 되지만 실행하면 죽거나 결과가 틀린 예제
@@ -48,3 +48,14 @@ related_commits: []
 - **돌아가지만 틀린 것** (실행만으로는 안 잡힘): 히트율 계산이 미스를 두 번 셈, 비용 주석이 함수 결과와 다름, 조건을 지정하지 않은 테스트가 항상 실패, `find -name "*.test.(js|ts)"` 와 `grep -w 'expect('` 가 항상 빈 결과.
 - **차단**: `code-syntax.mjs` 가 import 누락과 `null`/`true`/`false` 를 잡는다. 추가하자마자 실행 측정에서 빠졌던 글 2개를 더 찾았다. 정의 안 된 이름 전체를 막지 않는 이유는 일부러 줄인 조각이 많아서다.
 - **남은 것**: 외부 라이브러리를 쓰는 195개는 실행하지 않았다. 정상 종료한 258개의 출력이 맞는지도 보지 않았다.
+
+## 후속 (cycle 1759) — 종료 예고 모델 교체와 SDK 에서 사라진 호출
+
+`gpt-4o` 계열을 부르던 활성 글을 공식 대체 모델 `gpt-6-luna` 로 바꾸면서, 바꾼 예제를 요청 형식을 검사하는 로컬 모의 서버로 실행했다.
+
+- **ID 만 바꾸면 안 된다 (OpenAI)**: `gpt-6-luna` 는 추론이 기본 `medium` 이라 작은 출력 한도는 추론 토큰으로 소진될 수 있다. Chat Completions 의 도구 호출은 `reasoning_effort="none"` 일 때만 된다. `max_tokens` 는 폐기 예정 → `max_completion_tokens`. `tiktoken.encoding_for_model` 은 이 ID 를 몰라 KeyError.
+- **LangChain 은 경로가 다르다**: `langchain-openai` 1.8.10 은 이 모델에 도구를 묶으면 Responses API 로 보낸다. 문서만 읽고 쓴 첫 수정은 모의 서버에서 틀린 것으로 드러났다.
+- **기본값도 종료된 모델이다**: LangChain `OpenAI()` 는 `gpt-3.5-turbo-instruct`, `ChatOpenAI()` 는 `gpt-3.5-turbo`. ID 가 코드에 없어 ID 검사로는 안 잡힌다.
+- **사라진 SDK**: `langchain.text_splitter`·`chains`·`agents.AgentExecutor`·`hub` 등은 LangChain 1.x 에서 import 실패. 원래부터 없던 것도 있었다 (`tenacity.RetriableError`, `with CircuitBreaker:`, 실행 중 fixture 직접 호출).
+- **차단**: `retired-models.mjs` 의 `REMOVED_APIS`. 생성기와 vitest 가 함께 쓴다.
+- **남은 것**: 실제 OpenAI API 로는 호출하지 않았다. 본문·도표의 "GPT-4o" 이름은 이력일 수 있어 코드와 짝인 곳만 바꿨다. 보관 글은 그대로다.

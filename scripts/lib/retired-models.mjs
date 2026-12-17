@@ -30,20 +30,37 @@ export const RETIRED_MODELS = [
   rule("gpt-3\\.5-turbo(?:-instruct|-16k)?(?:-\\d{4})?", "gpt-5.6-terra"),
   rule("gpt-4(?:-turbo(?:-preview)?|-32k)?(?:-\\d{4}(?:-\\d{2}-\\d{2})?)?(?:-preview)?", "gpt-5.6-sol"),
   rule("gpt-4o-2024-05-13", "gpt-5.6-sol"),
+  rule("gpt-4\\.1-nano(?:-\\d{4}-\\d{2}-\\d{2})?", "gpt-6-luna"),
+  // 따옴표 안만 본다 — o1·o3 는 변수명으로도 쓰인다
+  rule("(?<=[\"'`/])o(?:1(?:-pro|-mini|-preview)?|3(?:-mini|-pro)?|4-mini)(?:-\\d{4}-\\d{2}-\\d{2})?", "gpt-6.2-sol"),
 ];
 
 /**
- * 종료가 예고된 모델 — 새 글에만 금지한다.
- * 날짜가 지나면 자동으로 실패하게 하지 않는다 (코드를 안 바꿨는데 CI 가 깨지는 날이 생긴다). 종료 뒤 위 목록으로 옮길 것.
+ * 종료가 예고된 모델 — 생성기와 활성 글 검사(vitest) 모두 거부한다 (cycle 1759 에 활성 글 교체 완료).
+ * 항목을 추가하면 활성 글도 같은 커밋에서 고칠 것. 날짜로 자동 실패하게 하지 않는다 (코드를 안 바꿨는데 CI 가 깨지는 날이 생긴다).
  */
 export const RETIRING_MODELS = [
   rule("gpt-4o(?:-mini)?(?:-2024-\\d{2}-\\d{2})?", "gpt-6-luna", "2027-01-14"),
+  rule("gpt-4\\.1(?:-mini)?(?:-\\d{4}-\\d{2}-\\d{2})?", "gpt-6-luna", "2027-01-14"),
   rule("claude-opus-4-5(?:-\\d{8})?", "claude-opus-5-5", "2027-01-22"),
+];
+
+/**
+ * SDK 에서 사라진 호출 (cycle 1759) — 문법은 맞지만 import 나 호출에서 실패한다.
+ * langchain 1.7.0 · langchain-openai 1.8.10 · tiktoken 0.14.0 · tenacity 에서 실측.
+ */
+const REMOVED_APIS = [
+  [/^\s*from langchain\.(?:text_splitter|schema|callbacks|prompts|chains|retrievers|llms|chat_models|embeddings|vectorstores|document_loaders|memory)\b/, "LangChain 1.x 에 없는 경로 → langchain_core / langchain_classic / langchain_text_splitters / langchain_openai"],
+  [/^\s*from langchain\.agents import .*\b(?:AgentExecutor|create_(?:react|openai\w*|tool_calling)_agent|initialize_agent)\b/, "LangChain 1.x 의 langchain.agents 에 없음 → langchain_classic.agents"],
+  [/^\s*from langchain import hub\b/, "LangChain 1.x 에 없음 → from langchain_classic import hub"],
+  [/\bopenai\.(?:Chat)?Completion\.create\b/, "openai 1.0 에서 제거 → client.chat.completions.create"],
+  [/(?<![\w.])OpenAI\((?=[^)]*\b(?:temperature|openai_api_key)\s*=)(?![^)]*\bmodel(?:_name)?\s*=)/, "모델을 지정하지 않은 LangChain OpenAI() 의 기본값은 종료된 gpt-3.5-turbo-instruct → ChatOpenAI(model=...)"],
+  [/(?<![\w.])ChatOpenAI\((?![^)]*\bmodel(?:_name)?\s*=)[^)]*\)/, "모델을 지정하지 않은 ChatOpenAI() 의 기본값은 종료된 gpt-3.5-turbo → model=... 지정"],
 ];
 
 /** 생성 프롬프트에 넣는 현행 ID */
 export const CURRENT_MODEL_IDS =
-  "Claude: claude-opus-5-5 / claude-sonnet-5-5 / claude-haiku-5-5, Gemini: gemini-pro-latest / gemini-flash-latest, OpenAI: gpt-6-luna / gpt-5.6-sol";
+  "Claude: claude-opus-5-5 / claude-sonnet-5-5 / claude-haiku-5-5, Gemini: gemini-pro-latest / gemini-flash-latest, OpenAI: gpt-6-luna / gpt-6.2-sol";
 
 /**
  * 현행 Claude 는 thinking 이 기본이라 content[0] 이 thinking 블록일 수 있다 → .text 접근이 실패한다.
@@ -68,6 +85,7 @@ export function findRetiredModelUsage(body, { includeRetiring = false } = {}) {
           found.push({ line, message: `${shutdown ? `${shutdown} 종료 예정인` : "종료된"} 모델 ID ${id} → ${replacement}` });
         }
       }
+      for (const [re, message] of REMOVED_APIS) if (re.test(text)) found.push({ line, message });
       if (usesClaude && FIRST_BLOCK_TEXT.test(text)) {
         found.push({ line, message: 'content[0].text 는 thinking 블록에서 실패 → type 이 "text" 인 블록을 골라 읽기' });
       }

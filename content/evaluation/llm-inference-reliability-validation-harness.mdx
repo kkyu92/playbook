@@ -169,7 +169,7 @@ class ValidationHarness:
 if __name__ == "__main__":
     # 설정
     LLM_API_KEY = os.getenv("LLM_API_KEY", "dummy_key") # 실제 환경에서는 환경 변수 사용
-    llm_client = LLMClient(model_name="mock-gpt-4o", api_key=LLM_API_KEY)
+    llm_client = LLMClient(model_name="mock-gpt-6-luna", api_key=LLM_API_KEY)
     validator = Validator()
     harness = ValidationHarness(llm_client, validator)
 

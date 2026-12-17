@@ -114,9 +114,10 @@ def run_llm_harness(user_query: str, client: OpenAI) -> str:
     # For this example, we directly call LLM with combined context.
     
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
         messages=prompt_messages,
-        max_tokens=300
+        reasoning_effort="none",  # 추론 토큰도 아래 한도에 포함되므로 짧은 답변은 추론을 끈다
+        max_completion_tokens=300
     )
     return response.choices[0].message.content
 

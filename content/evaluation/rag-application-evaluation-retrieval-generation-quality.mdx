@@ -107,12 +107,13 @@ def evaluate_answer_with_llm(query: str, retrieved_context: str, generated_answe
     """
 
     response = client.chat.completions.create(
-        model="gpt-4o", # 최신 평가용 LLM 모델 사용
+        model="gpt-6-luna", # 판정이 어려운 평가는 상위 모델로 바꿀 것
         response_format={"type": "json_object"},
         messages=[
             {"role": "system", "content": "당신은 RAG 시스템 답변을 평가하는 전문 AI 심사위원입니다. 정확하고 객관적으로 평가해주세요."},
             {"role": "user", "content": prompt}
         ],
+        reasoning_effort="none",
         temperature=0.1
     )
 

@@ -168,9 +168,8 @@ def load_golden_dataset(filepath: str) -> list[dict]:
 def chat_assistant_prompt():
     return load_prompt("prompts/chat_assistant_system.json")
 
-@pytest.fixture(scope="module")
-def summarization_dataset():
-    return load_golden_dataset("golden_dataset/summarization_tests.json")
+# parametrize 는 수집 단계에 실행되므로 fixture 가 아닌 일반 값이어야 한다
+SUMMARIZATION_CASES = load_golden_dataset("golden_dataset/summarization_tests.json")
 
 # LLM 호출 함수 (테스트용)
 def call_llm(system_prompt: str, user_input: str) -> str:
@@ -180,8 +179,9 @@ def call_llm(system_prompt: str, user_input: str) -> str:
     ]
     try:
         response = client.chat.completions.create(
-            model="gpt-4o-mini", # 실제 사용 모델 지정
+            model="gpt-6-luna", # 실제 사용 모델 지정
             messages=messages,
+            reasoning_effort="none", # 추론을 끄면 짧은 테스트 호출이 빠르고 저렴하다
             temperature=0.0 # 테스트 시에는 비결정성을 줄이기 위해 낮은 temperature 사용
         )
         return response.choices[0].message.content
@@ -196,7 +196,7 @@ def test_chat_assistant_korean_response(chat_assistant_prompt):
         f"기대: 한국어 응답, 실제: {response[:50]}..." # 앞 50자만 출력
 
 # 테스트 케이스 2: 요약 프롬프트가 키워드를 포함하고 길이를 준수하는지 확인 (골든 데이터셋 활용)
-@pytest.mark.parametrize("test_case", summarization_dataset())
+@pytest.mark.parametrize("test_case", SUMMARIZATION_CASES)
 def test_summarization_prompt_with_golden_dataset(chat_assistant_prompt, test_case):
     # 이 예시에서는 chat_assistant_prompt를 system_prompt로 재활용하지만, 실제로는 요약 프롬프트가 필요
     # 예를 들어, summarize_article.md를 불러와 사용할 수 있음

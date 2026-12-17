@@ -64,9 +64,10 @@ import tiktoken
 from collections import deque
 
 class AgentContextManager:
-    def __init__(self, max_tokens=4000, model_name="claudev3"):
+    def __init__(self, max_tokens=4000, encoding_name="o200k_base"):
         self.max_tokens = max_tokens
-        self.tokenizer = tiktoken.encoding_for_model(model_name)
+        # tiktoken 에는 Claude 토크나이저가 없어 근사치로 쓴다. 정확한 값은 Anthropic 의 count_tokens API
+        self.tokenizer = tiktoken.get_encoding(encoding_name)
         self.context_buffer = deque()
         self.current_tokens = 0
 

@@ -108,7 +108,7 @@ client = OpenAI(
 
 try:
     chat_completion = client.chat.completions.create(
-        model="gpt-4o", # GoModel에 설정된 모델 중 하나
+        model="gpt-6-luna", # GoModel에 설정된 모델 중 하나
         messages=[{"role": "user", "content": "Tell me a story about a brave knight."}]
     )
     print(chat_completion.choices[0].message.content)

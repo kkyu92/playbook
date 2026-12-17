@@ -28,7 +28,7 @@ source: gap-pull
 사용자 요청을 해석하고, 이를 처리하기 위한 일련의 LLM 호출, 외부 도구 사용, 데이터 처리 단계를 조율합니다. LangChain, LlamaIndex와 같은 프레임워크가 이 레이어의 기반이 될 수 있습니다. 에이전트 기반(Agent-based) 접근 방식은 복잡한 다단계 작업을 자동화하는 데 특히 효과적입니다.
 
 ### 2. 적응 레이어 (Adaptation Layer)
-다양한 LLM 모델(예: GPT-4o, Claude Sonnet 5.5, Gemini Pro) 간의 인터페이스를 추상화하고, 프롬프트 엔지니어링, 모델 버전 관리, 입력/출력 형식 변환을 담당합니다. 이를 통해 특정 LLM에 대한 종속성을 줄이고, 모델 교체나 A/B 테스트를 용이하게 합니다.
+다양한 LLM 모델(예: GPT-6 Luna, Claude Sonnet 5.5, Gemini Pro) 간의 인터페이스를 추상화하고, 프롬프트 엔지니어링, 모델 버전 관리, 입력/출력 형식 변환을 담당합니다. 이를 통해 특정 LLM에 대한 종속성을 줄이고, 모델 교체나 A/B 테스트를 용이하게 합니다.
 
 ### 3. 통합 레이어 (Integration Layer)
 LLM이 실세계 데이터에 접근하고 외부 시스템과 상호작용할 수 있도록 데이터베이스, 검색 엔진, CRM, 사내 API 등 다양한 도구(Tools) 및 서비스와의 연결을 관리합니다. 효과적인 툴 스택 통합은 LLM의 역량을 비약적으로 확장시킵니다.
@@ -93,11 +93,11 @@ from typing import Dict, Any
 
 # Mock LLM API clients
 class MockGPTClient:
-    def generate(self, prompt: str, model: str = "gpt-4o") -> str:
+    def generate(self, prompt: str, model: str = "gpt-6-luna") -> str:
         time.sleep(0.1) # Simulate API latency
         if "날씨" in prompt:
-            return f"오늘 서울의 날씨는 맑고 25도입니다. (GPT-4o)"
-        return f"LLM 응답: {prompt[:30]}... (GPT-4o)"
+            return f"오늘 서울의 날씨는 맑고 25도입니다. (GPT-6 Luna)"
+        return f"LLM 응답: {prompt[:30]}... (GPT-6 Luna)"
 
 class MockClaudeClient:
     def complete(self, text: str, model: str = "claude-sonnet-5-5") -> str:

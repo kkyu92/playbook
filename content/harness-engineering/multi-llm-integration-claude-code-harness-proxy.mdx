@@ -92,7 +92,7 @@ ANTHROPIC_API_BASE = "https://api.anthropic.com/v1"
 GOOGLE_API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 
 # Default model mapping (can be dynamic)
-DEFAULT_MAIN_MODEL = "gpt-4o" # Example for GPT-6 Astra equivalent
+DEFAULT_MAIN_MODEL = "gpt-6.2-sol"
 DEFAULT_SUB_MODEL = "claude-opus-5-5"
 
 # Helper to determine target LLM
@@ -121,7 +121,7 @@ def proxy_anthropic_messages():
             openai_payload = {
                 "model": DEFAULT_MAIN_MODEL,
                 "messages": openai_messages,
-                "max_tokens": anthropic_request_data.get("max_tokens", 1024),
+                "max_completion_tokens": anthropic_request_data.get("max_tokens", 16000),
             }
             
             headers = {

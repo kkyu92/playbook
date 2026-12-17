@@ -50,19 +50,18 @@ openai.api_key = OPENAI_API_KEY
 
 # GPT-5.6 Sol Ultrafast Mode를 가정한 API 호출 함수
 # 실제 API 명칭 및 파라미터는 OpenAI의 공식 문서 참조 필요
-def generate_with_ultrafast_mode(prompt: str, max_tokens: int = 1000) -> str:
+def generate_with_ultrafast_mode(prompt: str, max_tokens: int = 16000) -> str:
     start_time = time.time()
     try:
         # 가상의 GPT-5.6 Sol Ultrafast Mode 모델 호출
         # service_tier 파라미터는 예시이며, 실제 API에서는 다른 방식으로 지정될 수 있음
-        response = openai.Completion.create(
+        response = openai.chat.completions.create(
             model="gpt-5.6-sol-ultrafast", # 가상의 모델명
-            prompt=prompt,
-            max_tokens=max_tokens,
-            temperature=0.7,
+            messages=[{"role": "user", "content": prompt}],
+            max_completion_tokens=max_tokens,
             service_tier="ultrafast" # 예시: Ultrafast Mode 활성화 파라미터
         )
-        generated_text = response.choices[0].text
+        generated_text = response.choices[0].message.content
         end_time = time.time()
         
         tokens_generated = len(generated_text.split()) # 간단한 토큰 수 측정 (실제는 토크나이저 사용)
@@ -80,7 +79,7 @@ if __name__ == "__main__":
     example_prompt = "다음 주제에 대한 상세한 기술 블로그 초안을 작성해주세요: '초거대 AI 모델의 병렬 처리 아키텍처'."
     
     print("--- Generating with Ultrafast Mode ---")
-    output = generate_with_ultrafast_mode(example_prompt, max_tokens=2500)
+    output = generate_with_ultrafast_mode(example_prompt, max_tokens=16000)
     print("\nGenerated Output Snippet:")
     print(output[:500] + "...") # 출력의 일부만 보여줌
 

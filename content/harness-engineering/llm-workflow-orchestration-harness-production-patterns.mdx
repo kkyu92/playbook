@@ -126,13 +126,13 @@ class LLMService:
 
 def get_llm_services() -> Dict[str, LLMService]:
     return {
-        "gpt-4o-mini": LLMService("GPT-4o Mini", 0.0000005, 100),
+        "gpt-6-luna": LLMService("GPT-6 Luna", 0.0000005, 100),
         "claude-opus": LLMService("Claude Opus", 0.000015, 500),
     }
 
 def dynamic_llm_router(user_query: str, services: Dict[str, LLMService]) -> LLMService:
     if len(user_query.split()) < 20 and "complex analysis" not in user_query.lower():
-        return services["gpt-4o-mini"]
+        return services["gpt-6-luna"]
     else:
         return services["claude-opus"]
 

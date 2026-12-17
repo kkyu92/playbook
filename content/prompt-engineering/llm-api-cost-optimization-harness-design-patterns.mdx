@@ -40,11 +40,11 @@ Harness는 LLM API와 애플리케이션 사이에 위치하는 제어 계층입
 import hashlib
 from typing import Dict, Optional
 
-class GPT4oClient:
+class GPTSolClient:
     def __init__(self):
         self.cost_per_token = 0.03
     def complete(self, prompt: str, max_tokens: int = 100) -> str:
-        return f"GPT-4o response to '{prompt[:50]}'"
+        return f"GPT-6.2 Sol response to '{prompt[:50]}'"
 
 class ClaudeSonnetClient:
     def __init__(self):
@@ -55,10 +55,10 @@ class ClaudeSonnetClient:
 class LLMHarness:
     def __init__(self):
         self.cache: Dict[str, str] = {}
-        self.gpt4o = GPT4oClient()
+        self.gpt_sol = GPTSolClient()
         self.claude_sonnet = ClaudeSonnetClient()
         self.model_costs = {
-            "gpt-4o": self.gpt4o.cost_per_token,
+            "gpt-6.2-sol": self.gpt_sol.cost_per_token,
             "claude-sonnet-5-5": self.claude_sonnet.cost_per_token,
         }
 
@@ -68,7 +68,7 @@ class LLMHarness:
     def _determine_model(self, prompt: str) -> str:
         if len(prompt) < 100 and "complex calculation" not in prompt.lower():
             return "claude-sonnet-5-5"
-        return "gpt-4o"
+        return "gpt-6.2-sol"
 
     def query_llm(self, prompt: str, model_override: Optional[str] = None) -> str:
         selected_model_name = model_override if model_override else self._determine_model(prompt)
@@ -78,8 +78,8 @@ class LLMHarness:
             return self.cache[cache_key]
 
         response = ""
-        if selected_model_name == "gpt-4o":
-            response = self.gpt4o.complete(prompt)
+        if selected_model_name == "gpt-6.2-sol":
+            response = self.gpt_sol.complete(prompt)
         elif selected_model_name == "claude-sonnet-5-5":
             response = self.claude_sonnet.complete(prompt)
         else:
@@ -98,7 +98,7 @@ graph TD
     C -- Cache Hit --> D[Return Cached Response];
     C -- Cache Miss --> E{Prompt Optimization};
     E --> F{Dynamic Routing Logic};
-    F -- Model Selection (e.g., GPT-4o) --> G1[LLM Provider A API Call];
+    F -- Model Selection (e.g., GPT-6.2 Sol) --> G1[LLM Provider A API Call];
     F -- Model Selection (e.g., Claude Sonnet 5.5) --> G2[LLM Provider B API Call];
     G1 --> H[LLM Response];
     G2 --> H;

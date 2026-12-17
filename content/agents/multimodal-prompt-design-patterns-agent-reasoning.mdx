@@ -97,9 +97,9 @@ def multimodal_prompt_agent(text_prompt, image_path=None, audio_data=None, struc
         "Authorization": f"Bearer YOUR_LLM_API_KEY"
     }
     payload = {
-        "model": "gpt-4o", # Example: or 'gemini-pro-latest'
+        "model": "gpt-6-luna", # Example: or 'gemini-pro-latest'
         "messages": messages,
-        "max_tokens": 2000
+        "max_completion_tokens": 16000  # 추론 토큰 포함
     }
 
     try:

@@ -91,7 +91,7 @@ RETRY_EXCEPTIONS = (
     retry=retry_if_exception_type(RETRY_EXCEPTIONS),
     reraise=True # 모든 재시도 실패 시 마지막 예외를 다시 발생
 )
-def call_llm_api_with_retry(prompt: str, model: str = "gpt-4o-mini", temperature: float = 0.7) -> str:
+def call_llm_api_with_retry(prompt: str, model: str = "gpt-6-luna", temperature: float = 0.7) -> str:
     try:
         response = openai.chat.completions.create(
             model=model,
@@ -99,6 +99,7 @@ def call_llm_api_with_retry(prompt: str, model: str = "gpt-4o-mini", temperature
                 {"role": "system", "content": "You are a helpful assistant."},
                 {"role": "user", "content": prompt}
             ],
+            reasoning_effort="none",
             temperature=temperature,
             timeout=30 # API 호출 타임아웃 (초)
         )

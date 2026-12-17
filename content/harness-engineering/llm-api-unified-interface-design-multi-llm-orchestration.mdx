@@ -141,7 +141,7 @@ class OpenAIAdapter(LLMAdapter):
         # 단일 프롬프트도 chat API 로 보낸다 (옛 completions 전용 모델은 종료됨)
         return self.chat_completion([{"role": "user", "content": prompt}], model=model, **kwargs)
 
-    def chat_completion(self, messages: list[dict], model: str = "gpt-4o-mini", **kwargs) -> str:
+    def chat_completion(self, messages: list[dict], model: str = "gpt-6-luna", **kwargs) -> str:
         response = self.client.chat.completions.create(
             model=model,
             messages=messages,
@@ -222,7 +222,7 @@ if __name__ == "__main__":
 
     # 챗봇 스타일 메시지 처리
     chat_messages = [
-        {"role": "user", "content": "안녕하세요! GPT-4o-mini와 Claude-3-5-Sonnet 중 더 비용 효율적인 모델을 추천해 주실 수 있나요?"}
+        {"role": "user", "content": "안녕하세요! GPT-6 Luna와 Claude Haiku 5.5 중 더 비용 효율적인 모델을 추천해 주실 수 있나요?"}
     ]
     chat_response = llm_service.process_chat(chat_messages, preference="default")
     print(f"Chat Response: {chat_response}")

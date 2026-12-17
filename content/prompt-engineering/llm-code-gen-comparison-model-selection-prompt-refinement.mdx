@@ -75,7 +75,7 @@ class LLMCodeGenerator:
             response = openai.chat.completions.create(
                 model=self.model_name,
                 messages=[{"role": "user", "content": prompt}],
-                max_tokens=max_tokens
+                max_completion_tokens=max_tokens
             )
             return response.choices[0].message.content
         elif "claude" in self.model_name.lower():
@@ -151,7 +151,7 @@ def run_comparison(models, scenarios, num_trials=5):
     return results
 
 if __name__ == "__main__":
-    MODELS_TO_COMPARE = ["gpt-4o", "claude-opus-5-5"]
+    MODELS_TO_COMPARE = ["gpt-6-luna", "claude-opus-5-5"]
     
     print("Starting LLM Code Generation Comparison...")
     comparison_results = run_comparison(MODELS_TO_COMPARE, SCENARIOS, num_trials=3)

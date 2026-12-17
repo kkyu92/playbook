@@ -39,8 +39,8 @@ from types import SimpleNamespace
 class MockLLM:
     def __init__(self, responses): self.responses = responses; self.call_count = 0
     @property
-    def completions(self): return self
-    def create(self, model, messages, temperature):
+    def chat(self): return SimpleNamespace(completions=self)  # 실제 SDK 와 같은 client.chat.completions.create
+    def create(self, model, messages, **kwargs):
         response = self.responses[self.call_count % len(self.responses)]
         self.call_count += 1
         return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=response))])
@@ -56,8 +56,8 @@ def generate_plan_cot(problem_description: str) -> str:
     prompt = f"""You are an expert planner. Break down the problem, outline a detailed plan. Think step-by-step.
     Problem: {problem_description}
     """
-    response = client.completions.create(
-        model="gpt-4o", messages=[{"role": "system", "content": "Assistant."}, {"role": "user", "content": prompt}], temperature=0.7,
+    response = client.chat.completions.create(
+        model="gpt-6-luna", messages=[{"role": "system", "content": "Assistant."}, {"role": "user", "content": prompt}],
     )
     return response.choices[0].message.content
 
@@ -92,8 +92,8 @@ def perform_reflection(original_plan: str, execution_result: str, feedback: str)
     Feedback/Observations: {feedback}
     Think step-by-step.
     """
-    response = reflection_client.completions.create(
-        model="gpt-4o", messages=[{"role": "system", "content": "Assistant."}, {"role": "user", "content": prompt}], temperature=0.7,
+    response = reflection_client.chat.completions.create(
+        model="gpt-6-luna", messages=[{"role": "system", "content": "Assistant."}, {"role": "user", "content": prompt}],
     )
     return response.choices[0].message.content
 

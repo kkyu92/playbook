@@ -124,7 +124,7 @@ def create_local_vector_index(nodes, collection_name="my_local_knowledge"):
 
 ```python
 # 예시: LangChain에서 로컬 지식 검색 도구 정의 (개념적)
-from langchain.tools import Tool
+from langchain_core.tools import Tool
 
 def local_knowledge_search_tool(query: str) -> str:
     # 위에서 생성한 query_engine을 사용하여 로컬 지식 검색 수행

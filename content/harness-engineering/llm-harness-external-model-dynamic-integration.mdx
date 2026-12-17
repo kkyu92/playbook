@@ -118,7 +118,7 @@ class GPTAdapter(LLMAdapter):
         # Initialize OpenAI client (e.g., openai.OpenAI(api_key=api_key))
         print("GPTAdapter initialized.")
 
-    def generate_response(self, prompt: str, model: str = "gpt-4o", **kwargs) -> str:
+    def generate_response(self, prompt: str, model: str = "gpt-6-luna", **kwargs) -> str:
         # Simulate API call
         print(f"Calling GPT API with model {model} for prompt: {prompt[:30]}...")
         return f"[GPT ({model}) Response] {prompt} - Powered by OpenAI."

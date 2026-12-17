@@ -37,8 +37,11 @@ LLM 모델은 입력(Input) 및 출력(Output) 텍스트를 토큰 단위로 처
     logging.basicConfig(level=logging.INFO)
 
     class LLMTokenMonitor:
-        def __init__(self, model_name="gpt-4o"): # 2026년 최신 모델 반영
-            self.encoding = tiktoken.encoding_for_model(model_name)
+        def __init__(self, model_name="gpt-6-luna"):
+            try:
+                self.encoding = tiktoken.encoding_for_model(model_name)
+            except KeyError:  # tiktoken 이 아직 모르는 새 모델 → 근사치. 청구 기준은 응답의 usage
+                self.encoding = tiktoken.get_encoding("o200k_base")
             self.model_name = model_name
 
         def count_tokens(self, text: str) -> int:

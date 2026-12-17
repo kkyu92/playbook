@@ -86,7 +86,10 @@ graph TD
 ```python
 import time
 import logging
-from tenacity import retry, wait_exponential, stop_after_attempt, RetriableError
+from tenacity import retry, wait_exponential, stop_after_attempt
+
+class RetriableError(Exception):
+    """재시도 대상 LLM 오류 (tenacity 에는 이 이름의 예외가 없다)"""
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')

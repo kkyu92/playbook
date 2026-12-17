@@ -30,7 +30,8 @@ LangChain에서 사용자 지정 툴을 생성하는 방법은 크게 두 가지
 간단한 유틸리티 함수를 툴로 활용할 때 유용합니다. 함수의 docstring은 LLM이 툴의 목적과 사용법을 이해하는 데 중요한 역할을 합니다.
 
 ```python
-from langchain.agents import AgentExecutor, create_react_agent
+# pip install langchain-classic langchain-openai pytz
+from langchain_classic.agents import AgentExecutor, create_tool_calling_agent
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.tools import tool
 from langchain_openai import ChatOpenAI
@@ -59,7 +60,9 @@ def calculator(expression: str) -> str:
 tools = [get_current_time, calculator]
 
 # LLM 초기화 (실제 사용 시 API 키 설정 필요)
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.0)
+# Chat Completions 에서 도구를 호출하려면 reasoning_effort="none" 이 필요하다.
+# use_responses_api 를 끄지 않으면 langchain-openai 가 Responses API 로 보내 출력이 문자열이 아닌 블록 목록이 될 수 있다
+llm = ChatOpenAI(model="gpt-6-luna", reasoning_effort="none", use_responses_api=False, temperature=0.0)
 
 # 프롬프트 정의
 prompt = ChatPromptTemplate.from_messages([
@@ -68,8 +71,8 @@ prompt = ChatPromptTemplate.from_messages([
     ("placeholder", "{agent_scratchpad}")
 ])
 
-# ReAct 에이전트 생성
-agent = create_react_agent(llm, tools, prompt)
+# 도구 호출 에이전트 생성 (create_react_agent 는 {tools}, {tool_names} 가 든 ReAct 프롬프트를 요구한다)
+agent = create_tool_calling_agent(llm, tools, prompt)
 
 # 에이전트 실행기 생성
 agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=True)

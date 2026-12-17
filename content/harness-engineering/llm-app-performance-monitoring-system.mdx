@@ -94,8 +94,8 @@ LangChain과 같은 프레임워크는 콜백 (callback) 기능을 통해 LLM �
 ```python
 import os
 from langchain_openai import ChatOpenAI
-from langchain.callbacks.base import BaseCallbackHandler
-from langchain.schema import LLMResult
+from langchain_core.callbacks import BaseCallbackHandler
+from langchain_core.outputs import LLMResult
 from opentelemetry import trace
 from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import TracerProvider
@@ -148,7 +148,7 @@ class CustomLLMMonitoringCallback(BaseCallbackHandler):
 
 
 # LLM 초기화 (실제 API 키 필요)
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0, openai_api_key=os.environ.get("OPENAI_API_KEY"))
+llm = ChatOpenAI(model="gpt-6-luna", reasoning_effort="none", temperature=0, openai_api_key=os.environ.get("OPENAI_API_KEY"))
 
 def run_llm_app(query: str):
     with tracer.start_as_current_span("user_request") as span:

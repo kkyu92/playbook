@@ -116,14 +116,14 @@ for part in multimodal_payload:
 #         "Content-Type": "application/json"
 #     },
 #     json={
-#         "model": "gpt-4o", # or equivalent multimodal model
+#         "model": "gpt-6-luna", # or equivalent multimodal model
 #         "messages": [
 #             {
 #                 "role": "user",
 #                 "content": multimodal_payload
 #             }
 #         ],
-#         "max_tokens": 1000
+#         "max_completion_tokens": 16000  # 추론 토큰 포함
 #     }
 # )
 # print(response.json())

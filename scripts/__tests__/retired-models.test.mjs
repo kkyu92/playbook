@@ -18,19 +18,45 @@ describe("findRetiredModelUsage", () => {
     "claude-5-fable", "claude-3-fable-5-1-202607xx", "claude-5-sonnet",
     "gemini-pro", "gemini-1.5-pro-002", "gemini-1.5-pro-latest", "gemini-1.5-flash", "gemini-2.0-flash",
     "gpt-4", "gpt-4-turbo", "gpt-4-0613", "gpt-4-1106-preview", "gpt-3.5-turbo", "gpt-3.5-turbo-instruct", "gpt-4o-2024-05-13",
+    "gpt-4.1-nano", "o1", "o3-mini", "o3", "o4-mini-2025-04-16",
   ])("%s 는 잡는다", (id) => {
     expect(hits(`model = "${id}"`)).toHaveLength(1);
   });
 
   it.each([
     "claude-opus-5-5", "claude-opus-4-8", "claude-sonnet-4-6", "claude-haiku-4-5", "claude-opus-4-5",
-    "gemini-pro-latest", "gemini-flash-latest", "gemini-2.5-flash", "gemini-3.8-flash", "gpt-4.1", "gpt-4o", "gpt-4o-mini", "gpt-5.6-sol",
+    "gemini-pro-latest", "gemini-flash-latest", "gemini-2.5-flash", "gemini-3.8-flash", "gpt-4.1", "gpt-4o", "gpt-4o-mini", "gpt-5.6-sol", "gpt-6-luna", "gpt-6.2-sol", "foo-o3",
   ])("%s 는 통과한다", (id) => {
     expect(hits(`model = "${id}"`)).toEqual([]);
   });
 
   it("종료 예정 모델은 includeRetiring 일 때만 잡는다", () => {
     expect(hits('model = "gpt-4o-mini"', { includeRetiring: true })[0].message).toContain("2027-01-14");
+    expect(hits('model = "gpt-4.1-mini"', { includeRetiring: true })).toHaveLength(1);
+    expect(hits('model = "gpt-6-luna"', { includeRetiring: true })).toEqual([]);
+  });
+
+  it.each([
+    "from langchain.text_splitter import RecursiveCharacterTextSplitter",
+    "from langchain.agents import AgentExecutor, create_react_agent",
+    "from langchain import hub",
+    "r = openai.ChatCompletion.create(model=m)",
+    "llm = OpenAI(temperature=0)",
+    "llm = ChatOpenAI(temperature=0)",
+  ])("사라진 SDK 호출을 잡는다: %s", (code) => {
+    expect(hits(code)).toHaveLength(1);
+  });
+
+  it.each([
+    "from langchain_text_splitters import RecursiveCharacterTextSplitter",
+    "from langchain.agents import create_agent",
+    "client = OpenAI()",
+    "client = OpenAI(api_key=key, base_url=url)",
+    'llm = ChatOpenAI(model="gpt-6-luna", temperature=0)',
+    "llm = ChatOpenAI(",
+    "o1 = 1",
+  ])("현행 SDK 호출은 통과한다: %s", (code) => {
+    expect(hits(code)).toEqual([]);
   });
 
   it("본문 문장의 언급은 보지 않고, 줄 번호는 본문 기준이다", () => {
@@ -45,7 +71,7 @@ describe("findRetiredModelUsage", () => {
   });
 });
 
-it("활성 엔트리의 코드 예제가 종료된 모델을 부르지 않는다", () => {
+it("활성 엔트리의 코드 예제가 종료됐거나 종료 예고된 모델·사라진 SDK 를 부르지 않는다", () => {
   const dir = path.join(process.cwd(), "content");
   const errors = [];
   for (const file of findMdxFiles(dir)) {
@@ -54,7 +80,7 @@ it("활성 엔트리의 코드 예제가 종료된 모델을 부르지 않는다
     const { data, content } = matter(raw);
     if (data.status === "archived" || rel.startsWith("journal/")) continue; // journal 은 append-only 기록
     const offset = raw.slice(0, raw.length - content.length).split("\n").length - 1;
-    for (const e of findRetiredModelUsage(content)) errors.push(`${rel}:${offset + e.line} ${e.message}`);
+    for (const e of findRetiredModelUsage(content, { includeRetiring: true })) errors.push(`${rel}:${offset + e.line} ${e.message}`);
   }
   expect(errors).toEqual([]);
 });

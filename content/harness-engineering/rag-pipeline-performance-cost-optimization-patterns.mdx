@@ -57,11 +57,11 @@ Retrieval 단계는 사용자의 쿼리에 가장 관련성 높은 문서를 Vec
 ```python
 from langchain_community.vectorstores import FAISS
 from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain.chains import RetrievalQA
-from langchain_community.llms import OpenAI
-from langchain.retrievers import ContextualCompressionRetriever
-from langchain.retrievers.document_compressors import LLMChainExtractor
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_classic.chains import RetrievalQA
+from langchain_openai import ChatOpenAI
+from langchain_classic.retrievers import ContextualCompressionRetriever
+from langchain_classic.retrievers.document_compressors import LLMChainExtractor
 import os
 
 # 예제 문서
@@ -90,14 +90,14 @@ base_retriever = vectorstore.as_retriever(search_kwargs={"k": 5})
 
 # LLM을 활용한 Context 압축 및 재랭킹 (더 비싸지만 정교한 Reranking)
 # OpenAI LLM 대신 Open-source LLM이나 다른 API를 사용할 수 있습니다.
-# llm = OpenAI(openai_api_key="YOUR_OPENAI_API_KEY")
+# llm = ChatOpenAI(model="gpt-6-luna")
 # compressor = LLMChainExtractor.from_llm(llm)
 # compression_retriever = ContextualCompressionRetriever(
 #     base_compressor=compressor, base_retriever=base_retriever
 # )
 
 # 예시를 위해 단순 RetrievalQA만 사용
-qa_chain = RetrievalQA.from_chain_type(llm=OpenAI(temperature=0), retriever=base_retriever) # Replace with actual LLM init if needed
+qa_chain = RetrievalQA.from_chain_type(llm=ChatOpenAI(model="gpt-6-luna"), retriever=base_retriever) # Replace with actual LLM init if needed
 
 query = "RAG 파이프라인에서 성능과 비용을 어떻게 최적화할 수 있나요?"
 response = qa_chain.invoke({"query": query})

@@ -42,11 +42,11 @@ source: gap-pull
 다음은 Python에서 LangChain을 활용하여 에이전트의 관측 가능성을 높이는 간단한 코드 예제입니다.
 
 ```python
-# pip install langchain langchain-openai tavily-python
+# pip install langchain-classic langchain-openai tavily-python
 import os
 from langchain_openai import ChatOpenAI
-from langchain.agents import AgentExecutor, create_openai_tools_agent
-from langchain import hub
+from langchain_classic.agents import AgentExecutor, create_openai_tools_agent
+from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.tools import tool
 
 # 환경 변수 설정 (실제 사용 시 보안에 유의)
@@ -75,9 +75,15 @@ def analyze_data(data: str) -> str:
     return "No specific insights found."
 
 # LLM 및 툴 설정
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
+# Chat Completions 에서 도구를 호출하려면 reasoning_effort="none" 이 필요하다.
+# use_responses_api 를 끄지 않으면 langchain-openai 가 Responses API 로 보내 출력이 문자열이 아닌 블록 목록이 될 수 있다
+llm = ChatOpenAI(model="gpt-6-luna", reasoning_effort="none", use_responses_api=False, temperature=0.7)
 tools = [search_web, analyze_data]
-prompt = hub.pull("hwchase17/openai-tools-agent") # 에이전트 프롬프트 템플릿
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are a helpful assistant"),
+    ("human", "{input}"),
+    ("placeholder", "{agent_scratchpad}"),
+])
 
 # 에이전트 생성
 agent = create_openai_tools_agent(llm, tools, prompt)

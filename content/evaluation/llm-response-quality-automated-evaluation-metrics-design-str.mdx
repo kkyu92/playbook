@@ -113,12 +113,13 @@ def evaluate_llm_response(question: str, target_response: str, gold_standard: st
 
     try:
         response = openai.chat.completions.create(
-            model="gpt-4o", # 또는 다른 강력한 LLM 모델
+            model="gpt-6-luna", # 또는 다른 강력한 LLM 모델
             messages=[
                 {"role": "system", "content": "You are a helpful assistant."},
                 {"role": "user", "content": prompt}
             ],
             response_format={ "type": "json_object" },
+            reasoning_effort="none",
             temperature=0.0 # 평가의 일관성을 위해 낮은 온도 설정
         )
         evaluation_result = json.loads(response.choices[0].message.content)
@@ -138,7 +139,7 @@ if __name__ == "__main__":
     print(f"Evaluation Result: {result}")
 ```
 
-이 예시에서는 `openai.chat.completions.create`를 사용하여 평가자 LLM(여기서는 `gpt-4o`)을 호출합니다. 중요한 것은 평가 프롬프트(prompt)에 평가 기준(`criteria`), 원본 질문(`question`), 대상 응답(`target_response`), 그리고 가능하다면 정답(`gold_standard`)을 명확하게 포함하는 것입니다. `response_format`을 `json_object`로 설정하여 파싱을 용이하게 합니다.
+이 예시에서는 `openai.chat.completions.create`를 사용하여 평가자 LLM(여기서는 `gpt-6-luna`)을 호출합니다. 중요한 것은 평가 프롬프트(prompt)에 평가 기준(`criteria`), 원본 질문(`question`), 대상 응답(`target_response`), 그리고 가능하다면 정답(`gold_standard`)을 명확하게 포함하는 것입니다. `response_format`을 `json_object`로 설정하여 파싱을 용이하게 합니다.
 
 ## 트레이드오프
 

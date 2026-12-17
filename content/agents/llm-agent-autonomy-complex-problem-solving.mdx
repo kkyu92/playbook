@@ -117,7 +117,7 @@ python_executor = Tool("python_executor", "Python 코드를 실행합니다.", e
 
 class LLM:
     # 실제 LLM API 호출을 시뮬레이션
-    def __init__(self, model_name="gpt-4o"):
+    def __init__(self, model_name="gpt-6-luna"):
         self.model_name = model_name
 
     def invoke(self, prompt: str) -> str:

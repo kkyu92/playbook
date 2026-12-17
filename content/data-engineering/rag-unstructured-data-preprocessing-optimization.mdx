@@ -72,7 +72,7 @@ source: gap-pull
 ```python
 import os
 from unstructured.partition.pdf import partition_pdf
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 def preprocess_pdf_document(pdf_path: str, chunk_size: int = 1000, chunk_overlap: int = 200):
     elements = partition_pdf(filename=pdf_path, extract_images_as_text=False, include_page_breaks=False)

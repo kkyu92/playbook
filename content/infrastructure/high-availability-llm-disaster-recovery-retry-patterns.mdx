@@ -42,7 +42,7 @@ def call_llm_with_retry(prompt: str, max_retries: int = 5, base_delay: float = 1
     for i in range(max_retries):
         try:
             response = client.chat.completions.create(
-                model="gpt-4o",
+                model="gpt-6-luna",
                 messages=[{"role": "user", "content": prompt}]
             )
             return response.choices[0].message.content
@@ -68,7 +68,7 @@ def call_llm_with_retry(prompt: str, max_retries: int = 5, base_delay: float = 1
 반복적인 오류가 발생하거나 서비스 제공자가 장시간 장애 상태일 때, 불필요한 재시도를 막고 시스템 리소스 고갈을 방지하기 위해 회로 차단기(Circuit Breaker) 패턴을 적용할 수 있습니다. 이는 특정 기간 동안 오류율이 임계값을 초과하면 LLM API 호출을 자동으로 차단하고, 일정 시간이 지난 후 다시 서비스 상태를 확인(half-open)하여 정상 복구 여부를 판단합니다.
 
 ```python
-from tenacity import retry, wait_exponential, stop_after_attempt, before_sleep, after_log
+from tenacity import retry, wait_exponential, stop_after_attempt, before_sleep_log, after_log
 import logging
 from pybreaker import CircuitBreaker, CircuitBreakerError
 
@@ -77,23 +77,23 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # Circuit Breaker 설정
-# 5초 동안 3번 실패하면 회로 차단 (closed -> open)
+# 연속 3번 실패하면 회로 차단 (closed -> open)
 # 60초 후 half-open 상태로 전환하여 서비스 복구 시도
 llm_breaker = CircuitBreaker(fail_max=3, reset_timeout=60, exclude=[TypeError])
 
 @retry(wait=wait_exponential(multiplier=1, min=1, max=10),
        stop=stop_after_attempt(5),
-       before_sleep=before_sleep(logger.info),
-       after_log=after_log(logger, logging.DEBUG))
+       before_sleep=before_sleep_log(logger, logging.INFO),
+       after=after_log(logger, logging.DEBUG))
 def reliable_llm_call(prompt: str):
     """
     Circuit Breaker와 Exponential Backoff를 통합한 LLM 호출 함수
     """
     try:
-        with llm_breaker:
+        with llm_breaker.calling():
             print(f"LLM 호출 시도: {prompt[:30]}...")
             response = client.chat.completions.create(
-                model="gpt-4o",
+                model="gpt-6-luna",
                 messages=[{"role": "user", "content": prompt}]
             )
             return response.choices[0].message.content

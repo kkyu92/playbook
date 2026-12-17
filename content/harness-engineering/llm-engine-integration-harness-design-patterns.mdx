@@ -53,7 +53,7 @@ class OpenAIAdapter(LLMService):
         # Assume OpenAI client exists and is initialized here
         self.client = "OpenAIClient(api_key=api_key)"
 
-    def generate_text(self, prompt: str, model: str = "gpt-4o", temperature: float = 0.7) -> str:
+    def generate_text(self, prompt: str, model: str = "gpt-6-luna", temperature: float = 0.7) -> str:
         # Simulate API call
         print(f"OpenAI: Generating text for '{prompt}' with model {model}")
         return "Generated text from OpenAI"
@@ -94,7 +94,7 @@ class LLMRouter:
 # anthropic_adapter = AnthropicAdapter(api_key="sk-anthropic-...")
 # router = LLMRouter({"openai": openai_adapter, "anthropic": anthropic_adapter})
 
-# response_gpt = router.route_and_generate("Write a poem about AI.", preferred_llm="openai", model="gpt-4o")
+# response_gpt = router.route_and_generate("Write a poem about AI.", preferred_llm="openai", model="gpt-6-luna")
 # response_claude = router.route_and_generate("Summarize this document.", preferred_llm="anthropic", model="claude-sonnet-5-5")
 ```
 

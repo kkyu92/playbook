@@ -65,7 +65,7 @@ graph TD
     D --> E[관련 문서 청크] 
     E --> F{"재순위화 (선택 사항)"}
     F --> G[LLM 프롬프트 증강]
-    G --> H["LLM (예: GPT-4o)"]
+    G --> H["LLM (예: GPT-6 Luna)"]
     H --> I[최종 응답 / 작업 수행]
     subgraph "Data Ingestion & Indexing"
         J[원본 문서] --> K[청킹]
@@ -87,8 +87,8 @@ from langchain_community.document_loaders import TextLoader
 from langchain_community.vectorstores import Chroma
 from langchain_openai import OpenAIEmbeddings
 from langchain_openai import ChatOpenAI
-from langchain.chains import RetrievalQA
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_classic.chains import RetrievalQA
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 import os
 
 # 환경 변수 설정 (OpenAI API 키)
@@ -114,8 +114,8 @@ vectorstore = Chroma.from_documents(chunks, embeddings, persist_directory="./chr
 retriever = vectorstore.as_retriever()
 
 # 4. RAG Chain 구축 (Build RAG Chain)
-# OpenAI의 GPT-4o 모델을 사용하여 LLM을 초기화하고 RetrievalQA 체인을 만듭니다.
-llm = ChatOpenAI(model_name="gpt-4o", temperature=0)
+# OpenAI의 GPT-6 Luna 모델을 사용하여 LLM을 초기화하고 RetrievalQA 체인을 만듭니다.
+llm = ChatOpenAI(model="gpt-6-luna", reasoning_effort="none", temperature=0)
 qa_chain = RetrievalQA.from_chain_type(llm, chain_type="stuff", retriever=retriever)
 
 # 5. 에이전트 질의 (Agent Query)

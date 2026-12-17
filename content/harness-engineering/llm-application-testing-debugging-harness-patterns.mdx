@@ -62,7 +62,7 @@ def run_regression_test(llm_client, dataset):
         try:
             # LLM 호출 (예시: OpenAI API)
             response = llm_client.chat.completions.create(
-                model="gpt-4o",
+                model="gpt-6-luna",
                 messages=[{"role": "user", "content": prompt}]
             )
             actual_response = response.choices[0].message.content

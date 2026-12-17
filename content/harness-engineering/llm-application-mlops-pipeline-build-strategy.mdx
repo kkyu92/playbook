@@ -81,8 +81,9 @@ def run_prompt_test(model_name: str, prompt_template: str, test_cases: list):
                     {"role": "system", "content": system_message},
                     {"role": "user", "content": user_message}
                 ],
+                reasoning_effort="none",  # 추론 토큰도 아래 한도에 포함된다
                 temperature=0.7,
-                max_tokens=150
+                max_completion_tokens=150
             )
             output = response.choices[0].message.content
             is_pass = any(keyword in output for keyword in test_case["expected_output_keywords"])
@@ -105,7 +106,7 @@ def run_prompt_test(model_name: str, prompt_template: str, test_cases: list):
     return results
 
 if __name__ == "__main__":
-    MODEL = os.getenv("LLM_MODEL", "gpt-4o-mini")
+    MODEL = os.getenv("LLM_MODEL", "gpt-6-luna")
     PROMPT_TEMPLATE = "Summarize the following text for a {audience}: {text}"
     TEST_CASES = [
         {

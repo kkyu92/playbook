@@ -203,7 +203,7 @@ class LLMHarness:
 if __name__ == "__main__":
     # 1. LLM 클라이언트 초기화
     # 실제 환경에서는 `os.environ.get("OPENAI_API_KEY")` 등으로 API 키 관리
-    llm_client = LLMClient(model_name="gpt-4o-mini", api_key="sk-xxxx")
+    llm_client = LLMClient(model_name="gpt-6-luna", api_key="sk-xxxx")
 
     # 2. 평가 메트릭 정의
     metrics = [RelevanceMetric(), SafetyMetric()]
