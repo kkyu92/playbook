@@ -19,6 +19,13 @@
 **그때까지**: content 가 바뀌는 push 마다 이 워커 전달만 실패하고 #6218 에 코멘트가 쌓인다 (이제 사유 포함). 누락분은 사이클이 로컬 인증으로 수동 전달 — 1705(21건), 1725(16건) 전달 완료.
 **관련**: `docs/solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed.md`
 
+## [P1] 코드 예제의 gpt-4o·gpt-4o-mini 교체 — 2027-01-14 종료 (cycle 1752)
+
+**상태**: 🟡 OPEN — 허브 사이클이 처리 가능.
+**근거**: OpenAI 폐기 표 (https://developers.openai.com/api/docs/deprecations) — 둘 다 2027-01-14 종료, 대체 `gpt-6-luna`.
+**할 일**: 활성 글 예제 교체 → `scripts/lib/retired-models.mjs` 의 해당 규칙을 `RETIRING_MODELS` 에서 `RETIRED_MODELS` 로 이동 (CI 검사 대상이 됨). 새 모델의 `max_tokens`·`temperature` 지원 여부를 문서로 먼저 확인할 것.
+**같은 목록**: `claude-opus-4-5` 2027-01-22 종료 (활성 글 예제에서는 쓰는 곳 없음).
+
 ## [DONE 2026-12-10] pnpm 12 정식 마이그레이션 (cycle 1612 진단 → cycle 1637 해소)
 
 **해소 (cycle 1637)**: overrides / onlyBuiltDependencies 를 `pnpm-workspace.yaml` 로 이전, package.json "pnpm" field 제거, workflow 12개 pnpm `version: 10` → 12. **lockfile 무변경** (lockfileVersion 9.0 을 pnpm 10.34.9 / 12.26.0 둘 다 `--frozen-lockfile` 로 수용 — scratch 복사본 실측). `verifyDepsBeforeRun: false` 우회 제거 (설정이 보이니 검사 통과).
