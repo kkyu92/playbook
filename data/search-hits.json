@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1366,
+  "totalInvocations": 1368,
   "skipped": 33,
-  "searched": 1333,
-  "hit": 721,
+  "searched": 1335,
+  "hit": 723,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T20:03:57.793Z",
+  "lastUpdated": "2026-12-17T20:11:52.141Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -496,9 +496,12 @@
     "journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve": 1,
     "reports/ai-roi-business-value-report-generation": 1,
     "project-ops/claude-api-key-security-audit-usage-pattern-validation": 1,
-    "harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns": 1,
+    "harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns": 2,
     "project-ops/ai-coding-agent-worktree-cleanup-automation": 1,
-    "context-engineering/agent-parallel-execution-isolation-git-worktree-patterns": 1
+    "context-engineering/agent-parallel-execution-isolation-git-worktree-patterns": 1,
+    "harness-engineering/agent-harness-context-management-optimization": 1,
+    "infrastructure/gemini-custom-agent-token-cost-4x-increase-mitigation": 1,
+    "context-engineering/rag-agent-memory-version-control-lambdadb": 1
   },
   "noMatchQueries": [
     {
@@ -620,6 +623,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 145,
-  "totalQueries": 1410
+  "keywordSearched": 147,
+  "totalQueries": 1412
 }

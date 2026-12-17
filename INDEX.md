@@ -1,5 +1,5 @@
 # Playbook Wiki Index
-Updated: 2026-12-18T19:56:07.137Z
+Updated: 2026-12-18T19:56:07.527Z
 
 ## 엔트리 (1153개)
 
@@ -144,7 +144,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Local Meeting AI Integration — On-Premise Transcription & Decision Wiki Search](wiki/context-engineering/local-meeting-transcription-decision-wiki-ai-integration) — confidence: 1, status: archived
 - [On-Device Vector DB — JIT Semantic Search Optimization](wiki/context-engineering/on-device-vector-db-jit-semantic-search) — confidence: 1, status: draft
 - [Qwen 3.8 Omni Flash - Multimodal LLM Performance and Integration Strategies](wiki/context-engineering/qwen-3-8-omni-flash-performance-integration) — confidence: 1, status: draft
-- [RAG Index & Agent Memory Versioning - Git-like Management with LambdaDB](wiki/context-engineering/rag-agent-memory-version-control-lambdadb) — confidence: 1, status: draft
+- [RAG 지식 베이스 버전 관리 — 되돌리기, 동시 수정, 그때 답의 근거 찾기](wiki/context-engineering/rag-agent-memory-version-control-lambdadb) — confidence: 1, status: draft
 - [Rust Turbovec — JIT 의미 검색 및 로컬 임베딩 성능 최적화](wiki/context-engineering/rust-turbovec-jit-semantic-search-embedding-optimization) — confidence: 1, status: draft
 - [Silent Drift Family Pattern — 13 fork + 차원 직교 fork 회귀 패턴 첫 evidence + 강한·약한 의도 보존 분류 동시 적용 + 약한 결론 N=1 메타 lens (entry 자체 dogfood)](wiki/context-engineering/silent-drift-family-pattern) — confidence: 4, status: complete
 - [Sovereign AI Strategy — Open-Weight 모델 활용 및 지능 계층 소유권 확보](wiki/context-engineering/sovereign-ai-open-weight-models-strategy) — confidence: 1, status: draft
