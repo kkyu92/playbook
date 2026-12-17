@@ -1,13 +1,7 @@
-name: "🔒 Incident Auto-Close (worker fix merged)"
+name: "🔒 Incident Auto-Close (복구된 워커 이슈 닫기)"
 
-# Phase 4b — closed-loop auto-close 완성.
-#
-# 매일 1회 (Cloudflare worker dispatch). hub 의 open `inbound,incident` issue 중
-# fingerprint commit hash 가 워커 (moneyballscore / blog-autopilot) main 에 머지됐고
-# 머지 후 N일 (3) 경과 = auto-close + comment 박제.
-#
-# 정합: cycle 1051 carry-over (hub bulk close 90 manual evidence) — 자동화 4차원 closed-loop.
-# 패턴 참조: incident-followup.yml (워커 reminder), weekly-triage.yml (jq 검색).
+# 매일 1회. 워커에서 온 열린 실패 이슈(inbound) 중 실제로 복구된 것을 닫는다.
+# 판정 기준과 배경: scripts/close-recovered-incidents.mjs
 
 on:
   workflow_dispatch:  # manual dispatch (디버그용)
@@ -21,103 +15,19 @@ permissions:
 jobs:
   auto_close:
     runs-on: ubuntu-latest
-    env:
-      GRACE_DAYS: 3
-      WORKER_REPOS: kkyu92/moneyballscore kkyu92/blog-autopilot
     steps:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Collect open hub incidents
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - name: Close recovered incidents
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-
-          gh issue list \
-            --repo kkyu92/playbook \
-            --state open \
-            --label "inbound,incident" \
-            --limit 500 \
-            --json number,title,body,createdAt \
-            > /tmp/hub_incidents.json
-
-          # Strip unescaped control chars (U+0000-U+001F) from issue bodies.
-          # gh issue list may return JSON with raw control chars in body strings,
-          # which causes jq parse errors in the Match step.
-          # Note: python3 -c "..." used instead of heredoc to keep content at
-          # proper YAML block scalar indentation (column-0 heredoc body breaks
-          # GitHub's YAML parser — reports "workflow file issue" on every push).
-          python3 -c "
-          import json, re
-          data = json.loads(open('/tmp/hub_incidents.json').read(), strict=False)
-          for d in data: d['body'] = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', '', d.get('body') or '')
-          json.dump(data, open('/tmp/hub_incidents.json', 'w'))
-          "
-
-          echo "open incidents: $(jq length /tmp/hub_incidents.json)"
-
-      - name: Match fingerprint commit + worker main + grace period
-        env:
-          GH_TOKEN: ${{ secrets.GH_PAT }}  # PAT required for cross-repo (moneyball) read access
-        run: |
-          set -euo pipefail
-
-          NOW=$(date -u +%s)
-          GRACE_SEC=$((GRACE_DAYS * 86400))
-          CLOSED=0
-          SKIPPED=0
-
-          while read -r row; do
-            INC_NUM=$(echo "$row" | jq -r .number)
-            INC_TITLE=$(echo "$row" | jq -r .title)
-            INC_BODY=$(echo "$row" | jq -r .body)
-            INC_CREATED=$(echo "$row" | jq -r .createdAt)
-
-            # commit hash 추출 (title 또는 body 의 sha — 7~40자 abbreviated/full 허용)
-            HASH=$(echo "$INC_TITLE $INC_BODY" | grep -oE '[a-f0-9]{7,40}' | head -1 || true)
-            if [ -z "$HASH" ]; then
-              SKIPPED=$((SKIPPED+1))
-              continue
-            fi
-
-            # 워커 repo 매칭 (body 의 'from <repo>' parse)
-            WORKER_REPO=""
-            for WR in $WORKER_REPOS; do
-              SHORT=$(basename "$WR")
-              if echo "$INC_BODY" | grep -q "$WR\|$SHORT"; then
-                WORKER_REPO="$WR"
-                break
-              fi
-            done
-            [ -z "$WORKER_REPO" ] && WORKER_REPO=kkyu92/moneyballscore  # default
-
-            # 워커 main 에 commit 있나 (GH_PAT 으로 cross-repo 접근 / 실패 시 "" 반환)
-            MERGED=$(gh api "repos/$WORKER_REPO/commits/$HASH" 2>/dev/null | jq -r '.sha // ""' 2>/dev/null || true)
-            if [ -z "$MERGED" ]; then
-              SKIPPED=$((SKIPPED+1))
-              continue
-            fi
-
-            # grace period (created_at + GRACE_DAYS)
-            CREATED_EPOCH=$(date -u -d "$INC_CREATED" +%s 2>/dev/null || gdate -u -d "$INC_CREATED" +%s)
-            AGE=$((NOW - CREATED_EPOCH))
-            if [ "$AGE" -lt "$GRACE_SEC" ]; then
-              SKIPPED=$((SKIPPED+1))
-              continue
-            fi
-
-            COMMENT="Auto-close (incident-auto-close.yml). fingerprint commit \`${HASH:0:7}\` 워커 ($WORKER_REPO) main 머지 확인 + grace ${GRACE_DAYS}d 경과. raw evidence file raw-sources/_archive 보존."
-
-            gh issue close "$INC_NUM" --repo kkyu92/playbook --comment "$COMMENT" || {
-              echo "⚠️ close failed #$INC_NUM (already closed or error) — skipping"
-              SKIPPED=$((SKIPPED+1))
-              continue
-            }
-            CLOSED=$((CLOSED+1))
-          done < <(jq -c '.[]' /tmp/hub_incidents.json)
-
-          echo "closed: $CLOSED / skipped: $SKIPPED"
+          GH_TOKEN: ${{ secrets.GH_PAT }}  # 워커 저장소의 실행 기록을 읽어야 해서 PAT 필요
+        run: node scripts/close-recovered-incidents.mjs
 
       - name: Self-report on failure
         if: failure()
@@ -131,9 +41,9 @@ jobs:
           EXISTING=$(gh issue list \
             --state open \
             --label "hub-self-report" \
-            --limit 1 \
-            --json number \
-            | jq -r '.[0].number // empty')
+            --limit 100 \
+            --json number,title \
+            | jq -r '[.[] | select(.title | contains("incident-auto-close.yml"))][0].number // empty')
 
           BODY="🚨 incident-auto-close.yml run #${GITHUB_RUN_NUMBER} 실패. Run: ${RUN_URL}"
 

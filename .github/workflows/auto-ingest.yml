@@ -667,9 +667,9 @@ jobs:
           EXISTING=$(gh issue list \
             --state open \
             --label "hub-self-report" \
-            --limit 1 \
-            --json number \
-            | jq -r '.[0].number // empty')
+            --limit 100 \
+            --json number,title \
+            | jq -r '[.[] | select(.title | contains("auto-ingest.yml"))][0].number // empty')
 
           COMMENT_BODY=$(cat <<EOF
           🚨 추가 실패 감지 (${NOW})
@@ -707,7 +707,7 @@ jobs:
           EOF
           )
             gh issue create \
-              --title "🚨 허브 auto-ingest 실패 — silent drop 방어" \
+              --title "🚨 허브 auto-ingest.yml 실패 — silent drop 방어" \
               --body "$ISSUE_BODY" \
               --label "inbound,incident,hub-self-report" \
               --assignee kkyu92

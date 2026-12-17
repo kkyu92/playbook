@@ -1,6 +1,6 @@
 // 실패한 채 방치된 워크플로 찾기 — find-failing-workflows.mjs 가 사용.
 
-const FAILED = new Set(["failure", "startup_failure", "timed_out"]);
+export const FAILED = new Set(["failure", "startup_failure", "timed_out"]);
 
 /** 최신순 실행 목록에서 마지막 성공 이후 이어진 실패. skipped·cancelled 는 성공도 실패도 아니라 건너뛴다. */
 export function failureStreak(runs) {

@@ -214,9 +214,9 @@ jobs:
           EXISTING=$(gh issue list \
             --state open \
             --label "hub-self-report" \
-            --limit 1 \
-            --json number \
-            | jq -r '.[0].number // empty')
+            --limit 100 \
+            --json number,title \
+            | jq -r '[.[] | select(.title | contains("incident-followup.yml"))][0].number // empty')
 
           BODY="🚨 incident-followup.yml run #${GITHUB_RUN_NUMBER} 실패 — D5 cron 결과 확인 필요. silent drop 우려.
 

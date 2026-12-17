@@ -182,3 +182,32 @@ describe("workflow node 버전 단일 출처 (.nvmrc)", () => {
     expect(findNodePinGaps(job([{ uses: "actions/checkout@v5", with: { path: "sub" } }, ok]))).toHaveLength(1);
   });
 });
+
+// hub-self-report 라벨은 모든 워크플로가 함께 쓴다. 라벨만으로 첫 이슈를 고르면 다른 워크플로의 이슈에
+// 댓글이 달려 새 실패가 묻힌다 (cycle 1770: 4개 파일). 조회는 제목으로 거르고, 그 문자열이 만드는 제목에도 있어야 한다.
+function findSelfReportGaps(text) {
+  const gaps = [];
+  const titles = [...text.matchAll(/--title "([^"]*)"/g)].map((m) => m[1]);
+  const lookups = text.matchAll(/EXISTING=\$\(((?:[^\n]*\\\n)*[^\n]*)/g);
+  for (const [, cmd] of lookups) {
+    if (!/hub-self-report/.test(cmd)) continue;
+    const key = cmd.match(/\.title \| contains\("([^"]+)"\)/)?.[1] ?? cmd.match(/--search "(\S+) in:title"/)?.[1];
+    if (!key) gaps.push("제목으로 거르지 않음");
+    else if (!titles.some((t) => t.includes(key))) gaps.push(`만드는 제목에 "${key}" 없음`);
+  }
+  return gaps;
+}
+
+describe("workflow 자가 보고 이슈 조회", () => {
+  it.each(files)("%s 는 자기 이슈에만 댓글을 단다", (f) => {
+    expect(findSelfReportGaps(fs.readFileSync(path.join(WORKFLOWS_DIR, f), "utf-8"))).toEqual([]);
+  });
+
+  it("라벨만 보거나 제목이 어긋난 조회를 잡음 (회귀 재현)", () => {
+    const lookup = (jq) => `EXISTING=$(gh issue list \\\n  --label "hub-self-report" \\\n  --jq '${jq}')\n`;
+    const select = '[.[] | select(.title | contains("a.yml"))][0].number';
+    expect(findSelfReportGaps(lookup(".[0].number"))).toEqual(["제목으로 거르지 않음"]);
+    expect(findSelfReportGaps(`${lookup(select)}--title "a 실패"`)).toEqual(['만드는 제목에 "a.yml" 없음']);
+    expect(findSelfReportGaps(`${lookup(select)}--title "a.yml 실패"`)).toEqual([]);
+  });
+});

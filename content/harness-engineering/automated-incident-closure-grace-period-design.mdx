@@ -1,5 +1,5 @@
 ---
-title: 자동 incident 종결 grace period 설계 — 성급한 close 방지
+title: 자동 incident 종결 설계 — 복구 확인과 grace period
 category: harness-engineering
 date: "2026-07-07"
 tags:
@@ -8,94 +8,71 @@ tags:
   - grace-period
   - closed-loop
   - harness-engineering
-confidence: 2
-last_verified: "2026-07-07"
+confidence: 3
+last_verified: "2026-12-18"
 connections:
   - harness-engineering/inbound-incident-branch-type-triage-matrix
   - harness-engineering/monitoring-window-lag-false-positive-detection
 status: complete
-description: 자동 incident 종결 워크플로에 grace period가 필요한 이유와 적정 값 설계. fingerprint commit이 워커 main에 merge됐더라도 즉시 close하면 false positive close가 발생한다.
+description: 실패 이슈를 자동으로 닫을 때는 커밋이나 경과 시간이 아니라 같은 워크플로의 이후 실행 결과로 복구를 확인한다. 실패 커밋이 main에 있는지 보는 조건은 늘 참이다.
 type: entry
 source: harness-engineering
 ---
 
-자동 incident 종결 시스템(incident-auto-close.yml)은 "워커 fix merge 확인"만으로 즉시 close하지 않고 **N일 grace period**를 두어 성급한 close를 방지한다.
+실패 이슈를 자동으로 닫으려면 "고쳐졌다"를 무엇으로 확인할지 정해야 한다. 기다리는 기간(grace period)은 그 확인을 보조할 뿐 대신하지 못한다.
 
-## 왜 grace period가 필요한가
+## 커밋으로 확인하면 안 되는 이유
 
-### 문제 1 — 일시적(transient) CI 실패
+허브의 `incident-auto-close.yml`은 2026년 5월부터 12월까지 이렇게 판정했다.
 
-CI가 실패한 시점의 fingerprint commit이 워커 main에 있더라도, 그 commit이 fix를 포함한다는 보장이 없다. fix commit이 별도로 push되는 경우:
+1. 이슈 제목과 본문에서 처음 나오는 커밋 SHA를 찾는다.
+2. 그 커밋이 워커 저장소에 있으면 "수정이 머지됐다"고 본다.
+3. 이슈가 생긴 지 3일이 지났으면 닫는다.
 
 ```
-[실패] commit A (버그 포함) → CI fail → inbound incident 생성
-                                         │
-[fix]  commit B (버그 수정)              │
-       ↓                                 │
-       워커 main에 merge                 │
-       ↓                                 │
-[auto-close 시도] commit A의 hash가 main에 있는가? → YES (A는 B에 의해 fix됐지만 여전히 main history에 있음)
+commit A (버그) → CI 실패 → 이슈 생성, 제목에 A의 SHA
+commit B (수정) → CI 성공
+
+"A가 main에 있는가?" → B가 있든 없든 항상 예
 ```
 
-grace period 없이 즉시 close하면: commit A를 포함한 배포가 아직 트래픽을 받고 있을 수 있고, incident가 재발할 수 있다.
+이슈에 적힌 SHA는 수정 커밋이 아니라 **실패한 커밋**이다. 2번 조건은 늘 참이라 실제로는 3일이 지나면 무조건 닫혔다.
 
-### 문제 2 — CI 재실행 시간 필요
+반대 문제도 있었다. 상태 점검처럼 커밋과 무관한 실패는 이슈에 SHA가 없다. 본문의 실행 번호(`49186288070`)가 SHA 정규식 `[a-f0-9]{7,40}`에 걸려 조회에 실패했고, 복구돼도 닫히지 않았다.
 
-fix commit merge 후 CI 재실행까지 수 분~수십 분이 걸린다. CI가 GREEN 되기 전에 incident를 close하면 실제 fix 확인 전에 닫히는 것이다.
+### 실측
 
-### 문제 3 — fix가 즉시 배포되지 않는 경우
+| 항목 | 결과 |
+|---|---|
+| 자동으로 닫힌 이슈 | 68건 (CI 64, Vercel 배포 4) |
+| main CI 이슈 58건 중 닫힐 때 CI가 성공이던 것 | 58건 |
+| 2026-12-18에 열려 있던 워크플로형 이슈 | 5건, 모두 자동으로 닫힐 수 없는 상태 |
 
-fix가 main에 merge됐지만 배포(Vercel/서버)가 지연되는 경우, incident를 close해도 사용자는 여전히 영향을 받고 있을 수 있다.
+main CI 이슈 중 잘못 닫힌 사례는 없었다. 닫힐 때마다 CI가 이미 복구돼 있어 조건의 결함이 드러나지 않았다.
 
-## 허브 incident-auto-close.yml의 grace period 설계
+## 복구를 확인하는 조건
 
-```yaml
-GRACE_DAYS: 3  # 72시간
-```
+이슈를 만든 실행의 워크플로를 찾아, 같은 브랜치의 이후 실행을 본다. 아래를 모두 만족해야 닫는다.
 
-**조건**: `incident 생성 시각 + GRACE_DAYS ≤ 현재 시각`
+| 조건 | 빠뜨리면 |
+|---|---|
+| 이슈가 생긴 뒤 성공한 실행이 있다 | 이슈 이전의 성공을 복구로 본다 |
+| 성공·실패로 끝난 최신 실행이 성공이다 | 건너뛰거나 취소된 실행이 실패를 가린다 |
+| 최근 3일 동안 실패가 없다 | 성공과 실패를 오가는 작업을 닫자마자 같은 이슈가 다시 생긴다 |
+| 이슈가 생긴 지 3일이 지났다 | 원인을 볼 시간 없이 닫힌다 |
 
-```bash
-CREATED_EPOCH=$(date -u -d "$INC_CREATED" +%s)
-AGE=$((NOW - CREATED_EPOCH))
-if [ "$AGE" -lt "$GRACE_SEC" ]; then
-  SKIPPED=$((SKIPPED+1))
-  continue
-fi
-```
+예외는 세 가지다.
 
-3일은 다음을 보장하기 위한 경험값:
-1. CI 재실행 + GREEN 확인 (일반적으로 수 분, 최대 30분)
-2. 배포 완료 (Vercel 배포 수 분)
-3. 사용자 feedback loop 완료 (1-2일이면 재발 여부 확인 가능)
-4. monitoring false positive 필터링 (모니터링 주기가 24h이므로 3d = 3회 체크)
+- **브랜치가 삭제됨**: 더 실행될 일이 없으므로 닫는다.
+- **Vercel 배포 실패**: 워크플로 실행이 없으므로 최근 Production 배포의 상태로 같은 판정을 한다. 새 배포가 성공하면 이전 배포는 `inactive`로 바뀌므로 성공으로 친다.
+- **성공으로 끝나면서 문제를 알리는 실행**: 감시 작업은 이상을 찾아도 실행 자체는 성공이다. 이후의 성공이 복구를 뜻하지 않으므로 사람이 판단하게 남긴다.
 
-## grace period 기간 중 인바운드 이슈 상태
+판정은 `scripts/lib/incident-recovery.mjs`, 실행은 `scripts/close-recovered-incidents.mjs --dry-run`으로 볼 수 있다.
 
-grace period 동안 인바운드 이슈는 **정상적으로 OPEN 상태**다. 이는:
+## grace period 3일의 근거
 
-- 처리 실패가 아니라 **의도된 대기**
-- 자동 시스템이 올바르게 동작하고 있는 신호
-- 수동 close/triage 불필요
+정확히 3일이어야 할 이유는 없다. 하루 한 번 도는 작업이면 성공이 세 번 쌓이는 기간이라 이전 값을 그대로 썼다. 주 1회 도는 작업에서는 성공 한 번으로 닫히고, 그 작업까지 여러 번 확인하려면 기간 대신 연속 성공 횟수로 재야 한다.
 
-**cycle 1370 사례** (`#2246`, `#2245`):
-```
-생성: 2026-07-06T05:03 (moneyball main CI 실패)
-grace 3d → auto-close 예정: ~2026-07-09T05:03
-현재 상태: OPEN (정상 — 아직 grace period 중)
-```
+## 조회 실패를 숨기지 않기
 
-## grace period 값 조정 기준
-
-| 상황 | 권장 값 | 이유 |
-|---|---|---|
-| 소규모 서비스, 빠른 배포 | 1-2일 | 배포 지연 없음 |
-| 다수 사용자, 중요 서비스 | 3-7일 | 사용자 feedback 수렴 충분 |
-| 현재 허브 (moneyball inbound) | 3일 | 빠른 cycle + 모니터링 24h × 3회 |
-
-## false positive close 방지 효과
-
-grace period + fingerprint commit 매칭의 조합:
-1. 짧은 transient 실패: 같은 fingerprint commit이 짧은 grace 후 close → transient 자연 소멸
-2. 지속적 실패: grace 경과 후에도 재발 → 별도 inbound issue 생성 → 재집계
-3. 성급한 close 없음 → 사용자 재오픈 없음
+이전 워크플로는 저장소 조회가 실패해도 빈 값으로 바꿔 "건너뜀"으로 셌다. 토큰이 만료돼도 성공으로 끝난다는 뜻이다. 지금은 확인 실패를 따로 세고, 확인한 이슈가 모두 실패하면 워크플로도 실패한다.

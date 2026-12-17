@@ -300,9 +300,9 @@ jobs:
           EXISTING=$(gh issue list \
             --state open \
             --label "hub-self-report" \
-            --limit 1 \
-            --json number \
-            --jq '.[0].number // empty')
+            --limit 100 \
+            --json number,title \
+            --jq '[.[] | select(.title | contains("notify-workers.yml"))][0].number // empty')
 
           FAILED_WORKERS=$(paste -sd, /tmp/notify-failed.txt 2>/dev/null || true)
           REASONS=$(cat /tmp/notify-failed-reasons.txt 2>/dev/null || true)

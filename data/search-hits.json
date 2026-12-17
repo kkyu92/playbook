@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1359,
+  "totalInvocations": 1360,
   "skipped": 33,
-  "searched": 1326,
-  "hit": 714,
+  "searched": 1327,
+  "hit": 715,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T19:09:19.228Z",
+  "lastUpdated": "2026-12-17T19:19:25.866Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -248,7 +248,7 @@
     "harness-engineering/inbound-incident-branch-type-triage-matrix": 8,
     "retros/2026-05-20-cycle-909": 1,
     "retros/2026-05-22-cycles-980-987": 2,
-    "harness-engineering/automated-incident-closure-grace-period-design": 2,
+    "harness-engineering/automated-incident-closure-grace-period-design": 3,
     "harness-engineering/skill-evolution-retro-only-stability-signal": 1,
     "retros/2026-05-22-cycles-1002-1004": 1,
     "context-engineering/batch-session-content-jit-search-coverage-gap": 1,
@@ -261,7 +261,7 @@
     "infrastructure/github-actions-inline-script-safe-patterns": 2,
     "harness-engineering/github-actions-workflow-fix-end-to-end-checklist": 2,
     "solutions/react/2026-05-07-navlinks-setstate-in-useeffect-eslint": 6,
-    "harness-engineering/agentic-batch-close-eligibility-decision-tree": 2,
+    "harness-engineering/agentic-batch-close-eligibility-decision-tree": 3,
     "solutions/develop-cycle-hub/2026-05-20-connections-slug-orphan-category-prefix": 2,
     "infrastructure/pnpm-devdep-override-dual-source-lockfile-mismatch": 6,
     "harness-engineering/agentic-diagnosis-source-priority-open-issue-first": 1,
@@ -492,7 +492,8 @@
     "harness-engineering/llm-realtime-performance-monitoring-troubleshooting": 1,
     "evaluation/llm-api-dependency-risk-mitigation-strategy": 1,
     "harness-engineering/realtime-llm-app-performance-monitoring-optimization": 1,
-    "harness-engineering/llm-app-performance-monitoring-system": 1
+    "harness-engineering/llm-app-performance-monitoring-system": 1,
+    "journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve": 1
   },
   "noMatchQueries": [
     {
@@ -614,6 +615,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 138,
-  "totalQueries": 1403
+  "keywordSearched": 139,
+  "totalQueries": 1404
 }
