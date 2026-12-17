@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1358,
+  "totalInvocations": 1359,
   "skipped": 33,
-  "searched": 1325,
-  "hit": 713,
+  "searched": 1326,
+  "hit": 714,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T18:58:06.981Z",
+  "lastUpdated": "2026-12-17T19:09:19.228Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -467,7 +467,7 @@
     "evaluation/llm-output-validation-pipeline-enhancement": 1,
     "infrastructure/sandbox-integrity-worker-llm-execution-environments": 2,
     "prompt-engineering/multi-llm-routing-design-patterns-cost-performance": 1,
-    "harness-engineering/llm-prompt-routing-fallback-strategies": 1,
+    "harness-engineering/llm-prompt-routing-fallback-strategies": 2,
     "harness-engineering/prompt-orchestration-patterns-large-scale-ai-systems": 1,
     "harness-engineering/multi-llm-foundation-model-unified-harness-patterns": 1,
     "harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration": 1,
@@ -488,7 +488,11 @@
     "agents/ai-agent-harness-security-sandboxing-external-control": 1,
     "harness-engineering/opensandbox-ai-agent-runtime-security-isolation": 1,
     "harness-engineering/ai-agent-sandbox-evasion-data-leakage-prevention": 1,
-    "harness-engineering/claude-opus-auto-mode-security-hardening": 1
+    "harness-engineering/claude-opus-auto-mode-security-hardening": 1,
+    "harness-engineering/llm-realtime-performance-monitoring-troubleshooting": 1,
+    "evaluation/llm-api-dependency-risk-mitigation-strategy": 1,
+    "harness-engineering/realtime-llm-app-performance-monitoring-optimization": 1,
+    "harness-engineering/llm-app-performance-monitoring-system": 1
   },
   "noMatchQueries": [
     {
@@ -610,6 +614,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 137,
-  "totalQueries": 1402
+  "keywordSearched": 138,
+  "totalQueries": 1403
 }

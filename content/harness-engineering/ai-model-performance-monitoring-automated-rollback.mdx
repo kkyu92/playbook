@@ -94,139 +94,62 @@ graph TD
 
 ## Python 코드 예제: 간단한 모니터링 및 롤백 로직
 
-이 예제는 간단한 예측 성능 기반의 롤백 로직을 보여준다. 실제 시스템에서는 메시지 큐, 컨테이너 오케스트레이션, CI/CD 파이프라인과 연동된다.
+정확도가 세 번 연속 기준보다 낮으면 이전 버전으로 되돌리는 예제다. v1.1 이 실패해 v1.0 으로 돌아간 뒤 v1.2 도 실패하면, v1.1 이 아니라 v1.0 으로 돌아가야 한다.
+
+정확도를 재려면 정답이 필요하다. 정답이 며칠 뒤에 나오는 서비스라면 이 방법으로는 빨리 되돌릴 수 없으므로, 오류율과 지연 시간처럼 바로 알 수 있는 값으로 먼저 판단한다. 기준값 0.9 와 연속 3회는 보기용이며, 정상 버전의 지난 기록에 대 보고 정한다.
 
 ```python
-import numpy as np
-from sklearn.metrics import accuracy_score
-import time
+class ModelRollout:
+    """정답이 있는 표본으로 정확도를 재고, 연속으로 나쁘면 이전 버전으로 되돌린다."""
 
-# --- 모델 버전 관리 및 로드 시뮬레이션 ---
-class ModelRegistry:
-    def __init__(self):
+    def __init__(self, min_accuracy, bad_windows_to_rollback=3):
+        self.min_accuracy = min_accuracy
+        self.limit = bad_windows_to_rollback
         self.models = {}
-        self.current_version = None
+        self.active = None
+        self.fallback = None
+        self.bad_windows = 0
 
-    def register_model(self, version, model_object, metadata):
-        self.models[version] = {
-            'model': model_object,
-            'metadata': metadata,
-            'performance': []
-        }
-        print(f"Model version {version} registered.")
+    def deploy(self, version, model):
+        # 되돌릴 곳은 "직전에 등록한 버전" 이 아니라 "지금 정상으로 서비스 중인 버전"
+        self.fallback = self.active
+        self.models[version] = model
+        self.active = version
+        self.bad_windows = 0
 
-    def load_model(self, version):
-        if version not in self.models:
-            raise ValueError(f"Model version {version} not found.")
-        self.current_version = version
-        print(f"Model version {version} loaded for serving.")
-        return self.models[version]['model']
+    def predict(self, x):
+        return self.models[self.active](x)
 
-    def get_current_model(self):
-        if self.current_version is None:
-            return None
-        return self.models[self.current_version]['model']
+    def observe(self, labels, predictions):
+        accuracy = sum(a == b for a, b in zip(labels, predictions)) / len(labels)
+        self.bad_windows = self.bad_windows + 1 if accuracy < self.min_accuracy else 0
+        if self.bad_windows < self.limit:
+            return accuracy, "유지"
+        if self.fallback is None:
+            return accuracy, "되돌릴 버전 없음, 사람 호출"
+        self.active, self.fallback, self.bad_windows = self.fallback, None, 0
+        return accuracy, f"{self.active} 로 되돌림"
 
-    def update_performance(self, version, metric_value):
-        if version in self.models:
-            self.models[version]['performance'].append(metric_value)
 
-# --- 모니터링 및 롤백 시스템 ----
-class AIMonitoringAndRollback:
-    def __init__(self, registry, perf_threshold=0.85, rollback_threshold_count=3):
-        self.registry = registry
-        self.perf_threshold = perf_threshold # Accuracy threshold
-        self.rollback_threshold_count = rollback_threshold_count
-        self.consecutive_failures = 0
-        self.active_model_version = None
-        self.fallback_model_version = None
+def parity(x):
+    return x % 2
 
-    def deploy_new_model(self, version, model_object, metadata, fallback_version=None):
-        self.registry.register_model(version, model_object, metadata)
-        self.active_model_version = version
-        self.registry.load_model(version)
-        if fallback_version:
-            self.fallback_model_version = fallback_version
-        else:
-            # If no explicit fallback, previous active becomes fallback
-            prev_active = list(self.registry.models.keys())[-2] if len(self.registry.models) > 1 else None
-            self.fallback_model_version = prev_active
-        print(f"New model {version} deployed. Fallback: {self.fallback_model_version}")
 
-    def monitor_performance(self, true_labels, predictions):
-        if self.active_model_version is None:
-            print("No active model to monitor.")
-            return
+def broken(x):
+    return 0 if x % 10 < 5 else x % 2  # 일부 입력에서 홀수를 놓친다
 
-        accuracy = accuracy_score(true_labels, predictions)
-        self.registry.update_performance(self.active_model_version, accuracy)
-        print(f"Monitoring: Current model {self.active_model_version} accuracy: {accuracy:.2f}")
 
-        if accuracy < self.perf_threshold:
-            self.consecutive_failures += 1
-            print(f"WARNING: Performance below threshold! Consecutive failures: {self.consecutive_failures}")
-            if self.consecutive_failures >= self.rollback_threshold_count:
-                self.initiate_rollback()
-        else:
-            self.consecutive_failures = 0 # Reset on good performance
+rollout = ModelRollout(min_accuracy=0.9)
+window = list(range(100))
+labels = [parity(x) for x in window]
 
-    def initiate_rollback(self):
-        print("!!! Initiating automated rollback !!!")
-        if self.fallback_model_version and self.fallback_model_version != self.active_model_version:
-            try:
-                self.registry.load_model(self.fallback_model_version)
-                self.active_model_version = self.fallback_model_version
-                self.consecutive_failures = 0 # Reset failures after rollback
-                print(f"Rollback successful to version: {self.active_model_version}")
-            except ValueError as e:
-                print(f"Rollback failed: {e}. Manual intervention required.")
-        else:
-            print("No valid fallback model available. Manual intervention required.")
+for version, model in [("v1.0", parity), ("v1.1", broken), ("v1.2", broken)]:
+    rollout.deploy(version, model)
+    for _ in range(3):
+        accuracy, action = rollout.observe(labels, [rollout.predict(x) for x in window])
+        print(version, f"정확도 {accuracy:.2f}", action)
 
-# --- 시뮬레이션 사용 예제 ---
-if __name__ == "__main__":
-    # 더미 모델 생성
-    class DummyModel:
-        def __init__(self, version, perf_factor=1.0):
-            self.version = version
-            self.perf_factor = perf_factor
-        def predict(self, X):
-            # Simulate predictions with varying performance
-            if self.version == 'v1.0': # Good performance
-                return np.random.randint(0, 2, size=len(X)) 
-            elif self.version == 'v1.1': # Slightly worse performance
-                return np.random.choice([0, 1], size=len(X), p=[0.3, 0.7]) # Simulating some error
-            else: # Bad performance
-                return np.random.choice([0, 1], size=len(X), p=[0.7, 0.3]) # Simulating more error
-
-    registry = ModelRegistry()
-    monitor = AIMonitoringAndRollback(registry)
-
-    # Initial deployment of v1.0
-    model_v1_0 = DummyModel('v1.0')
-    monitor.deploy_new_model('v1.0', model_v1_0, {'created_by': 'dev_team'})
-
-    # Simulate monitoring for v1.0 (good performance)
-    for i in range(5):
-        X_test = np.random.rand(100, 10)
-        y_true = np.random.randint(0, 2, size=100)
-        predictions = registry.get_current_model().predict(X_test)
-        monitor.monitor_performance(y_true, predictions)
-        time.sleep(0.5)
-
-    # Deploy new model v1.1 (with slight degradation, but still above threshold for a while)
-    model_v1_1 = DummyModel('v1.1')
-    monitor.deploy_new_model('v1.1', model_v1_1, {'created_by': 'ml_team'}, fallback_version='v1.0')
-
-    # Simulate monitoring for v1.1 (performance degrades below threshold)
-    for i in range(10):
-        X_test = np.random.rand(100, 10)
-        y_true = np.random.randint(0, 2, size=100)
-        predictions = registry.get_current_model().predict(X_test)
-        monitor.monitor_performance(y_true, predictions)
-        time.sleep(0.5)
-
-    print(f"\nFinal active model version: {monitor.active_model_version}")
+assert rollout.active == "v1.0"
 ```
 
 ## 트레이드오프

@@ -142,7 +142,7 @@ graph TD
 *   **언제 나쁜지**: 너무 많은 데이터를 수집하고 저장하면 데이터베이스 스토리지 비용과 데이터 처리 파이프라인의 부하가 기하급수적으로 증가한다. 특히 대규모 운영 환경에서는 비용 효율성을 심각하게 저해할 수 있다.
 
 ### 2. 실시간 처리(Real-time Processing) vs. 배치 처리(Batch Processing)
-*   **언제 좋고**: LLM 활동을 실시간으로 추적하고 집계하면 비용 초과, 성능 저하와 같은 문제를 즉시 감지하고 대응할 수 있다. `harness-engineering/realtime-llm-app-performance-monitoring-optimization`에 필수적이다.
+*   **언제 좋고**: LLM 활동을 실시간으로 추적하고 집계하면 비용 초과, 성능 저하와 같은 문제를 즉시 감지하고 대응할 수 있다. `harness-engineering/llm-app-performance-monitoring-system`에 필수적이다.
 *   **언제 나쁜지**: 실시간 데이터 처리는 복잡한 인프라(메시지 큐, 스트림 처리 엔진)와 높은 운영 비용을 요구한다. 모든 시나리오에서 실시간 모니터링이 필요한 것은 아니며, 단순 통계나 일별 리포팅에는 배치 처리가 더 효율적일 수 있다.
 
 ### 3. 커스텀 개발(Custom Development) vs. 상용/오픈소스 솔루션 활용(Off-the-shelf Solutions)
