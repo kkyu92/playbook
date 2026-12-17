@@ -10,7 +10,7 @@ export default function NotFound() {
       <div className="flex gap-4">
         <Link
           href="/"
-          className="rounded-[var(--radius-sm)] bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+          className="rounded-[var(--radius-sm)] bg-accent px-6 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
         >
           홈으로
         </Link>

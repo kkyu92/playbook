@@ -31,18 +31,18 @@ export function HarnessJournalClient({
         <div className="flex flex-wrap items-start gap-6 text-sm">
           <div>
             <div className="text-xs text-muted">총 에피소드</div>
-            <div className="font-data text-2xl font-semibold text-text">{episodes.length}</div>
+            <div className="font-code text-2xl font-semibold text-text">{episodes.length}</div>
           </div>
           {firstDate && (
             <div>
               <div className="text-xs text-muted">시작</div>
-              <div className="font-data text-base font-medium text-text">{firstDate}</div>
+              <div className="font-code text-base font-medium text-text">{firstDate}</div>
             </div>
           )}
           {lastDate && (
             <div>
               <div className="text-xs text-muted">마지막 업데이트</div>
-              <div className="font-data text-base font-medium text-text">{lastDate}</div>
+              <div className="font-code text-base font-medium text-text">{lastDate}</div>
             </div>
           )}
           <div className="flex-1 min-w-[200px] text-xs text-muted leading-relaxed border-l border-border pl-4">
@@ -69,17 +69,17 @@ export function HarnessJournalClient({
                 )}
                 <Link
                   href={`/wiki/${entry.slug}`}
-                  className="flex gap-5 items-start group"
+                  className="flex gap-3 sm:gap-5 items-start group"
                 >
                   <div className="shrink-0 h-20 w-20 rounded-full border border-accent/30 bg-accent/5 flex items-center justify-center group-hover:bg-accent/15 group-hover:border-accent transition-colors">
                     <div className="text-center">
                       <div className="text-[10px] text-muted font-code uppercase">Ep</div>
-                      <div className="font-data text-2xl font-bold text-accent">
+                      <div className="font-code text-2xl font-bold text-accent">
                         {String(entry.episode).padStart(3, "0")}
                       </div>
                     </div>
                   </div>
-                  <div className="flex-1 rounded-[var(--radius-md)] border border-border bg-surface p-5 group-hover:border-accent transition-colors">
+                  <div className="min-w-0 flex-1 break-words rounded-[var(--radius-md)] border border-border bg-surface p-5 group-hover:border-accent transition-colors">
                     <div className="text-xs text-muted font-code mb-1">
                       {entry.frontmatter.date}
                     </div>

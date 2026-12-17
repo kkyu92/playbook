@@ -88,7 +88,7 @@ export default function AdminDashboard() {
         </div>
         <Link
           href="/admin/new"
-          className="rounded-[var(--radius-md)] bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover transition-colors"
+          className="rounded-[var(--radius-md)] bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent hover:bg-accent-hover transition-colors"
         >
           + 새 엔트리
         </Link>
@@ -131,7 +131,7 @@ export default function AdminDashboard() {
         {filtered.map((entry) => (
           <div
             key={entry.slug}
-            className="flex items-center gap-4 rounded-[var(--radius-md)] border border-border bg-surface p-4 group"
+            className="flex flex-wrap items-center gap-x-4 gap-y-3 sm:flex-nowrap rounded-[var(--radius-md)] border border-border bg-surface p-4 group"
           >
             <span
               className="h-3 w-3 rounded-full shrink-0"
@@ -148,7 +148,7 @@ export default function AdminDashboard() {
                 confidence {entry.frontmatter.confidence}
               </p>
             </div>
-            <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <div className="flex shrink-0 gap-2 max-sm:w-full max-sm:justify-end [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
               <button
                 onClick={() => router.push(`/admin/edit/${entry.slug}`)}
                 className="rounded-[var(--radius-sm)] border border-border px-3 py-1.5 text-xs text-text hover:border-accent transition-colors"

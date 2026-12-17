@@ -4,6 +4,7 @@ import { getManifest } from "@/lib/content";
 import { analyzeCoverage, type CoverageResult, type CoverageCategory } from "@/lib/coverage";
 import { EmptyState } from "./empty-state";
 import styles from "./dashboard.module.css";
+import type { Category } from "@/lib/schema";
 
 const STATUS_MAP: Record<string, { card: string; badge: string; fill: string }> = {
   empty: { card: styles.catEmpty, badge: styles.badgeEmpty, fill: styles.fillEmpty },
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/dashboard" },
 };
 
-const CATEGORY_SUBS: Record<string, string> = {
+const CATEGORY_SUBS: Record<Category, string> = {
   "prompt-engineering": "프롬프트 설계 / 버전 관리",
   "context-engineering": "컨텍스트 주입 / 관리 전략",
   "harness-engineering": "자동화 / 드리프트 / 복리성장",
@@ -35,6 +36,7 @@ const CATEGORY_SUBS: Record<string, string> = {
   "frontend-ai": "iOS / React / React Native",
   "project-ops": "릴리즈 / 모노레포 / 운영",
   "data-engineering": "파이프라인 / 임베딩 / 벡터",
+  "android-ai": "온디바이스 / ML Kit / Gemini Nano",
   reports: "회고 / 리포트",
 };
 
@@ -95,7 +97,7 @@ function CategoryCoverage({ coverage, medianVal, binding }: { coverage: Coverage
               <div className={styles.catTopRow}>
                 <div>
                   <div className={styles.catName}>{c.name}</div>
-                  <div className={styles.catSub}>{CATEGORY_SUBS[c.name] || ""}</div>
+                  <div className={styles.catSub}>{CATEGORY_SUBS[c.name as Category] ?? ""}</div>
                 </div>
                 <span className={`${styles.catBadge} ${sm.badge}`}>
                   {c.status.toUpperCase()}

@@ -27,7 +27,7 @@ export function CodeBlock({ children, ...props }: React.ComponentProps<"pre">) {
       </pre>
       <button
         onClick={handleCopy}
-        className="absolute top-2 right-2 rounded-[var(--radius-sm)] border border-border bg-bg/80 px-2 py-1 text-xs text-muted opacity-0 group-hover:opacity-100 transition-opacity hover:text-text hover:border-accent backdrop-blur-sm"
+        className="absolute top-2 right-2 rounded-[var(--radius-sm)] border border-border bg-bg/80 px-2 py-1 text-xs text-muted [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hover:text-text hover:border-accent backdrop-blur-sm"
       >
         {copied ? "복사됨 ✓" : "복사"}
       </button>

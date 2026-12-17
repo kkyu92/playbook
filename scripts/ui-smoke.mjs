@@ -5,7 +5,8 @@
  *   1. 테마 전환: 지식 그래프 배경이 --bg 를 따라 바뀌는가
  *   2. 검색창: Cmd+K 열기 → 입력 → 화살표 선택 → 추가 입력 시 선택 초기화 → 다시 열면 빈 검색어 → Enter 이동
  *   3. 엔트리: Mermaid 가 두 테마에서 모두 그려지는가, 코드 복사 버튼·표 스크롤 래퍼가 붙었는가
- *   4. 좁은 화면: 지정한 폭에서 페이지가 옆으로 넘치지 않는가
+ *   4. 터치 기기: hover 가 없어도 코드 복사 버튼이 보이는가
+ *   5. 좁은 화면: 지정한 폭에서 페이지가 옆으로 넘치지 않는가
  *
  * 사용:  pnpm exec next dev -p 3457  (다른 터미널)
  *        node scripts/ui-smoke.mjs [--base http://localhost:3457] [--width 390] [--shots <dir>]
@@ -28,7 +29,7 @@ const BASE = opt("base", "http://localhost:3457").replace(/\/$/, "");
 const NARROW = Number(opt("width", "390")); // 기본 390 = 현행 아이폰 기본 폭. 다른 폭은 --width 로.
 const SHOTS = opt("shots", null);
 const MERMAID_ENTRY = opt("entry", "/wiki/prompt-engineering/llm-prompt-caching-cost-optimization-patterns");
-const NARROW_PAGES = ["/", "/wiki", MERMAID_ENTRY, "/dashboard"];
+const NARROW_PAGES = ["/", "/wiki", MERMAID_ENTRY, "/dashboard", "/timeline", "/harness-journal", "/projects"]; // admin 은 로그인이 필요해 제외
 
 function findChrome() {
   if (process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH)) return process.env.CHROME_PATH;
@@ -235,7 +236,16 @@ try {
   check("엔트리: 코드 블록마다 복사 버튼이 붙는다", mdx.pre > 0 && mdx.copy === mdx.pre, `코드 ${mdx.pre} / 버튼 ${mdx.copy}`);
   check("엔트리: 표가 스크롤 래퍼 안에 있다", mdx.table === mdx.wrapped, `표 ${mdx.table} / 래퍼 ${mdx.wrapped}`);
 
-  // 4. 좁은 화면 — 문서 폭이 화면 폭을 넘지 않는가 (mobile 에뮬레이션은 넘치면 화면을 넓혀 버려 숨긴다 → 끈 채로 잰다)
+  // 4. 터치 기기 — hover 로만 나타나는 버튼은 휴대폰에서 투명한 채로 남는다
+  await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+  await setWidth(NARROW, true);
+  await sleep(400);
+  const touchOpacity = await ev(`getComputedStyle(document.querySelector('.prose-custom .group > button')).opacity`);
+  const noHover = await ev(`matchMedia("(hover: none)").matches`); // 에뮬레이션이 실제로 먹었는지
+  check("터치 기기: 코드 복사 버튼이 hover 없이도 보인다", noHover && touchOpacity === "1", `hover 없음 ${noHover}, opacity ${touchOpacity}`);
+  await send("Emulation.setTouchEmulationEnabled", { enabled: false });
+
+  // 5. 좁은 화면 — 문서 폭이 화면 폭을 넘지 않는가 (mobile 에뮬레이션은 넘치면 화면을 넓혀 버려 숨긴다 → 끈 채로 잰다)
   await setWidth(NARROW, false);
   for (const path of NARROW_PAGES) {
     await go(path, "!!document.querySelector('main, canvas')");

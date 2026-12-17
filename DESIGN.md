@@ -41,6 +41,7 @@ CSS 변수 (`globals.css` `@theme inline`):
 | `--muted` | #8a8e96 | secondary text |
 | `--accent` | #d4a04a | link / focus / brand |
 | `--accent-hover` | #e0b25c | accent hover |
+| `--on-accent` | #0e0f12 | accent 로 채운 버튼 위 글자 (흰색은 2.35:1) |
 
 ### 3b. Light (`[data-theme="light"]`)
 
@@ -52,8 +53,9 @@ CSS 변수 (`globals.css` `@theme inline`):
 | `--text` | #1a1a2e |
 | `--muted` | #6b6b80 |
 | `--border` | #e0e0e8 |
-| `--accent` | #b8782e (dark amber 와 일관, 가독성 위해 톤 darker) |
-| `--accent-hover` | #a36919 |
+| `--accent` | #895a22 (dark amber 와 같은 색상, 대비 4.5:1 까지 어둡게) |
+| `--accent-hover` | #6f4819 |
+| `--on-accent` | #ffffff |
 
 ### 3c. Category (Neon Terminal)
 
@@ -81,12 +83,18 @@ CSS 변수 (`globals.css` `@theme inline`):
 
 | 의미 | Token | Dark | Light |
 |---|---|---|---|
-| success | `--success` | #00ff88 (= cat-agents) | #059669 |
-| warning | `--warning` | #ffd700 (= cat-prompt-engineering) | #d97706 |
-| error | `--error` | #ff4757 (= cat-harness-engineering) | #dc2626 |
-| info | `--info` | #00bfff (= cat-context-engineering) | #2563eb |
+| success | `--success` | #00ff88 (= cat-agents) | #047250 |
+| warning | `--warning` | #ffd700 (= cat-prompt-engineering) | #965304 |
+| error | `--error` | #ff4757 (= cat-harness-engineering) | #c01f1f |
+| info | `--info` | #00bfff (= cat-context-engineering) | #1556e6 |
 
-> Dark 에서 semantic 색은 카테고리 색과 값이 같다 ("agents 카테고리 = success 색"). 시각 혼동 가능 — 공개 대비 lens 에서 재검토 필요. `--info` 는 현재 쓰는 곳 0.
+> Dark 에서 semantic 색은 카테고리 색과 값이 같다 ("agents 카테고리 = success 색"). 시각 혼동 가능 — 공개 대비 lens 에서 재검토 필요. `--info` 는 `/projects` 의 머지된 PR 번호에만 쓴다.
+
+글자 대비 규칙 (cycle 1758, `tests/ui-colors.test.ts` 가 검증):
+- accent·semantic 글자는 두 테마에서 `--bg`/`--surface`/`--surface-hover` 위 4.5:1 이상, 자기 색 10% 틴트 상자(`bg-accent/10` 등) 위에서도 4.5:1 이상.
+- 대시보드 상태 색(`--d-low` 등)은 라이트 값이 따로 있다. 배지 배경은 `color-mix` 로 글자색에서 만든다.
+- `text-white`, `text-green-400` 처럼 테마를 따르지 않는 색 클래스는 쓰지 않는다.
+- hover 로만 나타나는 버튼은 `[@media(hover:hover)]:opacity-0` 으로 쓴다. `opacity-0` 만 쓰면 터치 기기에서 투명한 채로 눌린다.
 
 ## 4. Spacing & Radius
 

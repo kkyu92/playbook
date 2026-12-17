@@ -12,14 +12,14 @@
   --d-border: var(--border);
   --d-accent: var(--accent);
 
-  --d-empty: #6b6e76;
-  --d-low: #c98a3a;
-  --d-ok: #6a9e7a;
+  --d-empty: #9c9fa6;
+  --d-low: #ca8c3d;
+  --d-ok: #73a482;
   --d-over: #7a9ad4;
 
   --d-scout: #7a9ad4;
-  --d-gap: #c98a3a;
-  --d-manual: #8a8e96;
+  --d-gap: #ca8c3d;
+  --d-manual: #9b9fa5;
 
   background: var(--d-bg);
   color: var(--d-text);
@@ -28,6 +28,18 @@
   line-height: 1.5;
   padding: 32px 40px;
   min-height: 100vh;
+}
+
+/* 라이트 테마 — 위 상태 색은 어두운 바탕용이라 밝은 바탕에서는 2.2~2.6:1 로 안 읽힌다. 같은 색상을 어둡게. */
+:global([data-theme="light"]) .root {
+  --d-empty: #5a5c63;
+  --d-low: #805723;
+  --d-ok: #43674e;
+  --d-over: #355da5;
+
+  --d-scout: #355da5;
+  --d-gap: #805723;
+  --d-manual: #595c63;
 }
 
 .container { max-width: 1440px; margin: 0 auto; }
@@ -93,9 +105,9 @@
   font-size: 11px; color: var(--d-muted);
 }
 
-/* Category gauge grid — 5×2 for 10 categories */
+/* Category gauge grid — 폭에 맞춰 칸 수가 정해진다. 210px = 가장 긴 낱말(infrastructure)과 배지가 한 줄에 들어가는 폭 */
 .catGrid {
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px;
 }
 .catCard {
   background: var(--d-surface-2); border-left: 2px solid var(--d-border);
@@ -106,7 +118,7 @@
   transition: background 0.15s ease, border-left-width 0.15s ease;
 }
 .catCard:hover {
-  background: #22252c;
+  background: color-mix(in srgb, var(--d-surface-2) 96%, var(--d-text));
   border-left-width: 3px;
 }
 .catEmpty { border-left-color: var(--d-empty); }
@@ -132,10 +144,10 @@
   padding: 3px 9px; border-radius: 4px; text-transform: uppercase; font-weight: 600;
   flex-shrink: 0; white-space: nowrap;
 }
-.badgeEmpty { background: rgba(107, 110, 118, 0.18); color: var(--d-empty); }
-.badgeLow { background: rgba(201, 138, 58, 0.15); color: var(--d-low); }
-.badgeOk { background: rgba(106, 158, 122, 0.15); color: var(--d-ok); }
-.badgeOver { background: rgba(122, 154, 212, 0.15); color: var(--d-over); }
+.badgeEmpty { background: color-mix(in srgb, var(--d-empty) 18%, transparent); color: var(--d-empty); }
+.badgeLow { background: color-mix(in srgb, var(--d-low) 15%, transparent); color: var(--d-low); }
+.badgeOk { background: color-mix(in srgb, var(--d-ok) 15%, transparent); color: var(--d-ok); }
+.badgeOver { background: color-mix(in srgb, var(--d-over) 15%, transparent); color: var(--d-over); }
 
 .catBottomRow { margin-top: auto; }
 .catCountRow {
@@ -189,9 +201,9 @@
   font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;
   padding: 1px 6px; border-radius: 3px; font-weight: 500;
 }
-.sourceScout { background: rgba(122, 154, 212, 0.15); color: var(--d-scout); }
-.sourceGap { background: rgba(201, 138, 58, 0.15); color: var(--d-gap); }
-.sourceManual { background: rgba(138, 142, 150, 0.18); color: var(--d-manual); }
+.sourceScout { background: color-mix(in srgb, var(--d-scout) 15%, transparent); color: var(--d-scout); }
+.sourceGap { background: color-mix(in srgb, var(--d-gap) 15%, transparent); color: var(--d-gap); }
+.sourceManual { background: color-mix(in srgb, var(--d-manual) 18%, transparent); color: var(--d-manual); }
 .recentEmpty {
   font-family: var(--font-dashboard-mono), monospace;
   font-size: 11px; color: var(--d-muted); padding: 6px 0;
@@ -281,7 +293,6 @@
 
 @media (max-width: 1023px) {
   .main, .bottom { grid-template-columns: minmax(0, 1fr); }
-  .catGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 639px) {
@@ -290,6 +301,7 @@
   .statusStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .catGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .catCard { padding: 14px; min-height: 148px; }
+  .catTopRow { flex-direction: column-reverse; align-items: flex-start; } /* 이름 옆에 배지를 두면 이름이 글자 중간에서 끊긴다 */
   .panelHeader { flex-wrap: wrap; gap: 4px 12px; }
   .staleFull { flex-wrap: wrap; gap: 8px 12px; }
 }

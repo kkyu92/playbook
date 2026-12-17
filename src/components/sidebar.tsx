@@ -109,7 +109,7 @@ function SeriesSubGroup({
       >
         <span className="text-[10px]">{meta.icon}</span>
         <span className="flex-1 text-left">{meta.label}</span>
-        <span className="text-[10px] text-muted/70">{entries.length}</span>
+        <span className="text-[10px] text-muted">{entries.length}</span>
         <svg
           className={`h-2.5 w-2.5 transition-transform ${isOpen ? "rotate-90" : ""}`}
           viewBox="0 0 16 16"
@@ -219,7 +219,7 @@ export function Sidebar({ data }: SidebarProps) {
                           />
                           <span className="flex-1 text-left">{catLabel}</span>
                           {catTotal > 0 && (
-                            <span className="text-[10px] text-muted/70">{catTotal}</span>
+                            <span className="text-[10px] text-muted">{catTotal}</span>
                           )}
                           <svg
                             className={`h-2.5 w-2.5 transition-transform ${isCatOpen ? "rotate-90" : ""}`}
@@ -235,7 +235,7 @@ export function Sidebar({ data }: SidebarProps) {
                         )}
 
                         {isCatOpen && catTotal === 0 && (
-                          <p className="ml-3.5 py-1 text-[11px] italic text-muted/50">
+                          <p className="ml-3.5 py-1 text-[11px] italic text-muted">
                             아직 엔트리가 없음
                           </p>
                         )}

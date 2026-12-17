@@ -85,10 +85,10 @@ export default function TimelinePage() {
                       d.getDay()
                     ];
                     return (
-                      <div key={date} className="flex gap-6">
+                      <div key={date} className="flex gap-3 sm:gap-6">
                         {/* Date column */}
-                        <div className="w-16 shrink-0 text-right">
-                          <div className="font-data text-2xl font-bold text-text leading-none">
+                        <div className="w-12 shrink-0 text-right sm:w-16">
+                          <div className="font-code text-2xl font-bold text-text leading-none">
                             {d.getDate()}
                           </div>
                           <div className="text-xs text-muted mt-1">
@@ -103,7 +103,7 @@ export default function TimelinePage() {
                         </div>
 
                         {/* Entries column */}
-                        <div className="flex-1 space-y-3 pb-4">
+                        <div className="min-w-0 flex-1 space-y-3 pb-4">
                           {dayEntries.map((entry) => {
                             const cat = entry.frontmatter.category;
                             return (
@@ -128,7 +128,7 @@ export default function TimelinePage() {
                                     </span>
                                   )}
                                 </div>
-                                <h3 className="font-display text-base font-bold text-text group-hover:text-accent transition-colors mb-1">
+                                <h3 className="font-display text-base font-bold break-words text-text group-hover:text-accent transition-colors mb-1">
                                   {entry.frontmatter.title}
                                 </h3>
                                 <p className="text-sm text-muted line-clamp-2">

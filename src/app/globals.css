@@ -10,6 +10,7 @@
   --muted: #8a8e96;
   --accent: #d4a04a;       /* amber, 구 시안 #06b6d4 에서 교체 */
   --accent-hover: #e0b25c;
+  --on-accent: #0e0f12;    /* accent 로 채운 버튼 위 글자. 다크 amber 는 밝아서 흰 글자가 2.35:1 밖에 안 된다 */
 
   /* Category colors (Neon Terminal).
      SYNC: src/lib/schema.ts CATEGORY_COLORS (캔버스·OG 이미지용 HEX) — tests/category-colors-sync.test.ts 가 일치 검증.
@@ -45,12 +46,14 @@
   --text: #1a1a2e;
   --muted: #6b6b80;
   --border: #e0e0e8;
-  --accent: #b8782e;       /* light 도 amber 일관 (약간 어두운 톤으로 가독성) */
-  --accent-hover: #a36919;
-  --success: #059669;
-  --warning: #d97706;
-  --error: #dc2626;
-  --info: #2563eb;
+  /* 아래 글자색은 --bg/--surface/--surface-hover 와 그 위 10% 틴트에서 모두 대비 4.5:1 이상 — tests/ui-colors.test.ts 가 검증. */
+  --accent: #895a22;       /* light 도 amber 일관 (어두운 톤으로 가독성) */
+  --accent-hover: #6f4819;
+  --on-accent: #ffffff;
+  --success: #047250;
+  --warning: #965304;
+  --error: #c01f1f;
+  --info: #1556e6;
 
   /* Category — 다크 색을 밝은 배경용으로 어둡게. 흰 바탕 위 15% 틴트 칩에서 글자 대비 4.5:1 이상.
      명도를 전부 같게 내리면 비슷한 색상끼리 구분이 사라져서(harness↔project-ops, agents↔android-ai,
@@ -78,6 +81,7 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
   --color-cat-prompt-engineering: var(--cat-prompt-engineering);
   --color-cat-context-engineering: var(--cat-context-engineering);
   --color-cat-harness-engineering: var(--cat-harness-engineering);

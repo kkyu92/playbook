@@ -80,7 +80,7 @@ export async function getProjectStatus(
     await Promise.all([
       githubFetch(`/repos/${repo}`),
       githubFetch(`/repos/${repo}/commits?per_page=5`),
-      githubFetch(`/repos/${repo}/pulls?state=all&per_page=5&sort=updated`),
+      githubFetch(`/repos/${repo}/pulls?state=all&per_page=5&sort=updated&direction=desc`),
       githubFetch(`/repos/${repo}/actions/runs?per_page=5`),
       githubFetch(`/repos/${repo}/deployments?per_page=3`),
     ]);
@@ -104,7 +104,8 @@ export async function getProjectStatus(
     (pr: Record<string, unknown>) => ({
       number: pr.number as number,
       title: ((pr.title as string) ?? "").slice(0, 80),
-      state: pr.state as string,
+      // API 는 머지된 PR 도 state=closed 로 준다
+      state: pr.merged_at ? "merged" : (pr.state as string),
       author: (pr.user as Record<string, unknown>)?.login as string,
       url: pr.html_url as string,
       updatedAt: pr.updated_at as string,

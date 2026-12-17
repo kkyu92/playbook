@@ -73,7 +73,7 @@ export default function Home() {
       <div className="border-t border-border bg-surface/50 backdrop-blur-sm">
         <div className="flex items-center justify-center gap-8 px-4 py-3">
           <div className="text-center">
-            <div className="font-data text-lg font-semibold text-text">
+            <div className="font-code text-lg font-semibold text-text">
               {entryCount}
               <span className="text-sm text-muted font-normal">
                 /{entryCount + roadmapCount}
@@ -82,19 +82,19 @@ export default function Home() {
             <div className="text-xs text-muted">작성 / 전체</div>
           </div>
           <div className="text-center">
-            <div className="font-data text-lg font-semibold text-text">
+            <div className="font-code text-lg font-semibold text-text">
               {roadmapCount}
             </div>
             <div className="text-xs text-muted">예정</div>
           </div>
           <div className="text-center">
-            <div className="font-data text-lg font-semibold text-text">
+            <div className="font-code text-lg font-semibold text-text">
               {categories.size}
             </div>
             <div className="text-xs text-muted">카테고리</div>
           </div>
           <div className="text-center">
-            <div className="font-data text-lg font-semibold text-text">
+            <div className="font-code text-lg font-semibold text-text">
               {avgConfidence}
             </div>
             <div className="text-xs text-muted">평균 Confidence</div>

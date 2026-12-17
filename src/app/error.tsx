@@ -15,7 +15,7 @@ export default function GlobalError({
 
   return (
     <div className="min-h-screen bg-bg flex flex-col items-center justify-center px-4">
-      <p className="font-data text-6xl font-bold text-error mb-4">오류</p>
+      <p className="font-code text-6xl font-bold text-error mb-4">오류</p>
       <h1 className="font-display text-2xl font-black text-text mb-3">
         문제가 발생했습니다
       </h1>
@@ -24,7 +24,7 @@ export default function GlobalError({
       </p>
       <button
         onClick={reset}
-        className="rounded-[var(--radius-md)] bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover transition-colors"
+        className="rounded-[var(--radius-md)] bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent hover:bg-accent-hover transition-colors"
       >
         다시 시도
       </button>

@@ -59,7 +59,7 @@ export default function AdminLoginPage() {
         <button
           type="submit"
           disabled={loading || !password}
-          className="w-full rounded-[var(--radius-md)] bg-accent px-4 py-3 text-sm font-semibold text-white hover:bg-accent-hover transition-colors disabled:opacity-50"
+          className="w-full rounded-[var(--radius-md)] bg-accent px-4 py-3 text-sm font-semibold text-on-accent hover:bg-accent-hover transition-colors disabled:opacity-50"
         >
           {loading ? "로그인 중..." : "로그인"}
         </button>

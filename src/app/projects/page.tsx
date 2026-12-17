@@ -19,10 +19,10 @@ function timeAgo(dateStr: string): string {
 }
 
 function CIBadge({ conclusion }: { conclusion: string | null }) {
-  if (!conclusion) return <span className="text-yellow-400">● 진행중</span>;
-  if (conclusion === "success") return <span className="text-green-400">✓ 성공</span>;
-  if (conclusion === "failure") return <span className="text-red-400">✗ 실패</span>;
-  return <span className="text-gray-400">○ {conclusion}</span>;
+  if (!conclusion) return <span className="text-warning">● 진행중</span>;
+  if (conclusion === "success") return <span className="text-success">✓ 성공</span>;
+  if (conclusion === "failure") return <span className="text-error">✗ 실패</span>;
+  return <span className="text-muted">○ {conclusion}</span>;
 }
 
 function ProjectCard({ status }: { status: ProjectStatus }) {
@@ -32,7 +32,7 @@ function ProjectCard({ status }: { status: ProjectStatus }) {
     return (
       <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6">
         <h2 className="text-xl font-bold text-[var(--text)]">{project.name}</h2>
-        <p className="mt-2 text-[var(--text-secondary)]">{error}</p>
+        <p className="mt-2 text-[var(--muted)]">{error}</p>
       </div>
     );
   }
@@ -43,14 +43,14 @@ function ProjectCard({ status }: { status: ProjectStatus }) {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-bold text-[var(--text)]">{project.name}</h2>
-          <p className="text-sm text-[var(--text-secondary)]">{project.description}</p>
+          <p className="text-sm text-[var(--muted)]">{project.description}</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex shrink-0 gap-2">
           <a
             href={project.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-md bg-[var(--accent)] px-3 py-1.5 text-sm font-medium text-white hover:opacity-90"
+            className="rounded-md bg-[var(--accent)] px-3 py-1.5 text-sm font-medium text-on-accent hover:opacity-90"
           >
             사이트
           </a>
@@ -58,7 +58,7 @@ function ProjectCard({ status }: { status: ProjectStatus }) {
             href={`https://github.com/${project.repo}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-md border border-[var(--border)] px-3 py-1.5 text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-hover)]"
+            className="rounded-md border border-[var(--border)] px-3 py-1.5 text-sm text-[var(--muted)] hover:bg-[var(--surface-hover)]"
           >
             GitHub
           </a>
@@ -67,7 +67,7 @@ function ProjectCard({ status }: { status: ProjectStatus }) {
 
       {/* Repo Info */}
       {repoInfo && (
-        <div className="flex gap-4 text-sm text-[var(--text-secondary)]">
+        <div className="flex gap-4 text-sm text-[var(--muted)]">
           <span>{repoInfo.language}</span>
           <span>이슈 {repoInfo.openIssues}개</span>
           <span>업데이트 {timeAgo(repoInfo.updatedAt)}</span>
@@ -77,7 +77,7 @@ function ProjectCard({ status }: { status: ProjectStatus }) {
       {/* CI Status */}
       {ciRuns.length > 0 && (
         <div>
-          <h3 className="text-sm font-semibold text-[var(--text-secondary)] mb-2">CI/CD</h3>
+          <h3 className="text-sm font-semibold text-[var(--muted)] mb-2">CI/CD</h3>
           <div className="space-y-1">
             {ciRuns.slice(0, 3).map((run, i) => (
               <div key={i} className="flex items-center justify-between text-sm">
@@ -92,7 +92,7 @@ function ProjectCard({ status }: { status: ProjectStatus }) {
                     {run.name}
                   </a>
                 </div>
-                <span className="text-[var(--text-secondary)]">{timeAgo(run.createdAt)}</span>
+                <span className="text-[var(--muted)]">{timeAgo(run.createdAt)}</span>
               </div>
             ))}
           </div>
@@ -102,7 +102,7 @@ function ProjectCard({ status }: { status: ProjectStatus }) {
       {/* Recent Commits */}
       {commits.length > 0 && (
         <div>
-          <h3 className="text-sm font-semibold text-[var(--text-secondary)] mb-2">최근 커밋</h3>
+          <h3 className="text-sm font-semibold text-[var(--muted)] mb-2">최근 커밋</h3>
           <div className="space-y-1">
             {commits.map((commit, i) => (
               <div key={i} className="flex items-center justify-between text-sm">
@@ -110,7 +110,7 @@ function ProjectCard({ status }: { status: ProjectStatus }) {
                   <code className="text-[var(--accent)] shrink-0">{commit.sha}</code>
                   <span className="text-[var(--text)] truncate">{commit.message}</span>
                 </div>
-                <span className="text-[var(--text-secondary)] shrink-0 ml-2">{timeAgo(commit.date)}</span>
+                <span className="text-[var(--muted)] shrink-0 ml-2">{timeAgo(commit.date)}</span>
               </div>
             ))}
           </div>
@@ -120,7 +120,7 @@ function ProjectCard({ status }: { status: ProjectStatus }) {
       {/* Pull Requests */}
       {pullRequests.length > 0 && (
         <div>
-          <h3 className="text-sm font-semibold text-[var(--text-secondary)] mb-2">PR</h3>
+          <h3 className="text-sm font-semibold text-[var(--muted)] mb-2">PR</h3>
           <div className="space-y-1">
             {pullRequests.slice(0, 3).map((pr) => (
               <div key={pr.number} className="flex items-center justify-between text-sm">
@@ -128,10 +128,10 @@ function ProjectCard({ status }: { status: ProjectStatus }) {
                   <span
                     className={
                       pr.state === "open"
-                        ? "text-green-400"
+                        ? "text-success"
                         : pr.state === "closed"
-                          ? "text-red-400"
-                          : "text-purple-400"
+                          ? "text-error"
+                          : "text-info"
                     }
                   >
                     #{pr.number}
@@ -145,7 +145,7 @@ function ProjectCard({ status }: { status: ProjectStatus }) {
                     {pr.title}
                   </a>
                 </div>
-                <span className="text-[var(--text-secondary)] shrink-0 ml-2">{timeAgo(pr.updatedAt)}</span>
+                <span className="text-[var(--muted)] shrink-0 ml-2">{timeAgo(pr.updatedAt)}</span>
               </div>
             ))}
           </div>
@@ -178,14 +178,14 @@ export default async function ProjectsPage() {
       <main className="mx-auto max-w-4xl px-4 py-8">
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-[var(--text)]">프로젝트 관제탑</h1>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
+          <p className="mt-1 text-sm text-[var(--muted)]">
             워커 프로젝트들의 실시간 상태. 5분마다 갱신.
           </p>
         </div>
 
         {statuses.length === 0 ? (
           <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-8 text-center">
-            <p className="text-[var(--text-secondary)]">
+            <p className="text-[var(--muted)]">
               프로젝트를 추가하세요. src/config/projects.ts에서 설정.
             </p>
           </div>

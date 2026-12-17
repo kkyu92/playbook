@@ -230,7 +230,7 @@ export function Quiz({ slug, category, questions }: QuizProps) {
             type="button"
             onClick={handleSubmit}
             disabled={!allAnswered}
-            className="rounded-[var(--radius-md)] bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-40 disabled:cursor-not-allowed"
+            className="rounded-[var(--radius-md)] bg-accent px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-40 disabled:cursor-not-allowed"
           >
             제출하고 채점
           </button>

@@ -51,7 +51,7 @@ function useEditorCommands() {
 function Tip({ text }: { text: string }) {
   return (
     <span className="relative group ml-1 cursor-help">
-      <span className="inline-flex items-center justify-center h-3.5 w-3.5 rounded-full bg-border text-[9px] font-bold text-muted">?</span>
+      <span className="inline-flex items-center justify-center h-3.5 w-3.5 rounded-full bg-border text-[9px] font-bold text-text">?</span>
       <span className="absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 hidden group-hover:block w-52 rounded-[var(--radius-md)] border border-border bg-surface px-3 py-2 text-xs text-text shadow-lg z-50 leading-relaxed">
         {text}
       </span>
@@ -236,7 +236,7 @@ export function EntryEditor({
           <button
             onClick={handleSave}
             disabled={saving}
-            className="rounded-[var(--radius-md)] bg-accent px-5 py-2 text-sm font-semibold text-white hover:bg-accent-hover transition-colors disabled:opacity-50"
+            className="rounded-[var(--radius-md)] bg-accent px-5 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover transition-colors disabled:opacity-50"
           >
             {saving
               ? "저장 중..."
@@ -253,7 +253,7 @@ export function EntryEditor({
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
         <div className="space-y-4">
           {/* Title */}
           <div>
@@ -397,6 +397,7 @@ export function EntryEditor({
                   {tag}
                   <button
                     onClick={() => removeTag(tag)}
+                    aria-label={`${tag} 태그 제거`}
                     className="text-muted hover:text-error"
                   >
                     ×
