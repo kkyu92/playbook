@@ -11,7 +11,7 @@ tags:
   - Serving
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/efficient-large-scale-llm-deployment-mlops, harness-engineering/multi-llm-api-standardization-harness-architecture, harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns, harness-engineering/ai-model-router-cost-performance-optimization, harness-engineering/llm-deployment-caching-strategies-inference-optimization, prompt-engineering/on-device-llm-inference-efficiency-patterns, harness-engineering/llm-harness-token-cost-optimization, harness-engineering/llm-inference-latency-optimization-realtime-strategies, agents/lfm2-5-24b-a2b-local-ai-agent-inference-optimization, harness-engineering/realtime-llm-latency-optimization-patterns, harness-engineering/mercury-3-llm-evaluation-integration]
+connections: [harness-engineering/efficient-large-scale-llm-deployment-mlops, harness-engineering/multi-llm-api-standardization-harness-architecture, harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns, harness-engineering/ai-model-router-cost-performance-optimization, harness-engineering/llm-deployment-caching-strategies-inference-optimization, prompt-engineering/on-device-llm-inference-efficiency-patterns, harness-engineering/llm-harness-token-cost-optimization, harness-engineering/realtime-llm-latency-optimization-patterns, agents/lfm2-5-24b-a2b-local-ai-agent-inference-optimization, harness-engineering/mercury-3-llm-evaluation-integration]
 status: draft
 description: 프로덕션 환경에서 대규모 언어 모델 서빙을 위한 GPU 리소스 최적화 및 운영 비용 관리에 대한 심층 전략을 다룹니다.
 type: entry
@@ -78,11 +78,9 @@ vLLM은 Paged Attention, Continuous Batching 등 여러 최적화 기법을 내�
 # vLLM을 활용한 LLM 서빙 설정 예시 (개념적)
 from vllm import LLM, SamplingParams
 
-# 2026년 트렌드에 맞춰 최적화된 모델 로드 (예: 양자화된 모델)
-# 'TinyLlama/TinyLlama-1.1B-Chat-v1.0'은 예시이며, 실제로는 더 큰 모델에 적용 가능.
-# quantization='awq' 옵션은 vLLM이 AWQ(Activation-aware Weight Quantization)를 통해
-# 모델을 로드하며 양자화 최적화를 적용함을 나타냅니다.
-llm = LLM(model="TinyLlama/TinyLlama-1.1B-Chat-v1.0", quantization="awq", gpu_memory_utilization=0.9)
+# 양자화 모델을 쓰려면 이미 AWQ·GPTQ 로 변환된 체크포인트를 지정한다.
+# quantization="awq" 인자는 원본 모델을 변환해 주지 않는다.
+llm = LLM(model="TinyLlama/TinyLlama-1.1B-Chat-v1.0", gpu_memory_utilization=0.9)
 
 # 샘플링 파라미터 설정
 sampling_params = SamplingParams(temperature=0.7, top_p=0.95, max_tokens=256)

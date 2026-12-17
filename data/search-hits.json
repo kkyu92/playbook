@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1357,
+  "totalInvocations": 1358,
   "skipped": 33,
-  "searched": 1324,
-  "hit": 712,
+  "searched": 1325,
+  "hit": 713,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T18:41:53.013Z",
+  "lastUpdated": "2026-12-17T18:58:06.981Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -412,8 +412,8 @@
     "android-ai/on-device-llm-quantization-android-benchmarking": 2,
     "harness-engineering/lightweight-llm-on-device-app-development-strategies": 1,
     "harness-engineering/branched-state-cherry-pick-orphan-connection-cascade": 1,
-    "harness-engineering/realtime-llm-latency-optimization-patterns": 2,
-    "harness-engineering/llm-inference-latency-optimization-realtime-strategies": 1,
+    "harness-engineering/realtime-llm-latency-optimization-patterns": 3,
+    "harness-engineering/llm-inference-latency-optimization-realtime-strategies": 2,
     "infrastructure/nextjs-mdx-remote-shiki-syntax-highlight-config": 5,
     "solutions/llm-generation/2026-04-23-mermaid-subgraph-space-autofix": 3,
     "infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary": 3,
@@ -454,7 +454,7 @@
     "prompt-engineering/on-device-llm-inference-efficiency-patterns": 4,
     "agents/llm-autonomous-agents-strategic-tool-orchestration": 1,
     "context-engineering/local-llm-integration-playbook-knowledge-hub": 1,
-    "harness-engineering/llm-deployment-caching-strategies-inference-optimization": 2,
+    "harness-engineering/llm-deployment-caching-strategies-inference-optimization": 3,
     "harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows": 2,
     "project-ops/ai-native-engineering-workflow-automation-quality": 1,
     "project-ops/ai-agent-workflow-automated-verification-streamlining": 1,
@@ -610,6 +610,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 136,
-  "totalQueries": 1401
+  "keywordSearched": 137,
+  "totalQueries": 1402
 }

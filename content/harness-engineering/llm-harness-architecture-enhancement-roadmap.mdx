@@ -88,7 +88,7 @@ class LLMOutputValidator:
         """Performs basic static analysis or linting on generated code."""
         # This would integrate with a linter (e.g., Flake8, Black) or static analyzer
         # For demonstration, a simple keyword check
-        if "import os" in code_string and "subprocess.run" in code_string:
+        if "shell=True" in code_string or "os.system(" in code_string:
             print("WARNING: Potential security risk in generated code detected.")
             # In a real system, this would trigger deeper analysis or rejection
         return True # Placeholder for actual validation logic

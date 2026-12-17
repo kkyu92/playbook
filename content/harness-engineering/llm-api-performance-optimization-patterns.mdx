@@ -1,5 +1,5 @@
 ---
-title: "LLM API 성능 최적화 패턴: 대규모 애플리케이션 효율성 및 비용 관리"
+title: LLM API 지연 시간 줄이기 — 나눠 재기, 상한 걸기, 느린 꼬리 자르기
 category: harness-engineering
 date: "2026-07-01"
 tags:
@@ -11,192 +11,293 @@ tags:
   - Cost
   - harness-engineering
 confidence: 1
-connections: [prompt-engineering/llm-api-cost-optimization-harness-design-patterns, harness-engineering/llm-app-deployment-scaling-design-patterns, harness-engineering/realtime-llm-inference-deployment-monitoring-patterns, harness-engineering/llm-api-reliability-policy-retry-logic-implementation, prompt-engineering/multi-llm-routing-design-patterns-cost-performance, context-engineering/ternlight-on-device-embedding-evaluation, harness-engineering/ai-model-router-cost-performance-optimization, harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows, harness-engineering/gpt-5-6-ultrafast-mode-agent-output-optimization, harness-engineering/claude-fable-5-1-upgrade-cost-performance-efficiency, harness-engineering/claude-code-harness-performance-optimization-info-seeking, harness-engineering/jev-model-structured-validation-agent-optimization, harness-engineering/llm-cost-optimization-token-streaming-caching-systems, project-ops/ai-api-quota-monitoring-integrated-dashboard]
+connections: [prompt-engineering/llm-api-cost-optimization-harness-design-patterns, harness-engineering/llm-app-deployment-scaling-design-patterns, harness-engineering/realtime-llm-latency-optimization-patterns, harness-engineering/llm-api-reliability-policy-retry-logic-implementation, prompt-engineering/multi-llm-routing-design-patterns-cost-performance, context-engineering/ternlight-on-device-embedding-evaluation, harness-engineering/ai-model-router-cost-performance-optimization, harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows, harness-engineering/gpt-5-6-ultrafast-mode-agent-output-optimization, harness-engineering/claude-fable-5-1-upgrade-cost-performance-efficiency, harness-engineering/claude-code-harness-performance-optimization-info-seeking, harness-engineering/jev-model-structured-validation-agent-optimization, harness-engineering/llm-cost-optimization-token-streaming-caching-systems, project-ops/ai-api-quota-monitoring-integrated-dashboard, prompt-engineering/llm-prompt-caching-cost-optimization-patterns]
 status: draft
-description: 복잡한 LLM 애플리케이션에서 API 호출의 성능과 비용 효율성을 극대화하기 위한 핵심 최적화 패턴을 탐구합니다.
+description: LLM API 를 호출하는 쪽에서 지연을 줄이는 방법. 호출 전 대기까지 재는 측정 예제, SDK timeout 이 전체 상한이 아닌 이유(실측), 스트림 상한 세 가지, 재요청으로 p99 를 줄일 때의 비용.
 type: entry
 source: gap-pull
 ---
 
-복잡한 대규모 언어 모델(LLM) 기반 애플리케이션의 개발 및 운영에서 LLM API 호출 성능은 사용자 경험(UX)과 직결되며, 운영 비용에 결정적인 영향을 미칩니다. 응답 시간 지연은 사용자 이탈을 유발하고, 불필요한 호출은 비용을 증대시킵니다. 따라서 LLM API 호출 성능을 체계적으로 최적화하는 패턴을 이해하고 적용하는 것은 프로덕션 환경에서 필수적인 역량입니다. 본 문서에서는 LLM API 호출 성능을 개선하기 위한 다양한 패턴과 고려사항을 다룹니다.
+LLM API 를 쓰는 쪽은 모델 서버를 고칠 수 없다. 대신 **어디서 기다리는지 나눠 재고, 기다리는 시간에 상한을 걸고, 느린 꼬리를 잘라 내는 일**은 호출하는 쪽에서만 할 수 있다. 이 글은 그 세 가지를 다룬다. 직접 GPU 로 서빙한다면 `harness-engineering/realtime-llm-latency-optimization-patterns` 를 본다.
 
-## LLM API 호출 성능 최적화의 중요성
-LLM 애플리케이션은 사용자 요청마다 LLM API를 호출하는 경우가 많습니다. 이때 각 호출의 지연 시간(latency), 처리량(throughput), 그리고 비용 효율성(cost-effectiveness)은 애플리케이션의 전반적인 품질과 직결됩니다. 2026년 기준, LLM 모델은 계속해서 발전하고 있지만, API 호출 비용과 성능은 여전히 중요한 고려사항이며, 특히 실시간 상호작용이 요구되는 Agentic 시스템에서는 최적화가 필수적입니다.
+## 먼저 나눠 재기
 
-### 핵심 최적화 패턴
+한 요청의 시간은 이렇게 나뉜다.
 
-#### 1. 캐싱 (Caching)
-동일하거나 유사한 프롬프트에 대한 LLM 응답을 캐시하여 반복 호출을 줄이는 전략입니다. 특히 예측 가능하고 자주 요청되는 질의에 대해 효과적입니다.
+| 구간 | 무엇을 기다리나 | 줄이는 방법 |
+|---|---|---|
+| 호출 전 대기 | 우리 쪽 세마포어, 큐, 속도 제한 | 동시 호출 상한 조정, 급하지 않은 작업 분리 |
+| TTFT (첫 토큰까지) | 제공자 대기열과 입력 처리 | 프롬프트 캐싱, 입력 줄이기, 작은 모델 |
+| 생성 | 출력 토큰 수에 비례 | 출력 길이 제한, 추론 강도 낮추기 |
+| 앞뒤 작업 | 검색, 도구 실행, 후처리 | 서로 무관한 작업은 동시에 실행 |
 
-*   **정적 캐싱 (Static Caching)**: 프롬프트 해싱을 통해 정확히 일치하는 요청에 대해 캐시된 응답을 반환합니다.
-*   **시맨틱 캐싱 (Semantic Caching)**: 임베딩(embeddings)을 사용하여 프롬프트의 의미적 유사성을 판단하고, 유사한 기존 응답을 반환합니다. 이는 더 유연하지만, 유사성 판단을 위한 추가적인 연산 비용이 발생할 수 있습니다.
+가장 흔한 실수는 **세마포어를 얻은 뒤부터 시간을 재는 것**이다. 호출은 빠르다고 나오는데 사용자는 느리다고 말하는 상황이 여기서 생긴다. 요청이 도착한 시각을 함께 넘겨야 대기가 보인다.
+
+아래는 모의 API 로 두 값을 비교하는 예제다. 표준 라이브러리만 쓴다.
 
 ```python
 import asyncio
-import hashlib
-import json
+import random
+import statistics
 import time
 
-class LLMAPICache:
-    def __init__(self, cache_ttl_seconds=3600):
-        self.cache = {}
-        self.cache_ttl = cache_ttl_seconds
+SCALE = 0.01  # 모의 시간 1초를 실제 0.01초로 줄인다
 
-    def _generate_key(self, prompt: str) -> str:
-        return hashlib.md5(prompt.encode('utf-8')).hexdigest()
 
-    def get(self, prompt: str):
-        key = self._generate_key(prompt)
-        entry = self.cache.get(key)
-        if entry and (time.time() < entry['timestamp'] + self.cache_ttl):
-            print(f"Cache Hit for '{prompt[:20]}...'")
-            return entry['response']
-        print(f"Cache Miss for '{prompt[:20]}...' ")
-        return None
+def now() -> float:
+    return time.perf_counter() / SCALE
 
-    def set(self, prompt: str, response: str):
-        key = self._generate_key(prompt)
-        self.cache[key] = {
-            'response': response,
-            'timestamp': time.time()
-        }
 
-async def call_llm_api_simulated(prompt: str) -> str:
-    # Simulate API call latency
-    await asyncio.sleep(1.0)
-    return f"Response for '{prompt}'"
+async def fake_stream(slow: bool):
+    """첫 토큰까지 0.5초(느린 요청은 5초), 이후 0.1초 간격으로 10개."""
+    await asyncio.sleep((5.0 if slow else 0.5) * SCALE)
+    for _ in range(10):
+        yield "토큰"
+        await asyncio.sleep(0.1 * SCALE)
 
-llm_cache = LLMAPICache()
 
-async def get_llm_response(prompt: str) -> str:
-    cached_response = llm_cache.get(prompt)
-    if cached_response:
-        return cached_response
+async def one_call(arrived: float, gate: asyncio.Semaphore, slow: bool) -> dict:
+    async with gate:
+        sent = now()
+        first = None
+        async for _ in fake_stream(slow):
+            first = first or now()
+        done = now()
+    return {"대기": sent - arrived, "TTFT": first - sent,
+            "호출만": done - sent, "사용자 체감": done - arrived}
 
-    response = await call_llm_api_simulated(prompt)
-    llm_cache.set(prompt, response)
-    return response
 
-# Example usage (in an async context)
-# async def main():
-#     print(await get_llm_response("Hello, LLM!")) # Cache miss, API call
-#     print(await get_llm_response("Hello, LLM!")) # Cache hit
-#     print(await get_llm_response("Tell me a joke.")) # Cache miss, API call
-# asyncio.run(main())
+async def load(rate: float, total: int, limit: int) -> list[dict]:
+    """초당 rate 건이 도착한다. 앞 요청이 끝나기를 기다리지 않는다. 10% 는 느린 요청이다."""
+    rng = random.Random(7)
+    gate = asyncio.Semaphore(limit)
+    start, at, tasks = now(), 0.0, []
+    for _ in range(total):
+        at += rng.expovariate(rate)
+        slow = rng.random() < 0.1
+        await asyncio.sleep(max(0.0, start + at - now()) * SCALE)
+        tasks.append(asyncio.create_task(one_call(start + at, gate, slow)))
+    return await asyncio.gather(*tasks)
+
+
+def report(rows: list[dict]) -> None:
+    for key in rows[0]:
+        cut = statistics.quantiles([r[key] for r in rows], n=100)
+        print(f"  {key:<8} p50 {cut[49]:5.1f}초  p95 {cut[94]:5.1f}초")
+
+
+for limit in (8, 16):
+    print(f"동시 호출 상한 {limit}")
+    report(asyncio.run(load(rate=5, total=400, limit=limit)))
 ```
 
-#### 2. 배치 처리 (Batching)
-여러 개의 독립적인 요청을 하나의 LLM API 호출로 묶어 처리하는 방식입니다. API 오버헤드를 줄이고, 모델의 병렬 처리 능력을 활용하여 전체적인 처리량을 향상시킵니다.
+실행 결과의 예다. 실제 시계를 쓰므로 값은 실행마다 조금씩 다르다.
 
-*   **마이크로 배치 (Micro-batching)**: 짧은 시간 동안 들어오는 요청들을 모아 즉시 배치 처리합니다.
-*   **동적 배치 (Dynamic Batching)**: GPU 활용률과 대기 시간을 동적으로 조절하여 최적의 배치 크기를 결정합니다.
+```text
+동시 호출 상한 8
+  대기       p50  15.3초  p95  28.7초
+  TTFT     p50   0.5초  p95   5.0초
+  호출만      p50   1.7초  p95   6.2초
+  사용자 체감   p50  17.5초  p95  31.3초
+동시 호출 상한 16
+  대기       p50   0.0초  p95   0.1초
+  TTFT     p50   0.5초  p95   5.0초
+  호출만      p50   1.6초  p95   6.2초
+  사용자 체감   p50   1.7초  p95   6.2초
+```
 
-#### 3. 비동기 및 병렬 처리 (Asynchronous & Parallel Processing)
-단일 요청의 지연 시간은 줄이기 어렵지만, 여러 요청을 동시에 처리하여 전체 애플리케이션의 응답성을 향상시킵니다. `asyncio` (Python)와 같은 비동기 프레임워크나 멀티스레딩/멀티프로세싱을 활용합니다.
+"호출만" 은 두 경우가 거의 같다. 이 값만 대시보드에 올리면 상한 8 의 문제를 볼 수 없다.
+
+부하를 주는 방식도 중요하다. 앞 요청이 끝나야 다음을 보내는 시험은 서버가 느려지면 부하도 같이 줄어서 대기가 쌓이지 않는다. 위 예제처럼 **정해진 속도로 도착**시켜야 실제 트래픽과 비슷해진다.
+
+필요한 동시 호출 수는 `초당 도착 수 × 평균 호출 시간` 으로 어림한다. 이 예제는 초당 5건에 평균 약 2초라 최소 10 이 필요하다. 8 로는 대기가 계속 쌓인다. 실제 상한은 도착이 몰리는 것까지 생각해 여유를 두고, 제공자의 속도 제한 안에서 정한다.
+
+## 줄이는 순서
+
+효과가 크고 부작용이 적은 것부터 적용한다.
+
+1. **출력 줄이기.** 생성 시간은 출력 토큰 수에 거의 비례한다. 필요한 필드만 요청하고, 설명이 필요 없으면 쓰지 말라고 지시한다. `max_tokens` 는 폭주를 막는 상한일 뿐이다. 낮추면 답이 짧아지는 것이 아니라 중간에 잘린다.
+2. **순서대로 부르던 것을 동시에 부르기.** 서로 결과를 쓰지 않는 호출은 `asyncio.TaskGroup` 이나 `asyncio.gather` 로 묶는다. 전체 시간이 합계에서 가장 느린 하나로 줄어든다.
+3. **프롬프트 캐싱.** 변하지 않는 지시문과 도구 정의를 앞에, 사용자 입력과 시각처럼 바뀌는 값을 뒤에 둔다. 긴 입력의 TTFT 가 줄어든다. 생성 시간은 줄지 않는다. 자세한 내용은 `prompt-engineering/llm-prompt-caching-cost-optimization-patterns`.
+4. **작은 모델이나 낮은 추론 강도.** 품질이 달라지므로 평가셋으로 비교한 뒤 바꾼다. 라우터를 LLM 으로 만들면 그 호출 시간도 더해진다.
+5. **스트리밍.** 전체 시간은 그대로이고 사용자가 기다린다고 느끼는 시간이 준다. 결과를 프로그램이 받아 쓰는 단계에서는 효과가 거의 없다.
+6. **응답 캐싱.** 정확히 같은 요청에만 쓰는 것이 안전하다. 키에는 프롬프트뿐 아니라 모델, 시스템 지시문, 매개변수, 사용자 권한 범위를 넣는다. 프롬프트만 키로 쓰면 다른 사용자의 답이 나갈 수 있다.
+
+HTTP 클라이언트는 요청마다 만들지 말고 하나를 계속 쓴다. 새로 만들 때마다 TCP 와 TLS 연결을 다시 맺는다.
+
+급하지 않은 대량 작업은 제공자의 배치 API 로 보낸다. 지연 시간을 줄이는 방법은 아니지만, 실시간 요청이 쓸 속도 제한 여유를 남긴다.
+
+## 상한 걸기
+
+### SDK 의 timeout 은 전체 시간 상한이 아니다
+
+`anthropic` 2.22.0 과 `openai` 3.72.0 의 Python SDK 는 기본 타임아웃이 10분, 자동 재시도가 2회다. `timeout` 에 숫자를 넣으면 **데이터가 오지 않는 시간**에 적용된다. 로컬 서버를 붙여 `timeout=1.0` 으로 잰 결과다.
+
+| 서버 동작 | 걸린 시간 | 요청 수 | 결과 |
+|---|---|---|---|
+| 응답하지 않음 (재시도 기본값) | 약 4.6초 | 3 | `APITimeoutError` |
+| 응답하지 않음 (`max_retries=0`, anthropic 만 측정) | 1.0초 | 1 | `APITimeoutError` |
+| 0.5초마다 공백 1바이트, 4초 뒤 본문 | 약 5초 | 1 | **성공** |
+
+두 가지를 알 수 있다.
+
+- 무응답이면 `timeout` 의 세 배에 재시도 대기가 더해진다. 10분 기본값이라면 30분을 넘길 수 있다.
+- 조금씩이라도 데이터가 오면 `timeout` 을 훨씬 넘겨도 끊기지 않는다.
+
+사용자에게 약속한 시간이 있으면 바깥에서 따로 제한한다. 비스트리밍 호출은 `asyncio.timeout(초)` 로 감싸면 되고, 이때 SDK 의 재시도도 그 시간 안에 포함된다.
+
+### 스트림에는 상한이 세 개 필요하다
+
+전체 시간만 제한하면 첫 토큰이 안 오는 요청을 끝까지 기다리게 된다. 첫 토큰, 토큰 사이, 전체를 나눠 건다. Python 3.11 이상에서 실행된다.
 
 ```python
 import asyncio
+import time
 
-async def call_llm_api_async(prompt: str) -> str:
-    # Simulate an asynchronous LLM API call
-    print(f"Starting API call for: {prompt[:30]}...")
-    await asyncio.sleep(2) # Simulate network latency and processing time
-    print(f"Finished API call for: {prompt[:30]}...")
-    return f"Response to: {prompt}"
 
-async def process_multiple_prompts(prompts: list[str]):
-    tasks = [call_llm_api_async(prompt) for prompt in prompts]
-    # Run all tasks concurrently
-    responses = await asyncio.gather(*tasks)
-    for i, response in enumerate(responses):
-        print(f"Prompt {i+1} Response: {response[:50]}...")
+async def guarded(stream, first: float, gap: float, total: float):
+    """첫 토큰, 토큰 사이, 전체에 각각 상한을 건다. 넘으면 TimeoutError."""
+    tokens = aiter(stream)
+    deadline = time.perf_counter() + total
+    limit = first
+    while True:
+        left = deadline - time.perf_counter()
+        try:
+            token = await asyncio.wait_for(anext(tokens), min(limit, left))
+        except StopAsyncIteration:
+            return
+        yield token
+        limit = gap
 
-# Example usage:
-# if __name__ == "__main__":
-#     test_prompts = [
-#         "Summarize the latest AI trends.",
-#         "Explain quantum computing basics.",
-#         "Generate a short story about a space cat."
-#     ]
-#     print("Processing prompts sequentially (conceptual)...")
-#     # This would take ~6 seconds if done sequentially (2s * 3)
-#     print("Processing prompts concurrently...")
-#     # This would take ~2 seconds due to asyncio.gather
-#     asyncio.run(process_multiple_prompts(test_prompts))
+
+async def fake(delays: list[float]):
+    for delay in delays:
+        await asyncio.sleep(delay)
+        yield "토큰"
+
+
+async def main() -> None:
+    cases = {
+        "정상": [0.1] * 5,
+        "첫 토큰이 늦음": [0.9],
+        "중간에 멈춤": [0.1, 0.1, 0.9],
+        "느리게 계속 옴": [0.2] * 20,
+    }
+    for name, delays in cases.items():
+        start, got = time.perf_counter(), 0
+        try:
+            async for _ in guarded(fake(delays), first=0.5, gap=0.3, total=1.0):
+                got += 1
+            result = "완료"
+        except TimeoutError:
+            result = "중단"
+        print(f"{name}: {result}, 토큰 {got}개, {time.perf_counter() - start:.1f}초")
+
+
+asyncio.run(main())
 ```
 
-#### 4. 동적 모델 라우팅 및 폴백 (Dynamic Model Routing & Fallback)
-사용자 요청의 특성(길이, 복잡도, 필요한 정확도, 비용 민감도)에 따라 가장 적합한 LLM 모델(예: GPT-4, GPT-3.5, Gemini, Claude Opus/Sonnet/Haiku, Llama-3-8B 등)로 요청을 동적으로 라우팅합니다. 특정 모델에 문제가 발생했을 때 다른 모델로 전환하는 폴백(fallback) 전략도 포함됩니다.
+```text
+정상: 완료, 토큰 5개, 0.5초
+첫 토큰이 늦음: 중단, 토큰 0개, 0.5초
+중간에 멈춤: 중단, 토큰 2개, 0.5초
+느리게 계속 옴: 중단, 토큰 4개, 1.0초
+```
 
-*   **비용 기반 라우팅**: 간단한 질의는 저렴하고 빠른 모델로, 복잡한 질의는 고성능 모델로 라우팅합니다.
-*   **성능 기반 라우팅**: Latency가 중요한 요청은 빠른 모델로, 정확도가 중요한 요청은 고정밀 모델로 라우팅합니다.
-*   **가용성 기반 폴백**: 주력 모델 API에 장애가 발생하거나 Rate Limit에 도달했을 때, 보조 모델로 자동으로 전환합니다.
+- 실제 API 에 붙일 때는 **내용이 든 이벤트만** 넘긴다. 연결 유지용 이벤트까지 세면 멈춘 스트림을 정상으로 본다.
+- 추론 모델은 생각하는 동안 본문이 늦게 나온다. 첫 토큰 상한은 실제 TTFT 의 p99 를 재고 정한다.
+- 중단한 뒤에는 SDK 의 스트림도 닫는다. `async with` 로 열면 블록을 나갈 때 닫힌다.
+- 이미 화면에 내보낸 뒤 끊겼다면 처음부터 다시 생성했을 때 다른 문장이 나온다. 이어 붙이지 말고 앞의 내용을 지우고 다시 보여 준다.
+
+재시도는 한 층에서만 한다. SDK 가 2회 재시도하는데 바깥에서도 3번 시도하면 최대 9번 호출된다. 재시도 정책은 `harness-engineering/llm-api-reliability-policy-retry-logic-implementation` 에서 다룬다.
+
+## 느린 꼬리 자르기
+
+대부분 빠른데 가끔 크게 느린 호출은 **일정 시간 뒤 같은 요청을 하나 더 보내고 먼저 온 것을 쓰는** 방법으로 줄일 수 있다. 언제 보낼지가 비용을 정한다.
+
+```python
+import random
+import statistics
+
+rng = random.Random(7)
+
+
+def latency() -> float:
+    """대부분 1~2초, 3% 는 8~20초 걸리는 호출."""
+    return rng.uniform(8, 20) if rng.random() < 0.03 else rng.uniform(1, 2)
+
+
+def hedged(wait: float) -> tuple[float, bool]:
+    first = latency()
+    if first <= wait:
+        return first, False
+    return min(first, wait + latency()), True
+
+
+for wait in (float("inf"), 3.0, 2.0, 1.5):
+    rows = [hedged(wait) for _ in range(20_000)]
+    cut = statistics.quantiles([r[0] for r in rows], n=100)
+    extra = sum(r[1] for r in rows) / len(rows)
+    print(f"{wait:>4}초 뒤 재요청  p50 {cut[49]:.1f}  p95 {cut[94]:.1f}  p99 {cut[98]:4.1f}초  추가 호출 {extra:.0%}")
+```
+
+```text
+ inf초 뒤 재요청  p50 1.5  p95 2.0  p99 16.0초  추가 호출 0%
+ 3.0초 뒤 재요청  p50 1.5  p95 2.0  p99  4.8초  추가 호출 3%
+ 2.0초 뒤 재요청  p50 1.5  p95 2.0  p99  3.7초  추가 호출 3%
+ 1.5초 뒤 재요청  p50 1.5  p95 2.0  p99  3.2초  추가 호출 51%
+```
+
+이 분포에서는 2초 뒤에 다시 보내면 추가 호출 3% 로 p99 가 16.0초에서 3.7초로 줄었다. 1.5초로 앞당기면 0.5초를 더 줄이는 대신 호출의 절반을 두 번 하게 된다. 정상 호출이 끝나는 시간(여기서는 2초)을 막 넘긴 지점이 적당하다.
+
+이 계산은 두 호출의 속도가 서로 무관하다고 가정한다. 다음 경우에는 쓰지 않는다.
+
+- **제공자 전체가 느리거나 속도 제한에 걸렸을 때.** 두 번째도 느리고 부하만 늘어난다. 추가 호출 비율에 상한을 두고, 429 를 받으면 끈다.
+- **도구를 실행하는 에이전트 단계.** 같은 작업이 두 번 실행될 수 있다.
+- **출력이 긴 요청.** 원래 오래 걸리는 것을 느린 것으로 오해한다. 전체 시간 대신 첫 토큰까지의 시간을 기준으로 삼는다.
+
+취소한 호출도 이미 생성한 만큼 요금이 나올 수 있다. 제공자의 과금 방식을 확인한다.
+
+## 원인 찾는 순서
 
 ```mermaid
 graph TD
-    A[User Request] --> B{"Request Analysis<br/>(Complexity, Cost, Urgency)"};
-    B -- Low Complexity, Low Cost --> C["Route to Model A (e.g., GPT-4o-mini)"];
-    B -- High Complexity, High Cost --> D["Route to Model B (e.g., GPT-4o)"];
-    B -- Urgent, General --> E["Route to Model C (e.g., Claude Haiku)"];
-
-    C --> F{API Call Model A}; 
-    D --> G{API Call Model B}; 
-    E --> H{API Call Model C}; 
-
-    subgraph "LLM Service Gateway"
-        B; C; D; E;
-    end
-
-    F -- API Error / Rate Limit --> I[Fallback to Model X];
-    G -- API Error / Rate Limit --> I;
-    H -- API Error / Rate Limit --> I;
-
-    F --> J[Response];
-    G --> J;
-    H --> J;
-    I --> J;
+    A[느리다는 신고] --> B{호출 전 대기가 긴가}
+    B -- 예 --> C[동시 호출 상한과 속도 제한 확인]
+    B -- 아니오 --> D{TTFT 가 긴가}
+    D -- 예 --> E[입력 길이와 캐시 적중 확인]
+    D -- 아니오 --> F{출력 토큰이 많은가}
+    F -- 예 --> G[출력 줄이기]
+    F -- 아니오 --> H[검색과 도구 실행 시간 확인]
+    E --> I{가끔만 느린가}
+    I -- 예 --> J[상한과 재요청 적용]
 ```
 
-#### 5. Rate Limiting 및 지수 백오프 (Exponential Backoff)
-LLM 제공업체의 API Rate Limit을 초과하지 않도록 요청 속도를 제어합니다. Rate Limit에 도달했을 경우, 요청을 즉시 재시도하기보다 점진적으로 대기 시간을 늘려 재시도하는 지수 백오프 전략을 사용합니다. 이는 API 서버에 대한 부담을 줄이고 서비스 안정성을 높입니다.
-
-#### 6. 프롬프트 및 컨텍스트 최적화 (Prompt & Context Optimization)
-불필요한 토큰 사용을 최소화하여 API 호출 비용을 절감하고, LLM의 처리 부담을 줄여 응답 속도를 향상시킵니다.
-
-*   **컨텍스트 압축 (Context Compression)**: RAG(Retrieval Augmented Generation) 시스템에서 검색된 문서를 LLM에 전달하기 전에 핵심 정보만 추출하거나 요약하여 토큰 사용량을 줄입니다.
-*   **프롬프트 엔지니어링 (Prompt Engineering)**: 명확하고 간결한 프롬프트를 작성하여 LLM이 불필요한 추론 과정 없이 빠르게 원하는 응답을 생성하도록 유도합니다.
-*   **출력 형식 강제 (Output Formatting)**: JSON 같은 구조화된 출력 형식을 명시하여 LLM이 원하는 형태로 응답을 생성하도록 하여 후처리(post-processing) 오버헤드를 줄입니다.
+요청마다 도착 시각, 전송 시각, 첫 토큰 시각, 완료 시각, 입력·캐시·출력 토큰 수, 모델, 재시도 횟수를 남기면 이 순서를 그대로 따라갈 수 있다. 평균이 아니라 p50 과 p95, p99 를 본다. 여러 단계로 된 에이전트는 단계별 시간을 하나의 추적 ID 로 묶는다.
 
 ## 트레이드오프
 
-*   **캐싱 (Caching)**
-    *   **장점**: 반복되는 요청에 대해 즉각적인 응답, API 호출 비용 및 Latency 대폭 절감. 정적 콘텐츠나 자주 접근되는 데이터에 이상적.
-    *   **단점**: 캐시 무효화(Cache Invalidation) 전략의 복잡성, stale data(오래된 데이터) 문제 발생 가능성. 실시간으로 변동이 심한 데이터에는 부적합.
-
-*   **배치 처리 (Batching)**
-    *   **장점**: API 오버헤드 감소, LLM GPU 활용률 증대, 전체 처리량(throughput) 향상. 백그라운드 작업이나 주기적인 데이터 처리 시 유용.
-    *   **단점**: 각 요청의 개별 Latency 증가, 실시간 응답이 필요한 애플리케이션에는 적합하지 않음. 배치 크기 결정의 복잡성.
-
-*   **비동기 및 병렬 처리 (Asynchronous & Parallel Processing)**
-    *   **장점**: 여러 요청을 동시에 처리하여 전체 시스템의 반응성 향상. I/O 바운드 작업(API 호출)에 특히 효과적.
-    *   **단점**: 코드 복잡성 증가, 동시성 버그(concurrency bug) 발생 위험. 잘못 구현 시 오히려 리소스 고갈 및 성능 저하를 야기할 수 있음.
-
-*   **동적 모델 라우팅 및 폴백 (Dynamic Model Routing & Fallback)**
-    *   **장점**: 비용 효율성 증대, Latency 최적화, 특정 모델 장애 시 서비스 연속성 확보. 유연하고 복원력 있는 시스템 구축에 기여.
-    *   **단점**: 라우팅 로직의 복잡성 증가, 모델 간의 응답 일관성 관리 어려움, 라우팅 결정 자체의 Latency 발생 가능성.
-
-*   **프롬프트 및 컨텍스트 최적화 (Prompt & Context Optimization)**
-    *   **장점**: API 토큰 비용 절감, LLM 응답 속도 향상, 모델의 불필요한 추론 감소로 정확도 개선. 모든 LLM 애플리케이션에 기본적으로 적용되어야 할 패턴.
-    *   **단점**: 최적 프롬프트 도출에 시간 소요, 컨텍스트 압축 시 정보 손실 위험, 모델의 버전 업데이트에 따른 프롬프트 재조정 필요성.
+- **동시 호출 상한 높이기**
+  - 좋을 때: 호출 전 대기가 길고 속도 제한에 여유가 있을 때.
+  - 나쁠 때: 이미 429 가 나올 때. 대기가 재시도로 바뀔 뿐이다.
+- **짧은 타임아웃**
+  - 좋을 때: 대신 보여 줄 답이나 다른 모델이 있을 때.
+  - 나쁠 때: 대안 없이 끊기만 할 때. 곧 끝났을 요청을 버리고 다시 시작한다.
+- **재요청**
+  - 좋을 때: 읽기만 하는 짧은 호출에서 꼬리가 길 때.
+  - 나쁠 때: 부작용이 있는 작업이거나 제공자가 과부하일 때.
+- **작은 모델**
+  - 좋을 때: 분류와 추출처럼 정답을 비교할 수 있는 작업.
+  - 나쁠 때: 평가셋이 없을 때. 품질이 떨어져도 모른다.
 
 ## 실전 체크리스트
 
-LLM API 호출 성능 최적화 패턴을 프로젝트에 적용할 때 다음 항목들을 검증합니다.
-
-- [ ] **캐싱 정책 구현 여부**: 애플리케이션 내에 정적/시맨틱 캐싱 레이어가 구현되어 있으며, 히트율(Hit Rate)이 최소 X% 이상으로 측정되는가?
-- [ ] **배치 처리 적용 영역 식별**: 백그라운드 작업 또는 비실시간 처리 요구사항을 가진 API 호출에 배치 처리가 적용되어 Latency를 N% 이상 감소시켰는가?
-- [ ] **비동기 API 클라이언트 사용**: 모든 LLM API 호출에 `asyncio` 기반의 비동기 HTTP 클라이언트(예: `httpx`, `openai.AsyncOpenAI`)가 사용되어 I/O 병목을 최소화했는가?
-- [ ] **동적 라우팅 및 폴백 전략 수립**: 요청 유형별 LLM 모델 라우팅 로직이 구현되어 있으며, 주요 모델의 Rate Limit 도달 또는 장애 시 다른 모델로의 자동 폴백이 정상 작동하는가?
-- [ ] **Rate Limiting 및 백오프 로직 구현**: LLM API 제공업체의 Rate Limit 정책을 준수하는 클라이언트 측 Rate Limiter와 지수 백오프 재시도 로직이 견고하게 구현되어 있는가?
-- [ ] **프롬프트 토큰 사용량 모니터링**: 프롬프트 및 컨텍스트의 평균 토큰 사용량이 예상 목표치(예: M 토큰) 이하로 유지되며, 주기적인 최적화 작업이 수행되는가?
-- [ ] **성능 메트릭 모니터링 대시보드 구축**: LLM API 호출의 Latency, Throughput, Cost, Error Rate 등의 핵심 성능 메트릭이 모니터링 대시보드를 통해 실시간으로 시각화되고, 이상 징후 발생 시 알림이 설정되어 있는가?
+- [ ] 요청이 **도착한 시각**부터 재고, 호출 전 대기를 따로 기록하는가?
+- [ ] TTFT 와 전체 시간을 p50, p95, p99 로 나눠 보는가?
+- [ ] 부하 시험이 앞 응답을 기다리지 않고 정해진 속도로 요청을 보내는가?
+- [ ] SDK 기본값(10분, 재시도 2회)을 서비스에 맞게 바꿨는가?
+- [ ] SDK 타임아웃과 별도로 전체 시간 상한이 있는가?
+- [ ] 스트림에 첫 토큰, 토큰 사이, 전체 상한을 나눠 걸었는가?
+- [ ] 재시도가 한 층에서만 일어나는가?
+- [ ] 재요청을 쓴다면 추가 호출 비율에 상한이 있고, 부작용이 있는 작업은 제외했는가?
+- [ ] 응답 캐시 키에 모델, 지시문, 매개변수, 권한 범위가 들어 있는가?

@@ -11,7 +11,7 @@ tags:
   - LLM validation
   - harness-engineering
 confidence: 1
-connections: [context-engineering/hub-worker-compounding-pattern, agents/multi-llm-agent-workload-partitioning-patterns, agents/concurrent-fault-tolerant-ai-workflow-design-patterns, prompt-engineering/llm-workflow-orchestration-business-logic-patterns, evaluation/llm-output-validation-quality-metrics-design, agents/distributed-ai-harness-design, agents/llm-agent-workflow-management-validation, project-ops/ai-coding-agent-worktree-cleanup-automation, harness-engineering/claude-code-parallel-execution-resource-bulkhead-pattern, infrastructure/meta-muse-ember-multimodal-parallel-architecture]
+connections: [context-engineering/hub-worker-compounding-pattern, agents/multi-llm-agent-workload-partitioning-patterns, agents/concurrent-fault-tolerant-ai-workflow-design-patterns, prompt-engineering/llm-workflow-orchestration-business-logic-patterns, evaluation/llm-output-validation-quality-metrics-design, agents/distributed-ai-harness-design, agents/llm-agent-workflow-management-validation, project-ops/ai-coding-agent-worktree-cleanup-automation, harness-engineering/claude-code-parallel-execution-resource-bulkhead-pattern, infrastructure/meta-muse-ember-multimodal-parallel-architecture, agents/ai-agent-harness-security-sandboxing-external-control]
 status: draft
 description: KanBots에서 영감을 받은 Git worktree 기반 에이전트 병렬 실행 및 격리 패턴을 분석하고, 복리 자동화 및 LLM 출력 검증 파이프라인에 적용 방안을 모색합니다.
 type: entry
@@ -39,111 +39,75 @@ LLM 출력 검증 파이프라인의 경우, 원본 LLM의 출력을 검증하�
 
 ## 구현 예제: Git Worktree 기반 에이전트 오케스트레이션
 
-다음은 Python을 이용한 `git worktree` 기반의 에이전트 오케스트레이션 개념을 보여주는 의사 코드(pseudo-code)입니다. 실제 구현에서는 `subprocess` 모듈을 통해 Git 명령어를 실행하고, 각 worktree 내에서 에이전트 스크립트를 실행하는 방식으로 진행됩니다.
+임시 저장소를 만들어 작업 세 개를 각자의 브랜치에서 동시에 실행하는 예제다. 그대로 실행되며 현재 폴더의 파일은 건드리지 않는다.
 
 ```python
 import subprocess
-import os
-import shutil
-import time
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
-def run_command(command, cwd=None):
-    """Run a shell command."""
-    print(f"Executing: {command} in {cwd if cwd else os.getcwd()}")
-    try:
-        result = subprocess.run(command, shell=True, check=True, cwd=cwd, capture_output=True, text=True)
-        print(result.stdout)
-        if result.stderr: print(f"Stderr: {result.stderr}")
-        return result.stdout
-    except subprocess.CalledProcessError as e:
-        print(f"Command failed: {e}")
-        print(f"Stdout: {e.stdout}")
-        print(f"Stderr: {e.stderr}")
-        raise
-
-def setup_agent_worktree(repo_path, agent_id, branch_name):
-    """Setup a new Git worktree for an agent."""
-    worktree_path = os.path.join("agents_worktrees", f"agent_{agent_id}")
-    if os.path.exists(worktree_path):
-        shutil.rmtree(worktree_path) # Clean up previous worktree if exists
-    run_command(f"git worktree add --detach {worktree_path} {branch_name}", cwd=repo_path)
-    # Create a virtual environment and install dependencies within the worktree
-    run_command(f"python -m venv venv", cwd=worktree_path)
-    run_command(f"./venv/bin/pip install -r requirements.txt", cwd=worktree_path)
-    return worktree_path
-
-def execute_agent_task(worktree_path, task_data):
-    """Execute an agent's task within its worktree."""
-    print(f"Agent in {worktree_path} executing task: {task_data}")
-    # Simulate agent execution
-    # In a real scenario, this would call an agent script with task_data
-    agent_script_path = os.path.join(worktree_path, "agent_script.py")
-    run_command(f"{os.path.join(worktree_path, 'venv', 'bin', 'python')} {agent_script_path} \"{task_data}\"", cwd=worktree_path)
-    time.sleep(2) # Simulate work
-    result = f"Result from {worktree_path} for task {task_data}"
-    # Optionally, agent could commit changes to its worktree branch
-    # run_command(f"git add . && git commit -m 'Agent {agent_id} completed task'", cwd=worktree_path)
-    return result
-
-def cleanup_agent_worktree(repo_path, worktree_path):
-    """Cleanup an agent's Git worktree."""
-    run_command(f"git worktree remove --force {worktree_path}", cwd=repo_path)
-    if os.path.exists(worktree_path):
-        shutil.rmtree(worktree_path) # Ensure removal
-
-# Main orchestration logic
-if __name__ == "__main__":
-    REPO_ROOT = "."
-    base_branch = "main"
-
-    # Assume a dummy requirements.txt and agent_script.py exist in the main branch
-    # For demonstration, let's create them:
-    with open(os.path.join(REPO_ROOT, "requirements.txt"), "w") as f: f.write("requests\n")
-    with open(os.path.join(REPO_ROOT, "agent_script.py"), "w") as f: f.write(
-        """import sys
-import os
-print(f"Hello from agent_script.py in {os.getcwd()} with task: {sys.argv[1]}")
-with open('agent_output.txt', 'w') as f: f.write(f'Processed: {sys.argv[1]}\n')
+AGENT = """import sys
+from pathlib import Path
+Path("output.txt").write_text(f"처리함: {sys.argv[1]}\\n")
 """
-    )
 
-    # Initialize a Git repo if not already one
-    if not os.path.exists(os.path.join(REPO_ROOT, ".git")):
-        run_command("git init", cwd=REPO_ROOT)
-        run_command("git add . && git commit -m 'Initial commit'", cwd=REPO_ROOT)
 
-    tasks = ["task-A", "task-B", "task-C"]
-    worktrees = []
-    results = []
+def run(*args: str, cwd: Path) -> str:
+    """인자를 목록으로 넘긴다. 셸을 거치지 않으므로 작업 문자열이 명령으로 해석되지 않는다."""
+    return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True, timeout=60).stdout
 
-    for i, task in enumerate(tasks):
-        agent_id = f"worker_{i}"
-        # For simplicity, detach worktree. In real scenario, create specific branch for each agent.
-        worktree_path = setup_agent_worktree(REPO_ROOT, agent_id, base_branch)
-        worktrees.append((agent_id, worktree_path, task))
 
-    # Execute tasks in parallel (conceptual parallelism using threads/processes in real app)
-    for agent_id, worktree_path, task in worktrees:
-        # In a real system, this would be a separate process/thread
-        try:
-            output = execute_agent_task(worktree_path, task)
-            results.append(output)
-            # Retrieve outputs (e.g., agent_output.txt) from worktree_path
-            with open(os.path.join(worktree_path, "agent_output.txt"), "r") as f:
-                print(f"Collected output for {agent_id}: {f.read().strip()}")
-        except Exception as e:
-            print(f"Agent {agent_id} failed: {e}")
-        finally:
-            cleanup_agent_worktree(REPO_ROOT, worktree_path)
+def git(*args: str, cwd: Path) -> str:
+    return run("git", "-c", "user.name=agent", "-c", "user.email=agent@example.com", *args, cwd=cwd)
 
-    print("\n--- All agent tasks completed ---")
-    for res in results:
-        print(res)
 
-    # Clean up dummy files
-    os.remove(os.path.join(REPO_ROOT, "requirements.txt"))
-    os.remove(os.path.join(REPO_ROOT, "agent_script.py"))
+def work(tree: Path, task: str) -> None:
+    run(sys.executable, "agent.py", task, cwd=tree)
+    git("add", "output.txt", cwd=tree)
+    git("commit", "-m", "에이전트 작업 결과", cwd=tree)
+
+
+def main() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = Path(tmp, "repo")
+        repo.mkdir()
+        (repo / "agent.py").write_text(AGENT)
+        git("init", "-b", "main", cwd=repo)
+        git("add", "agent.py", cwd=repo)
+        git("commit", "-m", "시작", cwd=repo)
+
+        tasks = {"agent/0": "문서 정리", "agent/1": "테스트 추가", "agent/2": "위험; touch pwned"}
+        trees = {branch: Path(tmp, branch.replace("/", "-")) for branch in tasks}
+        # worktree 추가와 삭제는 순서대로, 작업만 동시에 한다
+        for branch, tree in trees.items():
+            git("worktree", "add", "-b", branch, str(tree), "main", cwd=repo)
+        with ThreadPoolExecutor() as pool:
+            jobs = {b: pool.submit(work, trees[b], task) for b, task in tasks.items()}
+        for branch, job in jobs.items():
+            if error := job.exception():
+                print(f"{branch}: 실패, 확인하도록 {trees[branch]} 를 남김 ({error})")
+                continue
+            git("worktree", "remove", str(trees[branch]), cwd=repo)
+            print(branch, "→", git("show", f"{branch}:output.txt", cwd=repo).strip())
+
+
+main()
 ```
+
+```text
+agent/0 → 처리함: 문서 정리
+agent/1 → 처리함: 테스트 추가
+agent/2 → 처리함: 위험; touch pwned
+```
+
+실제 저장소에 적용할 때 주의할 점이다.
+
+- **명령은 문자열이 아니라 목록으로 넘긴다.** 작업 설명은 이슈 본문이나 모델 출력에서 온다. `shell=True` 에 넣으면 세 번째 작업의 `;` 뒤가 명령으로 실행된다.
+- **worktree 를 지우기 전에 커밋한다.** 커밋은 브랜치에 남지만 커밋하지 않은 파일은 worktree 와 함께 사라진다. `--force` 를 빼면 남은 변경이 있을 때 git 이 삭제를 거부한다.
+- **의존성은 worktree 마다 설치한다.** `.gitignore` 에 있는 가상 환경과 `node_modules`, `.env` 는 새 worktree 에 따라오지 않는다.
+- **worktree 는 보안 격리가 아니다.** 파일 충돌만 막는다. 에이전트는 다른 폴더와 네트워크에 그대로 접근할 수 있다. 접근을 제한하려면 `agents/ai-agent-harness-security-sandboxing-external-control` 을 본다.
 
 이 예제는 `main` 브랜치를 기반으로 여러 개의 `worktree`를 생성하고, 각 `worktree` 내에 독립적인 가상 환경을 설정한 뒤 에이전트 스크립트를 실행하는 과정을 시뮬레이션합니다. 작업 완료 후에는 `worktree`를 정리하여 시스템 자원을 확보합니다. 실제 시스템에서는 `asyncio`나 `multiprocessing` 라이브러리를 사용하여 병렬 실행을 구현하고, 에이전트 상태 및 결과 보고 메커니즘을 추가해야 합니다.
 

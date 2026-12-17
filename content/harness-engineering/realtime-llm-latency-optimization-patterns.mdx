@@ -11,14 +11,14 @@ tags:
   - HarnessEngineering
   - harness-engineering
 confidence: 2
-connections: [harness-engineering/realtime-ai-latency-optimization-harness-deployment, harness-engineering/llm-gpu-inference-optimization-cost-management, harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows, harness-engineering/multi-llm-api-standardization-harness-architecture, harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving, frontend-ai/real-time-ai-interactive-frontend-components, harness-engineering/llm-cost-optimization-token-streaming-caching-systems, harness-engineering/agent-harness-async-tool-user-intervention-patterns, harness-engineering/llm-inference-latency-optimization-realtime-strategies, harness-engineering/llm-deployment-caching-strategies-inference-optimization, agents/minimax-m3-1-flash-agent-performance-cost-optimization]
+connections: [harness-engineering/llm-gpu-inference-optimization-cost-management, harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows, harness-engineering/multi-llm-api-standardization-harness-architecture, harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving, frontend-ai/real-time-ai-interactive-frontend-components, harness-engineering/llm-cost-optimization-token-streaming-caching-systems, harness-engineering/agent-harness-async-tool-user-intervention-patterns, harness-engineering/llm-deployment-caching-strategies-inference-optimization, agents/minimax-m3-1-flash-agent-performance-cost-optimization, harness-engineering/llm-api-performance-optimization-patterns]
 status: draft
 description: LLM 기반 서비스의 사용자 경험을 극대화하기 위한 실시간 지연 시간 최적화 핵심 패턴 및 전략을 탐색합니다.
 type: entry
 source: gap-pull
 ---
 
-LLM 서비스의 체감 품질은 지연 시간과 처리량으로 정해진다. 둘은 자주 서로 당기므로, 어떤 지표를 줄이려는지 먼저 정하고 기법을 고른다. 이 엔트리는 서빙 측(GPU 추론 서버 + 게이트웨이) 최적화 패턴을 지표별로 정리한다. 온디바이스 추론은 `prompt-engineering/on-device-llm-inference-efficiency-patterns` 를 본다.
+LLM 서비스의 체감 품질은 지연 시간과 처리량으로 정해진다. 둘은 자주 서로 당기므로, 어떤 지표를 줄이려는지 먼저 정하고 기법을 고른다. 이 엔트리는 서빙 측(GPU 추론 서버 + 게이트웨이) 최적화 패턴을 지표별로 정리한다. 온디바이스 추론은 `prompt-engineering/on-device-llm-inference-efficiency-patterns`, 외부 API 를 호출하는 쪽의 지연은 `harness-engineering/llm-api-performance-optimization-patterns` 를 본다.
 
 ## 지표부터 나누기
 
@@ -111,6 +111,64 @@ def stream(model, tokenizer, prompt, max_new_tokens=256):
 ### 6. RAG 파이프라인
 TTFT 에 검색 단계가 그대로 더해진다. 임베딩 → 벡터 검색 → 재순위화 → prefill 을 단계별로 측정해야 어디가 병목인지 보인다. 재순위화 모델이 LLM prefill 보다 느린 경우가 흔하다.
 
+### 7. 비동기 핸들러 안의 동기 추론 호출
+FastAPI 같은 비동기 서버의 `async def` 핸들러에서 vLLM 의 `LLM.generate()` 를 직접 부르는 예제가 많다. 이 함수는 끝날 때까지 돌아오지 않으므로 서버 전체가 멈춘다. 요청이 한 건씩 처리되어 **연속 배치도 동작하지 않고**, 그동안 헬스체크도 응답하지 못한다. 아래는 추론 대신 0.5초 멈추는 함수로 재현한 것이다.
+
+```python
+import asyncio
+import time
+
+
+def generate(prompt: str) -> str:
+    """LLM.generate 처럼 끝날 때까지 돌아오지 않는 동기 호출."""
+    time.sleep(0.5)
+    return prompt
+
+
+async def blocking(prompt: str) -> str:
+    return generate(prompt)
+
+
+async def threaded(prompt: str) -> str:
+    return await asyncio.to_thread(generate, prompt)
+
+
+async def health_delay() -> float:
+    """0.1초 뒤에 실행돼야 할 헬스체크가 얼마나 늦는지 잰다."""
+    start = time.perf_counter()
+    await asyncio.sleep(0.1)
+    return time.perf_counter() - start - 0.1
+
+
+async def main() -> None:
+    for handler in (blocking, threaded):
+        start = time.perf_counter()
+        delay, *_ = await asyncio.gather(health_delay(), *(handler(f"q{i}") for i in range(4)))
+        total = time.perf_counter() - start
+        print(f"{handler.__name__}: 4건 {total:.1f}초, 헬스체크 지연 {delay:.1f}초")
+
+
+asyncio.run(main())
+```
+
+```text
+blocking: 4건 2.6초, 헬스체크 지연 2.5초
+threaded: 4건 0.7초, 헬스체크 지연 0.0초
+```
+
+`to_thread` 는 멈춤의 원인을 보여 주려고 넣었다. vLLM 에는 이 방법 대신 **위의 `vllm serve` 를 별도 프로세스로 띄우고 비동기 클라이언트로 호출**한다. `LLM` 클래스는 오프라인 일괄 처리용이고, 온라인 요청을 배치로 묶는 일은 서버가 한다.
+
+### 8. GPU 여러 장에 나누기
+목적에 따라 고르는 방법이 다르다.
+
+| 상황 | 방법 | 지연에 미치는 영향 |
+|---|---|---|
+| 모델이 한 장에 들어가고 요청이 많음 | 복제본을 늘리고 로드 밸런싱 | 대기가 줄고, 요청 하나의 생성 속도는 그대로 |
+| 모델이 한 장에 안 들어감, 한 서버 안 | 텐서 병렬 (`--tensor-parallel-size`) | 연산을 나눠 빨라질 수 있으나 층마다 통신 |
+| 한 서버에도 안 들어감 | 서버 사이 파이프라인 병렬 + 서버 안 텐서 병렬 | 요청 하나는 빨라지지 않고 처리량으로 만회 |
+
+한 장에 들어가는 모델이라면 복제본부터 늘린다. 통신이 없고 한 대가 죽어도 나머지가 처리한다. 새 복제본은 가중치를 읽는 동안 요청을 받지 못하므로, 자동 확장은 GPU 사용률보다 **대기 중인 요청 수**를 기준으로 일찍 시작한다. 비용 쪽은 `harness-engineering/llm-gpu-inference-optimization-cost-management`.
+
 ## 흐름도
 
 ```mermaid
@@ -161,6 +219,7 @@ graph TD
 - [ ] 직접 `generate` 루프 대신 추론 엔진(vLLM/TensorRT-LLM/SGLang)을 쓰고 있는가?
 - [ ] 시스템 프롬프트·도구 정의를 프롬프트 앞쪽에 고정해 prefix 캐시 적중률을 확인했는가?
 - [ ] "스트리밍" 코드가 실제로 생성 중에 흘리는지 (전부 생성 후 yield 아닌지) TTFT 로 검증했는가?
+- [ ] 비동기 핸들러 안에서 동기 추론 함수를 직접 부르지 않는가?
 - [ ] 양자화 적용 전후 품질을 평가셋으로 정량 비교했는가?
 - [ ] 투기적 디코딩 적용 시 draft 수용률과 부하별 TPOT 변화를 측정했는가?
 - [ ] RAG 사용 시 검색·재순위화·prefill 단계별 지연을 분해했는가?

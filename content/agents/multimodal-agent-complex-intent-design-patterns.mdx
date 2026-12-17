@@ -258,5 +258,5 @@ print(f"Agent: {ambiguous_query_response}")
 - [ ] **모호성 감지 및 능동적 재확인(Proactive Disambiguation) 메커니즘 구현**: 에이전트가 사용자 의도에 대한 확신도가 낮을 때, 자동으로 추가 질문을 하거나 대안을 제시하는 로직이 설계 및 테스트되었는가? (예: `agents/autonomous-agent-uncertainty-decision-patterns` 참고)
 - [ ] **컨텍스트 유지 및 장기 기억 관리 전략 적용**: 다중 턴(multi-turn) 대화에서 이전 상호작용의 컨텍스트(state)와 장기 기억(long-term memory)을 효과적으로 활용하여 일관된 의도 파악을 지원하는가? (예: `agents/llm-agent-long-term-memory-management-strategies` 참고)
 - [ ] **도구 사용(Tool Use) 연동의 멀티모달 지원 여부 확인**: 에이전트가 외부 도구를 호출할 때, 호출 인자 생성 및 결과 해석 과정에서 텍스트 외 다른 모달리티 정보(예: 이미지 속 객체)를 활용할 수 있도록 설계되었는가? (예: `agents/multimodal-ai-agent-effective-tool-integration` 참고)
-- [ ] **실시간 처리 지연(Latency) 최적화**: 멀티모달 입력 처리 및 응답 생성 과정에서 발생하는 end-to-end 지연 시간이 사용자 경험 목표(예: < 500ms for voice UI)를 충족하는지 지속적으로 측정하고 개선하고 있는가? (예: `harness-engineering/realtime-ai-latency-optimization-harness-deployment` 참고)
+- [ ] **실시간 처리 지연(Latency) 최적화**: 멀티모달 입력 처리 및 응답 생성 과정에서 발생하는 end-to-end 지연 시간이 사용자 경험 목표(예: < 500ms for voice UI)를 충족하는지 지속적으로 측정하고 개선하고 있는가? (예: `harness-engineering/realtime-llm-latency-optimization-patterns` 참고)
 - [ ] **윤리적 AI 및 편향성 완화 전략 적용**: 각 모달리티 모델과 융합 모델에서 발생할 수 있는 편향성(bias)을 식별하고, 이를 완화하기 위한 데이터 정제, 모델 학습, 응답 필터링 등의 전략이 적용되었는가?
