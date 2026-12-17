@@ -1,11 +1,11 @@
 # [develop-cycle-hub] Compiled Truth
 
-## 종합 (4건, 최종 갱신 2026-12-10)
+## 종합 (5건, 최종 갱신 2026-12-17)
 
-- **재발 횟수**: 4개 패턴, 합계 4건
+- **재발 횟수**: 5개 패턴, 합계 5건
 - **현재 최선 해결책**: 각 패턴별 방어 (아래 요약)
 - **코드 게이트 승격**: ✅ 패턴 #2 — `scripts/lib/develop-cycle-hub-check.mjs` `checkConnectionPrefix()` + `lint-content.mjs` 통합 (2026-06-15, cycle 1097)
-- **마지막 발생**: 2026-12-10 (active-cycle PID 오박제, cycle 1634)
+- **마지막 발생**: 2026-12-17 (무인 실행 기본 모델 한도, cycle 1745)
 
 ### 주요 교훈 요약
 
@@ -15,6 +15,7 @@
 | 2 | connections slug `<category>/<slug>` 접두사 누락 → orphan | MDX connections 작성 시 `<category>/` prefix 필수 체크 ✅ `checkConnectionPrefix()` 코드 게이트 완료 | 2nd 재발 (cycle 1083 4건 수정) |
 | 3 | INDEX.md rebase conflict (BRANCHED + auto-ingest PR 동시 수정) | `node scripts/generate-content-manifest.mjs` 재생성으로 즉시 해소 | 3rd+ 재발 (merge 마다 간헐적) |
 | 4 | active-cycle PID 오박제 (Claude Bash 안 `pgrep -P` blind → caffeinate/타 세션 PID) | SKILL 스니펫 pgrep 제거 → `$$` 조상 체인 `ps` 탐색 + comm 검증 출력 | 2nd 재발 (cycle 1625 수정 미동작 → 1634) |
+| 5 | 무인 claude 실행이 설정 기본 모델을 따라가다 모델 한도에 걸림 | 실행마다 `--model` 지정 + 점검 로그에 한도 원인 표시 | 허브 1회, 워커 오분류 5회 |
 
 ### 메타 패턴
 
@@ -30,3 +31,4 @@
 2. [connections-slug-orphan-category-prefix](2026-05-20-connections-slug-orphan-category-prefix.md) — orphan 링크 category 접두사 누락
 3. [index-md-rebase-conflict-auto-regenerate](2026-06-11-index-md-rebase-conflict-auto-regenerate.md) — INDEX.md 충돌 → 재생성 해소
 4. [active-cycle-pid-pgrep-blind](2026-12-10-active-cycle-pid-pgrep-blind.md) — pgrep blind → 잘못된 PID 박제, fallback 이 결함 은폐
+5. [unattended-claude-default-model-limit](2026-12-17-unattended-claude-default-model-limit.md) — 기본 모델 한도로 예약 사이클 0개

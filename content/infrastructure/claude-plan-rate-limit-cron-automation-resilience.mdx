@@ -42,6 +42,23 @@ stdout: You've hit your Sonnet limit · resets 7pm (Asia/Seoul)
 - 다음 KST 01:17 cron 에서 전체 publish skip 위험
 - Run URL: [blog-autopilot #28287328718](https://github.com/kkyu92/blog-autopilot/actions/runs/28287328718)
 
+**2026-12-17** — 기본 모델(Fable) 한도 소진, 리셋은 3일 뒤(12-20 19:00 KST). 같은 장비에서 모델을 지정하지 않은 무인 실행만 멈췄다:
+
+| 무인 실행 | 모델 지정 | 결과 |
+|---|---|---|
+| 허브 03:21 예약 사이클 | 없음 (설정 기본값 fable) | 한도 선택 화면에서 대기, 사이클 0개. 04:00 점검이 감지, 09:00 `--model` 지정 후 재개 |
+| 워커 인증 점검 | 없음 | 한도를 "인증 실패"로 잘못 알림 |
+| 워커 Issue Agent | 없음 | exit 1 |
+| 워커 자동 발행 | `--model sonnet` | 정상 발행 |
+
+## 무인 실행은 모델을 명시한다
+
+한도는 모델별로 따로 소진될 수 있다. 무인 실행이 설정 파일의 기본 모델을 따르면, 대화용 기본값을 바꾸거나 많이 쓴 영향이 cron 까지 번진다.
+
+- `claude -p` 와 예약 TUI 실행 모두 `--model` 을 붙인다.
+- 점검 명령은 **실제 작업과 같은 모델**로 돌린다. 다르면 작업은 멀쩡한데 점검만 실패하거나 그 반대가 된다.
+- 모델 지정이 한도 자체를 없애지는 않는다. 지정한 모델의 한도가 차면 똑같이 멈추므로 실행 결과 점검은 따로 필요하다.
+
 ## Rate limit vs Token 만료 구분
 
 | 증상 | 원인 | 복구 |
@@ -50,7 +67,13 @@ stdout: You've hit your Sonnet limit · resets 7pm (Asia/Seoul)
 | `401 Unauthorized` / token error | 인증 토큰 만료 | `claude logout && claude login` 재인증 |
 | healthcheck 통과 → 중간 실패 | 실행 중 한도 소진 | 다음 run 자동 복구 (limit 리셋 후) |
 
-**핵심**: "Sonnet limit" 메시지 = rate limit. 재인증 불필요. 리셋 시간까지 대기.
+**핵심**: "Sonnet limit" 메시지 = rate limit. 재인증 불필요. 리셋 시간까지 대기하거나 한도가 남은 모델을 지정.
+
+문구에 모델 이름이 들어가므로 `weekly limit|usage limit` 만 찾으면 `Fable limit`, `Sonnet limit` 을 놓친다. 아래 패턴은 한도 문구 4종에 일치하고 인증 오류 문구 2종에는 일치하지 않았다:
+
+```bash
+grep -qiE "hit your .{0,40}limit|weekly limit|usage limit"
+```
 
 ## 설계 패턴: healthcheck early-exit
 
