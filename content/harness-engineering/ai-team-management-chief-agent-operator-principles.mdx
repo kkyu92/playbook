@@ -11,7 +11,7 @@ tags:
   - Workflow Automation
   - harness-engineering
 confidence: 1
-connections: [agents/multi-agent-task-orchestration-delegation-patterns, project-ops/ai-sre-principles-project-control-tower-enhancement, agents/ai-agent-parallel-task-orchestration-and-auto-merge, reports/ai-model-performance-metrics-dashboard-design-guide, project-ops/ai-agent-system-design-control-tower-enhancement]
+connections: [agents/multi-agent-task-orchestration-delegation-patterns, project-ops/ai-sre-principles-project-control-tower-enhancement, agents/ai-agent-parallel-task-orchestration-and-auto-merge, reports/automated-ai-performance-reports, project-ops/ai-agent-system-design-control-tower-enhancement]
 status: draft
 description: AI 에이전트 팀의 고용, 스케줄링, 보고를 자동화하여 24/7 운영을 가능하게 하는 Chief Agent Operator (CAO) 개념과 구현 전략을 다룹니다.
 type: entry
@@ -31,7 +31,7 @@ CAO는 특정 태스크에 필요한 에이전트를 식별하고 '고용'합니
 CAO는 복잡한 프로젝트를 작은 태스크로 분해하고, 이를 고용된 에이전트들에게 스케줄링하며 실행 순서를 오케스트레이션합니다. 병렬 처리, 종속성 관리, 우선순위 조절 등 다양한 스케줄링 전략을 통해 워크플로우의 효율성을 극대화합니다. 이는 `ai-agent-parallel-task-orchestration-and-auto-merge`와 같은 고급 패턴을 활용하여 에이전트 간의 협업을 최적화합니다.
 
 ### 3. 실시간 보고 및 모니터링 (Reporting & Monitoring)
-에이전트들이 작업을 수행하는 동안, CAO는 이들의 진행 상황, 성능 지표(처리 시간, 성공률, 오류율), 발생한 문제 등을 실시간으로 모니터링하고 종합하여 보고합니다. 이는 `ai-model-performance-metrics-dashboard-design-guide`와 같은 시스템에 연동되어 관리자에게 투명한 운영 가시성을 제공합니다. 이상 징후 발생 시 자동 경고를 발생시키거나, 필요에 따라 인간 개입을 요청할 수 있습니다.
+에이전트들이 작업을 수행하는 동안, CAO는 이들의 진행 상황, 성능 지표(처리 시간, 성공률, 오류율), 발생한 문제 등을 실시간으로 모니터링하고 종합하여 보고합니다. 이는 [주간 보고서](/wiki/reports/automated-ai-performance-reports) 같은 자동 보고에 연동되어 관리자에게 투명한 운영 가시성을 제공합니다. 이상 징후 발생 시 자동 경고를 발생시키거나, 필요에 따라 인간 개입을 요청할 수 있습니다.
 
 ### 4. 7×24 자율 운영 및 공진화 (24/7 Operation & Co-evolution)
 CAO는 에이전트 팀이 사용자의 상시 접속 없이도 지속적으로 운영되도록 보장합니다. 에이전트의 실패를 감지하고 복구 메커니즘을 트리거하며, 장기적인 관점에서 에이전트의 성능 데이터를 분석하여 시스템 전체의 효율성을 개선합니다. 인간은 에이전트의 학습 과정에 피드백을 제공하며, 에이전트는 이 피드백을 통해 스킬을 발전시키는 공진화(co-evolve) 인프라를 구축합니다.
