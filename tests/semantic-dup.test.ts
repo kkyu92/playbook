@@ -12,6 +12,7 @@ import {
   findNearestSemantic,
   rankByMergeLikelihood,
   groupPairsByTopic,
+  findTopicClusters,
   takeWholeGroups,
   describePair,
 } from "../scripts/lib/semantic-dup.mjs";
@@ -294,5 +295,33 @@ describe("findNearestSemantic", () => {
     const before = pool.length;
     findNearestSemantic(e("", "retry"), pool);
     expect(pool).toHaveLength(before);
+  });
+});
+
+describe("findTopicClusters", () => {
+  // 공통 단어는 일부뿐이고 나머지는 글마다 다르다 — 쌍 점수는 낮지만 서로가 가장 가까운 이웃인 상태
+  const uniq = (p: string, i: number) => Array.from({ length: 12 }, (_, k) => `${p}${"abcdefghijkl"[k]}${"mnopqrstuvwx"[i]}zz`).join(" ");
+  const tool = (i: number, confidence = 1) => e(`agents/tool-${i}`, "x", `registry executor toolcall schema ${uniq("tool", i)}`, { confidence });
+  const other = (i: number) => e(`infrastructure/other-${i}`, "x", uniq("other", i), { confidence: 1 });
+  const others = Array.from({ length: 10 }, (_, i) => other(i));
+
+  it("쌍 점수가 기준 아래여도 서로 이웃인 초안 5편을 한 묶음으로 찾는다", () => {
+    const entries = [...Array.from({ length: 5 }, (_, i) => tool(i)), ...others];
+    expect(findSemanticDuplicatePairs(entries)).toEqual([]);
+    const clusters = findTopicClusters(entries);
+    expect(clusters).toHaveLength(1);
+    expect([...clusters[0].slugs].sort()).toEqual([0, 1, 2, 3, 4].map((i) => `agents/tool-${i}`));
+  });
+
+  it("4편이면 묶음이 아니고, 검증된 글 (confidence 2+) 은 세지 않는다", () => {
+    const four = Array.from({ length: 4 }, (_, i) => tool(i));
+    expect(findTopicClusters([...four, ...others])).toEqual([]);
+    expect(findTopicClusters([...four, tool(4, 3), ...others])).toEqual([]);
+  });
+
+  it("'다른 주제' 로 판정한 쌍은 씨앗의 묶음에서 빠진다", () => {
+    const entries = [...Array.from({ length: 5 }, (_, i) => tool(i)), ...others];
+    const reviewed = [1, 2, 3, 4].map((i) => ({ a: "agents/tool-0", b: `agents/tool-${i}` }));
+    expect(findTopicClusters(entries, reviewed)).toEqual([]);
   });
 });

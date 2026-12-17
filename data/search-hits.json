@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1350,
+  "totalInvocations": 1351,
   "skipped": 33,
-  "searched": 1317,
-  "hit": 705,
+  "searched": 1318,
+  "hit": 706,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T02:08:06.230Z",
+  "lastUpdated": "2026-12-17T02:19:45.358Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -391,7 +391,7 @@
     "journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error-": 3,
     "solutions/llm-generation/2026-12-10-collapsed-body-nested-heading": 1,
     "harness-engineering/ai-agent-self-rationalization-prevention-git-worktree": 1,
-    "agents/ai-agent-tool-use-architecture-design": 1,
+    "agents/ai-agent-tool-use-architecture-design": 2,
     "agents/llm-agent-tool-utilization-optimization": 1,
     "agents/llm-agent-tool-use-design-patterns": 1,
     "data-engineering/embedding-data-preprocessing-for-rag-efficiency": 2,
@@ -472,7 +472,9 @@
     "harness-engineering/multi-llm-foundation-model-unified-harness-patterns": 1,
     "harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration": 1,
     "android-ai/ml-kit": 1,
-    "android-ai/genkit-android-backend-genai-framework": 1
+    "android-ai/genkit-android-backend-genai-framework": 1,
+    "agents/advanced-ai-agent-tool-use-patterns": 1,
+    "agents/multi-tool-ai-agent-design-patterns-orchestration": 1
   },
   "noMatchQueries": [
     {
@@ -594,6 +596,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 129,
-  "totalQueries": 1394
+  "keywordSearched": 130,
+  "totalQueries": 1395
 }

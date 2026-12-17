@@ -5,7 +5,7 @@ import { findMdxFiles } from "./lib/fs-helpers.mjs";
 import { checkConnectionPrefix } from "./lib/develop-cycle-hub-check.mjs";
 import { detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { findNearDuplicatePairs, excludeReviewedPairs, NEAR_DUP_THRESHOLD } from "./lib/entry-dedup.mjs";
-import { findSemanticDuplicatePairs, countSemanticBacklog, rankByMergeLikelihood, groupPairsByTopic, takeWholeGroups, describePair, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
+import { findSemanticDuplicatePairs, countSemanticBacklog, rankByMergeLikelihood, groupPairsByTopic, findTopicClusters, TOPIC_MIN_MEMBERS, takeWholeGroups, describePair, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
 import { daysSince, findStale, findUnused, findGraveCandidates } from "./lib/wiki-grave.mjs";
 import { isArchived } from "./lib/entry-status.mjs";
 import { scanSolutionCategories } from "./lib/solution-scan.mjs";
@@ -24,6 +24,7 @@ const HITS_FILE = path.join(process.cwd(), "data", "search-hits.json");
 const NEAR_DUP_REVIEWED_FILE = path.join(process.cwd(), "data", "near-dup-reviewed.json");
 const STALE_DAYS = 30;
 const SEMANTIC_SHOW_TOP = 15; // 오탐 섞인 검토 대기열 — 통합 가능성순 상위만 출력 (curate 1회분 + 여유). 전체는 --full
+const TOPIC_SHOW_TOP = 8; // 묶음 하나가 curate 1회분 — 고를 여지만 남긴다. 전체는 --full
 const BULK_SHOW_TOP = SEMANTIC_SHOW_TOP; // Stale / JIT Unused 기본 출력 건수 — 검토 대기열과 같은 1회분. 전체는 --full
 const PATTERN_MIN_COUNT = 3;
 const UNUSED_WARN_DAYS = 30;   // hit=0 + 이 일수 경과 → 미사용 경고
@@ -271,7 +272,9 @@ function checkSemanticDuplicates(entries, nearDups) {
   // 같은 주제 쌍을 한자리에 — 쌍 단위로 깎으면 같은 주제가 여러 curate 에 걸쳐 다시 올라온다 (cycle 1713)
   const groups = groupPairsByTopic(ranked, active, SEMANTIC_MIN_SCORE, reviewed);
   // 대기열 쌍 수는 판정해도 안 줄어든다 (다음 이웃이 올라옴) — 진척은 미판정 쌍 전체로 잰다 (cycle 1724)
-  return { groups, backlog: countSemanticBacklog(active, SEMANTIC_MIN_SCORE, reviewed) };
+  // 쌍 점수가 낮아 대기열에 안 뜨는 다편 중복 (15편이 2쌍으로만 보이던 사례, cycle 1761)
+  const clusters = findTopicClusters(active, reviewed);
+  return { groups, backlog: countSemanticBacklog(active, SEMANTIC_MIN_SCORE, reviewed), clusters };
 }
 
 function loadHits() {
@@ -354,7 +357,7 @@ function main() {
   const unused = checkUnusedEntries(entries, hits);
   const grave = findGraveCandidates(entries, hits, { staleDays: STALE_DAYS, unusedDays: UNUSED_WARN_DAYS });
   const nearDups = checkNearDuplicates(entries);
-  const { groups: semanticGroups, backlog: semanticBacklog } = checkSemanticDuplicates(entries, nearDups);
+  const { groups: semanticGroups, backlog: semanticBacklog, clusters: topicClusters } = checkSemanticDuplicates(entries, nearDups);
   const semanticDups = semanticGroups.flat();
   const semanticTopics = semanticGroups.filter((g) => g.length > 1);
   // 묶음은 통째로 보여준다 — 상위 SEMANTIC_SHOW_TOP 쌍을 채우는 묶음까지. 주제 묶음에는 번호를 붙인다.
@@ -386,6 +389,7 @@ function main() {
   console.log(`${sym(malformedBody.length)} Malformed Body:      ${malformedBody.length}건 (줄바꿈 소실 / 중첩 헤딩 / 잘림(열린 펜스·빈 끝 소절·문장 중간), journal·archived 제외)`);
   console.log(`${sym(nearDups.length)} Near-Duplicate:      ${nearDups.length}쌍 (slug 의미 토큰 Jaccard ≥ ${NEAR_DUP_THRESHOLD}, 같은 카테고리)`);
   console.log(`${sym(semanticDups.length)} Semantic Dup:        ${semanticDups.length}쌍 (본문 TF-IDF 상호 최근접 ≥ ${SEMANTIC_MIN_SCORE}, 카테고리 무관 — 오탐 포함 검토 대기열, 주제 묶음 ${semanticTopics.length}개에 ${semanticTopics.flat().length}쌍 · 남은 일: 미판정 ${semanticBacklog.pairs}쌍 / 엔트리 ${semanticBacklog.entries}개 — 판정마다 줄어드는 숫자는 이쪽)`);
+  console.log(`   Topic Clusters:      ${topicClusters.length}묶음 / ${topicClusters.flatMap((c) => c.slugs).length}편 (비슷한 초안 ${TOPIC_MIN_MEMBERS}편+ 밀집 — 여러 편을 한 편으로 합칠 출발점)`);
   console.log(`${sym(unused.length)} JIT Unused:          ${unused.length}건 (hit=0, ${UNUSED_WARN_DAYS}일+) — search-hits.json 기반`);
   console.log(`${sym(grave.length)} Grave Candidates:    ${grave.length}건 (Stale ∧ JIT Unused ∧ inbound 0 — 바로 archive 가능한 curate 대상)`);
   console.log(`${sym(ctDrift.length)} Compiled Truth Drift: ${ctDrift.length}건 (docs/solutions 중 _compiled-truth.md 미반영 — 승격 후 재발은 승격 스캔이 못 봄)`);
@@ -404,6 +408,13 @@ function main() {
     semanticShown,
     (d) => `${d.label}${d.a} ≈ ${d.b} (${d.score.toFixed(2)} · ${d.meta})${[d.a, d.b].filter((x) => absorbed.has(x)).map((x) => ` ⚠ ${x.split("/")[1]} 통합 받음 ${absorbed.get(x).length}건`).join("")}`,
     "💡 본문 비교 → 같은 주제면 한쪽 통합 후 archived, 다른 주제면 data/near-dup-reviewed.json distinct 에 추가 (다시 안 뜸). [주제 N] 은 한 번에 판정 — 엔트리 여럿을 하나로 모을 수 있는지 먼저 본다. ⚠ 통합 받음 = 그쪽을 보관하려면 통합 표기를 남겨야 연쇄 유지",
+  );
+  const clustersShown = full ? topicClusters : topicClusters.slice(0, TOPIC_SHOW_TOP);
+  printSection(
+    `Topic Clusters (밀집한 순 상위 ${clustersShown.length} / ${topicClusters.length}묶음)`,
+    clustersShown,
+    (c) => `[${c.slugs.length}편 · ${c.score.toFixed(2)}] ${c.slugs.join(" · ")}`,
+    "💡 한 묶음을 골라 본문을 읽고 같은 글이면 한 편으로 통합. 묶음은 출발점일 뿐 — 빠진 글은 connections·제목으로 더 찾고, 다른 주제인 글은 남긴다",
   );
   printSection("Compiled Truth Drift (docs/solutions 미반영)", ctDrift, (f) => f, "💡 _compiled-truth.md 표에 행 추가 + 기존 게이트가 이 재발을 막는지 판단 (못 막으면 게이트 보강)");
   printBulkSection("Stale (보강 또는 아카이브)", stale, (s) => `${s.slug} — confidence ${s.confidence}, ${s.days}일 전`, null, full);

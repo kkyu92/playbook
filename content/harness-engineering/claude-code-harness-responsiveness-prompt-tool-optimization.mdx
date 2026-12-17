@@ -11,7 +11,7 @@ tags:
   - Tooling
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/claude-code-harness-performance-optimization-info-seeking, harness-engineering/claude-code-token-optimization-code-graph-integration, prompt-engineering/claude-api-cost-optimization-context-hub, harness-engineering/realtime-ai-latency-optimization-harness-deployment, agents/llm-agent-tool-utilization-optimization, prompt-engineering/llm-prompt-optimization-role-definition-constraint-design, harness-engineering/agent-harness-async-tool-user-intervention-patterns, harness-engineering/claude-code-skill-pattern-optimization-triggering]
+connections: [harness-engineering/claude-code-harness-performance-optimization-info-seeking, harness-engineering/claude-code-token-optimization-code-graph-integration, prompt-engineering/claude-api-cost-optimization-context-hub, harness-engineering/realtime-ai-latency-optimization-harness-deployment, agents/ai-agent-external-tool-integration-patterns, prompt-engineering/llm-prompt-optimization-role-definition-constraint-design, harness-engineering/agent-harness-async-tool-user-intervention-patterns, harness-engineering/claude-code-skill-pattern-optimization-triggering]
 status: draft
 description: Claude Code 하네스의 첫 토큰 대기 시간을 최적화하고, 시스템 프롬프트 및 도구 스키마를 경량화하여 로컬 자원 활용 효율을 극대화하는 전략을 다룹니다.
 type: entry
@@ -48,7 +48,7 @@ lightweight_prompt = "You are a Python code expert. Provide concise, runnable Py
 ### 2. 도구 스키마 경량화
 Claude Code 하네스의 도구 스키마는 LLM 추론 성능에 직접적인 영향을 미칩니다.
 
-*   **필요한 도구만 노출**: 현재 작업의 도메인이나 단계에 따라 필요한 도구만 동적으로 선택하여 스키마를 구성합니다. (`agents/llm-agent-tool-utilization-optimization` 참조).
+*   **필요한 도구만 노출**: 현재 작업의 도메인이나 단계에 따라 필요한 도구만 동적으로 선택하여 스키마를 구성합니다. (`agents/ai-agent-external-tool-integration-patterns` 참조).
 *   **간결하고 명확한 설명**: 각 도구의 이름, 설명, 인자는 LLM이 빠르게 이해할 수 있도록 간결하게 작성합니다.
 *   **스키마 구조 최적화**: 복잡한 `enum`이나 깊은 중첩 구조 대신, 가능한 한 플랫하고 단순한 데이터 타입을 사용합니다. `anyOf`, `oneOf` 같은 복잡한 스키마 정의는 LLM 처리 부담을 가중시킬 수 있습니다.
 

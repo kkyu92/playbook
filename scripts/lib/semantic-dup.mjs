@@ -276,6 +276,49 @@ export function groupPairsByTopic(pairs, entries, minScore = SEMANTIC_MIN_SCORE,
   return [...groups.values()];
 }
 
+// 아래 사례 하나와 상위 12묶음을 눈으로 보고 정한 값
+export const TOPIC_NEIGHBORS = 8;
+export const TOPIC_MIN_MEMBERS = 5;
+
+/**
+ * 주제 밀집 묶음 — 같은 주제의 초안이 여러 편 몰린 곳 (cycle 1761). 통합을 시작할 자리를 찾는 용도.
+ *
+ * 쌍 검사 (≥ 0.28) 는 이런 묶음을 못 본다. 실측: cycle 1761 에 한 편으로 합친 "에이전트 도구 사용" 15편은
+ * 서로의 유사도 중앙값이 0.20 이고 105쌍 중 4쌍만 0.28 을 넘었다 — 대기열에는 2쌍으로만 보였다.
+ * 그래서 점수 대신 이웃 관계를 쓴다: 씨앗과 서로 가까운 이웃 TOPIC_NEIGHBORS 개 안에 든 초안을 모은다.
+ * 같은 시점 재현: 15편 중 6편 + 인접 주제 2편이 한 묶음으로 나왔다 (confidence 1 대상).
+ * 묶음은 출발점이지 판정이 아니다 — 빠진 글은 connections 와 제목으로 마저 찾는다.
+ *
+ * 이웃 평균 유사도가 높은 글부터 씨앗으로 삼고, 한 글은 한 묶음에만 들어간다.
+ * @param {{slug: string, frontmatter: object, body: string}[]} entries — 활성 목록
+ * @param {{a: string, b: string}[]} [excludePairs] — "다른 주제" 판정 쌍
+ * @returns {{score: number, slugs: string[]}[]} score = 씨앗의 이웃 평균 유사도, 내림차순
+ */
+export function findTopicClusters(entries, excludePairs = []) {
+  const near = []; // i → 가까운 순 이웃 index
+  const density = [];
+  for (const [i, acc] of similarityRows(entries, excludePairs)) {
+    const top = Array.from(acc, (s, j) => [s, j])
+      .filter(([s]) => s > 0)
+      .sort((x, y) => y[0] - x[0])
+      .slice(0, TOPIC_NEIGHBORS);
+    near[i] = top.map(([, j]) => j);
+    density[i] = top.reduce((sum, [s]) => sum + s, 0) / TOPIC_NEIGHBORS;
+  }
+  const isDraft = (i) => entries[i].frontmatter?.confidence === 1;
+  const seeds = entries.map((_, i) => i).filter(isDraft).sort((x, y) => density[y] - density[x]);
+  const used = new Set();
+  const clusters = [];
+  for (const i of seeds) {
+    if (used.has(i)) continue;
+    const members = [i, ...near[i].filter((j) => isDraft(j) && !used.has(j) && near[j].includes(i))];
+    if (members.length < TOPIC_MIN_MEMBERS) continue;
+    members.forEach((m) => used.add(m));
+    clusters.push({ score: density[i], slugs: members.map((m) => entries[m].slug) });
+  }
+  return clusters;
+}
+
 /** 쌍 수가 minPairs 에 닿을 때까지 묶음을 통째로 — 묶음 중간에서 자르지 않는다. */
 export function takeWholeGroups(groups, minPairs) {
   const taken = [];
