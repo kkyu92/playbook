@@ -94,3 +94,16 @@ export async function findMissingPackages(body, { fetchImpl = fetch, timeoutMs =
   );
   return { missing, unknown };
 }
+
+const ASSUMED = /(?:\/\/|#|\/\*).*(?:가정|가상|hypothetical|fictional|imaginary)/i;
+const PACKAGE_IMPORT = /^\s*(?:import\s.*from\s*["'](?![./~#]|@\/)|(?:const|let|var)\s.*require\(\s*["'](?![./~#])|from\s+[A-Za-z_][\w.]*\s+import\s|import\s+[A-Za-z_][\w.]*)/;
+
+/**
+ * import 해 놓고 주석에 "가정된 SDK", "Hypothetical" 이라고 적은 줄. 이름이 우연히 레지스트리에 있거나
+ * Python import 라 findMissingPackages 가 못 보는 것도 글 스스로 지어냈다고 밝힌 셈이다 (cycle 1784).
+ */
+export function findAssumedImports(body) {
+  return extractCodeBlocks(body).flatMap(({ code }) =>
+    code.split("\n").filter((l) => PACKAGE_IMPORT.test(l) && ASSUMED.test(l)).map((l) => l.trim()),
+  );
+}

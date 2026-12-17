@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1374,
+  "totalInvocations": 1375,
   "skipped": 33,
-  "searched": 1341,
-  "hit": 729,
+  "searched": 1342,
+  "hit": 730,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T20:52:09.788Z",
+  "lastUpdated": "2026-12-17T21:02:10.064Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -86,7 +86,7 @@
     "journal/playbook-journal-029-lesson-pending-false-positive-batch-close": 4,
     "retros/2026-05-12-cycles-350-355": 11,
     "frontend-ai/nextjs-security-patching-defense-logic-reinforcement": 8,
-    "infrastructure/npm-pnpm-supply-chain-security-enhancement": 4,
+    "infrastructure/npm-pnpm-supply-chain-security-enhancement": 5,
     "infrastructure/llm-agent-artifact-first-diagnosis": 1,
     "harness-engineering/deepseek-v4-pro-llm-backend-integration": 1,
     "infrastructure/post-ship-meta-documentation-drift": 4,
@@ -503,7 +503,7 @@
     "infrastructure/gemini-custom-agent-token-cost-4x-increase-mitigation": 1,
     "context-engineering/rag-agent-memory-version-control-lambdadb": 1,
     "harness-engineering/multi-llm-api-standardization-harness-architecture": 1,
-    "infrastructure/claude-code-ctx-plugin-context-persistence": 1,
+    "infrastructure/claude-code-ctx-plugin-context-persistence": 2,
     "agents/agent-malfunction-cost-overrun-prevention-guard-test": 2,
     "agents/ai-agent-runaway-cost-prevention-control-systems": 1,
     "agents/antigravity-managed-agents-api-integration-review": 1,
@@ -512,7 +512,8 @@
     "harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees": 1,
     "evaluation/llm-agent-observability-spanlens-trace-monitoring": 1,
     "context-engineering/claude-code-agent-persistent-memory-ctx-integration": 1,
-    "agents/ai-agent-persistent-memory-automated-context-management": 1
+    "agents/ai-agent-persistent-memory-automated-context-management": 1,
+    "context-engineering/claude-code-harness-component-visibility-ccinv": 1
   },
   "noMatchQueries": [
     {
@@ -634,6 +635,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 153,
-  "totalQueries": 1418
+  "keywordSearched": 154,
+  "totalQueries": 1419
 }

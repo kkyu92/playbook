@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extractExamplePackages, findMissingPackages } from "../lib/example-packages.mjs";
+import { extractExamplePackages, findMissingPackages, findAssumedImports } from "../lib/example-packages.mjs";
 
 const block = (lang, code) => "본문\n\n```" + lang + "\n" + code + "\n```\n";
 const names = (body) => extractExamplePackages(body).map((p) => `${p.registry}:${p.name}`);
@@ -72,5 +72,25 @@ describe("findMissingPackages", () => {
     const down = await findMissingPackages(body, { fetchImpl: async () => { throw new Error("offline"); } });
     expect(down.missing).toEqual([]);
     expect(down.unknown).toHaveLength(2);
+  });
+});
+
+describe("findAssumedImports (cycle 1784)", () => {
+  const ts = (line) => "```typescript\n" + line + "\n```";
+  const py = (line) => "```python\n" + line + "\n```";
+
+  it("가정이라고 적어 둔 import 를 찾는다", () => {
+    expect(findAssumedImports(ts('import { Agent } from "@trueforge/sdk"; // 가정된 SDK'))).toHaveLength(1);
+    expect(findAssumedImports(ts("import { JevClient } from '@typesafe-ai/jev'; // Hypothetical Jev SDK"))).toHaveLength(1);
+    expect(findAssumedImports(py("from fenic import DataFrame, SemanticEngine # fenic 라이브러리 가정"))).toHaveLength(1);
+    expect(findAssumedImports(py("import qwen_sdk  # 가상의 패키지"))).toHaveLength(1);
+  });
+
+  it("프로젝트 안의 파일, 설명 없는 import, 코드 밖의 글은 제외한다", () => {
+    expect(findAssumedImports(ts('import { db } from "./db"; // 프로젝트에 있다고 가정'))).toEqual([]);
+    expect(findAssumedImports(py("from .client import Client  # 가상의 클라이언트"))).toEqual([]);
+    expect(findAssumedImports(ts('import { z } from "zod"; // 스키마 검사'))).toEqual([]);
+    expect(findAssumedImports("import 문은 가상의 예다")).toEqual([]);
+    expect(findAssumedImports(ts("const x = 1; // 가상의 값"))).toEqual([]);
   });
 });

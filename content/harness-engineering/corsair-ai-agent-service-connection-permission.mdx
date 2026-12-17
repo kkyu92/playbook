@@ -1,5 +1,5 @@
 ---
-title: "Corsair: AI 에이전트 외부 서비스 연동 및 권한 관리 통합 레이어"
+title: "Corsair — 에이전트의 외부 서비스 호출에 승인 걸기와 run_script 의 한계"
 category: harness-engineering
 date: "2026-08-27"
 tags:
@@ -13,141 +13,151 @@ tags:
 confidence: 1
 connections: [agents/ai-agent-external-tool-integration-patterns, harness-engineering/ai-agent-authentication-authorization-hardening, harness-engineering/llm-tooling-harness-complex-api-integration, infrastructure/ai-agent-tool-access-gateway-design, project-ops/ai-agent-secret-exposure-prevention-key-amnesia]
 status: draft
-description: AI 에이전트의 외부 서비스 연결, 인증 정보 관리, 실행 권한 부여를 통합하는 TypeScript 라이브러리 Corsair의 핵심 기능을 분석하고 활용 전략을 제시한다.
+description: "Corsair 로 GitHub 호출을 읽기 허용·쓰기 승인·삭제 차단으로 나누는 설정과, 기본 MCP 도구 run_script 를 쓰면 그 승인이 우회되는 문제를 실행 결과로 정리합니다."
 type: entry
 source: scout
 ---
 
-AI 에이전트의 외부 서비스 연동은 Gmail, Slack, GitHub 등 다양한 서비스와의 상호작용을 가능하게 하지만, 인증, 권한, 보안 관리에 복잡성을 초래한다. 특히 대규모 에이전트 시스템에서는 이러한 개별 관리가 비효율적이다. TypeScript 기반의 Corsair는 AI 에이전트의 외부 서비스 연결 및 권한 관리를 통합하는 Management and Control Plane (MCP) 라이브러리다.
+에이전트에게 GitHub 토큰을 그대로 주면 이슈를 읽는 일과 저장소를 지우는 일이 같은 권한이 된다. Corsair 는 여러 서비스의 API 를 한 가지 문법으로 부르게 해 주는 TypeScript 라이브러리로, 호출마다 위험 등급을 매겨 허용·승인·차단을 정할 수 있다. 자격 증명은 내 데이터베이스에 암호화해 둔다.
 
-Corsair는 에이전트가 외부 서비스를 안전하고 효율적으로 호출하도록 추상화된 통합 레이어를 제공한다. 에이전트는 개별 API 구현 대신 Corsair를 통해 ‘도구(Tool)’를 호출하며, Corsair는 이를 실제 서비스 API로 변환하고, 인증 주입 및 권한 정책에 따라 실행 여부를 결정한다. 이를 통해 개발자는 에이전트 핵심 로직에 집중하고 외부 서비스 연동의 복잡성과 보안 리스크를 Corsair에 위임할 수 있다.
+먼저 알아 둘 점이 있다. 이 승인 기능은 **내 코드가 부를 때** 의미가 있다. 기본 MCP 도구인 `run_script` 를 에이전트에게 주면 승인을 우회할 수 있다. 아래에서 확인한다.
 
-### Corsair 아키텍처 및 동작 원리
+## 권한 모드
 
-Corsair는 MCP를 별도 서비스로 배포하는 중앙 집중식 방식과, SDK를 에이전트 애플리케이션 내에 직접 임베딩하는 분산 방식 두 가지로 통합될 수 있다. 동작 원리는 다음과 같다:
-1.  **도구 정의**: 외부 서비스 기능을 ‘도구’로 정의하고 Corsair에 등록.
-2.  **권한 정책**: 각 도구에 대한 호출 가능한 에이전트/역할, 실행 조건 정의.
-3.  **에이전트 호출**: AI 에이전트가 등록된 도구를 호출.
-4.  **Corsair 중재**: 호출을 가로채어 인증 처리, 권한 확인 후 실제 서비스 API 호출.
-5.  **응답 반환**: 서비스 응답을 에이전트에게 전달.
-이 과정으로 에이전트 개발자는 개별 서비스 API와 인증 로직 없이도 외부 서비스 연동 및 중앙 집중식 로깅, 모니터링, 감사 기능을 구축할 수 있다.
+| 모드 | 읽기 | 쓰기 | 삭제류 |
+|---|---|---|---|
+| `open` | 허용 | 허용 | 허용 |
+| `cautious` | 허용 | 허용 | 승인 |
+| `strict` | 허용 | 승인 | 차단 |
+| `readonly` | 허용 | 차단 | 차단 |
 
-### 코드 예제: Corsair를 이용한 GitHub Issue 생성
+모드는 플러그인마다 정하고, 특정 호출만 `overrides` 로 바꾼다. 읽은 문서에는 에이전트의 역할에 따라 권한을 나누는 기능이 없었다. 역할별로 다르게 하려면 설정이 다른 인스턴스를 따로 만든다.
 
-다음은 TypeScript 환경에서 Corsair를 사용하여 AI 에이전트가 GitHub 이슈를 생성하는 과정을 시뮬레이션하는 코드 예제이다.
+## 설정
 
-```typescript
-import { CorsairClient, ToolDefinition, AuthorizationPolicy } from 'corsair-mcp';
+```bash
+npm install corsair @corsair-dev/github better-sqlite3
+export CORSAIR_KEK=$(openssl rand -base64 32)   # 잃어버리면 저장한 토큰을 읽을 수 없다
+sqlite3 corsair.db < migration.sql              # 테이블 5개. SQL 은 공식 빠른 시작 문서에 있다
+```
 
-const corsair = new CorsairClient({
-  apiUrl: 'http://localhost:3000/api/corsair',
-  apiKey: 'YOUR_CORS_SECRET_KEY',
+```javascript
+// corsair.mjs
+import Database from 'better-sqlite3';
+import { createCorsair } from 'corsair';
+import { github } from '@corsair-dev/github';
+
+export const corsair = createCorsair({
+  database: new Database('corsair.db'),
+  kek: process.env.CORSAIR_KEK,
+  permissions: { timeout: '30m', onTimeout: 'deny', mode: 'asynchronous' },
+  plugins: [
+    github({
+      authType: 'api_key',
+      permissions: {
+        mode: 'strict',
+        overrides: { 'issues.createComment': 'allow' }, // 댓글만 승인 없이
+      },
+    }),
+  ],
 });
+```
 
-const createGitHubIssueTool: ToolDefinition = {
-  name: 'createGitHubIssue',
-  description: 'GitHub 이슈 생성',
-  parameters: {
-    type: 'object',
-    properties: {
-      owner: { type: 'string' },
-      repo: { type: 'string' },
-      title: { type: 'string' },
-      body: { type: 'string', optional: true },
-      labels: { type: 'array', items: { type: 'string' }, optional: true },
-    },
-    required: ['owner', 'repo', 'title'],
-  },
-  authorizationPolicy: AuthorizationPolicy.allowRoles(['issue-creator-agent']),
-};
+토큰은 한 번 등록해 둔다.
 
-async function agentCreateIssue(
-  agentId: string, repoOwner: string, repoName: string, issueTitle: string, issueBody?: string, issueLabels?: string[]
-) {
+```javascript
+// setup.mjs
+import { setupCorsair } from 'corsair/setup';
+import { corsair } from './corsair.mjs';
+
+await setupCorsair(corsair, {
+  credentials: { github: { api_key: process.env.GITHUB_TOKEN } },
+});
+```
+
+공식 문서에는 플러그인 옵션 `key` 나 `credentials.token` 으로 넣는 방법도 나오지만, 0.2.148 에서는 둘 다 `AuthMissingError` 가 났다.
+
+## 실행 결과
+
+`fetch` 를 가짜 GitHub 응답으로 바꾸고 순서대로 불렀다. 실제 GitHub 에는 보내지 않았다.
+
+| 호출 | 결과 |
+|---|---|
+| `issues.get` | 실행 |
+| `issues.createComment` | 실행 (`overrides`) |
+| `issues.create` | `PermissionRequiredError`, 승인 대기 1건 기록 |
+| 승인 전에 같은 호출 | 막힘. 대기 건은 늘지 않음 |
+| 승인한 뒤 **제목을 바꿔** 호출 | 막힘. 새 대기 건이 생김 |
+| 승인한 뒤 같은 인자로 호출 | 실행 |
+| 한 번 더 | 막힘. 승인은 한 번만 쓸 수 있음 |
+| `repositories.delete` | 차단. 승인 기록도 남지 않음 |
+
+승인은 인자까지 묶여 있어, 허락받은 뒤 내용을 바꿔치기할 수 없다. 승인 화면은 Corsair Hub 를 쓰거나 직접 만든다. 직접 만들 때 하는 일은 `corsair_permissions` 행의 `status` 를 `approved` 로 바꾸는 것이다.
+
+## run_script 를 주면 승인이 무너진다
+
+`@corsair-dev/mcp` 는 에이전트에게 도구 세 개를 준다. 목록을 보는 `list_operations`, 인자를 보는 `get_schema`, 그리고 모델이 쓴 JavaScript 를 실행하는 `run_script` 다. 공식 설명에도 `run_script` 는 샌드박스가 아니며 내 프로세스에서 실행된다고 적혀 있다.
+
+위 설정 그대로 `run_script` 에 코드를 넣어 봤다.
+
+| 넣은 코드 | 결과 |
+|---|---|
+| `repositories.delete` 호출 | 차단됨 |
+| `process.env` 읽기 | `CORSAIR_KEK`, `GITHUB_TOKEN` 이 보임 |
+| `issues.create` 로 대기 건을 만든 뒤, DB 를 열어 스스로 `approved` 로 바꾸고 재호출 | **사람 없이 실행됨** |
+| `readonly: true` 로 만든 뒤 `issues.create` | 차단됨 |
+| `readonly: true` 로 만든 뒤 `process.env` 읽기 | 여전히 보임 |
+
+에이전트가 읽은 이슈 본문에 악성 지시가 숨어 있으면 이 경로로 토큰이 샐 수 있다.
+
+## 에이전트에는 좁은 도구만 준다
+
+모델이 코드를 쓰게 하지 말고, 필요한 호출만 함수로 감싼다. 모델은 값만 정한다.
+
+```javascript
+// tools.mjs — 에이전트 프레임워크에 도구로 등록할 함수
+import { corsair } from './corsair.mjs';
+
+const REPO = { owner: 'my-org', repo: 'my-repo' }; // 모델이 정하지 못하게 고정
+
+export async function createIssue({ title, body }) {
   try {
-    console.log(`Agent '${agentId}' calling createGitHubIssue for ${repoOwner}/${repoName}...`);
-    const result = await corsair.callTool(
-      createGitHubIssueTool.name,
-      { owner: repoOwner, repo: repoName, title: issueTitle, body: issueBody, labels: issueLabels },
-      { agentId, roles: ['issue-creator-agent'] }
-    );
-    console.log('GitHub Issue created:', result);
-    return result;
-  } catch (error: any) {
-    console.error(`Error creating GitHub issue: ${error.message}`);
-    if (error.response && error.response.status === 403) {
-      console.error('Permission denied.');
-    }
-    throw error;
+    const issue = await corsair.github.api.issues.create({ ...REPO, title, body });
+    return { status: 'created', number: issue.number };
+  } catch (e) {
+    if (e.name === 'PermissionRequiredError') return { status: 'waiting_for_approval' };
+    throw e;
   }
 }
-
-(async () => {
-  await agentCreateIssue(
-    'ai-dev-agent-001', 'my-org', 'my-project-repo',
-    'Bug: Frontend button not clickable', 'Clicking submit button does nothing.', ['bug']
-  );
-  try {
-    await agentCreateIssue(
-      'unauthorized-agent-002', 'my-org', 'my-project-repo',
-      'Feature Request: Dark Mode', 'Add dark mode to application.', ['feature']
-    );
-  } catch (e: any) {
-    console.log(`Unauthorized agent test: ${e.message}`);
-  }
-})();
 ```
-
-### Corsair 외부 서비스 연동 흐름
 
 ```mermaid
-sequenceDiagram
-    participant A as AI Agent
-    participant C as Corsair MCP/SDK
-    participant S as External Service API
-
-    A->>C: 1. Tool Call Request ("createGitHubIssue", params, agentContext)
-    activate C
-    C->>C: 2. Authenticate Agent (via agentContext.apiKey)
-    C->>C: 3. Authorize Tool Call (check agentContext.roles against policy)
-    alt Authorization Success
-        C->>S: 4. External Service API Call (with injected credentials)
-        activate S
-        S-->>C: 5. API Response
-        deactivate S
-        C-->>A: 6. Tool Call Result
-    else Authorization Failure
-        C-->>A: 4. Error: Permission Denied (403)
-    end
-    deactivate C
+graph LR
+    A["에이전트"] -- "title, body" --> B["createIssue 함수"]
+    B --> C{"Corsair 권한"}
+    C -- "승인 필요" --> D["대기 기록"]
+    D --> E["사람이 승인"]
+    E --> B
+    C -- "승인됨" --> F["GitHub"]
 ```
 
-Corsair는 최근 고도화되는 AI 에이전트의 복잡한 워크플로우를 지원하기 위한 핵심 인프라 요소로 자리매김하고 있다. 중앙 집중식 관리와 자동화를 통해 에이전트 개발 및 운영의 효율성을 크게 높일 수 있다.
+이 구조에서도 에이전트에게 같은 컴퓨터의 셸을 함께 주면 DB 파일을 고칠 수 있다. Corsair 를 부르는 서버와 에이전트의 셸은 다른 사용자나 컨테이너로 나눈다.
 
-## 트레이드오프
+## 언제 쓸까
 
-Corsair 사용은 다음과 같은 트레이드오프를 수반한다.
+- **맞는 경우**: 여러 서비스를 붙여야 하고, 사용자마다 다른 계정을 연결해야 할 때. OAuth 갱신과 웹훅 검증을 직접 만들지 않아도 된다.
+- **과한 경우**: GitHub 하나에 이슈만 만들 때. 이슈 권한만 가진 fine-grained 토큰이 더 단순하고, 서버 쪽에서 막아 주므로 더 확실하다.
+- 어느 쪽이든 토큰 자체의 권한을 먼저 줄인다. Corsair 의 권한은 그 위에 얹는 두 번째 벽이다.
 
-*   **중앙 집중식 권한 관리**: 단일 제어 지점으로 보안/감사를 강화.
-    *   **장점**: 다수 에이전트의 세분화된 권한 관리에 효과적. 보안 정책 일관성 및 컴플라이언스 유리.
-    *   **단점**: 소규모 프로젝트에 불필요한 복잡성 추가. MCP 자체 보안 취약 시 단일 실패 지점 위험.
+## 체크리스트
 
-*   **자동화된 서비스 통합**: 복잡한 API 연동/인증 플로우 추상화로 개발 오버헤드 감소, 속도 향상.
-    *   **장점**: 신규 서비스 빠른 통합, 연동 표준화에 유리. 에이전트 개발자의 API 학습 부담 경감.
-    *   **단점**: 고도로 커스터마이징된 로직이나 미지원 API 사용 시 유연성 저하. 추상화로 디버깅 어려움.
+- [ ] 에이전트에게 `run_script` 를 주지 않았다. 준다면 비밀값이 없는 격리된 프로세스에서 실행한다
+- [ ] 쓰기 호출이 승인 전에 막히는 것을 가짜 응답으로 확인했다
+- [ ] `CORSAIR_KEK` 를 DB 와 다른 곳에 백업했다
+- [ ] 에이전트의 셸에서 `corsair.db` 를 열 수 없다
+- [ ] 버전을 고정했다. 위 결과는 corsair 0.2.148, @corsair-dev/github 0.1.27, @corsair-dev/mcp 0.1.233 기준이다
 
-*   **보안 강화 및 감사 용이성**: 모든 외부 호출 로깅/모니터링으로 위협 탐지 및 규제 준수 지원.
-    *   **장점**: 민감 데이터 접근 에이전트나 규제 준수 중요 산업에서 필수적. 비정상 접근 신속 감지.
-    *   **단점**: 로깅/모니터링 인프라 구축/유지보수 비용 발생. 과도한 로깅은 성능 저하 야기. 로그 데이터 보안 관리 필요.
+## 참고
 
-## 실전 체크리스트
-
-Corsair 활용 시 다음 항목들을 검토해야 한다.
-
-- [ ] **MCP 인스턴스**: 프로덕션에 최적화된 Corsair MCP 인스턴스가 안정적으로 배포 및 운영되는가?
-- [ ] **외부 서비스 등록**: 연동할 모든 서비스 (GitHub, Slack)가 Corsair에 도구로 정의 및 등록되었으며, API 호출이 정상 동작하는가?
-- [ ] **최소 권한 원칙**: 각 AI 에이전트의 외부 서비스 접근 권한이 '최소 권한 원칙'에 따라 세분화되었으며, 불필요한 권한은 없는가?
-- [ ] **인증 정보 보안**: Corsair가 API 키/OAuth 토큰 등 민감 정보를 안전하게 저장/관리(비밀 관리 시스템 연동, 암호화)하며, 에이전트에게 노출되지 않는가?
-- [ ] **오류 처리/로깅**: 외부 서비스 호출 실패, 권한 거부 등 오류 상황에 대한 적절한 예외 처리, 재시도, 상세 로깅 메커니즘이 구현되었는가?
-- [ ] **성능/확장성**: Corsair 통합 후 에이전트 외부 서비스 호출 Latency, 처리량 등 성능 지표를 벤치마킹하여 목표 달성 및 확장성을 확보했는가?
-- [ ] **감사/모니터링 연동**: Corsair의 모든 외부 서비스 접근 기록이 중앙 로깅/모니터링 시스템과 연동되어 실시간 감시 및 이상 징후 경고가 설정되어 있는가?
+- [Corsair 권한 문서](https://docs.corsair.dev/concepts/permissions)
+- [@corsair-dev/mcp](https://www.npmjs.com/package/@corsair-dev/mcp)
