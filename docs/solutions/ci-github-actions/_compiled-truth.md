@@ -2,7 +2,7 @@
 
 코드 게이트 승격: ✅ 완료 — `.claude/commands/ci-github-actions-guard.md` (2026-05-07, cycle 141)
 
-## 종합 (16건, 최종 갱신 2026-12-16)
+## 종합 (17건, 최종 갱신 2026-12-17)
 
 - **재발 횟수**: 28건+ (notify-workers 계열 4건 + billing-block 3 레포 + MockResult<T> type 재발 6건 + PR branch old-base audit 1건 + push race BRANCHED block 5건 + compareModels-shadow test sync gap 1건 + knip cleanup lockfile drift 1건 + worker unconditional inject test mismatch 5건 + issue body control chars jq parse 2건 + heredoc column-0 회귀 20+ 연속 + moneyball combo-check timeout 2건 + unpushed fix 재발 4건+)
 - **현재 최선 해결책**: `docs/solutions/ci-github-actions/` 개별 solution 참조
