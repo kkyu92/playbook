@@ -201,9 +201,6 @@ body {
   padding: 0;
   font-size: inherit;
 }
-.prose-custom pre code .line {
-  display: block;
-}
 .prose-custom table {
   width: 100%;
   border-collapse: collapse;

@@ -229,6 +229,11 @@ try {
     m1.rendered > 0 && m2.rendered === m1.rendered && m1.failed + m2.failed + m2.pending === 0 && m1.bg !== m2.bg,
     `${m1.rendered}개, 배경 ${m1.bg} → ${m2.bg}`,
   );
+  // Shiki 는 줄 사이에 줄바꿈 문자를 넣는다. .line 을 block 으로 만들면 줄 간격이 두 배가 된다 (cycle 1767)
+  const pitch = await evJson(`[...document.querySelectorAll('.prose-custom pre code')]
+    .map((c) => ({ rows: c.textContent.replace(/\\n$/, '').split('\\n').length, h: c.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(c).lineHeight) }))
+    .filter((c) => c.rows >= 5).map((c) => c.h / (c.rows * c.lh))`);
+  check("엔트리: 코드 블록 줄 간격이 한 줄 높이와 같다", pitch.length > 0 && pitch.every((r) => r > 0.8 && r < 1.2), `높이 비율 ${pitch.map((r) => r.toFixed(2)).join(", ")}`);
   const mdx = await evJson(`({ pre: document.querySelectorAll('.prose-custom pre').length,
     copy: [...document.querySelectorAll('.prose-custom .group > button')].length,
     table: document.querySelectorAll('.prose-custom table').length,
