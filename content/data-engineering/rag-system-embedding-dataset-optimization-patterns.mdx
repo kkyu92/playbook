@@ -78,21 +78,21 @@ for chunk in processed_chunks:
 ```mermaid
 graph TD
     subgraph "Data Flow"
-        A[Raw Data Sources] --&gt; B(Preprocessing & Curation);
-        B --&gt; C{Advanced Chunking};
-        C --&gt; D[Metadata Enrichment];
-        D --&gt; E{Embedding Model Selection & Fine-tuning};
-        E --&gt; F[Data Augmentation];
+        A[Raw Data Sources] --> B(Preprocessing & Curation);
+        B --> C{Advanced Chunking};
+        C --> D[Metadata Enrichment];
+        D --> E{Embedding Model Selection & Fine-tuning};
+        E --> F[Data Augmentation];
     end
 
     subgraph "System Integration"
-        F --&gt; G(Vector Database Indexing);
-        G --&gt; H(RAG Application);
+        F --> G(Vector Database Indexing);
+        G --> H(RAG Application);
     end
 
     subgraph "Iteration & Optimization"
-        H --&gt; I(Feedback Loop & Evaluation);
-        I --&gt; B;
+        H --> I(Feedback Loop & Evaluation);
+        I --> B;
     end
 ```
 

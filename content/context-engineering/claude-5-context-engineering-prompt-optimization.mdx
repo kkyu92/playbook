@@ -74,7 +74,7 @@ print(f"New prompt length: {len(new_system_prompt.split())} words")
 ```mermaid
 graph TD
     A[User Request] --> B{Agent Harness Orchestration}
-    B --> C{Simplified System Prompt (Claude 5)}
+    B --> C{"Simplified System Prompt (Claude 5)"}
     C --> D[Claude 5 LLM]
     D -- Uses --> E[Internal Knowledge Base]
     D -- Adapts to --> F{Domain-Specific CLAUDE.md}
@@ -82,7 +82,7 @@ graph TD
     D --> H[Code/Output]
     H --> B
 
-    subgraph "Old Workflow"
+    subgraph old_workflow ["Old Workflow"]
         I[User Request] --> J{Complex Agent Harness}
         J --> K[Verbose System Prompt]
         K --> L[Old Claude Model]
@@ -90,13 +90,13 @@ graph TD
         L -- Conflicts with --> N[Overlapping Agent Skills]
         L --> O[Inconsistent Output]
     end
-    style Old Workflow fill:#f9f,stroke:#333,stroke-width:2px;
+    style old_workflow fill:#f9f,stroke:#333,stroke-width:2px;
 
-    subgraph "New Workflow"
+    subgraph new_workflow ["New Workflow"]
         C --> D
         D --> H
     end
-    style New Workflow fill:#bfb,stroke:#333,stroke-width:2px;
+    style new_workflow fill:#bfb,stroke:#333,stroke-width:2px;
 
     J -- Replaced by --> B
     K -- Replaced by --> C
@@ -105,9 +105,9 @@ graph TD
     N -- Clarified as --> G
     O -- Improved to --> H
 
-    note right of D: Enhanced Reasoning & Autonomy
-    note left of C: 80% Reduction in Detail
-    note right of B: Efficient Task Routing
+    D -.- N1["Enhanced Reasoning & Autonomy"]
+    C -.- N2["80% Reduction in Detail"]
+    B -.- N3["Efficient Task Routing"]
 
 ```
 

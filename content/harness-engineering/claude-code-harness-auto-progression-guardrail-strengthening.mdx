@@ -135,8 +135,8 @@ graph TD
     H -- User Responds --> I[Return User Response];
     H -- Timeout --> J{Effective `auto-proceed` setting?};
 
-    J -- True --> K[Return "[AUTO_PROCEED_DEFAULT]"];
-    J -- False --> L[Return "[HALT_AWAITING_HUMAN_INTERVENTION]"];
+    J -- True --> K["Return '[AUTO_PROCEED_DEFAULT]'"];
+    J -- False --> L["Return '[HALT_AWAITING_HUMAN_INTERVENTION]'"];
 
     I --> M[Agent Continues Work];
     K --> M;

@@ -59,11 +59,11 @@ AI 모델 성능 보고서 자동화 시스템은 여러 단계의 파이프라�
 graph TD
     A[원천 데이터 / 모델 예측] --> B{데이터 수집}; 
     B --> C["데이터 스토어 (Ex: S3, Blob Storage, DB)"];
-    C --> D{지표 계산 서비스 (Ex: Spark, Flink, Lambda)};
+    C --> D{"지표 계산 서비스 (Ex: Spark, Flink, Lambda)"};
     D --> E["지표 데이터 스토어 (Ex: Prometheus, TimescaleDB)"];
-    E --> F{보고서/대시보드 생성 (Ex: Jupyter, Grafana, Streamlit)};
-    F --> G{보고서 배포 (Ex: Slack, Email, Confluence)};
-    D --> H{이상 감지 및 알림 (Ex: Alertmanager, PagerDuty)};
+    E --> F{"보고서/대시보드 생성 (Ex: Jupyter, Grafana, Streamlit)"};
+    F --> G{"보고서 배포 (Ex: Slack, Email, Confluence)"};
+    D --> H{"이상 감지 및 알림 (Ex: Alertmanager, PagerDuty)"};
     H --> G;
     subgraph "Data Flow"
         B --> C

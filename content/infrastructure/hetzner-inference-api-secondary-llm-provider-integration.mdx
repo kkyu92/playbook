@@ -106,8 +106,8 @@ Hetzner Inference API를 통합하는 일반적인 LLM 워크플로우 아키텍
 ```mermaid
 graph TD
     A[사용자/애플리케이션] --> B{LLM 요청 라우터 / 하네스};
-    B -- 주 LLM 호출 시도 --> C{주 LLM 공급자 (예: OpenAI)};
-    B -- 폴백 / 특정 워크로드 --> D{보조 LLM 공급자 (Hetzner Inference API)};
+    B -- 주 LLM 호출 시도 --> C{"주 LLM 공급자 (예: OpenAI)"};
+    B -- 폴백 / 특정 워크로드 --> D{"보조 LLM 공급자 (Hetzner Inference API)"};
     D -- API 호출 --> D1[Hetzner 모델: GLM 5.3 Flash];
     D -- API 호출 --> D2[Hetzner 모델: Kolibri 1];
     C -- 응답 --> E[응답 처리];

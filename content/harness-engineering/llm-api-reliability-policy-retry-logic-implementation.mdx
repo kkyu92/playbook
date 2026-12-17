@@ -133,38 +133,38 @@ sequenceDiagram
     participant CircuitBreaker
     participant LLM_API
 
-    Client->>+CircuitBreaker: LLM Request(Prompt)
+    Client->>CircuitBreaker: LLM Request(Prompt)
     alt Circuit Open
-        CircuitBreaker-->>-Client: Fail (Circuit Open)
+        CircuitBreaker-->>Client: Fail (Circuit Open)
     else Circuit Half-Open
         CircuitBreaker->>LLM_API: Limited Request(Prompt)
         alt Success
             LLM_API-->>CircuitBreaker: Response
-            CircuitBreaker-->>-Client: Success (Circuit Closed)
+            CircuitBreaker-->>Client: Success (Circuit Closed)
         else Failure
             LLM_API-->>CircuitBreaker: Error
-            CircuitBreaker-->>-Client: Fail (Circuit Open)
+            CircuitBreaker-->>Client: Fail (Circuit Open)
         end
     else Circuit Closed
         loop Max Retries
-            Client->>+LLM_API: LLM Request(Prompt)
+            Client->>LLM_API: LLM Request(Prompt)
             LLM_API->>LLM_API: Process Request
             alt Success
-                LLM_API-->>-Client: LLM Response
-                break
+                LLM_API-->>Client: LLM Response
+                Note over Client: 재시도 종료
             else Rate Limit (429)
-                LLM_API-->>-Client: Error (429, Retry-After)
+                LLM_API-->>Client: Error (429, Retry-After)
                 Client->>Client: Wait(Retry-After + Jitter)
             else Transient Error (5xx)
-                LLM_API-->>-Client: Error (5xx)
+                LLM_API-->>Client: Error (5xx)
                 Client->>Client: Wait(Exponential Backoff + Jitter)
             else Permanent Error (4xx except 429)
-                LLM_API-->>-Client: Error (4xx)
-                break loop
+                LLM_API-->>Client: Error (4xx)
+                Note over Client: 재시도 종료
             end
         end
         alt All Retries Failed
-            Client-->>-Client: Final Failure
+            Client->>Client: Final Failure
         end
     end
 ```

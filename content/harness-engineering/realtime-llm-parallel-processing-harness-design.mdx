@@ -63,7 +63,7 @@ Integrated monitoring tools (e.g., Prometheus, Grafana) track system health and 
 graph TD
     A[Client Request] --> B{API Gateway / Load Balancer}
     B --> C[Request Queue]
-    C --> D{Worker Pool (LLM Inference)}
+    C --> D{"Worker Pool (LLM Inference)"}
     D --> D1["Worker 1 (LLM Inference)"]
     D --> D2["Worker 2 (LLM Inference)"]
     D --> D3["Worker N (LLM Inference)"]

@@ -196,7 +196,8 @@ print(json.dumps(result_invalid_title, indent=2, ensure_ascii=False))
 graph TD
     A[LLM Agent] --> B{Output Document};
     B --> C[Parsing: MDX/AST & Structured Data Extraction];
-    C --> subgraph D["Validation Layer"]
+    C --> D;
+    subgraph D["Validation Layer"]
         D1[Structural Validation: MDX Lint, AST Comparison];
         D2[Schema Validation: Zod/Pydantic];
         D3[Semantic & Logical Integrity Checks: Key Entity, Referential Consistency];

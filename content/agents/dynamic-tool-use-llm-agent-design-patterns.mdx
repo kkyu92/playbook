@@ -43,7 +43,7 @@ LLM 에이전트가 동적으로 툴을 사용하기 위해서는 다음과 같�
 
 ```mermaid
 graph TD
-    A[사용자 요청 또는 내부 Goal] --> B{Agent Core (LLM)};
+    A[사용자 요청 또는 내부 Goal] --> B{"Agent Core (LLM)"};
     B -- "Tool Call Schema (Function Calling)" --> C{Tool Selector & Planner};
     C --> D["Tool Registry (Available Tools)"];
     D -- "Tool Metadata (Name, Desc, Schema)" --> C;

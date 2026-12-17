@@ -57,12 +57,12 @@ graph TD
     D --> D2(Graph DB);
     D --> D3(Relational DB);
 
-    SubGraph "장기 기억 처리"
+    subgraph "장기 기억 처리"
         D1 --> E(검색 모듈);
         D2 --> E;
         D3 --> E;
         E --> F[관련 메모리 검색];
-    End
+    end
 
     F --> G(컨텍스트화 모듈);
     G --> H[LLM 프롬프트 구성];

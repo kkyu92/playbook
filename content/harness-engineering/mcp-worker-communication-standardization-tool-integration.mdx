@@ -178,7 +178,7 @@ func main() {
 graph TD
     subgraph "Playbook Hub"
         A[LLM Agent] --> B{Tool Selection & Plan Execution};
-        B --> C{MCP Client (Host)};
+        B --> C{"MCP Client (Host)"};
     end
 
     subgraph "Worker Ecosystem (MCP Servers)"

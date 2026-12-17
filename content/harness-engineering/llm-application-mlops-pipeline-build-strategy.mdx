@@ -177,7 +177,7 @@ graph TD
         F --> H[Model Registry];
         G --> I["Automated Testing (Prompt/Model)"];
         H --> I;
-        I --> J{Deployment Strategy (Canary/A/B)};
+        I --> J{"Deployment Strategy (Canary/A/B)"};
         J --> K[LLM Application Serving];
     end
 
@@ -187,8 +187,8 @@ graph TD
         K --> N[Human Feedback Collection];
     end
 
-    M --> D; {{Retrain/Adjust based on drift}}
-    N --> B; {{Collect feedback for data refinement/RLHF}}
+    M -- Retrain/Adjust based on drift --> D;
+    N -- Collect feedback for data refinement/RLHF --> B;
 
     classDef green fill:#9eff9e,stroke:#3c3,stroke-width:2px;
     class A,B,C,D,E,F,G,H,I,J,K,L,M,N green;

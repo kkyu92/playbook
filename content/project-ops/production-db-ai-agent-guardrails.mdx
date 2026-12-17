@@ -107,7 +107,7 @@ graph TD
     B --> B1{1. Context/Intent Analysis}; 
     B1 -- "Production/Destructive Intent" --> C[Human Approval Workflow];
     B1 -- "Safe/Non-Production" --> B2;
-    B2{2. Output Validation (SQL/API)};
+    B2{"2. Output Validation (SQL/API)"};
     B2 -- "Destructive Pattern Detected" --> C;
     B2 -- "Safe" --> B3;
     B3{3. Dynamic Credential Provisioning};

@@ -66,7 +66,7 @@ Behavior Trees는 에이전트의 행동 로직을 그래픽적으로 표현하�
 ```mermaid
 graph TD
     A[Start] --> B(Perceive Environment);
-    B --> C{Current State <br/>(Beliefs)};
+    B --> C{"Current State <br/>(Beliefs)"};
     C --> D{Evaluate Goals}; 
     D --> E{Select/Update Intention/Plan}; 
     E --> F[Execute Action];

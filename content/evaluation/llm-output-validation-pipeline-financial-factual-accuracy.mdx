@@ -174,9 +174,9 @@ const exampleMismatchOutputPromise = (async () => {
 graph TD
     A[User Request] --> B(LLM Call);
     B --> C{LLM Output?};
-    C -- Yes --> D{Schema Validation (Zod)?};
+    C -- Yes --> D{"Schema Validation (Zod)?"};
     D -- No --> E(Error / Retry LLM);
-    D -- Yes --> F{Fact-based Verification (RAG / External API)?};
+    D -- Yes --> F{"Fact-based Verification (RAG / External API)?"};
     F -- No --> G(Error / Retry LLM);
     F -- Yes --> H{Guard Tests / Policy Enforcement?};
     H -- No --> I(Error / Retry LLM);

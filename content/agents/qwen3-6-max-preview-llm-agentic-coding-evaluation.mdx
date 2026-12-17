@@ -107,7 +107,7 @@ graph TD
     F --> G[Parse & Extract Code]
     G --> H[Integrate with Existing Evaluation Pipeline]
     H --> I{Run Unit Tests & Functional Tests}
-    I --> J{Evaluate Quality Metrics (e.g., Code Coverage, Correctness, Readability)}
+    I --> J{"Evaluate Quality Metrics (e.g., Code Coverage, Correctness, Readability)"}
     J --> K[Compare with Claude Code Baseline]
     K -- Decision Point --> L{Qwen Performance Satisfactory?}
     L -- Yes --> M[Integrate Qwen as Primary/Supplemental LLM]

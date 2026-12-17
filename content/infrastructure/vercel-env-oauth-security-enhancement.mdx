@@ -47,8 +47,7 @@ OAuth는 서비스 간 인증 및 인가를 위한 표준이지만, 구현 방�
 ```mermaid
 graph TD
     A[개발자 커밋] --> B(Git Repository);
-    B --> C{CI/CD Pipeline
-    (GitHub Actions)};
+    B --> C{"CI/CD Pipeline<br/>(GitHub Actions)"};
     C -- OIDC 기반 임시 자격 증명 --> D[Vercel CLI/API];
     D -- 보안 환경 변수 요청 --> E[Vercel Secrets Store];
     E -- 안전하게 주입 --> F[Vercel Deployment];

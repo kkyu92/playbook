@@ -113,13 +113,13 @@ sequenceDiagram
             ToolOrchestrator->>ExternalToolAPI: Execute API Call
             alt Success (2xx)
                 ExternalToolAPI-->>ToolOrchestrator: Return Result
-                break
+                Note over ToolOrchestrator: 재시도 종료
             else Transient Error (429, 5xx)
                 ExternalToolAPI--xToolOrchestrator: Error
                 ToolOrchestrator->>ToolOrchestrator: Apply Exponential Backoff
             else Non-Retryable Error (400, 401)
                 ExternalToolAPI--xToolOrchestrator: Error
-                break
+                Note over ToolOrchestrator: 재시도 종료
             end
         end
         ToolOrchestrator->>ToolOrchestrator: Update Circuit Breaker State

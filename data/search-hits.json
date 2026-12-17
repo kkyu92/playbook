@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1331,
+  "totalInvocations": 1334,
   "skipped": 33,
-  "searched": 1298,
-  "hit": 686,
+  "searched": 1301,
+  "hit": 689,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T00:17:01.847Z",
+  "lastUpdated": "2026-12-17T00:20:53.613Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -167,7 +167,7 @@
     "context-engineering/hub-pull-evidence-tracking-from-hub-convention": 9,
     "harness-engineering/claude-max-subscription-github-actions-self-hosted-runner-pattern": 1,
     "agents/autonomous-ai-agent-decision-logic-implementation-patterns": 3,
-    "agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti": 1,
+    "agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti": 2,
     "solutions/ci-github-actions/2026-05-13-knip-cleanup-lockfile-drift": 11,
     "evaluation/llm-output-hallucination-detection-pipeline-enhancement": 2,
     "solutions/blog-autopilot/2026-06-02-silent-fail-cron-cancelled": 6,
@@ -248,7 +248,7 @@
     "harness-engineering/inbound-incident-branch-type-triage-matrix": 8,
     "retros/2026-05-20-cycle-909": 1,
     "retros/2026-05-22-cycles-980-987": 2,
-    "harness-engineering/automated-incident-closure-grace-period-design": 1,
+    "harness-engineering/automated-incident-closure-grace-period-design": 2,
     "harness-engineering/skill-evolution-retro-only-stability-signal": 1,
     "retros/2026-05-22-cycles-1002-1004": 1,
     "context-engineering/batch-session-content-jit-search-coverage-gap": 1,
@@ -352,9 +352,9 @@
     "retros/2026-05-20-cycle-905": 1,
     "harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration": 1,
     "project-ops/ai-code-accountability-platform-regulation-guardrails": 1,
-    "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 12,
+    "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 13,
     "solutions/monitoring/2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase": 5,
-    "solutions/monitoring/_compiled-truth": 6,
+    "solutions/monitoring/_compiled-truth": 7,
     "journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy": 1,
     "journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final": 1,
     "harness-engineering/wiki-journal-append-only-lint-false-positive-status": 1,
@@ -414,7 +414,7 @@
     "harness-engineering/branched-state-cherry-pick-orphan-connection-cascade": 1,
     "harness-engineering/realtime-llm-latency-optimization-patterns": 1,
     "harness-engineering/llm-inference-latency-optimization-realtime-strategies": 1,
-    "infrastructure/nextjs-mdx-remote-shiki-syntax-highlight-config": 4,
+    "infrastructure/nextjs-mdx-remote-shiki-syntax-highlight-config": 5,
     "solutions/llm-generation/2026-04-23-mermaid-subgraph-space-autofix": 3,
     "infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary": 3,
     "solutions/ci-github-actions/2026-11-09-unpushed-fix-recurs-on-origin-based-branches": 1,
@@ -449,7 +449,10 @@
     "reports/week-2026-51": 1,
     "prompt-engineering/cot-prompting-complex-reasoning-patterns": 1,
     "harness-engineering/claude-code-prompt-performance-degradation-prevention": 1,
-    "prompt-engineering/claude-fable-5-safeguards-prompt-engineering-recalibration": 1
+    "prompt-engineering/claude-fable-5-safeguards-prompt-engineering-recalibration": 1,
+    "android-ai/on-device-llm-quantization-gemma-4-qat-application": 1,
+    "prompt-engineering/on-device-llm-inference-efficiency-patterns": 1,
+    "agents/llm-autonomous-agents-strategic-tool-orchestration": 1
   },
   "noMatchQueries": [
     {
@@ -571,6 +574,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 110,
-  "totalQueries": 1375
+  "keywordSearched": 113,
+  "totalQueries": 1378
 }

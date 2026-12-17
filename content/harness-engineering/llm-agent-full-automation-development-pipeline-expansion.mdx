@@ -57,7 +57,7 @@ LLM은 코드베이스를 분석하여 API 문서, 사용자 가이드, 아키�
 **Mermaid Diagram: LLM 에이전트 기반 개발 워크플로**
 ```mermaid
 graph TD
-    A[요구사항 정의] --> B{LLM 에이전트 (플래너)};
+    A[요구사항 정의] --> B{"LLM 에이전트 (플래너)"};
     B --> C[애플리케이션 코드];
     B --> D[테스트 코드];
     B --> E[CI/CD 설정];
@@ -65,7 +65,7 @@ graph TD
     C & D & E & F --> G[Git Repository];
     G -- Push --> H[CI/CD 파이프라인];
     H -- Pass --> I[프로덕션 배포];
-    H -- Fail --> J{LLM 에이전트 (수정자)};
+    H -- Fail --> J{"LLM 에이전트 (수정자)"};
     J --> B;
     I -- 모니터링 --> K[관측성 대시보드];
     K -- 알림 --> J;

@@ -149,7 +149,7 @@ graph TD
     A["Raw Data Sources (Internal/External)"] --> B(Data Collection & Initial Filtering);
     B -- Unstructured/Dirty --> C{Data Cleaning & Preprocessing};
     C -- Standardized JSONL --> D{Annotation & Labeling};
-    D -- Quality Check (Human/AI) --> E{Data Augmentation (Synthetic/Paraphrasing)};
+    D -- Quality Check (Human/AI) --> E{"Data Augmentation (Synthetic/Paraphrasing)"};
     E -- Validated Samples --> F[Versioned Fine-tuning Dataset];
     F --> G(LLM Fine-tuning);
 

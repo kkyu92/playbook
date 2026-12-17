@@ -133,8 +133,7 @@ async def process_multiple_prompts(prompts: list[str]):
 
 ```mermaid
 graph TD
-    A[User Request] --> B{Request Analysis
-(Complexity, Cost, Urgency)};
+    A[User Request] --> B{"Request Analysis<br/>(Complexity, Cost, Urgency)"};
     B -- Low Complexity, Low Cost --> C["Route to Model A (e.g., GPT-4o-mini)"];
     B -- High Complexity, High Cost --> D["Route to Model B (e.g., GPT-4o)"];
     B -- Urgent, General --> E["Route to Model C (e.g., Claude Haiku)"];

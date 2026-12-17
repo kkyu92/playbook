@@ -47,12 +47,12 @@ source: gap-pull
 ```mermaid
 graph TD
     A[목표 정의 및 초기화] --> B{환경 감지 및 상태 파악}
-    B --> C{계획 수립 (LLM/DRL)}
+    B --> C{"계획 수립 (LLM/DRL)"}
     C --> D{행동 실행}
     D --> E{결과 모니터링}
     E --> F{계획 재평가 및 적응}
     F -- 성공/목표 달성 --> G[목표 달성 완료]
-    F -- 실패/오류 발생 --> H{반성 및 학습 (Self-Correction)}
+    F -- 실패/오류 발생 --> H{"반성 및 학습 (Self-Correction)"}
     H --> C
     E -- 지속적인 진행 --> B
     H -- 재시도/계획 수정 --> C

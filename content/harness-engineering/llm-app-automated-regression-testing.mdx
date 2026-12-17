@@ -146,7 +146,7 @@ graph TD
     A[Code Change / Prompt Update / Model Deployment] --> B(CI/CD Trigger)
     B --> C{Execute LLM Regression Test Suite}
     C --> D[Load Golden Dataset]
-    D --> E{Invoke LLM Application (via API / SDK)}
+    D --> E{"Invoke LLM Application (via API / SDK)"}
     E --> F[Collect LLM Output]
     F --> G["Apply Evaluation Metrics (Syntax, Semantic, LLM-as-a-Judge)"]
     G --> H{Compare with Baseline Output & Evaluate}

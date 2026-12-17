@@ -113,41 +113,28 @@ Harness는 Canary, Blue/Green과 같은 점진적 배포 전략을 통해 A/B �
 
 ```mermaid
 graph TD
-    A[Start Deployment] --> B{Select Model Version (v1.1)};
+    A[Start Deployment] --> B{"Select Model Version (v1.1)"};
     B --> C["Deploy v1.0 (Control) to 95% Traffic"];
     B --> D["Deploy v1.1 (Treatment) to 5% Traffic (Canary)"];
-    D --> E{Monitor Metrics
-    (Latency, Error Rate, Business KPIs)};
-    E --> F{Automated Verification
-    (Harness CV)};
+    D --> E{"Monitor Metrics<br/>(Latency, Error Rate, Business KPIs)"};
+    E --> F{"Automated Verification<br/>(Harness CV)"};
     F -- Metrics OK --> G["Increase Traffic to v1.1 (e.g., 25%)"];
     F -- Metrics Degraded --> H[Rollback to v1.0];
-    G --> I{Continue Monitoring
-    & Verification};
+    G --> I{"Continue Monitoring<br/>& Verification"};
     I -- Metrics OK --> J["Full Rollout v1.1 (100% Traffic)"];
     I -- Metrics Degraded --> H;
     J --> K[End A/B Test & Archive v1.0];
     H --> K;
     K --> L(Deployment Complete);
 
-    subgraph Legend
-        direction LR
-        A[Start Deployment]:::start
-        B{Select Model Version (v1.1)}:::process
-        C["Deploy v1.0 (Control) to 95% Traffic"]:::action
-        D["Deploy v1.1 (Treatment) to 5% Traffic (Canary)"]:::action
-        E{Monitor Metrics
-        (Latency, Error Rate, Business KPIs)}:::monitor
-        F{Automated Verification
-        (Harness CV)}:::decision
-        G["Increase Traffic to v1.1 (e.g., 25%)"]:::action
-        H[Rollback to v1.0]:::rollback
-        I{Continue Monitoring
-        & Verification}:::monitor
-        J["Full Rollout v1.1 (100% Traffic)"]:::action
-        K[End A/B Test & Archive v1.0]:::end
-        L(Deployment Complete):::final
-    end
+    class A start;
+    class B process;
+    class C,D,G,J action;
+    class E,I monitor;
+    class F decision;
+    class H rollback;
+    class K archived;
+    class L final;
 
     classDef start fill:#f9f,stroke:#333,stroke-width:2px;
     classDef process fill:#bbf,stroke:#333,stroke-width:2px;
@@ -155,7 +142,7 @@ graph TD
     classDef monitor fill:#ffc,stroke:#333,stroke-width:2px;
     classDef decision fill:#fcc,stroke:#333,stroke-width:2px;
     classDef rollback fill:#faa,stroke:#333,stroke-width:2px;
-    classDef end fill:#ddd,stroke:#333,stroke-width:2px;
+    classDef archived fill:#ddd,stroke:#333,stroke-width:2px;
     classDef final fill:#add8e6,stroke:#333,stroke-width:2px;
 ```
 

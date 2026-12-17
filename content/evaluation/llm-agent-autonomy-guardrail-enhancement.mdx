@@ -140,7 +140,7 @@ graph TD
     end
     subgraph "Drift Detection & Response"
         N --> O[Monitor Agent KPIs & Behavior];
-        O --> P{Drift Detected (Anomaly/Threshold Breach)?};
+        O --> P{"Drift Detected (Anomaly/Threshold Breach)?"};
         P -- Yes --> Q[Flag: Behavioral Drift];
         P -- No --> N;
     end

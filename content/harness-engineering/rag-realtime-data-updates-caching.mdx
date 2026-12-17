@@ -163,8 +163,8 @@ graph TD
     style K fill:#90ee90,stroke:#333,stroke-width:2px
     style L fill:#add8e6,stroke:#333,stroke-width:2px
 
-    subgraph Cache["캐시 시스템 (Redis/Memcached)"]
-        F -- 읽기/쓰기 --> Cache
+    subgraph cache_system ["캐시 시스템"]
+        F -- 읽기/쓰기 --> Cache[("Redis/Memcached")]
         H -- 읽기/쓰기 --> Cache
         I -- 읽기/쓰기 --> Cache
         L -- 쓰기 --> Cache

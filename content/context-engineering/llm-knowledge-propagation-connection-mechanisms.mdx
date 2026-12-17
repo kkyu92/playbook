@@ -90,7 +90,7 @@ LLM 기반 에이전트는 새로운 문서가 추가되거나 기존 문서가 
 graph TD
     subgraph "Data Ingestion"
         A["Raw Documents (e.g., raw-sources/, content/)"] --> B(LLM-based Document Parser)
-        B --> C{Structured Information (Entities, Relationships)}
+        B --> C{"Structured Information (Entities, Relationships)"}
     end
 
     subgraph "Knowledge Base"

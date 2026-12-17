@@ -104,12 +104,12 @@ LLM의 성능 및 비용 변화를 실시간으로 감지하기 위한 모니터
 ```mermaid
 graph TD
     A[사용자 요청] --> B{LLM 추상화 계층};
-    B -- 라우팅 정책/우선순위 --> C{기본 LLM (예: Claude)};
+    B -- 라우팅 정책/우선순위 --> C{"기본 LLM (예: Claude)"};
     C --> D{LLM 응답};
     D --> E{출력 검증 파이프라인};
     E -- 유효성 통과 --> F[처리 결과 반환];
     E -- 유효성 실패 또는 API 오류 --> G{Fallback LLM 선택?};
-    G -- 예 --> H{Fallback LLM (예: Gemini)};
+    G -- 예 --> H{"Fallback LLM (예: Gemini)"};
     H --> I{LLM 응답};
     I --> J{출력 검증 파이프라인};
     J -- 유효성 통과 --> F;

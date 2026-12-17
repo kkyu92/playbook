@@ -168,7 +168,7 @@ func CheckForDrift(currentSkillCode []byte, originalSkillCode []byte, metadata *
 graph TD
     A[외부 Claude Code Skill] --> B{스킬 인제션 및 초기 분석};
     B --> C{불일치 지점 식별};
-    C --> D{적응 계층 (Adaptation Layer)};
+    C --> D{"적응 계층 (Adaptation Layer)"};
     D -- (Keep, Bind, Rewrite, Drop, Review) + Rationale --> E["변경 이력 및 근거 추적 (DB / Sidecar)"];
     E --> F["적응된 Claude Code Skill (내부 프로젝트)"];
     subgraph "Maintenance & Evolution"

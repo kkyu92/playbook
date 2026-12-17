@@ -155,7 +155,7 @@ graph TD
     F --> G["최종 Context (K개 문서)"];
     G --> H{LLM 캐시};
     H -- (Cache Hit) --> K["응답 생성 (Cached)"];
-    H -- (Cache Miss) --> I{LLM API 호출 (동적 라우팅)};
+    H -- (Cache Miss) --> I{"LLM API 호출 (동적 라우팅)"};
     I --> J["응답 생성 (LLM)"];
     K --> L[사용자 응답];
     J --> L;

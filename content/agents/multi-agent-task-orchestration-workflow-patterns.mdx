@@ -135,12 +135,12 @@ graph TD
     H -- 필요 시 재분배 --> B;
     H -- 완료 시 --> I[최종 결과 반환];
 
-    subgraph ""에이전트 풀" as agent_pool_subgraph"
+    subgraph agent_pool_subgraph ["에이전트 풀"]
         D; E;
     end
     style agent_pool_subgraph fill:#e0e0ff,stroke:#333,stroke-width:2px
 
-    subgraph ""오케스트레이션 레이어" as orchestrator_layer_subgraph"
+    subgraph orchestrator_layer_subgraph ["오케스트레이션 레이어"]
         B; C; F; G; H;
     end
     style orchestrator_layer_subgraph fill:#f0f0c0,stroke:#333,stroke-width:2px

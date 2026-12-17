@@ -54,7 +54,7 @@ graph TD
     subgraph "Agent Runtime (Isolated & Least Privilege)"
         E
     end
-    E --> F{External Tool/Resource (Whitelisted)};
+    E --> F{"External Tool/Resource (Whitelisted)"};
     F --> G["Internet/External Systems (Restricted)"];
     D --- H[Logging & Monitoring];
     H --- I[Threat Detection System];

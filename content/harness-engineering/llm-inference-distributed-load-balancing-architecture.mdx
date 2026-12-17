@@ -46,10 +46,10 @@ graph TD
     Layer7LB --> K["서비스 디스커버리/컨트롤 플레인<br> (Consul/Kubernetes)"];
 
     subgraph "LLM 추론 서비스 클러스터"
-        K -- 실시간 부하 정보 --> M(모니터링 & 옵저버빌리티<br>(Prometheus/Grafana));
-        K --> S1(LLM 추론 서비스 1<br>(GPU 1));
-        K --> S2(LLM 추론 서비스 2<br>(GPU 2));
-        K --> S3(LLM 추론 서비스 3<br>(GPU 3));
+        K -- 실시간 부하 정보 --> M("모니터링 & 옵저버빌리티<br>(Prometheus/Grafana)");
+        K --> S1("LLM 추론 서비스 1<br>(GPU 1)");
+        K --> S2("LLM 추론 서비스 2<br>(GPU 2)");
+        K --> S3("LLM 추론 서비스 3<br>(GPU 3)");
         M -- 부하 경고/조정 --> K;
     end
 

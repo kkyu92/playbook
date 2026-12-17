@@ -124,7 +124,7 @@ Spec == Init /\ [][Next]_<<availableTasks, availableWorkers, assignments>>
 ## LLM 출력 검증 파이프라인 (Mermaid)
 ```mermaid
 graph TD
-    A[LLM 출력 생성] --> B{스키마/문법 유효성 검사 (MDX, Zod)};
+    A[LLM 출력 생성] --> B{"스키마/문법 유효성 검사 (MDX, Zod)"};
     B -- 유효 --> C{TLA+ 형식 모델링: 논리적 속성 정의};
     B -- 무효 --> E[거부: 스키마 불일치];
     C -- 불변성, 안전성 속성 --> D{TLC 모델 체커 수행};

@@ -74,7 +74,7 @@ C++, Rust와 같은 저수준 언어로 작성된 코드를 웹에서 거의 네
 graph TD
     A[사용자 입력] --> B{텍스트 전처리};;
     B --> C["모델 로드 (Wasm/WebGPU)"];;
-    C --> D{LLM 추론 (Browser)};;
+    C --> D{"LLM 추론 (Browser)"};;
     D --> E{텍스트 후처리};;
     E --> F[결과 출력/UX 업데이트];;
     subgraph Optimization

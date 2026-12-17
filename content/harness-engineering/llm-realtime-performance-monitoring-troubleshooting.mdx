@@ -73,10 +73,10 @@ graph TD
     J --> K{Alerting System: Alertmanager}
     K --> L[Notification: Slack/PagerDuty]
     subgraph "Monitoring Pipeline"
-        H --&gt; J
-        I --&gt; J
-        J --&gt; K
-        K --&gt; L
+        H --> J
+        I --> J
+        J --> K
+        K --> L
     end
     subgraph "LLM Application Components"
         B

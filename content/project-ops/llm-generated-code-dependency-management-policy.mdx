@@ -68,8 +68,8 @@ LLM이 사용하는 기반 모델과 학습 데이터셋의 출처를 투명하�
 graph TD
     A[LLM Code Generation Request] --> B{Generate Code};
     B --> C[LLM Generated Code];
-    C --> D{Dependency Scanner<br/>(e.g., Package Manager Scan)};
-    D -- Detected External Dependencies --> E{Policy Check<br/>(Whitelist/Blacklist)};
+    C --> D{"Dependency Scanner<br/>(e.g., Package Manager Scan)"};
+    D -- Detected External Dependencies --> E{"Policy Check<br/>(Whitelist/Blacklist)"};
     E -- Approved --> F[Automated Tests<br/>& Security/License Scan];
     E -- Unapproved/New --> G{Manual Review & Approval Process};
     G -- Approved --> F;

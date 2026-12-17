@@ -32,10 +32,10 @@ AI 에이전트의 활용이 증대됨에 따라, 프롬프트 인젝션 취약�
 graph TD
     A[악성 데이터 주입: 공격자] --> B{공개 저장소 이슈/댓글}
     B --> C[AI 에이전트 워크플로우 시작]
-    C --> D{LLM["LLM (Claude/GitHub AI)"]}
+    C --> D{"LLM (Claude/GitHub AI)"}
     D -- 간접 프롬프트 인젝션 --> E[에이전트 내부 임무 변경]
-    E --> F{Tools["Tools/APIs (e.g., GitHub API)"]}
-    F -- 민감 정보 접근 요청 --> G{ExternalSystems["External Systems/Data (e.g., Private Repos)"]}
+    E --> F{"Tools/APIs (e.g., GitHub API)"}
+    F -- 민감 정보 접근 요청 --> G{"External Systems/Data (e.g., Private Repos)"}
     G -- 민감 정보 응답 --> F
     F --> H[에이전트 출력: 공개 댓글]
     H -- 정보 유출 --> I[공격자 획득]

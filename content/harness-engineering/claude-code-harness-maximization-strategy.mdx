@@ -128,12 +128,12 @@ if __name__ == "__main__":
 
 ```mermaid
 graph TD
-    A[개발자/CI 트리거] --> B{코드 생성 요청 (이슈/PR)};
+    A[개발자/CI 트리거] --> B{"코드 생성 요청 (이슈/PR)"};
     B --> C[Claude Code Harness];
     C --> D[컨텍스트 취합: 코드베이스, Jira, Wiki];
     D -- 풍부한 컨텍스트 --> E["Claude LLM (Code Generation)"];
     E --> F["생성된 코드 (임시 파일/PR 제안)"];
-    F --> G{코드 품질 검증 (Unit Test, Lint, SAST, 통합 테스트)};
+    F --> G{"코드 품질 검증 (Unit Test, Lint, SAST, 통합 테스트)"};
     G -- 실패 (오류 발견) --> H["Claude Code Harness (Self-Correction/Refinement)"];
     H -- 피드백/재시도 --> E;
     G -- 성공 --> I["CI/CD 파이프라인 (자동화된 병합 준비)"];

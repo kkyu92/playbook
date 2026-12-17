@@ -111,7 +111,7 @@ registry.register_tool(web_search_tool)
 graph TD
     A[사용자 Prompt / 목표 설정] --> B{현재 상태 분석};
     B --> C{플랜 생성 / 업데이트}; 
-    C --> D{다음 행동 결정 (Tool Use or Direct Action)};
+    C --> D{"다음 행동 결정 (Tool Use or Direct Action)"};
     D -- "Act: Tool Y(args)" --> E[도구 실행];
     D -- "Act: Direct Output" --> F[직접 응답 / 상태 변경];
     E --> G[도구 결과];

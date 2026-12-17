@@ -125,7 +125,7 @@ graph TD
     end
 
     subgraph "Secure Execution Environment"
-        B --> C{Sandbox Environment <br/> (Isolated Container/VM)};
+        B --> C{"Sandbox Environment <br/> (Isolated Container/VM)"};
         C --> D["Resource Control <br/> (CPU, Memory, Network Egress)"];
         D --> E["API Key Management <br/> (Least Privilege, Rotation)"];
         E --> F[Code Execution Environment];

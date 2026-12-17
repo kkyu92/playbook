@@ -69,7 +69,8 @@ graph TD
         J --> K{평가 통과?}
         K -- Yes --> L["LLM 엔드포인트 배포 (Production - Canary/A/B)"]
         L --> M[실시간 모니터링 & Feedback Loop]
-        K -- No / M -- Alert --> N[자동 롤백 / 개발팀 알림]
+        K -- No --> N[자동 롤백 / 개발팀 알림]
+        M -- Alert --> N
     end
 
     subgraph "Feedback Loop"

@@ -48,7 +48,7 @@ Headlong 에이전트는 끊임없이 순환하는 루프(loop) 내에서 동작
 
 ```mermaid
 graph TD
-    A[Start Agent] --> B{Think (LLM Reasoning)};
+    A[Start Agent] --> B{"Think (LLM Reasoning)"};
     B --> C{Select Action/Tool};
     C --> D["Execute Action (Tool Use)"];
     D --> E{Observe Results/Environment};

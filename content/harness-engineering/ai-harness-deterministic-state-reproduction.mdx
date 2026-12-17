@@ -161,10 +161,10 @@ graph TD
     B --> C[New Environment State]
     C --> D[Agent Internal State Update]
     D --> E{Capture Full System State}
-    E --&gt; F["State Snapshot (Serializable)"]
-    F --&gt; G{Save to Storage}
-    H{Load from Storage} --&gt; F
-    F --&gt; I[Reconstruct Environment & Agent States]
+    E --> F["State Snapshot (Serializable)"]
+    F --> G{Save to Storage}
+    H{Load from Storage} --> F
+    F --> I[Reconstruct Environment & Agent States]
     I --> J[Continue Execution]
 
     subgraph "AI Harness"

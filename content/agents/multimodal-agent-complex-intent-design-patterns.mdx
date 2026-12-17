@@ -57,12 +57,12 @@ graph TD
     C2 --> D;
     C3 --> D;
 
-    D --> E{Complex Intent Recognition (Supervisor Agent)};
+    D --> E{"Complex Intent Recognition (Supervisor Agent)"};
     E -- Low Confidence --> F[Proactive Disambiguation];
     F --> A;
     E -- High Confidence --> G[Action Planning & Tool Orchestration];
 
-    G --> H{Tool Execution (APIs, DBs)};
+    G --> H{"Tool Execution (APIs, DBs)"};
     H --> I[Response Generation];
     I --> J[User Output];
 

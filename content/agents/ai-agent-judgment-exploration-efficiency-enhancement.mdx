@@ -75,9 +75,9 @@ def generate_agent_meta_prompt_template(domain: str, focus: str, token_cap: int)
 
 ```mermaid
 graph TD
-    A[초기 목표 및 <br/> 메타-프롬프트 수신] --> B{탐색 계획 수립 <br/> (Meta-Prompt 분석)};
+    A[초기 목표 및 <br/> 메타-프롬프트 수신] --> B{"탐색 계획 수립 <br/> (Meta-Prompt 분석)"};
     B --> C["정보 검색 및 수집 <br/> (RAG 연동)"];
-    C --> D{1차 필터링 및 가치 평가 <br/> (명시된 기준 적용)};
+    C --> D{"1차 필터링 및 가치 평가 <br/> (명시된 기준 적용)"};
     D -- (가치 없는 정보 제거) --> E["심층 분석 및 판단 <br/> (제약 조건 준수)"];
     E -- (불충분한 판단/비효율 감지) --> F["반영 및 재계획 <br/> (Self-Evaluation 기반)"];
     E -- (최종 판단 완료) --> G[보고서 생성 및 제출];

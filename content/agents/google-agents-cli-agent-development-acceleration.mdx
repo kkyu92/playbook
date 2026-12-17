@@ -41,9 +41,9 @@ graph TD
     E --> F[Runtime Execution]
 
     subgraph GCI["Google Cloud Infrastructure"]
-        D --&gt; D1[Vertex AI Agent Builder]
-        D --&gt; D2[Cloud Functions / Cloud Run]
-        D --&gt; D3[BigQuery / Cloud Storage]
+        D --> D1[Vertex AI Agent Builder]
+        D --> D2[Cloud Functions / Cloud Run]
+        D --> D3[BigQuery / Cloud Storage]
     end
 
     subgraph ABW["Agent Building Workflow"]

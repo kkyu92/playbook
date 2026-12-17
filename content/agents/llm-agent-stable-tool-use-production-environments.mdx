@@ -184,7 +184,7 @@ graph TD
     A[LLM Agent Request Tool Use] --> B{Validate Input Parameters against Schema?}
     B -- Valid --> C[Prepare Tool Execution Environment]
     B -- Invalid --> F[Log Error: Input Validation Failed] --> G[Report Failure to Agent / Human]
-    C --> D{Execute Tool (Sandboxed)}
+    C --> D{"Execute Tool (Sandboxed)"}
     D -- Success --> E{Validate Tool Output Semantically?}
     D -- Failure (Transient/Retryable) --> H[Retry Logic with Exponential Backoff]
     H --> D

@@ -122,7 +122,7 @@ function simulateGeminiCorrection(inputJsonString: string, errorMessage: string)
 ```mermaid
 graph TD
     A[LLM Output Generation] --> B{Initial Output};
-    B -- Raw JSON/MDX --> C{1. Schema Validation (MDX/Zod)};
+    B -- Raw JSON/MDX --> C{"1. Schema Validation (MDX/Zod)"};
     C -- Valid --> D{2. Semantic & Heuristic Validation};
     C -- Invalid (Schema Error) --> E{Gemini Retry / Correction Request};
     E -- Corrected Output --> B;

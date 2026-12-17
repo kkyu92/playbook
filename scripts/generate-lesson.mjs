@@ -21,6 +21,7 @@ import { analyzeCoverage } from "./coverage-analyzer.mjs";
 import { CATEGORIES, CATEGORY_LABELS } from "./lib/categories.mjs";
 import { validateMdxContent, detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
+import { parseMermaid } from "./lib/mermaid-parse.mjs";
 import { generateWithValidation } from "./lib/llm-gen-validate.mjs";
 import { findNearDuplicateSlug, formatExistingTitlesForPrompt } from "./lib/entry-dedup.mjs";
 import { findNearestSemantic, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
@@ -392,6 +393,10 @@ ${slugList || "(없음)"}
         if (!v.valid) issues.push(`MDX 컴파일 에러: ${v.compileError}`);
         for (const w of v.jsxWarnings) {
           issues.push(`Line ~${w.line}: ${w.message}`);
+        }
+        for (const [, code] of payload.body.matchAll(/```mermaid\n([\s\S]*?)```/g)) {
+          const err = await parseMermaid(code);
+          if (err) issues.push(`Mermaid 구문 에러 (블록 ${err.line}번째 줄): ${err.message}`);
         }
         if (!payload.body.includes("## ")) issues.push("## 헤딩 누락");
         // includes("## ") 는 개행 전부 사라진 본문도 통과 → 별도 탐지 (cycle 1632: 6개월간 12건 누적)

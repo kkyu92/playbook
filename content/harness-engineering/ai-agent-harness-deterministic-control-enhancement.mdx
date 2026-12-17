@@ -94,10 +94,10 @@ Mermaid 다이어그램은 AI 에이전트 하네스의 4계층 제어 구조와
 ```mermaid
 graph TD
     A[사용자 요청] --> B(Harness Orchestrator)
-    B -- 지시/프롬프트 --> C(LLM Model ["비결정적 출력"])
+    B -- 지시/프롬프트 --> C("LLM Model: 비결정적 출력")
     C -- 비결정적 출력 --> B
-    B -- 참조 --> D(Document Layer ["가이드라인/제약"])
-    B -- 검증/강제 --> E(Hook Layer ["결정론적 코드"])
+    B -- 참조 --> D("Document Layer: 가이드라인/제약")
+    B -- 검증/강제 --> E("Hook Layer: 결정론적 코드")
     E -- 유효성 검사 --> F{유효한가?}
     F -- Yes --> G(최종 처리/출력)
     F -- No --> H(오류 처리/재시도)

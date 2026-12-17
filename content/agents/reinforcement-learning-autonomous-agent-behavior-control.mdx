@@ -102,10 +102,9 @@ print("학습된 Q-table:\n", Q_table)
 
 ```mermaid
 graph TD
-    A["에이전트 (Agent)"] --> B{행동 선택 (Choose Action)};
+    A["에이전트 (Agent)"] --> B{"행동 선택 (Choose Action)"};
     B --> C["환경 (Environment)"];
-    C --> D{새로운 상태 관찰 (Observe New State),
-             보상 수신 (Receive Reward)};
+    C --> D{"새로운 상태 관찰 (Observe New State),<br/>보상 수신 (Receive Reward)"};
     D --> E["정책/가치 함수 업데이트 (Update Policy/Value Function)"];
     E --> A;
 ```

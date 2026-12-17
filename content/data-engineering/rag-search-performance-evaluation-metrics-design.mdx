@@ -88,7 +88,7 @@ def calculate_faithfulness(answer, retrieved_contexts):
 ```mermaid
 graph TD
     A[사용자 쿼리 Q] --> B{검색 모듈};
-    B --> C[검색된 컨텍스트 D = {d1, d2, ... dn}];
+    B --> C["검색된 컨텍스트 D = {d1, d2, ... dn}"];
     C --> D{LLM};
     D --> E[생성된 답변 A];
     E --> F{평가 모듈};

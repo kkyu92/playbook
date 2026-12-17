@@ -36,8 +36,8 @@ LLM Wiki의 불량 페이지 자동 선별 시스템은 Karpathy LLM Wiki 패턴
 
 ```mermaid
 graph TD
-    A[LLM Output Generation: Karpathy Wiki Pattern] --> B{Jev Model API Call: "이 페이지에 결함이 있나?"};
-    B --> C{Jev Probabilistic Score (0-1)};
+    A[LLM Output Generation: Karpathy Wiki Pattern] --> B{"Jev Model API Call: '이 페이지에 결함이 있나?'"};
+    B --> C{"Jev Probabilistic Score (0-1)"};
     C -- "Score >= Threshold" --> D[Flag as Potentially Defective];
     C -- "Score < Threshold" --> E[Accept Page as Valid];
     D --> F[Review Queue / Automated Correction Trigger];

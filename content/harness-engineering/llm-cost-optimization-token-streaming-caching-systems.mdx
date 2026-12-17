@@ -120,9 +120,9 @@ def get_or_set_llm_response(prompt: str, model: str, temperature: float, llm_cal
 graph TD
     A[Client Request] --> B(API Gateway/Load Balancer)
     B --> C{Cache Layer}
-    C --> C1{Semantic Cache (Vector DB)}
+    C --> C1{"Semantic Cache (Vector DB)"}
     C1 --> |Similarity > Threshold| D[Cached Response]
-    C --> C2{Exact Match Cache (Redis)}
+    C --> C2{"Exact Match Cache (Redis)"}
     C2 --> |Exact Match| D
     C --> |Cache Miss| E(LLM Proxy/Orchestrator)
     E --> F["LLM Provider (e.g., OpenAI, Anthropic)"]

@@ -150,7 +150,7 @@ graph TD
     end
 
     subgraph "Versioning & Integrity System"
-        C --> D{Calculate Content Hash (CID)};
+        C --> D{"Calculate Content Hash (CID)"};
         D --> E[Store Immutable Content Version];
         E --> F[Update Metadata Store with CID, Parent CID, Agent ID];
     end

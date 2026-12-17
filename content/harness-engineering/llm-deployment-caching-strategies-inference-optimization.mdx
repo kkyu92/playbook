@@ -74,21 +74,21 @@ sequenceDiagram
     participant LLMService as LLM Service
     participant VectorDB as Vector Database
 
-    User->>+APIGateway: LLM Inference Request (Prompt)
-    APIGateway->>+CacheService: Check Prompt Cache
+    User->>APIGateway: LLM Inference Request (Prompt)
+    APIGateway->>CacheService: Check Prompt Cache
     alt Cache Hit (Exact or Semantic)
-        CacheService-->>-APIGateway: Cached LLM Response
-        APIGateway-->>-User: LLM Response
+        CacheService-->>APIGateway: Cached LLM Response
+        APIGateway-->>User: LLM Response
     else Cache Miss
         CacheService->>CacheService: (Optional) Generate Prompt Embedding
         CacheService->>VectorDB: (Optional) Search Semantic Cache
         VectorDB-->>CacheService: (Optional) Semantic Match Result
         CacheService->>LLMService: Forward Prompt for Inference
         LLMService->>LLMService: Process LLM Inference (Generate KV Cache)
-        LLMService-->>-CacheService: LLM Response + (Optional) KV Cache Update
+        LLMService-->>CacheService: LLM Response + (Optional) KV Cache Update
         CacheService->>CacheService: Store LLM Response & (Optional) KV Cache
-        CacheService-->>-APIGateway: LLM Response
-        APIGateway-->>-User: LLM Response
+        CacheService-->>APIGateway: LLM Response
+        APIGateway-->>User: LLM Response
     end
 
 ```

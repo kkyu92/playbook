@@ -120,10 +120,10 @@ mock_tools = {
 graph TD
     A[사용자 요청 / High-Level Goal] --> B{목표 분해 / 초기 계획 수립}; 
     B --> C{현재 컨텍스트 및 상태 파악}; 
-    C --> D{추론 (Reasoning)}; 
+    C --> D{"추론 (Reasoning)"}; 
     D -- 도구 선택 및 매개변수 --> E["액션 실행 (Action)"]; 
     D -- 계획 수정 / 정보 생성 --> F[LLM 추론 / Reflection]; 
-    E --> G{결과 관찰 (Observation)}; 
+    E --> G{"결과 관찰 (Observation)"}; 
     F --> G; 
     G --> H{결과 평가 및 자기 수정}; 
     H -- 실패 또는 개선 필요 --> B; 

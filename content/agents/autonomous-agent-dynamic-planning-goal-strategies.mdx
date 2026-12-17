@@ -49,12 +49,12 @@ GOAP는 에이전트의 현재 상태와 목표 상태 간의 간극을 줄이�
 
 ```mermaid
 graph TD
-    A["환경 인식 (Perceive Environment)"] --> B{현재 상태 & 목표 (Current State & Goals)};
-    B --> C{계획 생성 (Generate Plan Options)};
+    A["환경 인식 (Perceive Environment)"] --> B{"현재 상태 & 목표 (Current State & Goals)"};
+    B --> C{"계획 생성 (Generate Plan Options)"};
     C -- 유효한 계획 없음 --> D["새로운 하위 목표 식별 (Identify New Sub-Goal)"];
     D --> B;
     C -- 계획 선택 --> E["행동 실행 (Execute Action)"];
-    E --> F{피드백 & 관찰 (Feedback & Observation)};
+    E --> F{"피드백 & 관찰 (Feedback & Observation)"};
     F -- 환경 변화 / 실패 감지 --> A;
     F -- 목표 달성 --> G["종료 / 다음 목표 (Terminate / Next Goal)"];
     E -- 행동 성공 --> A;

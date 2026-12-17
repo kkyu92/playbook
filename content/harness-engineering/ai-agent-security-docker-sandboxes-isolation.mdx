@@ -78,8 +78,8 @@ graph LR
     subgraph "Docker Sandbox Environment"
         D --> F(Docker Sandbox 1)
         E --> G(Docker Sandbox 2)
-        F --> H["MicroVM 1(\"Moneyballscore Agent\")"]
-        G --> I["MicroVM 2(\"Blog-Autopilot Agent\")"]
+        F --> H["MicroVM 1 ('Moneyballscore Agent')"]
+        G --> I["MicroVM 2 ('Blog-Autopilot Agent')"]
         H -- Isolated Kernel --> J[Host Kernel]
         I -- Isolated Kernel --> J
         F -- Resource Control --> K(Docker AI Governance)

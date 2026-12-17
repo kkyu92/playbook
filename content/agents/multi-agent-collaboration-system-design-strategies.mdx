@@ -45,7 +45,7 @@ graph TD
     C --> D[Search Agent]
     C --> E[Summarization Agent]
     D -- 웹 검색 --> D_data[검색 결과]
-    E -- 요약 -- F[요약된 정보]
+    E -- 요약 --> F[요약된 정보]
     D_data --> B
     F --> B
     B --> G(Reporting Agent)

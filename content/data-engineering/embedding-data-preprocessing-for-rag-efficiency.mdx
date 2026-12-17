@@ -70,13 +70,13 @@ graph TD
     H --> I[RAG 시스템];
 
     subgraph P1["전처리 파이프라인"]
-        B --&gt; C;
-        C --&gt; D;
+        B --> C;
+        C --> D;
     end
 
     subgraph E1["임베딩 생성"]
-        E --&gt; F;
-        F --&gt; G;
+        E --> F;
+        F --> G;
     end
 
     style A fill:#f9f,stroke:#333,stroke-width:2px

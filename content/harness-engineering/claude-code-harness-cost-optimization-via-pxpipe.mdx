@@ -111,7 +111,7 @@ graph TD
     B -- Convert Text to PNG --> C["PNG Image Data (Base64)"];
     C --> D["Claude API (Multimodal Input)"];
     D -- OCR & Process --> E["Claude Response (Text/Code)"];
-    E --> F{pxpipe Local Proxy (Optional Post-processing)};
+    E --> F{"pxpipe Local Proxy (Optional Post-processing)"};
     F -- Return Output --> G["Processed Output (Harness)"];
 
     subgraph "Cost Optimization Flow"

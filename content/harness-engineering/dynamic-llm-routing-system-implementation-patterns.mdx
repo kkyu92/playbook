@@ -52,7 +52,7 @@ graph TD
     G3 -- Response --> H
     H -- Forward Response --> B
     B --> I[User Response]
-    SubGraph Observability
+    subgraph Observability
         J[Monitoring System] --> K(Metrics / Logs)
         K -- Feedback Loop --> C
         K -- Feedback Loop --> D

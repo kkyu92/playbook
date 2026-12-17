@@ -81,11 +81,11 @@ graph TD
 
     Broker(Message Broker)
 
-    AgentA -->|Publish "TaskUpdate"| Broker
-    AgentB -->|Publish "HealthStatus"| Broker
-    Broker -->|Deliver "TaskUpdate"| AgentC
-    Broker -->|Deliver "HealthStatus"| AgentA
-    Broker -->|Deliver "HealthStatus"| AgentC
+    AgentA -->|"Publish 'TaskUpdate'"| Broker
+    AgentB -->|"Publish 'HealthStatus'"| Broker
+    Broker -->|"Deliver 'TaskUpdate'"| AgentC
+    Broker -->|"Deliver 'HealthStatus'"| AgentA
+    Broker -->|"Deliver 'HealthStatus'"| AgentC
 
     AgentC -- subscribe --> Broker
     AgentA -- subscribe --> Broker

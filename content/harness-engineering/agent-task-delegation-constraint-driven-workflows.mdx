@@ -110,8 +110,8 @@ graph TD
     C --> D[LLM Agent];
     D -- Generate Output --> E[Output Artifacts];
     E -- Pass Artifacts --> F[Constraint Validation Pipeline];
-    F -- Constraints Met? --> |Yes| G[Deploy / Deliver];
-    F -- Constraints Met? --> |No| H{Violation Analysis & Feedback};
+    F -->|Constraints Met? Yes| G[Deploy / Deliver];
+    F -->|Constraints Met? No| H{Violation Analysis & Feedback};
     H --> I[LLM Agent Self-Correction / Re-plan];
     I --> D;
     H --> J[Human Intervention / Review];

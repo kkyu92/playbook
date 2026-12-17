@@ -111,7 +111,7 @@ Gemini 4 Carbon의 높은 성능에도 불구하고, 에이전트의 출력은 �
 
 ```mermaid
 graph TD
-    A[에이전트 시작: 작업 요청 수신] --> B{작업 계획 생성 (Gemini 4 Carbon)};
+    A[에이전트 시작: 작업 요청 수신] --> B{"작업 계획 생성 (Gemini 4 Carbon)"};
     B --> C{1단계 실행: 데이터 수집 / 초기 분석};
     C --> D{1단계 결과 검증?};
     D -- Yes --> E[Gemini 4 Carbon: 2단계 계획 재조정];

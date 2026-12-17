@@ -97,7 +97,7 @@ graph TD
     end
 
     subgraph "Jev-Integrated Validation"
-        E["LLM Output (string)"] --> F{Jev Infer & Validate (structured judgments)}
+        E["LLM Output (string)"] --> F{"Jev Infer & Validate (structured judgments)"}
         F -- Invalid / Low Confidence --> G{Fallback / Re-evaluate}
         F -- Valid & High Confidence --> H[Agent Decision / System Action]
     end

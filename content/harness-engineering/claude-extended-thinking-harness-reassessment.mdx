@@ -97,8 +97,8 @@ graph TD
     A[User/System Request] --> B{LLM Prompt Generation};
     B --> C["LLM API Call (e.g., Claude)"];
     C --> D["LLM Raw Response (Output + Extended Thinking)"];
-    D --> E{Output Parsing & Extraction (Ignore Extended Thinking)};
-    E --> F{External Validation Layer (Schema, Logic Checks)};
+    D --> E{"Output Parsing & Extraction (Ignore Extended Thinking)"};
+    E --> F{"External Validation Layer (Schema, Logic Checks)"};
     F -- Valid --> G[Further Processing / Action];
     F -- Invalid / Error --> H[Error Handling / Fallback / Retry];
     G --> I[System Output];

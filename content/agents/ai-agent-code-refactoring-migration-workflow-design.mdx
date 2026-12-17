@@ -115,10 +115,10 @@ graph TD
     I --> J[End: Migrated & Refactored Code]
 
     subgraph "Agent Task Flow"
-        E -- > E1(Agent 1: File A) 
-        E -- > E2(Agent 2: File B)
-        E -- > ...
-        E -- > E_N(Agent N: File N)
+        E --> E1(Agent 1: File A)
+        E --> E2(Agent 2: File B)
+        E --> E_etc[...]
+        E --> E_N(Agent N: File N)
     end
 
     style A fill:#f9f,stroke:#333,stroke-width:2px

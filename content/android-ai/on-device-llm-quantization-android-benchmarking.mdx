@@ -130,7 +130,7 @@ graph TD
     end
 
     subgraph "Android 런타임 환경"
-        C --> D{Android 앱 (APK)};
+        C --> D{"Android 앱 (APK)"};
         D -- TFLite Interpreter API --> E{AICore / NNAPI Delegate};
         E --> F["하드웨어 가속기 (GPU/DSP/NPU)"];
         F --> G[온디바이스 LLM 추론 결과];

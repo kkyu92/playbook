@@ -56,7 +56,7 @@ graph TD
 
     subgraph "Agent Services"
         A1 -- "Raw Data" --> DB1(Data Lake/DB)
-        A1 --> "Cleaned Data" --> SharedContext(Shared Context / Memory)
+        A1 -- "Cleaned Data" --> SharedContext(Shared Context / Memory)
         A2 -- "Process Context" --> SharedContext
         SharedContext --> A2
         A2 -- "Analysis Result" --> SharedContext

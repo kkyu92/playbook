@@ -37,11 +37,11 @@ Google Chrome이 Gemini 기반 에이전트로 2년치 이상의 버그를 자�
 
 ```mermaid
 graph TD
-    A[Playbook LLM Output Generation] --> B{Initial Validation (Linter, Schema, Tests)};
+    A[Playbook LLM Output Generation] --> B{"Initial Validation (Linter, Schema, Tests)"};
     B -- Validation Failed --> C[Dispatch Incident to Diagnostic Agent];
-    C --> D{Diagnostic Agent (Gemini)};
+    C --> D{"Diagnostic Agent (Gemini)"};
     D -- Analysis & Context (Logs, Code, Error) --> E[Identify Root Cause & Fix Strategy];
-    E --> F{Correction Agent (Gemini)};
+    E --> F{"Correction Agent (Gemini)"};
     F -- Propose Code Changes / Prompt Adjustment --> G[Apply Patch & Re-generate Output];
     G --> H{Re-Validation};
     H -- Validation Success --> I[Auto-Generate PR & Merge];

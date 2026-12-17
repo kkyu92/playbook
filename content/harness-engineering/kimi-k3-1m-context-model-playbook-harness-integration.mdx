@@ -118,7 +118,7 @@ if __name__ == "__main__":
 ```mermaid
 graph TD
     A[Raw Data Sources] --> B(Kimi K3 Input Preprocessing);
-    B --> C{Kimi K3 (1M Context)};
+    B --> C{"Kimi K3 (1M Context)"};
     C -- "Entity/Relation Extraction" --> D[Knowledge Graph Store];
     D -- "Query/Retrieval" --> E[Agentic Systems / Playbook];
     E -- "Enhanced Reasoning/Context" --> F[Decision Making / Code Generation];

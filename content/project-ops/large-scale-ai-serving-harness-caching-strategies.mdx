@@ -95,7 +95,7 @@ graph TD
     C --> D{분산 캐시 시스템};
     D -- 캐시 히트 --> E{캐시된 결과 반환};
     D -- 캐시 미스 --> F{AI 모델 추론};
-    F --> G{결과 캐싱 (TTL 적용)};
+    F --> G{"결과 캐싱 (TTL 적용)"};
     G --> E;
 
     subgraph "Harness Cache Integration"

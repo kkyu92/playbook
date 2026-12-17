@@ -54,7 +54,7 @@ LLM은 본질적으로 높은 컴퓨팅 리소스와 네트워크 지연 시간(
 ```mermaid
 graph TD
     User(User Request) --> A[API Gateway];
-    A --> B{Request Queue (e.g., Kafka)};
+    A --> B{"Request Queue (e.g., Kafka)"};
 
     subgraph "LLM Worker Pool"
         C[LLM Worker 1] --> D(LLM API Service);

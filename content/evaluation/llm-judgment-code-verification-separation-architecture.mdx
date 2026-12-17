@@ -65,7 +65,7 @@ graph TD
     G -- If Verified --> H[Action Execution/Output Generation];
     G -- If Failed --> I[Self-Correction/Human Review];
 
-    I --> C; // Feedback loop to LLM for re-evaluation
+    I -- Feedback loop to LLM for re-evaluation --> C;
     H --> J[Completed Task];
 
     subgraph "LLM Judgment"

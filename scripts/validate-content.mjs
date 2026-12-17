@@ -3,7 +3,7 @@
  * MDX 콘텐츠 검증 스크립트
  * - frontmatter 스키마 검증 (zod)
  * - Mermaid 다이어그램 syntax 검증
- * - 일반적인 Mermaid 파서 에러 패턴 탐지
+ * - 일반적인 Mermaid 파서 에러 패턴 탐지 + 실제 Mermaid 파서 통과 여부
  *
  * Usage: node scripts/validate-content.mjs
  */
@@ -14,6 +14,7 @@ import matter from "gray-matter";
 import { compile } from "@mdx-js/mdx";
 import remarkGfm from "remark-gfm";
 import { fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
+import { parseMermaid } from "./lib/mermaid-parse.mjs";
 import { detectJsxTraps } from "./lib/mdx-validate.mjs";
 import { findMdxFiles } from "./lib/fs-helpers.mjs";
 
@@ -115,12 +116,18 @@ async function main() {
           message: err.message,
         });
       }
+
+      // 정규식이 모르는 형태까지 — 화면이 쓰는 파서로 최종 확인 (정규식이 이미 잡았으면 중복 보고 안 함)
+      const parseError = errors.length === 0 ? await parseMermaid(fixed) : null;
+      if (parseError) {
+        fileErrors.push({ line: block.startLine + parseError.line, message: parseError.message });
+      }
     }
 
     // 자동 수정된 경우 파일 저장
     if (mermaidFixed) {
       fs.writeFileSync(file, raw, "utf-8");
-      console.log(`   🔧 ${rel}: Mermaid 노드 라벨 괄호 자동 수정`);
+      console.log(`   🔧 ${rel}: Mermaid 자동 수정`);
     }
 
     if (fileErrors.length > 0) {

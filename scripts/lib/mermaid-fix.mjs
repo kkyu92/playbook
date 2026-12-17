@@ -31,6 +31,12 @@ export function fixAndValidateMermaid(code, _filename) {
   let fixed = code;
   const errors = [];
 
+  // AUTO-FIX #0a: HTML 엔티티로 바뀐 화살표 되돌리기 — `--&gt;` → `-->`
+  fixed = fixed.replace(/(-{2,}|={2,}|-\.+-)&gt;/g, "$1>");
+
+  // AUTO-FIX #0b: `SubGraph` → `subgraph` (키워드는 소문자만 유효). 아래 #2 가 이름을 따옴표로 감싸므로 먼저 돈다
+  fixed = fixed.replace(/^(\s*)subgraph(?=\s)/gim, "$1subgraph");
+
   // AUTO-FIX #1: 노드 라벨의 괄호를 따옴표로 감싸기
   // 패턴: A[label (with parens)] → A["label (with parens)"]
   // ⚠️ 이미 따옴표가 있는 라벨은 건너뛰어야 함 (negative lookahead `(?!")`).
@@ -97,6 +103,14 @@ export function fixAndValidateMermaid(code, _filename) {
     /((?:-{2,}|={2,}|-\.+-)[>xo]?\s*)\|(?!")([^|"\n]*\([^|"\n]*\)[^|"\n]*)\|/g,
     '$1|"$2"|',
   );
+
+  // AUTO-FIX #4: 마름모 라벨의 괄호를 따옴표로 감싸기 — B{계획 (LLM)} → B{"계획 (LLM)"}
+  // cycle 1747: #1 은 `[...]`, #3 은 `|...|` 만 봐서 이 형태가 검증까지 통과했고, 화면에서 안 그려진
+  // 다이어그램의 대부분이었다. flowchart 전용 — 다른 종류(classDiagram 등)의 `{}` 는 라벨이 아니다.
+  // ⚠️ 육각형 `{{ }}`, 이미 따옴표가 든 라벨, 여러 줄 라벨은 건너뜀 (남은 건 mermaid-parse.mjs 가 잡음).
+  if (/^\s*(?:%%[^\n]*\n\s*)*(?:graph|flowchart)\b/.test(fixed)) {
+    fixed = fixed.replace(/(?<=\w)\{(?!\{)([^{}"\n]*[()][^{}"\n]*)\}(?!\})/g, '{"$1"}');
+  }
 
   const fixedLines = fixed.split("\n");
   const fixedContent = fixed;

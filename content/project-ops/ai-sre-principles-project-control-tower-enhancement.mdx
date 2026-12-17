@@ -151,11 +151,11 @@ graph TD
     end
 
     subgraph "Project Control Tower"
-        I[Project Health Dashboard] <-- H
-        J[Automated Incident Management] <-- H
-        K[Resource Optimization] <-- H
-        L[Human SRE Intervention] <-- H
-        M[Automated Remediation] <-- H
+        H --> I[Project Health Dashboard]
+        H --> J[Automated Incident Management]
+        H --> K[Resource Optimization]
+        H --> L[Human SRE Intervention]
+        H --> M[Automated Remediation]
     end
 
     H --> M

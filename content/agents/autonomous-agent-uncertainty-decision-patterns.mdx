@@ -52,9 +52,9 @@ source: gap-pull
 
 ```mermaid
 graph TD
-    A["환경 감지 (Environment Sensing)"] --> B{관측 데이터 (Observation Data)};
+    A["환경 감지 (Environment Sensing)"] --> B{"관측 데이터 (Observation Data)"};
     B --> C["불확실성을 고려한 상태 추정 (State Estimation with Uncertainty)"];
-    C --> D{위험 및 신뢰도 평가 (Evaluate Risk & Confidence)};
+    C --> D{"위험 및 신뢰도 평가 (Evaluate Risk & Confidence)"};
     D -- 불확실성 높음 / 위험 높음 --> E["적응형 전략 선택 (Adaptive Strategy Selection)"];
     D -- 불확실성 낮음 / 위험 낮음 --> F["직접 정책 실행 (Direct Policy Execution)"];
 

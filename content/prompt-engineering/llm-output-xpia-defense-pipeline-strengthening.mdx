@@ -147,7 +147,7 @@ graph TD
     C -- No (Safe) --> E[LLM Inference / Agentic Process];
     E -- Raw LLM Output --> F{Output Deep Validation};
     F -- XPIA/Harmful Content Detected? --> G[Block Output / Alert];
-    F -- No XPIA/Harmful Content --> H{Post-processing (Formatting, Summarization)};
+    F -- No XPIA/Harmful Content --> H{"Post-processing (Formatting, Summarization)"};
     H -- Safe & Refined Output --> I[Delivered to User/System];
 
     subgraph "Continuous Monitoring & Improvement"

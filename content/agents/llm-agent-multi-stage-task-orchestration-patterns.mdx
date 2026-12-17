@@ -155,23 +155,23 @@ graph TD
     C --> E(Subtask 2: Analysis)
     C --> F(Subtask 3: Report Generation)
 
-    D --&gt; D1(Worker Agent 1: Execute Data Retrieval)
-    D1 --&gt; D2{Review & Validate Data}
+    D --> D1(Worker Agent 1: Execute Data Retrieval)
+    D1 --> D2{Review & Validate Data}
     D2 -- No --> D3(Correction & Retry: Data)
-    D3 --&gt; D1
+    D3 --> D1
     D2 -- Yes --> E
 
-    E --&gt; E1(Worker Agent 2: Execute Analysis)
-    E1 --&gt; E2{Review & Validate Analysis}
+    E --> E1(Worker Agent 2: Execute Analysis)
+    E1 --> E2{Review & Validate Analysis}
     E2 -- No --> E3(Correction & Retry: Analysis)
-    E3 --&gt; E1
+    E3 --> E1
     E2 -- Yes --> F
 
-    F --&gt; F1(Worker Agent 3: Execute Report Generation)
-    F1 --&gt; F2{Human-in-the-Loop: Final Review}
+    F --> F1(Worker Agent 3: Execute Report Generation)
+    F1 --> F2{Human-in-the-Loop: Final Review}
     F2 -- Approved --> G[End: Deliver Final Output]
     F2 -- Revisions Needed --> F3(Supervisor: Re-plan/Refine Report)
-    F3 --&gt; F1
+    F3 --> F1
 
     style A fill:#DCEFFB,stroke:#333,stroke-width:2px
     style G fill:#DCEFFB,stroke:#333,stroke-width:2px

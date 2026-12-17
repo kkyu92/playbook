@@ -110,7 +110,7 @@ print(f"Malicious Input: {is_malicious}, Processed: {processed_prompt_malicious[
 ```mermaid
 graph TD
     A[User Input] --> B{Pre-processing & Normalization}; 
-    B --> C{LLM-based Semantic Validation (Guard LLM)};
+    B --> C{"LLM-based Semantic Validation (Guard LLM)"};
     C -- Malicious Detected --> D[Blocked & Logged];
     C -- Safe --> E{Input Sanitization & Context Framing}; 
     E --> F[Main LLM];

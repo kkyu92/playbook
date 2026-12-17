@@ -84,13 +84,13 @@ Now, provide your reasoning followed by the Python code.
 
 ```mermaid
 graph TD
-    A[User Prompt/Agent Task] --> B{LLM Inference (e.g., Claude Code)};
+    A[User Prompt/Agent Task] --> B{"LLM Inference (e.g., Claude Code)"};
     B --> C{LLM Output};
     C -- "Contains <reasoning> tags" --> D{Parse Explicit Reasoning};
     C -- "Contains raw code/text" --> E{External Code/Text Validation};
 
-    D --> F{Validate Reasoning Logic (e.g., consistency checks)};
-    E --> G{Semantic & Syntactic Checks (e.g., schema, domain rules)};
+    D --> F{"Validate Reasoning Logic (e.g., consistency checks)"};
+    E --> G{"Semantic & Syntactic Checks (e.g., schema, domain rules)"};
     E --> H{Safety & Guardrail Checks};
     F --> I{Combined Validation Result};
     G --> I;

@@ -93,7 +93,7 @@ LLM의 메모리 및 과거 대화 기록을 악용한 프롬프트 인젝션 �
 
 ```mermaid
 graph TD
-    A[User Prompt] --> B{LLM API Call (Claude)};
+    A[User Prompt] --> B{"LLM API Call (Claude)"};
     B --> C[LLM Raw Response];
     C --> D{Output Guard Test Pipeline};
 

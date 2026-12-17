@@ -74,7 +74,7 @@ graph TD
     D -- Fail --> C;
     D -- Pass --> E{Automated Test Generation & Validation?};
     E -- Fail --> C;
-    E -- Pass --> F{Human Review (Critical Code)?};
+    E -- Pass --> F{"Human Review (Critical Code)?"};
     F -- Reject --> C;
     F -- Approve --> G[Integrate to Codebase];
     G --> H[Monitor & Retrain LLM];

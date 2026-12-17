@@ -95,7 +95,7 @@ graph TD
     H --> I{추측 방지};
     I --> J[최종 Human-readable 출력];
 
-    subgraph "Human-readable Writing Module"
+    subgraph writing_module ["Human-readable Writing Module"]
         D --> E;
         E --> F;
         F --> G;
@@ -107,12 +107,12 @@ graph TD
     K --> L{피드백 루프};
     L --> A;
 
-    style Human-readable Writing Module fill:#f9f,stroke:#333,stroke-width:2px,color:#333;
-    linkStyle 4 stroke:#0f0,stroke-width:2px,color:#0f0;
-    linkStyle 5 stroke:#0f0,stroke-width:2px,color:#0f0;
-    linkStyle 6 stroke:#0f0,stroke-width:2px,color:#0f0;
-    linkStyle 7 stroke:#0f0,stroke-width:2px,color:#0f0;
-    linkStyle 8 stroke:#0f0,stroke-width:2px,color:#0f0;
+    style writing_module fill:#f9f,stroke:#333,stroke-width:2px,color:#333
+    linkStyle 4 stroke:#0f0,stroke-width:2px,color:#0f0
+    linkStyle 5 stroke:#0f0,stroke-width:2px,color:#0f0
+    linkStyle 6 stroke:#0f0,stroke-width:2px,color:#0f0
+    linkStyle 7 stroke:#0f0,stroke-width:2px,color:#0f0
+    linkStyle 8 stroke:#0f0,stroke-width:2px,color:#0f0
 
     classDef green fill:#ccffcc,stroke:#33cc33;
     class E,F,G,H,I,J green;

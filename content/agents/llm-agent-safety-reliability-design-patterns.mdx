@@ -59,17 +59,17 @@ LLM 에이전트는 복잡한 태스크를 자율적으로 수행하며, 외부 
 
 ```mermaid
 graph TD
-    A[사용자 입력 Prompt] --> B{입력 가드레일 (Input Guardrail)};
-    B -- 유효 --> C{LLM 추론 및 계획 (Reasoning & Planning)};
+    A[사용자 입력 Prompt] --> B{"입력 가드레일 (Input Guardrail)"};
+    B -- 유효 --> C{"LLM 추론 및 계획 (Reasoning & Planning)"};
     B -- 유효성 검증 실패 --> D["안전성 위반 보고 / 초기화 (Safety Violation)"];
     C --> E{도구 선택 및 호출 인자 생성};
-    E --> F{도구 호출 가드레일 (Tool Call Guardrail)};
+    E --> F{"도구 호출 가드레일 (Tool Call Guardrail)"};
     F -- 유효 --> G["도구 실행 (Tool Execution)"];
-    F -- 유효성 검증 실패 --> H{인간 개입 필요 (Human Intervention)};
+    F -- 유효성 검증 실패 --> H{"인간 개입 필요 (Human Intervention)"};
     G --> I{도구 실행 결과};
-    I --> J{출력 가드레일 (Output Guardrail)};
+    I --> J{"출력 가드레일 (Output Guardrail)"};
     J -- 유효 --> K[최종 응답 생성];
-    J -- 유효성 검증 실패 --> L{인간 개입 필요 (Human Intervention)};
+    J -- 유효성 검증 실패 --> L{"인간 개입 필요 (Human Intervention)"};
     H --> M(인간 검토 및 결정);
     L --> M;
     M -- 승인 / 수정 --> K;

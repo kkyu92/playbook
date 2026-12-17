@@ -38,7 +38,7 @@ Claude Code의 `/goal` 기능은 언어 모델 기반 에이전트의 자율성�
 
 ```mermaid
 graph TD
-    A[Playbook Worker Initialization] --> B{Set Goal via claude.tool_code_goal()};
+    A[Playbook Worker Initialization] --> B{"Set Goal via claude.tool_code_goal()"};
     B --> C[Worker Executes Initial Task];
     C --> D{Loop: Is Goal Achieved?};
     D -- No --> E["Worker Performs Next Action (Code/File/API)"];

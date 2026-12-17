@@ -86,7 +86,7 @@ graph TD
 
     subgraph "Resilience & Ops"
         M[Retry & Circuit Breaker] --> C
-        N[Monitoring Dashboard] <-- L
+        L --> N[Monitoring Dashboard]
     end
 
     G -.-> M

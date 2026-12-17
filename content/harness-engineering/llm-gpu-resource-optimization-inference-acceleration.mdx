@@ -55,7 +55,7 @@ print(f"Original model dtype: (model.dtype)")
 
 ```mermaid
 graph TD
-    subgraph "LLM Model Architecture"
+    subgraph model_arch ["LLM Model Architecture"]
         A[Input Tokens] --> B("Embedding Layer")
         B --> C("Transformer Block 1")
         C --> D("Transformer Block 2")
@@ -65,14 +65,14 @@ graph TD
         G --> H[Output Logits]
     end
 
-    subgraph "Tensor Parallelism (Example for Layer)"
+    subgraph tensor_par ["Tensor Parallelism (Example for Layer)"]
         TP_A[Input Tensor] --> TP_B("GPU 1: Partial Weight 1")
         TP_A --> TP_C("GPU 2: Partial Weight 2")
         TP_B & TP_C --> TP_D("All-Reduce")
         TP_D --> TP_E[Output Tensor Section]
     end
 
-    subgraph "Pipeline Parallelism (Example)"
+    subgraph pipeline_par ["Pipeline Parallelism (Example)"]
         PP_A[Request Batch 1] --> PP_B("GPU 1: Layers 0-K")
         PP_B --> PP_C("GPU 2: Layers K+1-M")
         PP_C --> PP_D("GPU 3: Layers M+1-N")
@@ -83,9 +83,9 @@ graph TD
         PP_H --> PP_I[Response Batch 2]
     end
 
-    style "LLM Model Architecture" fill:#eef,stroke:#333,stroke-width:2px
-    style "Tensor Parallelism (Example for Layer)" fill:#ffe,stroke:#333,stroke-width:2px
-    style "Pipeline Parallelism (Example)" fill:#efe,stroke:#333,stroke-width:2px
+    style model_arch fill:#eef,stroke:#333,stroke-width:2px
+    style tensor_par fill:#ffe,stroke:#333,stroke-width:2px
+    style pipeline_par fill:#efe,stroke:#333,stroke-width:2px
 ```
 
 ### 3. 효율적인 배치 및 스케줄링 (Efficient Batching and Scheduling)

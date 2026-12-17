@@ -161,10 +161,10 @@ graph TD
     user_request[사용자 요청] --> initial_plan[1. 초기 계획 수립];
 
     subgraph "Reasoning Loop"
-        initial_plan --> step1_action{2. 1단계 액션 실행 (Tool_A)};
+        initial_plan --> step1_action{"2. 1단계 액션 실행 (Tool_A)"};
         step1_action --> step1_observation[3. 1단계 관찰 결과];
         step1_observation --> step1_reflection{4. 1단계 성찰 및 다음 계획};
-        step1_reflection -- 추가 정보 필요 --> step2_action{5. 2단계 액션 실행 (Tool_B)};
+        step1_reflection -- 추가 정보 필요 --> step2_action{"5. 2단계 액션 실행 (Tool_B)"};
         step2_action --> step2_observation[6. 2단계 관찰 결과];
         step2_observation --> step2_reflection{7. 2단계 성찰 및 최종 계획};
         step2_reflection -- 최종 준비 --> final_synthesis[8. 최종 결과 통합];
