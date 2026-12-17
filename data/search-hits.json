@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1371,
+  "totalInvocations": 1372,
   "skipped": 33,
-  "searched": 1338,
-  "hit": 726,
+  "searched": 1339,
+  "hit": 727,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T20:39:16.779Z",
+  "lastUpdated": "2026-12-17T20:44:49.114Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -497,8 +497,8 @@
     "reports/ai-roi-business-value-report-generation": 1,
     "project-ops/claude-api-key-security-audit-usage-pattern-validation": 1,
     "harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns": 2,
-    "project-ops/ai-coding-agent-worktree-cleanup-automation": 1,
-    "context-engineering/agent-parallel-execution-isolation-git-worktree-patterns": 1,
+    "project-ops/ai-coding-agent-worktree-cleanup-automation": 2,
+    "context-engineering/agent-parallel-execution-isolation-git-worktree-patterns": 2,
     "harness-engineering/agent-harness-context-management-optimization": 1,
     "infrastructure/gemini-custom-agent-token-cost-4x-increase-mitigation": 1,
     "context-engineering/rag-agent-memory-version-control-lambdadb": 1,
@@ -507,7 +507,9 @@
     "agents/agent-malfunction-cost-overrun-prevention-guard-test": 2,
     "agents/ai-agent-runaway-cost-prevention-control-systems": 1,
     "agents/antigravity-managed-agents-api-integration-review": 1,
-    "harness-engineering/codex-responses-api-persistent-mode-review": 1
+    "harness-engineering/codex-responses-api-persistent-mode-review": 1,
+    "agents/llm-agent-workflow-management-validation": 1,
+    "harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees": 1
   },
   "noMatchQueries": [
     {
@@ -629,6 +631,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 150,
-  "totalQueries": 1415
+  "keywordSearched": 151,
+  "totalQueries": 1416
 }
