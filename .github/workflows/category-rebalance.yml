@@ -91,7 +91,7 @@ jobs:
           # 대응 체크리스트
           CHECKLIST=""
           if [ "$OUTLIER_COUNT" != "0" ]; then
-            CHECKLIST="$CHECKLIST\n- [ ] Outlier entries (${OUTLIER_COUNT}건) 검토 → 재분류 vs 카테고리 정의 갱신 결정"
+            CHECKLIST="$CHECKLIST\n- [ ] 표의 상위 ${OUTLIER_COUNT}건 읽고 명백한 오분류만 재분류"
           fi
           if [ "$IMBALANCE_FLAG" = "true" ]; then
             CHECKLIST="$CHECKLIST\n- [ ] Imbalance 해소 — 큰 카테고리 분할 또는 작은 카테고리 통합/제거 검토"

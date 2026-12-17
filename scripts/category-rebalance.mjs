@@ -20,7 +20,11 @@
 
 import fs from "fs";
 import path from "path";
+import matter from "gray-matter";
 import { CATEGORIES } from "./lib/categories.mjs";
+import { computeImbalance, cosine, findOutliers, meanVector } from "./lib/category-stats.mjs";
+import { isArchivedStatus } from "./lib/entry-status.mjs";
+import { findFilesByExt } from "./lib/fs-helpers.mjs";
 
 const ROOT = process.cwd();
 const EMBEDDINGS_PATH = path.join(ROOT, "public", "embeddings.json");
@@ -39,26 +43,11 @@ function argVal(name, fallback) {
 
 const GATE_TOTAL = argVal("--gate-total", 30);
 const GATE_CLUSTER = argVal("--gate-cluster", 10);
-const OUTLIER_MARGIN = argVal("--outlier-margin", 0.05);
+const OUTLIER_MARGIN = argVal("--outlier-margin", 0);
+// 이슈 본문은 65,536자까지만 새로 만들 수 있다 (2026-11·12월 실행이 이 한도로 실패).
+// 한 달에 한 번 사람이 훑을 분량만 싣고, 전체 건수는 따로 적는다.
+const OUTLIER_LIMIT = argVal("--outlier-limit", 20);
 const IMBALANCE_RATIO = argVal("--imbalance-ratio", 3.0);
-
-function cosine(a, b) {
-  let dot = 0;
-  for (let i = 0; i < a.length; i++) dot += a[i] * b[i];
-  return dot;
-}
-
-function meanVector(vectors) {
-  const dim = vectors[0].length;
-  const out = new Float32Array(dim);
-  for (const v of vectors) for (let i = 0; i < dim; i++) out[i] += v[i];
-  for (let i = 0; i < dim; i++) out[i] /= vectors.length;
-  let norm = 0;
-  for (let i = 0; i < dim; i++) norm += out[i] * out[i];
-  norm = Math.sqrt(norm) || 1;
-  for (let i = 0; i < dim; i++) out[i] /= norm;
-  return Array.from(out);
-}
 
 function loadEntryVectors() {
   if (!fs.existsSync(EMBEDDINGS_PATH)) {
@@ -94,16 +83,12 @@ function detectSchemaDrift() {
   return { declaredButMissing, presentButUndeclared, journalSeparate: onDisk.has("journal") };
 }
 
+// 임베딩 대상과 같은 기준 — 보관(archived) 글은 색인에서 빠지므로 세지 않는다.
 function countContentEntries() {
-  if (!fs.existsSync(CONTENT_DIR)) return 0;
-  let count = 0;
-  const skipDirs = new Set(["journal", "_archive"]);
-  for (const cat of fs.readdirSync(CONTENT_DIR, { withFileTypes: true })) {
-    if (!cat.isDirectory() || skipDirs.has(cat.name)) continue;
-    const catPath = path.join(CONTENT_DIR, cat.name);
-    count += fs.readdirSync(catPath).filter((f) => f.endsWith(".mdx")).length;
-  }
-  return count;
+  return findFilesByExt(CONTENT_DIR, ".mdx").filter((file) => {
+    if (path.relative(CONTENT_DIR, file).split(path.sep)[0] === "journal") return false;
+    return !isArchivedStatus(matter(fs.readFileSync(file, "utf8")).data.status);
+  }).length;
 }
 
 function analyze() {
@@ -181,52 +166,7 @@ function analyze() {
     report.analyzed = true;
   }
 
-  const outliers = [];
-  for (const e of entries) {
-    const ownMembers = byCategory.get(e.category) ?? [];
-    if (ownMembers.length < GATE_CLUSTER) continue;
-
-    let ownSim = 0;
-    let n = 0;
-    for (const m of ownMembers) {
-      if (m.slug === e.slug) continue;
-      ownSim += cosine(e.vector, m.vector);
-      n++;
-    }
-    ownSim = n > 0 ? ownSim / n : 0;
-
-    let bestOther = null;
-    let bestOtherSim = -1;
-    for (const [cat, catMean] of catMeanVec) {
-      if (cat === e.category) continue;
-      const catMembers = byCategory.get(cat) ?? [];
-      if (catMembers.length < GATE_CLUSTER) continue;
-      const s = cosine(e.vector, catMean);
-      if (s > bestOtherSim) {
-        bestOtherSim = s;
-        bestOther = cat;
-      }
-    }
-
-    if (bestOther && bestOtherSim > ownSim + OUTLIER_MARGIN) {
-      outliers.push({
-        slug: e.slug,
-        title: e.title,
-        current: e.category,
-        suggested: bestOther,
-        ownSim: +ownSim.toFixed(4),
-        suggestedSim: +bestOtherSim.toFixed(4),
-        delta: +(bestOtherSim - ownSim).toFixed(4),
-      });
-    }
-  }
-  outliers.sort((a, b) => b.delta - a.delta);
-
-  const counts = categoryReports.map((r) => r.count).filter((c) => c > 0);
-  const maxCount = Math.max(...counts, 0);
-  const minCount = Math.min(...counts, 0);
-  const imbalance = minCount > 0 ? maxCount / minCount : null;
-  const imbalanceFlag = imbalance !== null && imbalance >= IMBALANCE_RATIO;
+  const outliers = findOutliers(byCategory, { minCluster: GATE_CLUSTER, margin: OUTLIER_MARGIN });
 
   return {
     skipped: false,
@@ -234,8 +174,9 @@ function analyze() {
     n_content: N_content,
     embeddingsStaleness,
     categories: categoryReports,
-    outliers,
-    imbalance: { ratio: imbalance, flagged: imbalanceFlag, max: maxCount, min: minCount },
+    outliers: outliers.slice(0, OUTLIER_LIMIT),
+    outlierTotal: outliers.length,
+    imbalance: computeImbalance(categoryReports.map((r) => r.count), IMBALANCE_RATIO),
     drift,
   };
 }
@@ -272,7 +213,9 @@ function toMarkdown(r) {
   out.push("");
 
   if (r.outliers.length > 0) {
-    out.push(`### Outlier entries (${r.outliers.length})`);
+    out.push(`### 다른 카테고리에 더 가까운 글 — 상위 ${r.outliers.length} / 전체 ${r.outlierTotal}`);
+    out.push("");
+    out.push("두 유사도의 차이가 작으면 카테고리끼리 주제가 겹친다는 뜻이지 오분류가 아니다.");
     out.push("");
     out.push("| entry | 현재 | 제안 | ownSim | suggestedSim | Δ |");
     out.push("|---|---|---|---|---|---|");

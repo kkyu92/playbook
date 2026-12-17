@@ -19,6 +19,7 @@ on:
 
 permissions:
   actions: read
+  contents: read
   issues: write
 
 jobs:
@@ -190,3 +191,18 @@ jobs:
               print('ERROR:', result.stderr[:200])
           print('Total 0s-failure issues created:', created)
           "
+
+      - uses: actions/checkout@v5
+        if: always()
+
+      - uses: actions/setup-node@v5
+        if: always()
+        with:
+          node-version-file: .nvmrc
+
+      # 위 두 검사가 못 보는 것: 감시 목록에 없는 워크플로의 일반 실패 (월 1회 작업 포함)
+      - name: Report workflows left failing
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/find-failing-workflows.mjs

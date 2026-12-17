@@ -39,15 +39,24 @@ node scripts/category-rebalance.mjs
 
 ### 3. Outlier Rate (엔트리 카테고리 정합도)
 
-각 엔트리가 현재 카테고리 centroid 보다 다른 카테고리 centroid 에 더 가까우면 outlier. outlier ≥ 카테고리의 30% = 카테고리 정의 혼란 신호.
+각 엔트리가 현재 카테고리 centroid 보다 다른 카테고리 centroid 에 더 가까우면 outlier. 자기 centroid 에서는 그 엔트리를 빼고 계산한다.
+
+**양쪽을 같은 방식으로 재야 한다.** 2026-12-17 까지 스크립트는 자기 카테고리만 "엔트리끼리 유사도의 평균" 으로, 다른 카테고리는 "centroid 와의 유사도" 로 쟀다. 평균 쪽이 항상 낮게 나와서 오분류가 아닌 글까지 outlier 가 됐다. 820개 엔트리로 다시 잰 결과:
+
+| 계산 | 차이 > 0.05 | 차이 > 0.02 | 차이 > 0 |
+|---|---|---|---|
+| 이전 (평균 vs centroid) | 44 | - | - |
+| 수정 (centroid vs centroid) | 0 | 1 | 349 (43%) |
+
+차이가 0 보다 크기만 한 글이 43% 라는 것은 카테고리끼리 주제가 겹친다는 뜻이지, 그만큼 잘못 분류됐다는 뜻이 아니다. 그래서 비율이나 고정 임계값으로 이동을 정하지 않고, 차이가 큰 순서로 상위 20건만 읽어 본다.
 
 ## 결정 프레임워크
 
 | 증상 | 원인 | 대응 |
 |---|---|---|
 | Cross-sim ≥ 0.99 양 카테고리 모두 coherence 양호 | 두 도메인이 수렴 | 머지 (하나를 다른 것의 하위 디렉토리로) |
-| Coherence 0.85 미만, outlier 30%+ | 카테고리가 너무 광범위 | 분리 (tag 기반 sub-grouping 후 split) |
-| outlier 엔트리 N개, 이동하면 suggestedSim +0.03+ | 단순 mis-categorization | 개별 이동 (`mv content/A/x.mdx content/B/`) |
+| Coherence 0.85 미만 | 카테고리가 너무 광범위 | 분리 (tag 기반 sub-grouping 후 split) |
+| 상위 20건을 읽어 보니 주제가 명백히 다름 | 단순 mis-categorization | 개별 이동 (`mv content/A/x.mdx content/B/`) |
 | GATE_CLUSTER 미달 카테고리 (10건 미만) | 너무 작은 카테고리 | 인접 카테고리와 머지 또는 `reports/` 로 통합 |
 
 ## 실행 주기
@@ -62,10 +71,10 @@ node scripts/category-rebalance.mjs
 coherence 만 보고 결정 X. cross-sim 이 낮아도 두 카테고리가 의도적으로 분리된 도메인일 수 있음. 3가지 지표 종합 필요.
 
 ### 2. 소규모 pulsation 에 즉각 반응
-outlier 엔트리 1-2개 발생 시 즉시 이동 X. 30%+ 임계값 필요. 단발성 오류는 entry 수정으로 해결.
+목록에 올랐다는 이유만으로 이동 X. 본문을 읽고 명백히 다른 주제일 때만 옮긴다.
 
 ### 3. 대규모 일괄 이동
-165개 outlier 를 한 번에 이동 = PR 충돌 + INDEX.md 머지 위험. **20건씩 분할** + 각 batch 후 `node scripts/generate-content-manifest.mjs` 재생성.
+많은 글을 한 번에 이동 = PR 충돌 + INDEX.md 머지 위험. **20건씩 분할** + 각 batch 후 `node scripts/generate-content-manifest.mjs` 재생성.
 
 ### 4. Cross-sim 0.99 에서 자동 머지
 cross-sim 이 높아도 의도적 분리가 있을 수 있음 (예: `harness-engineering` vs `context-engineering` — 전자는 인프라/워크플로, 후자는 프롬프트/LLM 컨텍스트). 실제 entry 내용 읽고 결정.

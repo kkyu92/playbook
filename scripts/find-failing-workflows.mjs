@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+/**
+ * 실패한 채 방치된 워크플로를 찾아 이슈로 알린다 (silent-skip-tracker.yml 이 매일 실행).
+ *
+ *   node scripts/find-failing-workflows.mjs            — 이슈 생성
+ *   node scripts/find-failing-workflows.mjs --dry-run  — 찾은 것만 출력
+ *
+ * 배경: category-rebalance 가 2026-11·12월 연속 실패했지만 감시 목록에 없어 45일간 몰랐다 (cycle 1755).
+ * 그래서 목록을 따로 두지 않고 활성 워크플로 전부를 본다.
+ */
+import { execFileSync } from "child_process";
+import path from "path";
+import { findUnrecovered, isReported, issueTitle } from "./lib/failing-workflows.mjs";
+
+// 이 검사가 하루 1회라 24시간이면 다음 검사까지 스스로 복구할 시간을 준다.
+const GRACE_HOURS = 24;
+const dryRun = process.argv.includes("--dry-run");
+
+const gh = (...args) => execFileSync("gh", args, { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const ghJson = (...args) => JSON.parse(gh(...args));
+
+// PR 브랜치의 CI 실패는 그 PR 에서 다루므로 main 만 본다.
+const workflows = ghJson("workflow", "list", "--limit", "100", "--json", "name,path,state")
+  .filter((w) => w.state === "active" && w.path.startsWith(".github/workflows/"))
+  .map((w) => {
+    const file = path.basename(w.path);
+    const runs = ghJson(
+      "run", "list", "--workflow", file, "--branch", "main", "--limit", "20",
+      "--json", "conclusion,createdAt,databaseId,url",
+    );
+    return { file, name: w.name, runs };
+  });
+
+const failing = findUnrecovered(workflows, Date.now(), GRACE_HOURS);
+console.log(`워크플로 ${workflows.length}개 확인 — 실패 후 미복구 ${failing.length}개`);
+
+if (failing.length > 0) {
+  const issues = ghJson("issue", "list", "--state", "all", "--label", "hub-self-report", "--limit", "300", "--json", "title,state");
+  for (const f of failing) {
+    const title = issueTitle(f);
+    if (isReported(f, issues)) {
+      console.log(`  ${f.file}: 이미 알림 있음`);
+      continue;
+    }
+    console.log(`  ${title}`);
+    if (dryRun) continue;
+    const body = [
+      f.latest.url,
+      "",
+      `${f.name} 이 ${f.since} 부터 성공한 적이 없습니다 (최근 실행 중 실패 ${f.count}회).`,
+      "",
+      `로그: \`gh run view ${f.latest.databaseId} --log-failed\``,
+      `고친 뒤 확인: \`gh workflow run ${f.file}\` — 다음 예약 실행이 먼 작업은 직접 돌려 보고 닫기`,
+    ].join("\n");
+    gh("issue", "create", "--title", title, "--label", "hub-self-report", "--body", body);
+  }
+}

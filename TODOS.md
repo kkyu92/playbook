@@ -110,7 +110,8 @@
 
 **상태**: 🟡 OPEN — 사용자 결정 영역 (대량 재분류는 가치 파괴 리스크, taxonomy 레벨 결정 필요).
 **What**: `wiki-category-health-rebalance-decision-framework` 기준 cross-category similarity — `harness-engineering`↔`context-engineering` 0.993, `infrastructure`↔`harness-engineering` 0.991~0.996 (cycle 1469/943/2026-06-02 N=268 측정부터 지속). issue #4001 (827 entries, 2026-10-02) 재측정에서도 동일 패턴 — outlier 532건 중 대다수가 개별 오분류가 아니라 이 3개 카테고리의 의미적 중첩(코퍼스 성장에 따른 자연 침식)으로 확인.
-**Action**: 3개 카테고리 머지(하나를 다른 것의 하위로 통합) 여부 — taxonomy 설계 결정이라 자동화 범위 밖. 보류 시 OUTLIER_MARGIN 상향(cycle 1584: 0.03→0.05)으로 노이즈만 축소 유지.
+**정정 (cycle 1755, 2026-12-17)**: 532건은 계산 오류로 부풀려진 값 — 자기 카테고리만 불리한 방식으로 재고 있었다. 같은 기준으로 재면 820개 중 차이 0.02 초과 1건, 0 초과 349건(43%). 겹침 자체는 사실이지만 "코퍼스가 커져서 침식됐다" 는 근거는 없다.
+**Action**: 3개 카테고리 머지(하나를 다른 것의 하위로 통합) 여부 — taxonomy 설계 결정이라 자동화 범위 밖. 보류 중에는 월간 보고가 차이 큰 순 상위 20건만 싣는다 (cycle 1755, 임계값 방식 폐기).
 **cycle 1584 조치**: 명백한 오분류 4건만 개별 이동 (`infrastructure/*` → `frontend-ai/*`: react-useoptimistic, css-container-queries, typescript-satisfies, zod-v4-runtime) + issue #4001 close.
 
 ## [P2] 워커 보안 — PII 스크러빙/접근키/OAuth 토큰 관리 재점검 (scout-idea 4건 누적, cycle 1576)

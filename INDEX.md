@@ -1,5 +1,5 @@
 # Playbook Wiki Index
-Updated: 2026-12-15T21:05:17.643Z
+Updated: 2026-12-17T01:24:38.898Z
 
 ## 엔트리 (1152개)
 
@@ -140,7 +140,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [LLM-driven Knowledge Structuring - Automating Knowledge Graph Generation from Unstructured Text](wiki/context-engineering/llm-knowledge-graph-automation-unstructured-text) — confidence: 1, status: draft
 - [LLM 기반 지식 전파 및 연결 메커니즘 — 복잡계 내 정보 흐름 추적 및 활용](wiki/context-engineering/llm-knowledge-propagation-connection-mechanisms) — confidence: 1, status: draft
 - [LLM Output Validation: Enhanced Drift Detection and JIT Semantic Search](wiki/context-engineering/llm-output-validation-drift-jit-semantic-search) — confidence: 1, status: draft
-- [Playbook Knowledge Hub - Local LLM 통합을 통한 온디바이스 컨텍스트 AI](wiki/context-engineering/local-llm-integration-playbook-knowledge-hub) — confidence: 1, status: draft
+- [Playbook Knowledge Hub - Local LLM 통합을 통한 온디바이스 컨텍스트 AI](wiki/context-engineering/local-llm-integration-playbook-knowledge-hub) — confidence: 1, status: archived
 - [Local Meeting AI Integration — On-Premise Transcription & Decision Wiki Search](wiki/context-engineering/local-meeting-transcription-decision-wiki-ai-integration) — confidence: 1, status: archived
 - [On-Device Vector DB — JIT Semantic Search Optimization](wiki/context-engineering/on-device-vector-db-jit-semantic-search) — confidence: 1, status: draft
 - [Qwen 3.8 Omni Flash - Multimodal LLM Performance and Integration Strategies](wiki/context-engineering/qwen-3-8-omni-flash-performance-integration) — confidence: 1, status: draft
@@ -404,7 +404,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Multimodal LLM Workflow Integration — Harness Orchestration Patterns](wiki/harness-engineering/multimodal-llm-workflow-harness-integration-patterns) — confidence: 1, status: archived
 - [멀티모달 프롬프트 오케스트레이션: 동적 라우팅 패턴](wiki/harness-engineering/multimodal-prompt-orchestration-dynamic-routing-patterns) — confidence: 1, status: draft
 - [Oh My Portal Integration: 브라우저 기반 AI 에이전트 원격 제어](wiki/harness-engineering/oh-my-portal-browser-ai-agent-remote-control) — confidence: 1, status: draft
-- [On-Device LLM: Maximizing Agent Harness Performance through Local Inference Optimization](wiki/harness-engineering/on-device-llm-agent-harness-efficiency-maximization) — confidence: 1, status: draft
+- [On-Device LLM: Maximizing Agent Harness Performance through Local Inference Optimization](wiki/harness-engineering/on-device-llm-agent-harness-efficiency-maximization) — confidence: 1, status: archived
 - [OpenSandbox: AI Agent 런타임 보안 및 격리 강화 전략](wiki/harness-engineering/opensandbox-ai-agent-runtime-security-isolation) — confidence: 1, status: draft
 - [Pi 1.0 에이전트 하네스 — 비LLM 모델 확장 및 통합 아키텍처](wiki/harness-engineering/pi-1-0-agent-harness-non-llm-model-support) — confidence: 1, status: draft
 - [Production LLM Harness Design — Scalable and Resilient AI Service Deployment](wiki/harness-engineering/production-llm-service-harness-system-design-patterns) — confidence: 1, status: draft
@@ -1148,7 +1148,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [AICore — Android 시스템 레벨 AI 모델 런타임](wiki/android-ai/aicore) — confidence: 1, status: draft
 - [Android AI Edge vs Cloud 결정 프레임워크 — 온디바이스·클라우드·하이브리드 선택 기준](wiki/android-ai/android-ai-edge-vs-cloud-decision-framework) — confidence: 2, status: draft
 - [Android 백그라운드 AI 워크플로 — WorkManager 로 추론 스케줄링하기](wiki/android-ai/android-background-ai-workflow-workmanager) — confidence: 1, status: draft
-- [Android Local AI — On-Device Model Integration and Runtime Stack](wiki/android-ai/android-local-ai-model-integration-stack) — confidence: 1, status: draft
+- [Android Local AI — On-Device Model Integration and Runtime Stack](wiki/android-ai/android-local-ai-model-integration-stack) — confidence: 1, status: archived
 - [Firebase AI Logic (구 Vertex AI in Firebase) — Android 클라이언트 SDK 통합](wiki/android-ai/firebase-ai-logic-android-client-sdk) — confidence: 1, status: draft
 - [Gemini in Android Studio — IDE 통합 AI 코딩 보조](wiki/android-ai/gemini-in-android-studio) — confidence: 1, status: draft
 - [Gemini Nano — Android 온디바이스 파운데이션 모델](wiki/android-ai/gemini-nano) — confidence: 1, status: draft
@@ -1160,7 +1160,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [Android AI Development: Native-First Approach with AI Agent Synergy](wiki/android-ai/native-first-android-ai-development-strategy) — confidence: 1, status: draft
 - [Needle 2 LLM — 온디바이스 에이전틱 AI의 Android 적용 및 활용](wiki/android-ai/needle-2-on-device-agentic-llm-android-application) — confidence: 1, status: draft
 - [On-Device LLM Inference: Efficient Memory Management for Edge Devices](wiki/android-ai/on-device-llm-memory-optimization-inference) — confidence: 1, status: draft
-- [On-Device LLM Optimization — Strategies for Android AI](wiki/android-ai/on-device-llm-optimization-android-strategies) — confidence: 1, status: draft
+- [On-Device LLM Optimization — Strategies for Android AI](wiki/android-ai/on-device-llm-optimization-android-strategies) — confidence: 1, status: archived
 - [On-Device LLM Quantization — Android Eco-system Benchmarking and Implementation](wiki/android-ai/on-device-llm-quantization-android-benchmarking) — confidence: 1, status: draft
 - [Android 온디바이스 LLM 양자화: Gemma 4 QAT 모델 적용 전략](wiki/android-ai/on-device-llm-quantization-gemma-4-qat-application) — confidence: 1, status: draft
 - [On-device LLM 양자화 패턴 — Android 의 GGUF · ONNX · TFLite/LiteRT 선택 기준](wiki/android-ai/on-device-llm-quantization-patterns-android) — confidence: 1, status: draft
@@ -1406,7 +1406,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-harness-feature-extension-integration-strategy ↔ context-engineering/sovereign-ai-open-weight-models-strategy
 - agents/ai-agent-harness-feature-extension-integration-strategy ↔ harness-engineering/claude-code-harness-performance-optimization-info-seeking
 - agents/ai-agent-harness-feature-extension-integration-strategy ↔ agents/ai-agent-web-search-data-collection-re-ranking
-- agents/ai-agent-harness-feature-extension-integration-strategy ↔ harness-engineering/on-device-llm-agent-harness-efficiency-maximization
+- agents/ai-agent-harness-feature-extension-integration-strategy ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - agents/ai-agent-harness-feature-extension-integration-strategy ↔ harness-engineering/pi-1-0-agent-harness-non-llm-model-support
 - agents/ai-agent-harness-feature-extension-integration-strategy ↔ harness-engineering/deepseek-harness-plugin-architecture-playbook-enhancement
 - agents/ai-agent-harness-feature-extension-integration-strategy ↔ agents/lfm2-5-24b-a2b-local-ai-agent-inference-optimization
@@ -2075,7 +2075,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/lfm2-5-24b-a2b-local-ai-agent-inference-optimization ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/lfm2-5-24b-a2b-local-ai-agent-inference-optimization ↔ android-ai/on-device-llm-memory-optimization-inference
 - agents/lfm2-5-24b-a2b-local-ai-agent-inference-optimization ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
-- agents/lfm2-5-24b-a2b-local-ai-agent-inference-optimization ↔ harness-engineering/on-device-llm-agent-harness-efficiency-maximization
+- agents/lfm2-5-24b-a2b-local-ai-agent-inference-optimization ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - agents/lfm2-5-24b-a2b-local-ai-agent-inference-optimization ↔ evaluation/llm-inference-reliability-validation-harness
 - agents/llm-agent-autonomy-complex-problem-solving ↔ agents/llm-agent-goal-achievement-planning-patterns
 - agents/llm-agent-autonomy-complex-problem-solving ↔ agents/multi-agent-task-orchestration-delegation-patterns
@@ -3049,7 +3049,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/android-background-ai-workflow-workmanager ↔ frontend-ai/ai-inference-visualization-design-patterns
 - android-ai/android-background-ai-workflow-workmanager ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - android-ai/android-background-ai-workflow-workmanager ↔ journal/playbook-journal-031-w20-20-calibration-cycle-308
-- android-ai/android-local-ai-model-integration-stack ↔ android-ai/on-device-llm-optimization-android-strategies
+- android-ai/android-local-ai-model-integration-stack ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - android-ai/android-local-ai-model-integration-stack ↔ android-ai/on-device-llm-quantization-android-benchmarking
 - android-ai/android-local-ai-model-integration-stack ↔ android-ai/on-device-llm-memory-optimization-inference
 - android-ai/android-local-ai-model-integration-stack ↔ android-ai/gemini-nano
@@ -3078,6 +3078,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/gemini-nano ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - android-ai/gemini-nano ↔ android-ai/on-device-llm-quantization-android-benchmarking
 - android-ai/gemini-nano ↔ android-ai/needle-2-on-device-agentic-llm-android-application
+- android-ai/gemini-nano ↔ android-ai/on-device-llm-quantization-patterns-android
 - android-ai/gemini-nano ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - android-ai/gemini-nano ↔ android-ai/recly-on-device-ai-watch-app-pattern-analysis
 - android-ai/genkit-android-backend-genai-framework ↔ frontend-ai/ai-powered-personalized-ux-implementation
@@ -3106,39 +3107,44 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/mediapipe ↔ frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop
 - android-ai/mediapipe ↔ evaluation/llm-input-output-data-pipeline-design-patterns
 - android-ai/mediapipe ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
-- android-ai/mediapipe ↔ android-ai/on-device-llm-optimization-android-strategies
+- android-ai/mediapipe ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
+- android-ai/mediapipe ↔ android-ai/on-device-llm-quantization-patterns-android
 - android-ai/mediapipe ↔ android-ai/recly-on-device-ai-watch-app-pattern-analysis
 - android-ai/ml-kit ↔ evaluation/generative-ai-hallucination-automated-detection-evaluation
 - android-ai/ml-kit ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - android-ai/ml-kit ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - android-ai/ml-kit ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - android-ai/ml-kit ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
-- android-ai/native-first-android-ai-development-strategy ↔ android-ai/on-device-llm-optimization-android-strategies
+- android-ai/ml-kit ↔ android-ai/on-device-llm-quantization-patterns-android
+- android-ai/native-first-android-ai-development-strategy ↔ android-ai/on-device-llm-quantization-patterns-android
+- android-ai/native-first-android-ai-development-strategy ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - android-ai/needle-2-on-device-agentic-llm-android-application ↔ android-ai/on-device-llm-memory-optimization-inference
-- android-ai/needle-2-on-device-agentic-llm-android-application ↔ android-ai/on-device-llm-optimization-android-strategies
+- android-ai/needle-2-on-device-agentic-llm-android-application ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - android-ai/needle-2-on-device-agentic-llm-android-application ↔ context-engineering/on-device-vector-db-jit-semantic-search
-- android-ai/on-device-llm-memory-optimization-inference ↔ android-ai/on-device-llm-optimization-android-strategies
+- android-ai/on-device-llm-memory-optimization-inference ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - android-ai/on-device-llm-memory-optimization-inference ↔ android-ai/on-device-llm-quantization-android-benchmarking
 - android-ai/on-device-llm-memory-optimization-inference ↔ android-ai/on-device-llm-quantization-patterns-android
 - android-ai/on-device-llm-memory-optimization-inference ↔ context-engineering/on-device-vector-db-jit-semantic-search
 - android-ai/on-device-llm-memory-optimization-inference ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
-- android-ai/on-device-llm-memory-optimization-inference ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - android-ai/on-device-llm-memory-optimization-inference ↔ context-engineering/rust-turbovec-jit-semantic-search-embedding-optimization
-- android-ai/on-device-llm-memory-optimization-inference ↔ harness-engineering/on-device-llm-agent-harness-efficiency-maximization
 - android-ai/on-device-llm-optimization-android-strategies ↔ android-ai/android-ai-edge-vs-cloud-decision-framework
 - android-ai/on-device-llm-optimization-android-strategies ↔ android-ai/gemini-nano
 - android-ai/on-device-llm-optimization-android-strategies ↔ android-ai/on-device-llm-quantization-gemma-4-qat-application
 - android-ai/on-device-llm-optimization-android-strategies ↔ android-ai/on-device-llm-quantization-patterns-android
 - android-ai/on-device-llm-optimization-android-strategies ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - android-ai/on-device-llm-optimization-android-strategies ↔ context-engineering/on-device-vector-db-jit-semantic-search
+- android-ai/on-device-llm-optimization-android-strategies ↔ android-ai/mediapipe
 - android-ai/on-device-llm-optimization-android-strategies ↔ frontend-ai/client-side-small-llm-optimization-web-utilization
+- android-ai/on-device-llm-optimization-android-strategies ↔ android-ai/on-device-llm-memory-optimization-inference
+- android-ai/on-device-llm-optimization-android-strategies ↔ android-ai/needle-2-on-device-agentic-llm-android-application
+- android-ai/on-device-llm-optimization-android-strategies ↔ android-ai/android-local-ai-model-integration-stack
+- android-ai/on-device-llm-optimization-android-strategies ↔ android-ai/native-first-android-ai-development-strategy
 - android-ai/on-device-llm-optimization-android-strategies ↔ android-ai/recly-on-device-ai-watch-app-pattern-analysis
 - android-ai/on-device-llm-quantization-android-benchmarking ↔ android-ai/on-device-llm-quantization-gemma-4-qat-application
 - android-ai/on-device-llm-quantization-android-benchmarking ↔ android-ai/on-device-llm-quantization-patterns-android
 - android-ai/on-device-llm-quantization-android-benchmarking ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - android-ai/on-device-llm-quantization-android-benchmarking ↔ evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth
 - android-ai/on-device-llm-quantization-android-benchmarking ↔ frontend-ai/client-side-small-llm-optimization-web-utilization
-- android-ai/on-device-llm-quantization-android-benchmarking ↔ harness-engineering/on-device-llm-agent-harness-efficiency-maximization
 - android-ai/on-device-llm-quantization-gemma-4-qat-application ↔ android-ai/gemini-nano
 - android-ai/on-device-llm-quantization-gemma-4-qat-application ↔ android-ai/on-device-llm-quantization-patterns-android
 - android-ai/on-device-llm-quantization-gemma-4-qat-application ↔ android-ai/android-ai-edge-vs-cloud-decision-framework
@@ -3151,6 +3157,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/on-device-llm-quantization-patterns-android ↔ evaluation/llm-api-dependency-risk-mitigation-strategy
 - android-ai/on-device-llm-quantization-patterns-android ↔ prompt-engineering/llm-call-orchestration-reliability-enhancement
 - android-ai/on-device-llm-quantization-patterns-android ↔ frontend-ai/real-time-ai-interactive-frontend-components
+- android-ai/on-device-llm-quantization-patterns-android ↔ android-ai/android-background-ai-workflow-workmanager
 - android-ai/on-device-nl-to-action-needle3-android-poc ↔ android-ai/aicore
 - android-ai/on-device-nl-to-action-needle3-android-poc ↔ android-ai/gemini-nano
 - android-ai/on-device-nl-to-action-needle3-android-poc ↔ android-ai/android-local-ai-model-integration-stack
@@ -3159,6 +3166,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/on-device-nl-to-action-needle3-android-poc ↔ agents/llm-agent-tool-use-design-patterns
 - android-ai/on-device-nl-to-action-needle3-android-poc ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - android-ai/recly-on-device-ai-watch-app-pattern-analysis ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
+- android-ai/recly-on-device-ai-watch-app-pattern-analysis ↔ android-ai/on-device-llm-quantization-patterns-android
 - context-engineering/agent-multi-frequency-knowledge-pipeline ↔ infrastructure/wiki-knowledge-roi-3axis-measurement
 - context-engineering/agent-multi-frequency-knowledge-pipeline ↔ harness-engineering/agentic-chain-saturation-detection
 - context-engineering/agent-multi-frequency-knowledge-pipeline ↔ context-engineering/agentic-hub-worker-diverged-commit-flow-design-signal-vs-debt
@@ -3600,10 +3608,10 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ android-ai/on-device-llm-quantization-patterns-android
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ context-engineering/ternlight-on-device-embedding-evaluation
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ data-engineering/vector-database-optimization-llm-rag-performance
+- context-engineering/on-device-vector-db-jit-semantic-search ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ frontend-ai/client-side-small-llm-optimization-web-utilization
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ context-engineering/rust-turbovec-jit-semantic-search-embedding-optimization
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ context-engineering/sovereign-ai-open-weight-models-strategy
-- context-engineering/on-device-vector-db-jit-semantic-search ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ context-engineering/weft-macos-semantic-search-index-agent-integration
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ data-engineering/rag-embedding-update-pipeline-realtime-strategies
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
@@ -3909,6 +3917,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/ai-agent-sandbox-escape-security-hardening ↔ infrastructure/ide-extension-supply-chain-security-ai-coding-tools
 - evaluation/ai-agent-sandbox-escape-security-hardening ↔ harness-engineering/gguf-model-agent-template-security-check
 - evaluation/ai-agent-sandbox-escape-security-hardening ↔ harness-engineering/ai-coding-agent-shell-command-sandboxing-policy
+- evaluation/ai-agent-test-validation-playbook-9-items ↔ evaluation/pr-test-verification-ai-human-code-review
 - evaluation/ai-agent-test-validation-playbook-9-items ↔ evaluation/llm-output-validation-pipeline-enhancement
 - evaluation/ai-agent-test-validation-playbook-9-items ↔ agents/ai-agent-control-validation-mechanisms
 - evaluation/ai-agent-test-validation-playbook-9-items ↔ harness-engineering/llm-app-automated-regression-testing
@@ -4397,6 +4406,10 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
+- frontend-ai/client-side-small-llm-optimization-web-utilization ↔ android-ai/on-device-llm-quantization-gemma-4-qat-application
+- frontend-ai/client-side-small-llm-optimization-web-utilization ↔ android-ai/on-device-llm-quantization-patterns-android
+- frontend-ai/client-side-small-llm-optimization-web-utilization ↔ context-engineering/jit-embedding-retrieval-context-cost-scale-invariant
+- frontend-ai/client-side-small-llm-optimization-web-utilization ↔ data-engineering/rag-embedding-update-pipeline-realtime-strategies
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/nextjs-parallel-intercepting-routes-modal-pattern
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/nextjs-og-imagereponse-edge-dynamic-social-card
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization
@@ -4948,7 +4961,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/claude-code-harness-performance-optimization-info-seeking ↔ harness-engineering/llm-api-performance-optimization-patterns
 - harness-engineering/claude-code-harness-performance-optimization-info-seeking ↔ harness-engineering/claude-code-token-optimization-code-graph-integration
 - harness-engineering/claude-code-harness-performance-optimization-info-seeking ↔ harness-engineering/claude-code-harness-responsiveness-prompt-tool-optimization
-- harness-engineering/claude-code-harness-performance-optimization-info-seeking ↔ harness-engineering/on-device-llm-agent-harness-efficiency-maximization
+- harness-engineering/claude-code-harness-performance-optimization-info-seeking ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - harness-engineering/claude-code-harness-performance-optimization-info-seeking ↔ harness-engineering/claude-sonnet-5-5-performance-efficiency-transition
 - harness-engineering/claude-code-harness-question-first-planning-workflow ↔ agents/autonomous-agent-behavioral-planning-reasoning-system-design
 - harness-engineering/claude-code-harness-question-first-planning-workflow ↔ harness-engineering/claude-code-dynamic-workflows-harness-integration
@@ -5548,7 +5561,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/llm-function-calling-interface-design-strategy ↔ agents/ai-agent-external-tool-integration-patterns
 - harness-engineering/llm-function-calling-interface-design-strategy ↔ harness-engineering/llm-tooling-harness-complex-api-integration
 - harness-engineering/llm-function-calling-interface-design-strategy ↔ harness-engineering/multi-llm-external-tool-orchestration-patterns
-- harness-engineering/llm-gpu-inference-optimization-cost-management ↔ harness-engineering/on-device-llm-agent-harness-efficiency-maximization
+- harness-engineering/llm-gpu-inference-optimization-cost-management ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - harness-engineering/llm-gpu-inference-optimization-cost-management ↔ harness-engineering/llm-harness-token-cost-optimization
 - harness-engineering/llm-gpu-inference-optimization-cost-management ↔ harness-engineering/llm-inference-latency-optimization-realtime-strategies
 - harness-engineering/llm-gpu-inference-optimization-cost-management ↔ harness-engineering/realtime-llm-latency-optimization-patterns
@@ -5875,7 +5888,13 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/multimodal-prompt-orchestration-dynamic-routing-patterns ↔ prompt-engineering/multimodal-prompt-engineering-complex-problem-solving
 - harness-engineering/oh-my-portal-browser-ai-agent-remote-control ↔ context-engineering/ai-agent-remote-management-ux-persistent-web-terminals
 - harness-engineering/oh-my-portal-browser-ai-agent-remote-control ↔ frontend-ai/real-time-ai-interactive-frontend-components
+- harness-engineering/on-device-llm-agent-harness-efficiency-maximization ↔ android-ai/on-device-llm-quantization-android-benchmarking
+- harness-engineering/on-device-llm-agent-harness-efficiency-maximization ↔ android-ai/on-device-llm-memory-optimization-inference
+- harness-engineering/on-device-llm-agent-harness-efficiency-maximization ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
+- harness-engineering/on-device-llm-agent-harness-efficiency-maximization ↔ harness-engineering/claude-code-harness-performance-optimization-info-seeking
+- harness-engineering/on-device-llm-agent-harness-efficiency-maximization ↔ agents/ai-agent-harness-feature-extension-integration-strategy
 - harness-engineering/on-device-llm-agent-harness-efficiency-maximization ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
+- harness-engineering/on-device-llm-agent-harness-efficiency-maximization ↔ agents/lfm2-5-24b-a2b-local-ai-agent-inference-optimization
 - harness-engineering/opensandbox-ai-agent-runtime-security-isolation ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
 - harness-engineering/opensandbox-ai-agent-runtime-security-isolation ↔ infrastructure/ai-agent-tool-access-gateway-design
 - harness-engineering/opensandbox-ai-agent-runtime-security-isolation ↔ project-ops/ai-agent-secret-exposure-prevention-key-amnesia
@@ -6370,48 +6389,275 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - journal/playbook-journal-033-w21-head-to-head-noise-14-3-lineup-woba-cycle-333 ↔ journal/playbook-journal-036-extract-pattern-3-cjk-og-prediction-type-filter-pe
 - journal/playbook-journal-035-setstate-in-effect-lesson-pending-false-positive-1 ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
 - journal/playbook-journal-037-pnpm-lock-yaml-ci-frozen-lockfile ↔ project-ops/open-source-supply-chain-security-llm-tools-hardening
+- journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle- ↔ journal/playbook-journal-043-lesson-pending-bulk-close-vercel-deploy-cycle-513
+- journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle- ↔ journal/playbook-journal-055-incident-wave-2026-06-10-11-supabase-url-esbuild-c
+- journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle- ↔ journal/playbook-journal-062-ci-pnpm-audit-410-gone-npm-endpoint-incident-25-fi
+- journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle- ↔ journal/playbook-journal-080-lesson-pending-reminder-18-version-sync-guard-race
+- journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle- ↔ journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig
+- journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle- ↔ journal/playbook-journal-081-20-2-version-sync-guard-race-lesson-pending-6-clos
+- journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle- ↔ journal/playbook-journal-093-ci-main-3-incident-combo-check-data-5s-timeout-fla
+- journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle- ↔ journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958
+- journal/playbook-journal-043-lesson-pending-bulk-close-vercel-deploy-cycle-513 ↔ journal/playbook-journal-035-setstate-in-effect-lesson-pending-false-positive-1
+- journal/playbook-journal-043-lesson-pending-bulk-close-vercel-deploy-cycle-513 ↔ journal/playbook-journal-055-incident-wave-2026-06-10-11-supabase-url-esbuild-c
+- journal/playbook-journal-043-lesson-pending-bulk-close-vercel-deploy-cycle-513 ↔ journal/playbook-journal-040-2026-05-08-type-lint-incidents-15-batch-resolved-c
+- journal/playbook-journal-043-lesson-pending-bulk-close-vercel-deploy-cycle-513 ↔ journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error-
+- journal/playbook-journal-043-lesson-pending-bulk-close-vercel-deploy-cycle-513 ↔ journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami
+- journal/playbook-journal-043-lesson-pending-bulk-close-vercel-deploy-cycle-513 ↔ journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig
+- journal/playbook-journal-043-lesson-pending-bulk-close-vercel-deploy-cycle-513 ↔ journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea
+- journal/playbook-journal-046-cycle-607-h5-rate-limit-falsification-validator-ha ↔ journal/playbook-journal-045-v1-8-pre-post-llm-fail-anthropic-daily-quota-falsi
+- journal/playbook-journal-047-cycle-623-explore-idea-spec-saturation-5-821 ↔ context-engineering/agentic-post-saturation-ux-chip-pivot
+- journal/playbook-journal-047-cycle-623-explore-idea-spec-saturation-5-821 ↔ journal/playbook-journal-056-cycle-1311-explore-idea-lite-post-wave-99-saturati
+- journal/playbook-journal-047-cycle-623-explore-idea-spec-saturation-5-821 ↔ journal/playbook-journal-061-cycle-1561-explore-idea-lite-post-axis-a-c-forward
+- journal/playbook-journal-047-cycle-623-explore-idea-spec-saturation-5-821 ↔ journal/playbook-journal-041-silent-drift-family-prevention-spec-cycle-471
+- journal/playbook-journal-047-cycle-623-explore-idea-spec-saturation-5-821 ↔ infrastructure/post-ship-meta-documentation-drift
+- journal/playbook-journal-047-cycle-623-explore-idea-spec-saturation-5-821 ↔ harness-engineering/agentic-chain-saturation-detection
+- journal/playbook-journal-047-cycle-623-explore-idea-spec-saturation-5-821 ↔ infrastructure/agentic-feature-saturation-sequential-batch-delivery
+- journal/playbook-journal-047-cycle-623-explore-idea-spec-saturation-5-821 ↔ infrastructure/agentic-git-commit-body-dispatch-transport
+- journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958 ↔ journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig
+- journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958 ↔ journal/playbook-journal-055-incident-wave-2026-06-10-11-supabase-url-esbuild-c
+- journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958 ↔ context-engineering/closed-loop-automation-design-philosophy-feedback-dimension
+- journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958 ↔ journal/playbook-journal-035-setstate-in-effect-lesson-pending-false-positive-1
+- journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958 ↔ journal/playbook-journal-043-lesson-pending-bulk-close-vercel-deploy-cycle-513
+- journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958 ↔ journal/playbook-journal-081-20-2-version-sync-guard-race-lesson-pending-6-clos
+- journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958 ↔ journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea
+- journal/playbook-journal-049-cycle-835-operational-analysis-lite-todos-md-cycle ↔ journal/playbook-journal-050-cycle-861-op-analysis-lite-v1-8-cohort-velocity-ag
+- journal/playbook-journal-049-cycle-835-operational-analysis-lite-todos-md-cycle ↔ journal/playbook-journal-039-cycle-383-v1-8-era-anthropic-credit-silent-fallbac
+- journal/playbook-journal-049-cycle-835-operational-analysis-lite-todos-md-cycle ↔ infrastructure/post-ship-meta-documentation-drift
+- journal/playbook-journal-049-cycle-835-operational-analysis-lite-todos-md-cycle ↔ journal/playbook-journal-056-cycle-1311-explore-idea-lite-post-wave-99-saturati
+- journal/playbook-journal-049-cycle-835-operational-analysis-lite-todos-md-cycle ↔ journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver
+- journal/playbook-journal-049-cycle-835-operational-analysis-lite-todos-md-cycle ↔ journal/playbook-journal-020-develop-cycle-6-chain-pool-fire-4-prefix-dispatch-
+- journal/playbook-journal-049-cycle-835-operational-analysis-lite-todos-md-cycle ↔ journal/playbook-journal-083-cycle-retro-15-family-cycle-2647
+- journal/playbook-journal-050-cycle-861-op-analysis-lite-v1-8-cohort-velocity-ag ↔ journal/playbook-journal-061-cycle-1561-explore-idea-lite-post-axis-a-c-forward
+- journal/playbook-journal-050-cycle-861-op-analysis-lite-v1-8-cohort-velocity-ag ↔ journal/playbook-journal-060-extract-pattern-1-ce-hybrid-cycle-1550
+- journal/playbook-journal-050-cycle-861-op-analysis-lite-v1-8-cohort-velocity-ag ↔ journal/playbook-journal-047-cycle-623-explore-idea-spec-saturation-5-821
+- journal/playbook-journal-050-cycle-861-op-analysis-lite-v1-8-cohort-velocity-ag ↔ journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver
+- journal/playbook-journal-050-cycle-861-op-analysis-lite-v1-8-cohort-velocity-ag ↔ journal/playbook-journal-065-ce-fallback-post-break-confidence-floor-compound-e
+- journal/playbook-journal-050-cycle-861-op-analysis-lite-v1-8-cohort-velocity-ag ↔ journal/playbook-journal-066-ce-fallback-post-break-confidence-floor-compound-e
+- journal/playbook-journal-050-cycle-861-op-analysis-lite-v1-8-cohort-velocity-ag ↔ journal/playbook-journal-045-v1-8-pre-post-llm-fail-anthropic-daily-quota-falsi
 - journal/playbook-journal-051-issue-agent-401-rc-claude-code-oauth-token ↔ journal/playbook-journal-052-5-21-ci-silent-drift-feat-test-push-7
+- journal/playbook-journal-053-silent-drift-family-15-cycle-1076-1077-retro-local ↔ journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver
+- journal/playbook-journal-053-silent-drift-family-15-cycle-1076-1077-retro-local ↔ journal/playbook-journal-050-cycle-861-op-analysis-lite-v1-8-cohort-velocity-ag
+- journal/playbook-journal-053-silent-drift-family-15-cycle-1076-1077-retro-local ↔ journal/playbook-journal-083-cycle-retro-15-family-cycle-2647
+- journal/playbook-journal-053-silent-drift-family-15-cycle-1076-1077-retro-local ↔ journal/playbook-journal-041-silent-drift-family-prevention-spec-cycle-471
+- journal/playbook-journal-053-silent-drift-family-15-cycle-1076-1077-retro-local ↔ context-engineering/silent-drift-family-pattern
+- journal/playbook-journal-053-silent-drift-family-15-cycle-1076-1077-retro-local ↔ journal/playbook-journal-028-cycle-60-fancy-stats-ts-silent-fallback-risk-sfr-0
+- journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig ↔ journal/playbook-journal-055-incident-wave-2026-06-10-11-supabase-url-esbuild-c
+- journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig ↔ journal/playbook-journal-056-cycle-1311-explore-idea-lite-post-wave-99-saturati
+- journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig ↔ context-engineering/closed-loop-automation-design-philosophy-feedback-dimension
+- journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig ↔ journal/playbook-journal-035-setstate-in-effect-lesson-pending-false-positive-1
+- journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig ↔ journal/playbook-journal-029-lesson-pending-false-positive-batch-close
+- journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig ↔ journal/playbook-journal-081-20-2-version-sync-guard-race-lesson-pending-6-clos
+- journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig ↔ journal/playbook-journal-040-2026-05-08-type-lint-incidents-15-batch-resolved-c
 - journal/playbook-journal-056-cycle-1311-explore-idea-lite-post-wave-99-saturati ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-056-cycle-1311-explore-idea-lite-post-wave-99-saturati ↔ journal/playbook-journal-061-cycle-1561-explore-idea-lite-post-axis-a-c-forward
+- journal/playbook-journal-056-cycle-1311-explore-idea-lite-post-wave-99-saturati ↔ context-engineering/agentic-post-saturation-ux-chip-pivot
+- journal/playbook-journal-056-cycle-1311-explore-idea-lite-post-wave-99-saturati ↔ journal/playbook-journal-038-cycle-378-weekly-review-n-99-v1-8-60-sun-14-3
+- journal/playbook-journal-056-cycle-1311-explore-idea-lite-post-wave-99-saturati ↔ journal/playbook-journal-041-silent-drift-family-prevention-spec-cycle-471
+- journal/playbook-journal-056-cycle-1311-explore-idea-lite-post-wave-99-saturati ↔ infrastructure/post-ship-meta-documentation-drift
+- journal/playbook-journal-056-cycle-1311-explore-idea-lite-post-wave-99-saturati ↔ harness-engineering/agentic-gap-trigger-chain-health-check
+- journal/playbook-journal-056-cycle-1311-explore-idea-lite-post-wave-99-saturati ↔ journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver
 - journal/playbook-journal-057-p1-p4-sparse-detection-silent-llm-fallback-registr ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-057-p1-p4-sparse-detection-silent-llm-fallback-registr ↔ journal/playbook-journal-060-extract-pattern-1-ce-hybrid-cycle-1550
 - journal/playbook-journal-058-extract-pattern-p5-p6-anti-p2-onconflict-cycle-151 ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-058-extract-pattern-p5-p6-anti-p2-onconflict-cycle-151 ↔ journal/playbook-journal-059-extract-pattern-p5-p6-anti-p2-onconflict-cycle-151
 - journal/playbook-journal-059-extract-pattern-p5-p6-anti-p2-onconflict-cycle-151 ↔ journal/playbook-journal-000-bootstrap
 - journal/playbook-journal-060-extract-pattern-1-ce-hybrid-cycle-1550 ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-060-extract-pattern-1-ce-hybrid-cycle-1550 ↔ journal/playbook-journal-061-cycle-1561-explore-idea-lite-post-axis-a-c-forward
+- journal/playbook-journal-060-extract-pattern-1-ce-hybrid-cycle-1550 ↔ journal/playbook-journal-036-extract-pattern-3-cjk-og-prediction-type-filter-pe
+- journal/playbook-journal-060-extract-pattern-1-ce-hybrid-cycle-1550 ↔ journal/playbook-journal-058-extract-pattern-p5-p6-anti-p2-onconflict-cycle-151
+- journal/playbook-journal-060-extract-pattern-1-ce-hybrid-cycle-1550 ↔ journal/playbook-journal-059-extract-pattern-p5-p6-anti-p2-onconflict-cycle-151
 - journal/playbook-journal-061-cycle-1561-explore-idea-lite-post-axis-a-c-forward ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-061-cycle-1561-explore-idea-lite-post-axis-a-c-forward ↔ infrastructure/post-ship-meta-documentation-drift
+- journal/playbook-journal-061-cycle-1561-explore-idea-lite-post-axis-a-c-forward ↔ context-engineering/agentic-post-saturation-ux-chip-pivot
+- journal/playbook-journal-061-cycle-1561-explore-idea-lite-post-axis-a-c-forward ↔ journal/playbook-journal-041-silent-drift-family-prevention-spec-cycle-471
 - journal/playbook-journal-062-ci-pnpm-audit-410-gone-npm-endpoint-incident-25-fi ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-062-ci-pnpm-audit-410-gone-npm-endpoint-incident-25-fi ↔ harness-engineering/inbound-incident-accumulation-r6-root-cause-persistence-signal
 - journal/playbook-journal-063-post-break-regression-pattern-away-team-systematic ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-063-post-break-regression-pattern-away-team-systematic ↔ journal/playbook-journal-064-war-data-gap-post-break-compound-effect-fancy-stat
+- journal/playbook-journal-063-post-break-regression-pattern-away-team-systematic ↔ journal/playbook-journal-065-ce-fallback-post-break-confidence-floor-compound-e
+- journal/playbook-journal-063-post-break-regression-pattern-away-team-systematic ↔ journal/playbook-journal-066-ce-fallback-post-break-confidence-floor-compound-e
+- journal/playbook-journal-063-post-break-regression-pattern-away-team-systematic ↔ journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver
 - journal/playbook-journal-064-war-data-gap-post-break-compound-effect-fancy-stat ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-064-war-data-gap-post-break-compound-effect-fancy-stat ↔ journal/playbook-journal-065-ce-fallback-post-break-confidence-floor-compound-e
+- journal/playbook-journal-064-war-data-gap-post-break-compound-effect-fancy-stat ↔ journal/playbook-journal-066-ce-fallback-post-break-confidence-floor-compound-e
 - journal/playbook-journal-065-ce-fallback-post-break-confidence-floor-compound-e ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-065-ce-fallback-post-break-confidence-floor-compound-e ↔ journal/playbook-journal-066-ce-fallback-post-break-confidence-floor-compound-e
 - journal/playbook-journal-066-ce-fallback-post-break-confidence-floor-compound-e ↔ journal/playbook-journal-000-bootstrap
 - journal/playbook-journal-067-r7-auto-merge-auto-flag-repo-graphql-enablepullreq ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-067-r7-auto-merge-auto-flag-repo-graphql-enablepullreq ↔ journal/playbook-journal-020-develop-cycle-6-chain-pool-fire-4-prefix-dispatch-
 - journal/playbook-journal-068-18-retro-vs-pr-5-open ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-068-18-retro-vs-pr-5-open ↔ journal/playbook-journal-089-r7-silent-skip-ci-green-pr-7-cycle-merge
+- journal/playbook-journal-068-18-retro-vs-pr-5-open ↔ journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958
+- journal/playbook-journal-068-18-retro-vs-pr-5-open ↔ harness-engineering/agentic-forced-vs-voluntary-chain-injection
+- journal/playbook-journal-068-18-retro-vs-pr-5-open ↔ journal/playbook-journal-070-22-mlb-matchup-team-fk-gap
+- journal/playbook-journal-068-18-retro-vs-pr-5-open ↔ context-engineering/agentic-multi-layer-state-persistence-decision-framework
+- journal/playbook-journal-068-18-retro-vs-pr-5-open ↔ journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver
+- journal/playbook-journal-068-18-retro-vs-pr-5-open ↔ journal/playbook-journal-079-single-shared-filter-constant-silently-drifted-fro
+- journal/playbook-journal-068-18-retro-vs-pr-5-open ↔ journal/playbook-journal-083-cycle-retro-15-family-cycle-2647
 - journal/playbook-journal-069-20-op-analysis-weekly-cron-silent-swallow-9 ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-069-20-op-analysis-weekly-cron-silent-swallow-9 ↔ journal/playbook-journal-050-cycle-861-op-analysis-lite-v1-8-cohort-velocity-ag
+- journal/playbook-journal-069-20-op-analysis-weekly-cron-silent-swallow-9 ↔ infrastructure/agentic-cron-zero-output-silent-success-detection
+- journal/playbook-journal-069-20-op-analysis-weekly-cron-silent-swallow-9 ↔ journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final
+- journal/playbook-journal-069-20-op-analysis-weekly-cron-silent-swallow-9 ↔ journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver
+- journal/playbook-journal-069-20-op-analysis-weekly-cron-silent-swallow-9 ↔ journal/playbook-journal-046-cycle-607-h5-rate-limit-falsification-validator-ha
+- journal/playbook-journal-069-20-op-analysis-weekly-cron-silent-swallow-9 ↔ journal/playbook-journal-045-v1-8-pre-post-llm-fail-anthropic-daily-quota-falsi
 - journal/playbook-journal-070-22-mlb-matchup-team-fk-gap ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-070-22-mlb-matchup-team-fk-gap ↔ journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final
+- journal/playbook-journal-070-22-mlb-matchup-team-fk-gap ↔ journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy
+- journal/playbook-journal-070-22-mlb-matchup-team-fk-gap ↔ journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver
+- journal/playbook-journal-070-22-mlb-matchup-team-fk-gap ↔ journal/playbook-journal-050-cycle-861-op-analysis-lite-v1-8-cohort-velocity-ag
+- journal/playbook-journal-070-22-mlb-matchup-team-fk-gap ↔ journal/playbook-journal-075-28-cloudflare-worker-cron
 - journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final ↔ journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy
+- journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final ↔ journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver
+- journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final ↔ journal/playbook-journal-081-20-2-version-sync-guard-race-lesson-pending-6-clos
+- journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final ↔ journal/playbook-journal-073-25-cloudflare-worker-wrangler-2-silent
 - journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy ↔ journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver
 - journal/playbook-journal-073-25-cloudflare-worker-wrangler-2-silent ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-073-25-cloudflare-worker-wrangler-2-silent ↔ journal/playbook-journal-075-28-cloudflare-worker-cron
+- journal/playbook-journal-073-25-cloudflare-worker-wrangler-2-silent ↔ journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy
+- journal/playbook-journal-073-25-cloudflare-worker-wrangler-2-silent ↔ journal/playbook-journal-077-30-cloudflare-worker-ci-25-fix-node-secret-2-failu
+- journal/playbook-journal-073-25-cloudflare-worker-wrangler-2-silent ↔ journal/playbook-journal-074-26-gh-label-cron-pr-4-silent
 - journal/playbook-journal-074-26-gh-label-cron-pr-4-silent ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-074-26-gh-label-cron-pr-4-silent ↔ journal/playbook-journal-069-20-op-analysis-weekly-cron-silent-swallow-9
+- journal/playbook-journal-074-26-gh-label-cron-pr-4-silent ↔ journal/playbook-journal-055-incident-wave-2026-06-10-11-supabase-url-esbuild-c
+- journal/playbook-journal-074-26-gh-label-cron-pr-4-silent ↔ context-engineering/agentic-diagnosis-source-diversity-chain-selection-balance
+- journal/playbook-journal-074-26-gh-label-cron-pr-4-silent ↔ journal/playbook-journal-053-silent-drift-family-15-cycle-1076-1077-retro-local
+- journal/playbook-journal-074-26-gh-label-cron-pr-4-silent ↔ infrastructure/agentic-cron-zero-output-silent-success-detection
+- journal/playbook-journal-074-26-gh-label-cron-pr-4-silent ↔ journal/playbook-journal-088-develop-cycle-multi-line-bash-silent-main
+- journal/playbook-journal-074-26-gh-label-cron-pr-4-silent ↔ infrastructure/agentic-worker-3layer-silent-drift-alert-coverage-architecture
+- journal/playbook-journal-074-26-gh-label-cron-pr-4-silent ↔ harness-engineering/github-actions-0s-failure-self-report-blind-spot
 - journal/playbook-journal-075-28-cloudflare-worker-cron ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-075-28-cloudflare-worker-cron ↔ journal/playbook-journal-074-26-gh-label-cron-pr-4-silent
+- journal/playbook-journal-075-28-cloudflare-worker-cron ↔ journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final
+- journal/playbook-journal-075-28-cloudflare-worker-cron ↔ journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver
+- journal/playbook-journal-075-28-cloudflare-worker-cron ↔ journal/playbook-journal-010-title-outdated-title-b
+- journal/playbook-journal-075-28-cloudflare-worker-cron ↔ journal/playbook-journal-017-agent-loop-cron-develop-cycle-skill-manual-trigger
+- journal/playbook-journal-075-28-cloudflare-worker-cron ↔ journal/playbook-journal-045-v1-8-pre-post-llm-fail-anthropic-daily-quota-falsi
+- journal/playbook-journal-075-28-cloudflare-worker-cron ↔ journal/playbook-journal-008-github-repo-rename-self-hosted-runner
 - journal/playbook-journal-076-29-vercel-100-quota-main-push-3 ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-076-29-vercel-100-quota-main-push-3 ↔ infrastructure/vercel-deploy-rate-limit-auto-merge-blocked
+- journal/playbook-journal-076-29-vercel-100-quota-main-push-3 ↔ infrastructure/agentic-ci-deploy-budget-batch-push-policy
+- journal/playbook-journal-076-29-vercel-100-quota-main-push-3 ↔ infrastructure/develop-cycle-feature-branch-vercel-dispatch-noise
+- journal/playbook-journal-076-29-vercel-100-quota-main-push-3 ↔ journal/playbook-journal-053-silent-drift-family-15-cycle-1076-1077-retro-local
+- journal/playbook-journal-076-29-vercel-100-quota-main-push-3 ↔ harness-engineering/branched-state-cherry-pick-orphan-connection-cascade
+- journal/playbook-journal-076-29-vercel-100-quota-main-push-3 ↔ context-engineering/agentic-hub-worker-diverged-commit-flow-design-signal-vs-debt
+- journal/playbook-journal-076-29-vercel-100-quota-main-push-3 ↔ infrastructure/gemini-api-http-status-key-health-classification
+- journal/playbook-journal-076-29-vercel-100-quota-main-push-3 ↔ journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve
 - journal/playbook-journal-077-30-cloudflare-worker-ci-25-fix-node-secret-2-failu ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-077-30-cloudflare-worker-ci-25-fix-node-secret-2-failu ↔ journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy
+- journal/playbook-journal-077-30-cloudflare-worker-ci-25-fix-node-secret-2-failu ↔ journal/playbook-journal-074-26-gh-label-cron-pr-4-silent
+- journal/playbook-journal-077-30-cloudflare-worker-ci-25-fix-node-secret-2-failu ↔ journal/playbook-journal-075-28-cloudflare-worker-cron
+- journal/playbook-journal-077-30-cloudflare-worker-ci-25-fix-node-secret-2-failu ↔ harness-engineering/branched-state-local-fix-quality-drift
+- journal/playbook-journal-077-30-cloudflare-worker-ci-25-fix-node-secret-2-failu ↔ journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final
+- journal/playbook-journal-077-30-cloudflare-worker-ci-25-fix-node-secret-2-failu ↔ harness-engineering/github-actions-workflow-zero-second-failure-diagnosis
+- journal/playbook-journal-077-30-cloudflare-worker-ci-25-fix-node-secret-2-failu ↔ infrastructure/guard-test-pattern
 - journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver ↔ context-engineering/agentic-push-defer-divergence-concurrent-writes
 - journal/playbook-journal-079-single-shared-filter-constant-silently-drifted-fro ↔ journal/playbook-journal-000-bootstrap
 - journal/playbook-journal-080-lesson-pending-reminder-18-version-sync-guard-race ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-080-lesson-pending-reminder-18-version-sync-guard-race ↔ journal/playbook-journal-081-20-2-version-sync-guard-race-lesson-pending-6-clos
+- journal/playbook-journal-080-lesson-pending-reminder-18-version-sync-guard-race ↔ journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve
+- journal/playbook-journal-080-lesson-pending-reminder-18-version-sync-guard-race ↔ journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958
+- journal/playbook-journal-080-lesson-pending-reminder-18-version-sync-guard-race ↔ journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig
+- journal/playbook-journal-080-lesson-pending-reminder-18-version-sync-guard-race ↔ journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error-
+- journal/playbook-journal-080-lesson-pending-reminder-18-version-sync-guard-race ↔ journal/playbook-journal-090-incident-followup-reminder-3-health-alert-heartbea
+- journal/playbook-journal-080-lesson-pending-reminder-18-version-sync-guard-race ↔ journal/playbook-journal-029-lesson-pending-false-positive-batch-close
 - journal/playbook-journal-081-20-2-version-sync-guard-race-lesson-pending-6-clos ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-081-20-2-version-sync-guard-race-lesson-pending-6-clos ↔ journal/playbook-journal-035-setstate-in-effect-lesson-pending-false-positive-1
+- journal/playbook-journal-081-20-2-version-sync-guard-race-lesson-pending-6-clos ↔ journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve
+- journal/playbook-journal-081-20-2-version-sync-guard-race-lesson-pending-6-clos ↔ journal/playbook-journal-029-lesson-pending-false-positive-batch-close
+- journal/playbook-journal-081-20-2-version-sync-guard-race-lesson-pending-6-clos ↔ journal/playbook-journal-040-2026-05-08-type-lint-incidents-15-batch-resolved-c
 - journal/playbook-journal-082-live-ts-updategamescore-winner-team-id-computewinn ↔ journal/playbook-journal-000-bootstrap
 - journal/playbook-journal-083-cycle-retro-15-family-cycle-2647 ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-083-cycle-retro-15-family-cycle-2647 ↔ journal/playbook-journal-089-r7-silent-skip-ci-green-pr-7-cycle-merge
+- journal/playbook-journal-083-cycle-retro-15-family-cycle-2647 ↔ journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver
+- journal/playbook-journal-083-cycle-retro-15-family-cycle-2647 ↔ journal/playbook-journal-050-cycle-861-op-analysis-lite-v1-8-cohort-velocity-ag
 - journal/playbook-journal-084-degrade-silent-drift-subtype ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-084-degrade-silent-drift-subtype ↔ infrastructure/agentic-worker-dispatch-filter-registration-gap
+- journal/playbook-journal-084-degrade-silent-drift-subtype ↔ infrastructure/fail-loud-partial-adoption-escape-hatch-trap
+- journal/playbook-journal-084-degrade-silent-drift-subtype ↔ journal/playbook-journal-049-cycle-835-operational-analysis-lite-todos-md-cycle
+- journal/playbook-journal-084-degrade-silent-drift-subtype ↔ journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver
+- journal/playbook-journal-084-degrade-silent-drift-subtype ↔ journal/playbook-journal-050-cycle-861-op-analysis-lite-v1-8-cohort-velocity-ag
+- journal/playbook-journal-084-degrade-silent-drift-subtype ↔ journal/playbook-journal-039-cycle-383-v1-8-era-anthropic-credit-silent-fallbac
+- journal/playbook-journal-084-degrade-silent-drift-subtype ↔ journal/playbook-journal-052-5-21-ci-silent-drift-feat-test-push-7
+- journal/playbook-journal-084-degrade-silent-drift-subtype ↔ context-engineering/silent-drift-family-pattern
 - journal/playbook-journal-085-llm-wrapper-id-review-code-heavy ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-085-llm-wrapper-id-review-code-heavy ↔ android-ai/firebase-ai-logic-android-client-sdk
+- journal/playbook-journal-085-llm-wrapper-id-review-code-heavy ↔ context-engineering/agentic-review-code-baseline-null-hypothesis-verification
+- journal/playbook-journal-085-llm-wrapper-id-review-code-heavy ↔ journal/playbook-journal-041-silent-drift-family-prevention-spec-cycle-471
+- journal/playbook-journal-085-llm-wrapper-id-review-code-heavy ↔ journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver
+- journal/playbook-journal-085-llm-wrapper-id-review-code-heavy ↔ infrastructure/agentic-lite-first-scan-gate-execution-pattern
+- journal/playbook-journal-085-llm-wrapper-id-review-code-heavy ↔ harness-engineering/agentic-gap-trigger-chain-health-check
+- journal/playbook-journal-085-llm-wrapper-id-review-code-heavy ↔ infrastructure/recurring-file-bug-accumulator-pattern
+- journal/playbook-journal-085-llm-wrapper-id-review-code-heavy ↔ journal/playbook-journal-038-cycle-378-weekly-review-n-99-v1-8-60-sun-14-3
 - journal/playbook-journal-086-fix-incident-gh-run-list-vercel-ls ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-086-fix-incident-gh-run-list-vercel-ls ↔ harness-engineering/agentic-diagnosis-source-priority-open-issue-first
+- journal/playbook-journal-086-fix-incident-gh-run-list-vercel-ls ↔ context-engineering/agentic-diagnosis-source-diversity-chain-selection-balance
+- journal/playbook-journal-086-fix-incident-gh-run-list-vercel-ls ↔ journal/playbook-journal-093-ci-main-3-incident-combo-check-data-5s-timeout-fla
+- journal/playbook-journal-086-fix-incident-gh-run-list-vercel-ls ↔ journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami
+- journal/playbook-journal-086-fix-incident-gh-run-list-vercel-ls ↔ harness-engineering/github-actions-workflow-fix-end-to-end-checklist
+- journal/playbook-journal-086-fix-incident-gh-run-list-vercel-ls ↔ infrastructure/develop-cycle-feature-branch-vercel-dispatch-noise
+- journal/playbook-journal-086-fix-incident-gh-run-list-vercel-ls ↔ harness-engineering/github-actions-0s-failure-self-report-blind-spot
+- journal/playbook-journal-086-fix-incident-gh-run-list-vercel-ls ↔ infrastructure/github-actions-billing-block-diagnosis-recovery
 - journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve ↔ journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error-
+- journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve ↔ journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea
+- journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve ↔ journal/playbook-journal-090-incident-followup-reminder-3-health-alert-heartbea
+- journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve ↔ journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami
+- journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve ↔ journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle-
+- journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve ↔ journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig
 - journal/playbook-journal-088-develop-cycle-multi-line-bash-silent-main ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-088-develop-cycle-multi-line-bash-silent-main ↔ infrastructure/develop-cycle-feature-branch-vercel-dispatch-noise
+- journal/playbook-journal-088-develop-cycle-multi-line-bash-silent-main ↔ harness-engineering/branched-state-origin-main-targeted-fix-bypass
+- journal/playbook-journal-088-develop-cycle-multi-line-bash-silent-main ↔ harness-engineering/branched-state-branch-creation-origin-main-pattern
+- journal/playbook-journal-088-develop-cycle-multi-line-bash-silent-main ↔ context-engineering/rag-agent-memory-version-control-lambdadb
+- journal/playbook-journal-088-develop-cycle-multi-line-bash-silent-main ↔ journal/playbook-journal-003-drift-silent-bugs
+- journal/playbook-journal-088-develop-cycle-multi-line-bash-silent-main ↔ infrastructure/pnpm-devdep-override-dual-source-lockfile-mismatch
+- journal/playbook-journal-088-develop-cycle-multi-line-bash-silent-main ↔ journal/playbook-journal-073-25-cloudflare-worker-wrangler-2-silent
+- journal/playbook-journal-088-develop-cycle-multi-line-bash-silent-main ↔ harness-engineering/auto-ingest-parallel-squash-merge-race-condition-recovery
 - journal/playbook-journal-089-r7-silent-skip-ci-green-pr-7-cycle-merge ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-089-r7-silent-skip-ci-green-pr-7-cycle-merge ↔ journal/playbook-journal-067-r7-auto-merge-auto-flag-repo-graphql-enablepullreq
+- journal/playbook-journal-089-r7-silent-skip-ci-green-pr-7-cycle-merge ↔ journal/playbook-journal-016-submit-lesson-workflow-pr-commit-fix-100-27
+- journal/playbook-journal-089-r7-silent-skip-ci-green-pr-7-cycle-merge ↔ journal/playbook-journal-069-20-op-analysis-weekly-cron-silent-swallow-9
+- journal/playbook-journal-089-r7-silent-skip-ci-green-pr-7-cycle-merge ↔ journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver
+- journal/playbook-journal-089-r7-silent-skip-ci-green-pr-7-cycle-merge ↔ journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958
+- journal/playbook-journal-089-r7-silent-skip-ci-green-pr-7-cycle-merge ↔ infrastructure/vercel-deploy-rate-limit-auto-merge-blocked
+- journal/playbook-journal-089-r7-silent-skip-ci-green-pr-7-cycle-merge ↔ journal/playbook-journal-020-develop-cycle-6-chain-pool-fire-4-prefix-dispatch-
 - journal/playbook-journal-090-incident-followup-reminder-3-health-alert-heartbea ↔ journal/playbook-journal-000-bootstrap
 - journal/playbook-journal-090-incident-followup-reminder-3-health-alert-heartbea ↔ project-ops/ai-worker-silent-failure-detection-alerting-system
 - journal/playbook-journal-091-2-chain-lock-step3-fallback-polish-ui-chain-polish ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-091-2-chain-lock-step3-fallback-polish-ui-chain-polish ↔ harness-engineering/agentic-hub-phase-lock-steady-state
+- journal/playbook-journal-091-2-chain-lock-step3-fallback-polish-ui-chain-polish ↔ harness-engineering/agentic-alternation-lock-architectural-audit-mechanism
+- journal/playbook-journal-091-2-chain-lock-step3-fallback-polish-ui-chain-polish ↔ harness-engineering/agentic-gap-trigger-chain-health-check
+- journal/playbook-journal-091-2-chain-lock-step3-fallback-polish-ui-chain-polish ↔ journal/playbook-journal-025-cycle-52-30-47-sfr-h2h-systematic-bias-91
+- journal/playbook-journal-091-2-chain-lock-step3-fallback-polish-ui-chain-polish ↔ context-engineering/agentic-meta-chain-fast-path-streak-guard
+- journal/playbook-journal-091-2-chain-lock-step3-fallback-polish-ui-chain-polish ↔ infrastructure/agentic-lite-first-scan-gate-execution-pattern
+- journal/playbook-journal-091-2-chain-lock-step3-fallback-polish-ui-chain-polish ↔ harness-engineering/agentic-chain-dormancy-as-health-signal
+- journal/playbook-journal-091-2-chain-lock-step3-fallback-polish-ui-chain-polish ↔ context-engineering/agentic-develop-cycle-1000-cycle-milestone-learnings
 - journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error- ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error- ↔ journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea
+- journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error- ↔ journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami
+- journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error- ↔ journal/playbook-journal-090-incident-followup-reminder-3-health-alert-heartbea
+- journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error- ↔ journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle-
+- journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error- ↔ journal/playbook-journal-040-2026-05-08-type-lint-incidents-15-batch-resolved-c
 - journal/playbook-journal-093-ci-main-3-incident-combo-check-data-5s-timeout-fla ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-093-ci-main-3-incident-combo-check-data-5s-timeout-fla ↔ journal/playbook-journal-055-incident-wave-2026-06-10-11-supabase-url-esbuild-c
+- journal/playbook-journal-093-ci-main-3-incident-combo-check-data-5s-timeout-fla ↔ infrastructure/agentic-worker-3layer-silent-drift-alert-coverage-architecture
 - journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami ↔ journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea
+- journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami ↔ journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final
+- journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami ↔ journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver
+- journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami ↔ journal/playbook-journal-076-29-vercel-100-quota-main-push-3
+- journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami ↔ journal/playbook-journal-090-incident-followup-reminder-3-health-alert-heartbea
+- journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami ↔ journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy
+- journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami ↔ journal/playbook-journal-060-extract-pattern-1-ce-hybrid-cycle-1550
 - journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea ↔ journal/playbook-journal-000-bootstrap
+- journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea ↔ journal/playbook-journal-090-incident-followup-reminder-3-health-alert-heartbea
+- journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea ↔ journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle-
+- journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea ↔ infrastructure/agentic-worker-3layer-silent-drift-alert-coverage-architecture
+- journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea ↔ journal/playbook-journal-040-2026-05-08-type-lint-incidents-15-batch-resolved-c
 - project-ops/ai-agent-secret-exposure-prevention-key-amnesia ↔ project-ops/claude-api-key-security-audit-usage-pattern-validation
 - project-ops/ai-agent-secret-exposure-prevention-key-amnesia ↔ prompt-engineering/llm-prompt-injection-defense-rules-implementation
 - project-ops/ai-agent-secret-exposure-prevention-key-amnesia ↔ project-ops/llm-privacy-setting-drift-detection-monitoring
@@ -6823,8 +7069,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - prompt-engineering/multimodal-prompt-engineering-complex-problem-solving ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
 - prompt-engineering/multimodal-prompt-engineering-complex-problem-solving ↔ agents/multimodal-ai-agent-tool-usage-design
 - prompt-engineering/on-device-llm-inference-efficiency-patterns ↔ data-engineering/llm-data-acquisition-high-quality-datasets
-- prompt-engineering/on-device-llm-inference-efficiency-patterns ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
-- prompt-engineering/on-device-llm-inference-efficiency-patterns ↔ android-ai/needle-2-on-device-agentic-llm-android-application
+- prompt-engineering/on-device-llm-inference-efficiency-patterns ↔ android-ai/android-ai-edge-vs-cloud-decision-framework
 - prompt-engineering/prompt-injection-defense-hidden-command-hardening ↔ evaluation/ai-agent-prompt-injection-gitlost-defense-strategy
 - prompt-engineering/prompt-injection-defense-hidden-command-hardening ↔ prompt-engineering/llm-prompt-injection-defense-enhancement
 - prompt-engineering/prompt-injection-defense-hidden-command-hardening ↔ prompt-engineering/llm-prompt-injection-defense-rules-implementation

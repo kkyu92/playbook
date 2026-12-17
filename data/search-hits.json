@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1345,
+  "totalInvocations": 1346,
   "skipped": 33,
-  "searched": 1312,
-  "hit": 700,
+  "searched": 1313,
+  "hit": 701,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T01:15:38.496Z",
+  "lastUpdated": "2026-12-17T01:20:12.140Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -47,7 +47,7 @@
     "journal/playbook-journal-027-cycle-59-sfr-h2h-prod-30-bias-bootstrap-ci-systema": 1,
     "retros/2026-05-08-cycles-291-292": 4,
     "retros/2026-05-08-cycles-286-290": 9,
-    "solutions/ci-github-actions/_compiled-truth": 5,
+    "solutions/ci-github-actions/_compiled-truth": 6,
     "retros/2026-05-12-cycles-305-307": 8,
     "solutions/ci-github-actions/2026-05-07-billing-block-all-workflows-blocked": 10,
     "journal/playbook-journal-009-claude-cli-hang-paperclip-4-step": 8,
@@ -228,7 +228,7 @@
     "reports/week-2026-26": 1,
     "retros/2026-05-20-cycles-930-932": 9,
     "evaluation/llm-judgment-code-verification-separation-architecture": 1,
-    "context-engineering/wiki-category-migration-execution-runbook": 3,
+    "context-engineering/wiki-category-migration-execution-runbook": 4,
     "agents/ai-agent-context-window-optimization-session-longevity": 1,
     "context-engineering/agentic-context-compaction-commit-density-survival": 4,
     "agents/ai-agent-self-correction-design-principles": 1,
@@ -304,7 +304,7 @@
     "infrastructure/claude-code-harness-cost-optimization-reassessment": 1,
     "infrastructure/guard-test-pattern": 2,
     "prompt-engineering/llm-output-xpia-defense-pipeline-strengthening": 1,
-    "evaluation/llm-output-validation-automation-failure-prevention": 3,
+    "evaluation/llm-output-validation-automation-failure-prevention": 4,
     "evaluation/llm-output-validation-operational-discipline-enhancement": 1,
     "reports/ai-project-value-measurement-performance-reporting": 1,
     "agents/long-term-memory-management-systems-ai-agents": 1,
@@ -587,6 +587,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 124,
-  "totalQueries": 1389
+  "keywordSearched": 125,
+  "totalQueries": 1390
 }
