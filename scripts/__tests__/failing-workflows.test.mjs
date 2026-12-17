@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { failureStreak, findUnrecovered, isReported, issueTitle } from "../lib/failing-workflows.mjs";
+import { failureStreak, findStalled, findUnrecovered, isReported, issueTitle, stalledReport } from "../lib/failing-workflows.mjs";
 
 const run = (conclusion, createdAt, databaseId = 1) => ({ conclusion, createdAt, databaseId });
 const wf = (runs) => [{ file: "category-rebalance.yml", name: "Rebalance", runs }];
@@ -45,5 +45,62 @@ describe("isReported", () => {
     const title = issueTitle({ ...f, latest: { databaseId: 6 } });
     expect(isReported(f, [{ title, state: "CLOSED" }])).toBe(false);
     expect(isReported(f, [{ title, state: "OPEN" }])).toBe(true);
+  });
+});
+
+describe("findStalled", () => {
+  const H = 3_600_000;
+  const START = Date.parse("2026-11-01T00:00:00Z");
+  /** offsets(시간) 순서대로 실행된 기록을 gh 처럼 최신순으로 */
+  const history = (offsets, event = "workflow_dispatch") =>
+    offsets.map((h, i) => ({ event, conclusion: "success", createdAt: new Date(START + h * H).toISOString(), databaseId: i + 1 })).reverse();
+  const daily = [0, 24, 48, 72, 96];
+  const at = (h) => START + h * H;
+  const stalled = (runs, hour) => findStalled([{ file: "a.yml", name: "A", runs }], at(hour), 24);
+
+  it("성공만 하던 예약 작업이 멈추면 주기 + 유예 뒤에 잡는다", () => {
+    expect(stalled(history(daily), 96 + 47)).toEqual([]);
+    expect(stalled(history(daily), 96 + 49)).toMatchObject([{ file: "a.yml", everyHours: 24, latest: { databaseId: 5 } }]);
+  });
+
+  it("주간·월간 작업도 같은 규칙으로 본다", () => {
+    const weekly = [0, 168, 336, 504];
+    expect(stalled(history(weekly), 504 + 168 + 23)).toEqual([]);
+    expect(stalled(history(weekly), 504 + 168 + 25)).toHaveLength(1);
+    const monthly = [0, 744, 1464, 2208]; // 31일, 30일, 31일
+    expect(stalled(history(monthly), 2208 + 744)).toEqual([]);
+  });
+
+  it("GitHub schedule 처럼 몇 시간씩 밀려도 주기로 인정한다", () => {
+    const drift = history([0, 29, 48, 70, 101], "schedule");
+    expect(stalled(drift, 101 + 31)).toEqual([]);
+    expect(stalled(drift, 101 + 60)).toHaveLength(1);
+  });
+
+  it("사이에 수동 실행이 섞여도 주기를 찾는다", () => {
+    expect(stalled(history([0, 24, 48, 50, 72, 96, 120]), 120 + 49)).toMatchObject([{ everyHours: 24 }]);
+  });
+
+  it("주기가 없는 작업은 오래 안 돌아도 뺀다", () => {
+    expect(stalled(history([0, 1, 5, 90, 91, 400]), 5000)).toEqual([]); // 필요할 때만 손으로 실행
+    expect(stalled(history(daily, "push"), 5000)).toEqual([]);
+    expect(stalled(history(daily, "repository_dispatch"), 5000)).toEqual([]);
+    expect(stalled(history([0, 24, 48]), 5000)).toEqual([]); // 이력이 짧아 판단 불가
+    expect(stalled([], 5000)).toEqual([]);
+  });
+});
+
+describe("stalledReport", () => {
+  const item = (file, id) => ({ file, everyHours: 24, latest: { databaseId: id, createdAt: "2026-11-05T00:00:00Z" } });
+  it("여러 개가 같이 멈춰도 이슈는 하나다", () => {
+    const { title, body, key } = stalledReport([item("a.yml", 5), item("b.yml", 9)]);
+    expect(title).toContain("2개");
+    expect(body).toContain("a.yml");
+    expect(body).toContain("b.yml");
+    // 열려 있으면 내용이 달라져도, 닫혔으면 같은 중단인 동안 다시 만들지 않는다
+    expect(isReported(key, [{ title, state: "CLOSED" }])).toBe(true);
+    const later = stalledReport([item("a.yml", 50)]);
+    expect(isReported(later.key, [{ title, state: "OPEN" }])).toBe(true);
+    expect(isReported(later.key, [{ title, state: "CLOSED" }])).toBe(false);
   });
 });

@@ -200,8 +200,9 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      # 위 두 검사가 못 보는 것: 감시 목록에 없는 워크플로의 일반 실패 (월 1회 작업 포함)
-      - name: Report workflows left failing
+      # 위 두 검사가 못 보는 것: 감시 목록에 없는 워크플로의 일반 실패 (월 1회 작업 포함),
+      # 그리고 실패 없이 실행 자체가 멈춘 예약 작업
+      - name: Report workflows left failing or stalled
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

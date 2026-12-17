@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 실패한 채 방치된 워크플로를 찾아 이슈로 알린다 (silent-skip-tracker.yml 이 매일 실행).
+ * 실패한 채 방치됐거나 실행이 멈춘 워크플로를 찾아 이슈로 알린다 (silent-skip-tracker.yml 이 매일 실행).
  *
  *   node scripts/find-failing-workflows.mjs            — 이슈 생성
  *   node scripts/find-failing-workflows.mjs --dry-run  — 찾은 것만 출력
@@ -10,7 +10,7 @@
  */
 import { execFileSync } from "child_process";
 import path from "path";
-import { findUnrecovered, isReported, issueTitle } from "./lib/failing-workflows.mjs";
+import { findStalled, findUnrecovered, isReported, issueTitle, stalledReport } from "./lib/failing-workflows.mjs";
 import { checkArgs } from "./lib/cli-args.mjs";
 
 checkArgs({ flags: ["--dry-run"], usage: "node scripts/find-failing-workflows.mjs [--dry-run]  (인자가 없으면 이슈를 바로 생성)" });
@@ -30,15 +30,16 @@ const workflows = ghJson("workflow", "list", "--limit", "100", "--json", "name,p
     const file = path.basename(w.path);
     const runs = ghJson(
       "run", "list", "--workflow", file, "--branch", "main", "--limit", String(RUN_LIMIT),
-      "--json", "conclusion,createdAt,databaseId,url",
+      "--json", "conclusion,createdAt,databaseId,event,url",
     );
     return { file, name: w.name, runs };
   });
 
 const failing = findUnrecovered(workflows, Date.now(), GRACE_HOURS, RUN_LIMIT);
-console.log(`워크플로 ${workflows.length}개 확인 — 실패 후 미복구 ${failing.length}개`);
+const stalled = findStalled(workflows, Date.now(), GRACE_HOURS);
+console.log(`워크플로 ${workflows.length}개 확인 — 실패 후 미복구 ${failing.length}개, 실행 멈춤 ${stalled.length}개`);
 
-if (failing.length > 0) {
+if (failing.length + stalled.length > 0) {
   const issues = ghJson("issue", "list", "--state", "all", "--label", "hub-self-report", "--limit", "300", "--json", "title,state");
   for (const f of failing) {
     const title = issueTitle(f);
@@ -57,5 +58,11 @@ if (failing.length > 0) {
       `고친 뒤 확인: \`gh workflow run ${f.file}\` — 다음 예약 실행이 먼 작업은 직접 돌려 보고 닫기`,
     ].join("\n");
     gh("issue", "create", "--title", title, "--label", "hub-self-report", "--body", body);
+  }
+  if (stalled.length > 0) {
+    const { key, title, body } = stalledReport(stalled);
+    const reported = isReported(key, issues);
+    console.log(`  ${title}: ${stalled.map((s) => s.file).join(", ")}${reported ? " — 이미 알림 있음" : ""}`);
+    if (!reported && !dryRun) gh("issue", "create", "--title", title, "--label", "hub-self-report", "--body", body);
   }
 }

@@ -43,3 +43,53 @@ export function isReported(f, issues) {
     (i) => i.title.includes(`[run:${f.latest.databaseId}]`) || (i.state === "OPEN" && i.title.includes(f.file)),
   );
 }
+
+// 시간표로 도는 실행. workflow_dispatch 는 Cloudflare Worker 의 예약 호출과 수동 실행이 섞여 있다.
+const TIMED = new Set(["schedule", "workflow_dispatch"]);
+const HOUR = 3_600_000;
+
+/**
+ * 실행 이력에서 추론한 주기(시간). 간격 대부분이 중앙값 근처일 때만 주기로 본다.
+ * ±25% = GitHub schedule 이 몇 시간씩 밀리는 것까지 포함 (실측 하루 1회 작업의 간격 최대 31시간, cycle 1773).
+ */
+function cadenceHours(times) {
+  const gaps = times.slice(1).map((t, i) => (times[i] - t) / HOUR);
+  if (gaps.length < 3) return null;
+  const median = gaps.toSorted((a, b) => a - b)[Math.floor(gaps.length / 2)];
+  const near = gaps.filter((g) => Math.abs(g - median) <= median * 0.25);
+  return near.length > gaps.length / 2 ? median : null;
+}
+
+/**
+ * 주기적으로 돌다가 멈춘 워크플로. 실패 기록이 남지 않아 findUnrecovered 로는 볼 수 없다.
+ * 예약 작업 대부분을 Cloudflare Worker 가 토큰 하나로 깨우므로, 그 토큰이 만료되면 전부 조용히 멈춘다.
+ */
+export function findStalled(workflows, now, graceHours) {
+  return workflows.flatMap(({ file, name, runs }) => {
+    const timed = runs.filter((r) => TIMED.has(r.event));
+    const times = timed.map((r) => Date.parse(r.createdAt));
+    const everyHours = cadenceHours(times);
+    if (everyHours === null || now - times[0] <= (everyHours + graceHours) * HOUR) return [];
+    return [{ file, name, everyHours: Math.round(everyHours), latest: timed[0] }];
+  });
+}
+
+/** 멈춘 작업은 원인이 같을 때가 많아 이슈 하나로 묶는다. key 는 isReported 에 넘길 값. */
+export function stalledReport(stalled) {
+  const latest = stalled.map((s) => s.latest).reduce((a, b) => (b.databaseId > a.databaseId ? b : a));
+  const label = "예약 실행 멈춤";
+  return {
+    key: { file: label, latest },
+    title: `🚨 ${label} — ${stalled.length}개 [run:${latest.databaseId}]`,
+    body: [
+      "아래 작업이 평소 주기를 넘기고도 실행되지 않았습니다. 실행 자체가 없어 실패 기록은 남지 않습니다.",
+      "",
+      "| 워크플로 | 평소 주기 | 마지막 실행 |",
+      "|---|---|---|",
+      ...stalled.map((s) => `| ${s.file} | ${s.everyHours}시간 | ${s.latest.createdAt} |`),
+      "",
+      "여러 개가 같이 멈췄으면 Cloudflare Worker(`cloudflare-worker/`)의 `GH_DISPATCH_PAT` 만료·폐기부터 확인하세요. Worker 로그에 `[dispatch] ... FAIL 401` 이 남습니다.",
+      "일부러 예약을 뺀 작업이면 이 이슈를 닫으면 됩니다. 같은 중단으로 다시 만들지 않습니다.",
+    ].join("\n"),
+  };
+}

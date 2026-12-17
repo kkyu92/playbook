@@ -6,6 +6,7 @@ name: "🧹 Curate Routine"
 #
 # 묶음 단계 (현재 1개, future α-2 connection-inference 추가 자리):
 #   1. raw-archive.mjs — entry 변환 완료된 raw → _archive/ 이동
+#      (auto-ingest 는 직접 _archive/ 에 넣으므로 /ingest 로 저장한 raw 만 대상. 0건이 정상)
 #
 # Push trigger 없음 (recursive fire 방지) — workflow_dispatch only.
 

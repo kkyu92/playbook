@@ -96,6 +96,11 @@ curl -X POST 'https://playbook-cron.<sub>.workers.dev/trigger?workflow=pat-expir
   -H "Authorization: Bearer $GH_DISPATCH_PAT"
 ```
 
+### 토큰 만료 감지
+
+`GH_DISPATCH_PAT` 이 만료되면 허브 예약 작업이 전부 멈추지만 실패 기록은 남지 않는다. PAT 만료 점검도 이 토큰으로 실행되므로 함께 멈추고, 점검 대상은 `GH_PAT` 뿐이다.
+그래서 GitHub 자체 schedule 로 도는 `silent-skip-tracker.yml` 이 실행 이력의 주기를 보고 "예약 실행 멈춤" 이슈를 만든다 (하루 1회 작업 기준 약 2일 뒤). silver-autopilot 쪽 토큰은 보지 않는다.
+
 ## Cron 매핑
 
 wrangler.toml 의 cron 표현식은 **매시 정각 1개** (`0 * * * *`). worker.ts 의 `decideWorkflows` 가 시각별 매핑:

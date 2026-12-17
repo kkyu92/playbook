@@ -4,6 +4,10 @@ name: "📊 Weekly Triage — 미처리 raw 리포트"
 # 매주 월요일 리포트로 Issue 생성. GitHub 이 Issue 생성 시 이메일 자동 발송.
 # 사용자가 허브 세션을 한 주 안 열어도 망각 구조적 차단.
 #
+# 0건이 정상: auto-ingest 는 저장 즉시 _archive/ 로 옮기므로 (2026-05-12~), 여기 걸리는 것은
+# /ingest 로 직접 저장하고 글로 연결하지 않은 raw 뿐이다. 머지 안 된 자동 수집 PR 은
+# daily-ingest-geeknews.yml 의 "Stale auto-ingest PR alert" 가 본다.
+#
 # 복리 누수 방어 장치. Phase 1 — Pull (b) delight #6.
 
 on:

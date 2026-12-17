@@ -304,7 +304,7 @@ P3 배선 PR 머지 전 확인:
 ### Weekly Triage (망각 방어)
 
 매주 월 09:05 KST `weekly-triage.yml` cron:
-- `raw-sources/` 스캔 → `content/` 에 반영 안 된 raw 만 수집
+- `raw-sources/` 최상위 스캔 → `content/` 에 반영 안 된 raw 만 수집 (워커가 보낸 raw 는 바로 `_archive/` 로 가서 대상이 아님)
 - 1건 이상이면 Issue 생성 (라벨 `triage,weekly`, assignee 본인 → 이메일 알림)
 - 0건이면 skip
 - 매주 새 Issue 생성 시 기존 triage Issue 자동 close (무한 누적 방지)
