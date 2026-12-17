@@ -11,7 +11,7 @@ tags:
   - Complex Problem Solving
   - agents
 confidence: 1
-connections: [agents/generative-ai-agent-autonomous-problem-solving-patterns, agents/autonomous-ai-agent-task-planning-execution-patterns, agents/multi-agent-task-decomposition-role-assignment, agents/ai-agent-self-correction-design-principles, agents/llm-agent-persistent-goal-management-long-term-tasks, agents/agentic-long-running-carryover-human-checkpoint-boundary, agents/llm-agent-chain-design-complex-multi-stage-tasks, agents/llm-agent-task-planning-execution-patterns]
+connections: [agents/generative-ai-agent-autonomous-problem-solving-patterns, agents/autonomous-ai-agent-task-planning-execution-patterns, agents/multi-agent-task-decomposition-role-assignment, agents/ai-agent-self-correction-design-principles, agents/llm-agent-persistent-goal-management-long-term-tasks, agents/agentic-long-running-carryover-human-checkpoint-boundary, agents/llm-agent-chain-design-complex-multi-stage-tasks]
 status: draft
 description: 복잡한 실제 문제를 해결하기 위한 에이전트의 다단계 태스크 플래닝 및 실행 패턴 설계 가이드라인을 제시합니다.
 type: entry
@@ -82,152 +82,98 @@ graph TD
 ### 2. Plan-Execute-Reflect (PER) 루프
 가장 일반적이고 효과적인 에이전트 패턴 중 하나입니다. 에이전트는 목표에 대한 계획을 세우고(Plan), 이를 실행한 후(Execute), 실행 결과를 바탕으로 성과를 반성(Reflect)하고 다음 계획을 개선합니다. 이 과정을 반복하며 점진적으로 목표에 도달합니다.
 
+아래 예제는 외부 라이브러리 없이 그대로 실행된다. 루프가 실제로 끝나게 하는 장치는 네 가지다.
+
+- **계획 검사**: 실행 전에 없는 도구와 순서가 틀린 참조를 거른다. 앞 단계의 부작용이 생긴 뒤에 발견하면 되돌리기 어렵다.
+- **단계 사이 결과 전달**: `$notes` 같은 참조를 실제 결과로 바꿔 넣는다. 이름만 문자열로 넘기면 도구가 "research_results" 라는 글자를 입력으로 받는다.
+- **결과물로 완료 판정**: 모델에게 "목표를 달성했는가" 를 묻고 `yes` 와 비교하면 `Yes.` 같은 답에 어긋나고, 틀린 결과에도 그렇다고 답할 수 있다.
+- **재계획 상한**: 실패 이유를 다음 계획에 넘기되 횟수를 제한하고, 넘으면 사람에게 넘긴다.
+
 ```python
-from typing import List, Dict, Any
-
-class Tool:
-    def __init__(self, name: str, func):
-        self.name = name
-        self.func = func
-
-    def use(self, *args, **kwargs):
-        return self.func(*args, **kwargs)
-
-class Agent:
-    def __init__(self, name: str, tools: List[Tool]):
-        self.name = name
-        self.tools = {tool.name: tool for tool in tools}
-        self.memory: List[str] = []
-        self.current_plan: List[Dict[str, Any]] = []
-
-    def _call_llm(self, prompt: str) -> str:
-        # Simulate LLM call
-        # In a real scenario, this would interface with a large language model API
-        print(f"[{self.name}] LLM Input: {prompt[:100]}...")
-        # Placeholder for actual LLM response based on prompt
-        if "plan" in prompt.lower():
-            if "research" in prompt.lower() and "implement" in prompt.lower():
-                return '{"plan": [{"task": "research_topic", "tool": "search_engine", "args": {"query": "agent planning patterns 2026"}}, {"task": "outline_solution", "tool": "text_processor", "args": {"text": "research_results"}}, {"task": "implement_code", "tool": "code_editor", "args": {"code": "solution_outline"}}, {"task": "test_code", "tool": "code_tester", "args": {"code": "implemented_code"}}]}'
-            return '{"plan": [{"task": "generic_task", "tool": "generic_tool", "args": {}}]}'
-        elif "reflect" in prompt.lower():
-            return "Reflection: The execution was successful, proceed to next step."
-        return "Simulated LLM response for: " + prompt[:50]
-
-    def plan(self, objective: str) -> None:
-        planning_prompt = f"Objective: {objective}. Current Memory: {self.memory}. Generate a detailed, sequential plan to achieve this objective. Each step should include a 'task', 'tool' to use, and 'args'. Output as JSON."
-        llm_response = self._call_llm(planning_prompt)
-        try:
-            plan_data = json.loads(llm_response)
-            self.current_plan = plan_data.get("plan", [])
-            print(f"[{self.name}] Generated Plan: {self.current_plan}")
-        except json.JSONDecodeError:
-            print(f"[{self.name}] Failed to parse plan from LLM: {llm_response}")
-            self.current_plan = [{"task": "replan", "tool": "self", "args": {"objective": objective}}]
-
-    def execute(self) -> Dict[str, Any]:
-        results = {}
-        if not self.current_plan:
-            print(f"[{self.name}] No plan to execute.")
-            return {"status": "failed", "reason": "no_plan"}
-
-        for step in self.current_plan:
-            task = step.get("task")
-            tool_name = step.get("tool")
-            args = step.get("args", {})
-
-            print(f"[{self.name}] Executing task: {task} using tool: {tool_name}")
-            
-            if tool_name == "self": # Special case for self-reflection/re-planning
-                if task == "replan":
-                    print(f"[{self.name}] Re-planning due to previous failure or no plan.")
-                    self.plan(args.get("objective", ""))
-                    if self.current_plan: # Try to execute new plan
-                        return self.execute()
-                    else:
-                        return {"status": "failed", "reason": "replan_failed"}
-                else:
-                    print(f"[{self.name}] Unknown self-task: {task}")
-                    results[task] = {"status": "failed", "output": f"Unknown self-task: {task}"}
-                    break # Stop execution on unknown self-task
-            elif tool_name in self.tools:
-                try:
-                    tool_output = self.tools[tool_name].use(**args)
-                    self.memory.append(f"Tool {tool_name} output for {task}: {tool_output}")
-                    results[task] = {"status": "success", "output": tool_output}
-                except Exception as e:
-                    print(f"[{self.name}] Tool {tool_name} failed for task {task}: {e}")
-                    self.memory.append(f"Tool {tool_name} failed for {task}: {e}")
-                    results[task] = {"status": "failed", "error": str(e)}
-                    break # Stop execution on tool failure for simplicity, could add retry logic
-            else:
-                print(f"[{self.name}] Tool '{tool_name}' not found for task '{task}'.")
-                results[task] = {"status": "failed", "output": f"Tool '{tool_name}' not found."}
-                break # Stop execution on missing tool
-
-        final_status = "success" if all(r.get("status") == "success" for r in results.values()) else "failed"
-        return {"status": final_status, "results": results}
-
-    def reflect(self, objective: str, execution_result: Dict[str, Any]) -> None:
-        reflection_prompt = f"Objective: {objective}. Previous Plan: {self.current_plan}. Execution Result: {execution_result}. Current Memory: {self.memory}. Reflect on the outcome. Was the objective met? What went well? What went wrong? How can the plan be improved for next time or if the objective was not met, suggest next steps. Output concise text."
-        llm_reflection = self._call_llm(reflection_prompt)
-        self.memory.append(f"Reflection: {llm_reflection}")
-        print(f"[{self.name}] Reflection: {llm_reflection}")
-        # Based on reflection, the agent might decide to replan or continue.
-        # For this example, we'll just print the reflection.
-
 import json
-import time
 
-# --- Mock Tools ---
-def mock_search_engine(query: str):
-    print(f"  > Searching for: {query}")
-    time.sleep(0.5)
-    return f"Found results for '{query}' related to AI agents."
+MAX_ROUNDS = 3  # 재계획 상한. 목표를 못 이뤄도 호출이 무한히 늘지 않는다
 
-def mock_text_processor(text: str):
-    print(f"  > Processing text: {text[:30]}...")
-    time.sleep(0.3)
-    return "Processed text output: A clear outline generated."
 
-def mock_code_editor(code: str):
-    print(f"  > Writing code based on: {code[:30]}...")
-    time.sleep(1)
-    return "Python code for agent pattern implemented."
+def search(query):
+    return f"{query}: 계층적 분해, Plan-Execute-Reflect"
 
-def mock_code_tester(code: str):
-    print(f"  > Testing code: {code[:30]}...")
-    time.sleep(0.7)
-    return "Code tests passed successfully."
 
-# --- Setup Agent ---
-tools_list = [
-    Tool("search_engine", mock_search_engine),
-    Tool("text_processor", mock_text_processor),
-    Tool("code_editor", mock_code_editor),
-    Tool("code_tester", mock_code_tester)
-]
-my_agent = Agent("DevAgent", tools_list)
+def write_code(notes, tested):
+    body = "def plan(goal):\n    return [goal]\n"
+    return body + ("assert plan('x') == ['x']\n" if tested else "")
 
-# --- Run PER Loop ---
-objective = "Research agent planning patterns and implement a simple code example."
-print(f"\n--- Starting Agent for Objective: {objective} ---\n")
 
-for i in range(3): # Simulate a few iterations of PER
-    print(f"\n=== Iteration {i+1} ===")
-    my_agent.plan(objective)
-    execution_outcome = my_agent.execute()
-    my_agent.reflect(objective, execution_outcome)
+TOOLS = {"search": search, "write_code": write_code}
 
-    if execution_outcome.get("status") == "success" and "Code tests passed successfully." in my_agent.memory[-1]:
-        print("\nObjective likely achieved!")
-        break
-    elif execution_outcome.get("status") == "failed":
-        print("\nExecution failed, attempting to replan or stopping.")
-        if "replan_failed" in execution_outcome.get("reason", ""):
-            print("Re-planning attempt failed, stopping.")
-            break
-        # A more sophisticated agent would adjust its objective or plan based on reflection
-        # For this example, we allow it to try a few times.
+
+def fake_llm(prompt):
+    """실제로는 모델 호출. 첫 계획은 테스트를 빠뜨리고, 실패 이유를 받으면 고친다."""
+    tested = "테스트가 없음" in prompt
+    return json.dumps({"plan": [
+        {"id": "notes", "tool": "search", "args": {"query": "agent planning"}},
+        {"id": "code", "tool": "write_code", "args": {"notes": "$notes", "tested": tested}},
+    ]})
+
+
+def check_plan(plan):
+    """실행 전에 거른다: 없는 도구, 아직 나오지 않은 결과를 참조하는 단계."""
+    seen = set()
+    for step in plan:
+        if step["tool"] not in TOOLS:
+            return f"없는 도구: {step['tool']}"
+        for value in step["args"].values():
+            if isinstance(value, str) and value.startswith("$") and value[1:] not in seen:
+                return f"{step['id']} 가 아직 없는 결과 {value} 를 참조"
+        seen.add(step["id"])
+    return None
+
+
+def execute(plan):
+    results = {}
+    for step in plan:
+        args = {k: results[v[1:]] if isinstance(v, str) and v.startswith("$") else v
+                for k, v in step["args"].items()}
+        results[step["id"]] = TOOLS[step["tool"]](**args)
+    return results
+
+
+def verify(results):
+    """완료 판정은 모델에게 묻지 않고 결과물로 한다."""
+    if "code" not in results:
+        return "코드가 없음"
+    if "assert" not in results["code"]:
+        return "테스트가 없음"
+    exec(results["code"], {})  # 예제용. 모델이 쓴 코드는 반드시 샌드박스에서 실행할 것
+    return None
+
+
+def run(goal):
+    feedback = []
+    for round_no in range(1, MAX_ROUNDS + 1):
+        prompt = f"목표: {goal}\n도구: {list(TOOLS)}\n이전 실패: {feedback}"
+        try:
+            plan = json.loads(fake_llm(prompt))["plan"]
+            problem = check_plan(plan)
+            if problem is None:
+                results = execute(plan)
+                problem = verify(results)
+        except Exception as e:  # JSON 오류, 도구 실패, 검증 실패 모두 다음 계획의 입력이 된다
+            problem = f"{type(e).__name__}: {e}"
+        if problem is None:
+            print(f"{round_no}회차: 완료")
+            return results
+        print(f"{round_no}회차: {problem} → 재계획")
+        feedback.append(problem)
+    raise RuntimeError(f"{MAX_ROUNDS}회 안에 끝내지 못함, 사람에게 넘김: {feedback}")
+
+
+run("계획 함수를 테스트와 함께 작성")
+```
+
+```text
+1회차: 테스트가 없음 → 재계획
+2회차: 완료
 ```
 
 ### 3. 동적 태스크 그래프 (Dynamic Task Graph)
@@ -239,6 +185,17 @@ for i in range(3): # Simulate a few iterations of PER
 
 - **상태 기계 (State Machine)**: 태스크 흐름을 명시적인 상태와 전환으로 정의한다. 상태 하나가 태스크 단계 하나이고, 전환은 앞 단계의 결과나 조건에 따라 일어난다. 가능한 경로와 오류 복구 경로가 전부 드러나 제어하기 쉽다. 상태마다 필요한 도구 호출, LLM 추론, 사람 개입을 지정한다. 동적 태스크 그래프보다 유연성은 낮지만 흐름이 고정된 작업에서는 예측 가능성이 높다.
 - **사람 승인 지점 (Human-in-the-Loop Checkpoint)**: 되돌리기 어렵거나 비용이 큰 단계 앞에서 에이전트가 멈추고 명시적 승인을 받는다. 에이전트의 폭주와 비용 초과를 막는다. 승인 요청과 함께 진행 상황, 사용한 토큰, 비용을 보여줘야 사람이 개입 시점을 판단할 수 있다.
+
+### 5. 계획 방식과 분해 깊이 고르기 (통합 보강)
+
+| 상황 | 방식 | 주의할 점 |
+|---|---|---|
+| 다음 행동이 직전 결과에 달려 있다 (디버깅, 탐색) | ReAct: 추론과 도구 호출을 번갈아 진행 | 전체 계획이 없어 같은 자리를 맴돌 수 있다. 호출 횟수를 제한한다 |
+| 단계가 대체로 예상된다 | 계획을 먼저 세우고 실행, 실패할 때만 재계획 | 계획을 세울 때 쓸 수 있는 도구 목록을 함께 준다 |
+| 갈래가 여럿이고 중간 결과를 채점할 수 있다 | Tree of Thoughts: 여러 경로를 펼치고 골라낸다 | 갈래 수만큼 호출이 늘어난다. 채점 기준이 없으면 쓰지 않는다 |
+| 한두 단계로 끝난다 | 계획 단계를 두지 않는다 | 계획 호출이 지연과 비용만 더한다 |
+
+분해는 **결과를 따로 확인할 수 있는 단위**에서 멈춘다. 더 잘게 쪼개면 계획 호출과 단계 사이 전달이 늘고, 더 크게 두면 실패했을 때 어디부터 다시 할지 알 수 없다.
 
 ## 트레이드오프
 

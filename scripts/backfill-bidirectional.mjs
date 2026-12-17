@@ -23,6 +23,13 @@ import { validateConnections, MAX_CONNECTIONS, stringifyPreservingOrder } from "
 import { loadMdxEntries } from "./lib/fs-helpers.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
+
+// 인자 없이 실행하면 바로 파일을 고친다 → 모르는 인자 (--help, 오타 난 --dryrun) 로 900여 개 글이 다시 써지지 않게 막는다 (cycle 1756)
+const unknownArgs = process.argv.slice(2).filter((a) => a !== "--dry-run");
+if (unknownArgs.length > 0) {
+  console.error(`❌ 알 수 없는 인자: ${unknownArgs.join(" ")}\n사용: node scripts/backfill-bidirectional.mjs [--dry-run]  (인자가 없으면 content/ 를 바로 수정)`);
+  process.exit(1);
+}
 const DRY_RUN = process.argv.includes("--dry-run");
 
 // ─── 1. Backfill 적용 ────────────────────────────────────────────

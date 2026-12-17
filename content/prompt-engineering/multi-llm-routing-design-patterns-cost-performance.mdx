@@ -11,7 +11,7 @@ tags:
   - AI Applications
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/llm-deployment-caching-strategies-inference-optimization, infrastructure/claude-code-harness-multi-llm-strategy-dependency-mitigation, harness-engineering/efficient-large-scale-llm-deployment-mlops, harness-engineering/large-scale-llm-harness-architecture-patterns, prompt-engineering/llm-api-cost-optimization-harness-design-patterns, prompt-engineering/llm-prompt-caching-cost-optimization-patterns, prompt-engineering/gpt-5-6-model-evaluation-ab-testing-strategy, harness-engineering/llm-prompt-routing-dynamic-optimization, harness-engineering/dynamic-llm-routing-system-implementation-patterns, harness-engineering/multi-llm-foundation-model-unified-harness-patterns, harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration]
+connections: [harness-engineering/llm-deployment-caching-strategies-inference-optimization, infrastructure/claude-code-harness-multi-llm-strategy-dependency-mitigation, harness-engineering/efficient-large-scale-llm-deployment-mlops, harness-engineering/large-scale-llm-harness-architecture-patterns, prompt-engineering/llm-api-cost-optimization-harness-design-patterns, prompt-engineering/llm-prompt-caching-cost-optimization-patterns, prompt-engineering/gpt-5-6-model-evaluation-ab-testing-strategy, harness-engineering/multi-llm-foundation-model-unified-harness-patterns, harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration]
 status: draft
 description: 복잡한 LLM 애플리케이션에서 비용, 성능, 그리고 특정 역량을 최적화하기 위한 다중 LLM 라우팅 디자인 패턴을 탐구합니다.
 type: entry
@@ -38,7 +38,7 @@ LLM 애플리케이션에서 다중 LLM 라우팅을 설계할 때 고려할 수
 
 이 패턴은 작은 규모의 LLM(Router LLM 또는 Evaluator LLM)을 사용하여 들어오는 요청의 의도(Intent)나 복잡성을 분석하고, 어떤 메인 LLM으로 요청을 보낼지 결정합니다. Router LLM은 일반적으로 비용이 저렴하고 응답 속도가 빠르며, 메타 데이터 분석에 특화됩니다.
 
-*   **동작 방식**: 사용자 요청을 먼저 Router LLM에 전달하여 요청의 본질을 파악합니다. 예를 들어, Router LLM이 '이 요청은 복잡한 데이터 분석이 필요하다'고 판단하면 고성능의 비싼 모델(예: GPT-4o)로, '간단한 질문이다'라고 판단하면 저렴한 모델(예: Claude Haiku 5.5)로 라우팅합니다.
+*   **동작 방식**: 사용자 요청을 먼저 Router LLM에 전달하여 요청의 본질을 파악합니다. 예를 들어, Router LLM이 '이 요청은 복잡한 데이터 분석이 필요하다'고 판단하면 고성능의 비싼 모델(예: Claude Opus 5.5)로, '간단한 질문이다'라고 판단하면 저렴한 모델(예: Claude Haiku 5.5)로 라우팅합니다.
 *   **장점**: 높은 유연성과 지능적인 라우팅, 메인 LLM 호출 비용 절감 효과.
 *   **단점**: Router LLM 호출로 인한 추가 Latency 발생, Router LLM의 판단 오류 가능성.
 
@@ -82,91 +82,103 @@ graph TD
 
 ## 구현 예제 (Python)
 
-아래 Python 코드는 간단한 동적 라우팅 패턴을 구현하는 `LLMRouter` 클래스를 보여줍니다. 실제 환경에서는 LLM API 호출, 캐싱, 에러 핸들링 등 더 많은 로직이 추가됩니다.
+아래 코드는 규칙 기반 분류(패턴 1)와 캐스케이드(패턴 3)를 합친 라우터입니다. 외부 라이브러리 없이 그대로 실행되며, 모델 호출은 가짜 함수입니다. 실제로는 `call` 을 각 API 클라이언트로 바꾸고, 잡을 예외도 그 클라이언트의 것으로 바꿉니다.
 
 ```python
-import os
-from typing import Dict, Any
+import re
+import time
+from dataclasses import dataclass
+from typing import Callable
 
-# Hypothetical LLM Provider interfaces
-class LLMProvider:
-    def __init__(self, name: str, cost_per_token: float, max_tokens: int):
-        self.name = name
-        self.cost_per_token = cost_per_token
-        self.max_tokens = max_tokens
 
-    def generate(self, prompt: str, **kwargs) -> str:
-        raise NotImplementedError
+@dataclass
+class Model:
+    name: str
+    cost: float  # 호출 1회 비용 (상대값)
+    skills: set[str]
+    call: Callable[[str], str]
+    blocked_until: float = 0.0  # 장애가 난 모델은 이 시각까지 건너뛴다
 
-class LowCostLLM(LLMProvider):
-    def __init__(self):
-        super().__init__("low_cost_model", 0.000001, 4096)
 
-    def generate(self, prompt: str, **kwargs) -> str:
-        # Simulate a low-cost, decent performance model
-        return f"[LowCostLLM - {self.name}] Response for: '{prompt[:30]}...'"
+class NoModelAvailable(Exception):
+    pass
 
-class HighPerformanceLLM(LLMProvider):
-    def __init__(self):
-        super().__init__("high_perf_model", 0.000015, 8192)
 
-    def generate(self, prompt: str, **kwargs) -> str:
-        # Simulate a high-cost, high-performance model
-        return f"[HighPerformanceLLM - {self.name}] Advanced response for: '{prompt[:30]}...'"
+def classify(prompt: str) -> str:
+    """규칙 기반 분류. 단어 사이에 다른 말이 끼어도 잡도록 문구가 아니라 단어로 본다."""
+    words = set(re.findall(r"[a-z]+", prompt.lower()))
+    if words & {"function", "code", "refactor", "bug"}:
+        return "code"
+    if words & {"analyze", "analysis", "compare"}:
+        return "analysis"
+    return "general"
 
-class SpecializedLLM(LLMProvider):
-    def __init__(self):
-        super().__init__("specialized_code_model", 0.000010, 16384)
 
-    def generate(self, prompt: str, **kwargs) -> str:
-        # Simulate a model specialized in code generation
-        if "code" in prompt.lower() or "program" in prompt.lower():
-            return f"[SpecializedLLM - {self.name}] Code output for: '{prompt[:30]}...'"
-        return f"[SpecializedLLM - {self.name}] General response for: '{prompt[:30]}...'"
+class Router:
+    def __init__(self, models: list[Model], accept: Callable[[str, str], bool], cooldown: float = 30):
+        self.models = sorted(models, key=lambda m: m.cost)
+        self.accept = accept
+        self.cooldown = cooldown
 
-class LLMRouter:
-    def __init__(self, models: Dict[str, LLMProvider]):
-        self.models = models
-        # In a real scenario, this would be a small LLM or rule engine
-        self.router_model = LowCostLLM() 
+    def run(self, prompt: str) -> tuple[str, str, float]:
+        task = classify(prompt)
+        spent, tried = 0.0, []
+        for m in self.models:  # 싼 모델부터
+            if task not in m.skills or time.monotonic() < m.blocked_until:
+                continue
+            try:
+                answer = m.call(prompt)
+            except (TimeoutError, ConnectionError) as e:
+                m.blocked_until = time.monotonic() + self.cooldown
+                tried.append(f"{m.name}: {type(e).__name__}")
+                continue
+            spent += m.cost  # 버린 응답의 비용도 합산해야 실제 절감액이 나온다
+            if self.accept(task, answer):
+                return m.name, answer, spent
+            tried.append(f"{m.name}: 검증 실패")
+        raise NoModelAvailable(f"{task}: {tried}")
 
-    def _determine_route(self, prompt: str) -> str:
-        # Simulate intent detection by a router LLM or rule engine
-        # For simplicity, using keyword detection here.
-        if "complex data analysis" in prompt.lower():
-            return "high_perf_model"
-        elif "code generation" in prompt.lower() or "write a function" in prompt.lower():
-            return "specialized_code_model"
-        else:
-            return "low_cost_model"
 
-    def route_and_generate(self, prompt: str, **kwargs) -> str:
-        chosen_model_name = self._determine_route(prompt)
-        chosen_model = self.models.get(chosen_model_name)
-        
-        if not chosen_model:
-            print(f"Warning: Model '{chosen_model_name}' not found. Falling back to low_cost_model.")
-            chosen_model = self.models["low_cost_model"]
-            
-        print(f"Routing to: {chosen_model.name}")
-        return chosen_model.generate(prompt, **kwargs)
+def overloaded(prompt):
+    raise TimeoutError
 
-# Initialize LLM providers
-llm_providers = {
-    "low_cost_model": LowCostLLM(),
-    "high_perf_model": HighPerformanceLLM(),
-    "specialized_code_model": SpecializedLLM()
-}
 
-# Initialize router
-router = LLMRouter(llm_providers)
+def accept(task, answer):
+    return "def " in answer if task == "code" else bool(answer.strip())
 
-# Test cases
-print(router.route_and_generate("Tell me a simple joke."))
-print(router.route_and_generate("Perform complex data analysis on sales figures for Q4 2023."))
-print(router.route_and_generate("Write a Python function to calculate Fibonacci sequence."))
-print(router.route_and_generate("Explain quantum physics in simple terms."))
+
+small = Model("small", 1, {"general", "code"}, lambda p: "짧은 답")
+coder = Model("coder", 4, {"code"}, lambda p: "def fib(n): ...")
+mid = Model("mid", 5, {"general", "analysis"}, overloaded)
+large = Model("large", 15, {"general", "code", "analysis"}, lambda p: "자세한 분석")
+router = Router([small, coder, mid, large], accept)
+
+print(router.run("Tell me a simple joke."))
+print(router.run("Write a Python function to calculate Fibonacci."))
+print(router.run("Perform analysis on Q4 sales figures."))
+print("mid 차단됨:", mid.blocked_until > time.monotonic())
 ```
+
+```text
+('small', '짧은 답', 1.0)
+('coder', 'def fib(n): ...', 5.0)
+('large', '자세한 분석', 15.0)
+mid 차단됨: True
+```
+
+두 번째 요청은 `small` 의 답이 검증에서 떨어져 `coder` 로 넘어갔으므로 비용이 4가 아니라 5입니다. 세 번째 요청은 `mid` 가 시간 초과로 실패해 `large` 로 넘어갔고, `mid` 는 30초 동안 후보에서 빠집니다.
+
+## 라우터를 운영할 때 (통합 보강)
+
+**캐스케이드가 이득인 조건.** 저가 모델 비용을 `c`, 검증 비용을 `v`, 상위 모델 비용을 `C`, 저가 모델의 답이 검증을 통과하는 비율을 `p` 라고 하면 평균 비용은 `c + v + (1 - p) × C` 입니다. 처음부터 상위 모델을 쓰는 것보다 싸려면 `p > (c + v) / C` 여야 합니다. 비용이 1 대 15 이고 검증이 공짜면 7% 만 통과해도 이득이지만, 검증을 상위 모델에게 맡기면 `v` 가 커져 이득이 사라집니다. 떨어진 요청은 두 모델의 지연을 모두 겪으므로 평균이 아니라 느린 쪽 지연도 함께 봅니다.
+
+**분류 방법은 싼 것부터.** 규칙, 임베딩 유사도(작업 유형별 예시 문장과 비교), 소형 LLM 분류 순으로 비용과 지연이 커집니다. 규칙으로 부족하다는 것을 실제 요청 로그로 확인한 뒤 다음 단계로 갑니다. 문구 일치는 쉽게 빗나갑니다: `"write a function"` 을 찾는 규칙은 "Write a Python function" 을 놓칩니다.
+
+**모델 정보는 코드 밖에 둔다.** 가격, 컨텍스트 길이, 지원 기능, 종료 예정일을 설정 파일 한 곳에 모읍니다. 모델이 종료될 때 고칠 곳이 하나여야 합니다.
+
+**대화 중간에는 되도록 바꾸지 않는다.** 프롬프트 캐시는 모델별로 따로 쌓이므로, 긴 대화에서 모델을 바꾸면 앞부분 전체를 다시 계산합니다. 요청이 아니라 대화 단위로 정하면 이 비용을 피합니다.
+
+**기록할 것.** 요청마다 분류 결과, 시도한 모델과 탈락 이유, 버린 응답까지 포함한 비용을 남깁니다. 이 기록이 있어야 위의 `p` 를 계산하고 규칙을 고칠 수 있습니다.
 
 ## 라우팅을 넘어선 다중 LLM 조합 (통합 보강)
 

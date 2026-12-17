@@ -4,7 +4,7 @@
 
 - **재발 횟수**: 4건 (cycle 1750 신규 추가)
 - **현재 최선 해결책**: `scripts/lib/mdx-validate.mjs` — post-gen validation (detectJsxTraps + MDX compile) + `scripts/generate-lesson.mjs` 의 3회 재생성 루프.
-- **코드 게이트 승격**: 완료 — validation 은 `validate-content.mjs` prebuild 에서 돌고, 생성 시점에도 `generate-lesson.mjs` 안에서 같은 라이브러리 돈다.
+- **코드 게이트 승격**: ✅ 완료 — validation 은 `validate-content.mjs` prebuild 에서 돌고, 생성 시점에도 `generate-lesson.mjs` 안에서 같은 라이브러리 돈다.
 - **Mermaid 게이트**: `scripts/lib/mermaid-parse.mjs` — 화면과 같은 파서로 합격 판정 (cycle 1747). `mermaid-fix.mjs` 정규식은 자동 보정용
 - **코드 예제 게이트**: `scripts/lib/code-syntax.mjs` — python·json·js/ts 실제 파서, 생성기 + vitest (cycle 1750)
 - **마지막 발생**: 2026-12-17 (cycle 1750 — 코드 예제 42건이 문법 오류인 채 통과)

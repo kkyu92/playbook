@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1346,
+  "totalInvocations": 1348,
   "skipped": 33,
-  "searched": 1313,
-  "hit": 701,
+  "searched": 1315,
+  "hit": 703,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T01:20:12.140Z",
+  "lastUpdated": "2026-12-17T01:26:55.886Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -375,7 +375,7 @@
     "harness-engineering/stable-ai-model-canary-deployment-harness": 1,
     "harness-engineering/ai-model-performance-monitoring-automated-rollback": 1,
     "agents/multi-agent-reliability-conflict-resolution-patterns": 1,
-    "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 7,
+    "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 8,
     "infrastructure/claude-code-commit-message-hermes-md-monitoring-remediation": 1,
     "journal/playbook-journal-010-title-outdated-title-b": 2,
     "reports/automated-ai-performance-reports": 1,
@@ -465,7 +465,9 @@
     "harness-engineering/claude-code-harness-responsiveness-prompt-tool-optimization": 1,
     "agents/multi-agent-system-error-minimization-patterns": 1,
     "evaluation/llm-output-validation-pipeline-enhancement": 1,
-    "infrastructure/sandbox-integrity-worker-llm-execution-environments": 1
+    "infrastructure/sandbox-integrity-worker-llm-execution-environments": 1,
+    "prompt-engineering/multi-llm-routing-design-patterns-cost-performance": 1,
+    "harness-engineering/llm-prompt-routing-fallback-strategies": 1
   },
   "noMatchQueries": [
     {
@@ -587,6 +589,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 125,
-  "totalQueries": 1390
+  "keywordSearched": 127,
+  "totalQueries": 1392
 }
