@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1368,
+  "totalInvocations": 1369,
   "skipped": 33,
-  "searched": 1335,
-  "hit": 723,
+  "searched": 1336,
+  "hit": 724,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T20:11:52.141Z",
+  "lastUpdated": "2026-12-17T20:28:26.532Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -400,7 +400,7 @@
     "prompt-engineering/multimodal-prompt-engineering-complex-problem-solving": 1,
     "harness-engineering/generative-ai-guardrails-secure-deployment-patterns": 2,
     "project-ops/production-db-ai-agent-guardrails": 2,
-    "agents/ai-agent-control-accountability-guardrails": 1,
+    "agents/ai-agent-control-accountability-guardrails": 2,
     "infrastructure/cloud-cost-runaway-guardrails-sentry-alerting": 1,
     "harness-engineering/llm-cost-optimization-token-streaming-caching-systems": 3,
     "harness-engineering/rag-system-chunking-embedding-optimization": 2,
@@ -501,7 +501,9 @@
     "context-engineering/agent-parallel-execution-isolation-git-worktree-patterns": 1,
     "harness-engineering/agent-harness-context-management-optimization": 1,
     "infrastructure/gemini-custom-agent-token-cost-4x-increase-mitigation": 1,
-    "context-engineering/rag-agent-memory-version-control-lambdadb": 1
+    "context-engineering/rag-agent-memory-version-control-lambdadb": 1,
+    "harness-engineering/multi-llm-api-standardization-harness-architecture": 1,
+    "infrastructure/claude-code-ctx-plugin-context-persistence": 1
   },
   "noMatchQueries": [
     {
@@ -623,6 +625,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 147,
-  "totalQueries": 1412
+  "keywordSearched": 148,
+  "totalQueries": 1413
 }
