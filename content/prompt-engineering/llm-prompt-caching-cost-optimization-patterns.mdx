@@ -189,46 +189,40 @@ def calculate_cache_roi(
 
 # 예시: 10K 토큰 시스템 프롬프트, 50 요청/세션, 100 세션/일
 result = calculate_cache_roi(10_000, 50, 100)
-# → 85% 히트율 시 일 비용 $15 → $1.5 (90% 절감)
+# → 85% 히트율 시 시스템 프롬프트 일 비용 $150 → $40.9 (72.8% 절감)
 ```
 
 ### 히트율 측정 및 모니터링
 
 ```python
-import statistics
 from dataclasses import dataclass, field
 
 @dataclass
 class CacheMetrics:
-    hits: list[int] = field(default_factory=list)
-    misses: list[int] = field(default_factory=list)
-    creation: list[int] = field(default_factory=list)
+    read_tokens: list[int] = field(default_factory=list)     # 요청마다 1개
+    created_tokens: list[int] = field(default_factory=list)  # 요청마다 1개
 
     def record(self, usage):
-        read = getattr(usage, 'cache_read_input_tokens', 0) or 0
-        created = getattr(usage, 'cache_creation_input_tokens', 0) or 0
-        self.hits.append(read)
-        self.creation.append(created)
-        if read == 0 and created > 0:
-            self.misses.append(1)
+        self.read_tokens.append(getattr(usage, 'cache_read_input_tokens', 0) or 0)
+        self.created_tokens.append(getattr(usage, 'cache_creation_input_tokens', 0) or 0)
 
     @property
     def hit_rate(self) -> float:
-        total = len(self.hits) + len(self.misses)
-        if total == 0:
+        """캐시를 읽은 요청 수 / 전체 요청 수"""
+        if not self.read_tokens:
             return 0.0
-        return len([h for h in self.hits if h > 0]) / total
+        return sum(1 for t in self.read_tokens if t > 0) / len(self.read_tokens)
 
     @property
-    def avg_tokens_saved(self) -> float:
-        return statistics.mean(self.hits) if self.hits else 0
+    def avg_tokens_read(self) -> float:
+        return sum(self.read_tokens) / len(self.read_tokens) if self.read_tokens else 0.0
 
 metrics = CacheMetrics()
 
 # API 호출 후
 metrics.record(response.usage)
 print(f"Cache hit rate: {metrics.hit_rate:.1%}")
-print(f"Avg tokens saved per request: {metrics.avg_tokens_saved:.0f}")
+print(f"Avg cached tokens read per request: {metrics.avg_tokens_read:.0f}")
 ```
 
 ## 멀티에이전트 시스템에서의 캐싱 전략
@@ -342,7 +336,7 @@ graph TD
 
 - **언제 좋은가**: 시스템 프롬프트 ≥ 1K 토큰 + 동일 prefix 반복 ≥ 3회 이상인 모든 프로덕션 시스템. 멀티에이전트, RAG, 챗봇에서 특히 ROI가 높음
 - **언제 나쁜가**: 매 요청마다 시스템 프롬프트가 완전히 달라지는 one-shot API 사용 패턴. Gemini의 경우 32K 미만 단기 컨텍스트는 최소 캐시 길이 미달로 캐싱 불가
-- **숨겨진 비용**: 캐시 생성은 일반 입력 대비 +25% 비쌈. 히트율이 낮으면 오히려 손해 — 히트율 ≥ 30%부터 ROI 양수 (Claude 기준)
+- **숨겨진 비용**: 캐시 생성은 일반 입력 대비 +25% 비쌈. 히트율이 낮으면 오히려 손해 — 쓰기 1.25배·읽기 0.1배면 손익분기는 히트율 약 22% (1.25 − 1.15h < 1). 30% 미만이면 점검 대상
 
 ## 실전 체크리스트
 

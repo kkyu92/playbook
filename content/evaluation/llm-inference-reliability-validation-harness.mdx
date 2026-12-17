@@ -102,7 +102,7 @@ class Validator:
         results = {
             "passed_format": True,
             "passed_keywords": True,
-            "match_accuracy": False
+            "match_accuracy": None  # exact_match 를 지정한 케이스만 판정
         }
 
         # 1. 형식 검증 (예: JSON 포맷 기대)
@@ -148,7 +148,7 @@ class ValidationHarness:
             "llm_response": llm_response,
             "expected_output": expected,
             "validation_results": validation_results,
-            "overall_pass": all(validation_results.values())
+            "overall_pass": all(v for v in validation_results.values() if v is not None)
         }
         return full_results
 
@@ -177,11 +177,11 @@ if __name__ == "__main__":
     test_cases = [
         {
             "prompt": "오늘 서울 날씨는 어때?",
-            "expected": {"keywords": ["서울", "맑음", "기온"], "exact_match": "오늘 서울의 날씨는 맑고 기온은 25도입니다."}
+            "expected": {"keywords": ["서울", "맑", "기온"], "exact_match": "오늘 서울의 날씨는 맑고 기온은 25도입니다."}
         },
         {
             "prompt": "주식 투자에 대해 조언해줘.",
-            "expected": {"keywords": ["주식", "신중", "전문가"], "format": null}
+            "expected": {"keywords": ["주식", "신중", "전문가"]}
         },
         {
             "prompt": "내일 부산 날씨를 JSON 형식으로 알려줘.",

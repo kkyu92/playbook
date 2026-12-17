@@ -70,146 +70,86 @@ graph TD
 
 ## 구현 예제: Python 기반 하네스
 
-간단한 Python 예제를 통해 프롬프트 체인 및 캐싱 하네스의 핵심 로직을 살펴봅니다. `lru_cache`는 인메모리(in-memory) 캐싱을 위한 좋은 시작점이며, 프로덕션 환경에서는 Redis 같은 분산 캐시 시스템을 활용할 수 있습니다.
+프롬프트 체인의 각 단계를 따로 캐시하는 하네스입니다. 표준 라이브러리만 쓰므로 그대로 실행됩니다. 여러 프로세스가 캐시를 공유해야 하면 `PromptCache` 를 Redis 구현으로 바꿉니다.
 
 ```python
-import functools
 import hashlib
-import json
 import time
+from collections import OrderedDict
+
+llm_calls = 0
 
 # 가상의 LLM API 클라이언트
-def mock_llm_api_call(prompt: str, model_name: str = "gpt-5.6-sol") -> str:
-    print(f"[LLM CALL] Model: {model_name}, Prompt: {prompt[:50]}...")
-    time.sleep(0.5) # Simulate API latency
-    return f"Response to '{prompt[:30]}...' from {model_name}"
+def mock_llm_api_call(prompt: str, model: str) -> str:
+    global llm_calls
+    llm_calls += 1
+    time.sleep(0.05)  # API 지연 흉내
+    return f"<{model}: {prompt[:40]}>"
 
 class PromptCache:
-    def __init__(self, cache_size: int = 128, ttl_seconds: int = 300):
-        self.cache = functools.lru_cache(maxsize=cache_size)(self._get_cached_item)
+    """TTL 이 있는 LRU 캐시. 키에 모델을 넣어 모델을 바꾸면 이전 응답이 나가지 않는다."""
+
+    def __init__(self, max_size: int = 128, ttl_seconds: float = 300):
+        self.max_size = max_size
         self.ttl_seconds = ttl_seconds
+        self._items: OrderedDict[str, tuple[float, str]] = OrderedDict()
 
-    def _get_cached_item(self, key_hash: str, original_prompt: str) -> dict:
-        # This method is actually called by functools.lru_cache
-        # We need a wrapper to store timestamp for TTL
-        return {"data": None, "timestamp": 0} # Placeholder, actual logic in get/set
+    @staticmethod
+    def _key(model: str, prompt: str) -> str:
+        return hashlib.sha256(f"{model}\0{prompt}".encode()).hexdigest()
 
-    def get(self, prompt: str) -> str | None:
-        key = hashlib.md5(prompt.encode('utf-8')).hexdigest()
-        cached_entry = self.cache.__wrapped__(key, prompt) # Access the wrapped function
-        if cached_entry["data"] and (time.time() - cached_entry["timestamp"] < self.ttl_seconds):
-            print(f"[CACHE HIT] for '{prompt[:30]}...' ")
-            return cached_entry["data"]
-        return None
+    def get(self, model: str, prompt: str) -> str | None:
+        key = self._key(model, prompt)
+        item = self._items.get(key)
+        if item is None:
+            return None
+        stored_at, response = item
+        if time.monotonic() - stored_at >= self.ttl_seconds:
+            del self._items[key]
+            return None
+        self._items.move_to_end(key)  # 최근에 쓴 항목을 뒤로
+        return response
 
-    def set(self, prompt: str, response: str):
-        key = hashlib.md5(prompt.encode('utf-8')).hexdigest()
-        # Update the cache using the wrapped function's mechanism
-        # functools.lru_cache does not expose a direct 'set' method for external update
-        # A custom cache dict would be better for direct TTL management
-        # For demonstration, we'll bypass lru_cache for set and use a simple dict if needed
-        # For a true LRU cache with TTL, a custom implementation or Redis/Memcached is recommended.
-        # This example primarily shows the concept rather than a production-ready cache lib integration.
-        print(f"[CACHE SET] for '{prompt[:30]}...' ")
-        # Simulate setting by calling the underlying logic if not using functools.lru_cache directly for TTL
-        # For this example, we'll demonstrate the cache lookup, assuming an external cache mechanism populates it.
-        pass # Simplified for demonstration, assume cache is populated by external mechanism
-
+    def set(self, model: str, prompt: str, response: str) -> None:
+        key = self._key(model, prompt)
+        self._items[key] = (time.monotonic(), response)
+        self._items.move_to_end(key)
+        if len(self._items) > self.max_size:
+            self._items.popitem(last=False)  # 가장 오래 안 쓴 항목 제거
 
 class LLMPromptChain:
-    def __init__(self, name: str, steps: list[dict]):
-        self.name = name
+    def __init__(self, steps: list[dict]):
         self.steps = steps
 
     def execute(self, initial_input: str, cache: PromptCache) -> str:
-        current_output = initial_input
-        print(f"\n--- Executing Chain: {self.name} ---")
-        for i, step in enumerate(self.steps):
-            step_prompt_template = step["prompt_template"]
-            step_model = step.get("model", "gpt-5.6-terra")
-            
-            # Dynamically format prompt for current step
-            # Assuming templates like "Translate the following: {input}"
-            step_prompt = step_prompt_template.format(input=current_output)
-            
-            cached_response = cache.get(step_prompt)
-            if cached_response:
-                current_output = cached_response
-            else:
-                llm_response = mock_llm_api_call(step_prompt, step_model)
-                cache.set(step_prompt, llm_response) # Store response (simplified)
-                current_output = llm_response
-            
-            print(f"Step {i+1} Output: {current_output[:50]}...")
+        output = initial_input
+        for i, step in enumerate(self.steps, 1):
+            prompt = step["prompt_template"].format(input=output)
+            cached = cache.get(step["model"], prompt)
+            print(f"  step {i}: {'hit' if cached is not None else 'miss'}")
+            if cached is None:
+                cached = mock_llm_api_call(prompt, step["model"])
+                cache.set(step["model"], prompt, cached)
+            output = cached
+        return output
 
-        return current_output
+chain = LLMPromptChain([
+    {"prompt_template": "Translate to English: {input}", "model": "gpt-5.6-sol"},
+    {"prompt_template": "Summarize in one sentence: {input}", "model": "gpt-5.6-terra"},
+])
+cache = PromptCache(ttl_seconds=1)
 
-class LLMHarness:
-    def __init__(self):
-        self.cache = PromptCache(cache_size=128, ttl_seconds=60) # 1분 TTL
-        self.chains = {}
-
-    def register_chain(self, chain_id: str, chain: LLMPromptChain):
-        self.chains[chain_id] = chain
-
-    def process_request(self, chain_id: str, initial_input: str) -> str:
-        if chain_id not in self.chains:
-            raise ValueError(f"Chain '{chain_id}' not found.")
-        
-        # First, try to get a cached response for the *entire* workflow if applicable
-        # For a full workflow cache, the key would be (chain_id + initial_input)
-        # This example focuses on step-level caching within the chain for simplicity.
-        
-        print(f"\nProcessing request for chain '{chain_id}' with input: {initial_input[:30]}...")
-        return self.chains[chain_id].execute(initial_input, self.cache)
-
-# --- Usage Example ---
-harness = LLMHarness()
-
-# Define a translation and summarization chain
-translate_summarize_chain = LLMPromptChain(
-    name="Translation and Summarization",
-    steps=[
-        {"prompt_template": "Translate the following Korean text to English: '{input}'", "model": "gpt-5.6-sol"},
-        {"prompt_template": "Summarize the following English text in one sentence: '{input}'", "model": "gpt-5.6-terra"}
-    ]
-)
-harness.register_chain("korean_to_english_summary", translate_summarize_chain)
-
-# First request (cache miss)
-result1 = harness.process_request(
-    "korean_to_english_summary",
-    "안녕하세요. 오늘 날씨가 정말 좋네요. 점심은 맛있게 드셨나요?"
-)
-print(f"Final Result 1: {result1}\n")
-
-# Second request with slightly different input for semantic caching concept, but exact match here
-# This will still be a cache miss for the initial translation step as input is different.
-result2 = harness.process_request(
-    "korean_to_english_summary",
-    "안녕! 오늘 날씨가 좋네요. 저녁은 뭘 드실 건가요?"
-)
-print(f"Final Result 2: {result2}\n")
-
-# Third request, same as first one (should hit cache for first step if TTL allows)
-result3 = harness.process_request(
-    "korean_to_english_summary",
-    "안녕하세요. 오늘 날씨가 정말 좋네요. 점심은 맛있게 드셨나요?"
-)
-print(f"Final Result 3: {result3}\n")
-
-# Demonstrate TTL expiring
-print("\nWaiting for cache to expire (simulated)... ")
-time.sleep(61) # Wait > 60 seconds TTL
-
-result4 = harness.process_request(
-    "korean_to_english_summary",
-    "안녕하세요. 오늘 날씨가 정말 좋네요. 점심은 맛있게 드셨나요?"
-)
-print(f"Final Result 4: {result4}\n")
+first = chain.execute("오늘 날씨가 정말 좋네요.", cache)          # miss, miss
+assert chain.execute("오늘 날씨가 정말 좋네요.", cache) == first   # hit, hit
+assert llm_calls == 2
+chain.execute("저녁은 뭘 드실 건가요?", cache)                    # 입력이 다르면 miss, miss
+assert llm_calls == 4
+time.sleep(1.1)
+chain.execute("오늘 날씨가 정말 좋네요.", cache)                  # TTL 만료 → miss, miss
+assert llm_calls == 6
 ```
 
-위 코드는 `PromptCache`와 `LLMPromptChain` 클래스를 통해 캐싱과 체인 실행 로직을 분리하고, `LLMHarness`가 이를 오케스트레이션하는 방식을 보여줍니다. 실제 프로덕션 환경에서는 `PromptCache`에 Redis와 같은 분산 캐시 스토리지를 통합하고, `functools.lru_cache` 대신 TTL과 eviction 정책을 직접 관리하는 캐싱 라이브러리를 사용해야 합니다.
+단계별 캐시가 이득인 경우는 앞 단계의 출력이 같을 때뿐입니다. 앞 단계가 캐시에서 나오지 않고 모델이 매번 조금씩 다른 문장을 내면 뒤 단계도 전부 미스가 됩니다. 체인 전체 입력이 자주 반복된다면 `(체인 버전, 입력)` 을 키로 최종 결과를 한 번 더 캐시합니다. 사용자별 데이터가 프롬프트에 들어가면 키에도 사용자나 테넌트 구분을 넣어야 다른 사람의 응답이 나가지 않습니다.
 
 ## 트레이드오프
 

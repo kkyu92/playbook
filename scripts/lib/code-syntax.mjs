@@ -1,9 +1,11 @@
 /**
- * 코드 블록 문법 검사 — 각 언어의 실제 파서로 파싱만 한다 (실행 X).
+ * 코드 블록 문법 검사 — 각 언어의 실제 파서로 파싱만 한다 (예제는 실행 X).
  *
  * MDX 컴파일러는 펜스 안을 보지 않아, 닫는 괄호가 빠지거나 따옴표가 겹친 예제가 "정상" 으로 통과했다 (cycle 1750).
  *
  * - python → `python3` 의 ast.parse, json → JSON.parse, js/ts → typescript
+ * - python 은 추가로 import 누락(표준 라이브러리·np·pd)과 null/true/false 를 잡는다 (cycle 1753). 그 밖의 정의 안 된 이름은
+ *   일부러 줄인 조각이 많아 보지 않는다.
  * - 의사코드는 ```text, 주석 있는 JSON 은 ```jsonc, 한 줄에 하나인 JSON 은 ```jsonl 로 표기하면 대상에서 빠진다.
  * - js/ts 는 `{ ... }` 같은 생략 표기가 든 블록을 건너뛴다 (일부러 줄인 조각).
  * - bash 는 `<자리표시자>` 가 리다이렉션으로 읽혀 오탐이 대부분이라 보지 않는다.
@@ -36,13 +38,52 @@ export function extractCodeBlocks(body) {
 }
 
 const PY_CHECK = `
-import ast, json, sys, warnings
+import ast, importlib, json, symtable, sys, warnings
 warnings.simplefilter("ignore")
-out = []
-for code in json.load(sys.stdin):
+STDLIB = set(sys.stdlib_module_names) - {"antigravity", "this"}  # import 하면 부작용이 있는 모듈 제외
+JSON_LITERALS = {"null": "None", "true": "True", "false": "False"}
+
+def has_attr(module, attr):
     try:
-        ast.parse(code)
-        out.append(None)
+        return hasattr(importlib.import_module(module), attr)
+    except Exception:
+        return False
+
+def bound_names(table):
+    return {s.get_name() for s in table.get_symbols() if s.is_assigned() or s.is_imported() or s.is_namespace()}
+
+def unbound_names(table, module_bound):
+    out = set()
+    for s in table.get_symbols():
+        free = s.is_global() if table.get_type() != "module" else True
+        if free and s.is_referenced() and s.get_name() not in module_bound:
+            out.add(s.get_name())
+    for child in table.get_children():
+        out |= unbound_names(child, module_bound)
+    return out
+
+def missing_names(code, tree, earlier):
+    table = symtable.symtable(code, "block", "exec")
+    bound = bound_names(table) | earlier
+    unbound = unbound_names(table, bound)
+    earlier |= bound
+    if any(isinstance(n, ast.ImportFrom) and n.names[0].name == "*" for n in ast.walk(tree)):
+        return None
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Name) and n.id in unbound and n.id in JSON_LITERALS:
+            return [n.lineno, f"{n.id} 은 Python 이름이 아님 — {JSON_LITERALS[n.id]}"]
+        if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in unbound:
+            name = n.value.id
+            if name in ("np", "pd") or (name in STDLIB and has_attr(name, n.attr)):
+                return [n.lineno, f"{name}.{n.attr} 를 쓰는데 {name} import 가 없음"]
+    return None
+
+out = []
+scopes = {}
+for doc, code in json.load(sys.stdin):
+    try:
+        tree = ast.parse(code)
+        out.append(missing_names(code, tree, scopes.setdefault(doc, set())))
     except SyntaxError as e:
         out.append([e.lineno or 1, e.msg])
     except ValueError as e:
@@ -50,6 +91,7 @@ for code in json.load(sys.stdin):
 json.dump(out, sys.stdout)
 `;
 
+/** @param {Array<[number, string]>} codes - [글 번호, 코드]. 같은 글의 앞 블록에서 정의한 이름은 이어 쓸 수 있다 */
 function checkPython(codes) {
   const r = spawnSync("python3", ["-I", "-c", PY_CHECK], {
     input: JSON.stringify(codes),
@@ -102,7 +144,7 @@ export async function findCodeSyntaxErrors(bodies) {
     }
   }
   if (python.length > 0) {
-    const errs = checkPython(python.map((p) => p.block.code));
+    const errs = checkPython(python.map((p) => [p.i, p.block.code]));
     python.forEach((p, k) => add(p.i, p.block, errs[k]));
   }
   return results;

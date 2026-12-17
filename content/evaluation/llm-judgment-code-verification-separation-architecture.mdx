@@ -88,32 +88,35 @@ graph TD
 ```
 
 ### Code Verification Example
-Consider an agent tasked with fetching data and summarizing it. The LLM might generate a Python script to query a database. Before execution, the script must be verified.
+Consider an agent tasked with summarizing order rows. The LLM generates a Python function for it. Before its result is trusted, the function must be verified.
 
 ```python
+import ast
+import json
+import subprocess
+import sys
+
 # LLM Judgment Module Output (example)
 llm_generated_code = """
-import pandas as pd
-import sqlalchemy
-
-def fetch_and_process_data(db_url, query):
-    engine = sqlalchemy.create_engine(db_url)
-    df = pd.read_sql(query, engine)
-    # Simple processing, potentially flawed
-    df['total_amount'] = df['quantity'] * df['price']
-    return df.to_json()
+def total_by_item(rows):
+    totals = {}
+    for row in rows:
+        totals[row["item"]] = totals.get(row["item"], 0) + row["quantity"] * row["price"]
+    return totals
 """
 
-# Code Verification Module Logic
-import ast
-import inspect
-import io
-import contextlib
-import unittest
+# 자식 프로세스에서 실행할 코드: 생성된 코드를 정의하고 함수 하나만 호출해 JSON 으로 돌려준다
+RUNNER = """
+import json, sys
+job = json.load(sys.stdin)
+env = {}
+exec(job["code"], env)
+print(json.dumps(env[job["func"]](*job["args"])))
+"""
 
 class CodeVerifier:
-    def __init__(self, safe_globals=None):
-        self.safe_globals = safe_globals if safe_globals is not None else {}
+    FORBIDDEN_MODULES = {"os", "subprocess", "shutil", "sys", "socket", "ctypes", "importlib"}
+    FORBIDDEN_CALLS = {"eval", "exec", "compile", "open", "__import__"}
 
     def is_syntax_valid(self, code):
         try:
@@ -122,70 +125,50 @@ class CodeVerifier:
         except SyntaxError as e:
             return False, f"Syntax Error: {e}"
 
-    def check_unsafe_imports(self, code):
-        forbidden_modules = ['os', 'subprocess', 'shutil', 'sys']
-        tree = ast.parse(code)
-        for node in ast.walk(tree):
-            if isinstance(node, (ast.Import, ast.ImportFrom)):
-                modules = []
-                if isinstance(node, ast.Import):
-                    modules.extend([n.name for n in node.names])
-                else: # ast.ImportFrom
-                    modules.append(node.module)
-                for module in modules:
-                    if module in forbidden_modules or any(module.startswith(f + '.') for f in forbidden_modules):
-                        return False, f"Forbidden import '{module}' detected."
-        return True, "No forbidden imports"
+    def check_unsafe_usage(self, code):
+        for node in ast.walk(ast.parse(code)):
+            names = []
+            if isinstance(node, ast.Import):
+                names = [a.name for a in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                names = [node.module or ""]
+            for name in names:
+                if name.split(".")[0] in self.FORBIDDEN_MODULES:
+                    return False, f"Forbidden import '{name}' detected."
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in self.FORBIDDEN_CALLS:
+                return False, f"Forbidden call '{node.func.id}' detected."
+        return True, "No forbidden imports or calls"
 
-    def execute_and_capture_output(self, code, func_name, *args, **kwargs):
-        stdout_capture = io.StringIO()
-        stderr_capture = io.StringIO()
-        result = None
-        error = None
-
+    def execute(self, code, func_name, *args, timeout=5):
+        """별도 프로세스에서 실행한다. 무한 루프는 timeout 으로 끊고, 환경 변수(API 키)는 넘기지 않는다."""
+        job = json.dumps({"code": code, "func": func_name, "args": args})
         try:
-            # Create a restricted execution environment
-            local_env = self.safe_globals.copy()
-            exec(code, {"__builtins__": None, **local_env}) # Restricted builtins
-            func = local_env.get(func_name)
-
-            if func:
-                with contextlib.redirect_stdout(stdout_capture), \
-                     contextlib.redirect_stderr(stderr_capture):
-                    result = func(*args, **kwargs)
-            else:
-                error = f"Function '{func_name}' not found in the generated code."
-        except Exception as e:
-            error = str(e)
-
-        return result, error, stdout_capture.getvalue(), stderr_capture.getvalue()
+            proc = subprocess.run([sys.executable, "-I", "-c", RUNNER], input=job, env={},
+                                  capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            return None, f"Timed out after {timeout}s"
+        if proc.returncode != 0:
+            return None, proc.stderr.strip().splitlines()[-1]
+        return json.loads(proc.stdout), None
 
 # Usage Example
-verifier = CodeVerifier(safe_globals={'pd': pd, 'sqlalchemy': sqlalchemy, 'create_engine': sqlalchemy.create_engine})
+verifier = CodeVerifier()
 
 # 1. Syntax Check
-syntax_ok, syntax_msg = verifier.is_syntax_valid(llm_generated_code)
-print(f"Syntax Check: {syntax_ok} - {syntax_msg}") # Expected: True - Syntax OK
+print(verifier.is_syntax_valid(llm_generated_code))      # (True, 'Syntax OK')
 
-# 2. Safety Check (Forbidden Imports)
-safe_imports, import_msg = verifier.check_unsafe_imports(llm_generated_code)
-print(f"Safety Check: {safe_imports} - {import_msg}") # Expected: True - No forbidden imports
+# 2. Safety Check
+print(verifier.check_unsafe_usage(llm_generated_code))   # (True, 'No forbidden imports or calls')
 
-# 3. Functional Execution (requires mock DB or actual DB setup for full test)
-# For demonstration, assume a mock function or skip actual DB for safety
-# result, error, stdout, stderr = verifier.execute_and_capture_output(
-#     llm_generated_code,
-#     'fetch_and_process_data',
-#     'sqlite:///:memory:',
-#     'SELECT quantity, price FROM sales'
-# )
-# print(f"Execution Result: {result}, Error: {error}, Stdout: {stdout}, Stderr: {stderr}")
-
-# In a real scenario, a test harness would mock DB, check DataFrame schema, data types, etc.
-# For example, checking if 'total_amount' column exists and is numeric.
+# 3. Functional Execution — 기대값과 비교해야 검증이 된다
+rows = [{"item": "a", "quantity": 2, "price": 10}, {"item": "a", "quantity": 1, "price": 5}]
+result, error = verifier.execute(llm_generated_code, "total_by_item", rows)
+assert error is None and result == {"a": 25}, (result, error)
 ```
 
-This Python example demonstrates a simplified `CodeVerifier` that performs static analysis (syntax, forbidden imports) and sets up an environment for safe execution. A full-fledged verification module in a production system would involve a comprehensive test harness, potentially sandboxed environments, and integration with robust assertion libraries to validate the semantic correctness and side effects of the generated code against predefined expectations or schemas. This rigorous approach dramatically reduces the risk of deploying hallucinated or erroneous code generated by the LLM.
+> **이 검사는 보안 경계가 아니다.** 이름 기반 금지 목록은 우회할 수 있고(`getattr`, `().__class__` 등), `exec` 에 `{"__builtins__": None}` 을 주는 방식도 마찬가지다. 여기서는 실수를 빨리 거르는 용도로만 쓰고, 신뢰할 수 없는 코드는 네트워크와 파일 접근을 막은 컨테이너나 microVM 안에서 실행한다.
+
+This Python example demonstrates a simplified `CodeVerifier` that performs static analysis (syntax, forbidden imports and calls) and runs the code in a separate process with a timeout. A full-fledged verification module in a production system would involve a comprehensive test harness, potentially sandboxed environments, and integration with robust assertion libraries to validate the semantic correctness and side effects of the generated code against predefined expectations or schemas. This rigorous approach dramatically reduces the risk of deploying hallucinated or erroneous code generated by the LLM.
 
 ### Trends and Future Outlook (2026)
 By 2026, the demand for verifiable and explainable AI will be paramount. This architectural pattern aligns perfectly with these trends:

@@ -109,7 +109,7 @@ def validate_tool_input(schema):
                     raise ValueError(f"Unexpected argument: {key}")
 
             return func(*args, **kwargs)
-        return decorator
+        return wrapper
     return decorator
 
 @validate_tool_input({"file_path": str, "content": str, "overwrite": bool})

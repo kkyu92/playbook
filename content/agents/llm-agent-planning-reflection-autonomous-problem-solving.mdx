@@ -34,13 +34,16 @@ Planning은 에이전트가 복잡한 목표 달성을 위해 일련의 논리�
 CoT 활용 Planning Python 예시입니다. (Mock LLM 사용)
 
 ```python
+from types import SimpleNamespace
+
 class MockLLM:
     def __init__(self, responses): self.responses = responses; self.call_count = 0
+    @property
     def completions(self): return self
     def create(self, model, messages, temperature):
         response = self.responses[self.call_count % len(self.responses)]
         self.call_count += 1
-        return type('obj', (object,), {'choices': [{'message': {'content': response}}]})()
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=response))])
 
 mock_llm_responses = [
     "단계 1: 문제 이해 및 목표 정의.",

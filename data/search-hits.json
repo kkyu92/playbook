@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1342,
+  "totalInvocations": 1344,
   "skipped": 33,
-  "searched": 1309,
-  "hit": 697,
+  "searched": 1311,
+  "hit": 699,
   "noMatch": 612,
-  "lastUpdated": "2026-12-17T00:49:28.065Z",
+  "lastUpdated": "2026-12-17T00:59:58.311Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 16,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -402,7 +402,7 @@
     "project-ops/production-db-ai-agent-guardrails": 2,
     "agents/ai-agent-control-accountability-guardrails": 1,
     "infrastructure/cloud-cost-runaway-guardrails-sentry-alerting": 1,
-    "harness-engineering/llm-cost-optimization-token-streaming-caching-systems": 2,
+    "harness-engineering/llm-cost-optimization-token-streaming-caching-systems": 3,
     "harness-engineering/rag-system-chunking-embedding-optimization": 2,
     "context-engineering/claude-code-session-context-persistence-ctx-plugin": 1,
     "context-engineering/on-device-vector-db-jit-semantic-search": 2,
@@ -454,14 +454,18 @@
     "prompt-engineering/on-device-llm-inference-efficiency-patterns": 4,
     "agents/llm-autonomous-agents-strategic-tool-orchestration": 1,
     "context-engineering/local-llm-integration-playbook-knowledge-hub": 1,
-    "harness-engineering/llm-deployment-caching-strategies-inference-optimization": 1,
-    "harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows": 1,
+    "harness-engineering/llm-deployment-caching-strategies-inference-optimization": 2,
+    "harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows": 2,
     "project-ops/ai-native-engineering-workflow-automation-quality": 1,
     "project-ops/ai-agent-workflow-automated-verification-streamlining": 1,
     "evaluation/eval-driven-development-llm-output-validation": 1,
     "solutions/mdx/_compiled-truth": 1,
     "android-ai/aicore": 1,
-    "project-ops/llm-privacy-setting-drift-detection-monitoring": 1
+    "project-ops/llm-privacy-setting-drift-detection-monitoring": 1,
+    "harness-engineering/claude-code-harness-responsiveness-prompt-tool-optimization": 1,
+    "agents/multi-agent-system-error-minimization-patterns": 1,
+    "evaluation/llm-output-validation-pipeline-enhancement": 1,
+    "infrastructure/sandbox-integrity-worker-llm-execution-environments": 1
   },
   "noMatchQueries": [
     {
@@ -583,6 +587,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 121,
-  "totalQueries": 1386
+  "keywordSearched": 123,
+  "totalQueries": 1388
 }

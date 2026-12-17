@@ -47,6 +47,8 @@ connections: [prompt-engineering/llm-prompt-optimization-role-definition-constra
 ## 측정 스크립트 버그 패턴
 
 ```python
+import re
+
 # ❌ 버그 버전 — YAML list만 감지
 m = re.search(r'connections:\s*\n((?:\s*-\s*.+\n)*)', content)
 if m:
@@ -55,6 +57,8 @@ if m:
 ```
 
 ```python
+import re
+
 # ✅ 수정 버전 — 양쪽 형식 모두 처리
 # YAML list
 m = re.search(r'connections:\s*\n((?:[ \t]+-[ \t]+.+\n?)*)', content)

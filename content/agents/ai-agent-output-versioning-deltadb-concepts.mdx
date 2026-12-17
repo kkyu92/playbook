@@ -52,6 +52,7 @@ DeltaDB를 활용하면 LLM 출력 검증 파이프라인의 견고성을 크게
 ```python
 import hashlib
 import json
+import os
 import time
 
 class AgentDelta:
@@ -86,7 +87,6 @@ class AgentDelta:
 class DeltaDBManager:
     def __init__(self, storage_path="deltadb_repo/"):
         self.storage_path = storage_path
-        import os
         os.makedirs(storage_path, exist_ok=True)
 
     def save_delta(self, delta: AgentDelta):

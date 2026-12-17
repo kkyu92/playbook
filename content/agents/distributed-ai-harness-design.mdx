@@ -183,7 +183,7 @@ def process_ai_task(task_payload: Dict[str, Any]) -> Dict[str, Any]:
         logging.error(f"Error processing task {task_id}: {e}")
         raise
 
-def worker_main(mq_client: MockMessageQueueClient, ss_client: MockStateStoreClient):
+def worker_main(mq_client: MockMessageQueueClient, ss_client: MockStateStoreClient, stop_when_empty: bool = False):
     logging.basicConfig(level=logging.INFO)
     logging.info("AI Worker started. Waiting for messages...")
 
@@ -202,6 +202,8 @@ def worker_main(mq_client: MockMessageQueueClient, ss_client: MockStateStoreClie
                 logging.error(f"Failed to process task {task_id}: {e}")
                 ss_client.update_task_status(task_id, "FAILED", {"error": str(e)})
                 mq_client.nack_message(task_id, requeue=True) # Or send to DLQ
+        elif stop_when_empty:
+            return
         else:
             time.sleep(1) # Wait for new messages
 
@@ -216,10 +218,9 @@ if __name__ == "__main__":
     mock_mq.queue.append({"task_id": "task-003", "type": "text_generation", "data": {"prompt": "Summarize recent AI trends."}});
     mock_mq.queue.append({"task_id": "task-004", "type": "unknown_task", "data": {"foo": "bar"}}); # This will fail
 
-    # Run the worker for a few cycles
-    for _ in range(5): # Process 5 messages or wait
-        worker_main(mock_mq, mock_ss)
-        print(f"Current State Store: {mock_ss.store}")
+    # 예제는 큐가 비면 끝낸다. 운영 워커는 stop_when_empty 없이 계속 대기한다
+    worker_main(mock_mq, mock_ss, stop_when_empty=True)
+    print(f"Current State Store: {mock_ss.store}")
 
 ```
 

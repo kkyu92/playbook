@@ -85,7 +85,7 @@ class Agent:
         for msg in messages:
             if msg['recipient'] == self.name:
                 print(f"{self.name} received: {msg['content']}")
-                return msg
+                return msg['content']
         return None
 
     def decide(self, received_message=None):
@@ -146,16 +146,12 @@ for i in range(3):
         action_b = agent_b.act(agent_b_decision)
         if action_b: messages_queue.append(action_b)
 
-    # Clear messages for next round, or process them more deliberately
-    # For simplicity, we process and then clear relevant ones
-    new_messages_queue = []
-    for msg in messages_queue:
-        if msg['recipient'] == "AgentA" and msg['content']['type'] == "acceptance":
-            environment["assigned_tasks"].append(msg['content']['task'])
-            print(f"Environment updated: {msg['content']['task']} assigned.")
-        else:
-            new_messages_queue.append(msg) # Keep messages for other agents if any
-    messages_queue = new_messages_queue
+    # 수락된 작업을 환경에 반영하고, 다음 라운드에는 이번에 AgentB 가 보낸 답만 넘긴다
+    # (이미 읽은 메시지를 남겨두면 같은 제안을 매 라운드 다시 처리한다)
+    if agent_b_decision and agent_b_decision["type"] == "acceptance":
+        environment["assigned_tasks"].append(agent_b_decision["task"])
+        print(f"Environment updated: {agent_b_decision['task']} assigned.")
+    messages_queue = [action_b] if agent_b_decision else []
 
 print("\nFinal Environment State:", environment)
 ```

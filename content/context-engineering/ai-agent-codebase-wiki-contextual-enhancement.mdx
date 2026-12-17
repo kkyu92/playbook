@@ -142,7 +142,7 @@ if __name__ == "__main__":
     # In a real scenario, this would interact with a persistent vector DB and a version-controlled repo
     mock_vector_db = type('MockVectorDB', (), {
         'embed_query': lambda self, q: [0.1, 0.2, 0.3], # Simplified
-        'search': lambda self, emb, k: [
+        'search': lambda self, emb, top_k: [
             {'filepath': 'src/services/user-auth/.wiki/decision_oauth_flow.md', 'score': 0.95, 'content': 'OAuth 2.0 Flow Decision Rationale...'}, 
             {'filepath': 'src/config/.wiki/security_best_practices.md', 'score': 0.88, 'content': 'Security Best Practices...'}
         ]

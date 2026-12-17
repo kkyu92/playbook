@@ -46,30 +46,43 @@ LLM이 생성한 코드를 다시 LLM에 입력하여 코드가 어떤 문제를
 전통적인 정적 분석 도구(Lint, Type Checker)는 기본이지만, 더 나아가 코드의 호출 그래프와 종속성을 분석하여 비정상적인 외부 호출이나 불필요한 권한 요청을 감지해야 합니다. `lake comparator`의 아이디어처럼, 신뢰할 수 있는 공리(approved libraries, APIs)만을 사용하도록 제한하는 메커니즘을 구축합니다.
 
 ```python
-# LLM이 생성한 코드 예시
+import ast
+
+# LLM이 생성한 코드 (검증할 때는 소스 문자열로 다룬다)
+generated = """
+from os import system as run
+
 def is_prime(n: int) -> bool:
-    if n < 2: 
-        return False
-    for i in range(2, int(n**0.5) + 1):
-        if n % i == 0:
-            return False
-    return True
+    run("echo hi")
+    return n > 1 and all(n % i for i in range(2, int(n**0.5) + 1))
+"""
 
-# 정적 분석 (예: Mypy, Pylint)
-# mypy --strict is_prime_module.py
-# pylint is_prime_module.py
+def find_forbidden_calls(source: str, forbidden: set[str]) -> list[str]:
+    """별칭을 원래 이름으로 되돌린 뒤 금지 목록과 비교한다."""
+    tree = ast.parse(source)
+    alias: dict[str, str] = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for a in node.names:
+                alias[a.asname or a.name.split(".")[0]] = a.name if a.asname else a.name.split(".")[0]
+        elif isinstance(node, ast.ImportFrom):
+            for a in node.names:
+                alias[a.asname or a.name] = f"{node.module}.{a.name}"
 
-# 종속성 감사 (간단한 예시: 금지된 함수 호출 검사)
-def check_forbidden_calls(code: str, forbidden_functions: list) -> list:
-    found_forbidden = []
-    for func_name in forbidden_functions:
-        if f"import {func_name}" in code or f"from {func_name}" in code or f"{func_name}(" in code:
-            found_forbidden.append(func_name)
-    return found_forbidden
+    found = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            head, _, rest = ast.unparse(node.func).partition(".")
+            name = alias.get(head, head) + (f".{rest}" if rest else "")
+            if name in forbidden:
+                found.append(f"{node.lineno}행: {name}")
+    return found
 
-forbidden = ["os.system", "eval", "subprocess.run"]
-print(f"Forbidden calls found: {check_forbidden_calls(is_prime.__code__.co_consts[1] if hasattr(is_prime, '__code__') else '', forbidden)}") # Simplified for demo
+print(find_forbidden_calls(generated, {"os.system", "eval", "subprocess.run"}))
+# ['5행: os.system']
 ```
+
+문자열 검색으로 `os.system(` 을 찾으면 위 예시의 `from os import system as run` 을 놓칩니다. AST 검사도 `getattr(os, 'sys' + 'tem')` 같은 동적 접근은 잡지 못하므로, 실수를 거르는 용도로 쓰고 실제 차단은 다음 절의 격리 실행이 맡습니다. Mypy(`mypy --strict`)와 Pylint 는 별도로 실행합니다.
 
 ### 3. 동적 런타임 검증 및 샌드박싱
 
@@ -78,15 +91,15 @@ print(f"Forbidden calls found: {check_forbidden_calls(is_prime.__code__.co_const
 ```python
 # Property-Based Testing (Hypothesis 예시)
 from hypothesis import given, strategies as st
+from generated_module import is_prime  # 생성된 코드를 저장한 파일
 
 @given(st.integers(min_value=-100, max_value=100))
 def test_is_prime_properties(num):
-    if num < 2:
-        assert not is_prime(num)
-    # 추가적인 속성 검증 로직
+    # 느리지만 명백히 맞는 정의와 비교한다
+    assert is_prime(num) == (num > 1 and all(num % i for i in range(2, num)))
 
 # 샌드박스 실행 (예시: Docker 또는 경량 컨테이너)
-# docker run --rm -v $(pwd)/code:/app/code python:3.9 python /app/code/run_tests.py
+# docker run --rm --network none --read-only --memory 512m -v "$PWD/code:/app/code:ro" python:3.13-slim python /app/code/run_tests.py
 ```
 
 ### 4. 형식 검증 (Formal Verification) 및 증명 지원

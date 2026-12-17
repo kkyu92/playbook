@@ -24,6 +24,20 @@ describe("findCodeSyntaxErrors", () => {
     expect(await check("text", "A → B")).toEqual([]);
   });
 
+  it("Python: import 누락과 JSON 리터럴을 잡는다", async () => {
+    expect(await check("python", "x = 1\nm = re.search('a', 'b')")).toMatchObject([{ line: 5 }]);
+    expect(await check("python", "def f():\n    return os.path.join('a')\ndef g():\n    import os")).toHaveLength(1);
+    expect(await check("python", 'x = {"a": null}')).toHaveLength(1);
+    expect(await check("python", "df = pd.DataFrame()")).toHaveLength(1);
+  });
+
+  it("Python: 조각 코드와 앞 블록에서 이어지는 이름은 통과", async () => {
+    expect(await check("python", "queue.append(task)\nrouter.run(request)")).toEqual([]);
+    expect(await check("python", "def f(time):\n    return time.time()")).toEqual([]);
+    const body = "```python\nimport json\n```\n\n```python\njson.dumps({})\n```";
+    expect((await findCodeSyntaxErrors([body, "```python\njson.dumps({})\n```"])).map((r) => r.length)).toEqual([0, 1]);
+  });
+
   it("본문 여러 개의 결과가 섞이지 않는다", async () => {
     const bad = "```python\nx = (\n```";
     const ok = "```python\nx = 1\n```";

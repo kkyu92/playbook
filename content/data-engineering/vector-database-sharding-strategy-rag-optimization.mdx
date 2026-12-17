@@ -72,9 +72,8 @@ class ShardedVectorClient:
 # 사용 예시
 if __name__ == '__main__':
     client = ShardedVectorClient(['node-1', 'node-2', 'node-3'])
-    loop = asyncio.get_event_loop()
-    # query_vec = [0.1, 0.2, ...]
-    # results = loop.run_until_complete(client.search(query_vec))
+    results = asyncio.run(client.search([0.1, 0.2, 0.3], top_k=2))
+    print(results)
 ```
 
 ## 트레이드오프
