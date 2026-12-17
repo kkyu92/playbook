@@ -11,7 +11,7 @@ tags:
   - reliability
   - harness-engineering
 confidence: 1
-connections: [agents/ai-agent-rag-integration-hallucination-reduction, agents/ai-agent-robust-tool-error-recovery, agents/llm-agent-stable-tool-use-production-environments, harness-engineering/agent-loop-engineering-harness-design-principles, harness-engineering/claude-autonomous-vulnerability-harness-architecture, context-engineering/claude-code-agent-persistent-memory-ctx-integration, evaluation/rag-application-evaluation-retrieval-generation-quality, context-engineering/karpathy-llm-wiki-agent-knowledge-retrieval-playbook]
+connections: [agents/ai-agent-rag-integration-hallucination-reduction, agents/ai-agent-robust-tool-error-recovery, agents/llm-agent-stable-tool-use-production-environments, harness-engineering/agent-loop-engineering-harness-design-principles, harness-engineering/claude-autonomous-vulnerability-harness-architecture, infrastructure/claude-code-ctx-plugin-context-persistence, evaluation/rag-application-evaluation-retrieval-generation-quality, context-engineering/karpathy-llm-wiki-agent-knowledge-retrieval-playbook]
 status: draft
 description: Claude Cookbook을 활용하여 AI 에이전트 및 RAG 시스템의 구축, 운영, 유지보수 패턴을 강화하는 전략과 실전 가이드.
 type: entry
@@ -120,7 +120,7 @@ def agent_with_tool_use(prompt: str):
 ```
 
 ### 세션 관리 및 장기 기억 (Session Management & Long-Term Memory)
-에이전트가 여러 턴(Turn)에 걸쳐 일관된 대화 맥락을 유지하고 사용자 기억을 활용하는 것은 중요한 운영 패턴이다. Cookbook은 과거 대화 기록(Conversation History)을 효율적으로 요약(Summarization)하거나 외부 벡터 데이터베이스(Vector Database)와 연동하여 장기 기억을 구현하는 방법을 다룬다. `context-engineering/claude-code-agent-persistent-memory-ctx-integration`과 같이 에이전트의 세션 컨텍스트를 지속시키는 전략은 필수적이다. 이는 장기적인 상호작용이 필요한 서비스에서 사용자 경험을 크게 향상시킨다.
+에이전트가 여러 턴(Turn)에 걸쳐 일관된 대화 맥락을 유지하고 사용자 기억을 활용하는 것은 중요한 운영 패턴이다. Cookbook은 과거 대화 기록(Conversation History)을 효율적으로 요약(Summarization)하거나 외부 벡터 데이터베이스(Vector Database)와 연동하여 장기 기억을 구현하는 방법을 다룬다. `infrastructure/claude-code-ctx-plugin-context-persistence`과 같이 에이전트의 세션 컨텍스트를 지속시키는 전략은 필수적이다. 이는 장기적인 상호작용이 필요한 서비스에서 사용자 경험을 크게 향상시킨다.
 
 ## RAG 패턴 적용 (Applying RAG Patterns)
 RAG는 LLM의 지식 한계와 할루시네이션(Hallucination) 문제를 보완하는 강력한 패턴이다. Claude Cookbook은 효과적인 RAG 시스템 구축을 위한 데이터 준비부터 검색, 생성까지의 전 과정을 상세히 다룬다.
@@ -195,7 +195,7 @@ graph TD
 Claude Cookbook 패턴을 활용하여 에이전트 및 RAG 시스템을 구축할 때 다음 항목들을 검증해야 한다.
 
 *   - [ ] **도구 사용 견고성**: 에이전트가 외부 도구를 호출할 때, 예외 상황(API 타임아웃, 오류 응답)에 대한 재시도 로직과 폴백 메커니즘이 정상적으로 작동하는가?
-*   - [ ] **세션 일관성**: 장기 대화에서 에이전트가 이전 대화 맥락과 사용자 기억을 정확히 유지하고 활용하는지, `context-engineering/claude-code-agent-persistent-memory-ctx-integration` 패턴이 적용되었는가?
+*   - [ ] **세션 일관성**: 장기 대화에서 에이전트가 이전 대화 맥락과 사용자 기억을 정확히 유지하고 활용하는지, `infrastructure/claude-code-ctx-plugin-context-persistence` 패턴이 적용되었는가?
 *   - [ ] **RAG 검색 품질**: 임베딩 생성 파이프라인이 최신 데이터로 주기적으로 업데이트되며, 검색된 문서들이 질문에 대한 관련성 높은 정보를 충분히 포함하는가? (평가 지표: NDCG@k, Recall@k)
 *   - [ ] **할루시네이션 방지**: RAG 시스템의 답변이 검색된 원본 문서와 일치하는지 자동으로 검증하는 `evaluation/generative-ai-hallucination-automated-detection-evaluation` 프로세스가 구현되었는가?
 *   - [ ] **비용 효율성**: 토큰 사용량 모니터링 시스템이 구축되어 있으며, 불필요한 LLM 호출을 줄이기 위한 캐싱 전략이나 컨텍스트 압축 기법이 적용되었는가? (`agents/ai-agent-runaway-cost-prevention-control-systems` 참조)

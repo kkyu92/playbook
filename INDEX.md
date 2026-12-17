@@ -1,5 +1,5 @@
 # Playbook Wiki Index
-Updated: 2026-12-18T19:56:08.634Z
+Updated: 2026-12-18T19:56:09.003Z
 
 ## 엔트리 (1153개)
 
@@ -111,9 +111,9 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Claude 5 Context Engineering: 최신 모델을 위한 프롬프트 최적화](wiki/context-engineering/claude-5-context-engineering-prompt-optimization) — confidence: 1, status: draft
 - [Claude 5 Fable Integration — Advanced LLM Worker Harness for Compounding Automation](wiki/context-engineering/claude-5-fable-llm-worker-harness-compounding-automation) — confidence: 1, status: draft
 - [Claude Code Context Engineering - Playbook 기반 복잡한 도메인 문제 해결 전략](wiki/context-engineering/claude-code-advanced-context-playbook-strategy) — confidence: 1, status: draft
-- [Claude Code 에이전트 영구 메모리 — CTX 도입을 통한 세션 지속성 확보](wiki/context-engineering/claude-code-agent-persistent-memory-ctx-integration) — confidence: 1, status: draft
+- [Claude Code 에이전트 영구 메모리 — CTX 도입을 통한 세션 지속성 확보](wiki/context-engineering/claude-code-agent-persistent-memory-ctx-integration) — confidence: 1, status: archived
 - [Claude Code Agent View: AI Worker Orchestration for Enhanced Playbook Efficiency](wiki/context-engineering/claude-code-agent-view-worker-management-integration) — confidence: 1, status: draft
-- [Claude Code Harness Visibility — Component Introspection with ccinv CLI](wiki/context-engineering/claude-code-harness-component-visibility-ccinv) — confidence: 1, status: draft
+- [ccinv — Claude Code 에 설치된 스킬·훅·에이전트 한눈에 보기](wiki/context-engineering/claude-code-harness-component-visibility-ccinv) — confidence: 1, status: draft
 - [Claude Code Harness Architecture: Large Codebase Integration Patterns](wiki/context-engineering/claude-code-harness-large-codebase-architecture-patterns) — confidence: 1, status: draft
 - [Claude Code Session Context Persistence — Leveraging CTX Plugin for Memory Management](wiki/context-engineering/claude-code-session-context-persistence-ctx-plugin) — confidence: 1, status: archived
 - [Claude Code 세션 관제 — 웹/모바일 기반 개발 워크플로우 효율화](wiki/context-engineering/claude-code-session-web-mobile-monitoring-implementation) — confidence: 1, status: draft
@@ -149,7 +149,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Silent Drift Family Pattern — 13 fork + 차원 직교 fork 회귀 패턴 첫 evidence + 강한·약한 의도 보존 분류 동시 적용 + 약한 결론 N=1 메타 lens (entry 자체 dogfood)](wiki/context-engineering/silent-drift-family-pattern) — confidence: 4, status: complete
 - [Sovereign AI Strategy — Open-Weight 모델 활용 및 지능 계층 소유권 확보](wiki/context-engineering/sovereign-ai-open-weight-models-strategy) — confidence: 1, status: draft
 - [스테일 시간적 주석 정리 정책 — 사이클/스펙 참조 제거 vs WHY 주석 보존](wiki/context-engineering/stale-temporal-comment-cleanup-policy) — confidence: 2, status: complete
-- [Ternlight for JIT Semantic Search — Evaluating On-Device Embedding Efficiency](wiki/context-engineering/ternlight-on-device-embedding-evaluation) — confidence: 1, status: draft
+- [Ternlight 온디바이스 임베딩 — 영어와 한국어 검색 실측](wiki/context-engineering/ternlight-on-device-embedding-evaluation) — confidence: 1, status: draft
 - [Weft Semantic Search Index: macOS 로컬 지식 탐색 및 AI 에이전트 통합](wiki/context-engineering/weft-macos-semantic-search-index-agent-integration) — confidence: 1, status: draft
 - [위키 catch-all 카테고리 재분배 패턴 — 머지 대신 outlier 분산으로 정체성 복원](wiki/context-engineering/wiki-catch-all-category-redistribution-pattern) — confidence: 2, status: complete
 - [위키 카테고리 건강도 진단 — coherence 기반 rebalance 결정 프레임워크](wiki/context-engineering/wiki-category-health-rebalance-decision-framework) — confidence: 2, status: complete
@@ -593,7 +593,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [자율 에이전트 장기 carry-over 누적 — 자동화 경계 휴먼 체크포인트 패턴](wiki/agents/agentic-long-running-carryover-human-checkpoint-boundary) — confidence: 2, status: complete
 - [자율 에이전트 R6 경계 누적 추적 — 해소 불가 이슈의 patience ledger 패턴](wiki/agents/agentic-r6-boundary-cumulative-tracking-patience-ledger) — confidence: 3, status: complete
 - [자율 에이전트 자기 문서화 이중 시점 지식 축적 — 내부 cycle + 외부 worker 재귀 루프](wiki/agents/agentic-self-documentation-dual-perspective-knowledge-accumulation) — confidence: 2, status: complete
-- [AI Agent Artifacts Local Hosting: 검증 파이프라인 통합 및 신뢰성 확보](wiki/agents/ai-agent-artifacts-local-hosting-validation-pipeline) — confidence: 1, status: draft
+- [에이전트가 만든 웹 페이지를 검사하고 로컬에 게시하기 — Playwright 와 Flats](wiki/agents/ai-agent-artifacts-local-hosting-validation-pipeline) — confidence: 1, status: draft
 - [AI 에이전트 코드 이해 - 지식 그래프 통합을 통한 효율 최적화](wiki/agents/ai-agent-code-knowledge-graph-integration-efficiency) — confidence: 1, status: draft
 - [AI Agent 코드 리팩토링 및 마이그레이션 — Bun 재작성 사례 워크플로 설계](wiki/agents/ai-agent-code-refactoring-migration-workflow-design) — confidence: 1, status: draft
 - [AI Agent Context Optimization — Enhancing Session Longevity and Efficiency](wiki/agents/ai-agent-context-window-optimization-session-longevity) — confidence: 1, status: draft
@@ -948,7 +948,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [Claude CLI: Persistent Multi-session Web Terminal for Enhanced LLM Workflow](wiki/infrastructure/claude-cli-persistent-multi-session-web-terminal) — confidence: 1, status: archived
 - [Claude Code Commit Message Security — HERMES.md 필터링 및 자동화된 검증](wiki/infrastructure/claude-code-commit-message-hermes-md-monitoring-remediation) — confidence: 1, status: draft
 - [Claude Code Cost Optimization - Strategic Usage & Budget Management](wiki/infrastructure/claude-code-cost-optimization-strategies) — confidence: 1, status: draft
-- [Claude Code 컨텍스트 지속성: CTX 플러그인 통합 — 에이전트 효율성 및 지식 활용 증대](wiki/infrastructure/claude-code-ctx-plugin-context-persistence) — confidence: 1, status: draft
+- [CTX — Claude Code 세션 사이의 기억을 잇는 훅과 안전하게 설치하는 법](wiki/infrastructure/claude-code-ctx-plugin-context-persistence) — confidence: 1, status: draft
 - [Claude Code Harness 비용 최적화 — 재평가 및 전략 수립](wiki/infrastructure/claude-code-harness-cost-optimization-reassessment) — confidence: 1, status: archived
 - [Claude Code Harness Reassessment 
  Multi-LLM Abstraction for Vendor Lock-in Mitigation](wiki/infrastructure/claude-code-harness-multi-llm-strategy-dependency-mitigation) — confidence: 1, status: archived
@@ -4667,6 +4667,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/claude-autonomous-vulnerability-harness-architecture ↔ prompt-engineering/llm-output-validation-prompt-constraints-robustness
 - harness-engineering/claude-autonomous-vulnerability-harness-architecture ↔ agents/ai-agent-harness-security-sandboxing-external-control
 - harness-engineering/claude-code-agents-md-telemetry-dependency-remediation ↔ harness-engineering/claude-code-auto-mode-agent-harness-integration
+- harness-engineering/claude-code-agents-md-telemetry-dependency-remediation ↔ infrastructure/claude-code-ctx-plugin-context-persistence
 - harness-engineering/claude-code-auto-mode-agent-harness-integration ↔ harness-engineering/claude-code-harness-auto-progression-guardrail-strengthening
 - harness-engineering/claude-code-auto-mode-agent-harness-integration ↔ harness-engineering/llm-production-safety-security-harness-patterns
 - harness-engineering/claude-code-auto-mode-agent-harness-integration ↔ harness-engineering/glm-5-3-code-generation-agent-harness-enhancement
@@ -4818,6 +4819,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/claude-cookbook-agent-rag-harness-patterns ↔ agents/ai-agent-robust-tool-error-recovery
 - harness-engineering/claude-cookbook-agent-rag-harness-patterns ↔ agents/llm-agent-stable-tool-use-production-environments
 - harness-engineering/claude-cookbook-agent-rag-harness-patterns ↔ harness-engineering/claude-autonomous-vulnerability-harness-architecture
+- harness-engineering/claude-cookbook-agent-rag-harness-patterns ↔ infrastructure/claude-code-ctx-plugin-context-persistence
 - harness-engineering/claude-extended-thinking-harness-reassessment ↔ context-engineering/claude-code-harness-component-visibility-ccinv
 - harness-engineering/claude-extended-thinking-harness-reassessment ↔ evaluation/llm-api-dependency-risk-mitigation-strategy
 - harness-engineering/claude-extended-thinking-harness-reassessment ↔ agents/ai-agent-control-validation-mechanisms
@@ -5693,6 +5695,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/realtime-llm-service-performance-optimization ↔ harness-engineering/large-scale-ai-model-serving-harness-optimization
 - harness-engineering/realtime-llm-service-performance-optimization ↔ harness-engineering/llm-cost-optimization-design-patterns
 - harness-engineering/realtime-llm-service-performance-optimization ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
+- harness-engineering/recursive-self-improvement-harness-enhancement ↔ infrastructure/claude-code-ctx-plugin-context-persistence
 - harness-engineering/reliable-ai-orchestration-layer-patterns ↔ agents/distributed-ai-harness-design
 - harness-engineering/reliable-ai-orchestration-layer-patterns ↔ infrastructure/high-availability-llm-disaster-recovery-retry-patterns
 - harness-engineering/removing-excessive-prompts-and-harness-layers ↔ harness-engineering/claude-code-harness-token-efficiency-optimization
@@ -6763,6 +6766,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - prompt-engineering/prompt-injection-defense-hidden-command-hardening ↔ harness-engineering/llm-attack-code-guard-test-hardening-strategies
 - prompt-engineering/prompt-injection-defense-hidden-command-hardening ↔ agents/ai-agent-harness-security-sandboxing-external-control
 - prompt-engineering/prompt-injection-defense-hidden-command-hardening ↔ evaluation/ai-vulnerability-guard-test-enhancement
+- prompt-engineering/pseudocode-driven-ai-coding-control-experiment ↔ infrastructure/claude-code-ctx-plugin-context-persistence
 - prompt-engineering/pseudocode-driven-ai-coding-control-experiment ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation ↔ agents/llm-autonomous-agents-long-term-memory-learning-system
 - prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation ↔ agents/multi-stage-agent-task-planning-execution-patterns

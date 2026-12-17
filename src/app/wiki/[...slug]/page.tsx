@@ -142,7 +142,8 @@ export default async function WikiEntryPage({
       options: {
         parseFrontmatter: false,
         mdxOptions: {
-          remarkPlugins: [remarkGfm],
+          // 물결표 하나는 범위 표기("5~7MB")로 쓴다. 기본값이면 문단에 두 번 나올 때 사이가 취소선이 된다
+          remarkPlugins: [[remarkGfm, { singleTilde: false }]],
           rehypePlugins: [
             rehypeMermaid as never,
             [rehypeShiki as never, { theme: "github-dark-default" }],

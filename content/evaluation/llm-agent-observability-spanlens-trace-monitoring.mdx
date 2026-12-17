@@ -12,74 +12,147 @@ tags:
 confidence: 1
 connections: [harness-engineering/llm-app-performance-monitoring-system, evaluation/agent-execution-logging-recovery-system, evaluation/llm-attention-visualization-output-debugging, agents/ai-agent-harness-resource-failure-analysis-strengthening, agents/multi-stage-agent-task-planning-execution-patterns, agents/multi-agent-redundancy-detection-cost-optimization, reports/llm-ai-project-progress-report-automation, project-ops/ai-api-quota-monitoring-integrated-dashboard, project-ops/ai-worker-silent-failure-detection-alerting-system, project-ops/llm-agent-monitoring-drift-detection-advanced, evaluation/evalship-ai-call-monitoring-ci-validation, evaluation/realtime-hallucination-evaluation-production-metrics, reports/llm-infra-cost-token-anomaly-detection-report]
 status: draft
-description: LLM 호출과 에이전트 trace를 단일 플랫폼에서 관측하는 오픈소스 패턴. Spanlens 기반 비용 추적 + 비정상 동작 감지 + 파이프라인 디버깅 통합 전략.
+description: "여러 단계의 LLM 작업을 Spanlens 로 기록하는 방법. claude CLI 호출을 실제 SDK 로 감싸는 예제와 실패 상황별 실행 결과, 응답 원문이 전송되는 점 등 주의할 점을 정리합니다."
 type: entry
 source: scout
 ---
 
-LLM 기반 자동화 파이프라인 (blog-autopilot, moneyball predictor 등) 이 복잡해질수록 LLM 호출 비용, 지연 시간, 실패 패턴을 단일 뷰에서 관측하는 인프라가 필요해진다. Spanlens 는 LLM 호출 및 에이전트 trace 를 오픈소스로 집계하는 관측 플랫폼이다.
+여러 단계로 LLM 을 부르는 자동화는 실패한 뒤에야 "어느 단계가, 얼마를 쓰고, 왜 멈췄나" 를 묻게 된다. Spanlens 는 이 기록을 남기는 오픈소스(MIT) 관측 도구다. 호출 하나를 span 으로, 작업 하나를 trace 로 묶어 토큰·비용·오류를 보여 준다. 직접 설치해 쓸 수도 있다.
 
-## 핵심 문제
+## 두 가지 연결 방법
 
-LLM 파이프라인 운영 시 관측 blind spot 3가지:
+| 방법 | 하는 일 | 맞는 경우 |
+|---|---|---|
+| 프록시 | API 주소를 Spanlens 로 바꾸면 요청마다 자동 기록 | 코드가 OpenAI·Anthropic·Gemini SDK 를 직접 부를 때 |
+| SDK (`@spanlens/sdk`) | trace 와 span 을 코드에서 직접 연다 | 여러 단계를 묶어 보거나, API 가 아닌 CLI 를 부를 때 |
 
-1. **비용 추적 불투명**: 어느 단계에서 토큰을 얼마나 쓰는지 모름 → 최적화 포인트 불명확
-2. **비정상 동작 감지 지연**: `writer: claude CLI exit 1` 같은 오류를 로그 스캔 없이는 파악 불가
-3. **에이전트 trace 분산**: 멀티 스텝 에이전트 실행 흐름을 재구성하기 어려움
+프록시는 모든 LLM 요청이 거쳐 가는 길이 된다. Spanlens 가 멈추면 LLM 호출도 실패한다. SDK 방식은 기록만 따로 보내므로 수집 서버가 멈춰도 작업은 계속된다.
 
-## Spanlens 패턴
+```mermaid
+graph LR
+    A["작업 (trace)"] --> B["개요 생성 (span)"]
+    A --> C["초안 생성 (span)"]
+    B -- "토큰·비용·상태" --> D["Spanlens 수집 서버"]
+    C -- "토큰·비용·상태" --> D
+```
 
-오픈소스 LLM observability 플랫폼. 핵심 기능:
-- **Span 기반 trace**: 에이전트 각 step 을 span 으로 기록 → 전체 실행 흐름 재구성
-- **비용 집계**: provider별 토큰 사용량 + USD 환산 자동 집계
-- **이상 감지**: 비정상 지연 / 실패율 급등 시 alert
+## 예제: claude CLI 호출 기록하기
 
-## 통합 전략 (Node.js + Claude CLI 환경)
+`claude -p` 는 API 를 직접 부르지 않으므로 SDK 로 감싼다. `--output-format json` 의 출력에 토큰과 비용이 들어 있어 따로 추정할 필요가 없다.
+
+```bash
+npm install @spanlens/sdk
+export SPANLENS_API_KEY=...        # 대시보드에서 만든 키
+# 직접 설치했다면: export SPANLENS_BASE_URL=https://spanlens.example.com
+```
 
 ```typescript
-// src/lib/llm.ts — Spanlens trace 래핑 예시
-import { Tracer } from '@spanlens/node';
+// traced-claude.ts — claude CLI 호출 1번을 span 1개로 기록
+import { execFile } from "node:child_process";
+import { SpanlensClient, observe, type TraceHandle } from "@spanlens/sdk";
 
-const tracer = new Tracer({ apiKey: process.env.SPANLENS_API_KEY });
+const client = new SpanlensClient({
+  apiKey: process.env.SPANLENS_API_KEY!,
+  // 기본값은 전송 실패를 조용히 삼킨다. 기록이 끊긴 것을 알 수 있게 남긴다.
+  onError: (err) => console.error("[spanlens] 전송 실패:", err),
+});
 
-async function callLLM(prompt: string, opts: LLMOpts) {
-  return tracer.trace('llm.call', async (span) => {
-    span.setAttributes({
-      'llm.model': opts.model ?? 'sonnet',
-      'llm.prompt_tokens': estimate(prompt),
-      'niche': opts.niche,
-    });
-    const result = await spawnClaudeOnce(prompt, opts);
-    span.setAttributes({ 'llm.completion_tokens': result.tokens });
-    return result;
+type ClaudeResult = {
+  is_error: boolean;
+  result?: string;
+  total_cost_usd: number;
+  usage: {
+    input_tokens: number;
+    cache_creation_input_tokens?: number;
+    cache_read_input_tokens?: number;
+    output_tokens: number;
+  };
+};
+
+function runClaude(prompt: string): Promise<ClaudeResult> {
+  return new Promise((resolve, reject) => {
+    const child = execFile(
+      "claude",
+      ["-p", "--output-format", "json"],
+      { timeout: 10 * 60_000, maxBuffer: 64 * 1024 * 1024 },
+      (err, stdout) => {
+        // 실패해도 JSON 을 남기는 경우가 있으므로 종료 코드보다 출력을 먼저 본다
+        try {
+          resolve(JSON.parse(stdout));
+        } catch {
+          reject(err ?? new Error("claude 출력이 JSON 이 아님"));
+        }
+      },
+    );
+    child.stdin!.on("error", () => {}); // 프로세스가 먼저 죽은 경우. 원인은 위 콜백이 알린다
+    child.stdin!.end(prompt);
   });
+}
+
+async function step(trace: TraceHandle, name: string, prompt: string): Promise<string> {
+  return observe(trace, { name, spanType: "llm" }, async (span) => {
+    const r = await runClaude(prompt);
+    const u = r.usage;
+    const promptTokens =
+      u.input_tokens + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
+    span.end({
+      status: r.is_error ? "error" : "completed",
+      ...(r.is_error ? { errorMessage: (r.result ?? "claude 오류").slice(0, 500) } : {}),
+      promptTokens,
+      completionTokens: u.output_tokens,
+      totalTokens: promptTokens + u.output_tokens,
+      costUsd: r.total_cost_usd,
+    });
+    if (r.is_error) throw new Error(r.result ?? "claude 오류");
+    return r.result ?? "";
+  });
+}
+
+const trace = client.startTrace({ name: "blog_post", metadata: { niche: "travel" } });
+try {
+  const outline = await step(trace, "outline", "제주 여행 글의 개요를 5줄로 써 줘");
+  await step(trace, "draft", `이 개요로 초안을 써 줘:\n${outline}`);
+  await trace.end({ status: "completed" });
+} catch (err) {
+  await trace.end({ status: "error", errorMessage: String(err) });
+  process.exitCode = 1;
+} finally {
+  await client.flush(); // 짧게 끝나는 스크립트는 이것이 없으면 마지막 기록을 잃을 수 있다
 }
 ```
 
-기존 `spawnClaudeOnce()` 래핑 → 코드 변경 최소화.
+`@spanlens/sdk` 0.18.0 으로 타입 검사를 하고, 가짜 `claude` 와 가짜 수집 서버로 실행한 결과다. 실제 Spanlens 서버에는 보내지 않았다.
 
-## 도입 가치 vs 비용
-
-| 항목 | 가치 | 비용 |
+| 상황 | 기록된 내용 | 종료 코드 |
 |---|---|---|
-| 비용 추적 | 월별 LLM spend 정확 파악 | SPANLENS_API_KEY 관리 |
-| 실패 감지 | auto-discard 배치 실패 즉시 alert | 코드 래핑 1~2h |
-| trace 재구성 | 에이전트 hang 디버깅 시간 절약 | 외부 SaaS 의존 (셀프호스팅 가능) |
+| 두 단계 모두 성공 | span 2개 `completed`, trace `completed` | 0 |
+| 두 번째 단계에서 사용량 한도 초과 | 두 번째 span 과 trace 가 `error`, 한도 메시지 포함 | 1 |
+| CLI 출력이 JSON 이 아님 | 첫 span 과 trace 가 `error` | 1 |
+| 수집 서버가 꺼져 있음 | 작업은 끝까지 진행, 전송 실패가 stderr 에 남음 | — |
 
-**자동화 가치 계산**: auto-discard 배치 실패 1건 진단 시간 ~30분 × 월 2회 = 1h 절약. 통합 1~2h → BEP 1-2 발생 후 ROI 전환.
+## 놓치기 쉬운 점
 
-## 관련 패턴
+- **응답 원문이 전송된다.** `observe()` 는 안쪽 함수의 반환값을 span 의 `output` 으로 보낸다. 위 예제에서도 생성된 글이 그대로 전송됐다. 보내면 안 되는 내용이면 직접 설치하거나, 함수가 원문을 반환하지 않게 하고 바깥 변수에 담는다.
+- **기본값은 실패를 숨긴다.** 전송 오류를 삼키므로 `onError` 를 넣지 않으면 키가 잘못돼도 대시보드가 비어 있을 뿐이다.
+- **입력 토큰은 세 값의 합이다.** Claude 의 `input_tokens` 에는 캐시에서 읽거나 캐시에 쓴 토큰이 빠져 있다. 이 값만 기록하면 실제보다 훨씬 적게 보인다.
+- **`flush()` 없이 끝내지 않는다.** 기록은 뒤에서 전송되므로 `process.exit()` 로 바로 끝내면 사라질 수 있다.
+- **표본만 남기기**: `sampleRate: 0.1` 이면 10% 만 보내지만 `error` 로 끝난 trace 는 항상 보낸다.
 
-- **대안**: LangSmith (Langchain 에코시스템), Langfuse (오픈소스), Helicone (OpenAI 전용)
-- **자체 구현**: `data/pipeline-runs.jsonl` append + 간단 집계 스크립트 — 외부 의존 없음, 기능 제한
+## 트레이드오프
 
-## blog-autopilot 적용 메모
+- **도구 도입 대 직접 기록**: 단계가 두세 개이고 혼자 본다면 실행마다 JSON 한 줄을 파일에 남기는 것으로 충분하다. 여러 작업을 비교하거나 동료와 함께 봐야 할 때 도구가 값을 한다.
+- **프록시 대 SDK**: 프록시는 코드 변경이 적지만 장애 지점이 하나 늘고 요청 본문이 지나간다. SDK 는 감싸는 코드가 필요하지만 본 작업과 분리된다.
+- **서비스 이용 대 직접 설치**: 직접 설치하면 데이터가 밖으로 나가지 않지만 서버와 저장 공간을 관리해야 한다.
 
-- `src/lib/llm.ts:65 spawnClaudeOnce()` 래핑 포인트
-- `BLOG_LLM_MODEL_OVERRIDE` 모델별 비용 분리 측정 가능
-- auto-discard 발생 시 span 에 `error: exit_code=1` 자동 박제
+## 실전 체크리스트
 
-## 관련 항목
+- [ ] 수집 서버를 끈 상태에서도 작업이 끝까지 진행되는가
+- [ ] 일부러 실패시킨 단계가 대시보드에 `error` 와 원인으로 보이는가
+- [ ] 전송되는 `output` 에 개인정보나 비공개 원문이 없는가
+- [ ] 하루치 비용 합계가 공급자 청구 화면과 맞는가
+- [ ] 전송 실패가 로그에 남고 누군가 보는가
 
-- [[llm-agent-tool-call-reliability-forge-guardrails]] — LLM 에이전트 신뢰성 패턴
-- [[llm-output-validation-quality-metrics-design]] — LLM 출력 품질 측정
+## 출처
+
+- [spanlens/Spanlens 저장소](https://github.com/spanlens/Spanlens)
+- [@spanlens/sdk (npm)](https://www.npmjs.com/package/@spanlens/sdk)
