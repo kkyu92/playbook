@@ -124,7 +124,8 @@ export function fixAndValidateMermaid(code, _filename) {
     const subgraphMatch = trimmed.match(/^subgraph\s+(.+)$/);
     if (subgraphMatch) {
       const rest = subgraphMatch[1];
-      const bracketLabelForm = /^\w+\s*\[".+"\]\s*$/;
+      // `subgraph id [제목]` 도 정상 문법 — 따옴표 강제로 생성 글이 버려졌음 (#6222, cycle 1786)
+      const bracketLabelForm = /^[\w-]+\s*\[(?:".+"|[^[\](){}"]+)\]\s*$/;
       const quotedForm = /^".+"\s*$/;
       const idOnlyForm = /^[\w-]+\s*$/;
       if (

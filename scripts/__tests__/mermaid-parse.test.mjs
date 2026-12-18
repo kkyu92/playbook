@@ -74,3 +74,20 @@ describe("AUTO-FIX #0·#4 — 파서가 거부하던 형태", () => {
     expect(await parseMermaid(out)).toBeNull();
   });
 });
+
+describe("subgraph 정규식 검사 — 파서가 받는 형식을 거부하지 않는다 (cycle 1786)", () => {
+  // #6222: gap-pull 글이 `subgraph MainThread [Main UI Thread]` 때문에 3회 거부돼 버려짐.
+  // Mermaid 문법상 `subgraph id [제목]` 은 정상이고 실제 파서도 통과시킨다.
+  for (const rest of ["MainThread [Main UI Thread]", "Storage ['Local Storage']", "w1 [Web Worker]"]) {
+    it(`subgraph ${rest}`, async () => {
+      const code = `flowchart TD\n  subgraph ${rest}\n    A --> B\n  end\n`;
+      expect(await parseMermaid(code)).toBeNull();
+      expect(fixAndValidateMermaid(code).errors).toEqual([]);
+    });
+  }
+
+  it("괄호·콜론이 든 제목은 여전히 오류 (실제 파서도 거부)", async () => {
+    const code = "flowchart TD\n  subgraph Main (UI): x\n    A --> B\n  end\n";
+    expect(await parseMermaid(code)).not.toBeNull();
+  });
+});
