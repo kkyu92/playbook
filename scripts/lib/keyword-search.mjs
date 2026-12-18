@@ -32,7 +32,10 @@ const STOPWORDS = new Set([
 // 0.45 = cycle 1663 측정 (재현 질문 15 / 위키에 없는 주제 30): 0.45 → 재현 15/15·오탐 4/30,
 // 0.5 → 14/15·3/30. 이미 있는 solution 을 놓치는 비용이 더 커서 재현율 쪽. (이전 개수 비율 지표는
 // 0.5 에서 14/15·5/30, 0.4 에서 오탐 24/30 으로 급변 — 경계가 불안정했다.)
-export const DEFAULT_MIN_COVERAGE = 0.45;
+// 0.5 = cycle 1791 재측정 (붙은 bigram 판정 적용 후, scripts/bench-keyword-search.mjs — 재현 20 / 위키에 없는
+// 주제 30): 0.45 → 17/20·9/30, 0.5 → 17/20·7/30, 0.55 → 15/20·6/30, 0.6 → 15/20·3/30. 재현율이 안 깎이는
+// 데까지만 올림. 남은 오탐은 흔한 단어 ("수명"·"연장"·"계획") 만 맞은 경우라 임계값으로는 재현율과 맞바꿈.
+export const DEFAULT_MIN_COVERAGE = 0.5;
 const BM25_K1 = 1.2;
 const BM25_B = 0.75;
 // 제목·H2 는 섹션 주제 시그널 — 임베딩 쪽 buildEmbeddingText 가 제목/H2 를 본문 앞에 붙이는 것과 같은 의도
@@ -84,10 +87,20 @@ export function tokenizeWords(text, { headUnigram = false } = {}) {
 // 단어가 "맞았다" = 첫 term (한글 어간 시작 bigram) 이 있고, term 의 절반 (내림, 최소 1) 이상이 있음.
 // 뒤쪽 bigram 은 조사·어미 ("제한과", "누락되는", "드리프트를") 라 빠져도 되지만, 첫 bigram 이
 // 빠지면 다른 단어의 꼬리만 겹친 것 ("스위프트" 의 "프트" ↔ "프롬프트").
-const wordMatched = (terms, has) => {
+//
+// 맞은 bigram 은 붙어 있어야 한다 (cycle 1791): 단어 앞쪽 음절이 문서 텍스트에 이어진 문자열로 있어야
+// 맞은 것. bigram 을 청크 안 아무 데서나 세면 "오프사이드" 의 "오프"·"이드" 가 "트레이드오프" 한 단어에서
+// 따로 잡혀 맞은 단어가 됐다 (위키에 없는 주제 30개 중 10개 오탐). 요구 길이는 예전 판정과 같다:
+// bigram 절반 (내림, 최소 1) + 1 음절 — "드리프트를" → "드리프", "누락되는" → "누락".
+const wordMatched = (terms, has, text) => {
   if (!has(terms[0])) return false;
+  const need = Math.max(1, Math.floor(terms.length / 2));
+  if (terms.length > 1 && text !== undefined) {
+    const prefix = terms[0] + terms.slice(1, need).map((t) => t[1]).join("");
+    return text.includes(prefix);
+  }
   const hit = terms.reduce((a, t) => a + (has(t) ? 1 : 0), 0);
-  return hit >= Math.max(1, Math.floor(terms.length / 2));
+  return hit >= need;
 };
 
 // 코드 펜스 여는 줄의 언어 태그 (```mermaid, ~~~ts) — 내용이 아니라 표기라 term 에서 뺀다.
@@ -104,7 +117,8 @@ function termFreq(chunk) {
   add(tokenize(`${chunk.title || ""} ${chunk.h2_title || ""}`, docOpts), HEADING_WEIGHT);
   const body = tokenize((chunk.chunk_text || "").replace(FENCE_INFO_RE, "$1"), docOpts);
   add(body, 1);
-  return { tf, len: body.length };
+  const text = `${chunk.title || ""} ${chunk.h2_title || ""} ${chunk.chunk_text || ""}`.normalize("NFKC").toLowerCase();
+  return { tf, len: body.length, text };
 }
 
 /**
@@ -133,7 +147,7 @@ export function keywordSearch(query, chunks, { topK = 5, minCoverage = DEFAULT_M
 
   const scored = [];
   for (let i = 0; i < N; i++) {
-    const { tf, len } = docs[i];
+    const { tf, len, text } = docs[i];
     let score = 0;
     for (const t of qTerms) {
       const f = tf.get(t);
@@ -143,7 +157,7 @@ export function keywordSearch(query, chunks, { topK = 5, minCoverage = DEFAULT_M
     if (score <= 0) continue;
     let covered = 0;
     qWords.forEach((ts, w) => {
-      if (wordMatched(ts, (t) => tf.has(t))) covered += wordWeight[w];
+      if (wordMatched(ts, (t) => tf.has(t), text)) covered += wordWeight[w];
     });
     scored.push({ ...chunks[i], score, coverage: totalWeight > 0 ? covered / totalWeight : 0 });
   }

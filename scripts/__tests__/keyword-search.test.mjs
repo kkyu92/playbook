@@ -55,6 +55,17 @@ describe("keywordSearch", () => {
     expect(results).toHaveLength(0);
   });
 
+  it("맞은 bigram 은 붙어 있어야 함 — 다른 단어 조각 (트레이드오프 의 오프·이드) 으로 오프사이드 불일치", () => {
+    const chunks = [
+      { slug: "a", title: "설계", h2_title: "트레이드오프", chunk_text: "트레이드오프 규칙을 설명한다" },
+    ];
+    // 오프사이드 가 맞으면 4단어 중 3단어 → coverage ≥ 0.5 로 오탐
+    expect(keywordSearch("축구 오프사이드 규칙 설명", chunks).results).toHaveLength(0);
+    // 진짜 이어진 단어는 그대로 맞음
+    const ok = [{ slug: "b", title: "축구", h2_title: "규칙", chunk_text: "오프사이드 규칙 설명" }];
+    expect(keywordSearch("축구 오프사이드 규칙 설명", ok).results).toHaveLength(1);
+  });
+
   it("조사·어미 꼬리는 빠져도 맞은 것 (제한과 / 누락되는)", () => {
     const cs = [chunk("d/deploy", "배포 제한", "누락", "배포 제한 때문에 크론 누락 발생")];
     const { results } = keywordSearch("배포 제한과 크론이 누락되는", cs);
