@@ -19,23 +19,23 @@ description: >-
   develop-cycle-hub 자율 사이클의 4차원 metric 자동 박제 페이지. cycle retro 끝 + cron daily 자동
   갱신.
 auto_updated: true
-last_updated: '2026-12-18T19:47:54.488Z'
-last_cycle: 1803
+last_updated: '2026-12-18T19:55:55.186Z'
+last_cycle: 1804
 source: manual
 ---
 # Closed-Loop Health Dashboard
 
 > **자동 갱신** — develop-cycle-hub 매 사이클 retro 끝 + cron daily.
-> 직전 cycle: **1803**. 마지막 update: 2026-12-18T19:47:54.485Z.
+> 직전 cycle: **1804**. 마지막 update: 2026-12-18T19:55:55.183Z.
 
 ## 4차원 Metric
 
 | 차원 | Metric | 현재 |
 |---|---|---|
 | **Input** | dispatch 누적 (lesson / meta-pattern / chain-evolution) | 18 / 30 / 1 |
-| **Process** | chain pool 분포 (직전 20) | fix-incident=15 / worker-incident-triage=2 / curate=2 / skill-evolution=1 |
+| **Process** | chain pool 분포 (직전 20) | fix-incident=14 / curate=3 / worker-incident-triage=2 / skill-evolution=1 |
 | **Process** | retro-only 비율 | 2/20 (10%) |
-| **Output** | ship — PR 또는 main 직접 커밋 (직전 10) | 6 |
+| **Output** | ship — PR 또는 main 직접 커밋 (직전 10) | 7 |
 | **Feedback** | 0회 chain (직전 20) | explore-idea, polish-ui, review-code, closed-loop-design, dimension-cycle, expand-scope, design-system |
 
 ## skill-evolution Trigger 평가
@@ -44,7 +44,7 @@ source: manual
 |---|---|---|---|---|
 | 1 | `chain-evolution` commit 누적 | 1 | 5 | ❌ |
 | 2 | 같은 chain 5회 연속 fail | 없음 | 5 | ❌ |
-| 3 | `cycle_n % 50 == 0` (milestone) | 1803 | 50 | ❌ |
+| 3 | `cycle_n % 50 == 0` (milestone) | 1804 | 50 | ❌ |
 | 4 | `meta-pattern` body "SKILL 갱신 필요" | 감지됨 | 1 | ✅ |
 | 5 | 0회 chain (직전 20) + skip 조건 미충족 | 7 | 자율 | ✅ |
 
@@ -52,11 +52,11 @@ source: manual
 
 | Cycle | Chain | Outcome | PR |
 |---|---|---|---|
+| 1804 | curate | success | — |
 | 1803 | fix-incident | success | — |
 | 1802 | fix-incident | success | — |
 | 1801 | skill-evolution | success | — |
 | 1800 | fix-incident | success | — |
-| 1799 | curate | success | — |
 
 ## Methodology
 
