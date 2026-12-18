@@ -10,10 +10,7 @@ tags:
   - harness-engineering
 confidence: 2
 last_verified: "2026-07-07"
-connections:
-  - harness-engineering/github-actions-0s-failure-self-report-blind-spot
-  - harness-engineering/github-actions-workflow-zero-second-failure-diagnosis
-  - infrastructure/github-actions-monitoring-smoke-alert-isolation
+connections: [harness-engineering/github-actions-0s-failure-self-report-blind-spot, harness-engineering/github-actions-workflow-zero-second-failure-diagnosis, infrastructure/github-actions-monitoring-smoke-alert-isolation, reports/llm-engineering-metric-anomaly-alert-report-pattern]
 status: complete
 description: 모니터링이 last-N-runs 창 기반으로 동작할 때 fix 배포 이후에도 창 안의 historical failures를 감지해 issue를 생성하는 false positive 패턴. 판별 체크리스트와 guard 방법.
 type: entry
