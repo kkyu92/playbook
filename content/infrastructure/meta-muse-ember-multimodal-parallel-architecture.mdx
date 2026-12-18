@@ -39,52 +39,55 @@ graph TD
 
 ## 구현 예제
 
-Python 환경에서 `google-genai` SDK를 활용하여 여러 하위 작업을 병렬로 디스패치하고 Muse Ember 모델을 호출하는 구조의 예제이다.
+아래 예제는 하위 작업을 동시에 보내는 디스패처다. 모델 호출 부분은 `google-genai` SDK 의 Gemini 경량 모델로 썼다 (Muse Ember 를 호출하는 코드가 아니다). 하위 작업 모델을 바꿔도 구조는 같다.
+
+병렬이 되려면 `async def` 안에서 **비동기 클라이언트(`client.aio`)를 `await`** 해야 한다. 동기 클라이언트 `client.models.generate_content` 를 부르면 호출이 끝날 때까지 이벤트 루프가 멈춰서, `asyncio.gather` 로 묶어도 하나씩 차례로 실행된다 (호출 4개면 4배 걸린다).
 
 ```python
 import asyncio
 from google import genai
 from google.genai import types
 
-client = genai.Client(http_options={"api_version": "v1beta"})
+client = genai.Client(http_options={"api_version": "v1beta"})  # -latest 별칭은 v1beta 에만 있다
+MAX_CONCURRENCY = 8  # 요청 한도(RPM)에 맞춰 조정
 
-async def process_subtask(subtask_id: str, prompt: str) -> dict:
-    # gemini-flash-latest 및 Ember 계열 경량 모델 활용 예시
-    response = client.models.generate_content(
-        model="gemini-flash-latest",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            system_instruction="You are a lightweight multimodal task execution agent."
-        )
-    )
+async def process_subtask(sem: asyncio.Semaphore, subtask_id: str, prompt: str) -> dict:
+    async with sem:
+        try:
+            response = await client.aio.models.generate_content(
+                model="gemini-flash-latest",
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction="You are a lightweight multimodal task execution agent."
+                ),
+            )
+        except Exception as e:  # 하위 작업 하나가 실패해도 나머지 결과는 살린다
+            return {"subtask_id": subtask_id, "error": str(e)}
     return {"subtask_id": subtask_id, "result": response.text}
 
 async def orchestrate_parallel_tasks(tasks: list[tuple[str, str]]) -> list[dict]:
-    coroutines = [process_subtask(tid, prompt) for tid, prompt in tasks]
-    results = await asyncio.gather(*coroutines)
-    return results
+    sem = asyncio.Semaphore(MAX_CONCURRENCY)
+    return await asyncio.gather(*(process_subtask(sem, tid, prompt) for tid, prompt in tasks))
 
 if __name__ == "__main__":
     sample_tasks = [
         ("task-001", "Translate legacy Python script to modern TypeScript"),
-        ("task-002", "Extract key metadata from 500 product images")
+        ("task-002", "Summarize the release notes in three bullet points"),
     ]
-    loop = asyncio.get_event_loop()
-    output = loop.run_until_complete(orchestrate_parallel_tasks(sample_tasks))
-    print(output)
+    print(asyncio.run(orchestrate_parallel_tasks(sample_tasks)))
 ```
 
 ## 트레이드오프
 
-- **높은 처리량과 비용 효율성**: 대형 모델 대비 연산 비용이 낮고 병렬 처리로 인해 전체 소요 시간이 단축된다. 언제 좋고: 대규모 반복 작업 및 정형화된 멀티모달 파이프라인에서 유리하다.
-- **컨텍스트 분산으로 인한 전역 일관성 저하**: 하위 에이전트들이 독립 실행되므로 전체 컨텍스트 공유가 누락될 수 있다. 언제 나쁜고: 전역 상태 의존성이 높은 복잡한 리팩토링 작업에서는 오류가 증가한다.
-- **오케스트레이션 복잡도 증가**: 상위 계획 모델과 수십 개의 하위 에이전트 간 통신 및 상태 동기화 관리 비용이 발생한다. 언제 좋고: 견고한 메시지 큐와 검증 게이트가 구축된 성숙한 인프라 환경.
+- **높은 처리량과 비용 효율성**: 대형 모델 대비 연산 비용이 낮고 병렬 처리로 인해 전체 소요 시간이 단축된다. 유리한 경우: 대규모 반복 작업, 정형화된 멀티모달 파이프라인.
+- **컨텍스트 분산으로 인한 전역 일관성 저하**: 하위 에이전트들이 독립 실행되므로 전체 컨텍스트 공유가 누락될 수 있다. 불리한 경우: 전역 상태 의존성이 높은 복잡한 리팩토링 작업에서는 오류가 늘어난다.
+- **오케스트레이션 복잡도 증가**: 상위 계획 모델과 수십 개의 하위 에이전트 간 통신 및 상태 동기화 관리 비용이 발생한다. 감당할 수 있는 경우: 메시지 큐와 검증 게이트가 이미 갖춰진 환경.
 
 ## 실전 체크리스트
 
 - [ ] 상위 계획 모델(Wonder/Spark)과 하위 에이전트(Ember) 간의 작업 분할 규격이 명확히 정의되어 있는가?
 - [ ] `google-genai` 클라이언트 초기화 시 `http_options`에 api_version v1beta 설정이 올바르게 적용되었는가?
+- [ ] `async def` 안의 모델 호출이 비동기 클라이언트를 `await` 하는가? (동기 호출이면 병렬이 아니라 직렬)
 - [ ] 병렬 실행되는 하위 작업 결과물의 스키마 검증 및 자동 머지(Auto-Merge) 게이트가 마련되어 있는가?
-- [ ] 각 Ember 에이전트의 응답에서 thinking 블록과 실제 text 블록을 올바르게 분리하여 처리하고 있는가?
 - [ ] 대규모 병렬 호출 시 API 호출 제한(Rate Limit) 및 재시도 정책이 구현되어 있는가?
 - [ ] 멀티모달 자원(이미지, 오디오 등) 처리 시 페이로드 크기와 대역폭 제한을 고려한 최적화가 수행되었는가?

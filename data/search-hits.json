@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1390,
+  "totalInvocations": 1392,
   "skipped": 33,
-  "searched": 1357,
-  "hit": 745,
+  "searched": 1359,
+  "hit": 747,
   "noMatch": 612,
-  "lastUpdated": "2026-12-18T19:31:36.789Z",
+  "lastUpdated": "2026-12-18T19:34:25.929Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -412,7 +412,7 @@
     "android-ai/on-device-llm-quantization-android-benchmarking": 2,
     "harness-engineering/lightweight-llm-on-device-app-development-strategies": 1,
     "harness-engineering/branched-state-cherry-pick-orphan-connection-cascade": 1,
-    "harness-engineering/realtime-llm-latency-optimization-patterns": 3,
+    "harness-engineering/realtime-llm-latency-optimization-patterns": 5,
     "harness-engineering/llm-inference-latency-optimization-realtime-strategies": 2,
     "infrastructure/nextjs-mdx-remote-shiki-syntax-highlight-config": 5,
     "solutions/llm-generation/2026-04-23-mermaid-subgraph-space-autofix": 3,
@@ -522,7 +522,9 @@
     "solutions/develop-cycle-hub/2026-12-17-unattended-claude-default-model-limit": 1,
     "solutions/ci-github-actions/2026-12-17-monthly-workflow-failed-unnoticed-issue-body-limit": 1,
     "solutions/develop-cycle-hub/_compiled-truth": 1,
-    "agents/agent-based-verification-loop-claude-code-team": 1
+    "agents/agent-based-verification-loop-claude-code-team": 1,
+    "evaluation/llm-output-hallucination-prevention-validation-pipeline": 2,
+    "evaluation/real-time-llm-hallucination-evaluation-pipeline": 2
   },
   "noMatchQueries": [
     {
@@ -644,6 +646,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 169,
-  "totalQueries": 1434
+  "keywordSearched": 171,
+  "totalQueries": 1436
 }

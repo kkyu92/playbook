@@ -42,6 +42,20 @@ describe("findCodeSyntaxErrors", () => {
     expect(await check("python", 'def f(path):\n    return f"{path} (optional), read(path), ({path})" + "(path)"')).toEqual([]);
   });
 
+  it("Python: async 함수 안에서 await 없이 부른 차단 호출을 잡는다 (병렬이 아니라 직렬로 돈다)", async () => {
+    const sdk = "async def run(p):\n    r = client.models.generate_content(model='m', contents=p)\n    return r.text";
+    expect(await check("python", sdk)).toMatchObject([{ line: 5 }]);
+    expect(await check("python", "import time\nasync def f():\n    time.sleep(1)")).toHaveLength(1);
+    expect(await check("python", "import requests\nasync def f(u):\n    return requests.get(u).json()")).toHaveLength(1);
+    expect(await check("python", "async def f(c):\n    return c.chat.completions.create(model='m', messages=[])")).toHaveLength(1);
+    // 비동기 클라이언트를 await, 스레드로 넘김, 동기 함수 안, async 안의 일반 def 는 통과
+    expect(await check("python", "async def f(c, p):\n    r = await c.aio.models.generate_content(model='m', contents=p)\n    return r")).toEqual([]);
+    expect(await check("python", "import asyncio, time\nasync def f():\n    await asyncio.to_thread(time.sleep, 1)")).toEqual([]);
+    expect(await check("python", "import time\ndef f():\n    time.sleep(1)")).toEqual([]);
+    expect(await check("python", "import time\nasync def f():\n    def g():\n        time.sleep(1)\n    return g")).toEqual([]);
+    expect(await check("python", "async def f(c):\n    return await c.messages.create(model='m', messages=[])")).toEqual([]);
+  });
+
   it("Python: 조각 코드와 앞 블록에서 이어지는 이름은 통과", async () => {
     expect(await check("python", "queue.append(task)\nrouter.run(request)")).toEqual([]);
     expect(await check("python", "def f(time):\n    return time.time()")).toEqual([]);

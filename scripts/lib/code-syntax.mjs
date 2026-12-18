@@ -9,6 +9,7 @@
  * - python f-string 의 `{e}` 가 `(e)` 로 바뀐 것을 잡는다 (cycle 1760). 생성 모델이 본문용 "중괄호는 괄호로" 규칙을 코드에도 적용해
  *   문법은 맞는데 값 대신 글자 그대로 나온다 (`"Bearer (api_key)"` 는 인증 실패).
  * - 의사코드는 ```text, 주석 있는 JSON 은 ```jsonc, 한 줄에 하나인 JSON 은 ```jsonl 로 표기하면 대상에서 빠진다.
+ * - python async 함수 안에서 await 없이 부른 차단 호출(time.sleep·requests·동기 LLM SDK)을 잡는다 (cycle 1800). 병렬로 보이지만 직렬로 돈다.
  * - js/ts 는 `{ ... }` 같은 생략 표기가 든 블록을 건너뛴다 (일부러 줄인 조각).
  * - bash 는 `<자리표시자>` 가 리다이렉션으로 읽혀 오탐이 대부분이라 보지 않는다.
  */
@@ -109,6 +110,38 @@ def lost_placeholder(tree):
         return [part.lineno, f"f-string 안의 {text} 는 값이 아니라 글자로 나옴 — 중괄호로"]
     return None
 
+# async 함수 안에서 await 없이 부른 차단 호출 (cycle 1800). 호출이 끝날 때까지 이벤트 루프가 멈춰 gather 로 묶어도 직렬로 돈다.
+# 이름으로 확실히 아는 것만 본다: time.sleep, requests, subprocess, urlopen, 동기 LLM SDK 호출 (.aio 클라이언트와 await 한 호출은 제외)
+BLOCKING_CALLS = {"time.sleep", "requests.get", "requests.post", "requests.put", "requests.delete", "requests.request",
+                  "subprocess.run", "subprocess.check_output", "urllib.request.urlopen", "urlopen"}
+SYNC_SDK_TAILS = (".generate_content", ".completions.create", ".messages.create", ".embeddings.create", ".embed_content")
+
+def dotted(node):
+    parts = []
+    while isinstance(node, ast.Attribute):
+        parts.append(node.attr)
+        node = node.value
+    if isinstance(node, ast.Name):
+        parts.append(node.id)
+    return ".".join(reversed(parts))
+
+def blocking_in_async(tree):
+    awaited = {id(n.value) for n in ast.walk(tree) if isinstance(n, ast.Await)}
+    for fn in ast.walk(tree):
+        if not isinstance(fn, ast.AsyncFunctionDef):
+            continue
+        stack = list(fn.body)
+        while stack:
+            node = stack.pop()
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):
+                continue
+            if isinstance(node, ast.Call) and id(node) not in awaited:
+                name = dotted(node.func)
+                if name in BLOCKING_CALLS or (name.endswith(SYNC_SDK_TAILS) and ".aio." not in name):
+                    return [node.lineno, f"async 함수 {fn.name} 안의 {name}() 는 이벤트 루프를 멈춤 — 비동기 클라이언트를 await 하거나 asyncio.to_thread 로"]
+            stack.extend(ast.iter_child_nodes(node))
+    return None
+
 def restore_placeholders(code):
     # f-string 의 글자 부분만 바꾼다. {n * (i + 1)} 처럼 식 안의 같은 표기를 바꾸면 문법은 맞고 뜻이 달라진다.
     # 글자 부분의 위치는 Python 3.12 부터 정확하다 (CI 와 로컬 모두 3.12 이상). 고친 결과가 파싱 안 되면 원본 유지
@@ -142,7 +175,7 @@ scopes = {}
 for doc, code in json.load(sys.stdin):
     try:
         tree = ast.parse(code)
-        out.append(missing_names(code, tree, scopes.setdefault(doc, set())) or lost_placeholder(tree))
+        out.append(missing_names(code, tree, scopes.setdefault(doc, set())) or lost_placeholder(tree) or blocking_in_async(tree))
     except SyntaxError as e:
         out.append([e.lineno or 1, e.msg])
     except ValueError as e:

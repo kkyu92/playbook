@@ -67,13 +67,18 @@ async def realtime_hallucination_guard(telemetry_payload: Dict[str, Any]) -> Non
     try:
         faithfulness_score = await evaluate_faithfulness(query, context, response)
         if faithfulness_score < 0.75:
-            logger.warn(f"Low faithfulness detected: {faithfulness_score}, query: {query}")
+            logger.warning(f"Low faithfulness detected: {faithfulness_score}, query: {query}")
             # 비동기 알람 전송 또는 대시보드 메트릭 기록
     except Exception as e:
         logger.error(f"Hallucination evaluation pipeline failed: {str(e)}")
 
-async def dispatch_evaluation_task(payload: Dict[str, Any]) -> None:
-    asyncio.create_task(realtime_hallucination_guard(payload))
+# 이벤트 루프는 태스크를 약한 참조로만 들고 있어, 참조를 남기지 않으면 평가 도중 태스크가 사라질 수 있다.
+_background_tasks: set[asyncio.Task] = set()
+
+def dispatch_evaluation_task(payload: Dict[str, Any]) -> None:
+    task = asyncio.create_task(realtime_hallucination_guard(payload))
+    _background_tasks.add(task)
+    task.add_done_callback(_background_tasks.discard)
 ```
 
 ## 트레이드오프

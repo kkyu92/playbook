@@ -64,8 +64,10 @@ class DummyModel:
 
 model_instance = DummyModel()
 
+# 추론은 CPU/GPU 를 붙잡는 동기 호출이라 일반 def 로 둔다. FastAPI 는 def 핸들러를 스레드 풀에서 돌려
+# 추론 중에도 다른 요청을 받는다. async def 로 바꾸면 추론이 끝날 때까지 서버 전체가 멈춘다.
 @app.post("/infer", response_model=InferenceResponse)
-async def infer_texts(request: InferenceRequest):
+def infer_texts(request: InferenceRequest):
     results = model_instance.predict(request.texts)
     return InferenceResponse(results=results)
 
