@@ -15,7 +15,7 @@
 
 **증상**: #6220 — stdout `You've hit your Fable limit · resets Dec 20 at 7pm` 인데 critical `claude-cli-token-dead-*` + "claude logout && claude login" 안내. 5회+ 재발 (#4725/#5883/#5902/12-06 7건).
 **고칠 곳 (blog-autopilot)**: `.github/workflows/token-monitor-claude.yml` (`weekly limit|usage limit`), `src/lib/healthcheck.ts` `isTransient()`, `scripts/daily-check.ts` (`You've hit your limit`) → `hit your (\S+ ){0,3}limit|weekly limit|usage limit` + 위 stdout 원문 회귀 테스트.
-**상태**: blog 세션에 요청 보냈으나 권한 모드 차이로 보류됨 (미전달). blog 세션에서 직접 처리하거나 허브 세션에 "blog-autopilot 정규식 고쳐" 지시.
+**상태**: blog 세션에 요청 보냈으나 권한 모드 차이로 승인 없이 만료 (미전달, 재전송해도 같은 이유로 보류). blog 세션에서 직접 처리하거나 허브 세션에 "blog-autopilot 정규식 고쳐" 지시.
 **허브 쪽은 완료**: `monitoring-check.mjs` `claude-cli-usage-limit`, `docs/solutions/monitoring/2026-12-19-claude-cli-usage-limit-misclassified-as-auth.md`.
 
 ## [P1] GH_PAT 에 silver-autopilot 쓰기 권한 없음 — 허브→워커 알림 매번 실패 (cycle 1725 진단, 2026-12-16)
