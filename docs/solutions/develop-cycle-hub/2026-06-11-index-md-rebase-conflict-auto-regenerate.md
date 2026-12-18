@@ -70,6 +70,14 @@ BRANCHED (origin N ahead) 상태에서 INDEX.md 수정 사이클 직후 rebase �
 
 `~/.develop-cycle-hub/batch-push.sh` 가 rebase 전에 이 스크립트를 임시 위치로 복사해 두고 (rebase 중 작업 트리는 스크립트가 없는 과거 커밋일 수 있음) 충돌마다 돌린다. 12-18 실패 상태(로컬 41 / 원격 2)를 그대로 재현해 12번 해소, 이후 lint strict · vitest 634 · validate 1153 통과 확인.
 
+### 복사본에서 아무것도 안 하던 문제 (cycle 1800)
+
+위 "12번 해소" 확인은 해소기를 리포 경로에서 직접 실행했다. 실제 batch-push 는 `mktemp -d` 폴더(`/var/folders/...`)의 복사본을 실행하는데, 진입점 판정이 `process.argv[1] === fileURLToPath(import.meta.url)` 문자열 비교라 macOS 의 `/var` → `/private/var` 링크 때문에 `main()` 이 안 돌고 exit 0 으로 끝났다. batch-push 는 이를 해소 성공으로 보고 `rebase --continue` 를 100회 반복한 뒤 실패한다.
+
+- 진입점 판정을 `realpathSync` 비교로 바꾸고, 심볼릭 링크 경로에서 복사본을 실행하는 회귀 테스트 추가
+- batch-push.sh: 임시 경로를 `pwd -P` 로 받고, 해소기가 0 인데 `--diff-filter=U` 가 남으면 즉시 중단
+- **검증은 실제 호출 경로 그대로**: batch-push 와 같은 mktemp 복사본 + 같은 루프로 rebase 시뮬레이션 (로컬 74 / 원격 2 → 12회 해소, 이후 tsc · eslint · lint strict · vitest 678 · validate 통과)
+
 ## 관련
 
 - Solution: `2026-05-14-fake-batch-anti-pattern.md`
