@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1382,
+  "totalInvocations": 1383,
   "skipped": 33,
-  "searched": 1349,
-  "hit": 737,
+  "searched": 1350,
+  "hit": 738,
   "noMatch": 612,
-  "lastUpdated": "2026-12-18T18:54:05.570Z",
+  "lastUpdated": "2026-12-18T19:07:53.985Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -234,7 +234,7 @@
     "agents/ai-agent-self-correction-design-principles": 1,
     "agents/ai-agent-transparent-execution-knowledge-integration": 1,
     "harness-engineering/github-actions-workflow-zero-second-failure-diagnosis": 5,
-    "harness-engineering/github-actions-0s-failure-self-report-blind-spot": 5,
+    "harness-engineering/github-actions-0s-failure-self-report-blind-spot": 6,
     "harness-engineering/branched-state-origin-main-targeted-fix-bypass": 4,
     "context-engineering/agentic-branched-state-production-content-lag": 6,
     "harness-engineering/github-actions-cross-workflow-version-consistency-audit": 3,
@@ -254,7 +254,7 @@
     "context-engineering/batch-session-content-jit-search-coverage-gap": 1,
     "harness-engineering/monitoring-alert-triage-sop": 5,
     "retros/2026-05-22-cycles-998-1001": 1,
-    "context-engineering/agentic-incident-knowledge-crystallization": 1,
+    "context-engineering/agentic-incident-knowledge-crystallization": 2,
     "retros/2026-05-12-cycle-312": 2,
     "journal/playbook-journal-037-pnpm-lock-yaml-ci-frozen-lockfile": 2,
     "infrastructure/pnpm-transitive-cve-audit-gate-fix-pattern": 4,
@@ -370,7 +370,7 @@
     "harness-engineering/blocked-pr-content-rescue-cherry-pick-local-main": 2,
     "prompt-engineering/best-of-k-sampling-llm-output-validation-pipeline": 1,
     "infrastructure/nextjs-turbopack-dev-production-build-migration": 1,
-    "reports/week-2026-29": 1,
+    "reports/week-2026-29": 2,
     "harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving": 1,
     "harness-engineering/stable-ai-model-canary-deployment-harness": 1,
     "harness-engineering/ai-model-performance-monitoring-automated-rollback": 1,
@@ -641,6 +641,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 161,
-  "totalQueries": 1426
+  "keywordSearched": 162,
+  "totalQueries": 1427
 }

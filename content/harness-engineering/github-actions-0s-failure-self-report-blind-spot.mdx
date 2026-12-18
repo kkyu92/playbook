@@ -11,7 +11,7 @@ tags:
   - closed-loop
   - harness-engineering
 confidence: 3
-last_verified: "2026-07-06"
+last_verified: "2026-12-19"
 connections:
   - harness-engineering/github-actions-workflow-zero-second-failure-diagnosis
   - harness-engineering/branched-state-origin-main-targeted-fix-bypass
@@ -68,50 +68,27 @@ GH Actions의 실패 단계:
 
 in-workflow self-report만으로는 0초 실패를 탐지할 수 없다. 외부에서 모든 workflow의 실패를 폴링해야 한다.
 
-### 옵션 A: 별도 모니터링 워크플로
+### 판별 기준 — 실행 시간이 아니라 job 수
 
-```yaml
-# .github/workflows/workflow-health-monitor.yml
-on:
-  schedule:
-    - cron: "0 * * * *"  # 매시간
-jobs:
-  check_failures:
-    steps:
-      - run: |
-          # 지난 1시간 내 0초 실패 감지
-          gh run list --limit 100 --json name,conclusion,createdAt,durationMs \
-            | jq '[.[] | select(.conclusion == "failure" and .durationMs < 5000)]'
-```
+0초 실패를 "짧은 실패" 로 찾으면 두 방향으로 틀린다 (cycle 1792 실측).
 
-### 옵션 B: silent-skip-tracker 확장
+- `gh run list --json` 에는 `durationMs` 필드가 없다 (`Unknown JSON field`). `updatedAt - startedAt` 으로 재면 GitHub 가 나중에 `updated_at` 을 바꾸는 경우가 있다 — 2026-07 파싱 실패 30건이 2026-12-08 에 갱신돼 지금은 5개월짜리 실행으로 보인다
+- 헬스체크처럼 10초 안에 끝나는 일반 실패도 걸린다 (moneyball 최근 실패 100건 중 69건이 15초 미만, 전부 job 1개)
 
-기존 `silent-skip-tracker.yml`에 `0s failure` 탐지 룰 추가:
+파일 오류의 흔적은 **job 이 0개** 라는 것이다. 실패한 실행에만 조회하면 된다:
+
 ```bash
-# 지난 24시간 내 0초 실패 workflow 목록
-gh run list --created ">$(date -d '1 day ago' +%Y-%m-%dT%H:%M:%SZ)" \
-  --json workflowName,conclusion,durationMs \
-  | jq '[.[] | select(.conclusion == "failure" and .durationMs == 0)] | group_by(.workflowName)'
+# 실패한 실행의 job 수 — 0 이면 워크플로 파일 오류
+gh api "repos/{owner}/{repo}/actions/runs/<run_id>/jobs" --jq .total_count
 ```
 
-### 옵션 C: 진단 루틴에 포함
+### 외부 감시 위치
 
-cycle 진단 단계 `gh run list --limit 10` 에서 `0s failure` 필터 자동 플래그:
-```bash
-gh run list --limit 20 --json conclusion,durationMs,workflowName \
-  | jq '[.[] | select(.conclusion == "failure" and .durationMs < 5000)] | length'
-# > 0 이면 key_finding에 추가
-```
+같은 파일 안의 단계로는 볼 수 없으니 다른 워크플로가 매일 모든 워크플로를 본다. 허브는 `silent-skip-tracker.yml` 의 `scripts/find-failing-workflows.mjs` 가 마지막 성공 이후 실패가 이어진 워크플로를 찾고, 최신 실패의 job 이 0개면 24시간 유예 없이 바로 이슈를 만든다 (`fileError`). 일반 실패는 일시적일 수 있어 하루를 기다린다.
 
-## 적용 우선순위
+마지막 성공 이후만 보므로 아래 시간 창 false positive 도 생기지 않는다 — 고친 뒤 한 번 성공하면 과거 실패는 세지 않는다.
 
-현재 허브 진단 루틴이 옵션 C를 사실상 수행 중 (gh run list → 수동 확인). cycle 1350에서 4일 후 발견 = 탐지 지연 허용 수준이지만, 자동 플래그가 없다.
-
-**즉각 개선 가능한 것**: 진단 step에서 `0s failure` 자동 플래그 추가 → key_findings에 박제.
-
-**중장기**: silent-skip-tracker에 0초 실패 탐지 통합 (옵션 B) — closed-loop design chain 후보.
-
-## 주의 — 모니터링 시간 창 false positive (cycle 1370 사례)
+## 주의 — 모니터링 시간 창 false positive (cycle 1370 사례, 1792 에서 해소)
 
 **cycle 1370 (2026-07-07)**: silent-skip-tracker 의 `Scan for 0s YAML parse failures` step 이 PR #2240 (fix 배포 2026-07-05) 이후 다음날 실행되면서 last-200-runs 창에 포함된 historical 23건 감지 → issue #2266 생성.
 

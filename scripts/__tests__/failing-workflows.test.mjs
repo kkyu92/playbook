@@ -24,6 +24,15 @@ describe("findUnrecovered", () => {
     expect(findUnrecovered(wf([...runs.slice(0, 2), run("success", "2026-11-03T18:00:00Z")]), NOW, 24, 3)).toEqual([]);
   });
 
+  it("job 이 0개인 실패 (워크플로 파일 오류) 는 유예 없이 바로 잡는다", () => {
+    // 2026-07-03 incident-auto-close.yml: heredoc 종료 토큰 때문에 파싱 실패, jobs [] 로 30회 실패.
+    // 파일을 고치기 전엔 스스로 복구되지 않고, 파일 안의 if: failure() 보고 단계도 돌지 않는다
+    const broken = { ...run("failure", "2026-11-03T20:00:00Z", 9), jobs: 0 };
+    expect(findUnrecovered(wf([broken]), NOW, 24)).toMatchObject([{ fileError: true, latest: { databaseId: 9 } }]);
+    // 같은 시각이라도 job 이 돈 실패는 일시적일 수 있어 유예를 준다 (10초 안에 끝난 헬스체크 실패 등)
+    expect(findUnrecovered(wf([{ ...broken, jobs: 1 }]), NOW, 24)).toEqual([]);
+  });
+
   it("방금 실패했거나 이미 복구된 작업은 뺀다", () => {
     expect(findUnrecovered(wf([run("failure", "2026-11-03T20:00:00Z")]), NOW, 24)).toEqual([]);
     expect(findUnrecovered(wf([run("success", "2026-11-02T00:00:00Z"), run("failure", "2026-11-01T00:00:00Z")]), NOW, 24)).toEqual([]);

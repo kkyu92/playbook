@@ -10,7 +10,7 @@
  */
 import { execFileSync } from "child_process";
 import path from "path";
-import { findStalled, findUnrecovered, isReported, issueTitle, stalledReport } from "./lib/failing-workflows.mjs";
+import { failureStreak, findStalled, findUnrecovered, isReported, issueTitle, stalledReport } from "./lib/failing-workflows.mjs";
 import { checkArgs } from "./lib/cli-args.mjs";
 
 checkArgs({ flags: ["--dry-run"], usage: "node scripts/find-failing-workflows.mjs [--dry-run]  (인자가 없으면 이슈를 바로 생성)" });
@@ -32,6 +32,14 @@ const workflows = ghJson("workflow", "list", "--limit", "100", "--json", "name,p
       "run", "list", "--workflow", file, "--branch", "main", "--limit", String(RUN_LIMIT),
       "--json", "conclusion,createdAt,databaseId,event,url",
     );
+    // 성공 이후 이어진 실패 중 최신 실행만 job 수를 본다 (실행 1건당 API 1회). 0개면 파일 오류라 findUnrecovered 가 바로 잡는다.
+    // 예전 별도 검사(최근 200회 중 시작~갱신 10초 미만 실패 3회)는 10초 안에 끝난 일반 실패도 파일 오류로 셌고,
+    // 고친 뒤에도 창에 남은 과거 실패로 이슈를 만들었다 (#2266). updated_at 은 GitHub 가 나중에 바꾸기도 한다
+    // (2026-07 파싱 실패 30건이 2026-12-08 에 갱신됨). job 수는 바뀌지 않는다 (cycle 1792).
+    const latestFailure = failureStreak(runs)[0];
+    if (latestFailure) {
+      latestFailure.jobs = Number(gh("api", `repos/{owner}/{repo}/actions/runs/${latestFailure.databaseId}/jobs`, "--jq", ".total_count"));
+    }
     return { file, name: w.name, runs };
   });
 
@@ -53,6 +61,9 @@ if (failing.length + stalled.length > 0) {
       f.latest.url,
       "",
       `${f.name} 이 늦어도 ${f.since} 부터 성공한 적이 없습니다 (최근 실행 중 실패 ${f.count}회).`,
+      ...(f.fileError
+        ? ["", "최신 실패는 job 이 0개입니다 — 워크플로 파일 오류(YAML 파싱·잘못된 action 참조 등)라 파일 안의 실패 보고 단계도 돌지 않았습니다. 파일을 고치기 전엔 복구되지 않습니다."]
+        : []),
       "",
       `로그: \`gh run view ${f.latest.databaseId} --log-failed\``,
       `고친 뒤 확인: \`gh workflow run ${f.file}\` — 다음 예약 실행이 먼 작업은 직접 돌려 보고 닫기`,

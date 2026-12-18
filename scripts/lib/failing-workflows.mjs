@@ -25,8 +25,11 @@ export function findUnrecovered(workflows, now, graceHours, runLimit = Infinity)
     if (streak.length === 0) return [];
     const since = streak.at(-1).createdAt;
     const startUnknown = runs.length >= runLimit && !runs.some((r) => r.conclusion === "success");
-    if (!startUnknown && now - Date.parse(since) < graceHours * 3_600_000) return [];
-    return [{ file, name, count: streak.length, since, latest: streak[0] }];
+    // job 0개 = 워크플로 파일 자체 오류 (YAML 파싱 등). 고치기 전엔 복구되지 않으니 기다리지 않는다.
+    // 호출 측이 실패한 최신 실행에만 jobs 를 채운다 — 없으면 (undefined) 일반 실패로 본다.
+    const fileError = streak[0].jobs === 0;
+    if (!fileError && !startUnknown && now - Date.parse(since) < graceHours * 3_600_000) return [];
+    return [{ file, name, count: streak.length, since, latest: streak[0], fileError }];
   });
 }
 
