@@ -14,7 +14,7 @@
 ## [P1] blog-autopilot 한도 판정 정규식 3곳 — 사용량 한도를 "재로그인" 으로 보고 (cycle 1786, 2026-12-19)
 
 **증상**: #6220 — stdout `You've hit your Fable limit · resets Dec 20 at 7pm` 인데 critical `claude-cli-token-dead-*` + "claude logout && claude login" 안내. 5회+ 재발 (#4725/#5883/#5902/12-06 7건).
-**고칠 곳 (blog-autopilot)**: `.github/workflows/token-monitor-claude.yml` (`weekly limit|usage limit`), `src/lib/healthcheck.ts` `isTransient()`, `scripts/daily-check.ts` (`You've hit your limit`) → `hit your (\S+ ){0,3}limit|weekly limit|usage limit` + 위 stdout 원문 회귀 테스트.
+**고칠 곳 (blog-autopilot)**: `.github/workflows/token-monitor-claude.yml` (`weekly limit|usage limit`), `src/lib/healthcheck.ts` `isTransient()`, `scripts/daily-check.ts` (`You've hit your limit`) → `(hit|reached) your (\S+ ){0,3}limit|weekly limit|usage limit` + 위 stdout 원문 회귀 테스트.
 **상태**: blog 세션에 요청 보냈으나 권한 모드 차이로 승인 없이 만료 (미전달, 재전송해도 같은 이유로 보류). blog 세션에서 직접 처리하거나 허브 세션에 "blog-autopilot 정규식 고쳐" 지시.
 **허브 쪽은 완료**: `monitoring-check.mjs` `claude-cli-usage-limit`, `docs/solutions/monitoring/2026-12-19-claude-cli-usage-limit-misclassified-as-auth.md`.
 

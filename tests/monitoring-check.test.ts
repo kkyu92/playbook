@@ -1,4 +1,6 @@
 import { describe, it, expect } from "vitest";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 // .mjs 단일 원천 — JS file
 import {
   classifyMonitoringSignature,
@@ -212,5 +214,39 @@ describe("Claude CLI 사용량 한도 (cycle 1786 — 인증 만료로 오분류
         "stdout: Invalid API key · Please run /login\nclaude logout && claude login",
       ),
     ).toBeNull();
+  });
+
+  // cycle 1790: 11/19~21 의 3건은 "reached your" 문구라 hit 만 보던 패턴이 놓쳤다
+  it("'reached your <모델> limit' 문구도 한도", () => {
+    expect(
+      classifyMonitoringSignature(
+        "stdout: You've reached your Fable 5 limit. /model to switch models.",
+      )?.id,
+    ).toBe("claude-cli-usage-limit");
+  });
+
+  // 지어낸 문구가 아니라 워커가 실제로 보낸 원본 전부로 검사한다 (raw-sources 는 불변)
+  it("보관된 claude-cli-token-dead 원본: 한도 문구는 전부 한도, 인증 실패는 전부 미분류", () => {
+    const dir = join(process.cwd(), "raw-sources/_archive");
+    const files = readdirSync(dir).filter((f) => f.includes("claude-cli-token-dead"));
+    expect(files.length).toBeGreaterThanOrEqual(30);
+    const wrong: string[] = [];
+    let limits = 0;
+    let auths = 0;
+    for (const f of files) {
+      const text = readFileSync(join(dir, f), "utf8");
+      const stdout = text.match(/^stdout:.*$/m)?.[0] ?? "";
+      const id = classifyMonitoringSignature(text)?.id ?? null;
+      if (/limit/i.test(stdout)) {
+        limits++;
+        if (id !== "claude-cli-usage-limit") wrong.push(`${f}: 한도인데 ${id}`);
+      } else if (/Failed to authenticate|Invalid API key/i.test(stdout)) {
+        auths++;
+        if (id !== null) wrong.push(`${f}: 인증 실패인데 ${id}`);
+      }
+    }
+    expect(wrong).toEqual([]);
+    expect(limits).toBeGreaterThanOrEqual(17);
+    expect(auths).toBeGreaterThanOrEqual(10);
   });
 });
