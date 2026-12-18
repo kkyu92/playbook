@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1388,
+  "totalInvocations": 1390,
   "skipped": 33,
-  "searched": 1355,
-  "hit": 743,
+  "searched": 1357,
+  "hit": 745,
   "noMatch": 612,
-  "lastUpdated": "2026-12-18T19:30:04.943Z",
+  "lastUpdated": "2026-12-18T19:31:36.789Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -207,7 +207,7 @@
     "agents/multi-stage-agent-task-scheduling-monitoring": 1,
     "prompt-engineering/llm-workflow-orchestration-business-logic-patterns": 1,
     "infrastructure/gemini-api-http-status-key-health-classification": 2,
-    "context-engineering/agent-multi-frequency-knowledge-pipeline": 2,
+    "context-engineering/agent-multi-frequency-knowledge-pipeline": 3,
     "harness-engineering/agentic-cycle-chain-diversity-rebalancing": 2,
     "context-engineering/agentic-batch-session-context-budget": 5,
     "context-engineering/ephemeral-credentials-session-llm-harness": 1,
@@ -228,7 +228,7 @@
     "reports/week-2026-26": 1,
     "retros/2026-05-20-cycles-930-932": 9,
     "evaluation/llm-judgment-code-verification-separation-architecture": 1,
-    "context-engineering/wiki-category-migration-execution-runbook": 4,
+    "context-engineering/wiki-category-migration-execution-runbook": 5,
     "agents/ai-agent-context-window-optimization-session-longevity": 1,
     "context-engineering/agentic-context-compaction-commit-density-survival": 4,
     "agents/ai-agent-self-correction-design-principles": 1,
@@ -269,7 +269,7 @@
     "infrastructure/feature-flag-dead-code-cleanup-timing": 1,
     "journal/playbook-journal-002-drift-existing-setup": 1,
     "retros/2026-05-21-cycles-946-947": 1,
-    "context-engineering/agentic-stale-entry-survival-vs-deletion-zero-jit-threshold": 1,
+    "context-engineering/agentic-stale-entry-survival-vs-deletion-zero-jit-threshold": 2,
     "journal/playbook-journal-028-cycle-60-fancy-stats-ts-silent-fallback-risk-sfr-0": 4,
     "harness-engineering/agentic-gap-trigger-chain-health-check": 3,
     "journal/playbook-journal-036-extract-pattern-3-cjk-og-prediction-type-filter-pe": 1,
@@ -521,7 +521,8 @@
     "solutions/monitoring/2026-12-19-claude-cli-usage-limit-misclassified-as-auth": 3,
     "solutions/develop-cycle-hub/2026-12-17-unattended-claude-default-model-limit": 1,
     "solutions/ci-github-actions/2026-12-17-monthly-workflow-failed-unnoticed-issue-body-limit": 1,
-    "solutions/develop-cycle-hub/_compiled-truth": 1
+    "solutions/develop-cycle-hub/_compiled-truth": 1,
+    "agents/agent-based-verification-loop-claude-code-team": 1
   },
   "noMatchQueries": [
     {
@@ -643,6 +644,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 167,
-  "totalQueries": 1432
+  "keywordSearched": 169,
+  "totalQueries": 1434
 }

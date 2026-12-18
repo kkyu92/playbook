@@ -26,7 +26,7 @@ LLM 기반 에이전트가 코드 생성 및 수정 작업의 90% 이상을 담�
 
 ### Claude Code 팀의 검증 철학
 
-Claude Code 팀의 핵심 아이디어는 코드 변경에 대한 인간의 모든 검토를 제거하고, 대신 에이전트가 실행 결과를 통해 작업의 유효성을 스스로 입증하도록 하는 것입니다. 이를 위해 다음과 같은 세 가지 테스트 유형에 우선적으로 투자합니다.
+출처 글이 소개한 Claude Code 팀의 핵심 아이디어는 코드 변경을 사람이 일일이 검토하는 대신, 대신 에이전트가 실행 결과를 통해 작업의 유효성을 스스로 입증하도록 하는 것입니다. 이를 위해 다음과 같은 세 가지 테스트 유형에 우선적으로 투자합니다.
 
 1.  **E2E (End-to-End) 테스트**: 실제 사용자 시나리오를 시뮬레이션하여 시스템 전체의 통합된 동작을 검증합니다. 이는 단위 테스트만으로는 놓칠 수 있는 통합 문제를 식별하는 데 중요합니다.
 2.  **속성 기반 (Property-Based) 테스트**: 코드의 특정 속성이나 불변식(invariants)이 다양한 입력에 대해 항상 유지되는지 확인합니다. 예를 들어, '정렬 함수는 항상 정렬된 리스트를 반환해야 한다'와 같은 속성을 검증합니다.
@@ -40,89 +40,67 @@ Claude Code 팀의 핵심 아이디어는 코드 변경에 대한 인간의 모�
 
 #### `verify` 스킬의 구현
 
-`verify` 스킬은 내부적으로 테스트 러너(test runner)를 호출하고, 테스트 결과를 파싱하여 에이전트가 이해할 수 있는 형태로 변환합니다. 예를 들어, 코드를 생성한 에이전트는 `verify` 스킬을 사용하여 해당 코드를 빌드하고, 테스트 스위트를 실행하며, 예상되는 E2E 동작을 검증할 수 있습니다.
+`verify` 스킬은 내부적으로 테스트 러너(test runner)를 호출하고, 결과를 에이전트가 읽을 수 있는 형태로 돌려줍니다. 아래 예제에서 놓치기 쉬운 두 가지: 성공 여부는 출력 문자열이 아니라 **종료 코드**로 판단하고, 재시도 전에는 반드시 **변경을 실제로 고쳐야** 합니다 (같은 코드로 다시 돌리면 같은 결과만 나옵니다). 예를 들어, 코드를 생성한 에이전트는 `verify` 스킬을 사용하여 해당 코드를 빌드하고, 테스트 스위트를 실행하며, 예상되는 E2E 동작을 검증할 수 있습니다.
 
 ```python
 import subprocess
-import json
-from typing import Dict, Any, List
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable
 
-class VerificationAgent:
-    def __init__(self, llm_client, max_retries: int = 3):
-        self.llm_client = llm_client
-        self.max_retries = max_retries
-        self.current_retry = 0
-        self.codebase_path = "./project_codebase" # 예시 코드베이스 경로
+@dataclass
+class StepResult:
+    name: str
+    passed: bool
+    output: str
 
-    def _execute_tests(self, test_command: List[str]) -> Dict[str, Any]:
-        """지정된 명령어를 실행하고 테스트 결과를 반환합니다."""
-        try:
-            result = subprocess.run(
-                test_command,
-                capture_output=True,
-                text=True,
-                check=False, # 명령어가 실패해도 예외 발생 안 함
-                cwd=self.codebase_path
-            )
-            # 실제 테스트 프레임워크의 출력에 따라 파싱 로직 변경 필요
-            if "FAIL" in result.stdout or "Error" in result.stderr:
-                return {"status": "FAILED", "output": result.stdout + result.stderr}
-            return {"status": "PASSED", "output": result.stdout}
-        except Exception as e:
-            return {"status": "ERROR", "output": str(e)}
+# 변경을 받아 고친 변경을 돌려주는 함수 (LLM 호출을 감싼 것)
+FixFn = Callable[[dict[str, str], StepResult], dict[str, str]]
 
-    def verify(self, proposed_changes: Dict[str, str], verification_plan: List[Dict[str, Any]]) -> bool:
-        """
-        제안된 변경 사항을 적용하고, 검증 계획에 따라 테스트를 실행합니다.
-        검증 성공 시 True, 실패 및 재시도 횟수 초과 시 False를 반환합니다.
-        """
-        self.current_retry = 0
-        while self.current_retry <= self.max_retries:
-            # print(f"Attempt {self.current_retry + 1}/{self.max_retries + 1} to verify changes...")
+def run_step(name: str, command: list[str], workdir: Path, timeout: int = 600) -> StepResult:
+    """성공 여부는 종료 코드로만 판단한다. 출력 문자열에 'FAIL' 이 있는지로 보면
+    러너가 출력 형식을 바꾸거나 크래시로 아무것도 못 찍을 때 실패가 성공으로 보인다."""
+    try:
+        proc = subprocess.run(command, cwd=workdir, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return StepResult(name, False, f"timeout after {timeout}s")
+    return StepResult(name, proc.returncode == 0, (proc.stdout + proc.stderr)[-4000:])
 
-            # 1. 변경 사항 적용 (예: 파일 쓰기)
-            # 실제 구현에서는 Git 작업 트리나 샌드박스 환경에서 이루어져야 합니다.
-            for file_path, content in proposed_changes.items():
-                full_path = f"{self.codebase_path}/{file_path}"
-                # 안전한 샌드박스 환경 내에서만 실행해야 합니다.
-                # with open(full_path, "w") as f:
-                #     f.write(content)
+def apply_changes(workdir: Path, changes: dict[str, str]) -> None:
+    for rel, content in changes.items():
+        target = (workdir / rel).resolve()
+        if not target.is_relative_to(workdir.resolve()):
+            raise ValueError(f"작업 디렉터리 밖 경로: {rel}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content)
 
-            all_passed = True
-            for step in verification_plan:
-                test_type = step.get("type")
-                command = step.get("command")
+def verify(changes: dict[str, str], plan: list[tuple[str, list[str]]],
+           workdir: Path, fix: FixFn, max_fixes: int = 3) -> tuple[bool, StepResult | None]:
+    """workdir 은 격리된 작업 트리(git worktree, 컨테이너)여야 한다.
+    실패하면 fix 로 변경을 고친 뒤 다시 검증한다. 고친 내용이 그대로면 재시도해도
+    같은 결과이므로 바로 사람에게 넘긴다."""
+    last_failure = None
+    for attempt in range(max_fixes + 1):
+        apply_changes(workdir, changes)
+        last_failure = next(
+            (r for r in (run_step(n, c, workdir) for n, c in plan) if not r.passed), None
+        )
+        if last_failure is None:
+            return True, None
+        if attempt == max_fixes:
+            break
+        new_changes = fix(changes, last_failure)
+        if new_changes == changes:
+            break
+        changes = new_changes
+    return False, last_failure  # 사람에게 넘길 때 마지막 실패를 같이 전달
 
-                # print(f"Running {test_type} test with command: `{str.join(' ', command)}`")
-                test_result = self._execute_tests(command)
-
-                if test_result["status"] == "FAILED" or test_result["status"] == "ERROR":
-                    all_passed = False
-                    # print(f"Verification FAILED for {test_type} test: {test_result['output']}")
-                    # 에이전트에게 수정 지시 (LLM 호출)
-                    feedback_prompt = (
-                        f"The following verification step failed:\n"
-                        f"Type: {test_type}\n"
-                        f"Command: {str.join(' ', command)}\n"
-                        f"Output: {test_result['output']}\n"
-                        f"Analyze the proposed changes and generate new changes to fix this."
-                    )
-                    # new_proposed_changes = self.llm_client.generate_fix(proposed_changes, feedback_prompt)
-                    # proposed_changes.update(new_proposed_changes) # 새로운 변경 사항으로 업데이트
-                    break # 현재 스텝 실패 시 다음 스텝 진행 중단
-
-            if all_passed:
-                # print("All verification steps PASSED.")
-                return True
-            else:
-                self.current_retry += 1
-                if self.current_retry <= self.max_retries:
-                    # print("Verification failed. Retrying...")
-                    pass
-                else:
-                    # print(f"Verification failed after {self.max_retries + 1} attempts. Human intervention required.")
-                    return False
-        return False
+# 사용 예: E2E · 속성 기반 · 차등 테스트를 순서대로 (빠른 것 먼저 두면 실패를 일찍 본다)
+PLAN = [
+    ("property", ["pytest", "-q", "tests/property"]),          # hypothesis 기반
+    ("differential", ["python", "scripts/diff_against_main.py"]),  # 기준 버전과 출력 비교
+    ("e2e", ["npx", "playwright", "test"]),
+]
 ```
 
 #### 검증 루프 워크플로우
