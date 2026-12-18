@@ -134,9 +134,10 @@ flowchart TB
 | `gemini-key-health.yml` | workflow_dispatch (CF cron 매일 08:00 KST) | Gemini API key 1차 health probe |
 | `smoke-test-gemini-keys.yml` | workflow_dispatch | Gemini key 포괄 smoke (1차에서 의심 시 호출) |
 | `pat-expiry-check.yml` | workflow_dispatch (CF cron 매주 금 06:00 KST) | GH PAT 만료 예고 (T5, fine-grained) |
-| `vercel-retry.yml` | workflow_dispatch | Vercel 배포 실패 시 수동 재시도 |
 
 **SHA 핀**: `pnpm/action-setup@fc06bc1...` (v4.4.0) — 8개 workflow (`ai-review`, `auto-cross-update-shadow`, `auto-ingest`, `category-rebalance`, `ci`, `daily-ingest-geeknews`, `embed-on-push`, `weekly-report`) (moving tag hijack 방어).
+
+**Drift note (2026-12-19, cycle 1796)**: `vercel-retry.yml` 삭제. 필요한 `VERCEL_TOKEN` 시크릿이 등록된 적 없고 `.vercel` 링크도 없어 실행하면 바로 실패했다 (4월 생성 후 실행 0회). 재배포는 main push 시 Vercel Git 연동이 처리한다.
 
 **Drift note (2026-04-29)**: 이전 표가 `daily-lesson.yml` / `generate-on-pick.yml` 박제했으나 **둘 다 미존재**. Gemini 주제 제안 → 사용자 1/2/3 pick → 자동 생성 메커니즘은 폐기 (codex finding #6).
 
