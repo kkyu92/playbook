@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeImbalance, findOutliers, meanVector } from "../lib/category-stats.mjs";
+import { centerVectors, computeImbalance, cosine, findOutliers, meanVector } from "../lib/category-stats.mjs";
 
 const at = (deg) => [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)];
 const group = (cat, degs) => degs.map((d, i) => ({ slug: `${cat}/${i}`, title: `${cat}${i}`, vector: at(d) }));
@@ -45,4 +45,28 @@ describe("computeImbalance", () => {
 
 it("meanVector 는 단위 벡터", () => {
   expect(Math.hypot(...meanVector([at(0), at(90)]))).toBeCloseTo(1);
+});
+
+describe("centerVectors", () => {
+  // 모든 글이 같은 방향(공통 성분)을 크게 공유하면 원래 코사인은 0.99 근처에 몰려 카테고리 구분이 안 된다 (cycle 1788 — 실제 임베딩 공통 성분 노름 0.956).
+  const shared = (x, y) => meanVector([[x, y, 10]]);
+  const a = [shared(1, 0), shared(0.9, 0.1), shared(1, -0.1)];
+  const b = [shared(-1, 0), shared(-0.9, 0.1), shared(-1, -0.1)];
+
+  it("공통 성분을 빼면 다른 카테고리 글끼리의 유사도가 실제 차이를 드러낸다", () => {
+    expect(cosine(a[0], b[0])).toBeGreaterThan(0.98);
+    const { vectors } = centerVectors([...a, ...b]);
+    expect(cosine(vectors[0], vectors[3])).toBeLessThan(0);
+    expect(cosine(vectors[0], vectors[1])).toBeGreaterThan(0.9);
+  });
+
+  it("단위 벡터를 돌려주고 공통 성분의 크기를 알려준다", () => {
+    const { vectors, sharedNorm } = centerVectors([...a, ...b]);
+    for (const v of vectors) expect(Math.hypot(...v)).toBeCloseTo(1);
+    expect(sharedNorm).toBeGreaterThan(0.95);
+  });
+
+  it("빈 입력은 그대로", () => {
+    expect(centerVectors([])).toEqual({ vectors: [], sharedNorm: 0 });
+  });
 });

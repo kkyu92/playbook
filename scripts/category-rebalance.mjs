@@ -22,7 +22,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { CATEGORIES } from "./lib/categories.mjs";
-import { computeImbalance, cosine, findOutliers, meanVector } from "./lib/category-stats.mjs";
+import { centerVectors, computeImbalance, cosine, findOutliers, meanVector } from "./lib/category-stats.mjs";
 import { isArchivedStatus } from "./lib/entry-status.mjs";
 import { findFilesByExt } from "./lib/fs-helpers.mjs";
 
@@ -63,11 +63,15 @@ function loadEntryVectors() {
     }
     entries.get(ch.slug).vectors.push(ch.vector);
   }
-  for (const e of entries.values()) {
+  const list = Array.from(entries.values());
+  for (const e of list) {
     e.vector = meanVector(e.vectors);
     delete e.vectors;
   }
-  return Array.from(entries.values());
+  // 공통 성분을 빼야 아래 모든 유사도가 카테고리 차이를 드러낸다 (lib/category-stats.mjs centerVectors).
+  const { vectors, sharedNorm } = centerVectors(list.map((e) => e.vector));
+  list.forEach((e, i) => { e.vector = vectors[i]; });
+  return { entries: list, sharedNorm };
 }
 
 function detectSchemaDrift() {
@@ -92,7 +96,7 @@ function countContentEntries() {
 }
 
 function analyze() {
-  const entries = loadEntryVectors();
+  const { entries, sharedNorm } = loadEntryVectors();
   const drift = detectSchemaDrift();
   const N_content = countContentEntries();
 
@@ -117,6 +121,7 @@ function analyze() {
       coherence: null,
       nearestOther: null,
       nearestOtherSim: null,
+      outlierCount: 0,
     });
   }
 
@@ -167,11 +172,16 @@ function analyze() {
   }
 
   const outliers = findOutliers(byCategory, { minCluster: GATE_CLUSTER, margin: OUTLIER_MARGIN });
+  for (const o of outliers) {
+    const report = categoryReports.find((r) => r.category === o.current);
+    if (report) report.outlierCount++;
+  }
 
   return {
     skipped: false,
     n_total: N_total,
     n_content: N_content,
+    sharedNorm,
     embeddingsStaleness,
     categories: categoryReports,
     outliers: outliers.slice(0, OUTLIER_LIMIT),
@@ -201,14 +211,17 @@ function toMarkdown(r) {
   out.push("");
   out.push("### 카테고리별 지표");
   out.push("");
-  out.push("| 카테고리 | count | coherence | nearest-other | sim |");
-  out.push("|---|---|---|---|---|");
+  out.push(`모든 글이 공유하는 성분(크기 ${r.sharedNorm.toFixed(3)})을 뺀 뒤 잰 값이다. 응집도는 높을수록 글끼리 주제가 모여 있고, 0 근처면 주제가 흩어진 카테고리다. 이탈 비율이 높은 카테고리는 다른 카테고리와 경계가 겹치거나 여러 주제를 받아 주는 카테고리다.`);
+  out.push("");
+  out.push("| 카테고리 | count | coherence | nearest-other | sim | 이탈 비율 |");
+  out.push("|---|---|---|---|---|---|");
   for (const c of r.categories) {
     const coh = c.coherence !== null ? c.coherence.toFixed(3) : "—";
     const near = c.nearestOther ?? "—";
     const sim = c.nearestOtherSim !== null ? c.nearestOtherSim.toFixed(3) : "—";
     const gated = !c.analyzed && c.count > 0 ? ` (< GATE_CLUSTER=${GATE_CLUSTER})` : "";
-    out.push(`| ${c.category} | ${c.count}${gated} | ${coh} | ${near} | ${sim} |`);
+    const rate = c.analyzed ? `${c.outlierCount}/${c.count} (${Math.round((100 * c.outlierCount) / c.count)}%)` : "—";
+    out.push(`| ${c.category} | ${c.count}${gated} | ${coh} | ${near} | ${sim} | ${rate} |`);
   }
   out.push("");
 

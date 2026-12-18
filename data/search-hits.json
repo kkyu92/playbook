@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1378,
+  "totalInvocations": 1379,
   "skipped": 33,
-  "searched": 1345,
-  "hit": 733,
+  "searched": 1346,
+  "hit": 734,
   "noMatch": 612,
-  "lastUpdated": "2026-12-18T18:40:57.100Z",
+  "lastUpdated": "2026-12-18T18:42:32.205Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -380,7 +380,7 @@
     "journal/playbook-journal-010-title-outdated-title-b": 2,
     "reports/automated-ai-performance-reports": 2,
     "agents/ai-agent-issue-pr-workflow-automation": 1,
-    "context-engineering/wiki-category-health-rebalance-decision-framework": 1,
+    "context-engineering/wiki-category-health-rebalance-decision-framework": 2,
     "project-ops/playbook-data-perspective-action-framework": 1,
     "harness-engineering/ci-failure-detection-latency-manual-hub-mode": 1,
     "data-engineering/url-tracking-parameter-cleansing-knowledge-hub": 1,
@@ -515,7 +515,9 @@
     "agents/ai-agent-persistent-memory-automated-context-management": 1,
     "context-engineering/claude-code-harness-component-visibility-ccinv": 1,
     "harness-engineering/tla-plus-formal-verification-llm-output-agent-harness": 1,
-    "agents/ai-agent-safety-constraint-control-design-patterns": 1
+    "agents/ai-agent-safety-constraint-control-design-patterns": 1,
+    "context-engineering/wiki-catch-all-category-redistribution-pattern": 1,
+    "context-engineering/wiki-jit-search-blind-spot-diagnosis": 1
   },
   "noMatchQueries": [
     {
@@ -637,6 +639,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 157,
-  "totalQueries": 1422
+  "keywordSearched": 158,
+  "totalQueries": 1423
 }

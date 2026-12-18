@@ -22,6 +22,22 @@ export function meanVector(vectors) {
 }
 
 /**
+ * 모든 벡터가 공유하는 평균 성분을 빼고 다시 단위 벡터로 만든다.
+ *
+ * 문장 임베딩은 주제와 무관한 공통 방향을 크게 공유한다 (이 위키 실측: 평균 벡터 노름 0.956).
+ * 그대로 재면 카테고리 중심끼리 유사도가 0.98~0.996 에 몰리고, 응집도도 모든 카테고리가 0.90~0.95 라
+ * 월간 리포트 숫자로 아무것도 판단할 수 없었다 (cycle 1788). sharedNorm 은 그 공통 성분의 크기.
+ */
+export function centerVectors(vectors) {
+  if (vectors.length === 0) return { vectors: [], sharedNorm: 0 };
+  const mean = sumVectors(vectors).map((x) => x / vectors.length);
+  return {
+    vectors: vectors.map((v) => normalize(v.map((x, i) => x - mean[i]))),
+    sharedNorm: Math.sqrt(cosine(mean, mean)),
+  };
+}
+
+/**
  * 자기 카테고리 중심보다 다른 카테고리 중심에 더 가까운 글을 차이가 큰 순서로 반환.
  *
  * 양쪽 모두 "중심과의 유사도" 로 잰다. 이전에는 자기 쪽만 "글끼리 유사도의 평균" 이었는데,
