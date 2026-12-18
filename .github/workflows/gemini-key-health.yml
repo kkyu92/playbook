@@ -1,6 +1,6 @@
 name: "🩺 Gemini Key Daily Health"
 
-# 매일 cron 으로 각 Gemini 키 × 주 모델 (gemini-2.5-flash) 1회 smoke.
+# 매일 cron 으로 각 Gemini 키 × 주 모델 (GEMINI_MODEL) 1회 smoke.
 # 한 키라도 unhealthy (auth 실패 or limit:0) 시 Issue 생성.
 #
 # hub-prod job (cycle 1656): 허브 자기 사이트 (Vercel prod) 응답 확인.
@@ -15,6 +15,9 @@ name: "🩺 Gemini Key Daily Health"
 on:
   workflow_dispatch:  # cron 은 cloudflare-worker/ 가 매일 KST 08:00 dispatch
 
+env:
+  GEMINI_MODEL: gemini-2.5-flash  # scripts/lib/gemini-client.mjs 의 MODEL 과 같아야 함 (vitest 검사)
+
 permissions:
   contents: read
   issues: write
@@ -23,7 +26,7 @@ jobs:
   health:
     runs-on: ubuntu-latest
     steps:
-      - name: 각 키 × gemini-2.5-flash 1회 smoke
+      - name: 각 키 × 주 모델 1회 smoke
         id: smoke
         env:
           PRIMARY: ${{ secrets.GEMINI_API_KEY }}
@@ -41,7 +44,7 @@ jobs:
             local CODE
             CODE=$(curl -s -o /tmp/r.json -w "%{http_code}" \
               -X POST -H "Content-Type: application/json" \
-              "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$key" \
+              "https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=$key" \
               -d '{"contents":[{"parts":[{"text":"Reply OK."}]}]}')
 
             if [ "$CODE" = "200" ]; then

@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1384,
+  "totalInvocations": 1385,
   "skipped": 33,
-  "searched": 1351,
-  "hit": 739,
+  "searched": 1352,
+  "hit": 740,
   "noMatch": 612,
-  "lastUpdated": "2026-12-18T19:16:36.866Z",
+  "lastUpdated": "2026-12-18T19:21:33.466Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -216,7 +216,7 @@
     "context-engineering/agentic-closed-loop-self-repair-workflow-bug-discovery-fix": 4,
     "infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern": 10,
     "infrastructure/vercel-deploy-rate-limit-auto-merge-blocked": 6,
-    "infrastructure/github-actions-monitoring-smoke-alert-isolation": 4,
+    "infrastructure/github-actions-monitoring-smoke-alert-isolation": 5,
     "journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958": 2,
     "journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig": 1,
     "context-engineering/agentic-wiki-connection-graph-health-metrics": 6,
@@ -419,7 +419,7 @@
     "infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary": 3,
     "solutions/ci-github-actions/2026-11-09-unpushed-fix-recurs-on-origin-based-branches": 1,
     "harness-engineering/llm-application-error-exception-handling-patterns": 1,
-    "solutions/llm-generation/_compiled-truth": 3,
+    "solutions/llm-generation/_compiled-truth": 4,
     "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1,
     "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 3,
     "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 3,
@@ -641,6 +641,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 163,
-  "totalQueries": 1428
+  "keywordSearched": 164,
+  "totalQueries": 1429
 }

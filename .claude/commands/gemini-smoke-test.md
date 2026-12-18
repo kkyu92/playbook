@@ -1,12 +1,12 @@
 # /gemini-smoke-test — Gemini API 키 smoke test
 
-신규 Gemini 키 추가 또는 quota 정책 변경 의심 시 실행. 각 키 × (gemini-2.5-flash 주모델 + gemini-2.0-flash legacy) 조합으로 모델별 quota 할당 차이 감지.
+신규 Gemini 키 추가 또는 quota 정책 변경 의심 시 실행. 각 키마다 listModels(인증) + 주 모델(`gemini-client.mjs` 의 MODEL) 호출. 주 모델을 못 쓰는 키가 하나라도 있으면 run 이 실패한다 (cycle 1795 — 이전엔 출력만 하고 성공).
 
 ## 언제 쓰나
 
 - 신규 키 등록 직후 (GEMINI_API_KEY_FALLBACK_N)
 - daily-ingest 가 키 하나 완전 실패 의심 (health cron Issue 확인 후)
-- Google 이 모델 sunset 공지 → 기존 키들도 legacy quota 박탈 의심
+- Google 이 주 모델 sunset 공지 → 주 모델 404 여부 확인
 
 일상 모니터링은 `gemini-key-health.yml` daily cron 이 자동 수행. 이 커맨드는 **심층 진단**.
 
@@ -25,15 +25,21 @@
    # 완료 대기
    until [ "$(gh run view "$RUN_ID" --json status -q .status)" = "completed" ]; do sleep 5; done
 
-   # 요약 로그 출력 (✅ / ⚠️ / ❌ 만 필터)
-   gh run view "$RUN_ID" --log 2>&1 | grep -E "(===|✅|⚠️|❌|::error|listModels)" | head -60
+   # 통과 여부 — failure 면 주 모델을 못 쓰는 키가 있다
+   gh run view "$RUN_ID" --json conclusion -q .conclusion
+
+   # 요약 로그 (gh run view --log 는 빈 출력을 돌려주는 경우가 있어 jobs 로그 API 사용)
+   for J in $(gh api "repos/{owner}/{repo}/actions/runs/$RUN_ID/jobs" -q '.jobs[].id'); do
+     gh api "repos/{owner}/{repo}/actions/jobs/$J/logs" | grep -E "(===|✅|⚠️|⏳|❌|::error|listModels)" | grep -v "echo " | head -60
+   done
    ```
 
 3. 결과 해석:
-   - **주 모델 (gemini-2.5-flash) 200**: 키 정상. 이것만 있으면 실사용 OK
-   - **주 모델 limit:0**: quota 0 할당. billing / region / tier 박탈 의심. 해당 키 복구 불가 시 secret 제거
-   - **legacy (gemini-2.0-flash) limit:0**: 신규 계정 정상. `gemini-client.mjs` MODELS 에 2.0 없으면 무관
-   - **listModels 401/403**: 키 invalid 또는 API disabled. 진짜 자격 문제
+   - **주 모델 200**: 키 정상. 이것만 있으면 실사용 OK
+   - **주 모델 429 (limit:0 아님)**: 일일 한도 소진. 정상, 내일 reset
+   - **주 모델 limit:0** ❌: quota 0 할당. billing / region / tier 박탈 의심. 해당 키 복구 불가 시 secret 제거
+   - **주 모델 404** ❌: 모델 종료. `gemini-client.mjs` MODEL 과 두 워크플로의 `env.GEMINI_MODEL` 을 함께 교체 (vitest 가 불일치 검사)
+   - **listModels 401/403** ❌: 키 invalid 또는 API disabled. 진짜 자격 문제
 
 4. ❌ 감지 시 후속 조치:
    - `docs/solutions/llm-generation/2026-04-23-model-tier-quota-per-account.md` 체크리스트 참조

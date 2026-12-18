@@ -9,11 +9,14 @@ name: "🧪 Smoke Test — Gemini Keys"
 # 확인 항목:
 # 1. 각 키의 sha256 sanity (복붙 실수 방어)
 # 2. listModels (read-only, quota 무관) — auth / API enablement 검증
-# 3. 각 키 × [gemini-2.5-flash, gemini-2.0-flash] — 모델별 quota 할당 차이 감지
-#    (신규 계정은 legacy 모델 free tier quota 0 할당되는 경우 있음)
+# 3. 각 키 × 주 모델 (GEMINI_MODEL = scripts/lib/gemini-client.mjs 의 MODEL, vitest 로 동기화 검사)
+#    한 키라도 주 모델을 못 쓰면 실패. 비교용 legacy 모델(gemini-2.0-flash)은 종료돼 404 라 뺐다 (cycle 1795).
 
 on:
   workflow_dispatch:
+
+env:
+  GEMINI_MODEL: gemini-2.5-flash
 
 jobs:
   smoke:
@@ -58,46 +61,48 @@ jobs:
           fi
           echo "✅ 등록된 $total 개 키 모두 서로 다른 값"
 
-      - name: Per-key — listModels + 모델별 호출
+      - name: Per-key — listModels + 주 모델 호출
         env:
           PRIMARY: ${{ secrets.GEMINI_API_KEY }}
           FALLBACK: ${{ secrets.GEMINI_API_KEY_FALLBACK }}
           FALLBACK_2: ${{ secrets.GEMINI_API_KEY_FALLBACK_2 }}
           FALLBACK_3: ${{ secrets.GEMINI_API_KEY_FALLBACK_3 }}
         run: |
+          # 주 모델을 못 쓰는 키가 하나라도 있으면 실패로 끝낸다 (cycle 1795).
+          # 예전에는 401·403·404·limit:0 을 출력만 하고 성공으로 끝나 health 이슈의 "재검증" 안내가 녹색을 돌려줬다.
+          FAILED=""
+
           test_model() {
-            local name=$1 key=$2 model=$3 is_primary=$4
+            local name=$1 key=$2
             local CODE
             CODE=$(curl -s -o /tmp/r.json -w "%{http_code}" \
               -X POST -H "Content-Type: application/json" \
-              "https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=$key" \
+              "https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=$key" \
               -d '{"contents":[{"parts":[{"text":"Reply OK."}]}]}')
             case "$CODE" in
               200)
-                echo "  ✅ $model: HTTP 200"
+                echo "  ✅ $GEMINI_MODEL: HTTP 200"
                 ;;
               429)
-                local qid
+                local qid msg
                 qid=$(jq -r '.error.details[]? | select(.["@type"] | contains("QuotaFailure")) | .violations[0].quotaId' /tmp/r.json 2>/dev/null | head -1)
-                local msg
                 msg=$(jq -r '.error.message' /tmp/r.json 2>/dev/null | head -c 120)
                 if echo "$msg" | grep -qi "limit: 0"; then
-                  if [ "$is_primary" = "true" ]; then
-                    echo "  ❌ $model: limit:0 (quotaId=$qid) — **주 모델 자격 없음**"
-                    echo "::error::[$name] 주 모델 ($model) quota 0 할당 — MODELS 재검토 필요"
-                  else
-                    echo "  ⚠️  $model: limit:0 — legacy/sunset 모델 정상 거부 (무관)"
-                  fi
+                  echo "  ❌ $GEMINI_MODEL: limit:0 (quotaId=$qid) — 주 모델 자격 없음"
+                  echo "::error::[$name] $GEMINI_MODEL quota 0 할당 — 키 교체 또는 모델 재검토"
+                  FAILED="$FAILED $name"
                 else
-                  echo "  ⚠️  $model: 429 quota 소진 (quotaId=$qid) — 정상 일일 한도"
+                  echo "  ⚠️  $GEMINI_MODEL: 429 quota 소진 (quotaId=$qid) — 정상 일일 한도"
                 fi
                 ;;
-              404)
-                echo "  ℹ️  $model: 404 NOT_FOUND (deprecated)"
+              500|503)
+                echo "  ⏳ $GEMINI_MODEL: HTTP $CODE — 서버 일시 과부하, 키 문제 아님 (재실행)"
                 ;;
               *)
-                echo "  ❌ $model: HTTP $CODE 예상 외"
-                head -c 300 /tmp/r.json
+                echo "  ❌ $GEMINI_MODEL: HTTP $CODE"
+                head -c 300 /tmp/r.json; echo
+                echo "::error::[$name] $GEMINI_MODEL HTTP $CODE — 404 면 모델 종료, 400/401/403 이면 키 문제"
+                FAILED="$FAILED $name"
                 ;;
             esac
           }
@@ -113,15 +118,15 @@ jobs:
               "https://generativelanguage.googleapis.com/v1beta/models?key=$key")
             if [ "$CODE" != "200" ]; then
               echo "::error::[$name] listModels 실패 (HTTP $CODE) — auth / API disabled 의심"
-              head -c 500 /tmp/m.json
-              return 1
+              head -c 500 /tmp/m.json; echo
+              FAILED="$FAILED $name"
+              return 0
             fi
             local models_count
             models_count=$(jq '.models | length' /tmp/m.json 2>/dev/null || echo '?')
             echo "  ✅ listModels: $models_count 모델 접근 가능"
 
-            test_model "$name" "$key" "gemini-2.5-flash" true
-            test_model "$name" "$key" "gemini-2.0-flash" false
+            test_model "$name" "$key"
           }
 
           test_key PRIMARY "$PRIMARY"
@@ -129,16 +134,22 @@ jobs:
           test_key FALLBACK_2 "$FALLBACK_2"
           test_key FALLBACK_3 "$FALLBACK_3"
 
+          if [ -n "$FAILED" ]; then
+            echo "::error::주 모델($GEMINI_MODEL)을 쓸 수 없는 키:$FAILED"
+            exit 1
+          fi
+
       - name: 해석 가이드
         run: |
           cat <<'EOF'
 
           📖 해석:
-          - ✅ 주 모델 (gemini-2.5-flash) 200 — 키 정상 작동
+          - ✅ 주 모델 200 — 키 정상 작동
           - ⚠️  주 모델 429 quota 소진 — 오늘 이미 많이 씀, 내일 reset (정상)
-          - ❌ 주 모델 limit:0 — quota 0 할당 (billing/region 문제 or tier 박탈)
-          - ⚠️  legacy (gemini-2.0-flash) limit:0 — 신규 계정에서 정상 (코드에서 해당 모델 안 쓰면 무관)
-          - 404 — 모델 deprecated (1.5-flash 등)
+          - ⏳ 500/503 — 서버 일시 과부하, 재실행
+          - ❌ 주 모델 limit:0 — quota 0 할당 (billing/region 문제 or tier 박탈) → 실패
+          - ❌ 404 — 주 모델 종료 → gemini-client.mjs MODEL 과 두 워크플로 GEMINI_MODEL 교체
+          - ❌ 400/401/403 — 키 문제 → 실패
 
           신규 키 추가 시 주 모델 200 확인이 유일한 필수 조건.
           EOF
