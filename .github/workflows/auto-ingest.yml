@@ -243,9 +243,10 @@ jobs:
           fi
           RAW_FILE="raw-sources/${SLUG_DATE}-${SLUG}-${FP_SHORT}.md"
 
-          # frontmatter 안전 escape
-          ESC_TITLE=$(printf '%s' "$TITLE" | sed 's/"/\\"/g; s/\\/\\\\/g')
-          ESC_SOURCE=$(printf '%s' "$SOURCE_REPO" | sed 's/"/\\"/g')
+          # frontmatter 안전 escape — JSON 문자열 escape 는 YAML 큰따옴표 문자열에서도 유효하다 (\" \\ \t \uXXXX).
+          # sed 로 따옴표 먼저, 백슬래시 나중에 바꾸면 \" 가 \\" 가 되어 제목에 " 가 있을 때 YAML 이 깨졌다 (cycle 1797).
+          ESC_TITLE=$(printf '%s' "$TITLE" | jq -Rs . | sed 's/^"//; s/"$//')
+          ESC_SOURCE=$(printf '%s' "$SOURCE_REPO" | jq -Rs . | sed 's/^"//; s/"$//')
 
           {
             echo "---"
@@ -559,7 +560,7 @@ jobs:
               echo "confidence: 3"
               echo "connections: [journal/playbook-journal-000-bootstrap]"
               echo "status: in-progress"
-              echo "description: \"자동 수집: ${ESC_TITLE} (from ${SOURCE_REPO})\""
+              echo "description: \"자동 수집: ${ESC_TITLE} (from ${ESC_SOURCE})\""
               echo "type: entry"
               echo "series: playbook-journal"
               echo "raw_source: \"${RAW_FILE}\""
