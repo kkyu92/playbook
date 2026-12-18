@@ -91,3 +91,33 @@ describe("subgraph 정규식 검사 — 파서가 받는 형식을 거부하지 
     expect(await parseMermaid(code)).not.toBeNull();
   });
 });
+
+describe("flowchart 전용 정규식 검사를 다른 다이어그램에 적용하지 않는다 (cycle 1787)", () => {
+  // 대괄호 안 괄호·`|...|` 안 괄호 검사가 sequenceDiagram 메시지, gantt 작업명 등 실제 파서가 받는 텍스트를 거부했다.
+  const accepted = {
+    "sequenceDiagram 메시지의 대괄호": "sequenceDiagram\n  A->>B: call f[x (y)]\n",
+    "sequenceDiagram Note 의 대괄호": "sequenceDiagram\n  A->>B: 요청\n  Note over A: 배열 [a (b)] 확인\n",
+    "sequenceDiagram 메시지의 파이프": "sequenceDiagram\n  A->>B: a | b (c) |\n",
+    "gantt 작업명": "gantt\n  title 계획\n  section A\n  작업 [x (y)] :a1, 2024-01-01, 3d\n",
+    "timeline 항목": "timeline\n  2024 : 출시 [v1 (beta)]\n",
+    "stateDiagram 전이 라벨": "stateDiagram-v2\n  A --> B : 전이 [조건 (x)]\n",
+  };
+  for (const [name, code] of Object.entries(accepted)) {
+    it(name, async () => {
+      const { fixed, errors } = fixAndValidateMermaid(code);
+      expect(await parseMermaid(fixed)).toBeNull();
+      expect(errors).toEqual([]);
+    });
+  }
+
+  it("flowchart 의 깨진 라벨은 여전히 거부한다", async () => {
+    const code = "graph TD\n  A([시작 (x)]) --> B\n";
+    expect(fixAndValidateMermaid(code).errors.length).toBeGreaterThan(0);
+    expect(await parseMermaid(code)).not.toBeNull();
+  });
+
+  it("%% 지시문 뒤 flowchart 도 검사한다", () => {
+    const code = "%%{init: {}}%%\nflowchart TD\n  A([시작 (x)]) --> B\n";
+    expect(fixAndValidateMermaid(code).errors.length).toBeGreaterThan(0);
+  });
+});

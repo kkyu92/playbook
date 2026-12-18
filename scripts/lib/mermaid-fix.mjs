@@ -114,6 +114,10 @@ export function fixAndValidateMermaid(code, _filename) {
 
   const fixedLines = fixed.split("\n");
   const fixedContent = fixed;
+  // 아래 2~4 번 검사는 flowchart 문법 (`[라벨]`, `-->|라벨|`) 기준이다. sequenceDiagram 메시지의 `f[x (y)]`,
+  // gantt 작업명, timeline·stateDiagram 텍스트는 실제 파서가 통과시키는데 이 검사가 거부해 생성 글을
+  // 버렸다 (cycle 1787 대조: 5종 모두 parser ok / regex 거부). 다른 종류는 mermaid-parse.mjs 가 최종 판정.
+  const isFlowchart = /^\s*(?:%%[^\n]*\n\s*)*(?:graph|flowchart)\b/.test(fixed);
 
   // 수정 후 유효성 검증 (auto-fix 여부와 무관하게 항상 실행)
   fixedLines.forEach((line, i) => {
@@ -141,6 +145,8 @@ export function fixAndValidateMermaid(code, _filename) {
         }
       }
     }
+
+    if (!isFlowchart) return;
 
     // 2. 노드 라벨 검증 (자동 수정 후 남은 문제)
     const nodeBracketMatches = trimmed.matchAll(/\[([^\]]+)\]/g);
