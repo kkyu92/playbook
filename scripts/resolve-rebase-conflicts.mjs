@@ -104,4 +104,13 @@ function main() {
   return 0;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) process.exit(main());
+// 경로 문자열 대신 실제 경로로 비교한다. batch-push.sh 가 복사해 두는 mktemp 폴더(/var/...)는 macOS 에서
+// /private/var 링크라, 문자열 비교면 main() 이 안 돌고 exit 0 — 해소 "성공" 인데 충돌이 그대로 남았다 (cycle 1800)
+const isEntry = (() => {
+  try {
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+})();
+if (isEntry) process.exit(main());
