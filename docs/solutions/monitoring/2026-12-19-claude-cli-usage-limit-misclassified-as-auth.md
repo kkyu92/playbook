@@ -43,7 +43,7 @@ CLI 가 문구에 모델 이름을 넣으면서 (`hit your Fable limit`) 셋 다
 - **허브 (cycle 1786 적용)**: `monitoring-check.mjs` 에 `claude-cli-usage-limit` 패턴.
   triage 때 `classifyMonitoringSignature(body)` 가 이 id 를 주면 재로그인 안내는 무시하고,
   문구의 reset 시각 이후 Auto-publish 성공을 확인한 뒤 닫는다.
-- **워커 (blog 세션에 전달, 미적용)**: 위 3곳을 `hit your (\S+ ){0,3}limit|weekly limit|usage limit`
+- **워커 (미적용 — blog 세션 요청이 권한 모드 차이로 보류됨, TODOS P1)**: 위 3곳을 `hit your (\S+ ){0,3}limit|weekly limit|usage limit`
   처럼 모델 이름을 허용하는 패턴으로. 고치면 fingerprint 가 `claude-cli-usage-limit-*` (warning) 로 바뀐다.
 
 ## 재발 판단

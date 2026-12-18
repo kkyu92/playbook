@@ -11,6 +11,13 @@
 **추적 이슈 (cycle 1660)**: #6208 을 `blocked-external` 라벨로 열어둠 — 재발은 여기 코멘트로 쌓이고 새 이슈가 안 생김. 402 해소 확인 후 close.
 **감지 (cycle 1656)**: 허브 자기 사이트 확인 job 추가 — `gemini-key-health.yml` `hub-prod` (매일 KST 08:00, Cloudflare dispatch). 실패 시 `hub-prod-health` 라벨 issue 1개 유지, 200 회복 시 자동 close → 해소 여부를 사람이 따로 확인할 필요 없음. batch push 후 첫 실행부터 동작.
 
+## [P1] blog-autopilot 한도 판정 정규식 3곳 — 사용량 한도를 "재로그인" 으로 보고 (cycle 1786, 2026-12-19)
+
+**증상**: #6220 — stdout `You've hit your Fable limit · resets Dec 20 at 7pm` 인데 critical `claude-cli-token-dead-*` + "claude logout && claude login" 안내. 5회+ 재발 (#4725/#5883/#5902/12-06 7건).
+**고칠 곳 (blog-autopilot)**: `.github/workflows/token-monitor-claude.yml` (`weekly limit|usage limit`), `src/lib/healthcheck.ts` `isTransient()`, `scripts/daily-check.ts` (`You've hit your limit`) → `hit your (\S+ ){0,3}limit|weekly limit|usage limit` + 위 stdout 원문 회귀 테스트.
+**상태**: blog 세션에 요청 보냈으나 권한 모드 차이로 보류됨 (미전달). blog 세션에서 직접 처리하거나 허브 세션에 "blog-autopilot 정규식 고쳐" 지시.
+**허브 쪽은 완료**: `monitoring-check.mjs` `claude-cli-usage-limit`, `docs/solutions/monitoring/2026-12-19-claude-cli-usage-limit-misclassified-as-auth.md`.
+
 ## [P1] GH_PAT 에 silver-autopilot 쓰기 권한 없음 — 허브→워커 알림 매번 실패 (cycle 1725 진단, 2026-12-16)
 
 **상태**: 🔴 OPEN — 토큰 범위 변경은 사용자 영역 (secret).
