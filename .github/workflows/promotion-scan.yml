@@ -103,7 +103,7 @@ jobs:
 
           ---
 
-          > 자동 스캔: docs/solutions/ 변경 시 + 매주 월요일 09:00 KST
+          > 자동 스캔: docs/solutions/ 변경 시 + 매주 월요일 06:00 KST (cloudflare-worker dispatch)
           > 스키마: \`docs/solutions/README.md\`
           > \`_compiled-truth.md\` 작성은 사람이 수행 (LLM 자동 생성은 품질 검증 실패로 폐기, 2026-04-24)
           EOF
