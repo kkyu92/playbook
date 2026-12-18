@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1376,
+  "totalInvocations": 1377,
   "skipped": 33,
-  "searched": 1343,
-  "hit": 731,
+  "searched": 1344,
+  "hit": 732,
   "noMatch": 612,
-  "lastUpdated": "2026-12-18T18:22:13.829Z",
+  "lastUpdated": "2026-12-18T18:25:07.818Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -214,7 +214,7 @@
     "journal/playbook-journal-004-drift-half-working": 1,
     "journal/playbook-journal-003-drift-silent-bugs": 2,
     "context-engineering/agentic-closed-loop-self-repair-workflow-bug-discovery-fix": 4,
-    "infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern": 9,
+    "infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern": 10,
     "infrastructure/vercel-deploy-rate-limit-auto-merge-blocked": 6,
     "infrastructure/github-actions-monitoring-smoke-alert-isolation": 4,
     "journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958": 2,
@@ -635,6 +635,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 155,
-  "totalQueries": 1420
+  "keywordSearched": 156,
+  "totalQueries": 1421
 }

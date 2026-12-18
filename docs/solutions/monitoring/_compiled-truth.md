@@ -15,6 +15,7 @@
 | 2 | `/api/health` `TypeError: fetch failed` — health 전용 2개 쿼리만 15h+ 지속 실패 | 미해결 (moneyball 코드 영역). 단일 쿼리 경로 vs 광역 blip 구분이 핵심 | 2건째 sub-pattern (2026-10-14) |
 | 3 | Vercel 계정 402 `DEPLOYMENT_DISABLED` — 결제 차단, moneyball+허브 동시 영향 | R6 사용자 결제 영역 — fingerprint 별 추적 이슈 1건을 `blocked-external` 로 열어두고 재발은 auto-ingest 코멘트로 흡수 (닫으면 3시간 뒤 재생성) | 90건+ fan-out (1차 2026-10-27~12-07, cycle 1625 해소). **2차 재발 2026-12-11~ 진행 중** |
 | 4 | 402 해소 후 prod 가 차단 직전 배포(10-26)에 고정 + 신규 배포 생성 즉시(0초) failure | R6 — `vercel inspect --logs` 사용자 확인 필요. 차단 해소 ≠ 배포 정상화 | 15건 (2026-12-08~, `vercel-deploy-<sha>` 커밋당 Preview+Production 2건) |
+| 5 | Claude CLI 사용량 한도가 워커 token-monitor 에서 `claude-cli-token-dead` (critical, 재로그인 안내) 로 보고 | 재로그인 무효 — stdout 의 reset 시각 지나 Auto-publish 성공 확인 후 close. 원인은 워커 한도 정규식이 모델 이름 든 새 문구(`hit your Fable limit`)를 모름 | 5회+ (#4725, #5883, #5902, 12/06 7건, #6220) |
 
 ### 에러 시그니처 즉시 분류표 (fast-triage)
 
@@ -24,6 +25,7 @@
 | Fingerprint `vercel-deploy-<sha>` | #4 stale prod 배포 즉시 실패 | solution 참조 close (sha 별 fingerprint 라 재생성 X), R6 대기. 동반 4종 cron fan-out 은 #4 귀속이되 `track-open` |
 | `TypeError: fetch failed` | #2 health 쿼리 경로 장애 | 미해결 — close 하지 않고 solution 참조 comment |
 | `select failed:` + `<!DOCTYPE html>`/`<html>` | #1 게이트웨이 blip | solution 참조 close |
+| `hit your <모델> limit` / `weekly limit` / `usage limit` | #5 CLI 사용량 한도 | solution 참조 close (reset 이후). 재로그인 안내 무시 |
 
 ### 메타 패턴
 

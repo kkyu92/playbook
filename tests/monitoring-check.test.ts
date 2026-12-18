@@ -177,3 +177,40 @@ describe("stale-prod family (cycle 1625 — 402 해소 후 배포 즉시 실패 
     expect(classifyMonitoringSignature(fpBody("vercel-deploy-failure"))).toBeNull();
   });
 });
+
+describe("Claude CLI 사용량 한도 (cycle 1786 — 인증 만료로 오분류된 #6220)", () => {
+  // #6220 원문 그대로: 워커 token-monitor 가 "weekly limit|usage limit" 만 보고 한도로 판정해
+  // 모델 이름이 들어간 새 문구를 놓치고 critical "재로그인 하라" 로 보냄
+  const issue6220 = [
+    "**Source:** `kkyu92/blog-autopilot`",
+    "**Fingerprint:** `claude-cli-token-dead-2026-12-16`",
+    "claude --print 'ok' 실패. 다음 KST 01:17 cron 에서 healthcheck fail → 전체 publish skip 위험.",
+    "stderr: ",
+    "stdout: You've hit your Fable limit · resets Dec 20 at 7pm (Asia/Seoul). Switch to another model to continue.",
+    "1. home-mbp 터미널에서: claude logout && claude login (브라우저 재인증)",
+  ].join("\n");
+
+  it("모델 이름이 든 한도 문구 → claude-cli-usage-limit (재로그인 권고 무시)", () => {
+    const r = classifyMonitoringSignature(issue6220);
+    expect(r?.id).toBe("claude-cli-usage-limit");
+    expect(r?.action).toBe("reference-close");
+  });
+
+  it("이전 문구 (weekly limit / usage limit / You've hit your limit) 도 같은 분류", () => {
+    for (const s of [
+      "stdout: You've hit your limit · resets 3am",
+      "Claude AI weekly limit reached",
+      "Claude usage limit reached",
+    ]) {
+      expect(classifyMonitoringSignature(s)?.id).toBe("claude-cli-usage-limit");
+    }
+  });
+
+  it("진짜 인증 실패 문구는 한도로 분류하지 않음", () => {
+    expect(
+      classifyMonitoringSignature(
+        "stdout: Invalid API key · Please run /login\nclaude logout && claude login",
+      ),
+    ).toBeNull();
+  });
+});

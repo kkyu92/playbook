@@ -33,6 +33,18 @@ export const MONITORING_PATTERNS = [
     test: (text) => /\*\*Fingerprint:\*\*\s*`vercel-deploy-[0-9a-f]{7,}`/i.test(text),
   },
   {
+    // cycle 1786: 워커 token-monitor 가 "weekly limit|usage limit" 만 한도로 보고 나머지는
+    // critical "재로그인 하라" 로 보냄. CLI 문구가 "You've hit your Fable limit" 처럼 모델
+    // 이름을 넣으면서 한도가 인증 만료로 오분류됨 (#4725/#5883/#5902/#6220 반복 close).
+    // 재로그인은 소용없고 문구의 reset 시각이 지나면 저절로 풀린다.
+    id: "claude-cli-usage-limit",
+    solution: `${SOLUTIONS_DIR}/2026-12-19-claude-cli-usage-limit-misclassified-as-auth.md`,
+    action: "reference-close",
+    test: (text) =>
+      /hit your (?:[\w.-]+ ){0,3}limit/i.test(text) ||
+      /weekly limit|usage limit/i.test(text),
+  },
+  {
     id: "health-query-fetch-failed",
     solution: `${SOLUTIONS_DIR}/2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase.md`,
     action: "reference-comment", // 미해결 지속형 — close 하지 않음
