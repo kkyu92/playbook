@@ -2,8 +2,8 @@
 title: "INDEX.md rebase conflict — BRANCHED 상태에서 자동 재생성으로 해소"
 date: "2026-06-11"
 category: develop-cycle-hub
-recurrence: 3
-status: known-fix
+recurrence: 4
+status: automated
 ---
 
 # INDEX.md rebase conflict — auto-regenerate
@@ -59,6 +59,16 @@ BRANCHED (origin N ahead) 상태에서 INDEX.md 수정 사이클 직후 rebase �
 | 2026-05-XX | `36a629b` | merge origin/main — INDEX.md regenerate + orphan link 제거 |
 | 2026-05-XX | `59bfecc` | merge: origin/main — INDEX regen |
 | 2026-06-10 | `3bf455e` | cycle 1084 fix-incident — PR #1449 journal-053 rebase conflict |
+| 2026-12-18 | batch-push FAIL | 배치 push 의 rebase 가 INDEX.md 충돌에서 멈춤. 같은 rebase 안에 `connections:` 한 줄 충돌 3건도 있었음 (로컬 curate 가 연결을 교체, 원격 Daily Ingest 가 연결 추가) |
+
+## 자동화 (cycle 1785)
+
+`scripts/resolve-rebase-conflicts.mjs` 가 rebase 중 멈춘 충돌에서 두 종류만 푼다. 그 외 파일이 하나라도 충돌하면 아무것도 안 하고 exit 1.
+
+- `INDEX.md` → `generate-content-manifest.mjs` 로 재생성
+- `.mdx` 에서 frontmatter `connections: [...]` 한 줄만 양쪽이 다르게 바꾼 경우 → 3-way 집합 병합 (한쪽이 뺀 연결은 빼고, 더한 연결은 모두 남김). 나머지 줄은 `git merge-file` 이 깨끗이 합쳐질 때만
+
+`~/.develop-cycle-hub/batch-push.sh` 가 rebase 전에 이 스크립트를 임시 위치로 복사해 두고 (rebase 중 작업 트리는 스크립트가 없는 과거 커밋일 수 있음) 충돌마다 돌린다. 12-18 실패 상태(로컬 41 / 원격 2)를 그대로 재현해 12번 해소, 이후 lint strict · vitest 634 · validate 1153 통과 확인.
 
 ## 관련
 
