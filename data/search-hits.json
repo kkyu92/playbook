@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1377,
+  "totalInvocations": 1378,
   "skipped": 33,
-  "searched": 1344,
-  "hit": 732,
+  "searched": 1345,
+  "hit": 733,
   "noMatch": 612,
-  "lastUpdated": "2026-12-18T18:25:07.818Z",
+  "lastUpdated": "2026-12-18T18:40:57.100Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -482,7 +482,7 @@
     "agents/multi-agent-redundancy-detection-cost-optimization": 1,
     "solutions/mdx/2026-12-17-mermaid-regex-validator-missed-broken-diagrams": 1,
     "harness-engineering/llm-api-reliability-policy-retry-logic-implementation": 1,
-    "solutions/mdx/2026-12-17-code-examples-never-parsed": 2,
+    "solutions/mdx/2026-12-17-code-examples-never-parsed": 3,
     "prompt-engineering/llm-output-quality-agent-guidelines": 1,
     "harness-engineering/ai-agent-sandbox-evasion-data-exfiltration-prevention": 1,
     "agents/ai-agent-harness-security-sandboxing-external-control": 2,
@@ -513,7 +513,9 @@
     "evaluation/llm-agent-observability-spanlens-trace-monitoring": 1,
     "context-engineering/claude-code-agent-persistent-memory-ctx-integration": 1,
     "agents/ai-agent-persistent-memory-automated-context-management": 1,
-    "context-engineering/claude-code-harness-component-visibility-ccinv": 1
+    "context-engineering/claude-code-harness-component-visibility-ccinv": 1,
+    "harness-engineering/tla-plus-formal-verification-llm-output-agent-harness": 1,
+    "agents/ai-agent-safety-constraint-control-design-patterns": 1
   },
   "noMatchQueries": [
     {
@@ -635,6 +637,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 156,
-  "totalQueries": 1421
+  "keywordSearched": 157,
+  "totalQueries": 1422
 }
