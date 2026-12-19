@@ -236,9 +236,12 @@ jobs:
 
           # raw 파일명 — fingerprint 가 있으면 그대로, 없으면 sha256(source+title+body) 첫 8자
           # (idempotent — 같은 fingerprint = 같은 파일 = 덮어쓰기 안전)
-          if [ -n "$FINGERPRINT" ]; then
-            FP_SHORT=$(printf '%s' "$FINGERPRINT" | LC_ALL=C tr -c 'a-z0-9-' '-' | sed 's/--*/-/g; s/^-//; s/-$//' | cut -c1-30)
-          else
+          # 정규화는 scripts/lib/inbound-fingerprint.mjs (cycle 1806) — 이전 30자 절단은 앞부분이 같은
+          # 서로 다른 오류를 한 이슈로 묶었다 (Sentry 오류 5종이 #4192 에 재발 코멘트로 흡수).
+          # 빈 값이면 (기호만 있던 fingerprint) 아래 해시로 넘어간다.
+          FP_SHORT=""
+          [ -n "$FINGERPRINT" ] && FP_SHORT=$(node scripts/inbound-fingerprint.mjs norm "$FINGERPRINT")
+          if [ -z "$FP_SHORT" ]; then
             FP_SHORT=$(printf '%s%s%s' "$SOURCE_REPO" "$TITLE" "$BODY" | shasum -a 256 | cut -c1-8)
           fi
           RAW_FILE="raw-sources/${SLUG_DATE}-${SLUG}-${FP_SHORT}.md"
@@ -380,17 +383,14 @@ jobs:
             FP_TAG="[fp:${FP_SHORT}]"
             ISSUE_TITLE="${ISSUE_PREFIX}: ${TITLE} (from ${SOURCE_SHORT}) ${FP_TAG}"
 
-            # dedup 검색: fingerprint 매칭, open 상태면 나이 무관
-            DEDUP_KEY="$FP_TAG"
+            # dedup 검색: open 상태면 나이 무관. 제목 태그 접두사가 아니라 본문 Fingerprint 줄을
+            # 정규화해 전체 비교한다 (cycle 1806 — 제목 태그 형식이 바뀐 기존 이슈도 그대로 매칭)
             EXISTING_ISSUE=$(gh issue list \
               --state open \
               --label "inbound" \
-              --limit 50 \
-              --json number,title,createdAt \
-              | jq -r --arg key "$DEDUP_KEY" '
-                  [.[] | select(.title | contains($key))]
-                  | sort_by(.createdAt) | reverse | .[0].number // empty
-                ')
+              --limit 100 \
+              --json number,title,body,createdAt \
+              | node scripts/inbound-fingerprint.mjs match "$FINGERPRINT" "$FP_SHORT")
 
             if [ -n "$EXISTING_ISSUE" ]; then
               # 기존 Issue 에 재발 코멘트
