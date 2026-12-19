@@ -5,8 +5,9 @@ name: "🧹 Curate Routine"
 # (단일 cron expression 보존 — wrangler.toml [triggers] 1개 슬롯)
 #
 # 묶음 단계 (현재 1개, future α-2 connection-inference 추가 자리):
-#   1. raw-archive.mjs — entry 변환 완료된 raw → _archive/ 이동
+#   1. raw-archive.mjs — entry 변환 완료된 raw → _archive/ 이동 + 그 글의 raw_source 경로를 _archive/ 로 수정
 #      (auto-ingest 는 직접 _archive/ 에 넣으므로 /ingest 로 저장한 raw 만 대상. 0건이 정상)
+#      경로 수정이 빠져 있던 5-12 실행분 31건은 cycle 1818 에 고침. 이제 content/ 도 커밋한다.
 #
 # Push trigger 없음 (recursive fire 방지) — workflow_dispatch only.
 
@@ -69,7 +70,7 @@ jobs:
         if: steps.raw_archive.outputs.changed == 'true'
         run: |
           set -euo pipefail
-          git add raw-sources/
+          git add raw-sources/ content/
           if git diff --cached --quiet; then
             echo "staged 0 — skip"
             exit 0
@@ -108,7 +109,7 @@ jobs:
           else
             gh issue create \
               --title "🚨 hub-self-report: curate-routine 실패 (${DATE})" \
-              --body "**Run:** ${RUN_URL}\n\n워크플로가 실패했습니다. 로그 확인 후 처리 필요." \
+              --body "$(printf '**Run:** %s\n\n워크플로가 실패했습니다. 로그 확인 후 처리 필요.' "$RUN_URL")" \
               --label "hub-self-report" \
               --assignee kkyu92
           fi

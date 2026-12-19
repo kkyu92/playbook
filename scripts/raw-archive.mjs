@@ -10,6 +10,7 @@ import path from "path";
 import matter from "gray-matter";
 import { findMdxFiles } from "./lib/fs-helpers.mjs";
 import { checkArgs } from "./lib/cli-args.mjs";
+import { findStaleRawSources, relinkRawSource } from "./lib/raw-source.mjs";
 
 checkArgs({ flags: ["--dry-run"], usage: "node scripts/raw-archive.mjs [--dry-run]  (인자가 없으면 raw-sources/ 파일을 바로 이동)" });
 
@@ -26,18 +27,33 @@ function listRawFiles() {
     .map((f) => path.join(RAW_DIR, f));
 }
 
-function listEntryRawSources() {
-  // content/**/*.mdx frontmatter raw_source field 모음
-  const refs = new Set();
+function loadEntries() {
+  // raw_source 가 있는 content/**/*.mdx — { slug(=파일 경로), frontmatter }
+  const entries = [];
   for (const p of findMdxFiles(CONTENT_DIR)) {
     try {
       const fm = matter(fs.readFileSync(p, "utf-8")).data;
-      if (fm.raw_source) refs.add(path.basename(fm.raw_source));
+      if (typeof fm.raw_source === "string") entries.push({ slug: p, frontmatter: fm });
     } catch (err) {
       console.warn(`⚠️ raw-archive: MDX parse failed at ${p}: ${err.message?.slice(0, 200)}`);
     }
   }
-  return refs;
+  return entries;
+}
+
+// 원본을 옮긴 뒤 글의 raw_source 를 실제 위치로 맞춘다. 전에 옮기고 안 고친 글도 여기서 같이 고쳐진다 (cycle 1818).
+function relinkStale(entries) {
+  const stale = findStaleRawSources(entries);
+  if (stale.length === 0) return 0;
+  console.log(`🔗 raw_source 경로 수정${DRY_RUN ? " 후보" : ""}: ${stale.length}건`);
+  for (const { slug, raw, actual } of stale) {
+    console.log(`  - ${path.relative(process.cwd(), slug)}: ${raw} → ${actual}`);
+    if (DRY_RUN) continue;
+    const next = relinkRawSource(fs.readFileSync(slug, "utf-8"), actual);
+    if (next === null) throw new Error(`raw_source 줄을 못 찾음: ${slug}`);
+    fs.writeFileSync(slug, next);
+  }
+  return stale.length;
 }
 
 function isSelfPolicy(rawPath) {
@@ -53,7 +69,8 @@ function isSelfPolicy(rawPath) {
 
 function main() {
   const rawFiles = listRawFiles();
-  const entryRefs = listEntryRawSources();
+  const entries = loadEntries();
+  const entryRefs = new Set(entries.map((e) => path.basename(e.frontmatter.raw_source)));
 
   const toArchive = [];
   for (const rawPath of rawFiles) {
@@ -65,6 +82,7 @@ function main() {
 
   if (toArchive.length === 0) {
     console.log("✓ 처리할 raw 없음 (모두 active)");
+    relinkStale(entries);
     return;
   }
 
@@ -79,6 +97,7 @@ function main() {
       console.log(`  - ${path.basename(p)}`);
     }
     if (toArchive.length > 10) console.log(`  ... +${toArchive.length - 10} more`);
+    relinkStale(entries);
     return;
   }
 
@@ -96,6 +115,7 @@ function main() {
     archived += 1;
   }
   console.log(`✅ archive 완료: ${archived}건 → ${path.relative(process.cwd(), ARCHIVE_DIR)}/`);
+  relinkStale(entries);
 }
 
 main();
