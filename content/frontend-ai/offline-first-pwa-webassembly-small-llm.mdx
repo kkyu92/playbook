@@ -1,0 +1,115 @@
+---
+title: 오프라인 퍼스트 PWA 환경에서 WebAssembly 기반 소형 LLM 구동 아키텍처
+category: frontend-ai
+date: "2026-12-19"
+tags:
+  - webassembly
+  - pwa
+  - offline-first
+  - client-side-llm
+  - web-ai
+  - frontend-ai
+confidence: 1
+connections: [frontend-ai/client-side-small-llm-optimization-web-utilization, frontend-ai/react-server-components-streaming-llm-ui-rendering, infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization, prompt-engineering/on-device-llm-inference-efficiency-patterns, evaluation/llm-inference-reliability-validation-harness]
+status: draft
+description: 네트워크 연결이 차단된 PWA 환경에서 WebAssembly와 WebNN 런타임을 활용해 소형 LLM을 클라이언트 사이드에서 구동하는 패턴
+type: entry
+source: gap-pull
+---
+
+## 핵심 개념과 아키텍처 개요
+
+네트워크 연결이 불안정하거나 완전히 차단된(Offline-first) 웹 애플리케이션 환경에서 서버 의존성을 제거하고 클라이언트 디바이스 내에서 인공지능 모델을 구동하기 위해 WebAssembly(Wasm)와 WebNN API를 활용하는 아키텍처 패턴이다. 브라우저 내장 런타임을 통해 소형 언어 모델(Small LLM)을 실행함으로써 레이턴시를 최소화하고 사용자 프라이버시를 보장한다.
+
+전통적인 웹 AI 아키텍처는 사용자 입력을 클라이언트에서 수집하여 원격 API 서버로 전송하고 스트리밍 응답을 수신하는 구조를 취한다. 반면, 오프라인 퍼스트 PWA(Progressive Web App) 환경에서는 Service Worker를 통해 모델 가중치 파일(GGUF 포맷 등)을 캐싱하고, 메인 스레드의 부하를 막기 위해 Web Worker 내부에서 Wasm 컴파일된 추론 엔진을 구동한다.
+
+```mermaid
+graph TD
+    A["User Input (PWA UI)"] -->|PostMessage| B["Service Worker / Cache Storage"]
+    B -->|Model Weights GGUF| C["Web Worker (Wasm Runtime)"]
+    C -->|Hardware Acceleration| D["WebNN API / GPU Backend"]
+    C -->|Token Stream| A
+```
+
+## 구현 패턴 및 코드 예제
+
+브라우저 환경에서 소형 LLM을 구동하기 위해 Web Worker와 Wasm 바인딩을 초기화하는 TypeScript 구현 패턴이다.
+
+```typescript
+// worker.ts
+import { pipeline, env } from '@huggingface/transformers';
+
+// 로컬 캐시 및 Wasm 멀티스레드 설정
+env.allowLocalModels = true;
+env.useBrowserCache = true;
+
+class LLMWorkerManager {
+  private static instance: LLMWorkerManager;
+  private generator: any = null;
+
+  public static getInstance(): LLMWorkerManager {
+    if (!LLMWorkerManager.instance) {
+      LLMWorkerManager.instance = new LLMWorkerManager();
+    }
+    return LLMWorkerManager.instance;
+  }
+
+  async initialize(modelId: string) {
+    if (this.generator) return;
+    
+    // Wasm 기반 텍스트 생성 파이프라인 로드
+    this.generator = await pipeline('text-generation', modelId, {
+      device: 'webgpu', // WebGPU 가속 지원 시 우선 적용, 미지원 시 Wasm Fallback
+    });
+  }
+
+  async generate(prompt: string, onUpdate: (text: string) => void) {
+    if (!this.generator) {
+      throw new Error("LLM Worker is not initialized");
+    }
+
+    const output = await this.generator(prompt, {
+      max_new_tokens: 128,
+      callback_function: (outputTokens: any[]) => {
+        const decoded = this.generator.tokenizer.decode(outputTokens, { skip_special_tokens: true });
+        onUpdate(decoded);
+      }
+    });
+
+    return output;
+  }
+}
+
+const llmManager = LLMWorkerManager.getInstance();
+
+self.onmessage = async (event) => {
+  const { type, payload } = event.data;
+  if (type === 'INIT') {
+    await llmManager.initialize(payload.modelId);
+    self.postMessage({ type: 'INITIALIZED' });
+  } else if (type === 'GENERATE') {
+    await llmManager.generate(payload.prompt, (text) => {
+      self.postMessage({ type: 'STREAM', payload: { text } });
+    });
+    self.postMessage({ type: 'DONE' });
+  }
+};
+```
+
+## 트레이드오프
+
+- 장점:
+  - 네트워크 단절 상태(Offline)에서도 중단 없이 AI 기능 제공 (언제 좋고: 현장 작업용 PWA, 저속 네트워크 환경)
+  - 원격 서버 비용 절감 및 사용자 데이터 유출 방지 (언제 좋고: 민감한 개인정보 처리 애플리케이션)
+- 단점:
+  - 초기 모델 가중치 다운로드로 인한 대용량 트래픽 발생 (언제 나쁜지: 모바일 데이터 제한 환경에서의 최초 진입 시)
+  - 디바이스 하드웨어 사양에 따른 성능 편차 심화 (언제 나쁜지: 저사양 모바일 기기에서의 토큰 생성 속도 저하)
+
+## 실전 체크리스트
+
+- [ ] Service Worker 캐시 전략에 모델 가중치 파일(GGUF 등)이 올바르게 등록되어 있는가?
+- [ ] 메인 스레드 블로킹 방지를 위해 추론 연산이 Web Worker 내부로 분리되어 있는가?
+- [ ] WebGPU 및 WebNN API 가속을 지원하지 않는 환경을 위한 Wasm 단일 스레드 폴백이 구현되어 있는가?
+- [ ] 메모리 부족(OOM) 방지를 위해 런타임 가중치 할당 해제 및 가비지 컬렉션 로직이 검증되었는가?
+- [ ] 오프라인 상태 전환 시 인덱스드디비(IndexedDB)를 통한 세션 컨텍스트 지속성 유지가 테스트되었는가?
+- [ ] 번들 사이즈 최적화 및 청크 분할을 통해 최초 로딩 시점의 Core Web Vitals 지표가 기준치를 충족하는가?
