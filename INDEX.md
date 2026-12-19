@@ -1,5 +1,5 @@
 # Playbook Wiki Index
-Updated: 2026-12-19T19:06:28.401Z
+Updated: 2026-12-19T19:19:23.198Z
 
 ## 엔트리 (1155개)
 
@@ -214,7 +214,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [AI Harness: Deterministic State Reproduction & Save/Load for Agent Validation](wiki/harness-engineering/ai-harness-deterministic-state-reproduction) — confidence: 1, status: draft
 - [Harness 기반 AI 모델 배포 자동화: 대규모 애플리케이션 업데이트 전략](wiki/harness-engineering/ai-model-deployment-automation-with-harness) — confidence: 1, status: archived
 - [AI 모델 성능 모니터링 및 A/B 테스트 Harness — 지속적인 검증과 최적화](wiki/harness-engineering/ai-model-performance-monitoring-ab-testing-harness) — confidence: 1, status: draft
-- [AI 모델 성능 모니터링 및 자동 롤백 시스템 - 프로덕션 안정성 확보](wiki/harness-engineering/ai-model-performance-monitoring-automated-rollback) — confidence: 1, status: draft
+- [AI 모델 자동 롤백 — 되돌릴 곳은 마지막으로 검증된 버전](wiki/harness-engineering/ai-model-performance-monitoring-automated-rollback) — confidence: 2, status: draft
 - [AI Model Router — 동적 LLM 라우팅으로 비용 및 성능 최적화](wiki/harness-engineering/ai-model-router-cost-performance-optimization) — confidence: 1, status: draft
 - [AI 팀 관리 시스템: Chief Agent Operator 원칙과 구현](wiki/harness-engineering/ai-team-management-chief-agent-operator-principles) — confidence: 1, status: draft
 - [Auto-Ingest 병렬 Squash-Merge 경쟁 조건 감지와 자동 복구 패턴](wiki/harness-engineering/auto-ingest-parallel-squash-merge-race-condition-recovery) — confidence: 4, status: complete
@@ -417,7 +417,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [RAG 시스템 최적화 — 청크 전략 및 임베딩 기법](wiki/harness-engineering/rag-system-chunking-embedding-optimization) — confidence: 1, status: archived
 - [실시간 AI 서비스 Latency 최적화: Harness 구성 및 배포 전략](wiki/harness-engineering/realtime-ai-latency-optimization-harness-deployment) — confidence: 1, status: archived
 - [AI Model Safety & Reliability — Real-time Stream Validation Harness Pattern](wiki/harness-engineering/realtime-ai-model-safety-validation-stream-harness) — confidence: 1, status: draft
-- [Real-time AI Services: Automated Deployment and Rollback for Stability](wiki/harness-engineering/realtime-ai-service-automated-deployment-rollback) — confidence: 1, status: draft
+- [Real-time AI Services: Automated Deployment and Rollback for Stability](wiki/harness-engineering/realtime-ai-service-automated-deployment-rollback) — confidence: 1, status: archived
 - [Real-time AI Harness — 스트림 처리 디자인 패턴](wiki/harness-engineering/realtime-data-stream-ai-harness-design-patterns) — confidence: 1, status: draft
 - [AI 모델 배포 Harness: 실시간 피드백 루프를 통한 지속적 개선](wiki/harness-engineering/realtime-feedback-ai-deployment-harness) — confidence: 1, status: archived
 - [실시간 대규모 AI 모델 서빙 하네스: 아키텍처 및 모범 사례](wiki/harness-engineering/realtime-large-scale-ai-model-serving-harness-patterns) — confidence: 1, status: archived
@@ -439,7 +439,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Skill-Evolution Oscillation — Skip 조건과 Steady-State 패턴](wiki/harness-engineering/skill-evolution-oscillation-skip-condition-steady-state) — confidence: 4, status: complete
 - [skill-evolution retro-only = SKILL 안정 확인 신호 — 거버넌스 레이어 자가 건강 검진](wiki/harness-engineering/skill-evolution-retro-only-stability-signal) — confidence: 2, status: complete
 - [SKILL skip 조건 mode 종속 결함 — zero-touch 회전 vs manual batch session](wiki/harness-engineering/skill-evolution-skip-condition-mode-dependency) — confidence: 3, status: complete
-- [AI 모델 실시간 배포: 안정적인 Canary 릴리즈 하네스 설계 원칙](wiki/harness-engineering/stable-ai-model-canary-deployment-harness) — confidence: 1, status: draft
+- [AI 모델 실시간 배포: 안정적인 Canary 릴리즈 하네스 설계 원칙](wiki/harness-engineering/stable-ai-model-canary-deployment-harness) — confidence: 1, status: archived
 - [터미널 코딩 에이전트 대화 컨텍스트 압축 및 명령어 도구 패턴 — 하네스 세션 최적화 전략](wiki/harness-engineering/terminal-coding-agent-context-compaction-and-tool-pattern) — confidence: 1, status: draft
 - [Thrift-Mode Subagent Model Partitioning — Claude Code 토큰 비용 최적화 라우팅](wiki/harness-engineering/thrift-mode-subagent-model-partitioning) — confidence: 1, status: archived
 - [TLA+ 형식적 검증: LLM 출력 및 에이전트 하네스 로직의 완전성 확보](wiki/harness-engineering/tla-plus-formal-verification-llm-output-agent-harness) — confidence: 1, status: draft
@@ -3887,7 +3887,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/llm-app-performance-monitoring-system
 - evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/realtime-llm-pipeline-robust-error-recovery-patterns
-- evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/stable-ai-model-canary-deployment-harness
+- evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/ai-model-performance-monitoring-automated-rollback
 - evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/llm-application-testing-debugging-harness-patterns
 - evaluation/llm-inference-reliability-validation-harness ↔ evaluation/real-time-llm-hallucination-evaluation-pipeline
 - evaluation/llm-inference-reliability-validation-harness ↔ infrastructure/meta-muse-ember-multimodal-parallel-architecture
@@ -4517,14 +4517,12 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/ai-model-performance-monitoring-ab-testing-harness ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/ai-model-performance-monitoring-ab-testing-harness ↔ harness-engineering/llm-response-quality-automated-harness-testing
 - harness-engineering/ai-model-performance-monitoring-ab-testing-harness ↔ harness-engineering/llm-api-performance-optimization-patterns
+- harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ harness-engineering/monitoring-alert-triage-sop
 - harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ harness-engineering/llm-app-deployment-scaling-design-patterns
-- harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ project-ops/ai-sre-principles-project-control-tower-enhancement
-- harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ reports/automated-ai-performance-reports
-- harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ harness-engineering/realtime-ai-service-automated-deployment-rollback
 - harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ infrastructure/critical-database-backup-recovery-validation-system
-- harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ harness-engineering/stable-ai-model-canary-deployment-harness
+- harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ infrastructure/high-availability-llm-disaster-recovery-retry-patterns
 - harness-engineering/ai-model-router-cost-performance-optimization ↔ harness-engineering/dynamic-ai-model-routing-cost-performance
 - harness-engineering/ai-model-router-cost-performance-optimization ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
 - harness-engineering/ai-model-router-cost-performance-optimization ↔ prompt-engineering/llm-api-cost-optimization-harness-design-patterns
@@ -4871,7 +4869,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns ↔ harness-engineering/llm-app-performance-monitoring-system
 - harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns ↔ evaluation/llm-agent-observability-spanlens-trace-monitoring
 - harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns ↔ harness-engineering/large-scale-llm-harness-deployment-operation-patterns
-- harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/realtime-ai-service-automated-deployment-rollback
 - harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/llm-app-performance-monitoring-system
 - harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/llm-app-deployment-scaling-design-patterns
 - harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving
@@ -5030,7 +5027,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/large-scale-ai-model-serving-harness-optimization ↔ harness-engineering/multi-llm-api-standardization-harness-architecture
 - harness-engineering/large-scale-ai-model-serving-harness-optimization ↔ harness-engineering/llm-deployment-caching-strategies-inference-optimization
 - harness-engineering/large-scale-ai-model-serving-harness-optimization ↔ harness-engineering/realtime-llm-latency-optimization-patterns
-- harness-engineering/large-scale-ai-model-serving-harness-optimization ↔ harness-engineering/stable-ai-model-canary-deployment-harness
+- harness-engineering/large-scale-ai-model-serving-harness-optimization ↔ harness-engineering/ai-model-performance-monitoring-automated-rollback
 - harness-engineering/large-scale-ai-service-traffic-surge-harness-scaling ↔ project-ops/large-scale-ai-deployment-harness-system-design
 - harness-engineering/large-scale-ai-service-traffic-surge-harness-scaling ↔ harness-engineering/llm-app-deployment-scaling-design-patterns
 - harness-engineering/large-scale-ai-service-traffic-surge-harness-scaling ↔ harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving
@@ -5558,10 +5555,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/realtime-ai-model-safety-validation-stream-harness ↔ harness-engineering/llm-response-quality-automated-harness-testing
 - harness-engineering/realtime-ai-model-safety-validation-stream-harness ↔ harness-engineering/llm-app-performance-monitoring-system
 - harness-engineering/realtime-ai-model-safety-validation-stream-harness ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
-- harness-engineering/realtime-ai-service-automated-deployment-rollback ↔ harness-engineering/realtime-llm-latency-optimization-patterns
-- harness-engineering/realtime-ai-service-automated-deployment-rollback ↔ infrastructure/high-availability-llm-disaster-recovery-retry-patterns
-- harness-engineering/realtime-ai-service-automated-deployment-rollback ↔ harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving
-- harness-engineering/realtime-ai-service-automated-deployment-rollback ↔ harness-engineering/stable-ai-model-canary-deployment-harness
+- harness-engineering/realtime-ai-service-automated-deployment-rollback ↔ harness-engineering/ai-model-performance-monitoring-automated-rollback
 - harness-engineering/realtime-data-stream-ai-harness-design-patterns ↔ harness-engineering/llm-deployment-caching-strategies-inference-optimization
 - harness-engineering/realtime-data-stream-ai-harness-design-patterns ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/realtime-data-stream-ai-harness-design-patterns ↔ harness-engineering/llm-app-deployment-scaling-design-patterns
@@ -5621,8 +5615,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/skill-evolution-retro-only-stability-signal ↔ harness-engineering/agentic-forced-vs-voluntary-chain-injection
 - harness-engineering/skill-evolution-retro-only-stability-signal ↔ harness-engineering/agentic-hub-phase-lock-steady-state
 - harness-engineering/skill-evolution-skip-condition-mode-dependency ↔ infrastructure/cross-fork-ci-failure-fix-propagation-boundary
-- harness-engineering/stable-ai-model-canary-deployment-harness ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
-- harness-engineering/stable-ai-model-canary-deployment-harness ↔ harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving
+- harness-engineering/stable-ai-model-canary-deployment-harness ↔ harness-engineering/ai-model-performance-monitoring-automated-rollback
 - harness-engineering/thrift-mode-subagent-model-partitioning ↔ harness-engineering/dynamic-ai-model-routing-cost-performance
 - harness-engineering/thrift-mode-subagent-model-partitioning ↔ harness-engineering/llm-cost-optimization-design-patterns
 - harness-engineering/thrift-mode-subagent-model-partitioning ↔ harness-engineering/claude-code-harness-token-efficiency-optimization

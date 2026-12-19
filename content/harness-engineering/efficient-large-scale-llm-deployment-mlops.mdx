@@ -11,7 +11,7 @@ tags:
   - CI/CD
   - harness-engineering
 confidence: 2
-connections: [harness-engineering/ai-model-performance-monitoring-automated-rollback, harness-engineering/realtime-ai-service-automated-deployment-rollback, harness-engineering/ai-model-performance-monitoring-ab-testing-harness, harness-engineering/llm-app-performance-monitoring-system, harness-engineering/llm-app-deployment-scaling-design-patterns, harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving, harness-engineering/large-scale-ai-model-serving-harness-optimization, harness-engineering/llm-gpu-inference-optimization-cost-management, harness-engineering/llm-deployment-caching-strategies-inference-optimization, harness-engineering/production-llm-service-harness-system-design-patterns, harness-engineering/large-scale-llm-harness-deployment-operation-patterns, harness-engineering/llm-app-automated-regression-testing, prompt-engineering/prompt-versioning-and-testing, data-engineering/llm-dataset-construction-versioning-strategies, project-ops/llm-agent-monitoring-drift-detection-advanced]
+connections: [harness-engineering/ai-model-performance-monitoring-automated-rollback, harness-engineering/ai-model-performance-monitoring-ab-testing-harness, harness-engineering/llm-app-performance-monitoring-system, harness-engineering/llm-app-deployment-scaling-design-patterns, harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving, harness-engineering/large-scale-ai-model-serving-harness-optimization, harness-engineering/llm-gpu-inference-optimization-cost-management, harness-engineering/llm-deployment-caching-strategies-inference-optimization, harness-engineering/production-llm-service-harness-system-design-patterns, harness-engineering/large-scale-llm-harness-deployment-operation-patterns, harness-engineering/llm-app-automated-regression-testing, prompt-engineering/prompt-versioning-and-testing, data-engineering/llm-dataset-construction-versioning-strategies, project-ops/llm-agent-monitoring-drift-detection-advanced]
 status: draft
 description: LLM 서비스의 배포 파이프라인을 세 개의 관문으로 정리한다 — 올리기 전 평가 비교(지표별 허용 악화폭), 카나리 판정(최소 표본 후 진행·롤백), 운영 중 드리프트 감시(단위와 무관한 PSI). 돌려서 확인한 예제 포함.
 type: entry
@@ -135,6 +135,8 @@ for label, canary in [
 1시간 뒤: 다음 단계로 확대
 다른 후보: 롤백 (오류율 0.20% → 0.90%)
 ```
+
+판정이 롤백으로 나온 뒤 어느 버전으로, 무엇을 묶어 되돌리는지는 [자동 롤백](/wiki/harness-engineering/ai-model-performance-monitoring-automated-rollback) 에 따로 정리했다.
 
 "10분 뒤" 의 오류는 120건 중 2건, 1.67% 로 현재 버전(0.2%)의 8배다. 이때 판정했다면 롤백했을 것이고, 1시간 뒤 1000건 중 2건(0.2%)으로 수렴하는 것을 보지 못했을 것이다. 반대로 표본이 적을 때 "문제없음" 으로 확대하는 것도 같은 오류다. 최소 표본 수는 현재 오류율에서 기대 오류 건수가 몇 건 이상 나오도록 잡는다. 오류율 0.2% 에서 500건이면 기대 오류가 1건이라, 오류율이 더 낮은 서비스는 표본을 더 늘려야 한다.
 
