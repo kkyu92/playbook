@@ -99,8 +99,9 @@ export default async function WikiEntryPage({
       .filter((e) => e.frontmatter.connections.includes(slug))
       .map((e) => e.slug)
   );
-  // 양방향 병합
+  // 양방향 병합 — 자기 자신은 뺀다 (connections 에 자기 slug 가 있으면 outgoing·incoming 양쪽에 들어가 제 글 카드가 뜸, cycle 1822)
   const allConnectedSlugs = new Set([...outgoing, ...incoming]);
+  allConnectedSlugs.delete(slug);
 
   const connections = Array.from(allConnectedSlugs)
     .map((connSlug) => {

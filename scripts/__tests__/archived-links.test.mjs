@@ -4,6 +4,7 @@ import {
   activeSlugs,
   findArchivedLinks,
   findBrokenMergeChains,
+  findSelfLinks,
   getMergedInto,
   planArchivedLinkRewire,
   replaceConnectionsLine,
@@ -118,5 +119,17 @@ describe("archived-links", () => {
     expect(replaceConnectionsLine(`---\ntitle: T\nconnections:\nstatus: draft\n---\n`, ["a/y"])).toBeNull();
     expect(replaceConnectionsLine(`---\nconnections: [a/x]\nconnections: [a/z]\n---\n`, ["a/y"])).toBeNull();
     expect(replaceConnectionsLine(`본문만\n`, ["a/y"])).toBeNull();
+  });
+
+  it("findSelfLinks 는 connections 에 자기 slug 가 든 엔트리를 찾는다 (cycle 1822)", () => {
+    const e = (slug, connections, status) => ({ slug, frontmatter: { connections, ...(status ? { status } : {}) } });
+    const entries = [
+      e("a/self-only", ["a/self-only"]),
+      e("a/mixed", ["a/other", "a/mixed"]),
+      e("a/other", ["a/mixed"]),
+      e("a/none", []),
+      e("a/old", ["a/old"], "archived"),
+    ];
+    expect(findSelfLinks(entries)).toEqual([{ slug: "a/self-only", only: true }, { slug: "a/mixed", only: false }]);
   });
 });

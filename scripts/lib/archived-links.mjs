@@ -109,6 +109,23 @@ export function duplicatePool(entries) {
 }
 
 /** 활성 entry → archived entry 연결 목록 [{ from, to }] */
+/**
+ * connections 에 자기 slug 가 든 활성 엔트리 (cycle 1822). 글 화면은 이 링크를 관련 엔트리 카드로 그리지 않지만,
+ * 이전 lint 는 자기 링크만 있는 글을 "연결 있음" 으로 보고 Isolated 에서 빼 --strict 를 통과시켰다.
+ * 자동 경로 (pick-connections · fix-archived-links · 편집기) 는 모두 자기 자신을 빼므로 손 편집 유입 가드.
+ * only = 자기 링크 말고 다른 연결이 없음 (실제로는 고립).
+ */
+export function findSelfLinks(entries) {
+  const out = [];
+  for (const e of entries) {
+    if (isArchived(e)) continue;
+    const conns = e.frontmatter.connections || [];
+    if (!conns.includes(e.slug)) continue;
+    out.push({ slug: e.slug, only: conns.every((t) => t === e.slug) });
+  }
+  return out;
+}
+
 export function findArchivedLinks(entries) {
   const archived = new Set(entries.filter(isArchived).map((e) => e.slug));
   const out = [];
