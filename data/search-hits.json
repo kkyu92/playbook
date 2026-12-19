@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1400,
+  "totalInvocations": 1401,
   "skipped": 33,
-  "searched": 1367,
-  "hit": 755,
+  "searched": 1368,
+  "hit": 756,
   "noMatch": 612,
-  "lastUpdated": "2026-12-19T19:21:59.516Z",
+  "lastUpdated": "2026-12-19T19:24:20.371Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -399,7 +399,7 @@
     "solutions/mdx/2026-06-29-comparison-operator-jsx-tag-trap": 1,
     "prompt-engineering/multimodal-prompt-engineering-complex-problem-solving": 1,
     "harness-engineering/generative-ai-guardrails-secure-deployment-patterns": 2,
-    "project-ops/production-db-ai-agent-guardrails": 2,
+    "project-ops/production-db-ai-agent-guardrails": 3,
     "agents/ai-agent-control-accountability-guardrails": 2,
     "infrastructure/cloud-cost-runaway-guardrails-sentry-alerting": 1,
     "harness-engineering/llm-cost-optimization-token-streaming-caching-systems": 3,
@@ -532,7 +532,8 @@
     "harness-engineering/efficient-large-scale-llm-deployment-mlops": 1,
     "harness-engineering/llm-application-mlops-pipeline-build-strategy": 1,
     "reports/llm-agent-logs-to-engineering-reports": 1,
-    "reports/llm-infra-cost-token-anomaly-detection-report": 1
+    "reports/llm-infra-cost-token-anomaly-detection-report": 1,
+    "agents/llm-agent-safety-reliability-design-patterns": 1
   },
   "noMatchQueries": [
     {
@@ -654,6 +655,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 179,
-  "totalQueries": 1444
+  "keywordSearched": 180,
+  "totalQueries": 1445
 }
