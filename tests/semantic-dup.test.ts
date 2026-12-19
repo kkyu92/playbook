@@ -143,9 +143,15 @@ describe("실 위키 회귀 — 수동 통합 8쌍 재현", () => {
     ["agents/autonomous-agent-error-recovery-resilient-design", "agents/ai-agent-robust-tool-error-recovery"],
     ["evaluation/llm-api-retry-logic-design-patterns-resilience", "harness-engineering/llm-api-reliability-policy-retry-logic-implementation"],
   ];
+  // 통합 받은 글의 본문을 나중에 새로 쓰면 (cycle 1819) 원래 닮았던 근거가 사라진다.
+  // 이 테스트가 보는 건 "통합을 결정한 시점의 두 글" 이므로, 새로 쓴 글은 통합 당시 원문을 고정 파일로 둔다
+  // (파일명 = slug 의 / 를 __ 로). 본문을 새로 쓴 글이 PAIRS 에 있으면 git show HEAD:<path> 로 원문을 여기 남긴다
+  const ORIGINALS = path.join(process.cwd(), "tests/fixtures/semantic-dup-originals");
   const all = findMdxFiles(ROOT).map((f: string) => {
-    const { data, content } = matter(fs.readFileSync(f, "utf-8"));
-    return { slug: path.relative(ROOT, f).replace(/\.mdx$/, ""), frontmatter: data, body: content };
+    const slug = path.relative(ROOT, f).replace(/\.mdx$/, "");
+    const frozen = path.join(ORIGINALS, slug.replace("/", "__") + ".mdx");
+    const { data, content } = matter(fs.readFileSync(fs.existsSync(frozen) ? frozen : f, "utf-8"));
+    return { slug, frontmatter: data, body: content };
   });
   const bySlug = new Map(all.map((x: (typeof all)[number]) => [x.slug, x]));
   const active = all.filter(

@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1403,
+  "totalInvocations": 1405,
   "skipped": 33,
-  "searched": 1370,
-  "hit": 758,
+  "searched": 1372,
+  "hit": 760,
   "noMatch": 612,
-  "lastUpdated": "2026-12-19T19:47:09.195Z",
+  "lastUpdated": "2026-12-19T19:59:39.412Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -345,7 +345,7 @@
     "context-engineering/ai-agent-context-layer-data-warehousing": 1,
     "evaluation/llm-output-content-quality-validation-extension": 3,
     "prompt-engineering/llm-call-orchestration-reliability-enhancement": 1,
-    "prompt-engineering/llm-output-authenticity-validation-prompt-refinement": 1,
+    "prompt-engineering/llm-output-authenticity-validation-prompt-refinement": 2,
     "agents/long-term-agent-behavior-anomaly-detection-response": 1,
     "prompt-engineering/claude-api-cost-optimization-context-hub": 1,
     "harness-engineering/claude-code-harness-cost-optimization-via-pxpipe": 1,
@@ -439,7 +439,7 @@
     "frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns": 2,
     "frontend-ai/real-time-ai-interactive-frontend-components": 1,
     "frontend-ai/ai-powered-personalized-ux-implementation": 2,
-    "infrastructure/high-availability-llm-disaster-recovery-retry-patterns": 1,
+    "infrastructure/high-availability-llm-disaster-recovery-retry-patterns": 2,
     "harness-engineering/large-scale-llm-workflow-stability-efficiency-harness": 1,
     "project-ops/mlops-pipeline-design-ai-model-deployment-monitoring": 1,
     "agents/multimodal-agent-vision-language-reasoning-patterns": 1,
@@ -481,7 +481,7 @@
     "agents/autonomous-agent-reasoning-debugging-optimization": 1,
     "agents/multi-agent-redundancy-detection-cost-optimization": 1,
     "solutions/mdx/2026-12-17-mermaid-regex-validator-missed-broken-diagrams": 1,
-    "harness-engineering/llm-api-reliability-policy-retry-logic-implementation": 1,
+    "harness-engineering/llm-api-reliability-policy-retry-logic-implementation": 2,
     "solutions/mdx/2026-12-17-code-examples-never-parsed": 3,
     "prompt-engineering/llm-output-quality-agent-guidelines": 1,
     "harness-engineering/ai-agent-sandbox-evasion-data-exfiltration-prevention": 1,
@@ -536,7 +536,9 @@
     "agents/llm-agent-safety-reliability-design-patterns": 1,
     "solutions/llm-generation/2026-12-20-example-does-not-exercise-topic": 1,
     "project-ops/llm-generated-code-dependency-management-policy": 1,
-    "project-ops/llm-privacy-agent-access-control-guardrails": 1
+    "project-ops/llm-privacy-agent-access-control-guardrails": 1,
+    "agents/multi-agent-communication-error-handling-patterns": 1,
+    "harness-engineering/agent-loop-engineering-harness-design-principles": 1
   },
   "noMatchQueries": [
     {
@@ -658,6 +660,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 182,
-  "totalQueries": 1447
+  "keywordSearched": 184,
+  "totalQueries": 1449
 }
