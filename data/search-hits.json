@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1406,
+  "totalInvocations": 1407,
   "skipped": 33,
-  "searched": 1373,
-  "hit": 761,
+  "searched": 1374,
+  "hit": 762,
   "noMatch": 612,
-  "lastUpdated": "2026-12-19T20:13:36.031Z",
+  "lastUpdated": "2026-12-19T20:21:31.080Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -219,7 +219,7 @@
     "infrastructure/github-actions-monitoring-smoke-alert-isolation": 5,
     "journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958": 2,
     "journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig": 1,
-    "context-engineering/agentic-wiki-connection-graph-health-metrics": 6,
+    "context-engineering/agentic-wiki-connection-graph-health-metrics": 7,
     "context-engineering/agentic-explore-idea-topic-discovery-friction-coverage-signal": 11,
     "context-engineering/embedding-index-staleness-detection-after-slug-migration": 5,
     "journal/playbook-journal-014-sentry-webhook-sub-path-3-no-relay-fp-vercel-deplo": 3,
@@ -310,7 +310,7 @@
     "agents/long-term-memory-management-systems-ai-agents": 1,
     "frontend-ai/client-side-small-llm-optimization-web-utilization": 1,
     "harness-engineering/llm-api-dependency-reassessment-model-diversification": 1,
-    "solutions/llm-generation/2026-05-19-agent-seed-connection-path-doubling": 1,
+    "solutions/llm-generation/2026-05-19-agent-seed-connection-path-doubling": 2,
     "evaluation/ai-agent-prompt-injection-gitlost-defense-strategy": 1,
     "solutions/monitoring/2026-07-23-supabase-cloudflare-gateway-timeout-sentry-noise": 5,
     "infrastructure/claude-api-openclaw-keyword-guard-behavior-drift-detection": 1,
@@ -539,7 +539,8 @@
     "project-ops/llm-privacy-agent-access-control-guardrails": 1,
     "agents/multi-agent-communication-error-handling-patterns": 1,
     "harness-engineering/agent-loop-engineering-harness-design-principles": 1,
-    "harness-engineering/multi-llm-inference-load-balancing-failover-design": 1
+    "harness-engineering/multi-llm-inference-load-balancing-failover-design": 1,
+    "retros/2026-05-13-cycles-463-465": 1
   },
   "noMatchQueries": [
     {
@@ -661,6 +662,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 185,
-  "totalQueries": 1450
+  "keywordSearched": 186,
+  "totalQueries": 1451
 }
