@@ -160,7 +160,13 @@ describe("실 위키 회귀 — 수동 통합 8쌍 재현", () => {
   );
   const present = PAIRS.filter(([a, b]) => bySlug.has(a) && bySlug.has(b));
 
-  it.skipIf(present.length === 0)("원본을 되살린 풀에서 8쌍 전부 상호 최근접 ≥ 기본 임계값", () => {
+  // 통합한 글은 지우지 않고 archived 로 남긴다. 파일이 없어졌다면 (삭제·이름 변경) 회귀 대상이 조용히 줄어든 것이므로
+  // 건너뛰지 말고 실패시킨다 — 지운 글은 되살려 archived 로 두거나, 그 쌍을 PAIRS 에서 이유와 함께 뺀다 (cycle 1820)
+  it("회귀 대상 8쌍의 글이 모두 있다", () => {
+    expect(PAIRS.flat().filter((s) => !bySlug.has(s))).toEqual([]);
+  });
+
+  it("원본을 되살린 풀에서 8쌍 전부 상호 최근접 ≥ 기본 임계값", () => {
     // 통합 받은 쪽(b)도 나중에 다른 글로 연쇄 통합돼 archived 일 수 있다 (cycle 1808) — 둘 다 되살린다
     const activeSlugs = new Set(active.map((x: { slug: string }) => x.slug));
     const revived = [...new Set(present.flat())].filter((s) => !activeSlugs.has(s));
