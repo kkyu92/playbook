@@ -9,7 +9,7 @@
  *   5. 좁은 화면: 지정한 폭에서 페이지가 옆으로 넘치지 않는가
  *
  * 사용:  pnpm exec next dev -p 3457  (다른 터미널)
- *        node scripts/ui-smoke.mjs [--base http://localhost:3457] [--width 390] [--shots <dir>]
+ *        node scripts/ui-smoke.mjs [--base http://localhost:3457] [--width 390] [--shots <dir>] [--entry <category>/<slug>]
  *
  * 의존성 없음 — Node 22+ 내장 WebSocket 으로 Chrome DevTools Protocol 을 직접 쓴다.
  * Chrome 은 CHROME_PATH → Playwright 캐시의 headless shell → 설치된 Google Chrome 순으로 찾는다.
@@ -19,6 +19,7 @@ import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
+import { resolveEntry } from "./lib/ui-smoke-entry.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => {
@@ -28,7 +29,15 @@ const opt = (name, fallback) => {
 const BASE = opt("base", "http://localhost:3457").replace(/\/$/, "");
 const NARROW = Number(opt("width", "390")); // 기본 390 = 현행 아이폰 기본 폭. 다른 폭은 --width 로.
 const SHOTS = opt("shots", null);
-const MERMAID_ENTRY = opt("entry", "/wiki/prompt-engineering/llm-prompt-caching-cost-optimization-patterns");
+const entry = resolveEntry(
+  opt("entry", "prompt-engineering/llm-prompt-caching-cost-optimization-patterns"),
+  join(import.meta.dirname, "..", "content"),
+);
+if (entry.error) {
+  console.error(entry.error);
+  process.exit(2);
+}
+const MERMAID_ENTRY = entry.path;
 const NARROW_PAGES = ["/", "/wiki", MERMAID_ENTRY, "/dashboard", "/timeline", "/harness-journal", "/projects"]; // admin 은 로그인이 필요해 제외
 
 function findChrome() {

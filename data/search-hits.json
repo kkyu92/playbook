@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1408,
+  "totalInvocations": 1409,
   "skipped": 33,
-  "searched": 1375,
-  "hit": 763,
+  "searched": 1376,
+  "hit": 764,
   "noMatch": 612,
-  "lastUpdated": "2026-12-19T20:22:52.962Z",
+  "lastUpdated": "2026-12-19T20:29:15.435Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -419,7 +419,7 @@
     "infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary": 3,
     "solutions/ci-github-actions/2026-11-09-unpushed-fix-recurs-on-origin-based-branches": 1,
     "harness-engineering/llm-application-error-exception-handling-patterns": 1,
-    "solutions/llm-generation/_compiled-truth": 4,
+    "solutions/llm-generation/_compiled-truth": 5,
     "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1,
     "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 3,
     "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 3,
@@ -664,6 +664,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 187,
-  "totalQueries": 1452
+  "keywordSearched": 188,
+  "totalQueries": 1453
 }
