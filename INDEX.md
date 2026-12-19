@@ -1,7 +1,7 @@
 # Playbook Wiki Index
-Updated: 2026-12-19T20:25:49.899Z
+Updated: 2026-12-19T21:03:11.982Z
 
-## 엔트리 (1155개)
+## 엔트리 (1157개)
 
 ### Prompt Engineering
 - [Agent Autonomy Enhancement - Moving Beyond Plan Mode with Goal-Based Directives](wiki/prompt-engineering/agent-goal-based-directives-autonomy) — confidence: 1, status: draft
@@ -1041,6 +1041,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [Local Markdown Knowledge Hub: Kuku Concepts for Playbook Integration with AI and Graph View](wiki/frontend-ai/kuku-concepts-playbook-local-markdown-enhancement) — confidence: 1, status: draft
 - [LLM 기반 동적 UI/UX: 프론트엔드 구현 패턴 및 전략](wiki/frontend-ai/llm-dynamic-ui-ux-frontend-implementation-patterns) — confidence: 1, status: archived
 - [Next.js Security Hardening — Patching Vulnerabilities and Enhancing Defense](wiki/frontend-ai/nextjs-security-patching-defense-logic-reinforcement) — confidence: 1, status: draft
+- [오프라인 퍼스트 PWA 환경에서 WebAssembly 기반 소형 LLM 구동 아키텍처](wiki/frontend-ai/offline-first-pwa-webassembly-small-llm) — confidence: 1, status: draft
 - [Open API 기반 목록 일괄 조회 및 상태 필터링 UX 패턴 — 실시간성 한계 극복과 우선순위 정렬 시스템](wiki/frontend-ai/openapi-batch-query-state-filtering-ux-pattern) — confidence: 1, status: archived
 - [예측 모델 요소 사문화 탐지 — 운영 분석으로 0 기여 팩터 12% 검출](wiki/frontend-ai/prediction-model-factor-deadweight-detection-operational-analysis) — confidence: 2, status: complete
 - [React Server Components — Streaming LLM UI State Rendering Patterns](wiki/frontend-ai/react-server-components-streaming-llm-ui-rendering) — confidence: 1, status: draft
@@ -1138,6 +1139,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [RAG System Optimization — Embedding Dataset Construction Patterns](wiki/data-engineering/rag-system-embedding-dataset-optimization-patterns) — confidence: 1, status: archived
 - [RAG 비정형 데이터 전처리 — AI 모델 활용 최적화 전략](wiki/data-engineering/rag-unstructured-data-preprocessing-optimization) — confidence: 1, status: draft
 - [Multi-Source Document to Markdown Conversion Pipeline — Leveraging rdocs2md for LLM Data Preparation](wiki/data-engineering/rdocs2md-document-to-markdown-pipeline) — confidence: 1, status: draft
+- [스트리밍 파이프라인에서 실시간 임베딩 벡터 정합성 검증하는 패턴](wiki/data-engineering/realtime-embedding-vector-consistency-verification-pattern) — confidence: 1, status: draft
 - [실시간 RAG 스트리밍 데이터 파이프라인 동기화 최적화 패턴 — 정적 문서 전처리의 갭 해소와 증분 임베딩 동기화](wiki/data-engineering/realtime-rag-streaming-data-pipeline-sync-optimization) — confidence: 1, status: draft
 - [Rust Low-Memory File Search and MCP Integration — Architecture Patterns for Local AI Agents](wiki/data-engineering/rust-low-memory-file-search-mcp-integration) — confidence: 1, status: archived
 - [Knowledge Hub URL Normalization: Eliminating Tracking Parameters for Cleaner Data](wiki/data-engineering/url-tracking-parameter-cleansing-knowledge-hub) — confidence: 1, status: draft
@@ -1294,7 +1296,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-artifacts-local-hosting-validation-pipeline ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - agents/ai-agent-artifacts-local-hosting-validation-pipeline ↔ context-engineering/claude-code-harness-large-codebase-architecture-patterns
 - agents/ai-agent-code-knowledge-graph-integration-efficiency ↔ agents/ai-agent-external-tool-integration-patterns
-- agents/ai-agent-code-knowledge-graph-integration-efficiency ↔ context-engineering/jit-embedding-retrieval-context-cost-scale-invariant
 - agents/ai-agent-code-knowledge-graph-integration-efficiency ↔ context-engineering/claude-code-harness-large-codebase-architecture-patterns
 - agents/ai-agent-code-knowledge-graph-integration-efficiency ↔ prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation
 - agents/ai-agent-code-knowledge-graph-integration-efficiency ↔ agents/ai-agent-transparent-execution-knowledge-integration
@@ -2663,7 +2664,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/optimizing-multi-agent-task-delegation ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/ouroboros-agent-performance-cost-optimization ↔ infrastructure/claude-code-cost-optimization-strategies
 - agents/ouroboros-agent-performance-cost-optimization ↔ data-engineering/vector-db-embedding-data-optimization-patterns
-- agents/ouroboros-agent-performance-cost-optimization ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - agents/ouroboros-agent-performance-cost-optimization ↔ project-ops/claude-goal-playbook-worker-automation
 - agents/ouroboros-agent-performance-cost-optimization ↔ prompt-engineering/llm-token-waste-detection-cli
 - agents/paca-ai-agent-project-management-tool-review ↔ agents/multi-agent-task-orchestration-delegation-patterns
@@ -2857,11 +2857,9 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/mediapipe ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - android-ai/mediapipe ↔ frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop
 - android-ai/mediapipe ↔ evaluation/llm-input-output-data-pipeline-design-patterns
-- android-ai/mediapipe ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - android-ai/mediapipe ↔ android-ai/on-device-llm-quantization-patterns-android
 - android-ai/mediapipe ↔ android-ai/recly-on-device-ai-watch-app-pattern-analysis
 - android-ai/ml-kit ↔ evaluation/generative-ai-hallucination-automated-detection-evaluation
-- android-ai/ml-kit ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - android-ai/ml-kit ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - android-ai/ml-kit ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - android-ai/ml-kit ↔ android-ai/on-device-llm-quantization-patterns-android
@@ -2903,7 +2901,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/on-device-llm-quantization-gemma-4-qat-application ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - android-ai/on-device-llm-quantization-gemma-4-qat-application ↔ evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth
 - android-ai/on-device-llm-quantization-gemma-4-qat-application ↔ data-engineering/llm-data-acquisition-high-quality-datasets
-- android-ai/on-device-llm-quantization-patterns-android ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - android-ai/on-device-llm-quantization-patterns-android ↔ reports/mid-review-2026-04-28
 - android-ai/on-device-llm-quantization-patterns-android ↔ evaluation/llm-api-dependency-risk-mitigation-strategy
 - android-ai/on-device-llm-quantization-patterns-android ↔ prompt-engineering/llm-call-orchestration-reliability-enhancement
@@ -3304,6 +3301,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - context-engineering/jit-embedding-retrieval-context-cost-scale-invariant ↔ harness-engineering/rag-realtime-data-updates-caching
 - context-engineering/jit-embedding-retrieval-context-cost-scale-invariant ↔ harness-engineering/rule-atomicity-jit-injection-system
 - context-engineering/jit-embedding-retrieval-context-cost-scale-invariant ↔ data-engineering/realtime-rag-streaming-data-pipeline-sync-optimization
+- context-engineering/jit-embedding-retrieval-context-cost-scale-invariant ↔ data-engineering/realtime-embedding-vector-consistency-verification-pattern
 - context-engineering/jit-search-work-prevention-gate-anti-redundancy-roi ↔ context-engineering/agentic-explore-idea-topic-discovery-friction-coverage-signal
 - context-engineering/jit-search-work-prevention-gate-anti-redundancy-roi ↔ harness-engineering/inbound-incident-accumulation-r6-root-cause-persistence-signal
 - context-engineering/jit-search-work-prevention-gate-anti-redundancy-roi ↔ context-engineering/wiki-jit-search-blind-spot-diagnosis
@@ -3575,6 +3573,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - data-engineering/rag-embedding-update-pipeline-realtime-strategies ↔ frontend-ai/kuku-concepts-playbook-local-markdown-enhancement
 - data-engineering/rag-embedding-update-pipeline-realtime-strategies ↔ harness-engineering/rag-realtime-data-updates-caching
 - data-engineering/rag-embedding-update-pipeline-realtime-strategies ↔ data-engineering/realtime-rag-streaming-data-pipeline-sync-optimization
+- data-engineering/rag-embedding-update-pipeline-realtime-strategies ↔ data-engineering/realtime-embedding-vector-consistency-verification-pattern
 - data-engineering/rag-search-performance-evaluation-metrics-design ↔ data-engineering/rag-embedding-update-pipeline-realtime-strategies
 - data-engineering/rag-search-performance-evaluation-metrics-design ↔ data-engineering/vector-db-embedding-data-optimization-patterns
 - data-engineering/rag-search-performance-evaluation-metrics-design ↔ agents/gpt-5-5-agent-model-evaluation-integration-strategies
@@ -3600,6 +3599,9 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - data-engineering/rdocs2md-document-to-markdown-pipeline ↔ data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement
 - data-engineering/rdocs2md-document-to-markdown-pipeline ↔ data-engineering/vector-db-embedding-data-optimization-patterns
 - data-engineering/rdocs2md-document-to-markdown-pipeline ↔ data-engineering/llm-data-acquisition-high-quality-datasets
+- data-engineering/realtime-embedding-vector-consistency-verification-pattern ↔ data-engineering/realtime-rag-streaming-data-pipeline-sync-optimization
+- data-engineering/realtime-embedding-vector-consistency-verification-pattern ↔ data-engineering/vector-database-optimization-llm-rag-performance
+- data-engineering/realtime-embedding-vector-consistency-verification-pattern ↔ evaluation/llm-inference-reliability-validation-harness
 - data-engineering/realtime-rag-streaming-data-pipeline-sync-optimization ↔ data-engineering/vector-database-optimization-llm-rag-performance
 - data-engineering/realtime-rag-streaming-data-pipeline-sync-optimization ↔ harness-engineering/rag-pipeline-performance-cost-optimization-patterns
 - data-engineering/realtime-rag-streaming-data-pipeline-sync-optimization ↔ harness-engineering/llm-api-reliability-policy-retry-logic-implementation
@@ -3869,7 +3871,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/llm-inference-reliability-validation-harness ↔ evaluation/llm-pipeline-validator-self-verification-enhancement
 - evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/trueforge-llm-agent-harness-evaluation-integration
 - evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/llm-app-performance-monitoring-system
-- evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/realtime-llm-pipeline-robust-error-recovery-patterns
 - evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/ai-model-performance-monitoring-automated-rollback
 - evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/llm-application-testing-debugging-harness-patterns
@@ -3877,6 +3878,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/llm-inference-reliability-validation-harness ↔ infrastructure/meta-muse-ember-multimodal-parallel-architecture
 - evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/llm-api-performance-optimization-patterns
 - evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
+- evaluation/llm-inference-reliability-validation-harness ↔ frontend-ai/offline-first-pwa-webassembly-small-llm
 - evaluation/llm-input-output-data-pipeline-design-patterns ↔ evaluation/llm-output-hallucination-detection-pipeline-enhancement
 - evaluation/llm-input-output-data-pipeline-design-patterns ↔ project-ops/playbook-ai-integrated-logging-system
 - evaluation/llm-input-output-data-pipeline-design-patterns ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
@@ -4096,7 +4098,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/spanlens-llm-observability-agent-trace-monitoring ↔ agents/agent-codebase-exploration-visualization-tool
 - evaluation/spanlens-llm-observability-agent-trace-monitoring ↔ harness-engineering/llm-service-realtime-monitoring-auto-scaling
 - evaluation/spanlens-llm-observability-agent-trace-monitoring ↔ harness-engineering/llm-app-performance-monitoring-system
-- frontend-ai/ai-inference-visualization-design-patterns ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - frontend-ai/ai-inference-visualization-design-patterns ↔ frontend-ai/ai-powered-personalized-ux-implementation
 - frontend-ai/ai-inference-visualization-design-patterns ↔ frontend-ai/claude-code-html-output-ux-enhancement
 - frontend-ai/ai-inference-visualization-design-patterns ↔ project-ops/bifrost-high-speed-enterprise-ai-gateway-integration
@@ -4133,6 +4134,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ android-ai/on-device-llm-quantization-patterns-android
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ context-engineering/jit-embedding-retrieval-context-cost-scale-invariant
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ data-engineering/rag-embedding-update-pipeline-realtime-strategies
+- frontend-ai/client-side-small-llm-optimization-web-utilization ↔ frontend-ai/offline-first-pwa-webassembly-small-llm
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/nextjs-parallel-intercepting-routes-modal-pattern
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/nextjs-og-imagereponse-edge-dynamic-social-card
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization
@@ -4183,6 +4185,9 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/nextjs-security-patching-defense-logic-reinforcement ↔ project-ops/claude-api-key-security-audit-usage-pattern-validation
 - frontend-ai/nextjs-security-patching-defense-logic-reinforcement ↔ infrastructure/claude-interaction-security-guidelines-endpoint-protection
 - frontend-ai/nextjs-security-patching-defense-logic-reinforcement ↔ infrastructure/pnpm-transitive-cve-audit-gate-fix-pattern
+- frontend-ai/offline-first-pwa-webassembly-small-llm ↔ frontend-ai/react-server-components-streaming-llm-ui-rendering
+- frontend-ai/offline-first-pwa-webassembly-small-llm ↔ infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization
+- frontend-ai/offline-first-pwa-webassembly-small-llm ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ frontend-ai/ai-powered-personalized-ux-implementation
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ frontend-ai/realtime-ai-response-streaming-frontend-implementation
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ data-engineering/mcp-korean-public-api-data-interpretation-ai-agent
@@ -4364,7 +4369,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/agentic-loop-analytical-chain-lite-mode ↔ reports/closed-loop-health
 - harness-engineering/agentic-loop-analytical-chain-lite-mode ↔ project-ops/claude-code-harness-skillset-reinforcement-agent-playbook
 - harness-engineering/agentic-loop-analytical-chain-lite-mode ↔ prompt-engineering/llm-call-orchestration-reliability-enhancement
-- harness-engineering/agentic-loop-analytical-chain-lite-mode ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - harness-engineering/agentic-loop-analytical-chain-lite-mode ↔ infrastructure/agentic-lite-first-scan-gate-execution-pattern
 - harness-engineering/agentic-n-batch-predictable-outcome-stable-attractor ↔ infrastructure/agentic-feature-saturation-sequential-batch-delivery
 - harness-engineering/agentic-n-batch-predictable-outcome-stable-attractor ↔ harness-engineering/review-code-chain-retro-only-mature-codebase-signal
@@ -5657,7 +5661,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - infrastructure/claude-code-cost-optimization-strategies ↔ prompt-engineering/claude-code-session-context-optimization
 - infrastructure/claude-code-ctx-plugin-context-persistence ↔ project-ops/claude-code-harness-skillset-reinforcement-agent-playbook
 - infrastructure/claude-code-ctx-plugin-context-persistence ↔ infrastructure/sentry-pii-scrubbing-beforesend
-- infrastructure/claude-code-ctx-plugin-context-persistence ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - infrastructure/claude-code-harness-cost-optimization-reassessment ↔ infrastructure/claude-code-cost-optimization-strategies
 - infrastructure/claude-code-harness-cost-optimization-reassessment ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
 - infrastructure/claude-code-harness-cost-optimization-reassessment ↔ prompt-engineering/llm-prompt-caching-cost-optimization-patterns
@@ -6594,7 +6597,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - prompt-engineering/multimodal-harness-design-complex-llm-workflows ↔ agents/multimodal-ai-orchestration-design-patterns
 - prompt-engineering/multimodal-prompt-engineering-complex-problem-solving ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
 - prompt-engineering/multimodal-prompt-engineering-complex-problem-solving ↔ agents/multimodal-ai-agent-tool-usage-design
-- prompt-engineering/on-device-llm-inference-efficiency-patterns ↔ data-engineering/llm-data-acquisition-high-quality-datasets
 - prompt-engineering/on-device-llm-inference-efficiency-patterns ↔ android-ai/android-ai-edge-vs-cloud-decision-framework
 - prompt-engineering/prompt-injection-defense-hidden-command-hardening ↔ evaluation/ai-agent-prompt-injection-gitlost-defense-strategy
 - prompt-engineering/prompt-injection-defense-hidden-command-hardening ↔ prompt-engineering/llm-prompt-injection-defense-enhancement
