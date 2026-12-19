@@ -23,7 +23,7 @@
 **상태**: 🔴 OPEN — 토큰 범위 변경은 사용자 영역 (secret).
 **증상**: `notify-workers.yml` 이 silver-autopilot 에 이슈 코멘트를 달 때 `Resource not accessible by personal access token (addComment)` 로 실패 (run #65, 이슈 #6218). blog-autopilot·moneyball 은 정상 전달. run #64 의 "label not found" 도 같은 뿌리.
 **Action (사용자)**: GitHub → Settings → Developer settings → Personal access tokens 에서 허브 `GH_PAT` 로 쓰는 토큰의 Repository access 에 `kkyu92/silver-autopilot` 추가 + Issues: Read and write. 고친 뒤 #6218 close.
-**그때까지**: content 가 바뀌는 push 마다 이 워커 전달만 실패하고 #6218 에 코멘트가 쌓인다 (이제 사유 포함). 누락분은 사이클이 로컬 인증으로 수동 전달 — 1705(21건), 1725(16건) 전달 완료.
+**그때까지**: content 가 바뀌는 push 마다 이 워커 전달만 실패하고 #6218 에 코멘트가 쌓인다 (이제 사유 포함). 누락분은 사이클이 로컬 인증으로 수동 전달 — 1705(21건), 1725(16건), 1807(12건, run #67·#68 범위 `4ef4de38...3be9ebbc`) 전달 완료. 다음 수동 전달은 `3be9ebbc` 이후 실패 run 부터 — #6218 의 실패 코멘트에 적힌 base_sha 로 `git diff --name-only --diff-filter=AM <base>...<head> -- 'content/**.mdx' | node scripts/notify-workers.mjs` 를 돌려 silver-autopilot 버킷만 #2 에 코멘트.
 **관련**: `docs/solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed.md`
 
 ## [DONE 2026-12-17 cycle 1759] 코드 예제의 gpt-4o·gpt-4o-mini 교체 — 2027-01-14 종료 (cycle 1752)
