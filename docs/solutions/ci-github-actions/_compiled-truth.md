@@ -2,7 +2,7 @@
 
 코드 게이트 승격: ✅ 완료 — `.claude/commands/ci-github-actions-guard.md` (2026-05-07, cycle 141)
 
-## 종합 (18건, 최종 갱신 2026-12-17)
+## 종합 (19건, 최종 갱신 2026-12-20)
 
 - **재발 횟수**: 28건+ (notify-workers 계열 4건 + billing-block 3 레포 + MockResult<T> type 재발 6건 + PR branch old-base audit 1건 + push race BRANCHED block 5건 + compareModels-shadow test sync gap 1건 + knip cleanup lockfile drift 1건 + worker unconditional inject test mismatch 5건 + issue body control chars jq parse 2건 + heredoc column-0 회귀 20+ 연속 + moneyball combo-check timeout 2건 + unpushed fix 재발 4건+)
 - **현재 최선 해결책**: `docs/solutions/ci-github-actions/` 개별 solution 참조
@@ -29,6 +29,7 @@
 | 13 | 로컬 전용 fix 가 unpush → origin 기반으로 매일 새로 만드는 브랜치마다 같은 버그 재발 | fix 판정 기준을 `git merge-base --is-ancestor <sha> origin/main` 로. 회전 끝 `batch-push.sh` 자동 push (2026-12-10) + stale auto-ingest PR 경보 | 4회+ (PR #5589~#5693, cycle 1603→1609) — 메타 #4 의 3번째 사례 |
 | 14 | Push 정책 전환(PR 없이 main 직접 커밋) 후 PR 이벤트 전용 워크플로가 0회 실행으로 정지 + 얕은 checkout(`fetch-depth: 5`)이 큰 batch push 의 before SHA 를 못 찾아 `|| true` 로 빈 diff → "변경 없음" success | 태깅을 push 트리거 워크플로에 흡수 + full checkout. **게이트**: `workflow-yaml-parse.test.mjs` "PR 전용 트리거" 테스트 — 자동 트리거가 `pull_request*` 뿐인 워크플로 실패 (첫 실행에서 `auto-cross-update-shadow.yml` 검출 → 폐기) | 3회 (cycle 1692 대시보드 지표 / 1693 auto-workers-tag / 1694 notify-workers, 2026-12-14) |
 | 18 | 월 1회 워크플로가 두 달 연속 실패했는데 감시 목록(2개)에 없어 45일간 모름. 직접 원인은 이슈 본문 65,536자 초과 — 새로 만들 때만 걸리고 기존 이슈 수정은 통과해서, 이슈를 닫은 다음 달부터 실패 | 본문에 싣는 행 수 제한. **게이트**: `find-failing-workflows.mjs` 가 매일 활성 워크플로 전부에서 첫 실패 후 24시간 넘게 성공이 없는 것을 이슈로 알림 | 2회 (2026-11-01·12-01, [상세](2026-12-17-monthly-workflow-failed-unnoticed-issue-body-limit.md), cycle 1755) |
+| 19 | 봇 PR 재발화 chain(`ai-review-chain`)에 멈춤 조건이 없어, Test Gate 실패한 Journal PR 에 auto-ingest 가 끝날 때마다 같은 내용의 빈 커밋 + 실패 코멘트가 쌓임 (#5485: 커밋 100·코멘트 377). chain 은 매번 success | 대상 PR HEAD 가 이미 재발화 커밋이면 skip (입력이 바뀔 때만 재시도). 막힌 PR 은 stale PR 경보가 알림. 게이트: `ai-review-chain-step.test.mjs` | 4회 (PR #5456/#5461/#5485/#5951, 2026-11-02~12-10, cycle 1805) — `2026-12-20-ai-review-chain-refired-failing-bot-pr` |
 
 ### 메타 패턴
 
