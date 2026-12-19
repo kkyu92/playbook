@@ -1,5 +1,5 @@
 # Playbook Wiki Index
-Updated: 2026-12-19T19:31:15.339Z
+Updated: 2026-12-19T19:50:49.059Z
 
 ## 엔트리 (1155개)
 
@@ -196,7 +196,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [자율 에이전트 Trigger-Skip 이중 조건 자가 오실레이션 — skill-evolution Homeostasis 패턴](wiki/harness-engineering/agentic-trigger-skip-dual-condition-homeostasis) — confidence: 2, status: archived
 - [AI Agent 3계층 오케스트레이션 — 병렬 개발 및 세션 관리 최적화](wiki/harness-engineering/ai-agent-3-layer-orchestration-kit-adoption-strategy) — confidence: 1, status: draft
 - [AI Agent Security: Authentication and Authorization Hardening](wiki/harness-engineering/ai-agent-authentication-authorization-hardening) — confidence: 1, status: draft
-- [AI Agent Security: Data Leakage Prevention & Access Control](wiki/harness-engineering/ai-agent-data-leakage-prevention-security-hardening) — confidence: 1, status: draft
+- [AI Agent Security: Data Leakage Prevention & Access Control](wiki/harness-engineering/ai-agent-data-leakage-prevention-security-hardening) — confidence: 1, status: archived
 - [AI 에이전트 외부 버전 추천 시 신뢰도 캘리브레이션 — 학습 컷오프 이후 릴리즈 감지](wiki/harness-engineering/ai-agent-external-version-confidence-calibration) — confidence: 3, status: complete
 - [AI Agent Harness Architecture: Go Micro Patterns for Robust Orchestration](wiki/harness-engineering/ai-agent-harness-architecture-go-micro-patterns) — confidence: 1, status: archived
 - [AI Agent Harness: 결정론적 제어로 신뢰할 수 있는 출력 보장](wiki/harness-engineering/ai-agent-harness-deterministic-control-enhancement) — confidence: 1, status: draft
@@ -617,7 +617,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [에이전트가 만드는 클라우드 서버 비용 막기 — 예산 알림은 늦으므로 만들기 전에 예약하기](wiki/agents/ai-agent-runaway-cost-prevention-control-systems) — confidence: 1, status: draft
 - [AI Agent Safety & Constraint Control: Design Patterns for Production Environments](wiki/agents/ai-agent-safety-constraint-control-design-patterns) — confidence: 1, status: draft
 - [AI Agent Security Auditing - Autonomous Vulnerability Lifecycle PoC](wiki/agents/ai-agent-security-audit-poc-vulnerability-lifecycle) — confidence: 1, status: draft
-- [AI Agent Security Hardening: PII Protection and Vulnerability Management](wiki/agents/ai-agent-security-privacy-hardening) — confidence: 1, status: draft
+- [에이전트 개인정보 보호 — 모델에는 가명을, 밖으로 나가는 곳에서 마스킹을](wiki/agents/ai-agent-security-privacy-hardening) — confidence: 2, status: draft
 - [AI Agent Self-Correction: Design Principles for Robust Autonomy](wiki/agents/ai-agent-self-correction-design-principles) — confidence: 1, status: draft
 - [AI Agent Shared Brain System: Enhancing Context Persistence and Collaboration](wiki/agents/ai-agent-shared-brain-system-context-persistence-collaborati) — confidence: 1, status: draft
 - [AI Agent Guardrails: Superpowers Pattern으로 의도 정렬 구현](wiki/agents/ai-agent-superpowers-guardrails-intent-alignment) — confidence: 1, status: archived
@@ -1090,7 +1090,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [LLM Agent Monitoring — Advanced Drift Detection Strategies](wiki/project-ops/llm-agent-monitoring-drift-detection-advanced) — confidence: 1, status: draft
 - [LLM 생성 코드 의존성 관리 — 정책 수립 및 검토 전략](wiki/project-ops/llm-generated-code-dependency-management-policy) — confidence: 1, status: draft
 - [LLM Privacy & Agent Access Control 
-— Guardrail Implementation Strategies](wiki/project-ops/llm-privacy-agent-access-control-guardrails) — confidence: 1, status: draft
+— Guardrail Implementation Strategies](wiki/project-ops/llm-privacy-agent-access-control-guardrails) — confidence: 1, status: archived
 - [LLM 프라이버시 설정 드리프트 감지 — 자동화된 모니터링 및 알림](wiki/project-ops/llm-privacy-setting-drift-detection-monitoring) — confidence: 1, status: draft
 - [MLOps Pipeline Design — AI 모델 배포 및 모니터링 전략](wiki/project-ops/mlops-pipeline-design-ai-model-deployment-monitoring) — confidence: 1, status: archived
 - [LLM API Cost Optimization — Moat 서비스 도입 검토 및 비용 효율성 분석](wiki/project-ops/moat-llm-api-cost-optimization-evaluation) — confidence: 1, status: draft
@@ -1336,7 +1336,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-control-accountability-guardrails ↔ frontend-ai/remote-ai-agent-mobile-control-web-ui
 - agents/ai-agent-control-accountability-guardrails ↔ project-ops/ai-agent-system-design-control-tower-enhancement
 - agents/ai-agent-control-accountability-guardrails ↔ agents/ai-agent-control-tower-credential-session-management
-- agents/ai-agent-control-accountability-guardrails ↔ project-ops/llm-privacy-agent-access-control-guardrails
 - agents/ai-agent-control-accountability-guardrails ↔ harness-engineering/gguf-model-agent-template-security-check
 - agents/ai-agent-control-accountability-guardrails ↔ project-ops/production-db-ai-agent-guardrails
 - agents/ai-agent-control-accountability-guardrails ↔ prompt-engineering/llm-prompt-injection-defense-rules-implementation
@@ -1408,13 +1407,12 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-harness-security-sandboxing-external-control ↔ infrastructure/agent-shell-command-execution-guardrail-strengthening
 - agents/ai-agent-harness-security-sandboxing-external-control ↔ infrastructure/self-hosted-runner-security-hardening-checklist
 - agents/ai-agent-harness-security-sandboxing-external-control ↔ infrastructure/ai-agent-tool-access-gateway-design
-- agents/ai-agent-harness-security-sandboxing-external-control ↔ harness-engineering/ai-agent-data-leakage-prevention-security-hardening
+- agents/ai-agent-harness-security-sandboxing-external-control ↔ agents/ai-agent-security-privacy-hardening
 - agents/ai-agent-harness-security-sandboxing-external-control ↔ project-ops/ai-agent-secret-exposure-prevention-key-amnesia
 - agents/ai-agent-harness-security-sandboxing-external-control ↔ harness-engineering/secure-proxy-for-llm-api-integration
 - agents/ai-agent-harness-security-sandboxing-external-control ↔ evaluation/autonomous-agent-unauthorized-communication-defense
 - agents/ai-agent-harness-security-sandboxing-external-control ↔ evaluation/ai-agent-prompt-injection-gitlost-defense-strategy
 - agents/ai-agent-harness-security-sandboxing-external-control ↔ agents/ai-agent-control-accountability-guardrails
-- agents/ai-agent-harness-security-sandboxing-external-control ↔ agents/ai-agent-security-privacy-hardening
 - agents/ai-agent-harness-verticalization-strategy ↔ agents/ai-agent-harness-feature-extension-integration-strategy
 - agents/ai-agent-harness-verticalization-strategy ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - agents/ai-agent-harness-verticalization-strategy ↔ context-engineering/claude-code-harness-large-codebase-architecture-patterns
@@ -1514,10 +1512,13 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-security-audit-poc-vulnerability-lifecycle ↔ harness-engineering/secure-proxy-for-llm-api-integration
 - agents/ai-agent-security-audit-poc-vulnerability-lifecycle ↔ agents/ai-agent-security-privacy-hardening
 - agents/ai-agent-security-audit-poc-vulnerability-lifecycle ↔ agents/gemini-4-carbon-agent-upgrade-cyber-security-review
-- agents/ai-agent-security-privacy-hardening ↔ harness-engineering/ai-agent-data-leakage-prevention-security-hardening
-- agents/ai-agent-security-privacy-hardening ↔ evaluation/claude-code-harness-security-guard-test-hardening
+- agents/ai-agent-security-privacy-hardening ↔ harness-engineering/llm-production-safety-security-harness-patterns
+- agents/ai-agent-security-privacy-hardening ↔ project-ops/ai-agent-secret-exposure-prevention-key-amnesia
+- agents/ai-agent-security-privacy-hardening ↔ harness-engineering/ai-agent-authentication-authorization-hardening
+- agents/ai-agent-security-privacy-hardening ↔ project-ops/llm-privacy-setting-drift-detection-monitoring
 - agents/ai-agent-security-privacy-hardening ↔ prompt-engineering/claude-api-guard-test-data-leakage-prompt-injection-defense
-- agents/ai-agent-security-privacy-hardening ↔ project-ops/llm-privacy-agent-access-control-guardrails
+- agents/ai-agent-security-privacy-hardening ↔ evaluation/claude-code-harness-security-guard-test-hardening
+- agents/ai-agent-security-privacy-hardening ↔ prompt-engineering/llm-prompt-injection-defense-rules-implementation
 - agents/ai-agent-security-privacy-hardening ↔ infrastructure/ide-extension-supply-chain-security-ai-coding-tools
 - agents/ai-agent-self-correction-design-principles ↔ harness-engineering/recursive-self-improvement-harness-enhancement
 - agents/ai-agent-self-correction-design-principles ↔ evaluation/llm-pipeline-validator-self-verification-enhancement
@@ -4412,12 +4413,8 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/ai-agent-authentication-authorization-hardening ↔ project-ops/ai-agent-secret-exposure-prevention-key-amnesia
 - harness-engineering/ai-agent-authentication-authorization-hardening ↔ harness-engineering/corsair-ai-agent-service-connection-permission
 - harness-engineering/ai-agent-authentication-authorization-hardening ↔ harness-engineering/secure-proxy-for-llm-api-integration
-- harness-engineering/ai-agent-authentication-authorization-hardening ↔ harness-engineering/ai-agent-data-leakage-prevention-security-hardening
 - harness-engineering/ai-agent-authentication-authorization-hardening ↔ infrastructure/jwt-signature-verification-security-hardening
-- harness-engineering/ai-agent-authentication-authorization-hardening ↔ project-ops/llm-privacy-agent-access-control-guardrails
-- harness-engineering/ai-agent-data-leakage-prevention-security-hardening ↔ project-ops/ai-agent-secret-exposure-prevention-key-amnesia
-- harness-engineering/ai-agent-data-leakage-prevention-security-hardening ↔ prompt-engineering/llm-prompt-injection-defense-rules-implementation
-- harness-engineering/ai-agent-data-leakage-prevention-security-hardening ↔ project-ops/llm-privacy-agent-access-control-guardrails
+- harness-engineering/ai-agent-data-leakage-prevention-security-hardening ↔ agents/ai-agent-security-privacy-hardening
 - harness-engineering/ai-agent-external-version-confidence-calibration ↔ harness-engineering/github-actions-fix-stacking-anti-pattern
 - harness-engineering/ai-agent-external-version-confidence-calibration ↔ harness-engineering/github-actions-workflow-fix-end-to-end-checklist
 - harness-engineering/ai-agent-external-version-confidence-calibration ↔ harness-engineering/github-actions-workflow-zero-second-failure-diagnosis
@@ -5301,7 +5298,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/llm-production-safety-security-harness-patterns ↔ harness-engineering/secure-proxy-for-llm-api-integration
 - harness-engineering/llm-production-safety-security-harness-patterns ↔ harness-engineering/llm-application-error-exception-handling-patterns
 - harness-engineering/llm-production-safety-security-harness-patterns ↔ harness-engineering/llm-output-reliability-verification-patterns
-- harness-engineering/llm-production-safety-security-harness-patterns ↔ project-ops/llm-privacy-agent-access-control-guardrails
 - harness-engineering/llm-prompt-response-validation-integration-pattern ↔ prompt-engineering/llm-output-validation-prompt-constraints-robustness
 - harness-engineering/llm-prompt-routing-dynamic-optimization ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
 - harness-engineering/llm-prompt-routing-fallback-strategies ↔ harness-engineering/multi-llm-inference-load-balancing-failover-design
@@ -6311,7 +6307,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - project-ops/ai-workplace-security-checklist-application ↔ agents/ai-agent-security-privacy-hardening
 - project-ops/ai-workplace-security-checklist-application ↔ agents/ai-agent-security-audit-poc-vulnerability-lifecycle
 - project-ops/ai-workplace-security-checklist-application ↔ harness-engineering/llm-production-safety-security-harness-patterns
-- project-ops/ai-workplace-security-checklist-application ↔ harness-engineering/ai-agent-data-leakage-prevention-security-hardening
 - project-ops/ai-workplace-security-checklist-application ↔ project-ops/ai-agent-secret-exposure-prevention-key-amnesia
 - project-ops/ai-workplace-security-checklist-application ↔ project-ops/open-source-supply-chain-security-llm-tools-hardening
 - project-ops/ai-workplace-security-checklist-application ↔ prompt-engineering/llm-prompt-injection-defense-rules-implementation
@@ -6388,7 +6383,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - project-ops/llm-generated-code-dependency-management-policy ↔ evaluation/llm-output-safety-reliability-validation-enhancement
 - project-ops/llm-generated-code-dependency-management-policy ↔ project-ops/open-source-supply-chain-security-llm-tools-hardening
 - project-ops/llm-generated-code-dependency-management-policy ↔ agents/ai-agent-harness-security-sandboxing-external-control
-- project-ops/llm-privacy-agent-access-control-guardrails ↔ project-ops/llm-privacy-setting-drift-detection-monitoring
+- project-ops/llm-privacy-agent-access-control-guardrails ↔ agents/ai-agent-security-privacy-hardening
 - project-ops/mlops-pipeline-design-ai-model-deployment-monitoring ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - project-ops/moat-llm-api-cost-optimization-evaluation ↔ harness-engineering/llm-harness-token-cost-optimization
 - project-ops/moat-llm-api-cost-optimization-evaluation ↔ harness-engineering/llm-gpu-inference-optimization-cost-management

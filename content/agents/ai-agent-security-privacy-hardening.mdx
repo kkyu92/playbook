@@ -1,140 +1,184 @@
 ---
-title: "AI Agent Security Hardening: PII Protection and Vulnerability Management"
+title: 에이전트 개인정보 보호 — 모델에는 가명을, 밖으로 나가는 곳에서 마스킹을
 category: agents
 date: "2026-10-06"
 tags:
   - AI Agents
   - Security
   - Privacy
-  - Vulnerability
   - PII
   - Guardrails
   - agents
-confidence: 1
-connections: [agents/ai-agent-security-audit-poc-vulnerability-lifecycle, agents/ai-agent-control-accountability-guardrails, agents/ai-agent-safety-constraint-control-design-patterns, harness-engineering/ai-agent-data-leakage-prevention-security-hardening, agents/ai-agent-harness-security-sandboxing-external-control, evaluation/claude-code-harness-security-guard-test-hardening, prompt-engineering/claude-api-guard-test-data-leakage-prompt-injection-defense, project-ops/llm-privacy-agent-access-control-guardrails, infrastructure/ide-extension-supply-chain-security-ai-coding-tools]
+confidence: 2
+connections: [harness-engineering/llm-production-safety-security-harness-patterns, project-ops/ai-agent-secret-exposure-prevention-key-amnesia, harness-engineering/ai-agent-authentication-authorization-hardening, project-ops/llm-privacy-setting-drift-detection-monitoring, prompt-engineering/claude-api-guard-test-data-leakage-prompt-injection-defense, evaluation/claude-code-harness-security-guard-test-hardening, agents/ai-agent-harness-security-sandboxing-external-control, agents/ai-agent-control-accountability-guardrails, agents/ai-agent-safety-constraint-control-design-patterns, agents/ai-agent-security-audit-poc-vulnerability-lifecycle, prompt-engineering/llm-prompt-injection-defense-rules-implementation, infrastructure/ide-extension-supply-chain-security-ai-coding-tools]
 status: draft
-description: AI 에이전트의 제로데이 취약점 및 개인정보 유출 방어를 위한 보안 강화 전략과 실전 체크리스트를 다룹니다.
+description: 에이전트가 다루는 전화번호·이메일·주민번호·키를 어디서 가릴지 — 모델에 넘기기 전에 되돌릴 수 있는 토큰으로 바꾸고, 보내는 곳마다 풀어 줄 종류를 정한다. 정규식 마스킹은 한글 옆에서 \b 가 경계가 되지 않는 함정부터 피한다.
 type: entry
 source: scout
 ---
 
-AI 에이전트의 발전은 효율성과 자동화의 새로운 지평을 열었지만, 동시에 심각한 보안 및 개인정보 보호 위험을 수반합니다. 사용자 대신 자율적으로 작업을 수행하는 과정에서 민감 정보(PII) 유출, 무단 접근, 악의적인 명령 수행 등 예기치 않은 취약점이 발생할 수 있습니다. Meta Muse 사례는 에이전트형 AI가 잠재적으로 Mac 사용자를 감시하고, 무단 메시지 접근 및 헐값 판매, 집 주소 전달과 같은 심각한 문제를 일으킬 수 있음을 경고합니다. 이러한 위협에 대응하여 AI 에이전트의 보안 및 개인정보 보호 강화는 필수적인 과제입니다.
+같은 주제의 초안 3편을 이 글로 합쳤다 (cycle 1817). 세 편 모두 "PII 마스킹 → 출력 검증 → 최소 권한 → 감사 로그" 를 나열했고, 예제 코드 3개가 모두 **자기 사용 예시에서 가리겠다던 값을 가리지 못했다**.
 
-## AI 에이전트 보안 위협의 이해
+- 마스킹 예제 A: `"제 이메일은 test@example.com이고, 전화번호는 010-1234-5678입니다. 서버 IP는 192.168.1.100입니다."` 에서 이메일만 가렸다. 주석에 적힌 출력과 달리 **전화번호와 IP 는 그대로** 나왔다. 정규식이 `\b010-...\b` 였는데, 파이썬 `re` 는 한글도 단어 글자로 본다. `5678입니다` 사이에는 경계가 없다. 반대로 `버전 1.2.3.4 배포` 는 IP 로 가렸다.
+- 마스킹 예제 B: 이메일 패턴 끝에도 `\b` 를 붙여서 `example.com입니다` 에서 맞지 않았다. **이메일과 전화번호를 둘 다 놓쳤다** (`com` 뒤에 공백이 있으면 잡는다). 이름은 `"김철수"` 문자열을 코드에 직접 박아 두고 바꿨다.
+- 출력 정리 예제 C: raw 문자열 안에 `r'\\b(AKIA|...)'` 처럼 역슬래시를 두 번 써서, 정규식이 "역슬래시 + b" 를 찾았다. **API 키와 IP 는 한 번도 가려지지 않았다** (경로 패턴만 동작).
+- 세 예제 모두 `01012345678`, `010 1234 5678`, `9001011234567` (구분자 없는 주민번호), 카드 번호를 놓쳤다.
+- 같이 실린 도구 권한 예제는 `/app/safe_data/../../etc/passwd` 를 허용했다 (`startswith` 비교). SQL 정책은 `DELETE`·`DROP` 만 찾아서 `UPDATE users SET role='admin'` 과 `TRUNCATE users` 는 통과시키고, 정상 조회 `SELECT deleted_at FROM t` 는 막았다. 경로·SQL 같은 도구 인자는 [실행 게이트](/wiki/harness-engineering/llm-production-safety-security-harness-patterns) 에서 정규화한 뒤 비교하고, SQL 은 문자열 검사 대신 읽기 전용 DB 계정을 준다. 이 글은 개인정보가 새는 경로만 다룬다.
 
-AI 에이전트의 고유한 특성(자율성, 외부 도구 사용, 광범위한 데이터 접근)은 기존 시스템과는 다른 보안 위협을 야기합니다.
-*   **PII 유출**: 에이전트가 처리하는 데이터 중 개인 식별 정보가 포함될 경우, 부적절한 출력이나 로깅으로 인해 민감 정보가 외부에 노출될 위험이 있습니다.
-*   **무단 접근 및 권한 오용**: 에이전트가 특정 시스템이나 데이터에 접근할 수 있는 권한을 가질 때, 제어 실패나 프롬프트 인젝션(Prompt Injection)을 통해 해당 권한이 악용될 수 있습니다.
-*   **제로데이 취약점**: 미지의 취약점을 통해 에이전트의 제어 흐름이 탈취되거나, 의도치 않은 시스템 명령이 실행될 수 있습니다.
-*   **탈옥(Jailbreak) 및 오작동**: 악의적인 입력으로 에이전트의 안전 장치(Guardrails)를 우회하여 정책 위반 행위를 유도할 수 있습니다.
+## 어디서 새는가
 
-## Claude Code 하네스 보안 강화 전략
+개인정보는 모델 응답 하나로만 새지 않는다. 에이전트에서는 경로가 넷이다.
 
-Claude Code 하네스와 같은 에이전트 개발 환경에서는 이러한 위협에 대한 다층적인 방어 전략이 필요합니다.
+| 경로 | 예 | 막는 곳 |
+|---|---|---|
+| 모델 공급자 | 프롬프트·도구 결과에 원문이 실려 외부 API 로 간다. 공급자 로그·학습 설정에 남는다 | 모델에 넘기기 **전** 가명 토큰으로 바꾼다 |
+| 도구 인자 | 모델이 원문을 검색어·URL·메일 본문에 넣어 외부로 보낸다 | 도구마다 풀어 줄 종류를 정한다 (아래 `reveal(allow=...)`) |
+| 로그·트레이스 | 프롬프트 전체를 디버그 로그에 남긴다 | 로그에는 토큰만 쓴다. 원문 매핑은 로그로 가지 않는다 |
+| 최종 응답 | 다른 사용자의 데이터가 섞여 나간다 | 응답 직전 마스킹 + 애초에 그 데이터를 컨텍스트에 넣지 않는 권한 설계 |
 
-### PII 유출 방어를 위한 가드 테스트 강화
-개인 비공개 지식 허브(Private Knowledge Hub)와 같은 민감한 데이터 소스를 다루는 에이전트의 경우, PII 유출을 사전에 방지하는 가드 테스트(Guard Test)가 필수적입니다. 이는 에이전트가 생성하는 모든 출력에 대해 PII 패턴을 검사하고, 발견 시 마스킹 또는 필터링하는 방식으로 이루어집니다.
+마스킹을 응답 단계에만 두면 앞의 세 경로는 그대로 열려 있다. 가장 앞(모델에 넘기기 전)에서 바꾸고, 밖으로 나가는 지점마다 한 번 더 본다.
+
+## 정규식 마스킹: 경계와 확인
+
+규칙 세 가지.
+
+1. **숫자 값의 경계는 `\b` 가 아니라 "앞뒤가 숫자가 아님" 으로 잡는다.** `(?<!\d)` 와 `(?!\d)` 를 쓴다. `\b` 는 한글 조사 앞에서 경계가 되지 않는다.
+2. **구분자는 선택으로 둔다.** 하이픈·공백·점·없음이 모두 실제로 들어온다.
+3. **형식이 같은 다른 숫자는 확인 단계로 거른다.** 13자리 주문번호는 주민번호 형식과 같다. 생년월일 부분의 월·일을 확인하고, 카드는 Luhn 검사를 한다. 거르지 않으면 송장·주문번호가 전부 가려져 에이전트가 일을 못 한다.
 
 ```python
 import re
 
-def detect_and_mask_pii(text: str) -> str:
-    """
-    텍스트에서 PII 패턴을 감지하고 마스킹합니다.
-    이 예시에서는 이메일 주소, 전화번호, 주민등록번호(예시)를 마스킹합니다.
-    """
-    # 이메일 주소 마스킹
-    text = re.sub(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}", "[EMAIL_MASKED]", text)
-    # 전화번호 마스킹 (한국 휴대폰 번호 형식 예시)
-    text = re.sub(r"\b010-\d{4}-\d{4}\b", "[PHONE_MASKED]", text)
-    # 주민등록번호 마스킹 (가상의 형식 예시)
-    text = re.sub(r"\b\d{6}-[1-4]\d{6}\b", "[RRN_MASKED]", text)
-    # IP 주소 마스킹
-    text = re.sub(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", "[IP_MASKED]", text)
+# \b 는 한글도 글자로 본다 → "010-1234-5678입니다" 에서 경계가 없어 안 잡힌다. 숫자 앞뒤만 본다.
+D0, D1 = r"(?<!\d)", r"(?!\d)"
+PATTERNS = [
+    ("RRN", re.compile(D0 + r"(\d{2})(\d{2})(\d{2})[-\s]?[1-8]\d{6}" + D1)),
+    ("CARD", re.compile(D0 + r"\d(?:[ -]?\d){12,18}" + D1)),
+    ("PHONE", re.compile(D0 + r"01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}" + D1)),
+    ("EMAIL", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")),
+    ("AWS_KEY", re.compile(r"(?<![A-Z0-9])(?:AKIA|ASIA)[A-Z0-9]{16}(?![A-Z0-9])")),
+]
+
+def luhn_ok(digits: str) -> bool:
+    total = 0
+    for i, ch in enumerate(reversed(digits)):
+        n = int(ch) * (2 if i % 2 else 1)
+        total += n - 9 if n > 9 else n
+    return total % 10 == 0
+
+def confirm(kind: str, m: re.Match) -> bool:
+    # 형식만 맞는 숫자열(주문번호 등)을 거른다
+    if kind == "RRN":
+        month, day = int(m.group(2)), int(m.group(3))
+        return 1 <= month <= 12 and 1 <= day <= 31
+    if kind == "CARD":
+        return luhn_ok(re.sub(r"\D", "", m.group()))
+    return True
+
+def mask(text: str) -> str:
+    for kind, pat in PATTERNS:
+        text = pat.sub(lambda m: f"[{kind}]" if confirm(kind, m) else m.group(), text)
     return text
 
-# 예시 사용
-sensitive_text = "제 이메일은 test@example.com이고, 전화번호는 010-1234-5678입니다. 서버 IP는 192.168.1.100입니다."
-masked_text = detect_and_mask_pii(sensitive_text)
-print(masked_text)
-# 출력: 제 이메일은 [EMAIL_MASKED]이고, 전화번호는 [PHONE_MASKED]입니다. 서버 IP는 [IP_MASKED]입니다.
+for s in [
+    "제 이메일은 test@example.com이고, 전화번호는 010-1234-5678입니다.",
+    "전화 01012345678 또는 010 1234 5678",
+    "주민번호 9001011234567, 주문번호 1234567890123",
+    "카드 4111-1111-1111-1111, 송장 4111-1111-1111-1112",
+    "키는 AKIAIOSFODNN7EXAMPLE입니다",
+]:
+    print(mask(s))
 ```
 
-이러한 PII 마스킹 로직은 에이전트의 최종 출력 단계 또는 중간 처리 단계에 통합되어야 합니다. 특히 코드 하네스(Code Harness)는 이러한 보안 검사를 위한 통합 지점을 제공하여, 에이전트가 생성하는 코드, 문서, 메시지 등 모든 형태의 출력에 대해 일관된 보안 정책을 적용할 수 있도록 합니다.
-
-### 출력 검증 파이프라인에 추가 보안 검사 포함
-에이전트가 외부 시스템에 명령을 내리거나 사용자에게 정보를 전달하기 전에, 출력 검증 파이프라인(Output Validation Pipeline)을 통해 추가적인 보안 검사를 수행해야 합니다.
-*   **명령어 화이트리스트/블랙리스트**: 에이전트가 사용할 수 있는 외부 도구의 명령어(tool call)를 미리 정의하고, 허용되지 않는 명령은 차단합니다.
-*   **데이터 형식 및 내용 검증**: 출력되는 데이터가 예상된 형식과 범위를 준수하는지 확인하고, 악성 스크립트나 SQL 인젝션(SQL Injection)과 같은 공격 페이로드가 포함되지 않도록 검사합니다.
-*   **권한 확인**: 에이전트가 특정 자원에 접근하거나 변경하는 경우, 해당 작업에 대한 적절한 권한이 있는지 최종 확인하는 단계를 추가합니다.
-
-### AI 에이전트 보안 흐름 다이어그램
-
-```mermaid
-graph TD
-    A[사용자 요청] --> B(AI Agent);
-    B --> C{내부 지식 허브 & 외부 도구 접근};
-    C --> D{PII 탐지 & 마스킹};
-    D --> E{출력 검증 파이프라인};
-    E -- 악성 코드/명령 감지 --> F[보안 경고 & 차단];
-    E -- PII/무단 접근 감지 --> F;
-    E -- 안전한 출력 --> G[최종 출력/작업 실행];
-    F --> H(보안 로그 기록);
-    G --> I[사용자 피드백 / 시스템 업데이트];
-
-    subgraph "AI Agent Core Logic"
-        B
-        C
-    end
-
-    subgraph "Security Layer"
-        D
-        E
-        F
-        H
-    end
-
-    style A fill:#D4E6F1,stroke:#3498DB,stroke-width:2px;
-    style G fill:#D4E6F1,stroke:#3498DB,stroke-width:2px;
-    style F fill:#FADBD8,stroke:#E74C3C,stroke-width:2px;
+```text
+제 이메일은 [EMAIL]이고, 전화번호는 [PHONE]입니다.
+전화 [PHONE] 또는 [PHONE]
+주민번호 [RRN], 주문번호 1234567890123
+카드 [CARD], 송장 4111-1111-1111-1112
+키는 [AWS_KEY]입니다
 ```
 
-## 최신 보안 트렌드
+`D0`·`D1` 을 `\b` 로 바꾸면 첫 줄의 전화번호가 다시 그대로 나온다. `confirm()` 을 빼면 주문번호는 `[RRN]`, 송장은 `[CARD]` 로 가려진다. 주민번호(13자리)를 카드보다 먼저 처리한다. 순서를 바꾸면 Luhn 을 우연히 통과하는 주민번호(뒷자리를 바꿔 세어 보면 10%)가 `[CARD]` 로 표시된다. 가려지기는 하지만, 무엇을 가렸는지 세는 감사 집계가 틀린다.
 
-최근 AI 에이전트 보안은 더욱 정교해진 공격 벡터에 대응하기 위해 다음과 같은 방향으로 진화하고 있습니다.
-*   **행위 기반 이상 탐지(Behavioral Anomaly Detection)**: 에이전트의 평소 작동 패턴을 학습하여 비정상적인 행위(예: 갑작스러운 대량 데이터 접근, 비인가 외부 API 호출 시도)를 실시간으로 탐지하고 차단하는 시스템이 고도화되고 있습니다.
-*   **설명 가능한 AI (Explainable AI, XAI) 기반 보안 감사**: 에이전트의 의사결정 과정을 시각화하고 분석하여, 왜 특정 결정을 내렸는지 이해함으로써 잠재적인 보안 취약점이나 편향된 작동을 사전에 파악합니다. 이는 규제 준수(Compliance)에도 중요한 역할을 합니다.
-*   **실시간 위협 인텔리전스 통합**: 최신 제로데이 공격 정보나 취약점 데이터베이스를 실시간으로 에이전트의 가드레일 시스템에 통합하여, 새로운 위협에 즉각적으로 대응할 수 있도록 합니다.
-*   **연합 학습(Federated Learning) 기반 PII 보호**: 여러 에이전트 또는 기관이 데이터를 직접 공유하지 않고도 모델을 공동으로 학습시켜 PII 유출 위험을 최소화하면서도, 에이전트의 성능을 향상시키는 접근 방식이 주목받고 있습니다.
+IP 주소는 넣지 않았다. `1.2.3.4` 형식은 버전 번호와 구분할 수 없고, 사설 IP 는 개인정보가 아니다. 내부망 구조를 숨겨야 한다면 IP 가 아니라 그 로그를 외부로 보내지 않는 쪽이 맞다. 이름·주소는 정규식으로 안 된다. 개체명 인식 모델이나 전용 PII 탐지 서비스를 쓰고, 그래도 놓친다는 전제로 아래 가명 치환과 권한 설계를 함께 둔다.
+
+## 모델에는 가명을: 되돌릴 수 있는 토큰
+
+`[PHONE]` 으로 지우면 모델은 "같은 번호로 다시 연락" 같은 일을 할 수 없다. 원문 대신 `<PHONE_1>` 같은 토큰을 주고, 원문과의 매핑은 하네스 안에만 둔다. 같은 값은 같은 토큰이 되므로 모델이 "두 번 나온 번호가 같다" 는 것은 안다. 도구를 실행할 때만, **그 도구에 필요한 종류만** 원문으로 되돌린다.
+
+```python
+import re
+
+PHONE = re.compile(r"(?<!\d)01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}(?!\d)")
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+TOKEN = re.compile(r"<(PHONE|EMAIL)_(\d+)>")
+
+class Vault:
+    """원문 ↔ 토큰. 모델·로그는 토큰만 본다. 원문은 이 객체 밖으로 나가지 않는다."""
+    def __init__(self):
+        self.by_value, self.by_token = {}, {}
+
+    def _token(self, kind, value):
+        key = (kind, re.sub(r"\D", "", value) if kind == "PHONE" else value.lower())
+        if key not in self.by_value:  # 같은 사람은 같은 토큰 → 모델이 "같은 번호" 임을 안다
+            tok = f"<{kind}_{sum(k[0] == kind for k in self.by_value) + 1}>"
+            self.by_value[key], self.by_token[tok] = tok, value
+        return self.by_value[key]
+
+    def hide(self, text):
+        text = PHONE.sub(lambda m: self._token("PHONE", m.group()), text)
+        return EMAIL.sub(lambda m: self._token("EMAIL", m.group()), text)
+
+    def reveal(self, text, allow):
+        # 보내는 곳마다 풀어 줄 종류를 정한다. 허용 밖 토큰은 그대로 둔다.
+        def sub(m):
+            return self.by_token.get(m.group(), m.group()) if m.group(1) in allow else m.group()
+        return TOKEN.sub(sub, text)
+
+v = Vault()
+prompt = v.hide("010-1234-5678 고객(kim@example.com)이 01012345678 로 다시 연락 달래요")
+print("모델에 감:", prompt)
+
+reply = "<PHONE_1> 로 문자 보내고, <EMAIL_1> 은 CRM 메모에 남길게요"  # 모델 응답이라고 가정
+print("문자 도구:", v.reveal(reply, allow={"PHONE"}))
+print("로그:", v.reveal(reply, allow=set()))
+print("모델이 지어낸 토큰:", v.reveal("<PHONE_9> 로 전화", allow={"PHONE"}))
+```
+
+```text
+모델에 감: <PHONE_1> 고객(<EMAIL_1>)이 <PHONE_1> 로 다시 연락 달래요
+문자 도구: 010-1234-5678 로 문자 보내고, <EMAIL_1> 은 CRM 메모에 남길게요
+로그: <PHONE_1> 로 문자 보내고, <EMAIL_1> 은 CRM 메모에 남길게요
+모델이 지어낸 토큰: <PHONE_9> 로 전화
+```
+
+하이픈이 있는 번호와 없는 번호가 같은 `<PHONE_1>` 이 됐다. 문자 도구에는 전화번호만 풀렸고 이메일은 토큰으로 남았다. 모델이 없는 토큰(`<PHONE_9>`)을 만들어도 원문으로 바뀌지 않는다. 이때 도구 실행 게이트는 남은 토큰을 보고 호출을 거부해야 한다. 토큰이 그대로 문자로 발송되면 안 된다.
+
+지킬 것:
+
+- **도구 결과도 `hide()` 를 거친다.** 사용자 입력만 바꾸면 CRM 조회 결과에 담긴 원문이 그대로 모델에 들어간다. 모델은 그 원문을 응답이나 다른 도구 인자에 옮겨 쓸 수 있다.
+- **`allow` 는 도구 정의에 고정한다.** 모델이 도구 호출 때 고르게 하면 인젝션 한 줄로 웹 검색 도구에 전화번호를 풀어 보낼 수 있다.
+- **매핑은 대화 단위로 버린다.** 여러 사용자가 한 Vault 를 쓰면 토큰 번호로 다른 사람의 원문이 풀린다.
+- **최종 응답에도 `mask()` 를 한 번 더 건다.** 토큰화가 놓친 형식(정규식 밖 표기)이 응답에서 걸리게.
+
+## 마스킹으로 못 막는 것
+
+- **다른 사용자의 데이터**: 에이전트가 권한 밖 레코드를 조회했다면 마스킹은 늦다. 도구 토큰을 사용자 범위로 발급하고, 조회 자체를 막는다 ([인증·인가 강화](/wiki/harness-engineering/ai-agent-authentication-authorization-hardening)).
+- **비밀키**: 키는 모델 컨텍스트에 아예 들어가면 안 된다. 환경변수·도구 내부에서만 쓰고, 마스킹은 실수로 섞였을 때의 마지막 방어다 ([키 노출 방지](/wiki/project-ops/ai-agent-secret-exposure-prevention-key-amnesia)).
+- **공급자 쪽 보관 설정**: 데이터 학습 허용·보관 기간 설정이 바뀌면 토큰화 이전의 기록이 남는다 ([프라이버시 설정 드리프트 감지](/wiki/project-ops/llm-privacy-setting-drift-detection-monitoring)).
 
 ## 트레이드오프
 
-AI 에이전트 보안 및 개인정보 보호 강화를 위한 접근 방식은 다음과 같은 트레이드오프를 가집니다.
-
-*   **보안 강화 vs. 성능 및 처리 속도**:
-    *   **언제 좋은가**: 민감 정보를 다루거나, 외부 시스템에 치명적인 영향을 줄 수 있는 에이전트에 적용 시, 잠재적 손실을 막아 전반적인 시스템 안정성을 높입니다.
-    *   **언제 나쁜가**: 모든 에이전트 출력에 과도한 보안 검사를 적용하면 지연 시간이 증가하여 실시간 상호작용이 중요한 애플리케이션의 사용자 경험을 저하시킬 수 있습니다.
-*   **엄격한 제어 vs. 에이전트 자율성 및 유연성**:
-    *   **언제 좋은가**: 미션 크리티컬하거나 규제 준수가 엄격한 환경(예: 금융, 의료)에서 에이전트의 예측 불가능한 행동을 최소화하여 안전성을 보장합니다.
-    *   **언제 나쁜가**: 에이전트의 창의성이나 문제 해결 능력을 제한하여, 복잡하고 새로운 문제에 대한 자율적인 해결 능력을 저해할 수 있습니다.
-*   **개발 복잡성 증가 vs. 보안 위험 감소**:
-    *   **언제 좋은가**: 초기 개발 단계에서 보안을 내재화하면 장기적으로 취약점 발견 및 수정 비용을 절감하고, 재앙적인 보안 사고를 예방합니다.
-    *   **언제 나쁜가**: 모든 잠재적 위협에 대비한 복잡한 보안 메커니즘은 개발 주기를 늘리고, 추가적인 유지보수 오버헤드를 발생시켜 시장 출시 시간을 지연시킬 수 있습니다.
-*   **PII 보호 강화 vs. 데이터 활용성**:
-    *   **언제 좋은가**: 개인정보 유출 위험을 최소화하여 법적, 윤리적 문제를 회피하고, 사용자의 신뢰를 확보합니다.
-    *   **언제 나쁜가**: 과도한 PII 마스킹이나 접근 제한은 에이전트가 데이터에서 유의미한 패턴을 학습하거나, 개인화된 서비스를 제공하는 능력을 저하시킬 수 있습니다.
-*   **제로데이 취약점 방어 노력 vs. 현실적인 위협 범위**:
-    *   **언제 좋은가**: 고가치 자산을 보호하고, 경쟁사로부터의 지적 재산 보호 등 최악의 시나리오에 대비할 수 있습니다.
-    *   **언제 나쁜가**: 모든 제로데이 취약점을 예측하고 방어하는 것은 거의 불가능하며, 지나친 투자는 자원 낭비로 이어질 수 있습니다. 현실적인 위협 모델링과 우선순위 설정이 중요합니다.
+- **가명 토큰 vs 완전 삭제**: 토큰은 모델이 같은 대상을 추적하게 해 주지만, 매핑을 가진 하네스가 새로운 유출 지점이 된다. 모델이 대상을 구분할 필요가 없는 요약·분류 작업이면 `[PHONE]` 처럼 지우는 쪽이 단순하다.
+- **확인 단계 vs 미탐**: 월·일·Luhn 확인은 주문번호 오탐을 없애지만, 형식이 틀린 실제 번호(오타 난 주민번호)는 놓친다. 로그처럼 외부로 나가는 곳은 확인 없이 넓게 가리고, 모델 입력처럼 작업에 쓰이는 곳은 확인을 둔다.
+- **정규식 vs 탐지 모델**: 정규식은 빠르고 결과가 예측되지만 이름·주소를 못 잡는다. 탐지 모델은 넓게 잡지만 느리고 결과가 매번 같지 않다. 형식이 있는 값은 정규식, 자유 텍스트는 모델로 나눈다.
 
 ## 실전 체크리스트
 
-AI 에이전트 프로젝트에 보안 및 개인정보 보호 강화를 적용하기 위한 실전 체크리스트입니다.
-
-*   [ ] **PII 마스킹 및 필터링 구현**: 에이전트의 모든 출력(로그, 메시지, 코드 등)에 대해 PII 패턴 감지 및 마스킹/필터링 로직이 올바르게 통합되었는지 검증합니다.
-*   [ ] **제로데이 취약점 방어용 가드 테스트 정의**: 에이전트가 외부 도구를 호출하거나 시스템 명령을 실행하기 전에, 잠재적인 제로데이 취약점을 방어하기 위한 시나리오 기반의 가드 테스트 스위트가 마련되었는지 확인합니다.
-*   [ ] **출력 검증 파이프라인에 추가 보안 로직 포함**: 에이전트의 최종 출력 전에 명령어 화이트리스트, 데이터 형식 검증, 악성 페이로드 감지 등의 보안 검사 단계가 명확하게 정의되고 활성화되었는지 확인합니다.
-*   [ ] **에이전트 권한 최소화(Least Privilege)**: 에이전트가 시스템 자원 및 데이터에 접근하는 권한이 업무 수행에 필요한 최소한으로 제한되어 있는지 정기적으로 감사합니다.
-*   [ ] **비공개 지식 허브 접근 제어 강화**: 개인 비공개 지식 허브에 대한 에이전트의 접근이 엄격한 인증 및 인가 메커니즘을 통해 통제되고, 모든 접근 시도가 로깅되는지 확인합니다.
-*   [ ] **정기적인 보안 감사 및 침투 테스트**: AI 에이전트 시스템 전체에 대한 정기적인 보안 감사(Security Audit) 및 침투 테스트(Penetration Test)를 수행하고, 발견된 취약점에 대한 신속한 조치 계획이 수립되었는지 확인합니다.
-*   [ ] **프롬프트 인젝션 방어 메커니즘 구현**: 사용자 프롬프트에 악의적인 명령이 포함될 경우 이를 탐지하고 무력화하는 프롬프트 인젝션 방어 메커니즘이 에이전트 입력 단에 적용되었는지 확인합니다.
+- [ ] 마스킹 정규식에 `\b` 가 있으면 한글 조사가 붙은 입력(`010-1234-5678입니다`)으로 테스트했다
+- [ ] 구분자 없음·공백·하이픈 세 표기를 모두 테스트했다
+- [ ] 같은 형식의 업무 번호(주문번호·송장)가 가려지지 않는지 확인했다
+- [ ] 사용자 입력뿐 아니라 **도구 결과**도 모델에 넘기기 전에 토큰화한다
+- [ ] 도구마다 풀어 줄 토큰 종류가 코드에 고정돼 있고, 남은 토큰이 있으면 호출을 거부한다
+- [ ] 디버그 로그·트레이스에 원문 매핑이 들어가지 않는다
+- [ ] 비밀키는 컨텍스트에 넣지 않는 구조이고, 마스킹은 마지막 방어로만 둔다
