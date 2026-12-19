@@ -10,8 +10,8 @@ tags:
   - integration
   - workflow-management
   - harness-engineering
-confidence: 1
-connections: [agents/ai-agent-external-tool-integration-patterns, agents/multimodal-ai-agent-tool-usage-design, agents/multimodal-ai-model-serving-architecture-patterns, harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications, agents/distributed-ai-harness-design, prompt-engineering/multimodal-prompt-engineering-complex-problem-solving, agents/multimodal-ai-agent-realtime-decision-logic, prompt-engineering/multimodal-harness-design-complex-llm-workflows, agents/designing-multimodal-agent-systems, agents/multimodal-agent-complex-task-design-patterns]
+confidence: 2
+connections: [agents/ai-agent-external-tool-integration-patterns, agents/multimodal-ai-agent-tool-usage-design, agents/multimodal-ai-model-serving-architecture-patterns, harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications, agents/distributed-ai-harness-design, prompt-engineering/multimodal-prompt-engineering-complex-problem-solving, agents/multimodal-ai-agent-realtime-decision-logic, agents/designing-multimodal-agent-systems, prompt-engineering/multi-llm-routing-design-patterns-cost-performance]
 status: draft
 description: Explores design patterns for integrating and managing complex multimodal AI systems to achieve coherent and efficient operational workflows.
 type: entry
@@ -36,54 +36,7 @@ source: gap-pull
 
 **미디에이터 패턴(Mediator Pattern)**은 중앙 집중식 오케스트레이터가 여러 멀티모달 컴포넌트 간의 상호작용을 관리하는 방식입니다. 각 컴포넌트는 미디에이터를 통해서만 소통하며, 직접적인 의존성을 줄여 결합도를 낮춥니다. 오케스트레이터는 입력 데이터의 종류에 따라 적절한 모델을 호출하고, 그 결과를 취합하여 다음 단계로 전달하는 역할을 수행합니다.
 
-```python
-from abc import ABC, abstractmethod
-
-class MultimodalComponent(ABC):
-    @abstractmethod
-    def process(self, data: dict) -> dict:
-        pass
-
-class VisionProcessor(MultimodalComponent):
-    def process(self, data: dict) -> dict:
-        print(f"Vision processing: {data.get('image_data')}")
-        return {"visual_features": "extracted_visual_data"}
-
-class NLUProcessor(MultimodalComponent):
-    def process(self, data: dict) -> dict:
-        print(f"NLU processing: {data.get('text_data')}")
-        return {"semantic_meaning": "extracted_text_meaning"}
-
-class MultimodalOrchestrator:
-    def __init__(self):
-        self.components = {}
-
-    def register_component(self, name: str, component: MultimodalComponent):
-        self.components[name] = component
-
-    def orchestrate(self, request: dict) -> dict:
-        results = {}
-        if 'image_data' in request:
-            vision_result = self.components['vision'].process(request)
-            results.update(vision_result)
-        if 'text_data' in request:
-            nlu_result = self.components['nlu'].process(request)
-            results.update(nlu_result)
-        
-        # Integrate and make decisions based on combined results
-        print("Integrating results...")
-        combined_output = {"integrated_analysis": f"Visual: {results.get('visual_features')}, Text: {results.get('semantic_meaning')}"}
-        return combined_output
-
-# Usage
-orchestrator = MultimodalOrchestrator()
-orchestrator.register_component("vision", VisionProcessor())
-orchestrator.register_component("nlu", NLUProcessor())
-
-user_input = {"image_data": "base64_image_string", "text_data": "Describe the image"}
-output = orchestrator.orchestrate(user_input)
-print(output)
-```
+아래 [오케스트레이터를 만들 때](#오케스트레이터를-만들-때-통합-보강) 의 예제가 이 구조입니다.
 
 ### 2. 코레오그래피 패턴 (Choreography Pattern)
 
@@ -122,6 +75,95 @@ graph TD
 
 여러 단계에 걸친 멀티모달 상호작용은 단계 사이의 상태(State)를 유지해야 합니다. 단계 간 변수 전달, 중간 산출물 저장, 실패 시 재시도를 워크플로우 엔진에 맡기고, 사람의 검토·승인(Human-in-the-Loop) 단계가 있는 장기 실행(Long-running) 워크플로우는 진행 상황을 추적하고 수동으로 개입할 수 있어야 합니다.
 
+## 오케스트레이터를 만들 때 (통합 보강)
+
+**입력 종류는 내용으로 판단한다.** 확장자나 클라이언트가 보낸 MIME 타입은 틀릴 수 있습니다. 이름만 `.png` 인 PDF 를 OCR 에 넣으면 모델은 오류 없이 엉뚱한 글자를 돌려줍니다. 파일 앞부분의 시그니처(PNG `89 50 4E 47`, PDF `%PDF`, MP3 `ID3`)로 종류를 정하고, 맡을 처리기가 없는 입력은 버리지 말고 응답에 남깁니다.
+
+**결과는 출처별로 나눠 담는다.** OCR 과 음성 인식은 둘 다 `text` 를 돌려줍니다. 결과를 한 dict 에 `update` 로 합치면 나중 것이 앞의 것을 덮고, 오류도 나지 않습니다. `파일/모델` 키로 따로 담아야 다음 단계 LLM 이 "사용자 질문" 과 "이미지 속 글자" 를 구분할 수 있습니다.
+
+**한 모델이 실패해도 나머지는 살린다.** 캡션 모델이 시간 초과로 실패했다고 OCR·음성 결과까지 버릴 이유는 없습니다. 실패한 출처를 응답에 적어 두면 최종 답에서 "이미지 설명은 받지 못했다" 고 밝힐 수 있습니다. 잡는 오류는 시간 초과·연결 실패 같은 일시 오류만입니다 (모델 간 폴백 기준은 [다중 LLM 라우팅](/wiki/prompt-engineering/multi-llm-routing-design-patterns-cost-performance) 참조).
+
+```python
+from concurrent.futures import ThreadPoolExecutor
+
+MAGIC = [(b"\x89PNG", "image"), (b"\xff\xd8\xff", "image"), (b"%PDF", "document"), (b"ID3", "audio")]
+
+
+def detect(data: bytes) -> str:
+    # 확장자나 클라이언트가 보낸 타입이 아니라 내용 앞부분으로 판단한다
+    return next((kind for sig, kind in MAGIC if data.startswith(sig)), "unknown")
+
+
+class OCR:
+    handles = "image"
+    def process(self, data):
+        return {"text": "2023 매출 1.2억"}
+
+
+class STT:
+    handles = "audio"
+    def process(self, data):
+        return {"text": "이 차트 설명해 줘"}
+
+
+class Captioner:
+    handles = "image"
+    def process(self, data):
+        raise TimeoutError("caption model timeout")
+
+
+def flat_merge(files, components):
+    """기존 예제 방식: 확장자로 고르고, 결과를 한 dict 에 update"""
+    merged = {}
+    for name, data in files:
+        kind = "image" if name.endswith(".png") else "audio" if name.endswith(".mp3") else None
+        for c in components:
+            if c.handles == kind:
+                merged.update(c.process(data))
+    return merged
+
+
+def orchestrate(files, components):
+    jobs, unhandled = [], []
+    for name, data in files:
+        kind = detect(data)
+        matched = [c for c in components if c.handles == kind]
+        if not matched:
+            unhandled.append(f"{name}({kind})")
+        jobs += [(f"{name}/{type(c).__name__}", c, data) for c in matched]
+    results, errors = {}, {}
+    with ThreadPoolExecutor() as pool:  # 서로 기다릴 필요 없는 호출은 동시에
+        futures = {key: pool.submit(c.process, data) for key, c, data in jobs}
+        for key, f in futures.items():
+            try:
+                results[key] = f.result(timeout=30)
+            except (TimeoutError, ConnectionError) as e:
+                errors[key] = type(e).__name__
+    return {"results": results, "errors": errors, "unhandled": unhandled}
+
+
+files = [("chart.png", b"\x89PNG..."), ("question.mp3", b"ID3..."), ("report.png", b"%PDF-1.7...")]
+print("flat_merge :", flat_merge(files, [OCR(), STT()]))
+out = orchestrate(files, [OCR(), STT(), Captioner()])
+for key, value in out.items():
+    print(f"{key:10} :", value)
+```
+
+```text
+flat_merge : {'text': '2023 매출 1.2억'}
+results    : {'chart.png/OCR': {'text': '2023 매출 1.2억'}, 'question.mp3/STT': {'text': '이 차트 설명해 줘'}}
+errors     : {'chart.png/Captioner': 'TimeoutError'}
+unhandled  : ['report.png(document)']
+```
+
+`flat_merge` 에서는 사용자가 음성으로 한 질문이 사라졌습니다. 그 뒤에 처리된 `report.png`(실제로는 PDF)를 OCR 이 읽은 결과가 같은 `text` 키를 덮었기 때문입니다. `orchestrate` 는 PDF 를 처리할 모델이 없다고 알리고, 실패한 캡션만 따로 표시합니다.
+
+**지연은 합이 아니라 가장 긴 경로다.** 이미지 분석과 음성 인식처럼 서로의 결과가 필요 없는 호출은 동시에 보냅니다. 음성 인식 → LLM 처럼 앞 결과가 다음 입력이 되는 단계만 순서대로 둡니다. 모두 순서대로 부르면 모델 지연이 전부 더해집니다. 단계별 지연·실패율을 따로 기록해야 어느 모델이 병목인지 보입니다.
+
+**모델에 맞는 입력을 넘긴다.** 이미지를 캡션으로 바꾼 뒤 텍스트 LLM 에 넘기면 캡션에 없는 정보(표의 숫자, 위치 관계)는 다음 단계에서 쓸 수 없습니다. 이미지와 텍스트를 함께 받는 모델이 있으면 원본을 그대로 넘기는 편이 정확하고 호출 수도 줄어듭니다. 전문 모델(OCR, 음성 인식, 영상 이벤트 감지)은 그 모델이 더 정확하거나 더 쌀 때만 앞에 둡니다.
+
+**모델 목록은 레지스트리 한 곳에.** 모델마다 받는 입력 종류, 출력 스키마, 지연·비용, 사용 가능 여부를 등록해 두면 오케스트레이터 코드를 고치지 않고 모델을 추가·교체할 수 있습니다. 중간 결과와 대화 이력은 단계 사이에 공유되는 컨텍스트에 두고, 다음 호출을 정할 때 함께 봅니다.
+
 ## 트레이드오프
 
 ### 1. 중앙 집중식 오케스트레이션 (미디에이터/라우터) vs. 분산형 오케스트레이션 (코레오그래피)
@@ -145,10 +187,16 @@ graph TD
 *   **언제 좋은가 (맞춤형)**: 특정 모델이나 서비스의 잠재력을 최대한 활용할 수 있으며, 최적화된 성능을 달성할 수 있습니다.
 *   **언제 나쁜가 (맞춤형)**: 개발 비용과 시간이 많이 들고, 시스템의 결합도를 높일 수 있습니다. 유지보수 및 확장성이 저하됩니다.
 
+### 4. 여러 전문 모델 조합 vs. 멀티모달 모델 하나
+*   **언제 좋은가 (조합)**: 특정 작업(OCR, 음성 인식, 영상 이벤트 감지)에서 전문 모델이 더 정확하거나 싸고, 모델을 독립적으로 교체해야 할 때.
+*   **언제 나쁜가 (조합)**: 호출 수만큼 비용과 실패 지점이 늘고, 중간 변환(이미지 → 캡션)에서 정보가 빠집니다. 단일 모달리티로 충분한 요청에는 오버헤드만 남습니다.
+
 ## 실전 체크리스트
 
 멀티모달 AI 시스템을 위한 오케스트레이션 패턴을 적용할 때 다음 항목들을 검증합니다:
 
+- [ ]  입력 종류를 확장자가 아니라 내용(파일 시그니처)으로 판별하고, 처리기가 없는 입력을 응답에 남기는가?
+- [ ]  모델별 결과를 출처 키로 나눠 담아, 같은 이름의 필드가 서로 덮지 않는가?
 - [ ]  모든 모달리티 입력 데이터가 통일된 형식으로 정규화(normalization)되어 오케스트레이터에 전달되는가?
 - [ ]  각 모달리티 모델의 응답 시간(latency)을 고려하여 전체 워크플로우의 최적 지연 시간을 달성하도록 오케스트레이션 로직이 설계되었는가?
 - [ ]  오케스트레이션 계층에서 발생할 수 있는 잠재적 병목 지점(bottleneck)을 식별하고, 이에 대한 확장(scaling) 전략(예: 비동기 처리, 로드 밸런싱)이 마련되었는가?

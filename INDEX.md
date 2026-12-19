@@ -1,5 +1,5 @@
 # Playbook Wiki Index
-Updated: 2026-12-19T20:15:39.839Z
+Updated: 2026-12-19T20:25:49.899Z
 
 ## 엔트리 (1155개)
 
@@ -48,7 +48,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Multi-LLM Routing Patterns - 비용 효율적이고 성능 좋은 LLM 애플리케이션 디자인](wiki/prompt-engineering/multi-llm-routing-design-patterns-cost-performance) — confidence: 2, status: draft
 - [Multi-turn Conversation Prompt Design - LLM 애플리케이션 성능 및 사용자 경험 최적화](wiki/prompt-engineering/multi-turn-conversation-prompt-design-patterns) — confidence: 1, status: archived
 - [Multi-Turn Prompt Design Patterns — Clarifying Complex User Intent in LLM Interactions](wiki/prompt-engineering/multi-turn-prompt-design-complex-intent-clarification) — confidence: 1, status: draft
-- [멀티모달 Harness 디자인 패턴 — 복합 LLM 워크플로우를 위한 통합 프레임워크](wiki/prompt-engineering/multimodal-harness-design-complex-llm-workflows) — confidence: 1, status: draft
+- [멀티모달 Harness 디자인 패턴 — 복합 LLM 워크플로우를 위한 통합 프레임워크](wiki/prompt-engineering/multimodal-harness-design-complex-llm-workflows) — confidence: 1, status: archived
 - [멀티모달 프롬프트 엔지니어링 — 복잡한 문제 해결을 위한 통합 접근법](wiki/prompt-engineering/multimodal-prompt-engineering-complex-problem-solving) — confidence: 1, status: draft
 - [온디바이스 LLM 추론 효율화 패턴 — 경량 모델 최적화 및 배포 전략](wiki/prompt-engineering/on-device-llm-inference-efficiency-patterns) — confidence: 1, status: draft
 - [Prompt Injection Defense — Strengthening Against Hidden Commands](wiki/prompt-engineering/prompt-injection-defense-hidden-command-hardening) — confidence: 1, status: archived
@@ -399,10 +399,10 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Multi-LLM & Foundation Model Harness — 통합 관리 및 오케스트레이션 패턴](wiki/harness-engineering/multi-llm-foundation-model-unified-harness-patterns) — confidence: 1, status: archived
 - [다중 LLM 추론 — 로드밸런싱 및 페일오버 설계로 고가용성 확보](wiki/harness-engineering/multi-llm-inference-load-balancing-failover-design) — confidence: 1, status: draft
 - [Multi-LLM Integration in Claude Code Harness — Enhanced LLM Flexibility via API Proxy](wiki/harness-engineering/multi-llm-integration-claude-code-harness-proxy) — confidence: 1, status: draft
-- [멀티모달 AI 오케스트레이션 — 복합 사용자 요청 처리를 위한 모델 통합](wiki/harness-engineering/multimodal-ai-orchestration-complex-user-request-processing) — confidence: 1, status: draft
+- [멀티모달 AI 오케스트레이션 — 복합 사용자 요청 처리를 위한 모델 통합](wiki/harness-engineering/multimodal-ai-orchestration-complex-user-request-processing) — confidence: 1, status: archived
 - [멀티모달 AI 워크플로우 오케스트레이션 - Harness 통합 디자인 패턴](wiki/harness-engineering/multimodal-ai-workflow-harness-integration-patterns) — confidence: 1, status: archived
 - [Multimodal LLM Workflow Integration — Harness Orchestration Patterns](wiki/harness-engineering/multimodal-llm-workflow-harness-integration-patterns) — confidence: 1, status: archived
-- [멀티모달 프롬프트 오케스트레이션: 동적 라우팅 패턴](wiki/harness-engineering/multimodal-prompt-orchestration-dynamic-routing-patterns) — confidence: 1, status: draft
+- [멀티모달 프롬프트 오케스트레이션: 동적 라우팅 패턴](wiki/harness-engineering/multimodal-prompt-orchestration-dynamic-routing-patterns) — confidence: 1, status: archived
 - [Oh My Portal Integration: 브라우저 기반 AI 에이전트 원격 제어](wiki/harness-engineering/oh-my-portal-browser-ai-agent-remote-control) — confidence: 1, status: draft
 - [On-Device LLM: Maximizing Agent Harness Performance through Local Inference Optimization](wiki/harness-engineering/on-device-llm-agent-harness-efficiency-maximization) — confidence: 1, status: archived
 - [OpenSandbox: AI Agent 런타임 보안 및 격리 강화 전략](wiki/harness-engineering/opensandbox-ai-agent-runtime-security-isolation) — confidence: 1, status: archived
@@ -802,7 +802,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [멀티 스텝 AI 에이전트: 복잡한 문제 해결을 위한 설계 및 구현 패턴](wiki/agents/multi-step-ai-agent-design-implementation-patterns) — confidence: 1, status: archived
 - [다중 도구 AI 에이전트 설계 패턴 — 복합 기능 오케스트레이션](wiki/agents/multi-tool-ai-agent-design-patterns-orchestration) — confidence: 1, status: archived
 - [멀티모달 에이전트 설계 — 복잡한 사용자 의도 파악 및 대응](wiki/agents/multimodal-agent-complex-intent-design-patterns) — confidence: 1, status: archived
-- [멀티모달 AI 에이전트 아키텍처 — 복잡한 작업 설계를 위한 패턴](wiki/agents/multimodal-agent-complex-task-design-patterns) — confidence: 1, status: draft
+- [멀티모달 AI 에이전트 아키텍처 — 복잡한 작업 설계를 위한 패턴](wiki/agents/multimodal-agent-complex-task-design-patterns) — confidence: 1, status: archived
 - [멀티모달 에이전트 디자인 패턴 — 다양한 인지 능력 통합 전략](wiki/agents/multimodal-agent-design-patterns) — confidence: 1, status: archived
 - [멀티모달 에이전트 설계 — 핵심 원칙과 구현 전략](wiki/agents/multimodal-agent-design-principles-implementation) — confidence: 1, status: archived
 - [Multimodal AI Agents: Situational Awareness and Advanced Decision Logic Design](wiki/agents/multimodal-agent-situational-awareness-decision-logic) — confidence: 1, status: draft
@@ -812,7 +812,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Multimodal AI Agents — Real-time Decision Logic Implementation](wiki/agents/multimodal-ai-agent-realtime-decision-logic) — confidence: 1, status: draft
 - [Multimodal AI Agent Tool Use Design - Enhancing Capabilities through Strategic Integration](wiki/agents/multimodal-ai-agent-tool-usage-design) — confidence: 1, status: draft
 - [Multimodal AI Serving Architectures — Efficient Deployment Patterns](wiki/agents/multimodal-ai-model-serving-architecture-patterns) — confidence: 1, status: draft
-- [Multimodal AI Orchestration — Bridging Diverse AI Components](wiki/agents/multimodal-ai-orchestration-design-patterns) — confidence: 1, status: draft
+- [Multimodal AI Orchestration — Bridging Diverse AI Components](wiki/agents/multimodal-ai-orchestration-design-patterns) — confidence: 2, status: draft
 - [멀티모달 LLM 에이전트 설계 패턴 — 복잡도 관리 및 효율성 증대](wiki/agents/multimodal-llm-agent-design-patterns) — confidence: 1, status: archived
 - [LLM Agent Multimodal Integration: Enhancing Complex Task Performance](wiki/agents/multimodal-llm-agent-integration-complex-tasks) — confidence: 1, status: draft
 - [Multimodal Prompt Design Patterns — Agent 추론 능력 향상 전략](wiki/agents/multimodal-prompt-design-patterns-agent-reasoning) — confidence: 1, status: draft
@@ -1363,10 +1363,9 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-external-tool-integration-patterns ↔ agents/ai-agent-robust-tool-error-recovery
 - agents/ai-agent-external-tool-integration-patterns ↔ harness-engineering/llm-tooling-harness-complex-api-integration
 - agents/ai-agent-external-tool-integration-patterns ↔ harness-engineering/codemode-llm-tool-orchestration-workflow-refinement
-- agents/ai-agent-external-tool-integration-patterns ↔ harness-engineering/multimodal-prompt-orchestration-dynamic-routing-patterns
+- agents/ai-agent-external-tool-integration-patterns ↔ agents/multimodal-ai-orchestration-design-patterns
 - agents/ai-agent-external-tool-integration-patterns ↔ agents/multimodal-llm-agent-integration-complex-tasks
 - agents/ai-agent-external-tool-integration-patterns ↔ agents/langchain-custom-tool-agent-patterns
-- agents/ai-agent-external-tool-integration-patterns ↔ agents/multimodal-agent-complex-task-design-patterns
 - agents/ai-agent-external-tool-integration-patterns ↔ prompt-engineering/llm-tool-calling-accuracy-cost-optimization
 - agents/ai-agent-external-tool-integration-patterns ↔ infrastructure/ai-agent-tool-access-gateway-design
 - agents/ai-agent-external-tool-integration-patterns ↔ harness-engineering/agent-harness-async-tool-user-intervention-patterns
@@ -1812,11 +1811,8 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/designing-multimodal-agent-systems ↔ agents/ai-agent-external-tool-integration-patterns
 - agents/designing-multimodal-agent-systems ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/designing-multimodal-agent-systems ↔ harness-engineering/pi-1-0-agent-harness-non-llm-model-support
-- agents/designing-multimodal-agent-systems ↔ harness-engineering/multimodal-prompt-orchestration-dynamic-routing-patterns
 - agents/designing-multimodal-agent-systems ↔ agents/multimodal-agent-situational-awareness-decision-logic
-- agents/designing-multimodal-agent-systems ↔ agents/multimodal-agent-complex-task-design-patterns
 - agents/designing-multimodal-agent-systems ↔ agents/multimodal-prompt-design-patterns-agent-reasoning
-- agents/designing-multimodal-agent-systems ↔ harness-engineering/multimodal-ai-orchestration-complex-user-request-processing
 - agents/designing-multimodal-agent-systems ↔ prompt-engineering/multimodal-prompt-engineering-complex-problem-solving
 - agents/designing-multimodal-agent-systems ↔ agents/multi-hop-reasoning-agent-design-patterns
 - agents/distributed-ai-harness-design ↔ harness-engineering/llm-app-deployment-scaling-design-patterns
@@ -2558,8 +2554,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multimodal-agent-complex-intent-design-patterns ↔ harness-engineering/multimodal-ai-orchestration-complex-user-request-processing
 - agents/multimodal-agent-complex-intent-design-patterns ↔ prompt-engineering/multimodal-prompt-engineering-complex-problem-solving
 - agents/multimodal-agent-complex-task-design-patterns ↔ agents/multimodal-ai-orchestration-design-patterns
-- agents/multimodal-agent-complex-task-design-patterns ↔ agents/multi-stage-agent-task-planning-execution-patterns
-- agents/multimodal-agent-complex-task-design-patterns ↔ infrastructure/meta-muse-ember-multimodal-parallel-architecture
 - agents/multimodal-agent-design-patterns ↔ agents/multimodal-ai-agent-effective-tool-integration
 - agents/multimodal-agent-design-patterns ↔ agents/multimodal-ai-agent-realtime-decision-logic
 - agents/multimodal-agent-design-patterns ↔ agents/multimodal-ai-agent-tool-usage-design
@@ -2621,7 +2615,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multimodal-ai-agent-realtime-decision-logic ↔ agents/multimodal-ai-model-serving-architecture-patterns
 - agents/multimodal-ai-agent-realtime-decision-logic ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - agents/multimodal-ai-agent-realtime-decision-logic ↔ prompt-engineering/multimodal-prompt-engineering-complex-problem-solving
-- agents/multimodal-ai-agent-realtime-decision-logic ↔ prompt-engineering/multimodal-harness-design-complex-llm-workflows
 - agents/multimodal-ai-agent-tool-usage-design ↔ agents/ai-agent-external-tool-integration-patterns
 - agents/multimodal-ai-agent-tool-usage-design ↔ agents/multimodal-ai-orchestration-design-patterns
 - agents/multimodal-ai-model-serving-architecture-patterns ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
@@ -2629,10 +2622,9 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multimodal-ai-model-serving-architecture-patterns ↔ prompt-engineering/multimodal-prompt-engineering-complex-problem-solving
 - agents/multimodal-ai-model-serving-architecture-patterns ↔ agents/multimodal-ai-orchestration-design-patterns
 - agents/multimodal-ai-model-serving-architecture-patterns ↔ harness-engineering/llm-deployment-caching-strategies-inference-optimization
-- agents/multimodal-ai-orchestration-design-patterns ↔ agents/ai-agent-external-tool-integration-patterns
 - agents/multimodal-ai-orchestration-design-patterns ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - agents/multimodal-ai-orchestration-design-patterns ↔ prompt-engineering/multimodal-prompt-engineering-complex-problem-solving
-- agents/multimodal-ai-orchestration-design-patterns ↔ prompt-engineering/multimodal-harness-design-complex-llm-workflows
+- agents/multimodal-ai-orchestration-design-patterns ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
 - agents/multimodal-llm-agent-design-patterns ↔ agents/multimodal-agent-design-patterns
 - agents/multimodal-llm-agent-design-patterns ↔ agents/designing-multimodal-agent-systems
 - agents/multimodal-llm-agent-design-patterns ↔ agents/multimodal-agent-vision-language-reasoning-patterns
@@ -3888,7 +3880,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/llm-input-output-data-pipeline-design-patterns ↔ evaluation/llm-output-hallucination-detection-pipeline-enhancement
 - evaluation/llm-input-output-data-pipeline-design-patterns ↔ project-ops/playbook-ai-integrated-logging-system
 - evaluation/llm-input-output-data-pipeline-design-patterns ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
-- evaluation/llm-input-output-data-pipeline-design-patterns ↔ prompt-engineering/multimodal-harness-design-complex-llm-workflows
+- evaluation/llm-input-output-data-pipeline-design-patterns ↔ agents/multimodal-ai-orchestration-design-patterns
 - evaluation/llm-input-output-data-pipeline-design-patterns ↔ prompt-engineering/dynamic-prompt-management-large-scale-llm-workflows
 - evaluation/llm-judgment-code-verification-separation-architecture ↔ evaluation/llm-output-hallucination-detection-pipeline-enhancement
 - evaluation/llm-judgment-code-verification-separation-architecture ↔ project-ops/claude-code-harness-skillset-reinforcement-agent-playbook
@@ -5447,14 +5439,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/multi-llm-inference-load-balancing-failover-design ↔ project-ops/bifrost-high-speed-enterprise-ai-gateway-integration
 - harness-engineering/multi-llm-inference-load-balancing-failover-design ↔ harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving
 - harness-engineering/multi-llm-integration-claude-code-harness-proxy ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
-- harness-engineering/multimodal-ai-orchestration-complex-user-request-processing ↔ agents/multimodal-ai-agent-tool-usage-design
-- harness-engineering/multimodal-ai-orchestration-complex-user-request-processing ↔ agents/multimodal-ai-model-serving-architecture-patterns
 - harness-engineering/multimodal-ai-orchestration-complex-user-request-processing ↔ agents/multimodal-ai-orchestration-design-patterns
-- harness-engineering/multimodal-ai-orchestration-complex-user-request-processing ↔ prompt-engineering/multimodal-harness-design-complex-llm-workflows
-- harness-engineering/multimodal-ai-orchestration-complex-user-request-processing ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- harness-engineering/multimodal-ai-orchestration-complex-user-request-processing ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
-- harness-engineering/multimodal-ai-orchestration-complex-user-request-processing ↔ agents/ai-agent-external-tool-integration-patterns
-- harness-engineering/multimodal-ai-orchestration-complex-user-request-processing ↔ harness-engineering/multimodal-prompt-orchestration-dynamic-routing-patterns
 - harness-engineering/multimodal-ai-workflow-harness-integration-patterns ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - harness-engineering/multimodal-ai-workflow-harness-integration-patterns ↔ agents/multimodal-ai-orchestration-design-patterns
 - harness-engineering/multimodal-ai-workflow-harness-integration-patterns ↔ agents/multi-tool-ai-agent-design-patterns-orchestration
@@ -5469,9 +5454,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/multimodal-llm-workflow-harness-integration-patterns ↔ agents/multimodal-ai-agent-effective-tool-integration
 - harness-engineering/multimodal-llm-workflow-harness-integration-patterns ↔ prompt-engineering/multimodal-prompt-engineering-complex-problem-solving
 - harness-engineering/multimodal-llm-workflow-harness-integration-patterns ↔ harness-engineering/multimodal-ai-workflow-harness-integration-patterns
-- harness-engineering/multimodal-prompt-orchestration-dynamic-routing-patterns ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
-- harness-engineering/multimodal-prompt-orchestration-dynamic-routing-patterns ↔ prompt-engineering/multimodal-prompt-engineering-complex-problem-solving
-- harness-engineering/multimodal-prompt-orchestration-dynamic-routing-patterns ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
+- harness-engineering/multimodal-prompt-orchestration-dynamic-routing-patterns ↔ agents/multimodal-ai-orchestration-design-patterns
 - harness-engineering/oh-my-portal-browser-ai-agent-remote-control ↔ context-engineering/ai-agent-remote-management-ux-persistent-web-terminals
 - harness-engineering/oh-my-portal-browser-ai-agent-remote-control ↔ agents/ai-agent-external-tool-integration-patterns
 - harness-engineering/oh-my-portal-browser-ai-agent-remote-control ↔ frontend-ai/real-time-ai-interactive-frontend-components
@@ -5823,6 +5806,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - infrastructure/local-embedding-model-supply-chain-security-hardening ↔ infrastructure/ide-extension-supply-chain-security-ai-coding-tools
 - infrastructure/local-embedding-model-supply-chain-security-hardening ↔ harness-engineering/realtime-ai-model-safety-validation-stream-harness
 - infrastructure/log-file-infinite-growth-disk-write-prevention-patch ↔ project-ops/ai-worker-silent-failure-detection-alerting-system
+- infrastructure/meta-muse-ember-multimodal-parallel-architecture ↔ agents/multimodal-ai-orchestration-design-patterns
 - infrastructure/meta-muse-ember-multimodal-parallel-architecture ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - infrastructure/nextjs-dynamic-route-param-validation-bot-literal-url-guard ↔ infrastructure/nextjs-segment-level-notfound-trust-signal-systematic-coverage
 - infrastructure/nextjs-dynamic-route-param-validation-bot-literal-url-guard ↔ infrastructure/operational-resilience-emergency-management-tooling
@@ -6607,10 +6591,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - prompt-engineering/multi-turn-conversation-prompt-design-patterns ↔ prompt-engineering/multi-turn-prompt-design-complex-intent-clarification
 - prompt-engineering/multi-turn-conversation-prompt-design-patterns ↔ harness-engineering/claude-code-skill-pattern-optimization-triggering
 - prompt-engineering/multi-turn-conversation-prompt-design-patterns ↔ harness-engineering/llm-application-state-management-session-persistence
-- prompt-engineering/multimodal-harness-design-complex-llm-workflows ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
-- prompt-engineering/multimodal-harness-design-complex-llm-workflows ↔ agents/multimodal-ai-agent-tool-usage-design
-- prompt-engineering/multimodal-harness-design-complex-llm-workflows ↔ prompt-engineering/multimodal-prompt-engineering-complex-problem-solving
-- prompt-engineering/multimodal-harness-design-complex-llm-workflows ↔ harness-engineering/llm-deployment-caching-strategies-inference-optimization
+- prompt-engineering/multimodal-harness-design-complex-llm-workflows ↔ agents/multimodal-ai-orchestration-design-patterns
 - prompt-engineering/multimodal-prompt-engineering-complex-problem-solving ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
 - prompt-engineering/multimodal-prompt-engineering-complex-problem-solving ↔ agents/multimodal-ai-agent-tool-usage-design
 - prompt-engineering/on-device-llm-inference-efficiency-patterns ↔ data-engineering/llm-data-acquisition-high-quality-datasets
