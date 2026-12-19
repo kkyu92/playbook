@@ -6,8 +6,13 @@
  * 생성 모델이 적은 "예상 출력" 과 실제 출력이 다르면 모델이 믿은 동작과 코드가 다르다는 뜻이다.
  *
  * 대상: ```python 블록 바로 뒤의 ```text 블록 (사이에 헤딩 없는 설명 2줄까지 허용).
- * 안전: 생성된 코드를 실행하므로 표준 라이브러리 중 파일·프로세스·네트워크를 건드리지 않는 모듈만 import 한 블록만 돌린다.
- *   open/exec/eval/__import__ 를 부르거나 __globals__·__subclasses__ 같은 탈출용 속성을 쓰면 건너뛴다. `python3 -I`, 빈 임시 폴더, PATH 만 있는 환경, 10초 제한.
+ * 안전: 생성된 코드를 실행하므로 두 겹으로 막는다.
+ *   1) 실행 전 AST 검사 — 허용 목록의 모듈만(하위 모듈은 이름 그대로 있어야 함) import 하고, open/exec/eval/__import__ 를 부르거나
+ *      __globals__·__subclasses__·__self__ 같은 탈출용 속성, attrgetter 처럼 문자열로 속성을 꺼내는 함수를 쓰면 건너뛴다.
+ *   2) 실행 중 audit hook — 허용 모듈 안에도 바깥으로 가는 길이 있다 (random._os.system, asyncio.create_subprocess_shell,
+ *      logging.basicConfig(filename=...)). 프로세스 실행·네트워크·파일 쓰기와 python 설치 폴더·임시 폴더 밖 읽기를 런타임에 막는다.
+ *      막히면 건너뜀으로 센다 (예제가 틀린 게 아니라 돌릴 수 없는 것).
+ *   그 밖에 `python3 -I -B`, 빈 임시 폴더, PATH 만 있는 환경, 10초 제한.
  * 비결정: 두 번 실행해 출력이 다르면 (시간·난수) 대조하지 않는다.
  */
 import { spawnSync } from "node:child_process";
@@ -19,8 +24,10 @@ import { extractCodeBlocks } from "./code-syntax.mjs";
 const OUTPUT_LANGS = new Set(["text", "", "plaintext", "output", "console"]);
 const TIMEOUT_MS = 10_000;
 
-// 실행해도 밖에 영향이 없는 모듈만. os·sys·subprocess·socket·shutil·pathlib·urllib·http 등은 일부러 뺐다
+// 실행해도 밖에 영향이 없는 모듈만. os·sys·subprocess·socket·shutil·pathlib·urllib·http 등은 일부러 뺐다.
+// 하위 모듈은 전체 이름이 있어야 한다 — "logging" 이 있어도 logging.handlers(SocketHandler·SMTPHandler) 는 안 된다
 const SAFE_MODULES = [
+  "collections.abc", "concurrent.futures", "urllib.parse",
   "abc", "asyncio", "base64", "bisect", "collections", "contextlib", "copy", "dataclasses", "datetime", "decimal",
   "difflib", "enum", "fractions", "functools", "hashlib", "heapq", "hmac", "itertools", "json", "math", "operator",
   "pprint", "queue", "random", "re", "secrets", "statistics", "string", "struct", "textwrap", "threading", "time",
@@ -31,8 +38,11 @@ const PY_SAFETY = `
 import ast, json, sys
 SAFE = set(json.loads(sys.argv[1]))
 BANNED_CALLS = {"open", "exec", "eval", "compile", "__import__", "__builtins__", "input", "breakpoint", "globals", "vars", "getattr", "setattr", "delattr"}
+# 문자열로 속성을 꺼내 AST 검사를 비켜 가는 함수 (attrgetter("_os.system"), Formatter().get_field("0._os", ...))
+BANNED_NAMES = BANNED_CALLS | {"attrgetter", "methodcaller", "get_field"}
 # 내장 함수·모듈로 빠져나가는 통로. __name__·__class__ 같은 읽기는 예제에 흔하고 무해하다
-BANNED_ATTRS = {"__subclasses__", "__globals__", "__builtins__", "__code__", "__bases__", "__base__", "__mro__", "__dict__", "__getattribute__", "__loader__", "__spec__", "__reduce__", "__reduce_ex__", "f_globals", "f_builtins", "gi_frame", "cr_frame", "tb_frame", "f_back"}
+# 속성 이름으로는 이것만 — re.compile·x.open 처럼 흔한 이름은 막지 않고 audit hook 에 맡긴다
+BANNED_ATTRS = {"attrgetter", "methodcaller", "get_field", "__import__", "__self__", "__subclasses__", "__globals__", "__builtins__", "__code__", "__bases__", "__base__", "__mro__", "__dict__", "__getattribute__", "__loader__", "__spec__", "__reduce__", "__reduce_ex__", "f_globals", "f_builtins", "gi_frame", "cr_frame", "tb_frame", "f_back"}
 def reason(code):
     try:
         tree = ast.parse(code)
@@ -41,15 +51,49 @@ def reason(code):
     for n in ast.walk(tree):
         if isinstance(n, ast.Import):
             for a in n.names:
-                if a.name.split(".")[0] not in SAFE: return "import " + a.name
+                if a.name not in SAFE: return "import " + a.name
         elif isinstance(n, ast.ImportFrom):
-            if n.level or (n.module or "").split(".")[0] not in SAFE: return "import " + (n.module or ".")
-        elif isinstance(n, ast.Name) and n.id in BANNED_CALLS:
+            if n.level: return "import ."
+            # from urllib import parse → urllib.parse 로 본다
+            for a in n.names:
+                if a.name in BANNED_NAMES: return a.name
+                if n.module not in SAFE and f"{n.module}.{a.name}" not in SAFE: return "import " + n.module
+        elif isinstance(n, ast.Name) and n.id in BANNED_NAMES:
             return n.id
         elif isinstance(n, ast.Attribute) and n.attr in BANNED_ATTRS:
             return n.attr
     return None
 print(json.dumps([reason(c) for c in json.load(sys.stdin)]))
+`;
+
+// 예제 앞에 붙여 실행하는 런타임 차단. 한 번 건 audit hook 은 python 코드로 뗄 수 없다.
+// 막을 때는 PermissionError 를 던진다 — uuid 처럼 OSError 를 잡아 다른 길로 가는 표준 모듈이 그대로 동작하게.
+const BLOCK_MARK = "example-run 차단";
+const PY_GUARD = `
+def _example_run_guard():
+    import os, sys
+    roots = tuple(os.path.realpath(p) + os.sep for p in {sys.prefix, sys.base_prefix, sys.exec_prefix, sys.base_exec_prefix, os.getcwd()})
+    devs = {"/dev/null", "/dev/urandom"}
+    write_flags = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_APPEND | os.O_TRUNC
+    denied = ("subprocess.", "os.system", "os.exec", "os.spawn", "os.posix_spawn", "os.fork", "os.forkpty", "os.kill",
+              "os.killpg", "os.remove", "os.unlink", "os.rmdir", "os.rename", "os.replace", "os.mkdir", "os.symlink",
+              "os.link", "os.chmod", "os.chown", "os.truncate", "os.utime", "os.putenv", "os.unsetenv", "shutil.",
+              "socket.connect", "socket.bind", "socket.sendto", "socket.sendmsg", "socket.getaddrinfo", "socket.gethostbyname",
+              "ctypes.", "sys.addaudithook", "webbrowser.", "pty.")
+    def hook(event, args):
+        if event.startswith(denied):
+            raise PermissionError("${BLOCK_MARK}: " + event)
+        if event == "open":
+            path, mode, flags = args
+            if (isinstance(mode, str) and any(c in mode for c in "wax+")) or (mode is None and isinstance(flags, int) and flags & write_flags):
+                raise PermissionError("${BLOCK_MARK}: open 쓰기")
+            if isinstance(path, (str, bytes)):
+                real = os.path.realpath(os.fsdecode(path))
+                if real not in devs and not (real + os.sep).startswith(roots):
+                    raise PermissionError("${BLOCK_MARK}: open " + real)
+    sys.addaudithook(hook)
+_example_run_guard()
+del _example_run_guard
 `;
 
 /** 출력 비교용 정규화 — 줄 끝 공백과 빈 줄은 보지 않는다. */
@@ -92,7 +136,7 @@ function skipReasons(codes) {
 }
 
 function runOnce(code, cwd) {
-  const r = spawnSync("python3", ["-I", "-c", code], {
+  const r = spawnSync("python3", ["-I", "-B", "-c", `${PY_GUARD}\n${code}`], {
     cwd,
     env: { PATH: process.env.PATH ?? "/usr/bin:/bin", PYTHONHASHSEED: "0" },
     encoding: "utf8",
@@ -100,6 +144,8 @@ function runOnce(code, cwd) {
     maxBuffer: 4 * 1024 * 1024,
   });
   if (r.error?.code === "ETIMEDOUT" || r.signal) return { error: `${TIMEOUT_MS / 1000}초 안에 끝나지 않음` };
+  const blocked = (r.stderr || "").match(new RegExp(`PermissionError: (${BLOCK_MARK}: [^\\n]*)`));
+  if (blocked) return { blocked: blocked[1] };
   if (r.status !== 0) {
     const last = (r.stderr || "").trim().split("\n").pop();
     return { error: `실행 오류: ${last}` };
@@ -130,14 +176,15 @@ export function findOutputMismatches(body) {
       if (all[pairs.length + k]) return;
       const r = runOnce(b.code, cwd);
       // 실행 오류는 앞 블록에 기대는 조각이라 보지 않는다
-      if (!r.error && normalizeOutput(r.stdout)) result.unpaired.push(b.line);
+      if (!r.error && !r.blocked && normalizeOutput(r.stdout)) result.unpaired.push(b.line);
     });
     pairs.forEach((p, k) => {
       if (reasons[k]) return result.skipped.push({ line: p.line, reason: reasons[k] });
       const first = runOnce(p.code, cwd);
+      if (first.blocked) return result.skipped.push({ line: p.line, reason: first.blocked });
       if (first.error) return result.mismatches.push({ line: p.line, message: first.error });
       const second = runOnce(p.code, cwd);
-      if (second.error || normalizeOutput(second.stdout) !== normalizeOutput(first.stdout)) {
+      if (second.blocked || second.error || normalizeOutput(second.stdout) !== normalizeOutput(first.stdout)) {
         return result.skipped.push({ line: p.line, reason: "실행마다 출력이 다름" });
       }
       result.checked++;

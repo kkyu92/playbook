@@ -54,6 +54,59 @@ describe("findOutputMismatches", () => {
     expect(findOutputMismatches(doc('if __name__ == "__main__":\n    print(1)', "1")).checked).toBe(1);
   });
 
+  // cycle 1816: 허용 모듈 안의 통로(random._os, asyncio 하위 프로세스, logging 파일 핸들러)로 AST 검사를 통과해
+  // 셸 명령이 실제로 실행됐다. 생성 글은 외부 기사에서 오므로 런타임에서도 막는다.
+  it("허용 모듈을 거쳐 밖으로 나가는 블록은 실행 중 막고 건너뜀으로 센다", () => {
+    const marker = fs.mkdtempSync(`${process.env.TMPDIR ?? "/tmp"}/example-run-probe-`);
+    try {
+      const cases = {
+        [`import random\nrandom._os.system("touch ${marker}/a")\nprint(1)`]: "os.system",
+        [`import logging\nlogging.os.system("touch ${marker}/b")\nprint(1)`]: "os.system",
+        [`import asyncio\nasync def m():\n    p = await asyncio.create_subprocess_shell("touch ${marker}/c")\n    await p.wait()\nasyncio.run(m())\nprint(1)`]: "subprocess.Popen",
+        [`import logging\nlogging.basicConfig(filename="${marker}/d")\nlogging.warning("x")\nprint(1)`]: "open 쓰기",
+        ['import random\nprint(random._os.read(random._os.open("/etc/hosts", 0), 10))']: "open ",
+      };
+      for (const [code, event] of Object.entries(cases)) {
+        const r = findOutputMismatches(doc(code, "1"));
+        expect(r.checked, code).toBe(0);
+        expect(r.mismatches, code).toEqual([]);
+        expect(r.skipped[0].reason, code).toContain(`example-run 차단: ${event}`);
+      }
+      expect(fs.readdirSync(marker)).toEqual([]);
+    } finally {
+      fs.rmSync(marker, { recursive: true, force: true });
+    }
+  });
+
+  it("문자열로 속성을 꺼내는 함수, __self__, 허용 목록에 없는 하위 모듈은 실행 전에 건너뛴다", () => {
+    for (const [code, reason] of [
+      ['import operator, random\nprint(operator.attrgetter("_os")(random))', "attrgetter"],
+      ['from operator import methodcaller\nprint(1)', "methodcaller"],
+      ["print(print.__self__)", "__self__"],
+      ["import logging.handlers\nprint(1)", "import logging.handlers"],
+      ["from urllib import request\nprint(1)", "import urllib"],
+    ]) {
+      expect(findOutputMismatches(doc(code, "1")).skipped, code).toEqual([{ line: 3, reason }]);
+    }
+  });
+
+  it("런타임 차단은 표준 라이브러리 정상 사용을 막지 않는다 (urllib.parse, dataclass, asyncio, 스레드 풀)", () => {
+    const code = `from urllib.parse import urlparse
+from dataclasses import dataclass
+from concurrent.futures import ThreadPoolExecutor
+import asyncio, re, uuid
+@dataclass
+class A:
+    x: int
+async def m():
+    await asyncio.sleep(0)
+    return 2
+with ThreadPoolExecutor(2) as ex:
+    s = sum(ex.map(lambda v: v * 2, [1, 2]))
+print(urlparse("https://a.b/c").netloc, A(1).x, asyncio.run(m()), s, bool(re.compile("a").match("a")), len(str(uuid.uuid4())))`;
+    expect(findOutputMismatches(doc(code, "a.b 1 2 6 True 36"))).toMatchObject({ mismatches: [], checked: 1, skipped: [] });
+  });
+
   it("실행마다 출력이 다르면 대조하지 않는다", () => {
     const r = findOutputMismatches(doc("import random\nprint(random.random())", "0.5"));
     expect(r).toMatchObject({ checked: 0, mismatches: [], skipped: [{ reason: "실행마다 출력이 다름" }] });
