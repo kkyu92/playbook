@@ -2,11 +2,26 @@ import fs from "fs";
 import path from "path";
 import { execSync } from "child_process";
 import { checkArgs } from "./lib/cli-args.mjs";
+import { pathToSlug, selectWeekEntries } from "./lib/weekly-report.mjs";
 
 checkArgs({ usage: "node scripts/generate-weekly-report.mjs (인자 없음 — 주간 리포트를 바로 생성)" });
 
 const MANIFEST_PATH = path.join(process.cwd(), "src", "generated", "content-manifest.json");
 const CONTENT_DIR = path.join(process.cwd(), "content");
+
+// 기간 안에 main 에 새로 추가된 content 파일의 slug. git 이 없으면 빈 집합 (날짜 기준만 사용)
+function landedSlugsSince(startStr, now) {
+  try {
+    const out = execSync(
+      `git log --since="${startStr}T00:00:00Z" --until="${now.toISOString()}" --diff-filter=A --name-only --format= -- content`,
+      { encoding: "utf-8" },
+    );
+    return new Set(out.split("\n").map(pathToSlug).filter(Boolean));
+  } catch (err) {
+    console.warn(`⚠️ git log 실패 — 날짜 기준으로만 집계: ${err.message}`);
+    return new Set();
+  }
+}
 
 function main() {
   // Regenerate manifest first
@@ -17,7 +32,8 @@ function main() {
   }
 
   const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf-8"));
-  const now = new Date();
+  // WEEKLY_REPORT_NOW: 과거 시점 재현용 (예: 2026-12-13T09:00:00Z)
+  const now = process.env.WEEKLY_REPORT_NOW ? new Date(process.env.WEEKLY_REPORT_NOW) : new Date();
   const weekStart = new Date(now);
   // 매주 같은 요일 실행 → 시작일은 6일 전 (7일 전이면 직전 리포트의 마지막 날이 두 리포트에 중복 집계)
   weekStart.setDate(weekStart.getDate() - 6);
@@ -25,9 +41,13 @@ function main() {
   const endStr = now.toISOString().split("T")[0];
 
   // This week's entries
-  const weekEntries = manifest.entries.filter(
-    (e) => e.frontmatter.date >= startStr && e.frontmatter.date <= endStr
-  );
+  const selected = selectWeekEntries(manifest.entries, {
+    startStr,
+    endStr,
+    landedSlugs: landedSlugsSince(startStr, now),
+  });
+  const weekEntries = selected.map((s) => s.entry);
+  const lateSlugs = new Set(selected.filter((s) => s.late).map((s) => s.entry.slug));
 
   const year = now.getFullYear();
   const weekNum = Math.ceil(
@@ -76,7 +96,7 @@ type: entry
 ## 이번 주 학습 요약
 
 **기간:** ${startStr} ~ ${endStr}
-**학습한 엔트리:** ${weekEntries.length}개
+**학습한 엔트리:** ${weekEntries.length}개${lateSlugs.size > 0 ? ` (그중 ${lateSlugs.size}개는 날짜가 이전이지만 이번 주에 반영)` : ""}
 **평균 Confidence:** ${avgConf}/5
 **연속 학습:** ${manifest.streak.current}일째
 
@@ -97,7 +117,7 @@ ${sourceTotal > 0
 ## 이번 주 학습한 엔트리
 
 ${weekEntries.length > 0
-  ? weekEntries.map((e) => `- [${e.frontmatter.title}](/wiki/${e.slug}) (${e.frontmatter.category}, confidence ${e.frontmatter.confidence})`).join("\n")
+  ? weekEntries.map((e) => `- [${e.frontmatter.title}](/wiki/${e.slug}) (${e.frontmatter.category}, confidence ${e.frontmatter.confidence}${lateSlugs.has(e.slug) ? `, ${String(e.frontmatter.date).slice(0, 10)} 작성` : ""})`).join("\n")
   : "- (없음)"}
 
 ## 다음 주 추천
