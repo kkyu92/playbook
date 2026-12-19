@@ -1,284 +1,184 @@
 ---
-title: "멀티 에이전트 시스템: 태스크 위임 및 조정 패턴"
+title: 다중 에이전트 위임과 조정 — 누구에게 맡기고, 실패하면 어떻게 하나
 category: agents
 date: "2026-10-15"
 tags:
   - MultiAgent
   - TaskDelegation
   - Coordination
-  - AIOrchestration
-  - SystemDesign
-  - AutonomousAgents
+  - Orchestration
   - agents
-confidence: 1
-connections: [agents/llm-multi-agent-system-design-orchestration-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, agents/multi-agent-task-decomposition-role-assignment, agents/multi-stage-agent-task-planning-execution-patterns, agents/multi-agent-collaboration-protocol-design, agents/claude-fable-multi-agent-collaboration-patterns]
+confidence: 2
+connections: [harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications, agents/multi-stage-agent-task-planning-execution-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, agents/multi-agent-communication-conflict-resolution-patterns, agents/reliable-multi-agent-interaction-patterns, agents/robust-multi-agent-system-design-complex-workflows, agents/multi-llm-agent-workload-partitioning-patterns, agents/claude-fable-multi-agent-collaboration-patterns, agents/ai-agent-runaway-cost-prevention-control-systems, harness-engineering/agent-task-delegation-constraint-driven-workflows]
 status: draft
-description: 복잡한 자율 에이전트 시스템의 효율성과 안정성을 극대화하기 위한 태스크 위임 및 조정 핵심 패턴을 탐구합니다.
+description: 여러 에이전트에게 일을 나눌 때 정할 것 — 언제 에이전트 하나로 충분한지, 할당 기준(역량·실제 부하·입찰), 조정 구조(감독자·블랙보드·이벤트), 제한 시간 후 재할당, 결과 통합 전 누락 검사. 돌려서 확인한 예제 포함.
 type: entry
 source: gap-pull
 ---
 
-복잡한 문제 해결을 위해 설계된 멀티 에이전트 시스템(Multi-Agent Systems, MAS)에서 에이전트 간의 효율적인 태스크 위임(Task Delegation)과 조정(Coordination)은 시스템의 성공을 좌우하는 핵심 요소입니다. 특히 자율 에이전트 시스템의 규모가 커지고 태스크의 복잡도가 증가함에 따라, 에이전트들이 서로의 역량을 이해하고, 적절히 태스크를 분배하며, 충돌 없이 협력하는 메커니즘은 시스템의 효율성과 안정성을 높이는 데 필수적입니다. 이 글에서는 멀티 에이전트 시스템에서 태스크 위임 및 조정을 위한 주요 패턴들을 소개하고, 실제 적용 시 고려해야 할 사항들을 다룹니다.
+에이전트 여러 개에게 일을 나눠 맡기는 구조에서 실제로 문제가 되는 것은 패턴 이름이 아니라 세 가지다. 누구에게 맡기는지, 맡긴 쪽이 응답하지 않으면 어떻게 하는지, 돌아온 결과를 합치기 전에 무엇을 확인하는지.
 
-## 태스크 위임 패턴
-태스크 위임은 복잡한 상위 레벨의 목표를 개별 에이전트가 수행할 수 있는 하위 태스크로 분해하고, 이를 적절한 에이전트에게 할당하는 과정입니다. 효과적인 위임은 전체 시스템의 처리량을 늘리고, 특정 에이전트의 과부하를 방지하며, 문제 해결 속도를 향상시킵니다.
+같은 주제의 초안 10편을 이 글로 합쳤다 (cycle 1808). 합친 글들은 계층형·블랙보드·시장 기반·Contract Net 을 거의 같은 말로 반복했고, 예제에는 공통 결함이 있었다. "라운드 로빈" 이라고 쓴 예제가 한 번도 채우지 않는 큐의 길이로 워커를 골라 작업 5건을 모두 첫 워커에게 보냈고, 다른 예제도 하위 작업 3건이 전부 같은 워커로 갔다. 의사결정 예제는 할당한 작업을 대기 목록에서 지우지 않아 같은 작업이 다시 할당될 수 있는 상태로 끝났다. 할당 기준이 실행 중 상태를 보지 않으면 생기는 일이다.
 
-### 1. 계층적 위임 (Hierarchical Delegation)
-가장 일반적인 패턴 중 하나로, 상위 레벨의 감독(supervisor) 에이전트가 전체 목표를 관리하고, 이를 더 작은 서브 태스크로 분해하여 하위 레벨의 작업(worker) 에이전트들에게 위임합니다. 작업 에이전트들은 할당된 태스크를 수행한 후 결과를 감독 에이전트에게 보고하며, 감독 에이전트는 이를 통합하여 최종 목표를 달성합니다.
+## 에이전트 하나로 충분한지 먼저
 
-**장점**: 명확한 역할 분담, 중앙 집중식 제어로 인한 높은 제어 가능성.
-**단점**: 감독 에이전트가 단일 장애 지점(Single Point of Failure)이 될 수 있으며, 병목 현상 발생 가능성. 높은 위임 깊이는 복잡도를 증가시킵니다.
+- **나눌 가치가 있을 때**: 하위 작업이 서로 독립이라 동시에 돌리면 시간이 줄 때, 작업마다 필요한 도구·권한·컨텍스트가 달라 한 에이전트에 다 넣으면 프롬프트가 흐려질 때, 한 작업의 실패가 다른 작업을 막지 않아야 할 때.
+- **과할 때**: 단계가 순서대로 이어지기만 하는 작업. 에이전트 하나가 도구를 차례로 부르거나, 고정된 단계 파이프라인([LLM 워크플로 오케스트레이션](/wiki/harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications))이면 된다. 에이전트를 나누면 넘겨줄 컨텍스트, 통신 실패 경로, 호출 비용이 에이전트 수만큼 늘어난다.
 
-### 2. 시장 기반 위임 (Market-Based Delegation)
-태스크를 경매(auction) 또는 입찰(bidding) 메커니즘을 통해 에이전트에게 할당하는 방식입니다. 태스크가 발생하면 이를 수행할 수 있는 에이전트들이 자신의 역량, 비용, 시간 등을 고려하여 입찰하고, 가장 최적의 조건을 제시한 에이전트에게 태스크가 위임됩니다. Contract Net Protocol 이 대표적인 예시입니다.
+## 할당 기준
 
-**장점**: 자원의 효율적 분배, 동적 로드 밸런싱, 에이전트 추가/제거 용이성.
-**단점**: 복잡한 협상 메커니즘, 경매 오버헤드, 비합리적인 에이전트 행동으로 인한 비효율성 발생 가능성.
+| 기준 | 어떻게 고르나 | 맞는 경우 | 조심할 것 |
+|---|---|---|---|
+| 역량 | 작업 종류와 워커의 도구·권한이 맞는 쪽 | 워커마다 하는 일이 다를 때 (코드·검색·보고서) | 맞는 워커가 없을 때의 경로가 필요하다 |
+| 실제 부하 | 역량이 맞는 워커 중 지금 처리 중인 작업이 가장 적은 쪽 | 같은 일을 하는 워커가 여럿일 때 | 부하는 고르는 즉시 올려야 한다. 끝날 때 올리면 동시에 들어온 작업이 한 워커로 몰린다 |
+| 입찰 (Contract Net) | 관리자가 공고 → 워커가 비용·확신도로 입찰 → 낙찰 | 워커 능력 차이가 크고 비용이 작업마다 다를 때 | LLM 의 확신도는 자기 보고값이라 과신이 섞인다. 낙찰 기준에 과거 성공률·실제 소요를 넣는다. 입찰 라운드 자체가 지연이다 |
+| LLM 라우터 | 모델이 작업 설명을 보고 워커를 고름 | 작업 종류가 미리 정해지지 않을 때 | 응답을 허용 목록으로 검증하고, 목록 밖이면 사람에게 넘긴다. 자유 응답에서 단어를 찾아 고르지 않는다 |
 
-### 3. 기능 기반 위임 (Capability-Based Delegation)
-각 에이전트가 특정 전문 기능(specialized capabilities)을 보유하고 있을 때 사용됩니다. 태스크의 종류에 따라 가장 적합한 기능을 가진 에이전트에게 직접 위임하는 방식입니다. 이는 에이전트의 스킬셋(skillset)을 기반으로 합니다.
+대부분은 역량 + 실제 부하 두 가지로 충분하다. 입찰은 워커가 수십 개 이상이고 비용 차이가 실제로 클 때만 이득이 난다.
 
-**장점**: 전문성 활용 극대화, 빠른 태스크 매칭.
-**단점**: 새로운 종류의 태스크에 대한 유연성 부족, 특정 기능 에이전트의 과부하.
+## 조정 구조
 
-## 태스크 조정 패턴
-태스크 조정은 여러 에이전트가 하나의 공동 목표를 향해 효율적으로 협력하도록 보장하는 메커니즘입니다. 위임된 태스크들이 서로 의존성이 있거나, 공유 자원을 사용할 때 조정은 필수적입니다.
+| 구조 | 동작 | 좋은 점 | 대가 |
+|---|---|---|---|
+| 감독자 (supervisor-worker) | 한 에이전트가 나누고, 맡기고, 결과를 모은다 | 전체 상태가 한곳에 보여 디버깅이 쉽다 | 감독자가 병목이자 단일 장애점. 감독자 상태를 저장해 두어야 재시작할 수 있다 |
+| 블랙보드 (공유 저장소) | 워커가 공유 저장소를 읽고 써서 간접적으로 협업한다 | 워커끼리 서로 몰라도 된다 | 동시 쓰기 충돌. 쓰기 콜백 안에서 다시 쓰면 통지가 재진입해 순서가 꼬인다 — 변경은 큐에 넣고 하나씩 처리한다 |
+| 이벤트 (안무, choreography) | 각 워커가 다른 워커의 완료 이벤트를 구독해 시작한다 | 중앙이 없어 확장이 쉽다 | 전체 흐름이 어디에도 보이지 않는다. 작업 ID 로 이벤트를 이어 붙이는 추적이 필수 |
 
-### 1. 중앙 집중식 조정 (Centralized Orchestration)
-중앙 오케스트레이터(orchestrator) 에이전트가 모든 태스크의 진행 상황, 의존성, 자원 할당 등을 관리하고 조율합니다. 에이전트들은 오케스트레이터의 지시에 따라 행동하며, 모든 통신은 오케스트레이터를 통해 이루어집니다.
-
-**장점**: 강력한 제어, 시스템 상태에 대한 명확한 가시성, 충돌 해결 용이성.
-**단점**: 단일 장애 지점, 확장성(scalability) 문제, 오케스트레이터의 병목 현상.
-
-### 2. 분산형/ emergent 조정 (Decentralized / Emergent Coordination)
-명시적인 중앙 조정자 없이 에이전트들이 로컬 규칙(local rules)과 상호 작용을 통해 전체 시스템 수준의 조정을 달성하는 방식입니다. 공유 환경(shared environment)을 통해 암묵적으로 정보를 교환하거나, 직접적인 메시지 패싱(message passing)을 통해 협력합니다.
-
-**장점**: 높은 확장성, 단일 장애 지점 없음, 강력한 복원력(resilience).
-**단점**: 전역 최적화(global optimization) 어려움, 예측 불가능한 emergent 행동, 충돌 해결 복잡성.
-
-### 3. 공유 메모리/블랙보드 시스템 (Shared Memory / Blackboard System)
-에이전트들이 공통의 '블랙보드'나 공유 메모리 공간을 통해 정보를 읽고 쓰는 방식으로 조정을 수행합니다. 각 에이전트는 블랙보드의 특정 부분에 관심(subscribe)을 등록하고, 관련 정보가 업데이트되면 이를 기반으로 자신의 행동을 결정합니다.
-
-**장점**: 유연한 정보 교환, 에이전트 간 낮은 직접적 결합도(loose coupling).
-**단점**: 경합 조건(race condition) 발생 가능성, 블랙보드의 데이터 일관성(data consistency) 관리 어려움.
-
-### 4. 메시지 전달 (Message Passing)
-공유 공간 대신 에이전트끼리 명시적 메시지(Pub/Sub 또는 Point-to-Point)를 주고받아 조정합니다. 블랙보드보다 상태 경합이 적고 결합도가 낮지만, 메시지 순서·유실 처리를 직접 설계해야 합니다.
-
-### 5. 하이브리드 조정 (Hybrid)
-최상위 태스크 분배는 중앙 오케스트레이터가 맡고, 하위 태스크 안의 세부 조정은 에이전트들이 자율적으로 처리합니다. 중앙 집중식의 추적성과 분산형의 확장성을 함께 얻는 현실적인 절충안입니다.
-
-### 6. 상호 전파 (Gossip/Epidemic)
-에이전트가 주기적으로 이웃 에이전트와 정보를 교환해 시스템 전체로 퍼뜨립니다. 중앙 조율 없이 정보 일관성을 맞추거나 태스크를 확산할 때 씁니다. 장애에 강하고 중앙 병목이 없지만, 전파 지연이 있고 강한 일관성은 보장하지 못해 상태 공유·멤버십 갱신 같은 일부 태스크에만 맞습니다.
-
-### 코드 예시: 파이썬 기반의 간단한 계층적 위임 및 조정
-아래 코드는 감독 에이전트가 두 개의 작업 에이전트에게 태스크를 위임하고 결과를 조정하는 간단한 시나리오를 보여줍니다. Python의 `asyncio`를 사용하여 동시성을 흉내 냅니다.
-
-```python
-import asyncio
-import random
-
-class WorkerAgent:
-    def __init__(self, agent_id):
-        self.agent_id = agent_id
-
-    async def perform_task(self, task_description):
-        print(f"WorkerAgent {self.agent_id}: Task '{task_description}' received.")
-        await asyncio.sleep(random.uniform(0.5, 2.0)) # Simulate work
-        result = f"WorkerAgent {self.agent_id} completed '{task_description}' successfully."
-        print(f"WorkerAgent {self.agent_id}: Task '{task_description}' done.")
-        return result
-
-class SupervisorAgent:
-    def __init__(self):
-        self.worker_agents = [
-            WorkerAgent("Alpha"),
-            WorkerAgent("Beta")
-        ]
-        self.task_queue = asyncio.Queue()
-        self.results = {}
-
-    async def delegate_task(self, task_name, worker_id=None):
-        if worker_id is None:
-            # Simple round-robin delegation
-            worker = self.worker_agents[len(self.task_queue._queue) % len(self.worker_agents)]
-        else:
-            worker = next((w for w in self.worker_agents if w.agent_id == worker_id), None)
-            if not worker:
-                raise ValueError(f"No worker with ID {worker_id}")
-
-        print(f"Supervisor: Delegating task '{task_name}' to {worker.agent_id}.")
-        task_future = asyncio.create_task(worker.perform_task(task_name))
-        self.results[task_name] = task_future
-
-    async def coordinate_results(self):
-        for task_name, future in list(self.results.items()):
-            try:
-                result = await future
-                print(f"Supervisor: Received result for '{task_name}': {result}")
-                del self.results[task_name] # Remove completed task
-            except asyncio.InvalidStateError: # Task not yet done
-                pass
-            except Exception as e:
-                print(f"Supervisor: Error for '{task_name}': {e}")
-                del self.results[task_name]
-
-    async def run(self):
-        tasks_to_delegate = [
-            "Analyze Data",
-            "Generate Report",
-            "Review Code",
-            "Optimize Performance",
-            "Deploy Service"
-        ]
-
-        for task in tasks_to_delegate:
-            await self.delegate_task(task)
-            await asyncio.sleep(0.1) # Simulate delay before next delegation
-
-        # Continuously coordinate until all tasks are done
-        while self.results:
-            await self.coordinate_results()
-            await asyncio.sleep(0.5) # Wait before checking results again
-
-        print("Supervisor: All tasks processed.")
-
-async def main():
-    supervisor = SupervisorAgent()
-    await supervisor.run()
-
-if __name__ == "__main__":
-    asyncio.run(main())
-```
-
-### Mermaid 다이어그램: 계층적 태스크 위임 흐름
+처음에는 감독자로 시작한다. 감독자가 실제 병목으로 측정될 때 하위 묶음에 감독자를 하나 더 두는 계층형으로 나누는 편이 블랙보드나 이벤트 구조로 바로 가는 것보다 디버깅 비용이 작다.
 
 ```mermaid
 graph TD
-    A[사용자/상위 시스템] --> B(초기 복합 태스크 요청)
-    B --> C{감독 에이전트: 태스크 분해 및 위임}
-    C --> D[서브 태스크 1] 
-    C --> E[서브 태스크 2]
-    C --> F[서브 태스크 3]
-
-    D --> G(작업 에이전트 A: 서브 태스크 1 수행)
-    E --> H(작업 에이전트 B: 서브 태스크 2 수행)
-    F --> I(작업 에이전트 C: 서브 태스크 3 수행)
-
-    G --> J{결과 보고}
-    H --> J
-    I --> J
-
-    J --> K(감독 에이전트: 결과 통합 및 조정)
-    K --> L[최종 결과/보고]
-    L --> A
-
-    subgraph "Task Delegation"
-        C
-    end
-    subgraph "Task Execution"
-        G
-        H
-        I
-    end
-    subgraph "Task Coordination"
-        J
-        K
-    end
-
-    style A fill:#f9f,stroke:#333,stroke-width:2px
-    style B fill:#add8e6,stroke:#333,stroke-width:2px
-    style C fill:#98fb98,stroke:#333,stroke-width:2px
-    style D fill:#eee,stroke:#333,stroke-width:1px
-    style E fill:#eee,stroke:#333,stroke-width:1px
-    style F fill:#eee,stroke:#333,stroke-width:1px
-    style G fill:#fffacd,stroke:#333,stroke-width:1px
-    style H fill:#fffacd,stroke:#333,stroke-width:1px
-    style I fill:#fffacd,stroke:#333,stroke-width:1px
-    style J fill:#f0e68c,stroke:#333,stroke-width:2px
-    style K fill:#98fb98,stroke:#333,stroke-width:2px
-    style L fill:#add8e6,stroke:#333,stroke-width:2px
+    U[요청] --> S[감독자: 작업 나누기]
+    S -->|역량·부하로 선택| W1[워커 A]
+    S --> W2[워커 B]
+    W2 -.->|제한 시간 초과| S
+    S -->|재할당| W1
+    W1 --> C[통합: 누락·실패 확인]
+    S -->|맡을 워커 없음| H[사람에게 넘김]
+    C --> R[결과]
+    C -->|실패 남음| H
 ```
 
-### 역할 기반 위임과 LLM 조정 메커니즘
+## 다섯 가지 규칙
 
-위임 패턴을 고른 뒤에는 "누가 무엇을 결정할 수 있는가" 를 역할로 고정한다.
+1. **할당은 실행 중 상태로 정한다.** 처리 중인 작업 수를 고르는 순간 올리고, 끝나면 내린다. 이 값을 보지 않는 할당은 동시에 들어온 작업을 한 워커로 몰아준다 (합친 글들의 예제가 모두 이 결함이었다).
+2. **위임에는 제한 시간이 있다.** 응답하지 않는 워커를 기다리는 동안 전체가 멈춘다. 제한 시간이 지나면 그 워커를 빼고 다른 워커에게 다시 맡기고, 재할당 횟수에 상한을 둔다.
+3. **맡을 곳이 없으면 멈추지 말고 넘긴다.** 역량이 맞는 워커가 없거나 재할당을 다 써도 실패하면 결과를 "실패" 로 기록하고 사람이나 상위 시스템에 넘긴다. 조용히 빠뜨리지 않는다.
+4. **통합 전에 누락부터 센다.** 보낸 작업 ID 와 돌아온 결과 ID 를 비교하고 실패 건수를 확인한 뒤에 합친다. 하위 결과끼리 내용이 충돌하면 우선순위·투표·중재 에이전트 중 미리 정한 규칙으로 푼다 ([충돌 해결](/wiki/agents/collaboration-conflict-resolution-multi-agent-systems)).
+5. **상호작용 루프에는 비용 상한이 있다.** 에이전트끼리 서로 다시 묻는 루프는 비용 폭주의 흔한 원인이다. 작업당 호출 횟수와 토큰 예산을 정해 두고 넘으면 중단한다 ([비용 폭주 방지](/wiki/agents/ai-agent-runaway-cost-prevention-control-systems)).
 
-- **역할 기반 위임 (Role-Based Delegation)**: 에이전트마다 역할을 주고 책임과 권한 범위를 명시한다. 상위 에이전트가 태스크를 넘기면 하위 에이전트는 역할 범위 안에서 스스로 결정한다. 계층 구조가 자연스러운 대규모 시스템에서 복잡성을 줄이지만, 역할·계층 설계의 초기 비용이 들고 역할 사이 유연성이 떨어진다. 역할이 자주 바뀌거나 완전히 대등한 협업이 필요하면 맞지 않는다.
-- **동적 역할 할당**: LLM 이 각 에이전트의 역량과 현재 상황을 보고 역할을 실행 중에 다시 배정한다. 고정 역할의 유연성 부족을 보완한다.
-- **어댑티브 프로토콜**: LLM 이 비정형 메시지를 해석해 조정에 쓰거나, 상황에 맞춰 통신 규칙을 바꾼다.
-- **메타 조정**: 한 에이전트가 다른 에이전트들의 행동 패턴을 관찰해 전체 의사결정 전략을 고친다.
+## 예제
 
-조정 방식을 평가할 때는 중복 작업 제거, 충돌 감지·해결, 일부 에이전트 실패 시 기능 유지, 에이전트 수 증가 시 성능 유지에 더해 **예상하지 못한 집단 행동 (emergent behavior) 을 통제할 수 있는지** 를 함께 본다.
+감독자가 작업 5건을 워커 3개에게 맡긴다. `coder-b` 는 응답하지 않는 워커이고, `t5` 는 맡을 수 있는 워커가 없는 작업이다. LLM 호출 자리는 `asyncio.sleep` 으로 대신했다. Python 3.10 이상에서 그대로 실행된다.
 
-### 파이프라인 협업과 충돌 해결
+```python
+import asyncio
+import time
+from dataclasses import dataclass
 
-- **파이프라인 협업 (Pipeline Collaboration)**: 에이전트를 순차로 연결해 앞 에이전트의 출력을 다음 에이전트의 입력으로 쓴다. 데이터 처리 워크플로나 단계별 문제 해결처럼 흐름이 고정된 작업에 맞고, 구조가 단순해 동작을 예측하기 쉽다.
-- **충돌 해결 (Conflict Resolution)**: 목표, 리소스 접근, 행동이 에이전트 사이에서 어긋날 때 이를 감지하고 푸는 규칙을 미리 정한다. 우선순위 기반, 협상 기반, 중재자(Mediator) 에이전트 방식 중에서 고른다.
-- **통신 수단**: 메시지 큐, Pub/Sub, 공유 메모리 중 무엇으로 정보를 주고받을지 정한다. 통신 규칙이 명확할수록 오해와 지연이 줄어든다.
 
-### 중개 구조와 실패 경로 설계
+@dataclass
+class Worker:
+    name: str
+    skills: set
+    delay: float          # 작업 1건에 걸리는 시간 (데모용, LLM 호출 자리)
+    broken: bool = False  # True 면 응답하지 않는다
+    active: int = 0       # 지금 처리 중인 작업 수
+    done: int = 0         # 끝낸 작업 수
 
-위 패턴에 더해 자주 쓰이는 중개 구조 세 가지.
+    async def run(self, task):
+        await asyncio.sleep(10 if self.broken else self.delay)
+        return f"{task['id']} 결과"
 
-- **브로커 (Broker)**: 요청 에이전트와 제공 에이전트 사이에 중개자를 둔다. 요청자는 누가 처리할지 몰라도 되고, 브로커가 그 태스크를 처리할 수 있는 에이전트를 찾아 연결한다. 에이전트끼리 직접 의존하지 않아 교체가 쉽지만 브로커가 병목이자 단일 장애점이 된다.
-- **컨덕터 (Conductor)**: 감독자가 태스크를 나눠 주는 데서 그치지 않고 단계 사이의 의존성과 순서까지 워크플로로 정의해 관리한다. 단계마다 필요한 에이전트를 실행 중에 고른다. 워크플로 정의가 특정 도메인에 묶이기 쉽다.
-- **리더-팔로워 (Leader-Follower)**: 리더 하나가 결정과 조정을 맡고 팔로워가 수행한다. 리더가 죽으면 팔로워 중 하나가 역할을 이어받도록 선출 절차를 두어야 중앙 집중식의 단일 장애점 문제가 풀린다. 선출 절차 자체가 구현 부담이다.
 
-구조를 정한 뒤에는 실패 경로를 설계한다.
+def pick(workers, task, tried):
+    """역량이 맞는 워커 중 지금 가장 한가한 쪽. 이미 실패한 워커는 뺀다."""
+    candidates = [w for w in workers if task["skill"] in w.skills and w.name not in tried]
+    if not candidates:
+        return None
+    return min(candidates, key=lambda w: (w.active, w.done, w.name))
 
-- **통신 실패**: 메시지 전달 실패·지연·유실에 대한 재시도, 타임아웃, 오류 처리 규칙을 프로토콜에 넣는다. 메시지 유형(inform, request, propose)과 의미를 정해 둔 FIPA ACL 같은 표준을 쓰면 해석 차이가 줄어든다.
-- **공유 상태 일관성**: 블랙보드·DB 같은 공유 자원에는 동시성 제어 방식(락, 트랜잭션, 버전 관리)을 명시한다. 모든 에이전트가 항상 최신 상태를 보게 하려면 통신량과 지연이 늘어난다 — 데이터 무결성이 우선인 작업에만 강한 일관성을 쓰고 나머지는 최종 일관성(eventual consistency)으로 둔다.
-- **실패 격리와 복구**: 헬스 체크 → 재시작 → 태스크 재할당 순서를 정해 한 에이전트의 실패가 전체로 번지지 않게 한다.
-- **명시적 통신과 암묵적 통신**: 메시지로 의도를 직접 전하면 디버깅이 쉽지만 통신량이 늘어난다. 공유 환경의 변화를 보고 반응하게 하면 통신량은 적지만 의도를 추적하기 어렵고 예상하지 못한 부작용이 생긴다.
-- **컨텍스트 비용**: 에이전트끼리 긴 컨텍스트를 넘기면 협업은 깊어지지만 비용이 급증한다. 필요한 정보만 압축해 넘긴다.
-- **측정**: 에이전트 간 메시지 수, 태스크 완료율, 충돌 빈도와 해결 시간을 수집해 조정 방식이 실제로 작동하는지 본다.
 
-### 분배 방식 보강 — 부하 분산·전문 풀·안무
+async def delegate(workers, task, timeout=0.5, max_attempts=2):
+    tried = []
+    for _ in range(max_attempts):
+        worker = pick(workers, task, tried)
+        if worker is None:
+            break
+        tried.append(worker.name)
+        worker.active += 1           # 고르는 즉시 올려야 다음 작업이 같은 워커로 몰리지 않는다
+        try:
+            result = await asyncio.wait_for(worker.run(task), timeout)
+            worker.done += 1
+            return {"id": task["id"], "ok": True, "result": result, "tried": tried}
+        except asyncio.TimeoutError:
+            continue                 # 다른 워커에게 다시 맡긴다
+        finally:
+            worker.active -= 1
+    return {"id": task["id"], "ok": False, "tried": tried}
 
-- **부하 분산 (Load Balancing)**: 같은 역량의 에이전트가 여럿이면 라운드 로빈, 최소 연결, 가중치 기반으로 태스크를 고르게 나눈다. 실시간 부하를 보고 가장 여유 있는 에이전트에 넘기면 처리량이 오르지만 모니터링과 제어가 복잡해진다. 부하가 안정적이면 고정 할당으로 충분하다.
-- **전문 풀과 일반 풀**: 전문 에이전트는 특화된 태스크를 잘 처리하지만 태스크 종류가 적으면 놀게 된다. 일반 풀은 유연하지만 태스크별 최적 성능을 보장하지 못한다.
-- **분류와 우선순위**: 들어오는 태스크를 중요도, 복잡성, 요구 역량으로 분류하고 우선순위를 매긴다. 처리 중인 에이전트는 사용 중 상태로 표시해 같은 태스크가 두 번 할당되지 않게 한다.
-- **안무 (Choreography)**: 중앙 오케스트레이터 없이 각 에이전트가 다른 에이전트의 완료 이벤트를 구독해 자기 작업을 시작한다. 확장하기 쉽지만 전체 흐름이 한곳에 보이지 않아 디버깅이 어렵다.
-- **계층형 오케스트레이션**: 최상위 오케스트레이터는 큰 단계만 관리하고, 각 단계는 하위 오케스트레이터나 전문 에이전트 그룹이 자체 방식으로 나눠 처리한다.
-- **스웜 (Swarm Intelligence)**: 에이전트가 단순한 지역 규칙만 따르고 그 상호작용에서 전체 행동이 나온다. 최적화·탐색 같은 일부 문제에 맞는다.
-- **합의 메커니즘**: 분산된 에이전트가 특정 결정이나 상태에 동의해야 할 때 Paxos, Raft 같은 분산 합의 절차를 쓴다.
-- **공유 지식 기반**: Vector DB, Graph DB 같은 공통 저장소에 정보를 쓰고 읽어 에이전트 사이의 컨텍스트를 일관되게 유지한다.
-- **관측값을 분배 결정에 쓰기**: 에이전트별 처리 시간, 진행 상황, 자원 사용량을 수집해 분배 결정의 입력으로 쓰면 병목과 오류를 실행 중에 잡을 수 있다.
 
-구체 사례: 리드 에이전트 하나가 수백 개 헬퍼에게 작업을 나누고 Git 브랜치와 공유 DB 테이블로 상태를 주고받는 구성은 `agents/claude-fable-multi-agent-collaboration-patterns` 참조.
+async def main():
+    workers = [
+        Worker("coder-a", {"code"}, delay=0.2),
+        Worker("coder-b", {"code"}, delay=0.2, broken=True),
+        Worker("writer", {"report"}, delay=0.1),
+    ]
+    tasks = [
+        {"id": "t1", "skill": "code"},
+        {"id": "t2", "skill": "code"},
+        {"id": "t3", "skill": "code"},
+        {"id": "t4", "skill": "report"},
+        {"id": "t5", "skill": "translate"},   # 맡을 워커가 없다
+    ]
+    start = time.monotonic()
+    results = await asyncio.gather(*(delegate(workers, t) for t in tasks))
+    elapsed = time.monotonic() - start
 
-## 트렌드와 고려사항
-2026년 멀티 에이전트 시스템은 단순히 태스크를 분배하고 조정하는 것을 넘어, 동적인 환경 변화에 지능적으로 대응하며 자율성을 극대화하는 방향으로 발전하고 있습니다. 특히 LLM (Large Language Models) 기반 에이전트의 등장은 위임 및 조정 패턴에 새로운 가능성을 제시합니다.
+    for r in results:
+        status = "완료" if r["ok"] else "사람에게 넘김"
+        print(f"{r['id']} {status} — 시도: {' → '.join(r['tried']) or '맡을 워커 없음'}")
 
-*   **LLM 기반 지능형 위임/조정**: LLM은 태스크 설명을 분석하고, 에이전트의 역량을 이해하며, 복잡한 의존성을 추론하여 최적의 위임 및 조정 전략을 동적으로 생성할 수 있습니다. 이는 정적 규칙 기반 시스템의 한계를 뛰어넘습니다.
-*   **적응형 및 자가 학습 조정**: 에이전트 시스템은 과거의 성능 데이터를 바탕으로 어떤 위임/조정 패턴이 가장 효과적이었는지 학습하고, 실시간으로 변화하는 워크로드(workload)나 에이전트 상태에 맞춰 전략을 조정합니다. 강화 학습(Reinforcement Learning) 기법이 활발히 연구되고 있습니다.
-*   **트레이드오프 관리의 중요성**: 분산 시스템의 고질적인 문제인 통신 오버헤드(communication overhead), 일관성(consistency)과 가용성(availability) 간의 CAP 이론 트레이드오프는 여전히 중요한 고려 사항입니다. 특히 LLM 기반 에이전트의 경우, 토큰 비용(token cost)과 추론 지연 시간(inference latency)이 새로운 차원의 트레이드오프로 작용합니다.
-*   **인간-에이전트 협력 (Human-Agent Collaboration)**: 복잡하거나 중요도가 높은 태스크는 인간의 개입이 필요한 경우가 많습니다. 에이전트 시스템은 인간 피드백(human feedback)을 효과적으로 통합하고, 특정 시점에 태스크 위임이나 조정 방식을 인간이 오버라이드(override)할 수 있는 인터페이스를 제공하는 방향으로 진화하고 있습니다.
+    # 통합 단계: 모든 작업이 돌아왔는지, 실패는 몇 건인지 먼저 확인한다
+    missing = {t["id"] for t in tasks} - {r["id"] for r in results}
+    failed = [r["id"] for r in results if not r["ok"]]
+    print(f"누락 {len(missing)}건, 실패 {failed}, 소요 {elapsed:.1f}초")
+    print("작업 수:", {w.name: w.done for w in workers})
 
-## 트레이드오프
-멀티 에이전트 시스템에서 태스크 위임 및 조정 패턴을 선택할 때는 다양한 트레이드오프를 신중하게 고려해야 합니다.
 
-*   **중앙 집중식 vs. 분산형**: 시스템의 복잡성과 제어 수준 사이의 균형을 이룹니다.
-    *   **중앙 집중식 조정**: 초기 개발 및 디버깅이 용이하며, 전체 시스템 상태에 대한 명확한 가시성을 제공합니다. **언제 좋음**: 작은 규모의 시스템, 강력한 제어 및 예측 가능한 동작이 필요한 경우, 빠르게 프로토타이핑해야 할 때. **언제 나쁨**: 높은 확장성이 요구되거나 단일 장애 지점을 허용할 수 없는 프로덕션 환경, 에이전트 수가 매우 많아 오케스트레이터의 병목이 예상될 때.
-    *   **분산형 조정**: 높은 확장성과 복원력을 제공하며, 에이전트 개별 실패에 강합니다. **언제 좋음**: 대규모 분산 시스템, 예측 불가능한 환경 변화에 유연하게 대응해야 할 때, 단일 지점의 실패가 전체 시스템에 영향을 주지 않아야 할 때. **언제 나쁨**: 전역 최적화가 중요하거나 시스템의 행동을 예측하고 디버깅하기 어려울 때, 에이전트 간의 복잡한 의존성 관리가 필요할 때.
-*   **태스크 위임의 세분성(Granularity)**: 태스크 분해의 정도는 위임 오버헤드와 병렬 처리 효율성에 영향을 미칩니다.
-    *   **높은 세분성 (Fine-grained delegation)**: 각 에이전트가 매우 작은 태스크를 수행하여 높은 병렬성을 달성할 수 있습니다. **언제 좋음**: 태스크 병렬화가 핵심 요구사항일 때, 에이전트 자원 활용률을 극대화하고자 할 때. **언제 나쁨**: 위임 및 조정에 필요한 통신 및 관리 오버헤드가 태스크 수행 시간보다 길어져 비효율적일 수 있을 때, 태스크 간 의존성이 복잡하여 조정 비용이 과도하게 발생할 때.
-    *   **낮은 세분성 (Coarse-grained delegation)**: 에이전트가 더 크고 독립적인 태스크 덩어리를 수행합니다. **언제 좋음**: 통신 오버헤드를 줄이고 싶을 때, 태스크 간 의존성이 적어 에이전트 간 상호 작용이 최소화될 때. **언제 나쁨**: 병렬 처리의 이점을 충분히 활용하기 어렵거나, 특정 에이전트에 과도한 작업이 집중될 수 있을 때.
-*   **통신 메커니즘**: 에이전트 간 정보 교환 방식은 시스템의 반응성과 자원 소모에 영향을 미칩니다.
-    *   **명시적 메시지 패싱 (Explicit Message Passing)**: 에이전트 간 직접적인 통신으로, 정보 전달이 명확하고 제어 가능성이 높습니다. **언제 좋음**: 에이전트 간 통신 내용이 명확하고 구조화되어 있을 때, 즉각적인 반응이 필요한 경우. **언제 나쁨**: 에이전트 수가 많아지면 통신 경로가 복잡해지고 관리 비용이 증가할 때, 느슨한 결합이 중요할 때.
-    *   **암묵적 공유 환경 (Implicit Shared Environment)**: 블랙보드 시스템처럼 공유 자원을 통해 간접적으로 상호 작용합니다. **언제 좋음**: 에이전트 간 느슨한 결합이 중요하고, 시스템의 변화에 유연하게 대응해야 할 때, 동적으로 에이전트가 참여/이탈하는 시스템. **언제 나쁨**: 데이터 일관성 유지가 어렵고 경합 조건 관리에 추가적인 메커니즘이 필요할 때, 실시간으로 복잡한 의사소통이 필요한 경우.
+asyncio.run(main())
+```
 
-## 실전 체크리스트
-멀티 에이전트 시스템에서 태스크 위임 및 조정 패턴을 실제 프로젝트에 적용할 때 다음 체크리스트를 활용하여 시스템의 효율성과 안정성을 검증하고 최적화하세요.
+출력:
 
-- [ ] **태스크 분해 전략 명확화**: 전체 목표가 에이전트의 역량에 맞춰 논리적이고 독립적인 서브 태스크로 잘 분해되었는지 검토합니다. 각 서브 태스크가 명확한 시작점과 종료점을 가지는가?
-- [ ] **위임 오버헤드 분석**: 선택한 위임 패턴(계층적, 시장 기반 등)이 태스크의 특성과 에이전트 수에 비해 과도한 오버헤드를 발생시키지 않는지 측정합니다. 특히 LLM 기반 에이전트의 경우 토큰 비용과 추론 시간을 고려했는가?
-- [ ] **조정 프로토콜 설계 확인**: 에이전트 간 의존성, 공유 자원 접근, 충돌 해결을 위한 조정 프로토콜(중앙 집중식, 분산형, 블랙보드 등)이 시스템 요구사항에 부합하는지 확인합니다. 교착 상태(deadlock) 및 경합 조건 발생 가능성을 최소화했는가?
-- [ ] **에이전트 통신 채널 검증**: 에이전트 간 통신 지연 시간, 대역폭(bandwidth) 사용량, 메시지 손실 허용 범위 등 통신 채널의 성능 및 신뢰성을 테스트합니다. 통신 실패 시 재시도(retry) 및 오류 처리 메커니즘이 구현되었는가?
-- [ ] **모니터링 및 로깅 체계 구축**: 각 에이전트의 태스크 수행 상태, 위임/조정 과정, 자원 사용량 등을 실시간으로 모니터링하고 로깅하는 시스템이 마련되어 있는지 확인합니다. 이상 감지 시 알림(alert) 기능이 포함되어 있는가?
-- [ ] **실패 복구 및 복원력 테스트**: 개별 에이전트 또는 조정 메커니즘의 실패가 전체 시스템에 미치는 영향을 시뮬레이션하고, 시스템이 자동으로 복구되거나 안정적인 상태로 전환되는지 검증합니다. 감독 에이전트의 장애 시 대비책(failover)이 있는가?
-- [ ] **확장성 및 성능 벤치마킹**: 에이전트 수 또는 태스크 부하 증가에 따라 시스템의 처리량(throughput)과 응답 시간(response time)이 어떻게 변화하는지 벤치마킹하여 확장성을 평가합니다. 예상되는 최대 부하에서도 시스템이 안정적으로 작동하는가?
-- [ ] **워크플로 상태 관리**: 전체 워크플로의 진행 상황과 태스크별 상태를 저장하고 추적하는 방식이 정해져 있는가? 상태 변경의 일관성이 보장되는가?
-- [ ] **타임아웃과 에스컬레이션**: 태스크 타임아웃, 비정상 결과에 대해 재시도 후에도 실패하면 어디로 넘길지(다른 에이전트, 사람) 정해져 있는가?
-- [ ] **분류와 중복 할당 방지**: 태스크 분류·우선순위 기준이 있고, 처리 중인 태스크가 다른 에이전트에 다시 할당되지 않는가?
+```text
+t1 완료 — 시도: coder-a
+t2 완료 — 시도: coder-b → coder-a
+t3 완료 — 시도: coder-a
+t4 완료 — 시도: writer
+t5 사람에게 넘김 — 시도: 맡을 워커 없음
+누락 0건, 실패 ['t5'], 소요 0.7초
+작업 수: {'coder-a': 3, 'coder-b': 0, 'writer': 1}
+```
+
+- `t1`·`t2` 가 동시에 들어왔지만 `t1` 이 `coder-a` 의 부하를 올린 뒤라 `t2` 는 `coder-b` 로 간다. `worker.active += 1` 을 지우면 코드 작업 3건이 모두 `coder-a` 로 간다.
+- `coder-b` 는 0.5초 제한 시간에 걸리고, `t2` 는 `coder-b` 를 뺀 후보 중에서 다시 골라 `coder-a` 가 처리한다. 그래서 전체 소요가 0.7초다 (0.5 + 0.2).
+- `t5` 는 후보가 없어 바로 실패로 기록되고, 통합 단계가 그것을 세어 보고한다.
+
+실서비스에서 바꿀 곳: `run` 을 실제 에이전트 호출로, `pick` 의 부하를 큐 길이나 진행 중 요청 수로, 실패 결과를 알림이나 사람 검토 큐로. 감독자가 죽어도 이어서 하려면 작업별 상태(대기·진행·완료·실패)를 저장소에 기록한다.
+
+## 점검 목록
+
+- [ ] 에이전트를 나눈 이유가 병렬성·도구 분리·실패 격리 중 하나로 설명되는가
+- [ ] 할당 기준이 실행 중 부하를 보며, 고르는 즉시 갱신되는가
+- [ ] 위임마다 제한 시간이 있고, 재할당 횟수에 상한이 있는가
+- [ ] 맡을 워커가 없거나 재할당을 다 쓴 작업이 "실패" 로 기록되고 사람에게 가는가
+- [ ] 통합 전에 보낸 작업과 돌아온 결과의 ID 를 비교하는가
+- [ ] 작업당 호출 횟수·토큰 상한이 있는가
+- [ ] 누가 어떤 작업을 왜 맡았는지 로그로 남는가 (작업 ID 로 추적 가능)
+
+## 관련
+
+- 단계가 순서대로 이어지는 작업: [LLM 워크플로 오케스트레이션](/wiki/harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications)
+- 계획 단계와 작업 분해 깊이: [multi-stage-agent-task-planning-execution-patterns](/wiki/agents/multi-stage-agent-task-planning-execution-patterns)
+- 리드 하나가 헬퍼 수백 개에 작업을 나누는 실제 사례: [claude-fable-multi-agent-collaboration-patterns](/wiki/agents/claude-fable-multi-agent-collaboration-patterns)

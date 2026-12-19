@@ -1,5 +1,5 @@
 # Playbook Wiki Index
-Updated: 2026-12-18T21:02:46.861Z
+Updated: 2026-12-19T18:43:43.073Z
 
 ## 엔트리 (1155개)
 
@@ -709,7 +709,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [LLM 에이전트 안전성 및 신뢰성 — 디자인 패턴과 실전 전략](wiki/agents/llm-agent-safety-reliability-design-patterns) — confidence: 1, status: draft
 - [LLM Autonomous Agents: Self-Correction & Error Recovery Mechanisms](wiki/agents/llm-agent-self-correction-error-recovery) — confidence: 1, status: archived
 - [LLM Agent Tool Use Reliability: Strategies for Robust Production Environments](wiki/agents/llm-agent-stable-tool-use-production-environments) — confidence: 1, status: draft
-- [LLM Agent 태스크 분해 및 위임 — 복잡한 문제 해결을 위한 패턴](wiki/agents/llm-agent-task-decomposition-delegation-patterns) — confidence: 1, status: draft
+- [LLM Agent 태스크 분해 및 위임 — 복잡한 문제 해결을 위한 패턴](wiki/agents/llm-agent-task-decomposition-delegation-patterns) — confidence: 1, status: archived
 - [LLM Agent Task Planning — Practical Execution Patterns](wiki/agents/llm-agent-task-planning-execution-patterns) — confidence: 1, status: archived
 - [LLM Agent Tool Call Reliability — Enhancing with Forge Guardrails](wiki/agents/llm-agent-tool-call-reliability-forge-guardrails) — confidence: 1, status: draft
 - [LLM Agent Tool Integration: Plugin Management and Orchestration Patterns](wiki/agents/llm-agent-tool-integration-management-patterns) — confidence: 1, status: archived
@@ -726,7 +726,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [LLM 자율 에이전트: 전략적 도구 오케스트레이션 및 관리](wiki/agents/llm-autonomous-agents-strategic-tool-orchestration) — confidence: 1, status: archived
 - [LLM Autonomous Agents: Advanced Tool Use and Planning](wiki/agents/llm-autonomous-agents-tool-use-planning-implementation) — confidence: 1, status: archived
 - [LLM Code Optimization Workflows — Agent-Driven Performance Enhancement](wiki/agents/llm-code-optimization-agent-workflow) — confidence: 1, status: draft
-- [LLM 기반 멀티 에이전트 시스템 설계: 아키텍처 및 오케스트레이션 전략](wiki/agents/llm-multi-agent-system-design-orchestration-patterns) — confidence: 1, status: draft
+- [LLM 기반 멀티 에이전트 시스템 설계: 아키텍처 및 오케스트레이션 전략](wiki/agents/llm-multi-agent-system-design-orchestration-patterns) — confidence: 1, status: archived
 - [Autonomous Agent Long-Term Behavior — Anomaly Detection and Response Strategies](wiki/agents/long-term-agent-behavior-anomaly-detection-response) — confidence: 1, status: draft
 - [AI 에이전트 장기 기억 관리 — 효율적인 컨텍스트 및 지식 통합 전략](wiki/agents/long-term-memory-management-patterns-for-ai-agents) — confidence: 1, status: archived
 - [AI Agent Memory Systems: Design Patterns for Long-Term Knowledge Retention](wiki/agents/long-term-memory-management-systems-ai-agents) — confidence: 1, status: archived
@@ -744,11 +744,11 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Multi-Agent Collaboration: Designing Effective Interaction Patterns](wiki/agents/multi-agent-collaboration-design-patterns-2186) — confidence: 1, status: archived
 - [Multi-Agent System Collaboration — Design Patterns for Complex Task Resolution](wiki/agents/multi-agent-collaboration-design-patterns) — confidence: 1, status: archived
 - [멀티 에이전트 시스템 협업 — 패턴 디자인 및 구현 전략](wiki/agents/multi-agent-collaboration-pattern-design-strategies) — confidence: 1, status: archived
-- [Multi-Agent Collaboration Patterns — Complex Problem Solving Design](wiki/agents/multi-agent-collaboration-patterns-advanced-design) — confidence: 1, status: draft
+- [Multi-Agent Collaboration Patterns — Complex Problem Solving Design](wiki/agents/multi-agent-collaboration-patterns-advanced-design) — confidence: 1, status: archived
 - [Multi-Agent System Collaboration Patterns — Designing for Complex Task Orchestration](wiki/agents/multi-agent-collaboration-patterns-complex-tasks) — confidence: 1, status: archived
 - [다중 에이전트 협업 패턴 — 장기 R&D 및 엔지니어링 프로토타이핑](wiki/agents/multi-agent-collaboration-patterns-prototyping) — confidence: 1, status: draft
 - [Multi-Agent Collaboration Protocol Design — Principles for Complex Problem Solving](wiki/agents/multi-agent-collaboration-protocol-design-principles) — confidence: 1, status: archived
-- [멀티 에이전트 시스템 협업: 통신 프로토콜 및 조정 메커니즘 설계](wiki/agents/multi-agent-collaboration-protocol-design) — confidence: 1, status: draft
+- [멀티 에이전트 시스템 협업: 통신 프로토콜 및 조정 메커니즘 설계](wiki/agents/multi-agent-collaboration-protocol-design) — confidence: 1, status: archived
 - [Multi-Agent Collaboration Patterns — Efficient System Design for Complex Tasks](wiki/agents/multi-agent-collaboration-system-design-patterns) — confidence: 1, status: archived
 - [멀티 에이전트 협업 시스템 — 설계 원칙 및 구현 전략](wiki/agents/multi-agent-collaboration-system-design-strategies) — confidence: 1, status: archived
 - [멀티 에이전트 통신 충돌 해결 패턴 — 분산 에이전트 시스템의 조정 및 합의 아키텍처](wiki/agents/multi-agent-communication-conflict-resolution-patterns-h7hc) — confidence: 1, status: archived
@@ -756,7 +756,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [멀티 에이전트 통신 충돌 해결 패턴 — 오케스트레이션 안정성 확보](wiki/agents/multi-agent-communication-conflict-resolution-patterns) — confidence: 1, status: draft
 - [멀티 에이전트 통신 오류 처리 패턴 — 메시지 기반 복원력 설계](wiki/agents/multi-agent-communication-error-handling-patterns) — confidence: 1, status: draft
 - [멀티 에이전트 시스템 의사결정 조정 패턴 — 복잡한 협업 디자인 가이드](wiki/agents/multi-agent-decision-coordination-pattern-design) — confidence: 1, status: archived
-- [Multi-Agent Systems: Decision-Making Design Patterns](wiki/agents/multi-agent-decision-making-patterns) — confidence: 1, status: draft
+- [Multi-Agent Systems: Decision-Making Design Patterns](wiki/agents/multi-agent-decision-making-patterns) — confidence: 1, status: archived
 - [Multi-Agent System Information Exchange — Pattern Design for Robust Collaboration](wiki/agents/multi-agent-information-exchange-patterns) — confidence: 1, status: archived
 - [멀티 에이전트 시스템 상호작용 패턴 — 협업 AI 설계를 위한 방법론](wiki/agents/multi-agent-interaction-patterns-design-methodologies) — confidence: 1, status: archived
 - [Multi-Agent Collaboration — LLM 기반 시스템의 효율적 협업 패턴 설계](wiki/agents/multi-agent-llm-collaboration-pattern-design-complex-tasks) — confidence: 1, status: archived
@@ -771,14 +771,14 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [멀티 에이전트 시스템: 복잡한 AI 문제 해결을 위한 협업 및 조정 패턴](wiki/agents/multi-agent-system-collaboration-coordination-patterns) — confidence: 1, status: archived
 - [Multi-Agent System Collaboration: Efficient Pattern Design](wiki/agents/multi-agent-system-efficient-collaboration-patterns) — confidence: 1, status: archived
 - [Multi-Agent System Communication — Efficient Collaboration Patterns Design](wiki/agents/multi-agent-system-efficient-communication-collaboration) — confidence: 1, status: archived
-- [Multi-Agent System Interaction: Efficient Design Patterns for Coordination and Communication](wiki/agents/multi-agent-system-efficient-interaction-design-patterns) — confidence: 1, status: draft
+- [Multi-Agent System Interaction: Efficient Design Patterns for Coordination and Communication](wiki/agents/multi-agent-system-efficient-interaction-design-patterns) — confidence: 1, status: archived
 - [멀티 에이전트 시스템 안정성 — 실행 오류 최소화 디자인 패턴](wiki/agents/multi-agent-system-error-minimization-patterns) — confidence: 1, status: draft
 - [멀티 에이전트 시스템: 효과적인 상호작용 및 협업 설계 패턴](wiki/agents/multi-agent-system-interaction-collaboration-patterns) — confidence: 1, status: archived
 - [Multi-Agent System Design — 역할 분담 및 협업 패턴 설계](wiki/agents/multi-agent-system-role-collaboration-design-patterns) — confidence: 1, status: archived
 - [다중 에이전트 태스크 오케스트레이션: 할당 및 조율 전략](wiki/agents/multi-agent-task-allocation-coordination-strategies) — confidence: 1, status: archived
 - [Multi-Agent Task Coordination: Strategies for Collaborative Goal Achievement](wiki/agents/multi-agent-task-collaboration-coordination-strategies) — confidence: 1, status: archived
 - [멀티 에이전트 시스템: 태스크 분할 및 조정 디자인 패턴](wiki/agents/multi-agent-task-decomposition-coordination-patterns) — confidence: 1, status: archived
-- [Multi-Agent Systems: Task Decomposition and Dynamic Role Assignment Strategies](wiki/agents/multi-agent-task-decomposition-role-assignment) — confidence: 1, status: draft
+- [Multi-Agent Systems: Task Decomposition and Dynamic Role Assignment Strategies](wiki/agents/multi-agent-task-decomposition-role-assignment) — confidence: 1, status: archived
 - [Multi-Agent Systems: Task Delegation & Coordination Design Patterns](wiki/agents/multi-agent-task-delegation-coordination-design-patterns) — confidence: 1, status: archived
 - [Multi-Agent Systems: 태스크 위임 및 조정 패턴 디자인](wiki/agents/multi-agent-task-delegation-coordination-patterns-fagy) — confidence: 1, status: archived
 - [Multi-Agent Task Delegation & Coordination — Pattern Design for Complex Systems](wiki/agents/multi-agent-task-delegation-coordination-patterns) — confidence: 1, status: archived
@@ -787,9 +787,9 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Multi-Agent Task Orchestration — Efficient Collaboration and Dynamic Distribution](wiki/agents/multi-agent-task-distribution-collaboration) — confidence: 1, status: archived
 - [Multi-Agent Systems: Task Distribution & Coordination Patterns](wiki/agents/multi-agent-task-distribution-coordination-patterns) — confidence: 1, status: archived
 - [Multi-Agent Task Orchestration: Efficient Distribution and Coordination Strategies](wiki/agents/multi-agent-task-distribution-coordination-strategies) — confidence: 1, status: archived
-- [멀티 에이전트 시스템: 태스크 위임 및 조정 패턴](wiki/agents/multi-agent-task-orchestration-delegation-patterns) — confidence: 1, status: draft
+- [다중 에이전트 위임과 조정 — 누구에게 맡기고, 실패하면 어떻게 하나](wiki/agents/multi-agent-task-orchestration-delegation-patterns) — confidence: 2, status: draft
 - [멀티 에이전트 시스템: 태스크 분배 및 워크플로우 오케스트레이션 패턴](wiki/agents/multi-agent-task-orchestration-workflow-patterns) — confidence: 1, status: archived
-- [멀티 에이전트 워크플로우 디자인 — 복잡한 비즈니스 프로세스 자동화 패턴](wiki/agents/multi-agent-workflow-design-business-automation) — confidence: 1, status: draft
+- [멀티 에이전트 워크플로우 디자인 — 복잡한 비즈니스 프로세스 자동화 패턴](wiki/agents/multi-agent-workflow-design-business-automation) — confidence: 1, status: archived
 - [Multi-AI Agent Collaboration: Designing Robust Interaction Patterns](wiki/agents/multi-ai-agent-collaboration-pattern-design) — confidence: 1, status: archived
 - [Multi-hop Reasoning Agents — Designing for Complex Problem Solving](wiki/agents/multi-hop-reasoning-agent-design-patterns) — confidence: 1, status: draft
 - [Multi-LLM Agent Workload Partitioning: Practical Implementation Patterns](wiki/agents/multi-llm-agent-workload-partitioning-patterns) — confidence: 1, status: draft
@@ -820,7 +820,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Muse Spark 1.1: 멀티모달 에이전트 통합 전략 및 복잡 워크플로우 적용](wiki/agents/muse-spark-multimodal-agent-harness-integration) — confidence: 1, status: draft
 - [OpenTag-Slack 연동: Playbook 워커 자동화 및 상태 조회 PoC](wiki/agents/opentag-slack-playbook-worker-automation-poc) — confidence: 1, status: draft
 - [다중 에이전트 시스템: 상호작용 및 협업 최적화 전략](wiki/agents/optimizing-multi-agent-interaction-collaboration) — confidence: 1, status: archived
-- [다중 에이전트 시스템: 태스크 위임 및 협업 워크플로우 최적화](wiki/agents/optimizing-multi-agent-task-delegation) — confidence: 1, status: draft
+- [다중 에이전트 시스템: 태스크 위임 및 협업 워크플로우 최적화](wiki/agents/optimizing-multi-agent-task-delegation) — confidence: 1, status: archived
 - [Ouroboros Integration for Agentic Systems — Enhancing Performance and Cost Efficiency in Simulation](wiki/agents/ouroboros-agent-performance-cost-optimization) — confidence: 1, status: draft
 - [Paca: AI 에이전트 협업 프로젝트 관리 플랫폼 도입 검토](wiki/agents/paca-ai-agent-project-management-tool-review) — confidence: 1, status: draft
 - [LLM 기반 자율 에이전트: 실용적인 아키텍처 설계 가이드](wiki/agents/practical-llm-autonomous-agent-architecture) — confidence: 1, status: archived
@@ -1195,7 +1195,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/acryl-local-file-agent-playbook-worker-extension ↔ context-engineering/file-based-agent-memory-management
 - agents/acryl-local-file-agent-playbook-worker-extension ↔ harness-engineering/hub-worker-automation-loop-resilience-external-control
 - agents/acryl-local-file-agent-playbook-worker-extension ↔ agents/opentag-slack-playbook-worker-automation-poc
-- agents/acryl-local-file-agent-playbook-worker-extension ↔ agents/multi-agent-workflow-design-business-automation
+- agents/acryl-local-file-agent-playbook-worker-extension ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/acryl-local-file-agent-playbook-worker-extension ↔ harness-engineering/ai-agent-local-memory-module-session-context
 - agents/advanced-ai-agent-tool-use-patterns ↔ agents/ai-agent-external-tool-integration-patterns
 - agents/agent-based-verification-loop-claude-code-team ↔ evaluation/llm-output-validation-pipeline-enhancement
@@ -1450,10 +1450,8 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ agents/collaboration-conflict-resolution-multi-agent-systems
 - agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ harness-engineering/flowcraft-metaprompt-visualization-workflow-optimization
 - agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ harness-engineering/ai-team-management-chief-agent-operator-principles
-- agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ agents/llm-agent-task-decomposition-delegation-patterns
-- agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ harness-engineering/multi-ai-coding-agent-orchestration-paseo-enhancement
 - agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ agents/multi-agent-task-decomposition-role-assignment
+- agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ harness-engineering/multi-ai-coding-agent-orchestration-paseo-enhancement
 - agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ agents/llm-agent-workflow-management-validation
 - agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ agents/coding-agent-bottleneck-resolution-task-management
 - agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ harness-engineering/claude-code-parallel-execution-resource-bulkhead-pattern
@@ -1540,9 +1538,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-shared-brain-system-context-persistence-collaborati ↔ context-engineering/agentic-multi-layer-state-persistence-decision-framework
 - agents/ai-agent-shared-brain-system-context-persistence-collaborati ↔ context-engineering/ai-agent-context-management-project-memory
 - agents/ai-agent-shared-brain-system-context-persistence-collaborati ↔ agents/ai-human-collaborative-workspace-architecture-buzz
-- agents/ai-agent-shared-brain-system-context-persistence-collaborati ↔ agents/optimizing-multi-agent-task-delegation
 - agents/ai-agent-shared-brain-system-context-persistence-collaborati ↔ harness-engineering/gvs5h-llm-agent-collaboration-system-prototype
-- agents/ai-agent-shared-brain-system-context-persistence-collaborati ↔ agents/multi-agent-collaboration-protocol-design
 - agents/ai-agent-superpowers-guardrails-intent-alignment ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/ai-agent-superpowers-guardrails-intent-alignment ↔ agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti
 - agents/ai-agent-superpowers-guardrails-intent-alignment ↔ frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop
@@ -1572,18 +1568,16 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-workflow-loop-engineering ↔ context-engineering/closed-loop-automation-design-philosophy-feedback-dimension
 - agents/ai-agent-workflow-loop-engineering ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/ai-agent-workflow-loop-engineering ↔ project-ops/ai-agent-workflow-automated-verification-streamlining
-- agents/ai-agent-workflow-loop-engineering ↔ agents/multi-agent-collaboration-patterns-advanced-design
+- agents/ai-agent-workflow-loop-engineering ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/ai-agent-workflow-loop-engineering ↔ agents/llm-agent-chain-design-complex-multi-stage-tasks
 - agents/ai-agent-workflow-loop-engineering ↔ prompt-engineering/agent-goal-based-directives-autonomy
 - agents/ai-agent-workflow-loop-engineering ↔ agents/mass-pattern-agent-recursive-self-improvement-workflow-desig
 - agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi ↔ project-ops/claude-goal-playbook-worker-automation
 - agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi ↔ agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti
-- agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi ↔ agents/multi-agent-decision-making-patterns
+- agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi ↔ agents/antigravity-managed-agents-api-integration-review
 - agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi ↔ agents/multi-stage-agent-task-scheduling-monitoring
-- agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi ↔ agents/multi-agent-system-efficient-interaction-design-patterns
-- agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi ↔ agents/multi-agent-task-decomposition-role-assignment
 - agents/ai-human-collaborative-workspace-architecture-buzz ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/ai-human-collaborative-workspace-architecture-buzz ↔ harness-engineering/multi-llm-api-standardization-harness-architecture
 - agents/ai-human-collaborative-workspace-architecture-buzz ↔ project-ops/software-factory-playbook-architecture-enhancement
@@ -1753,7 +1747,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/claude-code-harness-user-feedback-analysis ↔ harness-engineering/claude-code-harness-data-analysis-pattern-discovery
 - agents/claude-code-harness-user-feedback-analysis ↔ harness-engineering/mercury-3-llm-evaluation-integration
 - agents/claude-fable-multi-agent-collaboration-patterns ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/claude-fable-multi-agent-collaboration-patterns ↔ agents/llm-multi-agent-system-design-orchestration-patterns
 - agents/claude-fable-multi-agent-collaboration-patterns ↔ agents/ai-agent-harness-feature-extension-integration-strategy
 - agents/claude-fable-multi-agent-collaboration-patterns ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/claude-fable-multi-agent-collaboration-patterns ↔ context-engineering/agent-parallel-execution-isolation-git-worktree-patterns
@@ -1768,19 +1761,16 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/code-based-agent-task-patterns-harness-design ↔ context-engineering/zerostack-rust-agent-harness-extension
 - agents/code-based-agent-task-patterns-harness-design ↔ context-engineering/flue-framework-integration-claude-code-harness-reconfigurati
 - agents/code-based-agent-task-patterns-harness-design ↔ harness-engineering/pi-1-0-agent-harness-non-llm-model-support
-- agents/coding-agent-bottleneck-resolution-task-management ↔ agents/llm-agent-task-decomposition-delegation-patterns
+- agents/coding-agent-bottleneck-resolution-task-management ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/coding-agent-bottleneck-resolution-task-management ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/coding-agent-bottleneck-resolution-task-management ↔ harness-engineering/dynamic-ai-model-routing-cost-performance
-- agents/coding-agent-bottleneck-resolution-task-management ↔ agents/multi-agent-task-decomposition-role-assignment
 - agents/coding-agent-bottleneck-resolution-task-management ↔ harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees
 - agents/collaboration-conflict-resolution-multi-agent-systems ↔ context-engineering/agentic-cycle-state-json-carry-over-design
 - agents/collaboration-conflict-resolution-multi-agent-systems ↔ agents/multi-persona-llm-output-validation-enhancement
 - agents/collaboration-conflict-resolution-multi-agent-systems ↔ context-engineering/claude-code-agent-view-worker-management-integration
-- agents/collaboration-conflict-resolution-multi-agent-systems ↔ agents/multi-agent-decision-making-patterns
+- agents/collaboration-conflict-resolution-multi-agent-systems ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/collaboration-conflict-resolution-multi-agent-systems ↔ agents/multi-agent-collaboration-complex-task-patterns
 - agents/collaboration-conflict-resolution-multi-agent-systems ↔ agents/reliable-multi-agent-interaction-patterns
-- agents/collaboration-conflict-resolution-multi-agent-systems ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/collaboration-conflict-resolution-multi-agent-systems ↔ agents/multi-agent-system-efficient-interaction-design-patterns
 - agents/collaboration-conflict-resolution-multi-agent-systems ↔ agents/multi-agent-communication-conflict-resolution-patterns
 - agents/collaborative-agent-workflow-design-orchestration ↔ agents/multi-agent-collaboration-system-design-patterns
 - agents/collaborative-agent-workflow-design-orchestration ↔ agents/multi-agent-collaboration-protocol-design
@@ -1855,7 +1845,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/enterprise-agent-management-patterns-llm-orchestration ↔ evaluation/llm-input-output-data-pipeline-design-patterns
 - agents/enterprise-agent-management-patterns-llm-orchestration ↔ agents/ruflo-multi-agent-orchestration-claude-code-playbooks
 - agents/enterprise-agent-management-patterns-llm-orchestration ↔ agents/superagent-harness-architecture-long-running-task-orchestrat
-- agents/enterprise-agent-management-patterns-llm-orchestration ↔ agents/multi-agent-decision-making-patterns
+- agents/enterprise-agent-management-patterns-llm-orchestration ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/enterprise-agent-management-patterns-llm-orchestration ↔ harness-engineering/multi-llm-api-standardization-harness-architecture
 - agents/enterprise-agent-management-patterns-llm-orchestration ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
 - agents/enterprise-agent-management-patterns-llm-orchestration ↔ agents/paca-ai-agent-project-management-tool-review
@@ -1974,7 +1964,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/llm-agent-autonomy-complex-problem-solving ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/llm-agent-chain-design-complex-multi-stage-tasks ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/llm-agent-chain-design-complex-multi-stage-tasks ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/llm-agent-chain-design-complex-multi-stage-tasks ↔ agents/llm-agent-task-decomposition-delegation-patterns
 - agents/llm-agent-chain-design-complex-multi-stage-tasks ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - agents/llm-agent-chain-design-complex-multi-stage-tasks ↔ harness-engineering/gemini-4-argon-long-term-reasoning-workflow-integration
 - agents/llm-agent-complex-task-planning-orchestration ↔ agents/llm-agent-planning-reflection-autonomous-problem-solving
@@ -2086,14 +2075,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/llm-agent-stable-tool-use-production-environments ↔ harness-engineering/agent-duplicate-execution-detection-prevention
 - agents/llm-agent-stable-tool-use-production-environments ↔ harness-engineering/claude-code-auto-mode-agent-harness-integration
 - agents/llm-agent-stable-tool-use-production-environments ↔ prompt-engineering/llm-tool-calling-accuracy-cost-optimization
-- agents/llm-agent-task-decomposition-delegation-patterns ↔ agents/multi-agent-task-decomposition-role-assignment
-- agents/llm-agent-task-decomposition-delegation-patterns ↔ agents/multi-agent-workflow-design-business-automation
-- agents/llm-agent-task-decomposition-delegation-patterns ↔ agents/multi-stage-agent-task-planning-execution-patterns
-- agents/llm-agent-task-decomposition-delegation-patterns ↔ project-ops/twelve-factor-app-playbook-worker-integration
-- agents/llm-agent-task-decomposition-delegation-patterns ↔ agents/optimizing-multi-agent-task-delegation
-- agents/llm-agent-task-decomposition-delegation-patterns ↔ harness-engineering/agent-task-delegation-constraint-driven-workflows
 - agents/llm-agent-task-decomposition-delegation-patterns ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/llm-agent-task-decomposition-delegation-patterns ↔ harness-engineering/gvs5h-llm-agent-collaboration-system-prototype
 - agents/llm-agent-task-planning-execution-patterns ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/llm-agent-tool-call-reliability-forge-guardrails ↔ infrastructure/guard-test-pattern
 - agents/llm-agent-tool-call-reliability-forge-guardrails ↔ evaluation/llm-output-validation-quality-metrics-design
@@ -2151,17 +2133,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/llm-code-optimization-agent-workflow ↔ context-engineering/agentic-coding-claude-harness-playbook-strategy
 - agents/llm-code-optimization-agent-workflow ↔ prompt-engineering/llm-prompt-optimization-role-definition-constraint-design
 - agents/llm-code-optimization-agent-workflow ↔ agents/ai-agent-external-tool-integration-patterns
-- agents/llm-multi-agent-system-design-orchestration-patterns ↔ agents/production-multi-ai-agent-collaboration-system-design
 - agents/llm-multi-agent-system-design-orchestration-patterns ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/llm-multi-agent-system-design-orchestration-patterns ↔ agents/multi-agent-system-efficient-interaction-design-patterns
-- agents/llm-multi-agent-system-design-orchestration-patterns ↔ agents/collaboration-conflict-resolution-multi-agent-systems
-- agents/llm-multi-agent-system-design-orchestration-patterns ↔ harness-engineering/gvs5h-llm-agent-collaboration-system-prototype
-- agents/llm-multi-agent-system-design-orchestration-patterns ↔ agents/multi-agent-collaboration-protocol-design
-- agents/llm-multi-agent-system-design-orchestration-patterns ↔ agents/multi-agent-communication-conflict-resolution-patterns
-- agents/llm-multi-agent-system-design-orchestration-patterns ↔ agents/robust-multi-agent-system-design-complex-workflows
-- agents/llm-multi-agent-system-design-orchestration-patterns ↔ agents/multi-agent-task-decomposition-role-assignment
-- agents/llm-multi-agent-system-design-orchestration-patterns ↔ agents/multi-stage-agent-task-planning-execution-patterns
-- agents/llm-multi-agent-system-design-orchestration-patterns ↔ agents/multi-agent-workflow-design-business-automation
 - agents/long-term-agent-behavior-anomaly-detection-response ↔ infrastructure/guard-test-pattern
 - agents/long-term-agent-behavior-anomaly-detection-response ↔ context-engineering/silent-drift-family-pattern
 - agents/long-term-memory-management-patterns-for-ai-agents ↔ agents/autonomous-agent-long-term-memory-management
@@ -2220,10 +2192,8 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-agent-collaboration-complex-problem-solving ↔ agents/llm-agent-chain-design-complex-multi-stage-tasks
 - agents/multi-agent-collaboration-complex-problem-solving ↔ agents/multi-agent-collaboration-system-design-patterns
 - agents/multi-agent-collaboration-complex-task-patterns ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/multi-agent-collaboration-complex-task-patterns ↔ agents/multi-agent-system-efficient-interaction-design-patterns
 - agents/multi-agent-collaboration-complex-task-patterns ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/multi-agent-collaboration-complex-task-patterns ↔ context-engineering/agentic-multi-agent-chain-pool-ecosystem-specialization
-- agents/multi-agent-collaboration-complex-task-patterns ↔ agents/multi-agent-task-decomposition-role-assignment
 - agents/multi-agent-collaboration-complex-task-patterns ↔ infrastructure/meta-muse-ember-multimodal-parallel-architecture
 - agents/multi-agent-collaboration-complex-task-patterns ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - agents/multi-agent-collaboration-coordination-design ↔ agents/designing-multi-agent-collaboration-patterns-complex-tasks
@@ -2280,16 +2250,12 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-agent-collaboration-pattern-design-strategies ↔ agents/robust-multi-agent-collaboration-coordination-patterns
 - agents/multi-agent-collaboration-pattern-design-strategies ↔ agents/multi-agent-system-efficient-collaboration-patterns
 - agents/multi-agent-collaboration-patterns-advanced-design ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/multi-agent-collaboration-patterns-advanced-design ↔ agents/collaboration-conflict-resolution-multi-agent-systems
-- agents/multi-agent-collaboration-patterns-advanced-design ↔ agents/multi-agent-task-decomposition-role-assignment
-- agents/multi-agent-collaboration-patterns-advanced-design ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - agents/multi-agent-collaboration-patterns-complex-tasks ↔ agents/multi-agent-system-collaboration-coordination-patterns
 - agents/multi-agent-collaboration-patterns-complex-tasks ↔ agents/multi-agent-task-decomposition-role-assignment
 - agents/multi-agent-collaboration-patterns-complex-tasks ↔ agents/multi-agent-collaboration-protocol-design
 - agents/multi-agent-collaboration-patterns-complex-tasks ↔ agents/llm-agent-complex-task-planning-orchestration
 - agents/multi-agent-collaboration-patterns-complex-tasks ↔ agents/multi-ai-agent-collaboration-pattern-design
 - agents/multi-agent-collaboration-patterns-prototyping ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/multi-agent-collaboration-patterns-prototyping ↔ agents/multi-agent-task-decomposition-role-assignment
 - agents/multi-agent-collaboration-protocol-design-principles ↔ agents/multi-agent-system-efficient-communication-collaboration
 - agents/multi-agent-collaboration-protocol-design-principles ↔ agents/multi-agent-collaboration-coordination-design
 - agents/multi-agent-collaboration-protocol-design-principles ↔ agents/multi-agent-task-collaboration-coordination-strategies
@@ -2298,14 +2264,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-agent-collaboration-protocol-design-principles ↔ agents/multi-agent-collaboration-system-design-patterns
 - agents/multi-agent-collaboration-protocol-design-principles ↔ agents/production-multi-ai-agent-collaboration-system-design
 - agents/multi-agent-collaboration-protocol-design ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/multi-agent-collaboration-protocol-design ↔ agents/multi-agent-system-efficient-interaction-design-patterns
-- agents/multi-agent-collaboration-protocol-design ↔ context-engineering/agentic-multi-agent-chain-pool-ecosystem-specialization
-- agents/multi-agent-collaboration-protocol-design ↔ agents/gstack-framework-ai-agent-collaboration-architecture
-- agents/multi-agent-collaboration-protocol-design ↔ agents/multi-agent-communication-conflict-resolution-patterns
-- agents/multi-agent-collaboration-protocol-design ↔ agents/collaboration-conflict-resolution-multi-agent-systems
-- agents/multi-agent-collaboration-protocol-design ↔ agents/multi-agent-workflow-design-business-automation
-- agents/multi-agent-collaboration-protocol-design ↔ agents/production-multi-ai-agent-collaboration-system-design
-- agents/multi-agent-collaboration-protocol-design ↔ harness-engineering/agent-state-context-evidence-propagation-mechanisms
 - agents/multi-agent-collaboration-system-design-patterns ↔ agents/multi-agent-system-efficient-interaction-design-patterns
 - agents/multi-agent-collaboration-system-design-patterns ↔ context-engineering/agentic-multi-agent-chain-pool-ecosystem-specialization
 - agents/multi-agent-collaboration-system-design-patterns ↔ agents/multi-agent-collaboration-complex-task-patterns
@@ -2348,10 +2306,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-agent-decision-coordination-pattern-design ↔ agents/agent-collaboration-pattern-design
 - agents/multi-agent-decision-coordination-pattern-design ↔ agents/multi-agent-system-efficient-interaction-design-patterns
 - agents/multi-agent-decision-making-patterns ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/multi-agent-decision-making-patterns ↔ agents/multi-stage-agent-task-planning-execution-patterns
-- agents/multi-agent-decision-making-patterns ↔ agents/multi-llm-agent-workload-partitioning-patterns
-- agents/multi-agent-decision-making-patterns ↔ agents/multi-agent-system-efficient-interaction-design-patterns
-- agents/multi-agent-decision-making-patterns ↔ agents/multimodal-ai-agent-realtime-decision-logic
 - agents/multi-agent-information-exchange-patterns ↔ agents/multi-agent-system-efficient-communication-collaboration
 - agents/multi-agent-information-exchange-patterns ↔ agents/agent-collaboration-pattern-design
 - agents/multi-agent-information-exchange-patterns ↔ agents/llm-multi-agent-system-design-orchestration-patterns
@@ -2439,14 +2393,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-agent-system-efficient-communication-collaboration ↔ harness-engineering/agent-state-context-evidence-propagation-mechanisms
 - agents/multi-agent-system-efficient-communication-collaboration ↔ agents/multi-agent-communication-conflict-resolution-patterns
 - agents/multi-agent-system-efficient-interaction-design-patterns ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/multi-agent-system-efficient-interaction-design-patterns ↔ agents/multi-llm-agent-workload-partitioning-patterns
-- agents/multi-agent-system-efficient-interaction-design-patterns ↔ context-engineering/agentic-multi-agent-chain-pool-ecosystem-specialization
-- agents/multi-agent-system-efficient-interaction-design-patterns ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
-- agents/multi-agent-system-efficient-interaction-design-patterns ↔ agents/paca-ai-agent-project-management-tool-review
-- agents/multi-agent-system-efficient-interaction-design-patterns ↔ agents/reliable-multi-agent-interaction-patterns
-- agents/multi-agent-system-efficient-interaction-design-patterns ↔ harness-engineering/agent-state-context-evidence-propagation-mechanisms
-- agents/multi-agent-system-efficient-interaction-design-patterns ↔ agents/multi-agent-task-decomposition-role-assignment
-- agents/multi-agent-system-efficient-interaction-design-patterns ↔ agents/ai-agent-runaway-cost-prevention-control-systems
 - agents/multi-agent-system-error-minimization-patterns ↔ agents/robust-multi-agent-system-design-complex-workflows
 - agents/multi-agent-system-error-minimization-patterns ↔ evaluation/llm-output-validation-automation-failure-prevention
 - agents/multi-agent-system-interaction-collaboration-patterns ↔ agents/multi-agent-collaboration-system-design-patterns
@@ -2485,8 +2431,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-agent-task-decomposition-coordination-patterns ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/multi-agent-task-decomposition-coordination-patterns ↔ agents/coding-agent-bottleneck-resolution-task-management
 - agents/multi-agent-task-decomposition-role-assignment ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/multi-agent-task-decomposition-role-assignment ↔ agents/multi-stage-agent-task-planning-execution-patterns
-- agents/multi-agent-task-decomposition-role-assignment ↔ agents/multi-agent-workflow-design-business-automation
 - agents/multi-agent-task-delegation-coordination-design-patterns ↔ agents/multi-agent-task-delegation-coordination-patterns
 - agents/multi-agent-task-delegation-coordination-design-patterns ↔ agents/llm-multi-agent-system-design-orchestration-patterns
 - agents/multi-agent-task-delegation-coordination-design-patterns ↔ agents/multi-agent-task-decomposition-role-assignment
@@ -2545,7 +2489,13 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-agent-task-distribution-coordination-strategies ↔ agents/designing-multi-agent-systems-complex-problem-solving
 - agents/multi-agent-task-distribution-coordination-strategies ↔ agents/multi-agent-task-decomposition-coordination-patterns
 - agents/multi-agent-task-distribution-coordination-strategies ↔ agents/optimizing-multi-agent-interaction-collaboration
+- agents/multi-agent-task-orchestration-delegation-patterns ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - agents/multi-agent-task-orchestration-delegation-patterns ↔ agents/multi-stage-agent-task-planning-execution-patterns
+- agents/multi-agent-task-orchestration-delegation-patterns ↔ agents/reliable-multi-agent-interaction-patterns
+- agents/multi-agent-task-orchestration-delegation-patterns ↔ agents/robust-multi-agent-system-design-complex-workflows
+- agents/multi-agent-task-orchestration-delegation-patterns ↔ agents/multi-llm-agent-workload-partitioning-patterns
+- agents/multi-agent-task-orchestration-delegation-patterns ↔ agents/ai-agent-runaway-cost-prevention-control-systems
+- agents/multi-agent-task-orchestration-delegation-patterns ↔ harness-engineering/agent-task-delegation-constraint-driven-workflows
 - agents/multi-agent-task-orchestration-workflow-patterns ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/multi-agent-task-orchestration-workflow-patterns ↔ agents/multi-agent-workflow-design-business-automation
 - agents/multi-agent-task-orchestration-workflow-patterns ↔ agents/llm-multi-agent-system-design-orchestration-patterns
@@ -2555,8 +2505,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-agent-task-orchestration-workflow-patterns ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/multi-agent-task-orchestration-workflow-patterns ↔ agents/optimizing-multi-agent-task-delegation
 - agents/multi-agent-workflow-design-business-automation ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/multi-agent-workflow-design-business-automation ↔ agents/robust-multi-agent-system-design-complex-workflows
-- agents/multi-agent-workflow-design-business-automation ↔ agents/self-driving-company-ai-agent-workflow-redefinition
 - agents/multi-ai-agent-collaboration-pattern-design ↔ agents/multi-agent-collaboration-complex-problem-solving
 - agents/multi-ai-agent-collaboration-pattern-design ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/multi-ai-agent-collaboration-pattern-design ↔ agents/llm-multi-agent-system-design-orchestration-patterns
@@ -2661,7 +2609,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multimodal-agentic-workspace-integration-pattern ↔ agents/ai-agent-harness-feature-extension-integration-strategy
 - agents/multimodal-agentic-workspace-integration-pattern ↔ agents/ai-agent-external-tool-integration-patterns
 - agents/multimodal-agentic-workspace-integration-pattern ↔ agents/multimodal-ai-orchestration-design-patterns
-- agents/multimodal-agentic-workspace-integration-pattern ↔ agents/multi-agent-workflow-design-business-automation
+- agents/multimodal-agentic-workspace-integration-pattern ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/multimodal-ai-agent-effective-tool-integration ↔ agents/ai-agent-external-tool-integration-patterns
 - agents/multimodal-ai-agent-effective-tool-integration ↔ agents/multi-tool-ai-agent-design-patterns-orchestration
 - agents/multimodal-ai-agent-effective-tool-integration ↔ prompt-engineering/multimodal-prompt-engineering-complex-problem-solving
@@ -2677,6 +2625,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multimodal-ai-agent-effective-tool-integration ↔ agents/designing-multimodal-agent-systems
 - agents/multimodal-ai-agent-effective-tool-integration ↔ agents/multimodal-llm-agent-integration-complex-tasks
 - agents/multimodal-ai-agent-realtime-decision-logic ↔ agents/multimodal-ai-agent-tool-usage-design
+- agents/multimodal-ai-agent-realtime-decision-logic ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/multimodal-ai-agent-realtime-decision-logic ↔ agents/multimodal-ai-orchestration-design-patterns
 - agents/multimodal-ai-agent-realtime-decision-logic ↔ agents/multimodal-ai-model-serving-architecture-patterns
 - agents/multimodal-ai-agent-realtime-decision-logic ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
@@ -2729,7 +2678,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/optimizing-multi-agent-interaction-collaboration ↔ agents/multi-agent-system-efficient-communication-collaboration
 - agents/optimizing-multi-agent-interaction-collaboration ↔ agents/multi-agent-redundancy-detection-cost-optimization
 - agents/optimizing-multi-agent-interaction-collaboration ↔ agents/optimizing-multi-agent-task-delegation
-- agents/optimizing-multi-agent-task-delegation ↔ agents/collaboration-conflict-resolution-multi-agent-systems
 - agents/optimizing-multi-agent-task-delegation ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/ouroboros-agent-performance-cost-optimization ↔ infrastructure/claude-code-cost-optimization-strategies
 - agents/ouroboros-agent-performance-cost-optimization ↔ data-engineering/vector-db-embedding-data-optimization-patterns
@@ -2789,10 +2737,9 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/realtime-feedback-loop-autonomous-agent-optimization ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/reinforcement-learning-autonomous-agent-behavior-control ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/reinforcement-learning-autonomous-agent-behavior-control ↔ agents/ai-agent-safety-constraint-control-design-patterns
-- agents/reinforcement-learning-autonomous-agent-behavior-control ↔ agents/multi-agent-decision-making-patterns
+- agents/reinforcement-learning-autonomous-agent-behavior-control ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/reinforcement-learning-autonomous-agent-behavior-control ↔ agents/ai-agent-external-tool-integration-patterns
 - agents/reinforcement-learning-autonomous-agent-behavior-control ↔ agents/autonomous-agent-long-run-phase-transition-pattern
-- agents/reliable-multi-agent-interaction-patterns ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/reliable-multi-agent-interaction-patterns ↔ agents/robust-multi-agent-system-design-complex-workflows
 - agents/robust-multi-agent-collaboration-coordination-patterns ↔ agents/collaboration-conflict-resolution-multi-agent-systems
 - agents/robust-multi-agent-collaboration-coordination-patterns ↔ agents/robust-multi-agent-system-design-complex-workflows
@@ -2806,7 +2753,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/robust-multi-agent-collaboration-coordination-patterns ↔ agents/multi-agent-system-efficient-interaction-design-patterns
 - agents/robust-multi-agent-collaboration-coordination-patterns ↔ agents/multi-agent-communication-conflict-resolution-patterns
 - agents/robust-multi-agent-collaboration-coordination-patterns ↔ agents/multi-agent-communication-error-handling-patterns
-- agents/robust-multi-agent-system-design-complex-workflows ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/robust-multi-agent-system-design-complex-workflows ↔ agents/ai-agent-robust-tool-error-recovery
 - agents/robust-multi-agent-system-design-complex-workflows ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - agents/robust-multi-agent-system-design-complex-workflows ↔ agents/ai-agent-control-validation-mechanisms
@@ -2832,6 +2778,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/self-driving-company-ai-agent-workflow-redefinition ↔ project-ops/ai-sre-principles-project-control-tower-enhancement
 - agents/self-driving-company-ai-agent-workflow-redefinition ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/self-driving-company-ai-agent-workflow-redefinition ↔ context-engineering/hub-worker-compounding-pattern
+- agents/self-driving-company-ai-agent-workflow-redefinition ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/self-evolving-llm-qwen3-8-max-agent-harness-enhancement ↔ agents/ai-agent-harness-feature-extension-integration-strategy
 - agents/self-evolving-llm-qwen3-8-max-agent-harness-enhancement ↔ agents/ai-agent-self-correction-design-principles
 - agents/self-evolving-llm-qwen3-8-max-agent-harness-enhancement ↔ harness-engineering/agent-loop-engineering-harness-design-principles
@@ -4374,8 +4321,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/agent-harness-self-evolution-execution-feedback ↔ harness-engineering/llm-output-validation-dark-factory-evolution
 - harness-engineering/agent-harness-self-evolution-execution-feedback ↔ harness-engineering/realtime-feedback-ai-deployment-harness
 - harness-engineering/agent-harness-self-evolution-execution-feedback ↔ harness-engineering/claude-code-harness-self-improvement-feedback-loop
-- harness-engineering/agent-human-equivalence-protocol-design ↔ agents/multi-agent-collaboration-protocol-design
-- harness-engineering/agent-human-equivalence-protocol-design ↔ agents/multi-agent-system-efficient-interaction-design-patterns
+- harness-engineering/agent-human-equivalence-protocol-design ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - harness-engineering/agent-human-equivalence-protocol-design ↔ harness-engineering/hub-worker-automation-loop-resilience-external-control
 - harness-engineering/agent-human-equivalence-protocol-design ↔ agents/ai-agent-control-validation-mechanisms
 - harness-engineering/agent-human-equivalence-protocol-design ↔ prompt-engineering/llm-call-orchestration-reliability-enhancement
@@ -4390,8 +4336,8 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/agent-loop-engineering-harness-design-principles ↔ harness-engineering/agent-task-delegation-constraint-driven-workflows
 - harness-engineering/agent-loop-engineering-harness-design-principles ↔ harness-engineering/gvs5h-llm-agent-collaboration-system-prototype
 - harness-engineering/agent-loop-patterns-autonomous-task-completion ↔ agents/ai-agent-self-correction-design-principles
-- harness-engineering/agent-state-context-evidence-propagation-mechanisms ↔ harness-engineering/hub-worker-automation-loop-resilience-external-control
 - harness-engineering/agent-state-context-evidence-propagation-mechanisms ↔ agents/multi-agent-task-orchestration-delegation-patterns
+- harness-engineering/agent-state-context-evidence-propagation-mechanisms ↔ harness-engineering/hub-worker-automation-loop-resilience-external-control
 - harness-engineering/agent-state-context-evidence-propagation-mechanisms ↔ harness-engineering/ai-agent-local-memory-module-session-context
 - harness-engineering/agent-state-context-evidence-propagation-mechanisms ↔ harness-engineering/markdown-driven-ai-agent-goal-harness
 - harness-engineering/agent-state-context-evidence-propagation-mechanisms ↔ harness-engineering/ai-harness-deterministic-state-reproduction
@@ -4482,7 +4428,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/agentic-trigger-skip-dual-condition-homeostasis ↔ infrastructure/agentic-git-commit-body-dispatch-transport
 - harness-engineering/agentic-trigger-skip-dual-condition-homeostasis ↔ infrastructure/agentic-retro-soft-scheduling-recommendation-signal
 - harness-engineering/ai-agent-3-layer-orchestration-kit-adoption-strategy ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- harness-engineering/ai-agent-3-layer-orchestration-kit-adoption-strategy ↔ agents/llm-multi-agent-system-design-orchestration-patterns
 - harness-engineering/ai-agent-3-layer-orchestration-kit-adoption-strategy ↔ agents/ai-agent-parallel-task-orchestration-and-auto-merge
 - harness-engineering/ai-agent-3-layer-orchestration-kit-adoption-strategy ↔ agents/ai-agent-context-window-optimization-session-longevity
 - harness-engineering/ai-agent-3-layer-orchestration-kit-adoption-strategy ↔ harness-engineering/hub-worker-automation-loop-resilience-external-control
@@ -5052,6 +4997,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/gpu-resource-optimization-large-scale-ai-serving ↔ harness-engineering/large-scale-ai-model-serving-harness-optimization
 - harness-engineering/gpu-resource-optimization-large-scale-ai-serving ↔ harness-engineering/llm-inference-cost-optimization-production-infra
 - harness-engineering/gpu-resource-optimization-large-scale-ai-serving ↔ harness-engineering/dynamic-load-balancing-harness-llm-workloads
+- harness-engineering/gvs5h-llm-agent-collaboration-system-prototype ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - harness-engineering/harness-level-loop-playbook-worker-orchestration ↔ harness-engineering/agentic-loop-analytical-chain-lite-mode
 - harness-engineering/harness-level-loop-playbook-worker-orchestration ↔ context-engineering/hub-worker-compounding-pattern
 - harness-engineering/harness-level-loop-playbook-worker-orchestration ↔ agents/enterprise-agent-management-patterns-llm-orchestration
@@ -5445,7 +5391,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/llm-tooling-harness-complex-api-integration ↔ harness-engineering/llm-api-reliability-policy-retry-logic-implementation
 - harness-engineering/llm-workflow-orchestration-harness-production-patterns ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications ↔ agents/multi-stage-agent-task-planning-execution-patterns
-- harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications ↔ agents/ai-agent-external-tool-integration-patterns
 - harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications ↔ harness-engineering/multi-llm-api-standardization-harness-architecture
 - harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications ↔ harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows
@@ -6559,6 +6504,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - project-ops/streamlined-ai-agent-harness-design ↔ agents/ai-agent-control-validation-mechanisms
 - project-ops/twelve-factor-app-playbook-worker-integration ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - project-ops/twelve-factor-app-playbook-worker-integration ↔ agents/distributed-ai-harness-design
+- project-ops/twelve-factor-app-playbook-worker-integration ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - project-ops/unleash-feature-flag-system-adoption-review ↔ evaluation/abto-llm-ab-testing-output-quality-cost-optimization
 - project-ops/unleash-feature-flag-system-adoption-review ↔ harness-engineering/ai-model-performance-monitoring-ab-testing-harness
 - project-ops/unleash-feature-flag-system-adoption-review ↔ prompt-engineering/gpt-5-6-model-evaluation-ab-testing-strategy

@@ -155,7 +155,10 @@ describe("실 위키 회귀 — 수동 통합 8쌍 재현", () => {
   const present = PAIRS.filter(([a, b]) => bySlug.has(a) && bySlug.has(b));
 
   it.skipIf(present.length === 0)("원본을 되살린 풀에서 8쌍 전부 상호 최근접 ≥ 기본 임계값", () => {
-    const pool = [...active, ...present.flatMap(([a]) => bySlug.get(a) ?? [])];
+    // 통합 받은 쪽(b)도 나중에 다른 글로 연쇄 통합돼 archived 일 수 있다 (cycle 1808) — 둘 다 되살린다
+    const activeSlugs = new Set(active.map((x: { slug: string }) => x.slug));
+    const revived = [...new Set(present.flat())].filter((s) => !activeSlugs.has(s));
+    const pool = [...active, ...revived.flatMap((s) => bySlug.get(s) ?? [])];
     const found = new Set(findSemanticDuplicatePairs(pool).map((p) => [p.a, p.b].sort().join(" ")));
     const missed = present.filter(([a, b]) => !found.has([a, b].sort().join(" ")));
     expect(missed).toEqual([]);

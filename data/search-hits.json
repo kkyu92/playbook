@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1394,
+  "totalInvocations": 1395,
   "skipped": 33,
-  "searched": 1361,
-  "hit": 749,
+  "searched": 1362,
+  "hit": 750,
   "noMatch": 612,
-  "lastUpdated": "2026-12-18T19:49:17.496Z",
+  "lastUpdated": "2026-12-19T18:41:03.108Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -423,7 +423,7 @@
     "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1,
     "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 3,
     "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 3,
-    "agents/multi-agent-task-orchestration-delegation-patterns": 1,
+    "agents/multi-agent-task-orchestration-delegation-patterns": 2,
     "harness-engineering/distributed-harness-patterns-for-llm-applications": 1,
     "data-engineering/vector-db-embedding-data-optimization-patterns": 2,
     "reports/week-2026-43": 1,
@@ -444,7 +444,7 @@
     "project-ops/mlops-pipeline-design-ai-model-deployment-monitoring": 1,
     "agents/multimodal-agent-vision-language-reasoning-patterns": 1,
     "journal/playbook-journal-062-ci-pnpm-audit-410-gone-npm-endpoint-incident-25-fi": 1,
-    "agents/llm-multi-agent-system-design-orchestration-patterns": 1,
+    "agents/llm-multi-agent-system-design-orchestration-patterns": 2,
     "agents/multi-agent-collaboration-protocol-design": 1,
     "reports/week-2026-51": 1,
     "prompt-engineering/cot-prompting-complex-reasoning-patterns": 1,
@@ -526,7 +526,8 @@
     "evaluation/llm-output-hallucination-prevention-validation-pipeline": 2,
     "evaluation/real-time-llm-hallucination-evaluation-pipeline": 2,
     "harness-engineering/llm-workflow-orchestration-harness-production-patterns": 1,
-    "harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications": 1
+    "harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications": 1,
+    "agents/optimizing-multi-agent-task-delegation": 1
   },
   "noMatchQueries": [
     {
@@ -648,6 +649,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 173,
-  "totalQueries": 1438
+  "keywordSearched": 174,
+  "totalQueries": 1439
 }
