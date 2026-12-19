@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1395,
+  "totalInvocations": 1396,
   "skipped": 33,
-  "searched": 1362,
-  "hit": 750,
+  "searched": 1363,
+  "hit": 751,
   "noMatch": 612,
-  "lastUpdated": "2026-12-19T18:41:03.108Z",
+  "lastUpdated": "2026-12-19T18:48:44.839Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -374,7 +374,7 @@
     "harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving": 1,
     "harness-engineering/stable-ai-model-canary-deployment-harness": 1,
     "harness-engineering/ai-model-performance-monitoring-automated-rollback": 1,
-    "agents/multi-agent-reliability-conflict-resolution-patterns": 1,
+    "agents/multi-agent-reliability-conflict-resolution-patterns": 2,
     "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 9,
     "infrastructure/claude-code-commit-message-hermes-md-monitoring-remediation": 1,
     "journal/playbook-journal-010-title-outdated-title-b": 2,
@@ -446,7 +446,7 @@
     "journal/playbook-journal-062-ci-pnpm-audit-410-gone-npm-endpoint-incident-25-fi": 1,
     "agents/llm-multi-agent-system-design-orchestration-patterns": 2,
     "agents/multi-agent-collaboration-protocol-design": 1,
-    "reports/week-2026-51": 1,
+    "reports/week-2026-51": 2,
     "prompt-engineering/cot-prompting-complex-reasoning-patterns": 1,
     "harness-engineering/claude-code-prompt-performance-degradation-prevention": 1,
     "prompt-engineering/claude-fable-5-safeguards-prompt-engineering-recalibration": 1,
@@ -649,6 +649,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 174,
-  "totalQueries": 1439
+  "keywordSearched": 175,
+  "totalQueries": 1440
 }

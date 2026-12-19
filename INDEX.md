@@ -1,5 +1,5 @@
 # Playbook Wiki Index
-Updated: 2026-12-19T18:43:43.073Z
+Updated: 2026-12-19T18:54:32.883Z
 
 ## 엔트리 (1155개)
 
@@ -656,7 +656,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Multi-Agent Collaboration with Claude Fable 5.2 — Scalable Orchestration Patterns](wiki/agents/claude-fable-multi-agent-collaboration-patterns) — confidence: 1, status: draft
 - [코딩 에이전트의 코드 기반 작업 처리 패턴 - Harness 설계 및 구현 전략](wiki/agents/code-based-agent-task-patterns-harness-design) — confidence: 1, status: draft
 - [코딩 에이전트 병목 현상 해결 — 태스크 관리 및 모델 위임 전략](wiki/agents/coding-agent-bottleneck-resolution-task-management) — confidence: 1, status: draft
-- [다중 에이전트 시스템: 협업 및 충돌 해결 디자인 패턴](wiki/agents/collaboration-conflict-resolution-multi-agent-systems) — confidence: 1, status: draft
+- [다중 에이전트 충돌 해결 — 같은 데이터에 동시에 쓸 때, 판단이 갈릴 때, 서로 기다릴 때](wiki/agents/collaboration-conflict-resolution-multi-agent-systems) — confidence: 2, status: draft
 - [자율 에이전트 워크플로우 설계 — 협업 태스크 오케스트레이션 및 최적화](wiki/agents/collaborative-agent-workflow-design-orchestration) — confidence: 1, status: archived
 - [Concurrent & Fault-Tolerant AI Service Workflows: Design Patterns for Robustness](wiki/agents/concurrent-fault-tolerant-ai-workflow-design-patterns) — confidence: 1, status: draft
 - [LLM 에이전트용 Datalog 기반 영구 메모리 — 일관성 및 신뢰성 확보](wiki/agents/datalog-persistent-memory-llm-agents-state) — confidence: 1, status: draft
@@ -753,7 +753,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [멀티 에이전트 협업 시스템 — 설계 원칙 및 구현 전략](wiki/agents/multi-agent-collaboration-system-design-strategies) — confidence: 1, status: archived
 - [멀티 에이전트 통신 충돌 해결 패턴 — 분산 에이전트 시스템의 조정 및 합의 아키텍처](wiki/agents/multi-agent-communication-conflict-resolution-patterns-h7hc) — confidence: 1, status: archived
 - [Multi-Agent Communication Conflict Resolution Patterns — Design Strategies for Reliable Agent Systems](wiki/agents/multi-agent-communication-conflict-resolution-patterns-li7y) — confidence: 1, status: archived
-- [멀티 에이전트 통신 충돌 해결 패턴 — 오케스트레이션 안정성 확보](wiki/agents/multi-agent-communication-conflict-resolution-patterns) — confidence: 1, status: draft
+- [멀티 에이전트 통신 충돌 해결 패턴 — 오케스트레이션 안정성 확보](wiki/agents/multi-agent-communication-conflict-resolution-patterns) — confidence: 1, status: archived
 - [멀티 에이전트 통신 오류 처리 패턴 — 메시지 기반 복원력 설계](wiki/agents/multi-agent-communication-error-handling-patterns) — confidence: 1, status: draft
 - [멀티 에이전트 시스템 의사결정 조정 패턴 — 복잡한 협업 디자인 가이드](wiki/agents/multi-agent-decision-coordination-pattern-design) — confidence: 1, status: archived
 - [Multi-Agent Systems: Decision-Making Design Patterns](wiki/agents/multi-agent-decision-making-patterns) — confidence: 1, status: archived
@@ -761,13 +761,13 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [멀티 에이전트 시스템 상호작용 패턴 — 협업 AI 설계를 위한 방법론](wiki/agents/multi-agent-interaction-patterns-design-methodologies) — confidence: 1, status: archived
 - [Multi-Agent Collaboration — LLM 기반 시스템의 효율적 협업 패턴 설계](wiki/agents/multi-agent-llm-collaboration-pattern-design-complex-tasks) — confidence: 1, status: archived
 - [Multi-Agent Redundancy Detection - Cost Optimization through Trace Analysis](wiki/agents/multi-agent-redundancy-detection-cost-optimization) — confidence: 1, status: draft
-- [Multi-Agent System Reliability and Conflict Resolution Patterns — Stable Operations in Complex Environments](wiki/agents/multi-agent-reliability-conflict-resolution-patterns) — confidence: 1, status: draft
+- [Multi-Agent System Reliability and Conflict Resolution Patterns — Stable Operations in Complex Environments](wiki/agents/multi-agent-reliability-conflict-resolution-patterns) — confidence: 1, status: archived
 - [Multi-Agent System Reliability: Collaborative Design Patterns for Robust AI Orchestration](wiki/agents/multi-agent-reliable-collaboration-coordination-patterns) — confidence: 1, status: archived
 - [다중 에이전트 시스템: 효과적인 역할 부여 및 협업 패턴 디자인](wiki/agents/multi-agent-role-collaboration-design-patterns) — confidence: 1, status: archived
 - [Multi-Agent System Design — Role Assignment and Collaboration Patterns](wiki/agents/multi-agent-role-collaboration-patterns) — confidence: 1, status: archived
 - [멀티 에이전트 시스템 상태 관리 — 공유 상태와 충돌 해결 패턴](wiki/agents/multi-agent-state-synchronization-conflict-resolution-6ofd) — confidence: 1, status: archived
 - [멀티 에이전트 상태 동기화 및 충돌 해결 — 분산 에이전트 아키텍처 패턴](wiki/agents/multi-agent-state-synchronization-conflict-resolution-w9o7) — confidence: 1, status: archived
-- [멀티 에이전트 상태 동기화 및 충돌 해결 패턴 — 분산 에이전트 환경의 정합성 보장](wiki/agents/multi-agent-state-synchronization-conflict-resolution) — confidence: 1, status: draft
+- [멀티 에이전트 상태 동기화 및 충돌 해결 패턴 — 분산 에이전트 환경의 정합성 보장](wiki/agents/multi-agent-state-synchronization-conflict-resolution) — confidence: 1, status: archived
 - [멀티 에이전트 시스템: 복잡한 AI 문제 해결을 위한 협업 및 조정 패턴](wiki/agents/multi-agent-system-collaboration-coordination-patterns) — confidence: 1, status: archived
 - [Multi-Agent System Collaboration: Efficient Pattern Design](wiki/agents/multi-agent-system-efficient-collaboration-patterns) — confidence: 1, status: archived
 - [Multi-Agent System Communication — Efficient Collaboration Patterns Design](wiki/agents/multi-agent-system-efficient-communication-collaboration) — confidence: 1, status: archived
@@ -1446,7 +1446,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-output-versioning-deltadb-concepts ↔ evaluation/semantic-versioning-code-drift-detection
 - agents/ai-agent-output-versioning-deltadb-concepts ↔ harness-engineering/agent-knowledge-hub-integrity-audit-system
 - agents/ai-agent-output-versioning-deltadb-concepts ↔ context-engineering/rag-agent-memory-version-control-lambdadb
-- agents/ai-agent-output-versioning-deltadb-concepts ↔ agents/multi-agent-state-synchronization-conflict-resolution
+- agents/ai-agent-output-versioning-deltadb-concepts ↔ agents/collaboration-conflict-resolution-multi-agent-systems
 - agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ agents/collaboration-conflict-resolution-multi-agent-systems
 - agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ harness-engineering/flowcraft-metaprompt-visualization-workflow-optimization
 - agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ harness-engineering/ai-team-management-chief-agent-operator-principles
@@ -1455,7 +1455,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ agents/llm-agent-workflow-management-validation
 - agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ agents/coding-agent-bottleneck-resolution-task-management
 - agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ harness-engineering/claude-code-parallel-execution-resource-bulkhead-pattern
-- agents/ai-agent-parallel-task-orchestration-and-auto-merge ↔ agents/multi-agent-state-synchronization-conflict-resolution
 - agents/ai-agent-persistent-memory-automated-context-management ↔ agents/datalog-persistent-memory-llm-agents-state
 - agents/ai-agent-persistent-memory-automated-context-management ↔ context-engineering/file-based-agent-memory-management
 - agents/ai-agent-persistent-memory-automated-context-management ↔ agents/llm-agent-robust-memory-decision-systems-design
@@ -1482,7 +1481,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-rag-integration-hallucination-reduction ↔ harness-engineering/llm-hallucination-reduction-data-tool-harness-patterns
 - agents/ai-agent-rag-integration-hallucination-reduction ↔ data-engineering/mcp-korean-public-api-data-interpretation-ai-agent
 - agents/ai-agent-robust-tool-error-recovery ↔ evaluation/agent-execution-logging-recovery-system
-- agents/ai-agent-robust-tool-error-recovery ↔ agents/multi-agent-reliability-conflict-resolution-patterns
+- agents/ai-agent-robust-tool-error-recovery ↔ agents/collaboration-conflict-resolution-multi-agent-systems
 - agents/ai-agent-robust-tool-error-recovery ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/ai-agent-robust-tool-error-recovery ↔ harness-engineering/agent-harness-self-evolution-execution-feedback
 - agents/ai-agent-robust-tool-error-recovery ↔ prompt-engineering/llm-tool-calling-accuracy-cost-optimization
@@ -1704,7 +1703,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/autonomous-agent-reliability-stability-patterns ↔ agents/autonomous-agent-uncertainty-decision-patterns
 - agents/autonomous-agent-reliability-stability-patterns ↔ agents/llm-agent-robust-memory-decision-systems-design
 - agents/autonomous-agent-reliability-stability-patterns ↔ harness-engineering/llm-harness-architecture-enhancement-roadmap
-- agents/autonomous-agent-reliability-stability-patterns ↔ agents/multi-agent-reliability-conflict-resolution-patterns
+- agents/autonomous-agent-reliability-stability-patterns ↔ agents/collaboration-conflict-resolution-multi-agent-systems
 - agents/autonomous-agent-reliability-stability-patterns ↔ agents/ai-agent-robust-tool-error-recovery
 - agents/autonomous-agent-reliable-tool-use-patterns ↔ agents/advanced-ai-agent-tool-use-patterns
 - agents/autonomous-agent-reliable-tool-use-patterns ↔ agents/llm-agent-stable-tool-use-production-environments
@@ -1765,13 +1764,13 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/coding-agent-bottleneck-resolution-task-management ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/coding-agent-bottleneck-resolution-task-management ↔ harness-engineering/dynamic-ai-model-routing-cost-performance
 - agents/coding-agent-bottleneck-resolution-task-management ↔ harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees
-- agents/collaboration-conflict-resolution-multi-agent-systems ↔ context-engineering/agentic-cycle-state-json-carry-over-design
-- agents/collaboration-conflict-resolution-multi-agent-systems ↔ agents/multi-persona-llm-output-validation-enhancement
-- agents/collaboration-conflict-resolution-multi-agent-systems ↔ context-engineering/claude-code-agent-view-worker-management-integration
 - agents/collaboration-conflict-resolution-multi-agent-systems ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/collaboration-conflict-resolution-multi-agent-systems ↔ agents/multi-agent-collaboration-complex-task-patterns
+- agents/collaboration-conflict-resolution-multi-agent-systems ↔ context-engineering/agentic-push-defer-divergence-concurrent-writes
+- agents/collaboration-conflict-resolution-multi-agent-systems ↔ agents/concurrent-fault-tolerant-ai-workflow-design-patterns
 - agents/collaboration-conflict-resolution-multi-agent-systems ↔ agents/reliable-multi-agent-interaction-patterns
-- agents/collaboration-conflict-resolution-multi-agent-systems ↔ agents/multi-agent-communication-conflict-resolution-patterns
+- agents/collaboration-conflict-resolution-multi-agent-systems ↔ agents/multi-agent-system-error-minimization-patterns
+- agents/collaboration-conflict-resolution-multi-agent-systems ↔ agents/production-multi-ai-agent-collaboration-system-design
+- agents/collaboration-conflict-resolution-multi-agent-systems ↔ context-engineering/agentic-cycle-state-json-carry-over-design
 - agents/collaborative-agent-workflow-design-orchestration ↔ agents/multi-agent-collaboration-system-design-patterns
 - agents/collaborative-agent-workflow-design-orchestration ↔ agents/multi-agent-collaboration-protocol-design
 - agents/collaborative-agent-workflow-design-orchestration ↔ agents/multi-agent-task-collaboration-coordination-strategies
@@ -1792,9 +1791,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/concurrent-fault-tolerant-ai-workflow-design-patterns ↔ agents/multi-stage-agent-task-scheduling-monitoring
 - agents/concurrent-fault-tolerant-ai-workflow-design-patterns ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - agents/concurrent-fault-tolerant-ai-workflow-design-patterns ↔ agents/multi-agent-system-error-minimization-patterns
-- agents/concurrent-fault-tolerant-ai-workflow-design-patterns ↔ agents/multi-agent-reliability-conflict-resolution-patterns
 - agents/concurrent-fault-tolerant-ai-workflow-design-patterns ↔ agents/ai-agent-robust-tool-error-recovery
-- agents/concurrent-fault-tolerant-ai-workflow-design-patterns ↔ agents/multi-agent-communication-conflict-resolution-patterns
 - agents/designing-multi-agent-collaboration-patterns-complex-tasks ↔ agents/multi-agent-collaboration-complex-problem-solving
 - agents/designing-multi-agent-collaboration-patterns-complex-tasks ↔ agents/collaboration-conflict-resolution-multi-agent-systems
 - agents/designing-multi-agent-collaboration-patterns-complex-tasks ↔ agents/multi-agent-system-efficient-communication-collaboration
@@ -2193,6 +2190,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-agent-collaboration-complex-problem-solving ↔ agents/multi-agent-collaboration-system-design-patterns
 - agents/multi-agent-collaboration-complex-task-patterns ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/multi-agent-collaboration-complex-task-patterns ↔ agents/multi-stage-agent-task-planning-execution-patterns
+- agents/multi-agent-collaboration-complex-task-patterns ↔ agents/collaboration-conflict-resolution-multi-agent-systems
 - agents/multi-agent-collaboration-complex-task-patterns ↔ context-engineering/agentic-multi-agent-chain-pool-ecosystem-specialization
 - agents/multi-agent-collaboration-complex-task-patterns ↔ infrastructure/meta-muse-ember-multimodal-parallel-architecture
 - agents/multi-agent-collaboration-complex-task-patterns ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
@@ -2292,9 +2290,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-agent-communication-conflict-resolution-patterns-li7y ↔ agents/multi-agent-reliability-conflict-resolution-patterns
 - agents/multi-agent-communication-conflict-resolution-patterns-li7y ↔ agents/robust-multi-agent-collaboration-coordination-patterns
 - agents/multi-agent-communication-conflict-resolution-patterns-li7y ↔ agents/multi-agent-task-delegation-coordination-patterns
-- agents/multi-agent-communication-conflict-resolution-patterns ↔ agents/multi-agent-reliability-conflict-resolution-patterns
-- agents/multi-agent-communication-conflict-resolution-patterns ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/multi-agent-communication-conflict-resolution-patterns ↔ agents/multi-agent-state-synchronization-conflict-resolution
+- agents/multi-agent-communication-conflict-resolution-patterns ↔ agents/collaboration-conflict-resolution-multi-agent-systems
 - agents/multi-agent-communication-error-handling-patterns ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/multi-agent-communication-error-handling-patterns ↔ harness-engineering/realtime-llm-pipeline-robust-error-recovery-patterns
 - agents/multi-agent-communication-error-handling-patterns ↔ evaluation/agent-execution-logging-recovery-system
@@ -2335,10 +2331,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-agent-redundancy-detection-cost-optimization ↔ evaluation/llm-agent-observability-spanlens-trace-monitoring
 - agents/multi-agent-redundancy-detection-cost-optimization ↔ agents/multi-agent-system-error-minimization-patterns
 - agents/multi-agent-reliability-conflict-resolution-patterns ↔ agents/collaboration-conflict-resolution-multi-agent-systems
-- agents/multi-agent-reliability-conflict-resolution-patterns ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/multi-agent-reliability-conflict-resolution-patterns ↔ agents/multi-agent-system-error-minimization-patterns
-- agents/multi-agent-reliability-conflict-resolution-patterns ↔ agents/production-multi-ai-agent-collaboration-system-design
-- agents/multi-agent-reliability-conflict-resolution-patterns ↔ agents/multi-agent-state-synchronization-conflict-resolution
 - agents/multi-agent-reliable-collaboration-coordination-patterns ↔ agents/collaboration-conflict-resolution-multi-agent-systems
 - agents/multi-agent-reliable-collaboration-coordination-patterns ↔ agents/robust-multi-agent-collaboration-coordination-patterns
 - agents/multi-agent-reliable-collaboration-coordination-patterns ↔ agents/multi-agent-role-collaboration-design-patterns
@@ -2368,7 +2360,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-agent-state-synchronization-conflict-resolution-w9o7 ↔ agents/multi-agent-communication-conflict-resolution-patterns
 - agents/multi-agent-state-synchronization-conflict-resolution-w9o7 ↔ agents/multi-agent-reliability-conflict-resolution-patterns
 - agents/multi-agent-state-synchronization-conflict-resolution-w9o7 ↔ agents/ai-agent-output-versioning-deltadb-concepts
-- agents/multi-agent-state-synchronization-conflict-resolution ↔ context-engineering/agentic-push-defer-divergence-concurrent-writes
+- agents/multi-agent-state-synchronization-conflict-resolution ↔ agents/collaboration-conflict-resolution-multi-agent-systems
 - agents/multi-agent-system-collaboration-coordination-patterns ↔ agents/ai-agent-parallel-task-orchestration-and-auto-merge
 - agents/multi-agent-system-collaboration-coordination-patterns ↔ agents/robust-multi-agent-system-design-complex-workflows
 - agents/multi-agent-system-collaboration-coordination-patterns ↔ agents/robust-multi-agent-collaboration-coordination-patterns
@@ -2526,6 +2518,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-persona-llm-output-validation-enhancement ↔ evaluation/llm-response-quality-automated-evaluation-metrics-design-str
 - agents/multi-persona-llm-output-validation-enhancement ↔ project-ops/claude-goal-playbook-worker-automation
 - agents/multi-persona-llm-output-validation-enhancement ↔ prompt-engineering/llm-output-validation-prompt-constraints-robustness
+- agents/multi-persona-llm-output-validation-enhancement ↔ agents/collaboration-conflict-resolution-multi-agent-systems
 - agents/multi-persona-llm-output-validation-enhancement ↔ prompt-engineering/claude-code-output-conciseness-readability-refinement
 - agents/multi-stage-agent-decision-logic-design ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/multi-stage-agent-task-planning-execution-patterns ↔ agents/ai-agent-external-tool-integration-patterns
@@ -3224,6 +3217,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - context-engineering/claude-code-agent-persistent-memory-ctx-integration ↔ harness-engineering/recursive-self-improvement-harness-enhancement
 - context-engineering/claude-code-agent-persistent-memory-ctx-integration ↔ prompt-engineering/pseudocode-driven-ai-coding-control-experiment
 - context-engineering/claude-code-agent-persistent-memory-ctx-integration ↔ harness-engineering/claude-code-agents-md-telemetry-dependency-remediation
+- context-engineering/claude-code-agent-view-worker-management-integration ↔ agents/collaboration-conflict-resolution-multi-agent-systems
 - context-engineering/claude-code-agent-view-worker-management-integration ↔ infrastructure/claude-code-ctx-plugin-context-persistence
 - context-engineering/claude-code-agent-view-worker-management-integration ↔ frontend-ai/ai-inference-visualization-design-patterns
 - context-engineering/claude-code-harness-component-visibility-ccinv ↔ infrastructure/claude-code-ctx-plugin-context-persistence
