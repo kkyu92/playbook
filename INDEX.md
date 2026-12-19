@@ -1,5 +1,5 @@
 # Playbook Wiki Index
-Updated: 2026-12-19T18:54:32.883Z
+Updated: 2026-12-19T19:06:28.401Z
 
 ## 엔트리 (1155개)
 
@@ -279,7 +279,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Dynamic Load Balancing Harness — Adaptive Resource Management for Large-scale LLM Workloads](wiki/harness-engineering/dynamic-load-balancing-harness-llm-workloads) — confidence: 1, status: archived
 - [LLM Orchestration — Dynamic Prompt Routing Patterns](wiki/harness-engineering/dynamic-prompt-routing-llm-orchestration-patterns) — confidence: 1, status: draft
 - [AI 모델 배포를 위한 동적 스케일링 하네스 — 유연한 자원 관리 패턴](wiki/harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns) — confidence: 1, status: draft
-- [대규모 LLM 배포 – 효율적인 MLOps 파이프라인 구축 전략](wiki/harness-engineering/efficient-large-scale-llm-deployment-mlops) — confidence: 1, status: draft
+- [LLM 서비스 배포 파이프라인 — 새 버전을 올리고 되돌리는 기준을 숫자로 정하기](wiki/harness-engineering/efficient-large-scale-llm-deployment-mlops) — confidence: 2, status: draft
 - [다중 LLM API 연동 — 엔터프라이즈 하네스 아키텍처 설계](wiki/harness-engineering/enterprise-multi-llm-api-integration-harness-design) — confidence: 1, status: archived
 - [FlowCraft: 메타프롬프트 시각화 및 에이전트 워크플로우 최적화](wiki/harness-engineering/flowcraft-metaprompt-visualization-workflow-optimization) — confidence: 1, status: draft
 - [Flutter/Flame 게임 출시 하네스 분석 — Claude Code 통합 최적화 전략](wiki/harness-engineering/flutter-flame-game-launch-harness-claude-code-optimization) — confidence: 1, status: draft
@@ -330,7 +330,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [LLM 앱 모니터링 — 호출마다 남길 기록, 틀리기 쉬운 계측, 알림 기준](wiki/harness-engineering/llm-app-performance-monitoring-system) — confidence: 1, status: draft
 - [LLM 애플리케이션 CI/CD 워크플로우 설계 — 안정적인 운영을 위한 지속적 통합 및 배포](wiki/harness-engineering/llm-application-cicd-workflow-design-patterns) — confidence: 1, status: archived
 - [LLM 애플리케이션 에러 처리 — 견고한 프로덕션 시스템을 위한 예외 처리 패턴](wiki/harness-engineering/llm-application-error-exception-handling-patterns) — confidence: 1, status: draft
-- [LLM 애플리케이션 MLOps 파이프라인 구축 — 안정적인 운영 및 지속 가능한 개선](wiki/harness-engineering/llm-application-mlops-pipeline-build-strategy) — confidence: 1, status: draft
+- [LLM 애플리케이션 MLOps 파이프라인 구축 — 안정적인 운영 및 지속 가능한 개선](wiki/harness-engineering/llm-application-mlops-pipeline-build-strategy) — confidence: 1, status: archived
 - [LLM 애플리케이션 CI/CD — 신뢰성 높은 배포 파이프라인 구축](wiki/harness-engineering/llm-application-reliable-ci-cd-deployment-pipelines) — confidence: 1, status: archived
 - [LLM 애플리케이션 배포 — 안정성 강화를 위한 CI/CD 파이프라인 구축](wiki/harness-engineering/llm-application-stable-deployment-cicd-pipeline) — confidence: 1, status: archived
 - [LLM 애플리케이션: 상태 관리 및 세션 지속성 구현 전략](wiki/harness-engineering/llm-application-state-management-session-persistence) — confidence: 1, status: draft
@@ -419,7 +419,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [AI Model Safety & Reliability — Real-time Stream Validation Harness Pattern](wiki/harness-engineering/realtime-ai-model-safety-validation-stream-harness) — confidence: 1, status: draft
 - [Real-time AI Services: Automated Deployment and Rollback for Stability](wiki/harness-engineering/realtime-ai-service-automated-deployment-rollback) — confidence: 1, status: draft
 - [Real-time AI Harness — 스트림 처리 디자인 패턴](wiki/harness-engineering/realtime-data-stream-ai-harness-design-patterns) — confidence: 1, status: draft
-- [AI 모델 배포 Harness: 실시간 피드백 루프를 통한 지속적 개선](wiki/harness-engineering/realtime-feedback-ai-deployment-harness) — confidence: 1, status: draft
+- [AI 모델 배포 Harness: 실시간 피드백 루프를 통한 지속적 개선](wiki/harness-engineering/realtime-feedback-ai-deployment-harness) — confidence: 1, status: archived
 - [실시간 대규모 AI 모델 서빙 하네스: 아키텍처 및 모범 사례](wiki/harness-engineering/realtime-large-scale-ai-model-serving-harness-patterns) — confidence: 1, status: archived
 - [LLM 애플리케이션 실시간 성능 모니터링 및 최적화: 안정성과 효율성 확보](wiki/harness-engineering/realtime-llm-app-performance-monitoring-optimization) — confidence: 1, status: archived
 - [LLM 실시간 추론 — 배포 및 모니터링 디자인 패턴](wiki/harness-engineering/realtime-llm-inference-deployment-monitoring-patterns) — confidence: 1, status: archived
@@ -885,7 +885,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [LLM 추론 신뢰성 검증 하네스 — 견고한 설계 및 구현](wiki/evaluation/llm-inference-reliability-validation-harness) — confidence: 1, status: draft
 - [LLM Data Pipeline Engineering - Input and Output Design Patterns](wiki/evaluation/llm-input-output-data-pipeline-design-patterns) — confidence: 1, status: draft
 - [LLM Judgment & Code Verification Separation Architecture: Mitigating Hallucinations in Agents](wiki/evaluation/llm-judgment-code-verification-separation-architecture) — confidence: 1, status: draft
-- [LLM Ops 파이프라인 디자인 패턴 — 프로덕션 LLM 서비스의 효율적 운영 전략](wiki/evaluation/llm-ops-pipeline-design-patterns-production-strategy) — confidence: 1, status: draft
+- [LLM Ops 파이프라인 디자인 패턴 — 프로덕션 LLM 서비스의 효율적 운영 전략](wiki/evaluation/llm-ops-pipeline-design-patterns-production-strategy) — confidence: 1, status: archived
 - [LLM 출력 신뢰도: 내부 확신 점수 재평가 및 외부 검증 강화](wiki/evaluation/llm-output-confidence-external-validation-enhancement) — confidence: 1, status: archived
 - [LLM 출력 콘텐츠 품질 검증 확장: 고급 AI 기반 주관적 평가 통합](wiki/evaluation/llm-output-content-quality-validation-extension) — confidence: 1, status: draft
 - [LLM Output Validation — AI 윤리 및 API 정책 준수 가드 테스트 강화](wiki/evaluation/llm-output-ethical-compliance-guardrails) — confidence: 1, status: draft
@@ -1065,7 +1065,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [AI Code Responsibility — Guard Test Implementation for Platform Compliance](wiki/project-ops/ai-code-accountability-platform-regulation-guardrails) — confidence: 1, status: draft
 - [AI 에이전트가 남긴 git worktree 안전하게 정리하기](wiki/project-ops/ai-coding-agent-worktree-cleanup-automation) — confidence: 1, status: draft
 - [AI Model Serving Harness: 엔터프라이즈 환경에서의 배포 및 관리 전략](wiki/project-ops/ai-model-serving-harness-enterprise-deployment-management) — confidence: 1, status: archived
-- [AI Model Serving: MLOps Pipeline Design Patterns for Real-time Services](wiki/project-ops/ai-model-serving-mlops-pipeline-design-patterns) — confidence: 1, status: draft
+- [AI Model Serving: MLOps Pipeline Design Patterns for Real-time Services](wiki/project-ops/ai-model-serving-mlops-pipeline-design-patterns) — confidence: 1, status: archived
 - [AI-Native Engineering Workflow Automation — 품질 및 효율성 향상 전략](wiki/project-ops/ai-native-engineering-workflow-automation-quality) — confidence: 1, status: draft
 - [AI-Powered Git Pre-Push Validation Pipeline — 코드 품질 및 워크플로 자동화](wiki/project-ops/ai-powered-git-pre-push-validation-pipeline) — confidence: 1, status: draft
 - [AI 프로젝트 기획 및 로드맵 — 성공적인 초기 전략 수립](wiki/project-ops/ai-project-planning-roadmap-initial-strategy) — confidence: 1, status: draft
@@ -1092,7 +1092,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [LLM Privacy & Agent Access Control 
 — Guardrail Implementation Strategies](wiki/project-ops/llm-privacy-agent-access-control-guardrails) — confidence: 1, status: draft
 - [LLM 프라이버시 설정 드리프트 감지 — 자동화된 모니터링 및 알림](wiki/project-ops/llm-privacy-setting-drift-detection-monitoring) — confidence: 1, status: draft
-- [MLOps Pipeline Design — AI 모델 배포 및 모니터링 전략](wiki/project-ops/mlops-pipeline-design-ai-model-deployment-monitoring) — confidence: 1, status: draft
+- [MLOps Pipeline Design — AI 모델 배포 및 모니터링 전략](wiki/project-ops/mlops-pipeline-design-ai-model-deployment-monitoring) — confidence: 1, status: archived
 - [LLM API Cost Optimization — Moat 서비스 도입 검토 및 비용 효율성 분석](wiki/project-ops/moat-llm-api-cost-optimization-evaluation) — confidence: 1, status: draft
 - [멀티 에이전트 세션 통합 관리 — session-hub 기반 관제탑 워크플로 연동](wiki/project-ops/multi-agent-session-integration-management-session-hub) — confidence: 1, status: draft
 - [오픈소스 공급망 보안 강화 — LLM 개발 툴 안전성 확보 전략](wiki/project-ops/open-source-supply-chain-security-llm-tools-hardening) — confidence: 1, status: draft
@@ -1291,7 +1291,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-artifacts-local-hosting-validation-pipeline ↔ harness-engineering/llm-app-automated-regression-testing
 - agents/ai-agent-artifacts-local-hosting-validation-pipeline ↔ harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees
 - agents/ai-agent-artifacts-local-hosting-validation-pipeline ↔ evaluation/llm-output-validation-pipeline-enhancement
-- agents/ai-agent-artifacts-local-hosting-validation-pipeline ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
+- agents/ai-agent-artifacts-local-hosting-validation-pipeline ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - agents/ai-agent-artifacts-local-hosting-validation-pipeline ↔ context-engineering/claude-code-harness-large-codebase-architecture-patterns
 - agents/ai-agent-code-knowledge-graph-integration-efficiency ↔ agents/ai-agent-external-tool-integration-patterns
 - agents/ai-agent-code-knowledge-graph-integration-efficiency ↔ context-engineering/jit-embedding-retrieval-context-cost-scale-invariant
@@ -2629,7 +2629,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multimodal-ai-model-serving-architecture-patterns ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - agents/multimodal-ai-model-serving-architecture-patterns ↔ android-ai/gomodel-llm-gateway-introduction-strategy
 - agents/multimodal-ai-model-serving-architecture-patterns ↔ prompt-engineering/multimodal-prompt-engineering-complex-problem-solving
-- agents/multimodal-ai-model-serving-architecture-patterns ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
 - agents/multimodal-ai-model-serving-architecture-patterns ↔ agents/multimodal-ai-orchestration-design-patterns
 - agents/multimodal-ai-model-serving-architecture-patterns ↔ harness-engineering/llm-deployment-caching-strategies-inference-optimization
 - agents/multimodal-ai-orchestration-design-patterns ↔ agents/ai-agent-external-tool-integration-patterns
@@ -2794,7 +2793,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/aicore ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - android-ai/aicore ↔ project-ops/agile-sprint-planning-execution-ai-projects
 - android-ai/aicore ↔ reports/week-2026-18
-- android-ai/aicore ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
 - android-ai/aicore ↔ frontend-ai/ai-powered-personalized-ux-implementation
 - android-ai/aicore ↔ android-ai/on-device-llm-quantization-android-benchmarking
 - android-ai/aicore ↔ android-ai/needle-2-on-device-agentic-llm-android-application
@@ -2830,13 +2828,12 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/firebase-ai-logic-android-client-sdk ↔ context-engineering/claude-code-session-web-mobile-monitoring-implementation
 - android-ai/gemini-in-android-studio ↔ android-ai/gomodel-llm-gateway-introduction-strategy
 - android-ai/gemini-in-android-studio ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
-- android-ai/gemini-in-android-studio ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
+- android-ai/gemini-in-android-studio ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - android-ai/gemini-in-android-studio ↔ reports/week-2026-18
 - android-ai/gemini-nano ↔ android-ai/gomodel-llm-gateway-introduction-strategy
 - android-ai/gemini-nano ↔ frontend-ai/ai-powered-personalized-ux-implementation
-- android-ai/gemini-nano ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
-- android-ai/gemini-nano ↔ context-engineering/ai-agent-remote-management-ux-persistent-web-terminals
 - android-ai/gemini-nano ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
+- android-ai/gemini-nano ↔ context-engineering/ai-agent-remote-management-ux-persistent-web-terminals
 - android-ai/gemini-nano ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
 - android-ai/gemini-nano ↔ evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth
 - android-ai/gemini-nano ↔ frontend-ai/real-time-ai-interactive-frontend-components
@@ -2867,10 +2864,9 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns ↔ android-ai/native-first-android-ai-development-strategy
 - android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns ↔ frontend-ai/remote-ai-agent-mobile-control-web-ui
 - android-ai/mediapipe ↔ frontend-ai/real-time-ai-interactive-frontend-components
-- android-ai/mediapipe ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
+- android-ai/mediapipe ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - android-ai/mediapipe ↔ frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop
 - android-ai/mediapipe ↔ evaluation/llm-input-output-data-pipeline-design-patterns
-- android-ai/mediapipe ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
 - android-ai/mediapipe ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - android-ai/mediapipe ↔ android-ai/on-device-llm-quantization-patterns-android
 - android-ai/mediapipe ↔ android-ai/recly-on-device-ai-watch-app-pattern-analysis
@@ -2878,7 +2874,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/ml-kit ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - android-ai/ml-kit ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - android-ai/ml-kit ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
-- android-ai/ml-kit ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
 - android-ai/ml-kit ↔ android-ai/on-device-llm-quantization-patterns-android
 - android-ai/native-first-android-ai-development-strategy ↔ android-ai/on-device-llm-quantization-patterns-android
 - android-ai/native-first-android-ai-development-strategy ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
@@ -2915,7 +2910,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/on-device-llm-quantization-gemma-4-qat-application ↔ android-ai/on-device-llm-quantization-patterns-android
 - android-ai/on-device-llm-quantization-gemma-4-qat-application ↔ android-ai/android-ai-edge-vs-cloud-decision-framework
 - android-ai/on-device-llm-quantization-gemma-4-qat-application ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
-- android-ai/on-device-llm-quantization-gemma-4-qat-application ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
+- android-ai/on-device-llm-quantization-gemma-4-qat-application ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - android-ai/on-device-llm-quantization-gemma-4-qat-application ↔ evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth
 - android-ai/on-device-llm-quantization-gemma-4-qat-application ↔ data-engineering/llm-data-acquisition-high-quality-datasets
 - android-ai/on-device-llm-quantization-patterns-android ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
@@ -3476,7 +3471,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - data-engineering/incremental-computation-time-series-sports-analytics-engine ↔ harness-engineering/agentic-loop-analytical-chain-lite-mode
 - data-engineering/llm-data-acquisition-high-quality-datasets ↔ data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement
 - data-engineering/llm-data-acquisition-high-quality-datasets ↔ project-ops/ai-project-planning-roadmap-initial-strategy
-- data-engineering/llm-data-acquisition-high-quality-datasets ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
+- data-engineering/llm-data-acquisition-high-quality-datasets ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - data-engineering/llm-data-acquisition-high-quality-datasets ↔ data-engineering/rag-embedding-update-pipeline-realtime-strategies
 - data-engineering/llm-data-acquisition-high-quality-datasets ↔ project-ops/agile-sprint-planning-execution-ai-projects
 - data-engineering/llm-data-acquisition-high-quality-datasets ↔ data-engineering/vector-db-embedding-data-optimization-patterns
@@ -3487,10 +3482,9 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - data-engineering/llm-data-acquisition-high-quality-datasets ↔ evaluation/llm-output-validation-quality-metrics-design
 - data-engineering/llm-data-acquisition-high-quality-datasets ↔ data-engineering/url-tracking-parameter-cleansing-knowledge-hub
 - data-engineering/llm-data-acquisition-high-quality-datasets ↔ project-ops/prompt-model-version-management-large-scale-ai
-- data-engineering/llm-data-acquisition-high-quality-datasets ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
 - data-engineering/llm-data-acquisition-high-quality-datasets ↔ data-engineering/llm-unstructured-data-pipeline-architecture
 - data-engineering/llm-dataset-construction-versioning-strategies ↔ evaluation/llm-input-output-data-pipeline-design-patterns
-- data-engineering/llm-dataset-construction-versioning-strategies ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
+- data-engineering/llm-dataset-construction-versioning-strategies ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - data-engineering/llm-dataset-construction-versioning-strategies ↔ data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement
 - data-engineering/llm-fine-tuning-dataset-preparation-strategies ↔ data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement
 - data-engineering/llm-fine-tuning-dataset-preparation-strategies ↔ project-ops/ai-project-planning-roadmap-initial-strategy
@@ -3522,7 +3516,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - data-engineering/llm-fine-tuning-high-quality-data-construction ↔ data-engineering/llm-unstructured-data-pipeline-architecture
 - data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement ↔ prompt-engineering/prompt-versioning-and-testing
 - data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement ↔ project-ops/ai-project-planning-roadmap-initial-strategy
-- data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
+- data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement ↔ data-engineering/vector-db-embedding-data-optimization-patterns
 - data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement ↔ evaluation/llm-document-integrity-validation-pipeline-enhancement
 - data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement ↔ data-engineering/llm-unstructured-data-pipeline-architecture
@@ -3891,7 +3885,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/llm-inference-reliability-validation-harness ↔ evaluation/llm-pipeline-validator-self-verification-enhancement
 - evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/trueforge-llm-agent-harness-evaluation-integration
 - evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/llm-app-performance-monitoring-system
-- evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/realtime-feedback-ai-deployment-harness
+- evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/realtime-llm-pipeline-robust-error-recovery-patterns
 - evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/stable-ai-model-canary-deployment-harness
 - evaluation/llm-inference-reliability-validation-harness ↔ harness-engineering/llm-application-testing-debugging-harness-patterns
@@ -3908,16 +3902,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/llm-judgment-code-verification-separation-architecture ↔ project-ops/claude-code-harness-skillset-reinforcement-agent-playbook
 - evaluation/llm-judgment-code-verification-separation-architecture ↔ evaluation/llm-output-system-boundary-sanitization-pipeline
 - evaluation/llm-judgment-code-verification-separation-architecture ↔ evaluation/llm-output-validation-automation-failure-prevention
-- evaluation/llm-ops-pipeline-design-patterns-production-strategy ↔ agents/distributed-ai-harness-design
-- evaluation/llm-ops-pipeline-design-patterns-production-strategy ↔ harness-engineering/llm-api-reliability-policy-retry-logic-implementation
 - evaluation/llm-ops-pipeline-design-patterns-production-strategy ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
-- evaluation/llm-ops-pipeline-design-patterns-production-strategy ↔ project-ops/ai-model-serving-mlops-pipeline-design-patterns
-- evaluation/llm-ops-pipeline-design-patterns-production-strategy ↔ prompt-engineering/dynamic-prompt-management-large-scale-llm-workflows
-- evaluation/llm-ops-pipeline-design-patterns-production-strategy ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
-- evaluation/llm-ops-pipeline-design-patterns-production-strategy ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
-- evaluation/llm-ops-pipeline-design-patterns-production-strategy ↔ harness-engineering/ai-model-performance-monitoring-automated-rollback
-- evaluation/llm-ops-pipeline-design-patterns-production-strategy ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
-- evaluation/llm-ops-pipeline-design-patterns-production-strategy ↔ harness-engineering/llm-app-performance-monitoring-system
 - evaluation/llm-output-confidence-external-validation-enhancement ↔ evaluation/llm-output-validation-pipeline-enhancement
 - evaluation/llm-output-confidence-external-validation-enhancement ↔ evaluation/llm-output-safety-reliability-validation-enhancement
 - evaluation/llm-output-confidence-external-validation-enhancement ↔ harness-engineering/llm-output-reliability-verification-patterns
@@ -4054,7 +4039,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/llm-response-quality-automated-evaluation-metrics-design-str ↔ frontend-ai/nextjs-security-patching-defense-logic-reinforcement
 - evaluation/llm-response-quality-automated-evaluation-metrics-design-str ↔ data-engineering/llm-data-acquisition-high-quality-datasets
 - evaluation/llm-response-quality-automated-evaluation-metrics-design-str ↔ reports/automated-ai-performance-reports
-- evaluation/llm-response-quality-automated-evaluation-metrics-design-str ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
+- evaluation/llm-response-quality-automated-evaluation-metrics-design-str ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - evaluation/llm-response-quality-automated-evaluation-metrics-design-str ↔ prompt-engineering/llm-output-quality-agent-guidelines
 - evaluation/llm-response-quality-automated-evaluation-metrics-design-str ↔ evaluation/llm-wiki-bad-page-automated-filtering-jev-model
 - evaluation/llm-self-rewriting-output-validation-pipeline ↔ evaluation/llm-output-validation-pipeline-enhancement
@@ -4226,7 +4211,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/react-useoptimistic-optimistic-ui-update-pattern ↔ infrastructure/nextjs-server-actions-form-mutation-api-route-alternative
 - frontend-ai/react-useoptimistic-optimistic-ui-update-pattern ↔ infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization
 - frontend-ai/react-useoptimistic-optimistic-ui-update-pattern ↔ frontend-ai/real-time-ai-interactive-frontend-components
-- frontend-ai/real-time-ai-interactive-frontend-components ↔ harness-engineering/realtime-feedback-ai-deployment-harness
+- frontend-ai/real-time-ai-interactive-frontend-components ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - frontend-ai/real-time-ai-interactive-frontend-components ↔ harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows
 - frontend-ai/real-time-ai-interactive-frontend-components ↔ harness-engineering/realtime-llm-latency-optimization-patterns
 - frontend-ai/real-time-ai-interactive-frontend-components ↔ infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary
@@ -4313,7 +4298,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/agent-harness-ebpf-policy-validation-ext ↔ infrastructure/ai-agent-tool-access-gateway-design
 - harness-engineering/agent-harness-self-evolution-execution-feedback ↔ harness-engineering/recursive-self-improvement-harness-enhancement
 - harness-engineering/agent-harness-self-evolution-execution-feedback ↔ harness-engineering/llm-output-validation-dark-factory-evolution
-- harness-engineering/agent-harness-self-evolution-execution-feedback ↔ harness-engineering/realtime-feedback-ai-deployment-harness
+- harness-engineering/agent-harness-self-evolution-execution-feedback ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/agent-harness-self-evolution-execution-feedback ↔ harness-engineering/claude-code-harness-self-improvement-feedback-loop
 - harness-engineering/agent-human-equivalence-protocol-design ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - harness-engineering/agent-human-equivalence-protocol-design ↔ harness-engineering/hub-worker-automation-loop-resilience-external-control
@@ -4529,17 +4514,14 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/ai-model-deployment-automation-with-harness ↔ harness-engineering/stable-ai-model-canary-deployment-harness
 - harness-engineering/ai-model-performance-monitoring-ab-testing-harness ↔ harness-engineering/ai-model-performance-monitoring-automated-rollback
 - harness-engineering/ai-model-performance-monitoring-ab-testing-harness ↔ reports/automated-ai-performance-reports
-- harness-engineering/ai-model-performance-monitoring-ab-testing-harness ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
+- harness-engineering/ai-model-performance-monitoring-ab-testing-harness ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/ai-model-performance-monitoring-ab-testing-harness ↔ harness-engineering/llm-response-quality-automated-harness-testing
-- harness-engineering/ai-model-performance-monitoring-ab-testing-harness ↔ harness-engineering/realtime-feedback-ai-deployment-harness
 - harness-engineering/ai-model-performance-monitoring-ab-testing-harness ↔ harness-engineering/llm-api-performance-optimization-patterns
 - harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ harness-engineering/monitoring-alert-triage-sop
 - harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ harness-engineering/llm-app-deployment-scaling-design-patterns
-- harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ project-ops/ai-sre-principles-project-control-tower-enhancement
 - harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
+- harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ project-ops/ai-sre-principles-project-control-tower-enhancement
 - harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ reports/automated-ai-performance-reports
-- harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
-- harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
 - harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ harness-engineering/realtime-ai-service-automated-deployment-rollback
 - harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ infrastructure/critical-database-backup-recovery-validation-system
 - harness-engineering/ai-model-performance-monitoring-automated-rollback ↔ harness-engineering/stable-ai-model-canary-deployment-harness
@@ -4880,7 +4862,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/dynamic-prompt-routing-llm-orchestration-patterns ↔ harness-engineering/multi-llm-integration-claude-code-harness-proxy
 - harness-engineering/dynamic-prompt-routing-llm-orchestration-patterns ↔ harness-engineering/llm-dynamic-prompt-chaining-routing-harness
 - harness-engineering/dynamic-prompt-routing-llm-orchestration-patterns ↔ harness-engineering/llm-prompt-routing-fallback-strategies
-- harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
+- harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns ↔ harness-engineering/large-scale-ai-model-serving-harness-optimization
 - harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns ↔ harness-engineering/llm-app-deployment-scaling-design-patterns
 - harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns ↔ harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving
@@ -4889,13 +4871,18 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns ↔ harness-engineering/llm-app-performance-monitoring-system
 - harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns ↔ evaluation/llm-agent-observability-spanlens-trace-monitoring
 - harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns ↔ harness-engineering/large-scale-llm-harness-deployment-operation-patterns
+- harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/realtime-ai-service-automated-deployment-rollback
+- harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/llm-app-performance-monitoring-system
 - harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/llm-app-deployment-scaling-design-patterns
-- harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
 - harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving
-- harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
+- harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/large-scale-ai-model-serving-harness-optimization
 - harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
 - harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/llm-deployment-caching-strategies-inference-optimization
-- harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/large-scale-ai-model-serving-harness-optimization
+- harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/production-llm-service-harness-system-design-patterns
+- harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/large-scale-llm-harness-deployment-operation-patterns
+- harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/llm-app-automated-regression-testing
+- harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ prompt-engineering/prompt-versioning-and-testing
+- harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ project-ops/llm-agent-monitoring-drift-detection-advanced
 - harness-engineering/enterprise-multi-llm-api-integration-harness-design ↔ harness-engineering/multi-llm-api-integration-harness-patterns
 - harness-engineering/enterprise-multi-llm-api-integration-harness-design ↔ harness-engineering/multi-llm-api-standardization-harness-architecture
 - harness-engineering/enterprise-multi-llm-api-integration-harness-design ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
@@ -5021,7 +5008,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/inbound-incident-branch-type-triage-matrix ↔ harness-engineering/monitoring-window-lag-false-positive-detection
 - harness-engineering/inbound-incident-branch-type-triage-matrix ↔ harness-engineering/monitoring-alert-triage-sop
 - harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving ↔ harness-engineering/llm-app-deployment-scaling-design-patterns
-- harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
 - harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving ↔ harness-engineering/realtime-llm-latency-optimization-patterns
 - harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving ↔ harness-engineering/large-scale-llm-harness-deployment-operation-patterns
 - harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
@@ -5056,10 +5042,8 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/large-scale-llm-harness-architecture-patterns ↔ harness-engineering/multi-llm-api-standardization-harness-architecture
 - harness-engineering/large-scale-llm-harness-deployment-operation-patterns ↔ harness-engineering/multi-llm-api-standardization-harness-architecture
 - harness-engineering/large-scale-llm-harness-deployment-operation-patterns ↔ harness-engineering/production-llm-service-harness-system-design-patterns
-- harness-engineering/large-scale-llm-harness-deployment-operation-patterns ↔ evaluation/llm-ops-pipeline-design-patterns-production-strategy
 - harness-engineering/large-scale-llm-harness-deployment-operation-patterns ↔ infrastructure/high-availability-llm-disaster-recovery-retry-patterns
 - harness-engineering/large-scale-llm-harness-deployment-operation-patterns ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
-- harness-engineering/large-scale-llm-harness-deployment-operation-patterns ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
 - harness-engineering/large-scale-llm-harness-deployment-operation-patterns ↔ harness-engineering/llm-app-performance-monitoring-system
 - harness-engineering/large-scale-llm-workflow-stability-efficiency-harness ↔ harness-engineering/multi-llm-api-standardization-harness-architecture
 - harness-engineering/large-scale-llm-workflow-stability-efficiency-harness ↔ harness-engineering/llm-response-quality-automated-harness-testing
@@ -5086,7 +5070,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/llm-agent-complex-analysis-workflow-reverse-engineering ↔ context-engineering/agentic-knowledge-system-chain-economics-creation-vs-maintenance
 - harness-engineering/llm-agent-full-automation-development-pipeline-expansion ↔ context-engineering/agentic-coding-claude-harness-playbook-strategy
 - harness-engineering/llm-agent-full-automation-development-pipeline-expansion ↔ infrastructure/zero-touch-develop-cycle-session-management
-- harness-engineering/llm-agent-full-automation-development-pipeline-expansion ↔ evaluation/llm-ops-pipeline-design-patterns-production-strategy
+- harness-engineering/llm-agent-full-automation-development-pipeline-expansion ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/llm-agent-full-automation-development-pipeline-expansion ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - harness-engineering/llm-agent-full-automation-development-pipeline-expansion ↔ evaluation/claude-code-generation-validation-pipeline-extension
 - harness-engineering/llm-agent-full-automation-development-pipeline-expansion ↔ infrastructure/agentic-ci-deploy-budget-batch-push-policy
@@ -5115,7 +5099,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/llm-api-reliability-policy-retry-logic-implementation ↔ prompt-engineering/llm-tool-calling-accuracy-cost-optimization
 - harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration ↔ harness-engineering/multi-llm-api-standardization-harness-architecture
 - harness-engineering/llm-app-automated-regression-testing ↔ harness-engineering/llm-response-quality-automated-harness-testing
-- harness-engineering/llm-app-automated-regression-testing ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
 - harness-engineering/llm-app-automated-regression-testing ↔ harness-engineering/llm-application-testing-debugging-harness-patterns
 - harness-engineering/llm-app-ci-cd-pipeline-building-strategies ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/llm-app-ci-cd-pipeline-building-strategies ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
@@ -5125,15 +5108,12 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/llm-app-ci-cd-pipeline-building-strategies ↔ harness-engineering/llm-continuous-performance-validation
 - harness-engineering/llm-app-ci-cd-pipeline-building-strategies ↔ project-ops/ai-native-engineering-workflow-automation-quality
 - harness-engineering/llm-app-deployment-scaling-design-patterns ↔ infrastructure/high-availability-llm-disaster-recovery-retry-patterns
-- harness-engineering/llm-app-deployment-scaling-design-patterns ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
 - harness-engineering/llm-app-deployment-scaling-design-patterns ↔ harness-engineering/microservice-harness-architecture-large-scale-ai
 - harness-engineering/llm-app-deployment-scaling-design-patterns ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - harness-engineering/llm-app-performance-monitoring-system ↔ harness-engineering/llm-response-quality-automated-harness-testing
 - harness-engineering/llm-app-performance-monitoring-system ↔ harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns
-- harness-engineering/llm-app-performance-monitoring-system ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
 - harness-engineering/llm-app-performance-monitoring-system ↔ reports/automated-ai-performance-reports
 - harness-engineering/llm-app-performance-monitoring-system ↔ harness-engineering/realtime-llm-latency-optimization-patterns
-- harness-engineering/llm-app-performance-monitoring-system ↔ harness-engineering/realtime-feedback-ai-deployment-harness
 - harness-engineering/llm-app-performance-monitoring-system ↔ harness-engineering/llm-performance-cost-benchmarking-harness-design
 - harness-engineering/llm-app-performance-monitoring-system ↔ harness-engineering/realtime-llm-pipeline-robust-error-recovery-patterns
 - harness-engineering/llm-app-performance-monitoring-system ↔ reports/llm-ai-project-progress-report-automation
@@ -5151,11 +5131,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/llm-application-cicd-workflow-design-patterns ↔ harness-engineering/llm-application-reliable-ci-cd-deployment-pipelines
 - harness-engineering/llm-application-error-exception-handling-patterns ↔ agents/ai-agent-robust-tool-error-recovery
 - harness-engineering/llm-application-error-exception-handling-patterns ↔ harness-engineering/realtime-llm-pipeline-robust-error-recovery-patterns
-- harness-engineering/llm-application-mlops-pipeline-build-strategy ↔ harness-engineering/realtime-llm-latency-optimization-patterns
-- harness-engineering/llm-application-mlops-pipeline-build-strategy ↔ prompt-engineering/prompt-versioning-and-testing
-- harness-engineering/llm-application-mlops-pipeline-build-strategy ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
-- harness-engineering/llm-application-mlops-pipeline-build-strategy ↔ project-ops/playbook-ai-integrated-logging-system
-- harness-engineering/llm-application-mlops-pipeline-build-strategy ↔ project-ops/ai-project-planning-roadmap-initial-strategy
+- harness-engineering/llm-application-mlops-pipeline-build-strategy ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/llm-application-reliable-ci-cd-deployment-pipelines ↔ harness-engineering/llm-app-ci-cd-pipeline-building-strategies
 - harness-engineering/llm-application-reliable-ci-cd-deployment-pipelines ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/llm-application-reliable-ci-cd-deployment-pipelines ↔ evaluation/llm-ops-pipeline-design-patterns-production-strategy
@@ -5331,7 +5307,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/llm-performance-cost-benchmarking-harness-design ↔ harness-engineering/mercury-3-llm-evaluation-integration
 - harness-engineering/llm-production-safety-security-harness-patterns ↔ harness-engineering/production-llm-service-harness-system-design-patterns
 - harness-engineering/llm-production-safety-security-harness-patterns ↔ prompt-engineering/llm-prompt-injection-defense-rules-implementation
-- harness-engineering/llm-production-safety-security-harness-patterns ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
+- harness-engineering/llm-production-safety-security-harness-patterns ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/llm-production-safety-security-harness-patterns ↔ agents/ai-agent-harness-security-sandboxing-external-control
 - harness-engineering/llm-production-safety-security-harness-patterns ↔ harness-engineering/tla-plus-formal-verification-llm-output-agent-harness
 - harness-engineering/llm-production-safety-security-harness-patterns ↔ harness-engineering/secure-proxy-for-llm-api-integration
@@ -5343,12 +5319,11 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/llm-prompt-routing-fallback-strategies ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
 - harness-engineering/llm-realtime-performance-monitoring-troubleshooting ↔ harness-engineering/llm-app-performance-monitoring-system
 - harness-engineering/llm-response-quality-automated-harness-testing ↔ evaluation/llm-response-quality-automated-evaluation-metrics-design-str
-- harness-engineering/llm-response-quality-automated-harness-testing ↔ evaluation/llm-ops-pipeline-design-patterns-production-strategy
+- harness-engineering/llm-response-quality-automated-harness-testing ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/llm-response-quality-automated-harness-testing ↔ evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth
 - harness-engineering/llm-response-quality-automated-harness-testing ↔ evaluation/llm-prompt-validator-symmetry-drift
 - harness-engineering/llm-response-quality-automated-harness-testing ↔ evaluation/llm-output-validation-quality-metrics-design
 - harness-engineering/llm-response-quality-automated-harness-testing ↔ prompt-engineering/prompt-versioning-and-testing
-- harness-engineering/llm-response-quality-automated-harness-testing ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/llm-response-quality-automated-harness-testing ↔ reports/llm-service-ux-data-performance-reporting-patterns
 - harness-engineering/llm-safety-gates-control-room-agent-patterns ↔ agents/ai-agent-safety-constraint-control-design-patterns
 - harness-engineering/llm-safety-gates-control-room-agent-patterns ↔ harness-engineering/llm-production-safety-security-harness-patterns
@@ -5542,11 +5517,8 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/opensandbox-ai-agent-runtime-security-isolation ↔ agents/ai-agent-harness-security-sandboxing-external-control
 - harness-engineering/pi-1-0-agent-harness-non-llm-model-support ↔ harness-engineering/multi-llm-api-standardization-harness-architecture
 - harness-engineering/production-llm-service-harness-system-design-patterns ↔ harness-engineering/llm-app-deployment-scaling-design-patterns
-- harness-engineering/production-llm-service-harness-system-design-patterns ↔ evaluation/llm-ops-pipeline-design-patterns-production-strategy
-- harness-engineering/production-llm-service-harness-system-design-patterns ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/production-llm-service-harness-system-design-patterns ↔ evaluation/llm-response-quality-automated-evaluation-metrics-design-str
 - harness-engineering/production-llm-service-harness-system-design-patterns ↔ prompt-engineering/llm-call-orchestration-reliability-enhancement
-- harness-engineering/production-llm-service-harness-system-design-patterns ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
 - harness-engineering/production-llm-service-harness-system-design-patterns ↔ agents/distributed-ai-harness-design
 - harness-engineering/production-llm-service-harness-system-design-patterns ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - harness-engineering/production-llm-service-harness-system-design-patterns ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
@@ -5585,13 +5557,10 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/realtime-ai-model-safety-validation-stream-harness ↔ harness-engineering/realtime-data-stream-ai-harness-design-patterns
 - harness-engineering/realtime-ai-model-safety-validation-stream-harness ↔ harness-engineering/llm-response-quality-automated-harness-testing
 - harness-engineering/realtime-ai-model-safety-validation-stream-harness ↔ harness-engineering/llm-app-performance-monitoring-system
-- harness-engineering/realtime-ai-model-safety-validation-stream-harness ↔ harness-engineering/realtime-feedback-ai-deployment-harness
-- harness-engineering/realtime-ai-service-automated-deployment-rollback ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
+- harness-engineering/realtime-ai-model-safety-validation-stream-harness ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/realtime-ai-service-automated-deployment-rollback ↔ harness-engineering/realtime-llm-latency-optimization-patterns
-- harness-engineering/realtime-ai-service-automated-deployment-rollback ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
 - harness-engineering/realtime-ai-service-automated-deployment-rollback ↔ infrastructure/high-availability-llm-disaster-recovery-retry-patterns
 - harness-engineering/realtime-ai-service-automated-deployment-rollback ↔ harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving
-- harness-engineering/realtime-ai-service-automated-deployment-rollback ↔ harness-engineering/realtime-feedback-ai-deployment-harness
 - harness-engineering/realtime-ai-service-automated-deployment-rollback ↔ harness-engineering/stable-ai-model-canary-deployment-harness
 - harness-engineering/realtime-data-stream-ai-harness-design-patterns ↔ harness-engineering/llm-deployment-caching-strategies-inference-optimization
 - harness-engineering/realtime-data-stream-ai-harness-design-patterns ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
@@ -5601,7 +5570,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/realtime-data-stream-ai-harness-design-patterns ↔ agents/concurrent-fault-tolerant-ai-workflow-design-patterns
 - harness-engineering/realtime-data-stream-ai-harness-design-patterns ↔ agents/distributed-ai-harness-design
 - harness-engineering/realtime-data-stream-ai-harness-design-patterns ↔ frontend-ai/real-time-ai-interactive-frontend-components
-- harness-engineering/realtime-feedback-ai-deployment-harness ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
+- harness-engineering/realtime-feedback-ai-deployment-harness ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/realtime-large-scale-ai-model-serving-harness-patterns ↔ harness-engineering/ai-model-router-cost-performance-optimization
 - harness-engineering/realtime-large-scale-ai-model-serving-harness-patterns ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/realtime-large-scale-ai-model-serving-harness-patterns ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
@@ -5855,7 +5824,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - infrastructure/hetzner-inference-api-secondary-llm-provider-integration ↔ infrastructure/high-availability-llm-disaster-recovery-retry-patterns
 - infrastructure/hetzner-inference-api-secondary-llm-provider-integration ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
 - infrastructure/high-availability-llm-disaster-recovery-retry-patterns ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
-- infrastructure/high-availability-llm-disaster-recovery-retry-patterns ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
 - infrastructure/high-availability-llm-disaster-recovery-retry-patterns ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - infrastructure/high-availability-llm-disaster-recovery-retry-patterns ↔ project-ops/twelve-factor-app-playbook-worker-integration
 - infrastructure/high-availability-llm-disaster-recovery-retry-patterns ↔ harness-engineering/realtime-llm-latency-optimization-patterns
@@ -5924,9 +5892,8 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - infrastructure/npm-pnpm-supply-chain-security-enhancement ↔ project-ops/ci-cd-log-xss-vulnerability-hardening
 - infrastructure/npm-pnpm-supply-chain-security-enhancement ↔ infrastructure/self-hosted-runner-security-hardening-checklist
 - infrastructure/npm-pnpm-supply-chain-security-enhancement ↔ project-ops/git-post-checkout-hook-security-auditing-policy
-- infrastructure/operational-resilience-emergency-management-tooling ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
-- infrastructure/operational-resilience-emergency-management-tooling ↔ project-ops/playbook-ai-integrated-logging-system
 - infrastructure/operational-resilience-emergency-management-tooling ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
+- infrastructure/operational-resilience-emergency-management-tooling ↔ project-ops/playbook-ai-integrated-logging-system
 - infrastructure/operational-resilience-emergency-management-tooling ↔ infrastructure/sentry-pii-scrubbing-beforesend
 - infrastructure/pnpm-catalog-workspace-version-management ↔ infrastructure/pnpm-devdep-override-dual-source-lockfile-mismatch
 - infrastructure/pnpm-catalog-workspace-version-management ↔ infrastructure/eslint-major-bump-plugin-compatibility-crash
@@ -6285,10 +6252,10 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - project-ops/ai-agent-system-design-control-tower-enhancement ↔ project-ops/ai-sre-principles-project-control-tower-enhancement
 - project-ops/ai-agent-system-design-control-tower-enhancement ↔ project-ops/ai-agent-workflow-automated-verification-streamlining
 - project-ops/ai-agent-system-design-control-tower-enhancement ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
-- project-ops/ai-agent-workflow-automated-verification-streamlining ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
+- project-ops/ai-agent-workflow-automated-verification-streamlining ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - project-ops/ai-agent-workflow-automated-verification-streamlining ↔ project-ops/ai-coding-agent-worktree-cleanup-automation
 - project-ops/ai-agent-workflow-automated-verification-streamlining ↔ project-ops/ai-native-engineering-workflow-automation-quality
-- project-ops/ai-api-quota-monitoring-integrated-dashboard ↔ project-ops/ai-model-serving-mlops-pipeline-design-patterns
+- project-ops/ai-api-quota-monitoring-integrated-dashboard ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - project-ops/ai-api-quota-monitoring-integrated-dashboard ↔ reports/automated-ai-performance-reports
 - project-ops/ai-api-quota-monitoring-integrated-dashboard ↔ reports/llm-infra-cost-token-anomaly-detection-report
 - project-ops/ai-automation-human-system-understanding-sre ↔ project-ops/ai-sre-principles-project-control-tower-enhancement
@@ -6299,7 +6266,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - project-ops/ai-code-accountability-platform-regulation-guardrails ↔ context-engineering/drift-detection-methodology
 - project-ops/ai-code-accountability-platform-regulation-guardrails ↔ infrastructure/guard-test-pattern
 - project-ops/ai-code-accountability-platform-regulation-guardrails ↔ evaluation/llm-output-system-boundary-sanitization-pipeline
-- project-ops/ai-code-accountability-platform-regulation-guardrails ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
+- project-ops/ai-code-accountability-platform-regulation-guardrails ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - project-ops/ai-code-accountability-platform-regulation-guardrails ↔ agents/ai-agent-safety-constraint-control-design-patterns
 - project-ops/ai-code-accountability-platform-regulation-guardrails ↔ project-ops/llm-generated-code-dependency-management-policy
 - project-ops/ai-model-serving-harness-enterprise-deployment-management ↔ project-ops/prompt-model-version-management-large-scale-ai
@@ -6316,21 +6283,17 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - project-ops/ai-model-serving-harness-enterprise-deployment-management ↔ project-ops/twelve-factor-app-playbook-worker-integration
 - project-ops/ai-model-serving-harness-enterprise-deployment-management ↔ harness-engineering/gemini-4-argon-long-term-reasoning-workflow-integration
 - project-ops/ai-model-serving-harness-enterprise-deployment-management ↔ harness-engineering/llm-workflow-orchestration-harness-production-patterns
-- project-ops/ai-model-serving-mlops-pipeline-design-patterns ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
 - project-ops/ai-model-serving-mlops-pipeline-design-patterns ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
-- project-ops/ai-model-serving-mlops-pipeline-design-patterns ↔ harness-engineering/llm-app-deployment-scaling-design-patterns
-- project-ops/ai-model-serving-mlops-pipeline-design-patterns ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
-- project-ops/ai-model-serving-mlops-pipeline-design-patterns ↔ harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving
-- project-ops/ai-model-serving-mlops-pipeline-design-patterns ↔ harness-engineering/large-scale-ai-model-serving-harness-optimization
 - project-ops/ai-native-engineering-workflow-automation-quality ↔ project-ops/ai-powered-git-pre-push-validation-pipeline
-- project-ops/ai-native-engineering-workflow-automation-quality ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
+- project-ops/ai-native-engineering-workflow-automation-quality ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - project-ops/ai-powered-git-pre-push-validation-pipeline ↔ evaluation/llm-output-validation-automation-failure-prevention
 - project-ops/ai-powered-git-pre-push-validation-pipeline ↔ infrastructure/agentic-ci-deploy-budget-batch-push-policy
 - project-ops/ai-powered-git-pre-push-validation-pipeline ↔ evaluation/llm-output-safety-reliability-validation-enhancement
 - project-ops/ai-powered-git-pre-push-validation-pipeline ↔ agents/ai-agent-control-validation-mechanisms
-- project-ops/ai-powered-git-pre-push-validation-pipeline ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
+- project-ops/ai-powered-git-pre-push-validation-pipeline ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - project-ops/ai-powered-git-pre-push-validation-pipeline ↔ evaluation/claude-code-generation-validation-pipeline-extension
 - project-ops/ai-powered-git-pre-push-validation-pipeline ↔ context-engineering/agentic-review-code-baseline-null-hypothesis-verification
+- project-ops/ai-project-planning-roadmap-initial-strategy ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - project-ops/ai-project-planning-roadmap-initial-strategy ↔ reports/ai-roi-business-value-report-generation
 - project-ops/ai-project-planning-roadmap-initial-strategy ↔ reports/llm-ai-project-progress-report-automation
 - project-ops/ai-project-scope-management-complexity-change ↔ reports/ai-roi-business-value-report-generation
@@ -6352,8 +6315,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - project-ops/ai-sre-principles-project-control-tower-enhancement ↔ context-engineering/drift-detection-methodology
 - project-ops/ai-sre-principles-project-control-tower-enhancement ↔ infrastructure/operational-resilience-emergency-management-tooling
 - project-ops/ai-sre-principles-project-control-tower-enhancement ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
-- project-ops/ai-sre-principles-project-control-tower-enhancement ↔ project-ops/mlops-pipeline-design-ai-model-deployment-monitoring
-- project-ops/ai-sre-principles-project-control-tower-enhancement ↔ evaluation/llm-ops-pipeline-design-patterns-production-strategy
 - project-ops/ai-sre-principles-project-control-tower-enhancement ↔ project-ops/software-factory-playbook-architecture-enhancement
 - project-ops/ai-sre-principles-project-control-tower-enhancement ↔ project-ops/llm-activity-tracking-project-ops-integration
 - project-ops/ai-worker-silent-failure-detection-alerting-system ↔ harness-engineering/agentic-gap-trigger-chain-health-check
@@ -6441,8 +6402,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - project-ops/llm-generated-code-dependency-management-policy ↔ agents/ai-agent-harness-security-sandboxing-external-control
 - project-ops/llm-privacy-agent-access-control-guardrails ↔ harness-engineering/llm-production-safety-security-harness-patterns
 - project-ops/llm-privacy-agent-access-control-guardrails ↔ project-ops/llm-privacy-setting-drift-detection-monitoring
-- project-ops/mlops-pipeline-design-ai-model-deployment-monitoring ↔ reports/automated-ai-performance-reports
-- project-ops/mlops-pipeline-design-ai-model-deployment-monitoring ↔ project-ops/twelve-factor-app-playbook-worker-integration
+- project-ops/mlops-pipeline-design-ai-model-deployment-monitoring ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - project-ops/moat-llm-api-cost-optimization-evaluation ↔ harness-engineering/llm-harness-token-cost-optimization
 - project-ops/moat-llm-api-cost-optimization-evaluation ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
 - project-ops/moat-llm-api-cost-optimization-evaluation ↔ prompt-engineering/llm-api-cost-optimization-harness-design-patterns
@@ -6569,6 +6529,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - prompt-engineering/cot-prompting-complex-reasoning-patterns ↔ prompt-engineering/llm-output-validation-prompt-constraints-robustness
 - prompt-engineering/dynamic-prompt-management-large-scale-llm-workflows ↔ prompt-engineering/prompt-versioning-and-testing
 - prompt-engineering/dynamic-prompt-management-large-scale-llm-workflows ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
+- prompt-engineering/dynamic-prompt-management-large-scale-llm-workflows ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - prompt-engineering/dynamic-prompt-management-large-scale-llm-workflows ↔ prompt-engineering/llm-code-gen-comparison-model-selection-prompt-refinement
 - prompt-engineering/dynamic-prompt-routing-multi-llm-cost-performance ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
 - prompt-engineering/dynamic-prompt-routing-multi-llm-cost-performance ↔ prompt-engineering/llm-scalable-service-architecture-patterns
@@ -6765,6 +6726,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - reports/ai-project-value-measurement-performance-reporting ↔ prompt-engineering/llm-workflow-orchestration-business-logic-patterns
 - reports/ai-project-value-measurement-performance-reporting ↔ reports/ai-roi-business-value-report-generation
 - reports/ai-roi-business-value-report-generation ↔ reports/automated-ai-performance-reports
+- reports/automated-ai-performance-reports ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - reports/automated-ai-performance-reports ↔ evaluation/rag-application-evaluation-retrieval-generation-quality
 - reports/automated-ai-performance-reports ↔ reports/llm-ai-project-progress-report-automation
 - reports/automated-ai-performance-reports ↔ reports/llm-enhanced-project-reporting-data-driven-insights
