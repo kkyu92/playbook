@@ -23,6 +23,7 @@
 **상태**: 🔴 OPEN — 토큰 범위 변경은 사용자 영역 (secret).
 **증상**: `notify-workers.yml` 이 silver-autopilot 에 이슈 코멘트를 달 때 `Resource not accessible by personal access token (addComment)` 로 실패 (run #65, 이슈 #6218). blog-autopilot·moneyball 은 정상 전달. run #64 의 "label not found" 도 같은 뿌리.
 **Action (사용자)**: GitHub → Settings → Developer settings → Personal access tokens 에서 허브 `GH_PAT` 로 쓰는 토큰의 Repository access 에 `kkyu92/silver-autopilot` 추가 + Issues: Read and write. 고친 뒤 #6218 close.
+**2027-04-27 만료 갱신 때 주의 (cycle 1812)**: 새 토큰은 playbook 만이 아니라 `workers.config.json` 의 워커 저장소 전부를 골라야 한다 (워커에 Issues 쓰기·Contents 읽기·Actions 읽기). 예전 갱신 안내문이 playbook 만 적어 두어 지금의 silver-autopilot 누락과 같은 일이 전 워커로 번질 수 있었다 — `pat-expiry-check.yml` 알림 본문이 이제 `scripts/pat-required-access.mjs` 로 목록을 만든다. `node scripts/pat-required-access.mjs` 로 바로 확인 가능.
 **그때까지**: content 가 바뀌는 push 마다 이 워커 전달만 실패하고 #6218 에 코멘트가 쌓인다 (이제 사유 포함). 누락분은 사이클이 로컬 인증으로 수동 전달 — 1705(21건), 1725(16건), 1807(12건, run #67·#68 범위 `4ef4de38...3be9ebbc`) 전달 완료. 다음 수동 전달은 `3be9ebbc` 이후 실패 run 부터 — #6218 의 실패 코멘트에 적힌 base_sha 로 `git diff --name-only --diff-filter=AM <base>...<head> -- 'content/**.mdx' | node scripts/notify-workers.mjs` 를 돌려 silver-autopilot 버킷만 #2 에 코멘트.
 **관련**: `docs/solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed.md`
 

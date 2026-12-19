@@ -1,7 +1,7 @@
 name: PAT Expiry Check
 
 on:
-  workflow_dispatch:  # cron 은 cloudflare-worker/ 가 매주 금요일 KST 06:00 dispatch
+  workflow_dispatch:  # cron 은 cloudflare-worker/ 가 매주 금요일 UTC 21:00 (토요일 KST 06:00) dispatch
 
 permissions:
   issues: write
@@ -11,6 +11,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v5
+
       - name: Ensure pat-expiry label
         env:
           GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
@@ -30,6 +32,9 @@ jobs:
           THRESHOLD_DAYS: 14
         run: |
           set -euo pipefail
+
+          # 갱신 안내에 넣을 저장소·권한 목록 — workers.config.json 이 단일 소스 (cycle 1812)
+          ACCESS=$(node scripts/pat-required-access.mjs workers.config.json "$GITHUB_REPOSITORY")
 
           # 진단 1: GH_PAT secret 자체 설정 여부
           if [ -z "${GH_PAT_RAW:-}" ]; then
@@ -88,15 +93,13 @@ jobs:
 
           ## 조치
           1. https://github.com/settings/personal-access-tokens 에서 fine-grained PAT 발행 (만료 1년)
-          2. 권한:
-             - Contents = Read and write
-             - Pull requests = Read and write
-             - Issues = Read and write
-             - Workflows = Read and write
-             - Metadata = Read (자동)
-          3. Selected repositories: \`kkyu92/playbook\`
-          4. Repo Settings → Secrets → \`GH_PAT\` 값 설정/교체
-          5. 본 워크플로 \`workflow_dispatch\` 수동 실행 → 헤더 정상 시 이 Issue close
+          2. 저장소와 권한:
+
+          ${ACCESS}
+
+          3. Repo Settings → Secrets → \`GH_PAT\` 값 설정/교체
+          4. 본 워크플로 \`workflow_dispatch\` 수동 실행 → 헤더 정상 시 이 Issue close
+          5. \`notify-workers.yml\` 을 \`workflow_dispatch\` 로 한 번 실행해 워커 전달이 모두 성공하는지 확인 (쓰기 권한은 실제로 써 봐야 드러난다)
           BODY
               gh issue create \
                 --repo "$GITHUB_REPOSITORY" \
@@ -145,17 +148,15 @@ jobs:
           ## 갱신 절차
 
           1. https://github.com/settings/personal-access-tokens 에서 새 fine-grained PAT 발행 (만료 1년)
-          2. 권한:
-             - Contents = Read and write
-             - Pull requests = Read and write
-             - Issues = Read and write
-             - Workflows = Read and write
-             - Metadata = Read (자동)
-          3. Selected repositories: \`kkyu92/playbook\`
-          4. Repo Settings → Secrets → \`GH_PAT\` 값 교체
-          5. 본 워크플로 \`workflow_dispatch\` 수동 실행 → ${THRESHOLD_DAYS}일 초과 확인 후 이 Issue close
+          2. 저장소와 권한:
 
-          매주 토요일 KST 09:00 재확인 (Issue 존재 시 comment 추가).
+          ${ACCESS}
+
+          3. Repo Settings → Secrets → \`GH_PAT\` 값 교체
+          4. 본 워크플로 \`workflow_dispatch\` 수동 실행 → ${THRESHOLD_DAYS}일 초과 확인 후 이 Issue close
+          5. \`notify-workers.yml\` 을 \`workflow_dispatch\` 로 한 번 실행해 워커 전달이 모두 성공하는지 확인 (쓰기 권한은 실제로 써 봐야 드러난다)
+
+          매주 토요일 KST 06:00 재확인 (Issue 존재 시 comment 추가).
           BODY
             gh issue create \
               --repo "$GITHUB_REPOSITORY" \
