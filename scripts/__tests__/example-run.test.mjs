@@ -1,0 +1,87 @@
+/**
+ * 예제 실행 대조 (cycle 1810) — 문법은 맞지만 실행하면 주제의 동작이 안 일어나는 예제를
+ * (1804 항상 참인 분기, 1808 한 워커로 몰리는 분배, 1809 충돌이 안 생기는 충돌 해결) 생성 단계에서 거부한다.
+ */
+import fs from "node:fs";
+import { describe, it, expect } from "vitest";
+import { findExamplePairs, findOutputMismatches, normalizeOutput } from "../lib/example-run.mjs";
+
+const doc = (code, out, between = "") =>
+  `본문\n\n\`\`\`python\n${code}\n\`\`\`\n${between}\n\`\`\`text\n${out}\n\`\`\`\n`;
+
+const ROUND_ROBIN = `workers = {"a": 0, "b": 0}
+for t in ["t1", "t2"]:
+    w = min(workers, key=workers.get)
+    BUMP
+    print(t, w)`;
+
+describe("findOutputMismatches", () => {
+  it("코드가 출력 블록대로 동작하면 통과, 동작이 사라지면 첫 차이 줄을 보고한다", () => {
+    const ok = doc(ROUND_ROBIN.replace("BUMP", "workers[w] += 1"), "t1 a\nt2 b");
+    expect(findOutputMismatches(ok)).toMatchObject({ mismatches: [], checked: 1 });
+
+    const broken = doc(ROUND_ROBIN.replace("BUMP", "pass"), "t1 a\nt2 b");
+    const r = findOutputMismatches(broken);
+    expect(r.mismatches).toHaveLength(1);
+    expect(r.mismatches[0]).toMatchObject({ line: 3 });
+    expect(r.mismatches[0].message).toContain('2번째 줄: 출력 블록 "t2 b" / 실제 "t2 a"');
+  });
+
+  it("실행 오류와 출력 줄 수 차이도 보고한다", () => {
+    expect(findOutputMismatches(doc("print(1/0)", "1")).mismatches[0].message).toContain("ZeroDivisionError");
+    expect(findOutputMismatches(doc('print("a")\nprint("b")', "a")).mismatches[0].message).toContain('"(없음)"');
+  });
+
+  it("줄 끝 공백·빈 줄 차이는 무시한다", () => {
+    expect(normalizeOutput("a  \n\nb\n")).toBe("a\nb");
+    expect(findOutputMismatches(doc('print("a")\nprint()\nprint("b")', "a\nb")).mismatches).toEqual([]);
+  });
+
+  it("파일·프로세스·네트워크 모듈이나 탈출 통로를 쓰는 블록은 실행하지 않는다", () => {
+    for (const code of [
+      'import os\nprint(os.getcwd())',
+      'import subprocess\nprint(1)',
+      'from pathlib import Path\nprint(1)',
+      'print(open("x").read())',
+      'print(().__class__.__bases__[0].__subclasses__())',
+      'import requests\nprint(1)',
+    ]) {
+      const r = findOutputMismatches(doc(code, "1"));
+      expect(r.checked, code).toBe(0);
+      expect(r.skipped, code).toHaveLength(1);
+    }
+    // __name__ 같은 읽기는 흔하고 무해하다
+    expect(findOutputMismatches(doc('if __name__ == "__main__":\n    print(1)', "1")).checked).toBe(1);
+  });
+
+  it("실행마다 출력이 다르면 대조하지 않는다", () => {
+    const r = findOutputMismatches(doc("import random\nprint(random.random())", "0.5"));
+    expect(r).toMatchObject({ checked: 0, mismatches: [], skipped: [{ reason: "실행마다 출력이 다름" }] });
+  });
+
+  it("출력 블록 없이 무언가를 출력하는 실행 가능 블록만 unpaired 로 돌려준다", () => {
+    const body = [
+      "```python\nprint('hi')\n```",
+      "```python\nclass A:\n    pass\n```", // 출력 없음
+      "```python\nimport httpx\nprint(1)\n```", // 실행 대상 아님
+      "```python\nprint(undefined_from_earlier_block)\n```", // 앞 블록에 기대는 조각
+    ].join("\n\n");
+    expect(findOutputMismatches(body).unpaired).toEqual([1]);
+  });
+});
+
+describe("findExamplePairs", () => {
+  it("설명 2줄까지는 쌍으로 보고, 헤딩이나 긴 설명이 끼면 쌍이 아니다", () => {
+    expect(findExamplePairs(doc("print(1)", "1", "출력:"))).toHaveLength(1);
+    expect(findExamplePairs(doc("print(1)", "1", "## 다음 절"))).toHaveLength(0);
+    expect(findExamplePairs(doc("print(1)", "1", "가\n\n나\n\n다"))).toHaveLength(0);
+  });
+
+  it("실제 글: 1808 에서 검증한 분배 예제는 통과하고, 부하 증가를 지우면 잡힌다", () => {
+    const body = fs.readFileSync("content/agents/multi-agent-task-orchestration-delegation-patterns.mdx", "utf8");
+    expect(findOutputMismatches(body)).toMatchObject({ mismatches: [], checked: 1 });
+    const broken = body.replace("        worker.active += 1           #", "        pass  #");
+    expect(broken).not.toBe(body);
+    expect(findOutputMismatches(broken).mismatches).toHaveLength(1);
+  });
+});

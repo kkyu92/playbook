@@ -24,6 +24,7 @@ import { fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
 import { parseMermaid } from "./lib/mermaid-parse.mjs";
 import { findCodeSyntaxErrors, restoreFStringPlaceholders } from "./lib/code-syntax.mjs";
 import { findAssumedImports, findMissingPackages } from "./lib/example-packages.mjs";
+import { findOutputMismatches } from "./lib/example-run.mjs";
 import { CURRENT_MODEL_IDS, findRetiredModelUsage } from "./lib/retired-models.mjs";
 import { generateWithValidation } from "./lib/llm-gen-validate.mjs";
 import { ENTRY_FORMAT_INSTRUCTIONS, parseEntryResponse } from "./lib/entry-response.mjs";
@@ -317,6 +318,7 @@ ${slugList || "(없음)"}
    - Claude 호출 예제: 응답은 content 에서 type 이 "text" 인 블록을 골라 읽고 (content[0] 은 thinking 블록일 수 있음), temperature·top_p·budget_tokens 는 넣지 않는다 (400 오류)
    - 예제에서 import 하거나 설치하는 npm·PyPI 패키지는 실제로 있는 이름만 쓴다 (생성 후 레지스트리에서 확인해 거부됨). 소개하는 제품의 패키지 이름을 모르면 지어내지 말고 표준 라이브러리나 알려진 패키지로 쓴다. "가정된 SDK", "Hypothetical" 주석을 붙여도 거부됨. 제품의 API 주소·클래스·메서드도 원문에서 확인한 것만 쓴다 (주소를 지어내면 API 키가 남의 서버로 간다)
    - 코드 블록은 표기한 언어의 문법에 맞아야 한다 (생성 후 검사에서 거부됨). 의사코드는 \`\`\`text, 주석 있는 JSON 은 \`\`\`jsonc. 코드 안에 \`\`\` 가 들어가면 바깥 펜스를 백틱 4개로
+   - python 예제를 표준 라이브러리만으로 실행되게 쓰면, 바로 뒤에 \`\`\`text 블록으로 그 실행 출력을 붙인다 (생성 후 실제로 실행해 대조하고, 다르거나 출력 블록이 없으면 거부됨). 입력은 주제의 동작이 실제로 일어나게 짠다: 분배 예제면 작업이 둘 이상에 나뉘고, 충돌 해결 예제면 쓰기가 실제로 겹치고, 분기 예제면 양쪽 경로가 모두 실행되게. 출력이 의도와 다르면 출력 블록이 아니라 코드를 고친다
 
 2. title: 구어체/요청문 제거, "핵심 키워드 — 부제" 형식
 3. description: 한 줄 요약
@@ -411,6 +413,14 @@ ${ENTRY_FORMAT_INSTRUCTIONS}`;
         }
         for (const line of findAssumedImports(payload.body)) {
           issues.push(`지어낸 패키지를 import 하는 예제: ${line} — 실제 API 를 모르면 그 제품을 쓰지 않는 예제로`);
+        }
+        // 실행 결과 — 문법은 맞는데 주제의 동작이 안 일어나는 예제가 curate 에서 3회 발견됨 (cycle 1810: 1804·1808·1809)
+        const run = findOutputMismatches(payload.body);
+        for (const m of run.mismatches) {
+          issues.push(`python 예제 (${m.line}행): ${m.message} — 출력 블록이 아니라 코드를 본문이 설명하는 동작대로 고쳐라`);
+        }
+        for (const line of run.unpaired) {
+          issues.push(`python 예제 (${line}행) 가 무언가를 출력하는데 바로 뒤 \`\`\`text 출력 블록이 없음 — 실행 출력을 붙여라`);
         }
         if (!payload.body.includes("## ")) issues.push("## 헤딩 누락");
         // includes("## ") 는 개행 전부 사라진 본문도 통과 → 별도 탐지 (cycle 1632: 6개월간 12건 누적)

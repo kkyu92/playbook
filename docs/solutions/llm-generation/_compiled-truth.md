@@ -1,8 +1,8 @@
 # [llm-generation] Compiled Truth
 
-## 종합 (9건, 최종 갱신 2026-12-18)
+## 종합 (10건, 최종 갱신 2026-12-20)
 
-- **재발 횟수**: 카테고리 내 7건 (2026-04 4건 + 2026-12 생성기 품질 3건). 승격 임계 재충족 → **공통 lib (`llm-gen-validate.mjs`) 추출 완료** (Issue #41).
+- **재발 횟수**: 카테고리 내 8건 (2026-04 4건 + 2026-12 생성기 품질 4건). 승격 임계 재충족 → **공통 lib (`llm-gen-validate.mjs`) 추출 완료** (Issue #41).
 - **현재 최선 해결책**:
   - Layer 0 — 모델/키 구성: `gemini-client.mjs` 단일 모델 (`gemini-2.5-flash`) + 다중 계정 key rotation.
   - Layer 1 — **`scripts/lib/llm-gen-validate.mjs` `generateWithValidation` 공용 retry 루프** (basePrompt + generate + validators[] + autoFixers[] + maxAttempts). 구체적 에러 주입 재생성. `generate-lesson.mjs` 가 첫 사용처, 이후 새 생성 경로가 상속 (`auto-cross-update-shadow` 는 2026-12-14 폐기).
@@ -50,6 +50,7 @@
 7. [2026-12-10 collapsed-body-nested-heading](2026-12-10-collapsed-body-nested-heading.md) — LLM 본문 줄바꿈 소실 + 중첩 헤딩 (cycle 1632)
 8. [2026-12-10 unsourced-identifiers-claims](2026-12-10-unsourced-identifiers-claims.md) — 원문에 없는 CVE/GHSA (1647) → 버전명·퍼센트·달러 (1650) 2회 재발. `unsourced-identifiers.mjs` 로 원문 대조 후 재생성. 첫 수정이 증상 형태 1개만 막아 형제 형태가 재발한 사례
 9. [2026-12-14 truncated-body-unclosed-fence](2026-12-14-truncated-body-unclosed-fence.md) — 열린 코드 펜스로 끝난 잘린 본문 77건 (MDX 컴파일 통과). finishReason 검사 + 펜스 균형 validator + lint. 같은 계열 (구조 결함 표면 통과) 3번째. 잘리는 원인은 JSON 문자열 안의 코드 따옴표 — 본문을 JSON 밖에서 받도록 수정 (cycle 1766)
+10. [2026-12-20 example-does-not-exercise-topic](2026-12-20-example-does-not-exercise-topic.md) — 문법·패키지·MDX 다 통과했지만 실행하면 주제의 동작이 안 일어나는 예제 (1804·1808·1809 curate 에서 3회). `example-run.mjs` 가 python 예제를 실행해 바로 뒤 출력 블록과 대조. 정적 검사 다음 층 = 실행 대조
 
 ## 향후 확장 예정
 

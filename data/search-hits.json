@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1396,
+  "totalInvocations": 1397,
   "skipped": 33,
-  "searched": 1363,
-  "hit": 751,
+  "searched": 1364,
+  "hit": 752,
   "noMatch": 612,
-  "lastUpdated": "2026-12-19T18:48:44.839Z",
+  "lastUpdated": "2026-12-19T18:55:54.898Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -375,7 +375,7 @@
     "harness-engineering/stable-ai-model-canary-deployment-harness": 1,
     "harness-engineering/ai-model-performance-monitoring-automated-rollback": 1,
     "agents/multi-agent-reliability-conflict-resolution-patterns": 2,
-    "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 9,
+    "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 10,
     "infrastructure/claude-code-commit-message-hermes-md-monitoring-remediation": 1,
     "journal/playbook-journal-010-title-outdated-title-b": 2,
     "reports/automated-ai-performance-reports": 2,
@@ -527,7 +527,8 @@
     "evaluation/real-time-llm-hallucination-evaluation-pipeline": 2,
     "harness-engineering/llm-workflow-orchestration-harness-production-patterns": 1,
     "harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications": 1,
-    "agents/optimizing-multi-agent-task-delegation": 1
+    "agents/optimizing-multi-agent-task-delegation": 1,
+    "harness-engineering/claude-code-workflow-iteration-optimization": 1
   },
   "noMatchQueries": [
     {
@@ -649,6 +650,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 175,
-  "totalQueries": 1440
+  "keywordSearched": 176,
+  "totalQueries": 1441
 }
