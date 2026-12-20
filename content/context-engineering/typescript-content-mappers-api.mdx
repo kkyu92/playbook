@@ -1,0 +1,86 @@
+---
+title: TypeScript Content Mappers API — 외부 파일 타입 안전성 확보를 위한 컴파일러 플러그인 메커니즘
+category: context-engineering
+date: "2026-12-20"
+tags:
+  - typescript
+  - compiler-plugin
+  - json-rpc
+  - virtual-modules
+  - type-safety
+  - context-engineering
+confidence: 1
+connections: [context-engineering/ai-agent-codebase-wiki-contextual-enhancement, context-engineering/ai-agent-context-layer-data-warehousing, context-engineering/ambient-knowledge-injection, context-engineering/file-based-agent-memory-management]
+status: draft
+description: TypeScript 7.1에 도입된 공식 컴파일러 플러그인 시스템인 Content Mappers를 통해 .sql, .toml, .vue 등 다양한 비타입 파일을 가상 모듈로 변환하여 타입 안정성을 확보하는 아키텍처
+type: entry
+source: scout
+source_url: https://news.hada.io/topic?id=39352&utm_source=geeknews&utm_medium=rss&utm_campaign=news
+---
+
+## 핵심 개념과 중요성
+
+TypeScript 7.1 버전에는 외부 비타민 파일 형식을 컴파일러 파이프라인에 직접 통합할 수 있는 공식 컴파일러 플러그인 시스템인 **Content Mappers API**가 도입되었다. 기존의 TypeScript는 순수 `.ts`, `.tsx`, `.js`, `.jsx` 파일만을 기본적으로 지원했으며, `.sql`, `.toml`, `.vue` 같은 외부 파일의 경우 별도의 코드 생성 도구나 복잡한 선언 파일(`*.d.ts`) 수동 관리가 강제되었다. 
+
+Content Mappers는 `tsc` 컴파일러와 편집기 환경이 외부 매퍼 프로세스와 **JSON-RPC** 프로토콜을 기반으로 통신하여, 임의의 원본 파일을 가상 TypeScript 모듈(`Virtual TypeScript Module`)로 즉시 변환해 반환하는 표준 인터페이스를 제공한다. 이 과정에서 별도의 백그라운드 감시 프로세스나 사전 빌드 단계 없이, 원본 파일을 수정하고 저장하는 즉시 해당 파일을 임포트하는 TypeScript 코드에 실시간 진단 정보, 타입 확인, 정의로 이동(`Go to Definition`), 이름 바꾸기(`Rename Symbol`) 기능이 완벽하게 연동된다.
+
+```mermaid
+sequenceDiagram
+    participant Editor as 편집기 / tsc
+    participant Mapper as 외부 Content Mapper (JSON-RPC)
+    participant TS as TypeScript 컴파일러 코어
+
+    Editor->>Mapper: 원본 파일(.sql, .toml) 내용 전달 (JSON-RPC)
+    Mapper->>Editor: 가상 TypeScript 모듈 인터페이스 및 소스 위치 매핑 반환
+    Editor->>TS: 진단 정보 및 타입 검사 수행
+    Note over Editor,TS: 별도 빌드 프로세스 없이 실시간 타입 안전성 확보
+```
+
+## 아키텍처 및 작동 방식
+
+Content Mappers API의 핵심은 컴파일러와 매퍼 간의 분리된 생명주기 관리와 정확한 소스 위치 매핑(`Source Position Mapping`)이다. 외부 매퍼는 독립된 프로세스로 실행되며 JSON-RPC 규격에 따라 요청을 처리한다.
+
+1. **요청 단계**: 개발자가 편집기에서 `.sql` 파일을 열거나 `tsc`가 빌드를 수행할 때, 컴파일러는 등록된 매퍼 구성에 맞춰 원본 파일의 경로와 내용을 JSON-RPC 요청으로 전달한다.
+2. **변환 단계**: 매퍼는 원본 데이터(예: SQL 쿼리의 파라미터 구조, TOML의 설정 스키마)를 분석하여 TypeScript가 이해할 수 있는 인터페이스(Interface)와 타입 정의가 포함된 가상 모듈 코드로 변환한다.
+3. **매핑 및 진단**: 매퍼는 가상 모듈의 특정 위치와 원본 파일의 위치를 연결하는 소스 맵 정보를 함께 반환한다. 이를 통해 TypeScript 컴파일러는 가상 모듈에서 발생한 타입 오류를 원본 파일의 정확한 줄과 칸으로 역산하여 표시할 수 있다.
+
+아래는 Content Mappers를 활용하여 SQL 파일이나 설정 파일을 안전하게 다루는 구조를 표현한 설정 예제이다.
+
+```jsonc
+{
+  "compilerOptions": {
+    "contentMappers": [
+      {
+        "extension": ".sql",
+        "mapperCommand": "node @typescript/sql-content-mapper.js"
+      },
+      {
+        "extension": ".toml",
+        "mapperCommand": "npx toml-content-mapper-rpc"
+      }
+    ]
+  }
+}
+```
+
+## 트레이드오프
+
+### 장점
+- **사전 빌드 단계 제거**: 별도의 코드 생성기(`codegen`)나 백그라운드 감시 프로세스를 실행할 필요 없이 컴파일러 파이프라인 내부에서 실시간으로 타입이 동기화되므로 개발 워크플로우가 단순해진다. (언제 좋을까: 대규모 모노레포에서 SQL 쿼리나 설정 파일을 빈번하게 수정하고 즉각적인 타입 검증이 필요할 때)
+- **일관된 편집기 경험**: 단순한 텍스트 파일이 아니라 완벽한 가상 모듈로 취급되므로 정의로 이동, 자동 완성, 리팩토링 기능이 비타민 파일에서도 네이티브 파일처럼 매끄럽게 동작한다. (언제 좋을까: 복잡한 도메인 모델을 다루는 풀스택 프로젝트에서 데이터베이스 스키마와 프론트엔드/백엔드 코드를 연동할 때)
+- **표준화된 프로토콜**: JSON-RPC 기반 통신을 채택하여 커스텀 매퍼를 다양한 언어(Rust, Go, Node.js 등)로 자유롭게 구현할 수 있다. (언제 좋을까: 독자적인 템플릿 언어나 파서 라이브러리를 타입 시스템에 통합해야 할 때)
+
+### 단점
+- **프로세스 통신 오버헤드**: 대규모 파일이 빈번하게 변경될 때 `tsc`와 외부 매퍼 간의 JSON-RPC 통신 비용으로 인해 컴파일 및 진단 지연이 발생할 수 있다. (언제 나쁠까: 극도로 빠른 증분 컴파일 속도가 요구되는 초대규모 코드베이스 환경)
+- **디버깅 복잡성**: 타입 오류가 가상 모듈의 코드 라인을 가리킬 경우, 원본 파일과의 매핑 오차나 매퍼 자체의 파싱 오류를 추적하기가 까다로울 수 있다. (언제 나쁠까: 복잡한 중첩 구조를 가진 커스텀 파일 형식을 매핑하는 매퍼를 직접 개발하고 유지보수해야 할 때)
+
+## 실전 체크리스트
+
+이 지식을 프로젝트에 적용할 때 검증할 항목:
+
+- [ ] 프로젝트의 `tsconfig.json` 파일에 `contentMappers` 설정이 올바른 확장자(`- [ ] .sql`, `- [ ] .toml` 등)와 매퍼 명령어 경로를 정확히 가리키고 있는가?
+- [ ] 외부 Content Mapper 프로세스가 표준 JSON-RPC 프로토콜을 준수하며 비정상 종료 시 자동 재시작 메커니즘을 갖추고 있는가?
+- [ ] 원본 파일 수정 후 저장 직후에 편집기(VS Code 등)에서 별도의 수동 새로고침 없이 즉시 타입 오류 진단이 갱신되는지 확인했는가?
+- [ ] 가상 모듈에서 발생한 오류의 소스 위치 매핑(`Source Position Mapping`)이 원본 파일의 정확한 위치를 가리키는지 검증했는가?
+- [ ] CI/CD 파이프라인 환경(`tsc` 빌드 단계)에서도 로컬 편집기와 동일한 Content Mapper 플러그인이 정상적으로 실행되어 타입 검사가 통과하는지 확인했는가?
+- [ ] 다수의 파일이 동시 수정될 때 JSON-RPC 통신 병목이나 메모리 누수가 발생하지 않는지 성능 모니터링을 거쳤는가?
