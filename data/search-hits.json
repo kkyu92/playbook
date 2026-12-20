@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1421,
+  "totalInvocations": 1422,
   "skipped": 33,
-  "searched": 1388,
+  "searched": 1389,
   "hit": 771,
-  "noMatch": 617,
-  "lastUpdated": "2026-12-20T19:45:12.266Z",
+  "noMatch": 618,
+  "lastUpdated": "2026-12-20T19:48:37.974Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -378,7 +378,7 @@
     "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 11,
     "infrastructure/claude-code-commit-message-hermes-md-monitoring-remediation": 1,
     "journal/playbook-journal-010-title-outdated-title-b": 2,
-    "reports/automated-ai-performance-reports": 2,
+    "evaluation/automated-ai-performance-reports": 2,
     "agents/ai-agent-issue-pr-workflow-automation": 1,
     "context-engineering/wiki-category-health-rebalance-decision-framework": 2,
     "project-ops/playbook-data-perspective-action-framework": 1,
@@ -494,7 +494,7 @@
     "harness-engineering/realtime-llm-app-performance-monitoring-optimization": 1,
     "harness-engineering/llm-app-performance-monitoring-system": 1,
     "journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve": 1,
-    "reports/ai-roi-business-value-report-generation": 1,
+    "project-ops/ai-roi-business-value-report-generation": 1,
     "project-ops/claude-api-key-security-audit-usage-pattern-validation": 1,
     "harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns": 2,
     "project-ops/ai-coding-agent-worktree-cleanup-automation": 2,
@@ -673,6 +673,12 @@
       "timestamp": "2026-12-20T19:35:10.677Z",
       "topScore": 0.4398,
       "mode": "keyword"
+    },
+    {
+      "query": "reports 폴더 지식 글 이동 보관",
+      "timestamp": "2026-12-20T19:48:37.973Z",
+      "topScore": 0.3526,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -699,8 +705,9 @@
     "frontmatter enum 밖 값 schema drift lint": 1,
     "대시보드 stale 집계 journal 제외": 1,
     "draft 초안 공개 필터 NODE_ENV 그래프": 1,
-    "sitemap RSS 초안 보관 공개 기준": 1
+    "sitemap RSS 초안 보관 공개 기준": 1,
+    "reports 폴더 지식 글 이동 보관": 1
   },
-  "keywordSearched": 200,
-  "totalQueries": 1465
+  "keywordSearched": 201,
+  "totalQueries": 1466
 }

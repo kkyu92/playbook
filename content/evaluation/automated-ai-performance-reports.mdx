@@ -1,6 +1,6 @@
 ---
 title: LLM 주간 보고서 자동화 — 우연한 변화와 실제 변화를 구분해 쓰기
-category: reports
+category: evaluation
 date: "2026-07-24"
 tags:
   - ai-model-evaluation
@@ -9,9 +9,9 @@ tags:
   - mlops
   - data-pipeline
   - data-visualization
-  - reports
+  - evaluation
 confidence: 1
-connections: [harness-engineering/llm-app-performance-monitoring-system, evaluation/llm-response-quality-automated-evaluation-metrics-design-str, harness-engineering/efficient-large-scale-llm-deployment-mlops, evaluation/rag-application-evaluation-retrieval-generation-quality, harness-engineering/monitoring-alert-triage-sop, reports/ai-roi-business-value-report-generation, project-ops/ai-automation-human-system-understanding-sre, reports/llm-ai-project-progress-report-automation, reports/llm-enhanced-project-reporting-data-driven-insights, reports/llm-agent-logs-to-engineering-reports]
+connections: [harness-engineering/llm-app-performance-monitoring-system, evaluation/llm-response-quality-automated-evaluation-metrics-design-str, harness-engineering/efficient-large-scale-llm-deployment-mlops, evaluation/rag-application-evaluation-retrieval-generation-quality, harness-engineering/monitoring-alert-triage-sop, project-ops/ai-roi-business-value-report-generation, project-ops/ai-automation-human-system-understanding-sre, project-ops/llm-enhanced-project-reporting-data-driven-insights, infrastructure/agent-otel-kit-llm-monitoring-observability]
 status: draft
 description: LLM 호출 기록과 채점 결과로 주간 보고서를 만드는 스크립트와, 결론을 잘못 내리게 만드는 보고서 작성 방식 다섯 가지를 실측 결과와 함께 정리합니다.
 type: entry
@@ -20,7 +20,7 @@ source: gap-pull
 
 보고서를 자동으로 만들기는 쉽습니다. 어려운 것은 "지난주보다 나빠졌다" 는 문장이 맞는지입니다. 호출이 몇백 건이면 아무것도 바뀌지 않아도 성공률은 매주 몇 %p 씩 움직입니다.
 
-이 글은 호출 기록으로 주간 보고서를 만들고, 그 변화가 우연인지 구분하는 방법을 다룹니다. 호출을 기록하는 방법과 실시간 알림은 [LLM 앱 모니터링](/wiki/harness-engineering/llm-app-performance-monitoring-system)에, 사업 성과와 투자 대비 효과는 [AI 프로젝트 ROI 보고](/wiki/reports/ai-roi-business-value-report-generation)에 있습니다.
+이 글은 호출 기록으로 주간 보고서를 만들고, 그 변화가 우연인지 구분하는 방법을 다룹니다. 호출을 기록하는 방법과 실시간 알림은 [LLM 앱 모니터링](/wiki/harness-engineering/llm-app-performance-monitoring-system)에, 사업 성과와 투자 대비 효과는 [AI 프로젝트 ROI 보고](/wiki/project-ops/ai-roi-business-value-report-generation)에 있습니다.
 
 ## 알림과 보고서는 하는 일이 다르다
 

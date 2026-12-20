@@ -432,6 +432,12 @@
       "b": "android-ai/recly-on-device-ai-watch-app-pattern-analysis",
       "reason": "앞쪽은 기기 제어용 소형 함수 호출 모델(Needle 2/3, 자연어→함수 호출), 뒤쪽은 워치→폰→클라우드 녹음·전사 데이터 흐름. 겹치는 건 온디바이스 일반론(프라이버시·배터리 트레이드오프)뿐",
       "cycle": 1830
+    },
+    {
+      "a": "evaluation/automated-ai-performance-reports",
+      "b": "harness-engineering/llm-app-performance-monitoring-system",
+      "reason": "앞쪽은 호출 기록·채점 결과로 주간 보고서를 만들고 변화가 우연인지 가리는 법(비율 평균·고정 기준의 함정), 뒤쪽은 호출을 빠짐없이 기록하는 계측과 실시간 알림 기준. 앞쪽 본문이 기록·알림은 뒤쪽으로 링크해 나눠 둠",
+      "cycle": 1843
     }
   ]
 }
