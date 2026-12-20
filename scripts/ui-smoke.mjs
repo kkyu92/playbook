@@ -226,6 +226,15 @@ try {
   await key("Enter", "Enter", 13);
   check("검색창: Enter 로 엔트리로 이동", await until("location.pathname.startsWith('/wiki/')", 40), await ev("location.pathname"));
 
+  // 검색창은 layout 이 모든 페이지에 하나 둔다. 페이지가 따로 또 두면 Cmd+K 에 둘이 겹쳐 열린다 (cycle 1836 /timeline)
+  check("타임라인: 페이지가 뜬다", await go("/timeline", "!!document.querySelector('main h1')"));
+  await key("k", "KeyK", 75, 4);
+  await sleep(400);
+  const dialogs = await ev(`document.querySelectorAll('input[placeholder="검색..."]').length`);
+  await shot("timeline-search.png");
+  check("타임라인: Cmd+K 로 검색창이 하나만 열린다", dialogs === 1, `${dialogs}개`);
+  await key("Escape", "Escape", 27);
+
   // 3. 엔트리 — Mermaid 두 테마, 코드 복사 버튼, 표 래퍼
   check("엔트리: Mermaid 가 그려진다", await go(MERMAID_ENTRY, "!!document.querySelector('.mermaid-rendered svg')"));
   const m1 = await evJson(MERMAID);

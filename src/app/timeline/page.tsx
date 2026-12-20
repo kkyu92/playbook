@@ -3,8 +3,6 @@ import type { Metadata } from "next";
 import { getManifest } from "@/lib/content";
 import { CATEGORY_LABELS, categoryColor } from "@/lib/schema";
 import { Header } from "@/components/header";
-import { GraphSearchProvider } from "@/contexts/graph-search-context";
-import { SearchDialog } from "@/components/search-dialog";
 
 export const metadata: Metadata = {
   title: "학습 타임라인",
@@ -38,122 +36,112 @@ export default function TimelinePage() {
   const totalDays = sortedDates.length;
   const totalEntries = manifest.entries.length;
 
-  const searchEntries = manifest.entries.map((e) => ({
-    slug: e.slug,
-    title: e.frontmatter.title,
-    category: e.frontmatter.category,
-    description: e.frontmatter.description,
-    tags: e.frontmatter.tags,
-  }));
-
+  // 검색창(Cmd+K)은 layout 이 모든 페이지에 하나 둔다 — 여기서 또 두면 둘이 겹쳐 열린다
   return (
-    <GraphSearchProvider>
-      <div className="min-h-screen bg-bg">
-        <Header />
-        <main className="mx-auto max-w-3xl px-6 py-8">
-          <div className="mb-10">
-            <h1 className="font-display text-3xl font-black tracking-tight text-text mb-2">
-              학습 타임라인
-            </h1>
-            <p className="text-muted">
-              {totalDays}일 동안 {totalEntries}개의 엔트리 · 시간순 학습 기록
-            </p>
-          </div>
+    <div className="min-h-screen bg-bg">
+      <Header />
+      <main className="mx-auto max-w-3xl px-6 py-8">
+        <div className="mb-10">
+          <h1 className="font-display text-3xl font-black tracking-tight text-text mb-2">
+            학습 타임라인
+          </h1>
+          <p className="text-muted">
+            {totalDays}일 동안 {totalEntries}개의 엔트리 · 시간순 학습 기록
+          </p>
+        </div>
 
-          {Array.from(monthGroups.entries()).map(([month, dates]) => {
-            const monthEntries = dates.flatMap((d) => byDate.get(d) || []);
-            const monthLabel = new Date(month + "-01").toLocaleDateString(
-              "ko-KR",
-              { year: "numeric", month: "long" }
-            );
-            return (
-              <section key={month} className="mb-12">
-                <div className="flex items-baseline justify-between mb-6 border-b border-border pb-3">
-                  <h2 className="font-display text-xl font-bold text-text">
-                    {monthLabel}
-                  </h2>
-                  <span className="text-xs text-muted font-code">
-                    {monthEntries.length}개 엔트리 · {dates.length}일
-                  </span>
-                </div>
+        {Array.from(monthGroups.entries()).map(([month, dates]) => {
+          const monthEntries = dates.flatMap((d) => byDate.get(d) || []);
+          const monthLabel = new Date(month + "-01").toLocaleDateString(
+            "ko-KR",
+            { year: "numeric", month: "long" }
+          );
+          return (
+            <section key={month} className="mb-12">
+              <div className="flex items-baseline justify-between mb-6 border-b border-border pb-3">
+                <h2 className="font-display text-xl font-bold text-text">
+                  {monthLabel}
+                </h2>
+                <span className="text-xs text-muted font-code">
+                  {monthEntries.length}개 엔트리 · {dates.length}일
+                </span>
+              </div>
 
-                <div className="space-y-8">
-                  {dates.map((date) => {
-                    const dayEntries = byDate.get(date) || [];
-                    const d = new Date(date);
-                    const weekday = ["일", "월", "화", "수", "목", "금", "토"][
-                      d.getDay()
-                    ];
-                    return (
-                      <div key={date} className="flex gap-3 sm:gap-6">
-                        {/* Date column */}
-                        <div className="w-12 shrink-0 text-right sm:w-16">
-                          <div className="font-code text-2xl font-bold text-text leading-none">
-                            {d.getDate()}
-                          </div>
-                          <div className="text-xs text-muted mt-1">
-                            {weekday}요일
-                          </div>
+              <div className="space-y-8">
+                {dates.map((date) => {
+                  const dayEntries = byDate.get(date) || [];
+                  const d = new Date(date);
+                  const weekday = ["일", "월", "화", "수", "목", "금", "토"][
+                    d.getDay()
+                  ];
+                  return (
+                    <div key={date} className="flex gap-3 sm:gap-6">
+                      {/* Date column */}
+                      <div className="w-12 shrink-0 text-right sm:w-16">
+                        <div className="font-code text-2xl font-bold text-text leading-none">
+                          {d.getDate()}
                         </div>
-
-                        {/* Timeline dot + line */}
-                        <div className="relative flex flex-col items-center shrink-0">
-                          <div className="h-3 w-3 rounded-full bg-accent shrink-0 mt-2" />
-                          <div className="w-px flex-1 bg-border mt-1" />
-                        </div>
-
-                        {/* Entries column */}
-                        <div className="min-w-0 flex-1 space-y-3 pb-4">
-                          {dayEntries.map((entry) => {
-                            const cat = entry.frontmatter.category;
-                            return (
-                              <Link
-                                key={entry.slug}
-                                href={`/wiki/${entry.slug}`}
-                                className="block rounded-[var(--radius-md)] border border-border bg-surface p-4 hover:border-accent transition-colors group"
-                              >
-                                <div className="flex items-center gap-2 mb-2">
-                                  <span
-                                    className="inline-block rounded-full px-2 py-0.5 text-xs font-semibold font-code"
-                                    style={{
-                                      background: `color-mix(in srgb, ${categoryColor(cat)} 15%, transparent)`,
-                                      color: categoryColor(cat),
-                                    }}
-                                  >
-                                    {CATEGORY_LABELS[cat] || cat}
-                                  </span>
-                                  {entry.frontmatter.status !== "complete" && (
-                                    <span className="text-xs text-warning font-code">
-                                      {entry.frontmatter.status}
-                                    </span>
-                                  )}
-                                </div>
-                                <h3 className="font-display text-base font-bold break-words text-text group-hover:text-accent transition-colors mb-1">
-                                  {entry.frontmatter.title}
-                                </h3>
-                                <p className="text-sm text-muted line-clamp-2">
-                                  {entry.frontmatter.description}
-                                </p>
-                              </Link>
-                            );
-                          })}
+                        <div className="text-xs text-muted mt-1">
+                          {weekday}요일
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
-              </section>
-            );
-          })}
 
-          {sortedDates.length === 0 && (
-            <p className="text-center text-muted py-12">
-              아직 학습 기록이 없습니다
-            </p>
-          )}
-        </main>
-        <SearchDialog entries={searchEntries} />
-      </div>
-    </GraphSearchProvider>
+                      {/* Timeline dot + line */}
+                      <div className="relative flex flex-col items-center shrink-0">
+                        <div className="h-3 w-3 rounded-full bg-accent shrink-0 mt-2" />
+                        <div className="w-px flex-1 bg-border mt-1" />
+                      </div>
+
+                      {/* Entries column */}
+                      <div className="min-w-0 flex-1 space-y-3 pb-4">
+                        {dayEntries.map((entry) => {
+                          const cat = entry.frontmatter.category;
+                          return (
+                            <Link
+                              key={entry.slug}
+                              href={`/wiki/${entry.slug}`}
+                              className="block rounded-[var(--radius-md)] border border-border bg-surface p-4 hover:border-accent transition-colors group"
+                            >
+                              <div className="flex items-center gap-2 mb-2">
+                                <span
+                                  className="inline-block rounded-full px-2 py-0.5 text-xs font-semibold font-code"
+                                  style={{
+                                    background: `color-mix(in srgb, ${categoryColor(cat)} 15%, transparent)`,
+                                    color: categoryColor(cat),
+                                  }}
+                                >
+                                  {CATEGORY_LABELS[cat] || cat}
+                                </span>
+                                {entry.frontmatter.status !== "complete" && (
+                                  <span className="text-xs text-warning font-code">
+                                    {entry.frontmatter.status}
+                                  </span>
+                                )}
+                              </div>
+                              <h3 className="font-display text-base font-bold break-words text-text group-hover:text-accent transition-colors mb-1">
+                                {entry.frontmatter.title}
+                              </h3>
+                              <p className="text-sm text-muted line-clamp-2">
+                                {entry.frontmatter.description}
+                              </p>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+
+        {sortedDates.length === 0 && (
+          <p className="text-center text-muted py-12">
+            아직 학습 기록이 없습니다
+          </p>
+        )}
+      </main>
+    </div>
   );
 }
