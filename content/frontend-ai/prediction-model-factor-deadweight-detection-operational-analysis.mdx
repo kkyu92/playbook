@@ -106,9 +106,9 @@ if (deadFactors.length > 0) {
 3. **normalize edge case** — min == max 케이스 처리 (데이터 없음 = 0 기여)
 4. **stub 잔재 확인** — "TODO: 실 데이터 연결" 주석 또는 하드코딩 0/빈배열
 
-[question-own-defaults](project-ops/question-own-defaults) 프로토콜 + [hardcoded-baseline-accuracy-threshold-staleness](frontend-ai/hardcoded-baseline-accuracy-threshold-staleness) 패턴과 동일 근원.
+[question-own-defaults](/wiki/project-ops/question-own-defaults) 프로토콜 + [hardcoded-baseline-accuracy-threshold-staleness](/wiki/frontend-ai/hardcoded-baseline-accuracy-threshold-staleness) 패턴과 동일 근원.
 
 ## 관련 패턴
 
-- [hardcoded-baseline-accuracy-threshold-staleness](frontend-ai/hardcoded-baseline-accuracy-threshold-staleness): 상수 사문화 — 기준선 값이 모델 개선 후 stale
+- [hardcoded-baseline-accuracy-threshold-staleness](/wiki/frontend-ai/hardcoded-baseline-accuracy-threshold-staleness): 상수 사문화 — 기준선 값이 모델 개선 후 stale
 - normalize(0,0) silent fallback → 0.5 고착 = 설계상 예외처리지만 운영상 신호 소실

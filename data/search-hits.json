@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1411,
+  "totalInvocations": 1412,
   "skipped": 33,
-  "searched": 1378,
-  "hit": 766,
+  "searched": 1379,
+  "hit": 767,
   "noMatch": 612,
-  "lastUpdated": "2026-12-20T18:36:02.006Z",
+  "lastUpdated": "2026-12-20T18:37:53.140Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -133,7 +133,7 @@
     "context-engineering/agentic-supervisor-session-liveness-contract": 5,
     "context-engineering/agentic-knowledge-system-chain-economics-creation-vs-maintenance": 7,
     "harness-engineering/llm-agent-tool-call-reliability-forge-guardrails": 2,
-    "evaluation/llm-document-integrity-validation-pipeline-enhancement": 3,
+    "evaluation/llm-document-integrity-validation-pipeline-enhancement": 4,
     "context-engineering/agentic-commit-body-subtype-dispatch-transport": 6,
     "context-engineering/agentic-worker-incident-triage-transient-vs-structural-ci-failure-classification": 3,
     "solutions/ci-github-actions/2026-05-21-worker-unconditional-inject-test-mismatch": 11,
@@ -291,7 +291,7 @@
     "prompt-engineering/llm-prompt-caching-cost-optimization-patterns": 3,
     "frontend-ai/claude-code-html-output-ux-enhancement": 5,
     "frontend-ai/ai-inference-visualization-design-patterns": 1,
-    "frontend-ai/kuku-concepts-playbook-local-markdown-enhancement": 1,
+    "frontend-ai/kuku-concepts-playbook-local-markdown-enhancement": 2,
     "context-engineering/agentic-feature-page-incremental-layer-decomposition": 1,
     "prompt-engineering/llm-interactive-ui-frontend-implementation": 1,
     "project-ops/react-doctor-ai-code-validation-pipeline": 2,
@@ -665,6 +665,6 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1
   },
-  "keywordSearched": 190,
-  "totalQueries": 1455
+  "keywordSearched": 191,
+  "totalQueries": 1456
 }

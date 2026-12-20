@@ -91,7 +91,7 @@ moneyball 워커에서 gap 기반 trigger 가 실제로 발화한 증거:
 
 ## Lite-First 게이트와의 통합
 
-갭 타이머 트리거와 [Lite-First 게이트](infrastructure/agentic-lite-first-scan-gate-execution-pattern)는 계층을 이룬다:
+갭 타이머 트리거와 [Lite-First 게이트](/wiki/infrastructure/agentic-lite-first-scan-gate-execution-pattern)는 계층을 이룬다:
 
 ```
 [갭 타이머] → WHEN to fire a dormant chain
@@ -128,7 +128,7 @@ trigger_count 활용:
 
 trigger_count 가 계속 증가하는데 outcome 이 항상 `retro-only` 이면:
 → 해당 chain 의 이벤트 source 자체가 부재한 것 (chain dormancy 페이즈)
-→ [chain dormancy phase map](context-engineering/agentic-chain-dormancy-phase-map) 으로 페이즈 진단
+→ [chain dormancy phase map](/wiki/context-engineering/agentic-chain-dormancy-phase-map) 으로 페이즈 진단
 
 ## 이벤트 트리거 vs 갭 타이머 우선순위
 
@@ -156,6 +156,6 @@ gap_timer_fires(fix-incident) → full investigate → PR → PR review
 
 - 이슈가 없는데 heavy 실행하면 불필요한 비용 (token + 시간 + CI run)
 - "무언가 해야 한다"는 압박에서 forced action 생성 → 불필요한 cleanup PR
-- Lite-first 없이 heavy 강제 = [chain saturation](harness-engineering/agentic-chain-saturation-detection) 위험
+- Lite-first 없이 heavy 강제 = [chain saturation](/wiki/harness-engineering/agentic-chain-saturation-detection) 위험
 
 **올바른 패턴**: gap 타이머 → 항상 lite 진입 → 이슈 발견 시만 heavy 진입.
