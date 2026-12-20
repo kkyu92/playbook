@@ -2,7 +2,6 @@ import fs from "fs";
 import path from "path";
 import { CATEGORIES, CATEGORY_LABELS } from "./lib/categories.mjs";
 import { loadMdxEntries } from "./lib/fs-helpers.mjs";
-import { isArchived } from "./lib/entry-status.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const OUTPUT_FILE = path.join(
@@ -146,9 +145,10 @@ function main() {
 
   // Build graph
   const allSlugs = new Set(entries.map((e) => e.slug));
+  // 상태로 거르지 않는다 — 공개 여부(archived 제외)는 src/lib/content.ts getManifest() 한 곳에서 정한다.
+  // 예전엔 NODE_ENV=production 일 때만 draft·archived 를 빼서, 빌드 환경에 따라 목록에 보이는 초안 519편이
+  // 그래프에서만 사라졌다 (cycle 1839).
   const nodes = entries
-    // archived = 중복/통합 산물 → 프로덕션 그래프 제외 (draft 와 동일 취급, JIT 검색 제외 정책과 정합)
-    .filter((e) => !(e.frontmatter.status === "draft" || isArchived(e)) || process.env.NODE_ENV !== "production")
     .map((e) => ({
       id: e.slug,
       label: e.frontmatter.title,
@@ -164,7 +164,6 @@ function main() {
   const edgeKeys = new Set();
 
   for (const entry of entries) {
-    if (!nodeIds.has(entry.slug)) continue; // draft 등 필터된 엔트리는 edge도 스킵
     for (const target of entry.frontmatter.connections) {
       if (nodeIds.has(target)) {
         const key = [entry.slug, target].sort().join("\u0000");

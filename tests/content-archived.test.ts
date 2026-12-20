@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { execSync } from "child_process";
+import fs from "fs";
 import { getManifest, getFullManifest, getAllSlugs, getMergedInto, getEntry, resolveMergeTarget } from "@/lib/content";
 
 // archived = 중복/통합 산물. 공개 화면(목록·사이드바·사이트맵·RSS·검색)에서는 빠지고,
@@ -21,6 +22,21 @@ describe("archived 엔트리 공개 노출 정책", () => {
     const { nodes, edges } = getManifest().graph;
     expect(nodes.filter((n) => archived.has(n.id)).map((n) => n.id)).toEqual([]);
     expect(edges.filter((e) => archived.has(e.source) || archived.has(e.target))).toEqual([]);
+  });
+
+  // cycle 1839 — 생성기가 NODE_ENV=production 일 때만 draft 를 그래프에서 빼서, 그 값으로 빌드하면
+  // 목록·검색에 보이는 초안 519편이 그래프에서만 사라짐 (공개 809편 중 290편만 그려짐). 환경과 무관해야 한다.
+  it("NODE_ENV=production 으로 생성해도 그래프 노드가 공개 글 전부를 담는다 (초안 포함)", () => {
+    execSync("node scripts/generate-content-manifest.mjs", { stdio: "pipe", env: { ...process.env, NODE_ENV: "production" } });
+    try {
+      const raw = JSON.parse(fs.readFileSync("src/generated/content-manifest.json", "utf-8"));
+      const archived = new Set(raw.entries.filter((e: { frontmatter: { status: string } }) => e.frontmatter.status === "archived").map((e: { slug: string }) => e.slug));
+      const nodeIds = new Set(raw.graph.nodes.map((n: { id: string }) => n.id));
+      const publicSlugs = raw.entries.map((e: { slug: string }) => e.slug).filter((s: string) => !archived.has(s));
+      expect(publicSlugs.filter((s: string) => !nodeIds.has(s))).toEqual([]);
+    } finally {
+      execSync("node scripts/generate-content-manifest.mjs", { stdio: "pipe" });
+    }
   });
 
   it("그래프 간선은 방향 무관하게 한 쌍당 하나 (A→B·B→A 가 같은 선을 두 번 그리지 않음)", () => {

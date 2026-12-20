@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1417,
+  "totalInvocations": 1418,
   "skipped": 33,
-  "searched": 1384,
+  "searched": 1385,
   "hit": 769,
-  "noMatch": 615,
-  "lastUpdated": "2026-12-20T19:11:43.862Z",
+  "noMatch": 616,
+  "lastUpdated": "2026-12-20T19:32:36.235Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -660,6 +660,12 @@
       "timestamp": "2026-12-20T19:11:43.862Z",
       "topScore": 0.3126,
       "mode": "keyword"
+    },
+    {
+      "query": "draft 초안 공개 필터 NODE_ENV 그래프",
+      "timestamp": "2026-12-20T19:32:36.234Z",
+      "topScore": 0.3301,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -684,8 +690,9 @@
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1,
     "langium vscode-languageserver-types Module not found dev 500 mermaid": 1,
     "frontmatter enum 밖 값 schema drift lint": 1,
-    "대시보드 stale 집계 journal 제외": 1
+    "대시보드 stale 집계 journal 제외": 1,
+    "draft 초안 공개 필터 NODE_ENV 그래프": 1
   },
-  "keywordSearched": 196,
-  "totalQueries": 1461
+  "keywordSearched": 197,
+  "totalQueries": 1462
 }
