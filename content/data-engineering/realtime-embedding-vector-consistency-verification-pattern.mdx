@@ -15,6 +15,7 @@ status: draft
 description: 대규모 RAG 인덱스와 실시간 벡터 데이터 싱크 과정의 무결성을 보장하기 위한 스트리밍 임베딩 벡터 정합성 검증 패턴 실무 가이드
 type: entry
 source: gap-pull
+workers: []
 ---
 
 대규모 검색 증강 생성(RAG, Retrieval-Augmented Generation) 시스템과 실시간 벡터 데이터 싱크(Vector Data Sink) 과정에서 원본 소스 데이터와 벡터 저장소 간의 무결성 보장은 시스템 신뢰성의 핵심이다. 실시간 파이프라인을 통해 문서나 데이터가 변경되거나 삽입될 때, 임베딩 벡터(Embedding Vector)가 유실되거나 차원 불일치, 또는 동기화 지연으로 인한 스태일니스(Staleness)가 발생하면 RAG의 검색 정확도가 급격히 저하된다. 본 엔트리는 스트리밍 파이프라인에서 실시간 임베딩 벡터의 정합성을 검증하는 아키텍처 패턴과 실무 검증 절차를 다룬다.

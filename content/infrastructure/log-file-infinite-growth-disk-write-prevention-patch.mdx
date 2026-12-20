@@ -15,6 +15,7 @@ description: 백그라운드 CLI 및 워커 프로세스에서 로그 갱신 시
 type: entry
 source: scout
 source_url: https://news.hada.io/topic?id=38985&utm_source=geeknews&utm_medium=rss&utm_campaign=news
+workers: [all]
 ---
 
 백그라운드 CLI 도구 및 하네스 워커 프로세스에서 대규모 출력을 처리할 때 로그 파일이 무한히 증가하거나 디스크 I/O가 과도하게 발생하는 현상은 시스템 안정성을 저해하는 주요 요인이다. 특히 Antigravity CLI 사례에서 확인되었듯, 출력 내용이 갱신될 때마다 기존 로그 파일을 완전히 비우고 전체 내용을 다시 쓰는 방식은 심각한 성능 저하를 유발한다. 이 방식은 누적 로그가 커질수록 매번 기록해야 하는 데이터 양이 비례하여 증가하므로 실행 시간의 제곱에 비례하는 O(N^2) 복잡도를 가지며, 결과적으로 NVMe SSD의 수명을 단축시키는 주원인이 된다.

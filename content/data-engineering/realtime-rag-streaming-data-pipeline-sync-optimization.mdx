@@ -15,6 +15,7 @@ status: draft
 description: 기존 정적 문서 전처리 방식의 한계를 극복하고 실시간 변경분을 반영하기 위한 RAG 데이터 파이프라인 동기화 최적화 패턴을 다룬다.
 type: entry
 source: gap-pull
+workers: []
 ---
 
 실시간 검색증강생성(Retrieval-Augmented Generation, RAG) 시스템에서 가장 큰 병목은 원본 데이터의 변경이 발생했을 때 이를 벡터 데이터베이스(Vector Database)와 임베딩(Embedding) 레이어에 지연 없이 반영하는 것이다. 기존의 배치(Batch) 기반 정적 문서 전처리 방식은 대규모 데이터를 일괄 처리하는 데 유리하지만, 데이터의 생명주기가 짧거나 빈번한 갱신이 일어나는 환경에서는 정보의 불일치(Staleness)와 환각(Hallucination)을 유발하는 치명적인 갭(Gap)을 발생시킨다. 
