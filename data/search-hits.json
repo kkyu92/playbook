@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1415,
+  "totalInvocations": 1416,
   "skipped": 33,
-  "searched": 1382,
-  "hit": 768,
+  "searched": 1383,
+  "hit": 769,
   "noMatch": 614,
-  "lastUpdated": "2026-12-20T19:02:11.469Z",
+  "lastUpdated": "2026-12-20T19:07:25.531Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -435,7 +435,7 @@
     "harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns": 1,
     "harness-engineering/llm-app-deployment-scaling-design-patterns": 1,
     "data-engineering/rag-unstructured-data-preprocessing-optimization": 1,
-    "solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed": 2,
+    "solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed": 3,
     "frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns": 2,
     "frontend-ai/real-time-ai-interactive-frontend-components": 1,
     "frontend-ai/ai-powered-personalized-ux-implementation": 2,
@@ -679,6 +679,6 @@
     "langium vscode-languageserver-types Module not found dev 500 mermaid": 1,
     "frontmatter enum 밖 값 schema drift lint": 1
   },
-  "keywordSearched": 194,
-  "totalQueries": 1459
+  "keywordSearched": 195,
+  "totalQueries": 1460
 }
