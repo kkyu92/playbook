@@ -6,6 +6,7 @@ import {
   computeDemand,
   TARGET_FLOOR,
   DEMAND_FLOOR,
+  COVERAGE_CATEGORIES,
 } from "../coverage-analyzer.mjs";
 
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -157,10 +158,10 @@ describe("analyzeCoverage — category status", () => {
 
 describe("analyzeCoverage — 소비 피드백 (cycle 1697)", () => {
   it("archived 엔트리는 커버리지에서 제외", () => {
-    const archived = makeEntry("reports");
+    const archived = makeEntry("android-ai");
     archived.frontmatter.status = "archived";
-    const result = analyzeCoverage({ entries: [archived, makeEntry("reports")] });
-    expect(result.categories.find((c) => c.name === "reports").count).toBe(1);
+    const result = analyzeCoverage({ entries: [archived, makeEntry("android-ai")] });
+    expect(result.categories.find((c) => c.name === "android-ai").count).toBe(1);
     expect(result.totalEntries).toBe(1);
   });
 
@@ -177,6 +178,7 @@ describe("analyzeCoverage — 소비 피드백 (cycle 1697)", () => {
     const used = makeEntry("infrastructure");
     const unused = makeEntry("android-ai");
     const filler = Array(20).fill(0).map(() => makeEntry("agents"));
+    // data-engineering 은 비워 둔다
     const result = analyzeCoverage(
       { entries: [used, unused, ...filler] },
       { hitSlugs: [used.slug] },
@@ -187,7 +189,28 @@ describe("analyzeCoverage — 소비 피드백 (cycle 1697)", () => {
     expect(android.demand).toBe(DEMAND_FLOOR);
     expect(infra.gapScore).toBeGreaterThan(android.gapScore);
     // 빈 카테고리는 수요 판단 불가 → 1 (새 카테고리 성장 동결 방지)
-    expect(result.categories.find((c) => c.name === "reports").demand).toBe(1);
+    expect(result.categories.find((c) => c.name === "data-engineering").demand).toBe(1);
+  });
+});
+
+describe("analyzeCoverage — reports 는 커버리지 대상 아님 (cycle 1841)", () => {
+  it("reports 가 비어 있어도 갭이 아니고, 카테고리 목록에도 없다", () => {
+    const entries = COVERAGE_CATEGORIES.flatMap((c) => Array(10).fill(0).map(() => makeEntry(c)));
+    const result = analyzeCoverage({ entries });
+    expect(result.categories.map((c) => c.name)).not.toContain("reports");
+    expect(result.gaps).toEqual([]);
+  });
+
+  it("주간 리포트가 많아도 target 을 끌어내리지 않는다", () => {
+    // 커버리지 카테고리 절반은 10편, 절반은 30편 → median 20
+    const base = COVERAGE_CATEGORIES.flatMap((c, i) =>
+      Array(i % 2 ? 30 : 10).fill(0).map(() => makeEntry(c)),
+    );
+    const withReports = [...base, ...Array(40).fill(0).map(() => makeEntry("reports"))];
+    expect(analyzeCoverage({ entries: base }).target).toBe(20);
+    expect(analyzeCoverage({ entries: withReports }).target).toBe(20);
+    // 전체 글 수는 그대로 센다 (대시보드 total entries)
+    expect(analyzeCoverage({ entries: withReports }).totalEntries).toBe(base.length + 40);
   });
 });
 

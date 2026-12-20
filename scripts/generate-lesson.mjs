@@ -626,7 +626,7 @@ async function pickGapTopicsByGemini(coverage, entries = []) {
 
   const prompt = `당신은 AI 엔지니어링 위키 큐레이터입니다. 아래 커버리지 분석을 보고, 갭을 가장 잘 채울 **구체적 엔트리 주제 2개** 를 제안하세요.
 
-## 카테고리 현황 (9개)
+## 카테고리 현황 (${coverage.categories.length}개)
 ${catSummary}
 
 ## Top gaps

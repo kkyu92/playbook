@@ -30,6 +30,14 @@
 import { CATEGORIES as ALL_CATEGORIES } from "./lib/categories.mjs";
 import { isSeriesEntry } from "./lib/wiki-grave.mjs";
 
+// reports 는 주간 리포트·회고 스냅샷 폴더라 지식 커버리지가 아니다 (lint 의 isSeriesEntry 가 reports/ 전체를
+// 정리 대상에서 빼는 것과 같은 기준). 넣으면 (1) 주간 리포트가 harness-engineering 에 있던 동안 reports 가
+// 늘 갭으로 잡혀 gap-pull 이 "AI 성과 리포팅" 변주를 15편 만들고 그중 8편이 중복 보관됐고 (7-02 ~ 12-18),
+// (2) cycle 1840 에 주간 리포트 34편이 reports 로 옮겨진 뒤로는 그 스냅샷이 커버리지로 세어져 target 을
+// 끌어내렸다 (44, 빼면 51). cycle 1841.
+const NON_COVERAGE_CATEGORIES = new Set(["reports"]);
+const COVERAGE_CATEGORIES = ALL_CATEGORIES.filter((c) => !NON_COVERAGE_CATEGORIES.has(c));
+
 const TARGET_FLOOR = 8;
 const STALE_MONTHS = 6;
 // 한 번도 검색에 안 쓰인 카테고리도 완전히 동결하지 않는 탐색 하한.
@@ -49,13 +57,13 @@ export function analyzeCoverage(manifest, { hitSlugs } = {}) {
 
   // 카테고리별 집계
   const byCategory = {};
-  for (const cat of ALL_CATEGORIES) {
+  for (const cat of COVERAGE_CATEGORIES) {
     byCategory[cat] = { name: cat, entries: [], count: 0 };
   }
-  // journal 은 커버리지 대상이 아님 (series)
+  // journal · reports 는 커버리지 대상이 아님 (series)
   for (const e of entries) {
     const cat = e.frontmatter.category;
-    if (!byCategory[cat]) continue; // journal 등 제외
+    if (!byCategory[cat]) continue; // journal · reports 제외
     byCategory[cat].entries.push(e);
     byCategory[cat].count++;
   }
@@ -71,7 +79,7 @@ export function analyzeCoverage(manifest, { hitSlugs } = {}) {
   const maxHitRate = Math.max(0, ...Object.values(byCategory).map((b) => hitRateOf(b) ?? 0));
 
   // 각 카테고리 메트릭 계산
-  const categories = ALL_CATEGORIES.map((name) => {
+  const categories = COVERAGE_CATEGORIES.map((name) => {
     const bucket = byCategory[name];
     const count = bucket.count;
     const confs = bucket.entries.map((e) => e.frontmatter.confidence || 0);
@@ -211,7 +219,7 @@ function round(n, digits = 2) {
   return Math.round(n * factor) / factor;
 }
 
-export { TARGET_FLOOR, DEMAND_FLOOR };
+export { TARGET_FLOOR, DEMAND_FLOOR, COVERAGE_CATEGORIES };
 
 // CLI smoke test: node scripts/coverage-analyzer.mjs
 if (import.meta.url === `file://${process.argv[1]}`) {
