@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1422,
+  "totalInvocations": 1423,
   "skipped": 33,
-  "searched": 1389,
-  "hit": 771,
+  "searched": 1390,
+  "hit": 772,
   "noMatch": 618,
-  "lastUpdated": "2026-12-20T19:48:37.974Z",
+  "lastUpdated": "2026-12-20T19:55:52.171Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -427,7 +427,7 @@
     "harness-engineering/distributed-harness-patterns-for-llm-applications": 1,
     "data-engineering/vector-db-embedding-data-optimization-patterns": 2,
     "reports/week-2026-43": 1,
-    "reports/week-2026-32": 1,
+    "reports/week-2026-32": 2,
     "reports/week-2026-44": 1,
     "infrastructure/critical-database-backup-recovery-validation-system": 3,
     "agents/multi-agent-system-efficient-communication-collaboration": 1,
@@ -544,7 +544,11 @@
     "harness-engineering/multimodal-ai-orchestration-complex-user-request-processing": 1,
     "agents/multimodal-agent-complex-task-design-patterns": 1,
     "harness-engineering/llm-dynamic-prompt-chaining-routing-harness": 1,
-    "reports/week-2026-47": 1
+    "reports/week-2026-47": 1,
+    "reports/week-2026-35": 1,
+    "reports/week-2026-45": 1,
+    "reports/week-2026-30": 1,
+    "reports/week-2026-31": 1
   },
   "noMatchQueries": [
     {
@@ -708,6 +712,6 @@
     "sitemap RSS 초안 보관 공개 기준": 1,
     "reports 폴더 지식 글 이동 보관": 1
   },
-  "keywordSearched": 201,
-  "totalQueries": 1466
+  "keywordSearched": 202,
+  "totalQueries": 1467
 }

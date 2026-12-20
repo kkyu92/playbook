@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { execSync } from "child_process";
 import { checkArgs } from "./lib/cli-args.mjs";
-import { pathToSlug, selectWeekEntries } from "./lib/weekly-report.mjs";
+import { pathToSlug, recommendCategories, selectWeekEntries } from "./lib/weekly-report.mjs";
 
 checkArgs({ usage: "node scripts/generate-weekly-report.mjs (인자 없음 — 주간 리포트를 바로 생성)" });
 
@@ -65,9 +65,8 @@ function main() {
     ? (weekEntries.reduce((s, e) => s + e.frontmatter.confidence, 0) / weekEntries.length).toFixed(1)
     : "0";
 
-  // Recommendations: categories with 0 entries this week
-  const allCats = [...new Set(manifest.entries.map((e) => e.frontmatter.category))];
-  const weakCats = allCats.filter((c) => !catCounts[c]);
+  // Recommendations: 이번 주 0편인 지식 카테고리, 활성 글이 적은 순 (lib/weekly-report.mjs)
+  const weakCats = recommendCategories(manifest.entries, weekEntries);
 
   // Source mix (이번 주) — pipeline 건강도 지표. scout/gap-pull/manual 분포.
   const sourceCounts = { scout: 0, "gap-pull": 0, manual: 0 };
@@ -123,7 +122,7 @@ ${weekEntries.length > 0
 ## 다음 주 추천
 
 ${weakCats.length > 0
-  ? weakCats.slice(0, 3).map((c) => `- **${c}** 카테고리에 아직 이번 주 학습이 없습니다`).join("\n")
+  ? weakCats.map((w) => `- **${w.category}** 카테고리에 아직 이번 주 학습이 없습니다 (활성 글 ${w.active}편)`).join("\n")
   : "- 모든 카테고리에 골고루 학습했습니다!"}
 `;
 
