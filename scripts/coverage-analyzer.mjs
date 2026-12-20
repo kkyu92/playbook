@@ -27,7 +27,7 @@
  *   tiebreak: 카테고리 알파벳 ASC
  */
 
-import { CATEGORIES as ALL_CATEGORIES } from "./lib/categories.mjs";
+import { KNOWLEDGE_CATEGORIES } from "./lib/categories.mjs";
 import { isSeriesEntry } from "./lib/wiki-grave.mjs";
 
 // reports 는 주간 리포트·회고 스냅샷 폴더라 지식 커버리지가 아니다 (lint 의 isSeriesEntry 가 reports/ 전체를
@@ -35,8 +35,8 @@ import { isSeriesEntry } from "./lib/wiki-grave.mjs";
 // 늘 갭으로 잡혀 gap-pull 이 "AI 성과 리포팅" 변주를 15편 만들고 그중 8편이 중복 보관됐고 (7-02 ~ 12-18),
 // (2) cycle 1840 에 주간 리포트 34편이 reports 로 옮겨진 뒤로는 그 스냅샷이 커버리지로 세어져 target 을
 // 끌어내렸다 (44, 빼면 51). cycle 1841.
-const NON_COVERAGE_CATEGORIES = new Set(["reports"]);
-const COVERAGE_CATEGORIES = ALL_CATEGORIES.filter((c) => !NON_COVERAGE_CATEGORIES.has(c));
+// 제외 목록은 lib/categories.mjs 의 KNOWLEDGE_CATEGORIES 한 곳 (scout·생성기와 같은 기준, cycle 1842).
+const COVERAGE_CATEGORIES = KNOWLEDGE_CATEGORIES;
 
 const TARGET_FLOOR = 8;
 const STALE_MONTHS = 6;

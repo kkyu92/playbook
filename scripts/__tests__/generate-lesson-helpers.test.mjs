@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   addBacklinksWithCap,
   inferCategoryFromText,
+  resolveEntryCategory,
   normalizeSlug,
   slugifyTitle,
   applyMermaidAutoFix,
@@ -126,5 +127,21 @@ describe("resolveCollisionSlug — manifest 와 디스크 둘 다 확인", () =>
   });
   it("충돌 없으면 그대로", () => {
     expect(resolveCollisionSlug("foo", "agents", ["agents/bar"], () => false)).toBe("foo");
+  });
+});
+
+// cycle 1842: scout 이 Gemini 의 category 를 그대로 넘겨 "리포팅" 주제 글이 reports/(주간 리포트 폴더)에 저장됨.
+describe("resolveEntryCategory — 지식 카테고리만 통과", () => {
+  it("지식 카테고리는 그대로", () => {
+    expect(resolveEntryCategory("evaluation", "아무 주제")).toBe("evaluation");
+  });
+  it("reports 는 주제로 추론 (reports 가 나오지 않음)", () => {
+    const cat = resolveEntryCategory("reports", "LLM 평가 벤치마크 보고서 자동화");
+    expect(cat).not.toBe("reports");
+    expect(cat).toBe("evaluation");
+  });
+  it("빈 값·모르는 값도 추론", () => {
+    expect(resolveEntryCategory(undefined, "프롬프트 설계")).toBe("prompt-engineering");
+    expect(resolveEntryCategory("nope", "프롬프트 설계")).toBe("prompt-engineering");
   });
 });

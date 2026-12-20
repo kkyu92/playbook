@@ -24,3 +24,12 @@ describe("CATEGORIES sync — schema.ts ↔ scripts/lib/categories.mjs", () => {
     }
   });
 });
+
+// cycle 1842: 생성기(scout enum·gap-pull·manual)는 KNOWLEDGE_CATEGORIES 만 쓴다 — reports 는 주간 리포트 폴더.
+import { KNOWLEDGE_CATEGORIES } from "../scripts/lib/categories.mjs";
+describe("KNOWLEDGE_CATEGORIES", () => {
+  it("reports 만 빠지고 나머지는 CATEGORIES 와 같은 순서", () => {
+    expect(KNOWLEDGE_CATEGORIES).not.toContain("reports");
+    expect([...KNOWLEDGE_CATEGORIES]).toEqual(SCRIPT_CATEGORIES.filter((c) => c !== "reports"));
+  });
+});

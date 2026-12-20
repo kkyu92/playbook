@@ -23,7 +23,7 @@ import { execFileSync } from "node:child_process";
 import { fetchGeekNews, parseAtomFeed } from "./lib/rss-fetch.mjs";
 import { generateStructured, wrapExternalContent } from "./lib/gemini-client.mjs";
 import { generateCustomEntry, appendGithubOutput } from "./generate-lesson.mjs";
-import { CATEGORIES } from "./lib/categories.mjs";
+import { KNOWLEDGE_CATEGORIES } from "./lib/categories.mjs";
 import { normalizeOpenIssues, formatBacklogForPrompt } from "./lib/scout-dedup.mjs";
 import { normalizeRejectedIssues, formatRejectionsForPrompt } from "./lib/scout-rejections.mjs";
 import { buildScoutPrompt } from "./lib/scout-prompt.mjs";
@@ -110,10 +110,11 @@ async function scoutArticles(articles, openIssues = [], rejected = []) {
         action_title: { type: "string" },
         action_plan: { type: "string" },
         reason: { type: "string" },
-        // playbook 매칭 시 9 카테고리 중 하나 명시 (moneyballscore 는 무시).
+        // playbook 매칭 시 지식 카테고리 중 하나 명시 (moneyballscore 는 무시). reports(주간 리포트 폴더)는
+        // 후보에서 뺀다 — 넣으면 "리포팅" 주제 기사가 reports 로 분류됨 (cycle 1842).
         // 이 필드 없이 inferCategoryFromText 에 맡기면 "이식 액션" 문장이 harness-engineering
         // 키워드와 우연 매칭되어 쏠림 (실 관찰: 2026-04-22 daily-ingest scout 2/2 harness).
-        category: { type: "string", enum: CATEGORIES },
+        category: { type: "string", enum: KNOWLEDGE_CATEGORIES },
         // 워커 매칭이 "열린 백로그" 이슈와 같은 테마면 그 이슈 번호, 신규면 0.
         // 스크립트가 같은 워커의 open 목록에 실재하는지 검증 후에만 채택 (lib/scout-dedup.mjs).
         duplicate_of: { type: "integer" },
@@ -128,7 +129,7 @@ async function scoutArticles(articles, openIssues = [], rejected = []) {
     wrappedArticles,
     backlogText: formatBacklogForPrompt(openIssues),
     rejectionsText: formatRejectionsForPrompt(rejected),
-    categories: CATEGORIES,
+    categories: KNOWLEDGE_CATEGORIES,
   });
 
   return await generateStructured({
@@ -362,7 +363,7 @@ async function main() {
 
 이식 계획 (scout 분석):
 ${m.action_plan}`;
-      // category: Gemini 가 제안한 값 우선 (responseSchema enum 으로 CATEGORIES 강제).
+      // category: Gemini 가 제안한 값 우선 (responseSchema enum 으로 KNOWLEDGE_CATEGORIES 강제).
       // 없으면 generateCustomEntry 내부의 inferCategoryFromText 로 fallback.
       const result = await generateCustomEntry({
         topicText: m.action_title,

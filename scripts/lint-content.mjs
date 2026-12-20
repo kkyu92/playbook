@@ -13,7 +13,7 @@ import { absorbedBy, findArchivedLinks, findSelfLinks, findBrokenMergeChains, pl
 import { categoryBreakdown, bulkView } from "./lib/lint-report.mjs";
 import { findMissingRawSources, findStaleRawSources } from "./lib/raw-source.mjs";
 import { checkArgs } from "./lib/cli-args.mjs";
-import { CATEGORIES } from "./lib/categories.mjs";
+import { CATEGORIES, NON_KNOWLEDGE_CATEGORIES } from "./lib/categories.mjs";
 import { findBrokenBodyLinks, applyBodyLinkFixes } from "./lib/body-links.mjs";
 import { buildMentionIndex, linkSlugMentions, findSlugMentions } from "./lib/slug-mentions.mjs";
 
@@ -282,6 +282,17 @@ function checkCategoryDir(entries) {
     .map((e) => ({ slug: e.slug, category: e.frontmatter.category, dir: e.slug.split("/")[0] }));
 }
 
+function checkKnowledgeInReports(entries) {
+  // 생성기(gap-pull·scout) 출력이 reports/(주간 리포트 폴더)에 저장된 글. 이 폴더는 본문 중복 비교·연결 후보·
+  // 커버리지에서 모두 빠져, 같은 주제 글이 쌓여도 아무 검사에 안 걸린다 (cycle 1842: 초안 8편, 15편 중 8편은 이미 중복 보관).
+  // 처리: 지식 카테고리 폴더로 옮기거나, 기존 글과 겹치면 보관. 경고만 (strict 미포함).
+  const GENERATED = new Set(["gap-pull", "scout"]);
+  return entries
+    .filter((e) => NON_KNOWLEDGE_CATEGORIES.has(e.slug.split("/")[0]) && !isArchived(e))
+    .filter((e) => GENERATED.has(e.frontmatter.source))
+    .map((e) => ({ slug: e.slug, source: e.frontmatter.source }));
+}
+
 function checkMalformedBody(entries) {
   // LLM 생성 본문 구조 결함 — 줄바꿈 소실 (헤딩·코드 펜스가 한 줄에 뭉침) + 중첩 헤딩 (`### ## 트레이드오프`).
   // generate-lesson 생성 루프에서 차단하지만 (cycle 1632), 수동 편집/다른 경로 유입 회귀 가드.
@@ -428,6 +439,7 @@ function main() {
   const invalidEnum = checkInvalidEnums(entries, loadSchemaEnums());
   const malformedBody = checkMalformedBody(entries);
   const categoryDir = checkCategoryDir(entries);
+  const knowledgeInReports = checkKnowledgeInReports(entries);
   const missingRaw = findMissingRawSources(entries);
   const staleRaw = findStaleRawSources(entries);
   const hits = loadHits();
@@ -467,6 +479,7 @@ function main() {
   console.log(`${sym(inProgress.length)} Long In-Progress:    ${inProgress.length}건 (${STALE_DAYS}일+)`);
   console.log(`${sym(invalidEnum.length)} Invalid Enum:        ${invalidEnum.length}건 (status/source 가 schema enum 밖, journal 제외)`);
   console.log(`${sym(categoryDir.length)} Category≠Folder:     ${categoryDir.length}건 (frontmatter category 가 content/<폴더> 와 다름)`);
+  console.log(`${sym(knowledgeInReports.length)} Knowledge in Reports: ${knowledgeInReports.length}건 (생성기 글이 주간 리포트 폴더에 — 중복 검사 밖)`);
   console.log(`${sym(malformedBody.length)} Malformed Body:      ${malformedBody.length}건 (줄바꿈 소실 / 중첩 헤딩 / 잘림(열린 펜스·빈 끝 소절·문장 중간), journal·archived 제외)`);
   console.log(`${sym(missingRaw.length)} Missing Raw Source:  ${missingRaw.length}건 (raw_source 가 가리키는 원본 파일 없음)`);
   console.log(`${sym(staleRaw.length)} Stale Raw Path:      ${staleRaw.length}건 (원본은 있지만 raw_source 경로가 틀림)`);
@@ -506,6 +519,7 @@ function main() {
   printBulkSection("Stale (보강 또는 아카이브)", stale, (s) => `${s.slug} — confidence ${s.confidence}, ${s.days}일 전`, null, full);
   printSection("Long In-Progress (status 변경 또는 보강)", inProgress, (s) => `${s.slug} — ${s.days}일 전 작성, 여전히 in-progress`);
   printSection("Category ≠ Folder (frontmatter category 가 폴더와 다름 — 다른 카테고리 목록에 섞임)", categoryDir, (c) => `${c.slug} — category: ${c.category} (폴더: ${c.dir})`);
+  printSection("Knowledge in Reports (생성기 글이 reports/ 에 — 지식 카테고리로 이동 또는 보관)", knowledgeInReports, (k) => `${k.slug} — source: ${k.source}`);
   printSection("Invalid Enum (status/source 가 schema enum 밖)", invalidEnum, (s) => `${s.slug} — ${s.field}: ${s.value} (허용: ${[...s.allowed].join("/")})`);
   printSection("Malformed Body (LLM 본문 구조 결함)", malformedBody, (m) => `${m.slug} — ${m.issue}`);
   printSection("Missing Raw Source (원본 파일 없음)", missingRaw, (m) => `${m.slug} → ${m.raw}`, "💡 글만 옮기고 원본을 빠뜨린 경우 — 원래 PR 브랜치 (refs/pull/<번호>/head) 나 git history 에서 raw-sources/ 파일을 복구");

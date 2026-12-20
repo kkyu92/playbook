@@ -62,4 +62,22 @@ describe("lint-content — category 와 폴더 대조", () => {
     expect(r.stderr).toContain("category-dir=1");
     expect(r.status).toBe(1);
   });
+
+  // cycle 1842: scout enum 에 reports 가 있어 지식 글 초안이 reports/ 에 저장됨 → 본문 중복 비교·연결 후보에서 빠짐.
+  it("reports/ 의 생성기 글(gap-pull·scout)은 Knowledge in Reports 경고, 주간 리포트·보관 글은 제외", () => {
+    const withSource = (slug, source, status = "complete") =>
+      entry(slug, "reports", "agents/a").replace("status: complete", `status: ${status}\nsource: ${source}`);
+    const r = lint(dir, {
+      "reports/week-2026-52": withSource("week-2026-52", "manual"),
+      "reports/scouted": withSource("scouted", "scout", "draft"),
+      "reports/gap": withSource("gap", "gap-pull", "draft"),
+      "reports/old-gap": withSource("old-gap", "gap-pull", "archived"),
+      "agents/a": entry("a", "agents", "reports/week-2026-52"),
+    });
+    expect(r.stdout).toContain("Knowledge in Reports: 2건");
+    expect(r.stdout).toContain("reports/scouted — source: scout");
+    expect(r.stdout).toContain("reports/gap — source: gap-pull");
+    expect(r.stdout).not.toContain("reports/old-gap — source");
+    expect(r.stdout).not.toContain("reports/week-2026-52 — source");
+  });
 });

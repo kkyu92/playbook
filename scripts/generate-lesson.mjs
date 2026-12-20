@@ -18,7 +18,7 @@ import { generateStructured } from "./lib/gemini-client.mjs";
 import { loadMdxEntries } from "./lib/fs-helpers.mjs";
 import { validateConnections, MAX_CONNECTIONS, stringifyPreservingOrder } from "./lib/bidirectional-sync.mjs";
 import { analyzeCoverage } from "./coverage-analyzer.mjs";
-import { CATEGORIES, CATEGORY_LABELS } from "./lib/categories.mjs";
+import { KNOWLEDGE_CATEGORIES, CATEGORY_LABELS } from "./lib/categories.mjs";
 import { validateMdxContent, detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
 import { parseMermaid } from "./lib/mermaid-parse.mjs";
@@ -187,6 +187,16 @@ const CATEGORY_KEYWORDS = {
   "project-ops": ["ops", "프로젝트", "관리", "release", "monorepo"],
   "data-engineering": ["data", "etl", "파이프라인", "pipeline", "embedding", "vector", "rag"],
 };
+
+/**
+ * 생성할 글의 카테고리 확정. 지정값이 지식 카테고리가 아니면 (reports·오타·빈 값) 주제 텍스트로 추론한다.
+ * scout 은 Gemini 응답의 category 를 그대로 넘기므로 enum 을 좁힌 것만으로는 다른 호출측·구버전 응답을
+ * 못 막는다 — 저장 직전 이 한 곳에서 거른다 (cycle 1842: reports/ 에 지식 글 초안 8편).
+ */
+export function resolveEntryCategory(category, topicText) {
+  if (category && KNOWLEDGE_CATEGORIES.includes(category)) return category;
+  return inferCategoryFromText(topicText);
+}
 
 export function inferCategoryFromText(topicText) {
   const lower = topicText.toLowerCase();
@@ -501,7 +511,8 @@ export async function generateCustomEntry({ topicText, category, extraContext, s
   const existingSlugs = manifest.entries.map((e) => e.slug);
   const connectionPool = activeSlugs(manifest.entries);
   const bySlug = new Map(manifest.entries.map((e) => [e.slug, e]));
-  const cat = category || inferCategoryFromText(topicText);
+  const cat = resolveEntryCategory(category, topicText);
+  if (category && category !== cat) console.log(`   ⚠️  카테고리 "${category}" 는 지식 글 대상이 아님 → ${cat} 로 추론`);
 
   console.log(`\n🎓 생성: ${topicText}`);
   console.log(`   카테고리: ${CATEGORY_LABELS[cat] || cat}`);
@@ -726,8 +737,8 @@ async function generateBySlug(slug) {
   const parts = slug.split("/");
   const category = parts[0];
   const topicSlug = parts.slice(1).join("/");
-  if (!CATEGORIES.includes(category)) {
-    throw new Error(`Invalid category: ${category}. Must be one of: ${CATEGORIES.join(", ")}`);
+  if (!KNOWLEDGE_CATEGORIES.includes(category)) {
+    throw new Error(`Invalid category: ${category}. Must be one of: ${KNOWLEDGE_CATEGORIES.join(", ")}`);
   }
   // slug 의 topicSlug 를 topicText 로 사용 (대시 → 공백)
   const topicText = topicSlug.replace(/-/g, " ");
