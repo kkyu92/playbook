@@ -15,7 +15,7 @@ connections: [infrastructure/claude-max-subscription-github-actions-self-hosted-
 status: complete
 description: Claude Plan (Pro/Max) 의 일일 Sonnet 사용 한도가 cron 자동화 워크플로 실행 중 소진될 때 발생하는 실패 패턴. healthcheck 설계로 조기 감지 + graceful skip 전략.
 type: entry
-source: infrastructure
+source: manual
 ---
 
 Claude CLI 를 사용하는 cron 자동화(blog-autopilot 등)에서 Claude Plan 일일 Sonnet 한도 소진 시 발생하는 실패 패턴과 복구 전략.

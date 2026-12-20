@@ -16,7 +16,7 @@ connections: [context-engineering/agentic-cycle-state-json-carry-over-design, co
 status: draft
 description: LLM 에이전트의 메모리 파일에 저장된 사실 설명이 현실과 조용히 어긋나는 OOS(out-of-sync) 드리프트 현상, count_smoke 베이스라인 실행으로 이를 감지하고 수정하는 패턴. 장기 휴면(30+ cycle gap) 후 재개 시 특히 중요.
 type: entry
-source: worker-lesson
+source: manual
 ---
 
 LLM 에이전트의 지속 메모리(memory 파일, cycle_state JSON, 정책 문서)에는 특정 시점의 사실 주장이 포함된다. "현재 count = 1200", "status = 대기", "마지막 실행 = cycle 511". 이 주장들은 최초 박제 시점엔 정확하지만, 이후 시스템이 조용히 변화하면서 메모리는 갱신되지 않은 채 남는다 — **OOS(out-of-sync) 메모리 드리프트**.

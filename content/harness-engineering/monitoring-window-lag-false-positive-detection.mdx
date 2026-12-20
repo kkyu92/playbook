@@ -14,7 +14,7 @@ connections: [harness-engineering/github-actions-0s-failure-self-report-blind-sp
 status: complete
 description: 모니터링이 last-N-runs 창 기반으로 동작할 때 fix 배포 이후에도 창 안의 historical failures를 감지해 issue를 생성하는 false positive 패턴. 판별 체크리스트와 guard 방법.
 type: entry
-source: harness-engineering
+source: manual
 ---
 
 모니터링이 고정 창(last-N-runs)으로 실패를 집계할 때, fix가 이미 배포됐어도 창 안에 과거 failures가 남아 있으면 alert를 생성한다.

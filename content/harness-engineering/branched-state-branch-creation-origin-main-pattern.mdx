@@ -15,7 +15,7 @@ connections: [context-engineering/agentic-push-defer-divergence-concurrent-write
 status: complete
 description: 허브가 BRANCHED 상태(local 200+ ahead, origin N ahead)일 때 로컬 main에서 브랜치를 만들면 GHA ai-review.yml이 squash-merge할 수 없는 상태가 된다. origin/main을 직접 기반으로 브랜치를 만들면 rebase 오버헤드 없이 즉시 CI 통과 가능. 900+ 사이클 운영에서 반복 확인.
 type: entry
-source: harness-engineering
+source: manual
 ---
 
 허브(playbook)는 구조적으로 BRANCHED steady-state에 있다. 로컬 사이클 commit + worker auto-ingest(4-6건/일)의 양방향 발산으로 local main이 origin/main보다 200+ 커밋 앞서 있다. 이 상태에서 브랜치를 만드는 방식이 CI 성패를 결정한다.

@@ -19,7 +19,7 @@ connections:
 status: complete
 description: GH Actions 워크플로 안의 `if:failure()` self-report 단계는 0초 YAML 파싱 실패 시 절대 실행되지 않는다. 20+ 연속 실패가 무음 지속된 cycle 1350 사례 — 외부 cross-workflow 모니터링 필요.
 type: entry
-source: harness-engineering
+source: manual
 ---
 
 GH Actions 워크플로에 `if: failure()` self-report 단계를 넣어도 YAML 파싱 오류로 인한 0초 실패는 탐지할 수 없다. 실패가 jobs 구성 이전에 발생하므로 어떤 step도 실행되지 않는다.

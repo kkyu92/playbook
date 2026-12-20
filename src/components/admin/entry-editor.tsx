@@ -101,7 +101,7 @@ export function EntryEditor({
 }: EntryEditorProps) {
   const router = useRouter();
   const [fm, setFm] = useState<Frontmatter>(
-    () => initialFrontmatter ?? { ...DEFAULT_FRONTMATTER, date: new Date().toISOString().split("T")[0] }
+    () => initialFrontmatter ?? { ...DEFAULT_FRONTMATTER, date: new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10) /* KST — 워크플로 date 와 같은 기준 */ }
   );
   const [content, setContent] = useState(initialContent || "");
   const [sha, setSha] = useState(initialSha || "");

@@ -14,7 +14,7 @@ connections: [context-engineering/jit-embedding-retrieval-context-cost-scale-inv
 status: complete
 description: 배치 세션에서 wiki entry를 추가한 뒤 JIT 검색이 새 entry를 반환하지 않는 현상. embeddings.json이 갱신되지 않아 발생하는 coverage gap — 감지 방법 및 갱신 시점 판단 기준.
 type: entry
-source: context-engineering
+source: manual
 ---
 
 배치 세션(N=20+ 사이클)에서 wiki entry를 여러 개 추가할 때, 해당 session 내에서 JIT 검색(`pnpm search`)이 새로 추가한 entry를 반환하지 못하는 현상.

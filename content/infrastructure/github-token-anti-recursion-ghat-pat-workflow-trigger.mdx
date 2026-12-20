@@ -16,7 +16,7 @@ connections: [infrastructure/agentic-ci-deploy-budget-batch-push-policy, infrast
 status: complete
 description: GitHub Actions의 반재귀 방어 메커니즘 — GITHUB_TOKEN으로 push된 코드는 다른 workflow를 트리거하지 않는다. auto-ingest.yml이 GITHUB_TOKEN으로 checkout하면 branch push → ai-review.yml 미트리거 → PR 자동 머지 영구 실패. GH_PAT checkout으로 해소.
 type: entry
-source: harness-engineering
+source: manual
 ---
 
 GitHub Actions는 내장 반재귀(anti-recursion) 메커니즘을 갖는다. **GITHUB_TOKEN 자격증명으로 실행된 push는 다른 workflow를 트리거하지 않는다.** 이 정책은 자동화 루프를 방지하기 위한 의도적 설계지만, 에이전트 harness에서 의도치 않은 트리거 갭을 만든다.

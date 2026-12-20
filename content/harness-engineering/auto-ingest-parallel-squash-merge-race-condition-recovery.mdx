@@ -18,7 +18,7 @@ connections: [infrastructure/agentic-ci-deploy-budget-batch-push-policy, context
 status: complete
 description: Auto-ingest 브랜치가 병렬로 동시에 squash-merge 시도할 때 발생하는 경쟁 조건(merge conflicts)을 감지하고, git rebase -X ours + force-push 자동 재트리거로 복구하는 ai-review.yml 패턴. 900+ 사이클 운영에서 검증.
 type: entry
-source: harness-engineering
+source: manual
 ---
 
 Auto-ingest 파이프라인에서 여러 브랜치가 동시에 squash-merge를 시도할 때 경쟁 조건이 발생한다. Rebase 단계는 성공했어도 merge API 호출 시점에 이미 다른 브랜치가 main을 앞서 있으면 GitHub는 `"Pull Request has merge conflicts"` 또는 `"not mergeable"` 응답을 반환한다.

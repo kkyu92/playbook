@@ -14,7 +14,7 @@ connections: [infrastructure/agentic-cron-zero-output-silent-success-detection, 
 status: complete
 description: 코드 fix 후 다음 자연 cron fire 시점까지 기다리는 운영 검증 전략. 즉각 수동 재실행 대신 자연 fire를 "첫 운영 신호"로 활용. 검증 대기 기간 동안 모니터링 포인트와 판단 기준 사전 박제.
 type: entry
-source: harness-engineering
+source: manual
 ---
 
 코드를 배포한 직후 즉시 검증하는 대신, **다음 자연 cron fire 시점을 기다리는** 운영 검증 패턴이다. 수동 `workflow_dispatch` 재실행은 실제 cron 환경(스케줄 주기, 상태 누적, 이전 실행 잔여물)을 재현하지 못한다.

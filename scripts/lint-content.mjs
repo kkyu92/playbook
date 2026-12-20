@@ -51,14 +51,20 @@ const NOISE_TAGS = loadNoiseTags();
 // 배경: cycle 1630 — "archived" 가 schema 밖 관례로만 존재하며 prod 그래프에 노출되던 drift.
 // frontmatter status 는 admin API (safeParse) 경로에서만 검증되고 LLM curate 직접 편집은 무검증.
 const SCHEMA_FILE = path.join(process.cwd(), "src", "lib", "schema.ts");
-function loadStatusEnum() {
+// source 도 같은 구조 (cycle 1833): 사이클이 쓴 글 139편이 source 에 explore-idea·harness-engineering 등
+// 카테고리·체인 이름을 적어, 대시보드 Source Mix·Growth 에서 128편이 빠지고 admin 편집이 400 으로 막혔다.
+function loadSchemaEnums() {
   try {
     const src = fs.readFileSync(SCHEMA_FILE, "utf-8");
-    const m = src.match(/status:\s*z\.enum\(\[([^\]]+)\]\)/);
-    if (!m) throw new Error("frontmatterSchema.status z.enum 패턴 미발견");
-    return new Set([...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]));
+    const out = {};
+    for (const field of ["status", "source"]) {
+      const m = src.match(new RegExp(`\\b${field}:\\s*z\\.enum\\(\\[([^\\]]+)\\]\\)`));
+      if (!m) throw new Error(`frontmatterSchema.${field} z.enum 패턴 미발견`);
+      out[field] = new Set([...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]));
+    }
+    return out;
   } catch (err) {
-    console.warn(`[lint-content] status enum 로드 실패 — status 검사 skip: ${err.message}`);
+    console.warn(`[lint-content] enum 로드 실패 — status/source 검사 skip: ${err.message}`);
     return null;
   }
 }
@@ -251,15 +257,18 @@ function checkInProgressOldEntries(entries) {
   return results;
 }
 
-function checkInvalidStatus(entries, allowed) {
-  // frontmatter status 가 schema enum 밖 → manifest 는 통과시키지만 admin API 편집 시 safeParse 실패 +
-  // prod 필터 (draft/archived 제외) 우회. 미지정은 default "draft" 라 정상.
+function checkInvalidEnums(entries, enums) {
+  // frontmatter status/source 가 schema enum 밖 → manifest 는 통과시키지만 admin API 편집 시 safeParse 실패.
+  // status 는 prod 필터 (draft/archived 제외) 우회, source 는 대시보드 집계 누락. 미지정은 default 라 정상.
   // journal 제외: append-only 정책 — 5월 Gemini 산출 published/stable/done 13건은 동결 유산.
-  if (!allowed) return [];
+  if (!enums) return [];
   return entries
     .filter((e) => !e.slug.startsWith("journal/"))
-    .filter((e) => e.frontmatter.status !== undefined && !allowed.has(e.frontmatter.status))
-    .map((e) => ({ slug: e.slug, status: e.frontmatter.status }));
+    .flatMap((e) =>
+      Object.entries(enums)
+        .filter(([field, allowed]) => e.frontmatter[field] !== undefined && !allowed.has(e.frontmatter[field]))
+        .map(([field, allowed]) => ({ slug: e.slug, field, value: e.frontmatter[field], allowed })),
+    );
 }
 
 function checkMalformedBody(entries) {
@@ -405,8 +414,7 @@ function main() {
   const isolated = checkIsolated(entries);
   const stale = checkStale(entries);
   const inProgress = checkInProgressOldEntries(entries);
-  const statusEnum = loadStatusEnum();
-  const invalidStatus = checkInvalidStatus(entries, statusEnum);
+  const invalidEnum = checkInvalidEnums(entries, loadSchemaEnums());
   const malformedBody = checkMalformedBody(entries);
   const missingRaw = findMissingRawSources(entries);
   const staleRaw = findStaleRawSources(entries);
@@ -445,7 +453,7 @@ function main() {
   console.log(`${sym(slugMentionCount)} Slug Mentions:       ${slugMentionCount}건 (본문이 다른 글을 백틱 코드로 적음 — 눌리지 않음, journal 제외)${slugMentionUnresolved ? ` + 대상 없는 언급 ${slugMentionUnresolved}건 (보고만)` : ""}`);
   console.log(`${sym(stale.length)} Stale:               ${stale.length}건 (confidence<3, ${STALE_DAYS}일+)`);
   console.log(`${sym(inProgress.length)} Long In-Progress:    ${inProgress.length}건 (${STALE_DAYS}일+)`);
-  console.log(`${sym(invalidStatus.length)} Invalid Status:      ${invalidStatus.length}건 (schema enum 밖, journal 제외)`);
+  console.log(`${sym(invalidEnum.length)} Invalid Enum:        ${invalidEnum.length}건 (status/source 가 schema enum 밖, journal 제외)`);
   console.log(`${sym(malformedBody.length)} Malformed Body:      ${malformedBody.length}건 (줄바꿈 소실 / 중첩 헤딩 / 잘림(열린 펜스·빈 끝 소절·문장 중간), journal·archived 제외)`);
   console.log(`${sym(missingRaw.length)} Missing Raw Source:  ${missingRaw.length}건 (raw_source 가 가리키는 원본 파일 없음)`);
   console.log(`${sym(staleRaw.length)} Stale Raw Path:      ${staleRaw.length}건 (원본은 있지만 raw_source 경로가 틀림)`);
@@ -484,7 +492,7 @@ function main() {
   printSection("Compiled Truth Drift (docs/solutions 미반영)", ctDrift, (f) => f, "💡 _compiled-truth.md 표에 행 추가 + 기존 게이트가 이 재발을 막는지 판단 (못 막으면 게이트 보강)");
   printBulkSection("Stale (보강 또는 아카이브)", stale, (s) => `${s.slug} — confidence ${s.confidence}, ${s.days}일 전`, null, full);
   printSection("Long In-Progress (status 변경 또는 보강)", inProgress, (s) => `${s.slug} — ${s.days}일 전 작성, 여전히 in-progress`);
-  printSection("Invalid Status (schema enum 밖)", invalidStatus, (s) => `${s.slug} — status: ${s.status} (허용: ${[...statusEnum].join("/")})`);
+  printSection("Invalid Enum (status/source 가 schema enum 밖)", invalidEnum, (s) => `${s.slug} — ${s.field}: ${s.value} (허용: ${[...s.allowed].join("/")})`);
   printSection("Malformed Body (LLM 본문 구조 결함)", malformedBody, (m) => `${m.slug} — ${m.issue}`);
   printSection("Missing Raw Source (원본 파일 없음)", missingRaw, (m) => `${m.slug} → ${m.raw}`, "💡 글만 옮기고 원본을 빠뜨린 경우 — 원래 PR 브랜치 (refs/pull/<번호>/head) 나 git history 에서 raw-sources/ 파일을 복구");
   printSection("Stale Raw Path (경로 틀림)", staleRaw, (m) => `${m.slug}: ${m.raw} → ${m.actual}`, "💡 node scripts/raw-archive.mjs 가 실제 위치로 고친다");
@@ -503,9 +511,9 @@ function main() {
   // --strict 모드 — orphan/isolated > 0 이면 exit 1 (회귀 가드)
   // ci.yml 이 PR 과 main push 마다 실행 → LLM 이 만든 잘못된 connections·깨진 본문 차단
   const strict = process.argv.includes("--strict");
-  if (strict && (orphans.length > 0 || isolated.length > 0 || selfLinks.length > 0 || archivedLinks.length > 0 || brokenChains.length > 0 || brokenBodyLinks.length > 0 || slugMentionCount > 0 || connPrefixWarnings.length > 0 || invalidStatus.length > 0 || malformedBody.length > 0 || missingRaw.length > 0 || staleRaw.length > 0)) {
+  if (strict && (orphans.length > 0 || isolated.length > 0 || selfLinks.length > 0 || archivedLinks.length > 0 || brokenChains.length > 0 || brokenBodyLinks.length > 0 || slugMentionCount > 0 || connPrefixWarnings.length > 0 || invalidEnum.length > 0 || malformedBody.length > 0 || missingRaw.length > 0 || staleRaw.length > 0)) {
     console.error("");
-    console.error(`❌ STRICT MODE FAIL — orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}, self-links=${selfLinks.length}, archived-links=${archivedLinks.length}, broken-merge-chain=${brokenChains.length}, broken-body-links=${brokenBodyLinks.length}, slug-mentions=${slugMentionCount}, invalid-status=${invalidStatus.length}, malformed-body=${malformedBody.length}, missing-raw=${missingRaw.length}, stale-raw-path=${staleRaw.length}`);
+    console.error(`❌ STRICT MODE FAIL — orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}, self-links=${selfLinks.length}, archived-links=${archivedLinks.length}, broken-merge-chain=${brokenChains.length}, broken-body-links=${brokenBodyLinks.length}, slug-mentions=${slugMentionCount}, invalid-enum=${invalidEnum.length}, malformed-body=${malformedBody.length}, missing-raw=${missingRaw.length}, stale-raw-path=${staleRaw.length}`);
     console.error("   회귀 가드: connections 변경 후 재검증 필요. orphan/isolated/conn-prefix 0 이어야 통과.");
     process.exit(1);
   }

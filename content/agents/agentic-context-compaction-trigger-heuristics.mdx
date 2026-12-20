@@ -15,7 +15,7 @@ connections: [context-engineering/agentic-cycle-state-json-carry-over-design, co
 status: draft
 description: 장기 실행 LLM 에이전트가 언제, 어떻게 컨텍스트 컴팩션(대화 히스토리 압축)을 트리거해야 하는지에 대한 휴리스틱 패턴. Threshold/Event/Content 기반 트리거 전략과 보존/압축 우선순위 결정 방법론.
 type: entry
-source: harness-engineering
+source: manual
 ---
 
 장기 실행 LLM 에이전트는 대화 히스토리, 도구 호출 결과, 탐색적 추론이 누적되면서 필연적으로 컨텍스트 윈도우 한계에 접근한다. **컨텍스트 컴팩션(context compaction)** — 히스토리를 요약하거나 압축하여 핵심 정보만 보존하는 작업 — 은 에이전트 장기 운영의 핵심 메커니즘이다. 그런데 "언제" 컴팩션을 트리거할지는 "어떻게" 압축할지만큼 중요하지만, 상대적으로 덜 논의되는 영역이다.

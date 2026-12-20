@@ -14,7 +14,7 @@ connections: [context-engineering/wiki-category-migration-execution-runbook, con
 status: archived
 description: "카테고리 마이그레이션 후 embeddings.json slug 정합성 검증 패턴. 2026-07-02 실증: 172-entry 이동 후 37.7% stale chunks. 감지 쿼리 + 재생성 기준. (중복 — context-engineering/wiki-category-migration-execution-runbook Phase 4 로 통합, cycle 1689 curate)"
 type: entry
-source: meta
+source: manual
 ---
 
 `pnpm embed-content` 는 gitignored 로컬 빌드 아티팩트라 자동 재생성이 없다. 카테고리 마이그레이션 후 망각하면 JIT 검색이 존재하지 않는 slug로 wiki URL을 반환한다.

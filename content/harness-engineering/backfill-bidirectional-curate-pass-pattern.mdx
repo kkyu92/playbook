@@ -14,7 +14,7 @@ connections: [harness-engineering/branched-state-cherry-pick-orphan-connection-c
 status: complete
 description: scripts/backfill-bidirectional.mjs를 위키 전체에 한 번 실행하는 curate 패스 — entry N개 추가 후 단방향 connections 보완, 누락 역방향 링크 일괄 추가. cap-exceeded 가지치기, lint 검증, edge 증가량 측정 방법.
 type: entry
-source: harness-engineering
+source: manual
 ---
 
 `scripts/backfill-bidirectional.mjs`를 위키 전체에 한 번 실행하면 모든 단방향 connections을 양방향으로 보완한다. wiki entry를 여러 개 추가한 후 교차 연결이 불충분할 때 사용하는 일괄 curate 패스.

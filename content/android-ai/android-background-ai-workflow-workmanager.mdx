@@ -12,7 +12,7 @@ connections: [frontend-ai/ai-inference-visualization-design-patterns, agents/ai-
 status: draft
 description: WorkManager 의 OneTime/Periodic/Expedited Work 와 제약·체이닝을 활용해 모델 다운로드·주기적 요약·배치 임베딩 같은 AI 추론 작업을 Doze 모드 친화적으로 스케줄링하는 패턴을 정리합니다.
 type: entry
-source: agent-seed
+source: manual
 ---
 
 온디바이스 LLM·임베딩 같은 AI 작업은 **무겁고·간헐적이며·실패 가능**합니다. Android 의 Doze 모드, 앱 강제 종료, 디바이스 재부팅을 견디면서 안정적으로 실행하려면 WorkManager 가 사실상 유일한 표준입니다. 직접 `Service` 나 `JobScheduler` 를 호출하는 대신 WorkManager 에 위임해 시스템 정책 준수와 영속성을 동시에 얻습니다.

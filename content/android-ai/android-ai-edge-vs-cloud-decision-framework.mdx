@@ -13,7 +13,7 @@ connections: [android-ai/aicore, android-ai/gemini-nano, android-ai/firebase-ai-
 status: draft
 description: Android 앱에서 AI 기능 구현 시 온디바이스(Gemini Nano·LiteRT·ML Kit·MediaPipe)와 클라우드 API(Firebase AI Logic·Vertex AI)를 선택하는 결정 기준과 하이브리드 아키텍처 패턴을 정리합니다.
 type: entry
-source: agent-seed
+source: manual
 ---
 
 Android AI 기능 구현 시 가장 먼저 결정해야 하는 것은 **온디바이스 추론** vs **클라우드 API 호출** vs **하이브리드** 중 무엇을 선택할 것인가입니다. 틀린 선택은 배포 후 변경 비용이 크기 때문에 — 온디바이스는 모델 크기로 앱이 무거워지고, 클라우드는 오프라인·비용·지연 문제가 발생합니다 — 초기 아키텍처 결정 단계에서 4가지 축(지연·비용·프라이버시·모델 품질)을 정량 평가해야 합니다.

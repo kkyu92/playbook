@@ -18,7 +18,7 @@ connections:
 status: complete
 description: 워크플로 픽스 시 근본 원인 미확정 상태에서 추가 수정을 누적하는 패턴. 각 실패 시도를 증거로 활용하지 않고 새 변경을 덮어쌓으면 수정 범위가 불명확해지고 롤백 어려워짐. cycle 1350 v5→v4 + heredoc fix 복합 사례.
 type: entry
-source: harness-engineering
+source: manual
 ---
 
 워크플로 픽스가 한 번에 해결되지 않을 때 **실패한 시도를 증거로 활용**하지 않고 새 변경을 계속 추가하면 "픽스 스태킹" 안티패턴으로 진입한다.

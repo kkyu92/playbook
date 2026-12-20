@@ -15,7 +15,7 @@ connections: [harness-engineering/skill-evolution-oscillation-skip-condition-ste
 status: complete
 description: 허브가 BRANCHED 상태(local main N commits ahead, origin/main M commits ahead)일 때, 로컬 lint가 이미 origin/main에 수정된 문제(orphan links, isolated nodes)를 다시 보고한다. 큐레이션 결정의 신호 품질 저하 — curate chain이 불필요한 수정을 시도하거나 retro-only로 끝나는 원인.
 type: entry
-source: harness-engineering
+source: manual
 ---
 
 BRANCHED 상태에서 `node scripts/lint-content.mjs`를 로컬에서 실행하면, 이미 origin/main에서 수정된 문제가 다시 감지된다. 수정 PR이 squash-merge된 후 로컬 main을 업데이트하지 않으면 로컬 파일은 구버전 상태를 유지하기 때문이다.

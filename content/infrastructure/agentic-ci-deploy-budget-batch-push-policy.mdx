@@ -17,7 +17,7 @@ connections: [infrastructure/zero-touch-develop-cycle-session-management, contex
 status: complete
 description: 자율 에이전트가 CI/CD 배포 할당량(Vercel 100회/일 등) 환경에서 동작할 때, 매 사이클 자동 push 대신 로컬 commit 누적 + 사용자 배치 push 패턴으로 할당량 소진을 방어하는 설계 원칙. 900+ 사이클 검증.
 type: entry
-source: harness-engineering
+source: manual
 ---
 
 자율 에이전트(develop-cycle)가 빠르게 회전할수록, 매 사이클 자동 push는 CI/CD 배포 할당량을 빠르게 소진한다. Vercel 무료 플랜의 100 배포/일 한도는 이 문제의 대표적 사례다. 24 사이클 세션에서 매 사이클 push + CI 실행 + Vercel 배포 = 48+ 배포 소진. 세션 2개면 할당량이 바닥난다.

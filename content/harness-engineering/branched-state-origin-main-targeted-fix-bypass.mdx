@@ -21,7 +21,7 @@ connections:
 status: complete
 description: local main이 origin/main과 수백 커밋 diverged된 BRANCHED 상태에서 origin/main의 프로덕션 버그를 즉시 고치는 패턴. R6(full merge) 없이 origin/main 기반 fresh 브랜치로 타겟 fix → PR.
 type: entry
-source: harness-engineering
+source: manual
 ---
 
 local/origin이 BRANCHED된 상태에서도 origin/main의 프로덕션 버그를 즉시 수정할 수 있다. 핵심: local의 코드가 아닌 **origin/main HEAD를 브랜치 베이스로 사용**하면 BRANCHED divergence와 완전히 독립적으로 PR을 만들 수 있다.

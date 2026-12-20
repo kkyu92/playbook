@@ -12,7 +12,7 @@ connections: [android-ai/android-ai-edge-vs-cloud-decision-framework, reports/mi
 status: draft
 description: Android 온디바이스 LLM 배포 시 GGUF·ONNX·LiteRT 포맷과 런타임 선택 기준, 지원 중단된 NNAPI 를 대신할 가속 경로, 공개 측정치와 메모리 운영 패턴을 정리합니다.
 type: entry
-source: agent-seed
+source: manual
 ---
 
 Android 에서 LLM 을 온디바이스로 실행하려면 모델 크기·메모리·발열 세 가지 제약을 동시에 만족해야 합니다. 2026 년 기준 주요 선택지는 **GGUF + llama.cpp**, **LiteRT-LM**, **ONNX Runtime** 세 가지입니다. 어떤 포맷이 정답이라기보다, 모델 크기·하드웨어·UX 요구(첫 토큰 지연 vs 총 처리량)에 따라 다른 선택지가 최적입니다.

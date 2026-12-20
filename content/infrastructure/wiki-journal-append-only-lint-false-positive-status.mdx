@@ -16,7 +16,7 @@ connections:
 status: complete
 description: "journal/ 엔트리의 append-only 정책과 lint Long In-Progress 경고의 구조적 충돌. status 필드를 수정할 수 없어 경고가 영구 누적되는 패턴 진단 + 해결법."
 type: entry
-source: meta
+source: manual
 ---
 
 journal 엔트리는 `append-only` (CLAUDE.md 규칙: "Journal은 append-only — 수정 금지"). 그런데 lint-content.mjs 는 `status: in-progress` + 30일+ 를 Long In-Progress 경고로 발화한다. journal 엔트리가 과거 사건 기록으로 완료됐어도 status 를 `complete` 로 수정할 수 없다 → **구조적 오경보 누적**.

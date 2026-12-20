@@ -40,12 +40,16 @@ const CATEGORY_SUBS: Record<Category, string> = {
   reports: "회고 / 리포트",
 };
 
-function buildDateRange(base: Date, count: number, ascending = false): string[] {
-  const dates = Array.from({ length: count }, (_, i) => {
-    const d = new Date(base);
-    d.setDate(d.getDate() - i);
-    return d.toISOString().split("T")[0];
-  });
+// frontmatter.date 는 KST 날짜 (워크플로가 TZ=Asia/Seoul 로 박음). setHours(0)+toISOString 은
+// KST 장비에선 항상 전날, UTC 빌드 서버에선 KST 00~09시에 전날이 돼 "today" 집계가 어긋났다 (cycle 1833).
+const DAY_MS = 24 * 60 * 60 * 1000;
+function kstDateString(now: Date = new Date()): string {
+  return new Date(now.getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+function buildDateRange(todayStr: string, count: number, ascending = false): string[] {
+  const base = Date.parse(`${todayStr}T00:00:00Z`);
+  const dates = Array.from({ length: count }, (_, i) => new Date(base - i * DAY_MS).toISOString().slice(0, 10));
   return ascending ? dates.reverse() : dates;
 }
 
@@ -63,12 +67,8 @@ function formatKstNow(): string {
   }).replace(/\.\s/g, "-").replace(/\.$/, "");
 }
 
-function daysAgoLabel(dateStr: string): string {
-  const d = new Date(dateStr);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  d.setHours(0, 0, 0, 0);
-  const diff = Math.round((today.getTime() - d.getTime()) / (1000 * 60 * 60 * 24));
+function daysAgoLabel(dateStr: string, todayStr: string): string {
+  const diff = Math.round((Date.parse(`${todayStr}T00:00:00Z`) - Date.parse(`${dateStr}T00:00:00Z`)) / DAY_MS);
   if (diff === 0) return "TODAY";
   if (diff === 1) return "YESTERDAY";
   return dateStr;
@@ -126,7 +126,7 @@ function CategoryCoverage({ coverage, medianVal, binding }: { coverage: Coverage
   );
 }
 
-function RecentAdditions({ entries, today }: { entries: ReturnType<typeof getManifest>["entries"]; today: Date }) {
+function RecentAdditions({ entries, today }: { entries: ReturnType<typeof getManifest>["entries"]; today: string }) {
   const days = buildDateRange(today, 3);
 
   const byDate: Record<string, typeof entries> = {};
@@ -143,7 +143,7 @@ function RecentAdditions({ entries, today }: { entries: ReturnType<typeof getMan
       </div>
       {days.map((d) => {
         const items = byDate[d];
-        const label = daysAgoLabel(d);
+        const label = daysAgoLabel(d, today);
         return (
           <div key={d} className={styles.recentGroup}>
             <div className={styles.recentDate}>
@@ -175,7 +175,7 @@ function RecentAdditions({ entries, today }: { entries: ReturnType<typeof getMan
   );
 }
 
-function GrowthChart({ entries, today }: { entries: ReturnType<typeof getManifest>["entries"]; today: Date }) {
+function GrowthChart({ entries, today }: { entries: ReturnType<typeof getManifest>["entries"]; today: string }) {
   const days = buildDateRange(today, 30, true);
 
   const counts: Record<string, { scout: number; "gap-pull": number; manual: number }> = {};
@@ -322,9 +322,7 @@ export default function DashboardPage() {
 
   if (coverage.totalEntries === 0) return <EmptyState />;
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const todayStr = today.toISOString().split("T")[0];
+  const todayStr = kstDateString();
   const todayCount = manifest.entries.filter((e) => e.frontmatter.date === todayStr).length;
 
   // coverage-analyzer returns target but not median directly — recompute for display
@@ -372,11 +370,11 @@ export default function DashboardPage() {
 
         <div className={styles.main}>
           <CategoryCoverage coverage={coverage} medianVal={medianVal} binding={binding} />
-          <RecentAdditions entries={manifest.entries} today={today} />
+          <RecentAdditions entries={manifest.entries} today={todayStr} />
         </div>
 
         <div className={styles.bottom}>
-          <GrowthChart entries={manifest.entries} today={today} />
+          <GrowthChart entries={manifest.entries} today={todayStr} />
           <SourceMix sourceMix={coverage.sourceMix} total={coverage.totalEntries} />
         </div>
 

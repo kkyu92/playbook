@@ -13,7 +13,7 @@ connections: [context-engineering/hub-worker-compounding-pattern, infrastructure
 status: complete
 description: 허브→워커 Pull 채널의 처리/박제 단계 (Pull 3+4) 측정 인프라. 워커 commit body 안 'from-hub:' 컨벤션 라인으로 행동 변경 evidence 추적. 양방향 무한성장 비전의 measurement blind 절반 해소.
 type: entry
-source: harness-engineering
+source: manual
 ---
 
 허브→워커 Push 채널 (워커→허브) 은 `submit-lesson.yml` + auto-ingest 로 transport+박제 측정 가능하다. 반대 방향 Pull 채널 (허브→워커) 은 transport (notify-workers / cross-update-shadow / worker-tag) 만 측정되고, 워커가 실제로 hub 정보를 받아 행동 변경했는지 evidence 가 부재했다 (cycle 1044 mid-review 식별).
