@@ -199,6 +199,10 @@ try {
   );
 
   // 2. 검색창
+  // 검색 목록은 검색창을 열 때 /search-index.json 으로 받는다. 페이지 HTML 에 실리면 글 수에 비례해 모든 페이지가 무거워진다 (cycle 1837)
+  const homeHtml = await (await fetch(`${BASE}/`)).text();
+  const listed = (homeHtml.match(/\\?"tags\\?":\[/g) || []).length;
+  check("검색창: 검색 목록이 페이지 HTML 에 실리지 않는다", listed < 50, `홈 HTML ${Math.round(homeHtml.length / 1024)}KB, tags 배열 ${listed}개`);
   await key("k", "KeyK", 75, 4);
   await sleep(400);
   const s1 = await evJson(DIALOG);

@@ -6,20 +6,28 @@ import { useGraphSearch } from "@/contexts/graph-search-context";
 import { categoryColor } from "@/lib/schema";
 import { trackEvent } from "@/lib/analytics";
 
-interface SearchEntry {
-  slug: string;
-  title: string;
-  category: string;
-  description: string;
-  tags: string[];
+import { SEARCH_INDEX_URL, type SearchEntry } from "@/lib/search-entries";
+
+// 검색 목록은 검색창을 처음 열 때 한 번만 받는다 (페이지마다 싣지 않음 — cycle 1837).
+let indexPromise: Promise<SearchEntry[]> | null = null;
+function loadSearchIndex(): Promise<SearchEntry[]> {
+  if (!indexPromise) {
+    indexPromise = fetch(SEARCH_INDEX_URL)
+      .then((r) => {
+        if (!r.ok) throw new Error(`search index ${r.status}`);
+        return r.json() as Promise<SearchEntry[]>;
+      })
+      .catch((err) => {
+        indexPromise = null; // 다음에 열 때 다시 시도
+        throw err;
+      });
+  }
+  return indexPromise;
 }
 
-
-interface SearchDialogProps {
-  entries: SearchEntry[];
-}
-
-export function SearchDialog({ entries }: SearchDialogProps) {
+export function SearchDialog() {
+  const [entries, setEntries] = useState<SearchEntry[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
   const router = useRouter();
   const { highlightNodes, clearHighlights } = useGraphSearch();
   const [open, setOpen] = useState(false);
@@ -27,19 +35,24 @@ export function SearchDialog({ entries }: SearchDialogProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
-  // Build search index on mount
-  const searchIndex = useMemo(() => {
-    // Simple search: match against title, description, tags, category
-    return entries;
-  }, [entries]);
+  useEffect(() => {
+    if (!open || entries) return;
+    let cancelled = false;
+    loadSearchIndex().then(
+      (list) => { if (!cancelled) setEntries(list); },
+      () => { if (!cancelled) setLoadError(true); }
+    );
+    return () => { cancelled = true; };
+  }, [open, entries]);
 
   const results = useMemo(() => {
+    if (!entries) return [];
     if (!query.trim()) {
       // Empty query: show recent entries (all, sorted as-is)
       return entries.slice(0, 8);
     }
     const q = query.toLowerCase();
-    return searchIndex
+    return entries
       .filter(
         (e) =>
           e.title.toLowerCase().includes(q) ||
@@ -48,7 +61,7 @@ export function SearchDialog({ entries }: SearchDialogProps) {
           e.category.toLowerCase().includes(q)
       )
       .slice(0, 8);
-  }, [query, searchIndex, entries]);
+  }, [query, entries]);
 
   // results 변경 시 graph 외부 시스템 sync (선택 위치 초기화는 query 를 바꾸는 쪽에서 한다)
   useEffect(() => {
@@ -69,6 +82,7 @@ export function SearchDialog({ entries }: SearchDialogProps) {
         // 열 때마다 빈 검색어에서 시작
         setQuery("");
         setSelectedIndex(0);
+        setLoadError(false);
       }
       if (e.key === "Escape") {
         setOpen(false);
@@ -162,7 +176,11 @@ export function SearchDialog({ entries }: SearchDialogProps) {
         <div className="max-h-80 overflow-y-auto p-2">
           {results.length === 0 ? (
             <div className="px-3 py-8 text-center text-sm text-muted">
-              검색 결과가 없습니다
+              {entries
+                ? "검색 결과가 없습니다"
+                : loadError
+                  ? "검색 목록을 불러오지 못했습니다 — 닫았다 다시 열어 주세요"
+                  : "불러오는 중..."}
             </div>
           ) : (
             <>
