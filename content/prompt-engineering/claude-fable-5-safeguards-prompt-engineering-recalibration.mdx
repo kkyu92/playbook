@@ -153,10 +153,10 @@ except Exception as e:
 
 Fable 5 보호장치에 대응하기 위한 프롬프트 엔지니어링 전략 재조정에는 다음과 같은 트레이드오프가 존재한다.
 
-*   **프롬프트 복잡성 증가 vs. 안정성 향상**: 명시적인 제약 조건과 단계별 추론을 추가하면 프롬프트가 길고 복잡해지지만, 이는 모델의 오탐을 줄이고 응답의 안정성을 높이는 데 기여한다. 이는 보안이 중요한 `agents/ai-agent-harness-security-sandboxing-external-control` 같은 시나리오에서 유리하지만, 빠른 프로토타이핑이나 창의적 탐색에는 불리할 수 있다.
-*   **개발 시간 및 비용 증가 vs. 운영 리스크 감소**: 재시도 로직, 대체 프롬프트, 그리고 응답 후처리 단계를 구현하는 데는 추가적인 개발 노력과 테스트 시간이 필요하다. 또한, 더 긴 프롬프트는 `prompt-engineering/claude-api-cost-optimization-context-hub`와 같이 토큰 사용량 증가로 이어져 비용이 상승할 수 있다. 그러나 이는 프로덕션 환경에서 예기치 않은 서비스 중단이나 유해한 콘텐츠 생성과 같은 운영 리스크를 현저히 줄인다.
-*   **모델의 자율성 제한 vs. 제어 가능성 증대**: 보호장치 우회를 위한 프롬프트 강화는 모델의 자유로운 추론이나 창의성을 일부 제한할 수 있다. 이는 `agents/ai-agent-self-correction-design-principles`와 같은 자율 에이전트 설계에서 모델의 독립적인 문제 해결 능력을 저해할 수 있다. 반면, `llm-prompt-optimization-role-definition-constraint-design`과 같이 예측 가능한 동작과 안전한 출력이 중요한 경우 강력한 제어 메커니즘을 제공한다.
-*   **엄격한 유효성 검사 vs. 유연성 감소**: 모든 입력과 출력에 대해 엄격한 유효성 검사를 적용하면 시스템의 견고성은 향상되지만, 새로운 유형의 작업이나 예상치 못한 입력에 대한 유연한 대응 능력이 저하될 수 있다. `evaluation/llm-output-safety-reliability-validation-enhancement` 관점에서 검증은 필수적이나, 과도한 검증은 혁신을 저해할 수 있다.
+*   **프롬프트 복잡성 증가 vs. 안정성 향상**: 명시적인 제약 조건과 단계별 추론을 추가하면 프롬프트가 길고 복잡해지지만, 이는 모델의 오탐을 줄이고 응답의 안정성을 높이는 데 기여한다. 이는 보안이 중요한 [AI 에이전트 샌드박스 — 격리 범위, 네트워크 통제, 새는 곳을 찾는 점검](/wiki/agents/ai-agent-harness-security-sandboxing-external-control) 같은 시나리오에서 유리하지만, 빠른 프로토타이핑이나 창의적 탐색에는 불리할 수 있다.
+*   **개발 시간 및 비용 증가 vs. 운영 리스크 감소**: 재시도 로직, 대체 프롬프트, 그리고 응답 후처리 단계를 구현하는 데는 추가적인 개발 노력과 테스트 시간이 필요하다. 또한, 더 긴 프롬프트는 [Claude API Cost Optimization: `claude-ns-hub` for Efficient Context Management](/wiki/prompt-engineering/claude-api-cost-optimization-context-hub)와 같이 토큰 사용량 증가로 이어져 비용이 상승할 수 있다. 그러나 이는 프로덕션 환경에서 예기치 않은 서비스 중단이나 유해한 콘텐츠 생성과 같은 운영 리스크를 현저히 줄인다.
+*   **모델의 자율성 제한 vs. 제어 가능성 증대**: 보호장치 우회를 위한 프롬프트 강화는 모델의 자유로운 추론이나 창의성을 일부 제한할 수 있다. 이는 [AI Agent Self-Correction: Design Principles for Robust Autonomy](/wiki/agents/ai-agent-self-correction-design-principles)와 같은 자율 에이전트 설계에서 모델의 독립적인 문제 해결 능력을 저해할 수 있다. 반면, [LLM Prompt Optimization: Role Definition and Constraint Design](/wiki/prompt-engineering/llm-prompt-optimization-role-definition-constraint-design)과 같이 예측 가능한 동작과 안전한 출력이 중요한 경우 강력한 제어 메커니즘을 제공한다.
+*   **엄격한 유효성 검사 vs. 유연성 감소**: 모든 입력과 출력에 대해 엄격한 유효성 검사를 적용하면 시스템의 견고성은 향상되지만, 새로운 유형의 작업이나 예상치 못한 입력에 대한 유연한 대응 능력이 저하될 수 있다. [LLM Output Validation: Strengthening Safety and Reliability Logic](/wiki/evaluation/llm-output-safety-reliability-validation-enhancement) 관점에서 검증은 필수적이나, 과도한 검증은 혁신을 저해할 수 있다.
 
 ## 실전 체크리스트
 
@@ -165,7 +165,7 @@ Fable 5 보호장치 업데이트에 대응하여 프롬프트 엔지니어링 �
 - [ ] 기존 `Claude Code harness`에서 사용되는 모든 프롬프트에 대해 Fable 5 업데이트 후 잠재적 플래그 발생 가능성 테스트 계획을 수립하고 실행했는가?
 - [ ] 중요한 프롬프트에 대해 LLM의 역할, 목표, 허용/금지 작업을 명확히 정의하는 `system_prompt` 또는 사전 정의된 지시를 추가했는가?
 - [ ] 플래그 발생 시 오류 메시지 또는 `stop_reason`을 분석하여 프롬프트 조정에 활용하는 로직을 구현했는가?
-- [ ] 플래그된 응답에 대비하여, 프롬프트를 재구성하거나 대체 프롬프트를 사용하여 모델을 재호출하는 `llm-api-retry-logic-design-patterns-resilience` 로직을 구축했는가?
+- [ ] 플래그된 응답에 대비하여, 프롬프트를 재구성하거나 대체 프롬프트를 사용하여 모델을 재호출하는 [LLM API 호출 재시도와 장애 대응 — 재시도는 한 층, 차단기는 공급자 고장만](/wiki/harness-engineering/llm-api-reliability-policy-retry-logic-implementation) 로직을 구축했는가?
 - [ ] 코드 생성 프롬프트의 경우, 생성된 코드가 샌드박스 환경에서 안전하게 실행되는지, 또는 정적 분석 도구로 유해성을 검증하는 프로세스를 도입했는가?
-- [ ] 프롬프트 변경 사항 및 재시도 로직 구현 후, 전체 시스템의 `evaluation/llm-output-safety-reliability-validation-enhancement` 지표에 대한 회귀 테스트를 수행하여 성능 저하 및 새로운 안전 문제를 방지했는가?
+- [ ] 프롬프트 변경 사항 및 재시도 로직 구현 후, 전체 시스템의 [LLM Output Validation: Strengthening Safety and Reliability Logic](/wiki/evaluation/llm-output-safety-reliability-validation-enhancement) 지표에 대한 회귀 테스트를 수행하여 성능 저하 및 새로운 안전 문제를 방지했는가?
 - [ ] Fable 5 보호장치 업데이트 관련 Anthropic의 추가 가이드라인이나 권고사항을 주기적으로 확인하고, 이를 프롬프트 엔지니어링 전략에 반영하는 절차를 마련했는가?

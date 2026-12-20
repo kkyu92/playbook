@@ -36,19 +36,19 @@ Claude Code 세션은 LLM과의 대화 흐름을 유지하기 위한 모든 정�
 
 *   **Diff 기반 컨텍스트 유지**: 코드 변경 사항을 적용할 때 전체 파일 대신 `git diff`와 유사하게 변경된 부분만 컨텍스트에 포함합니다.
 *   **관련 섹션 추출**: 특정 작업에 필요한 코드 스니펫, 함수 정의, 클래스 구조 등 가장 직접적인 부분만 포함합니다.
-*   **대화 요약**: 이전의 장황한 논의를 핵심 결정 사항이나 문제 정의로 압축하여 다음 턴에 전달합니다. 예를 들어, `agentic-context-compaction-commit-density-survival` 패턴을 참고하여 토큰 밀도를 최적화할 수 있습니다.
+*   **대화 요약**: 이전의 장황한 논의를 핵심 결정 사항이나 문제 정의로 압축하여 다음 턴에 전달합니다. 예를 들어, [LLM Context Compaction 생존 전략 — 커밋 메시지 밀도가 요약 품질을 결정](/wiki/context-engineering/agentic-context-compaction-commit-density-survival) 패턴을 참고하여 토큰 밀도를 최적화할 수 있습니다.
 
 ### 2. 턴(Turn) 및 병렬 컨텍스트 관리
 
 세션의 턴 수와 병렬 컨텍스트 활용 방식도 토큰 사용량에 큰 영향을 미칩니다.
 
 *   **에페메라(Ephemeral) 컨텍스트 활용**: 단기적인 작업에는 필요한 정보만 포함하고, 작업 완료 후 컨텍스트를 초기화하여 불필요한 누적을 방지합니다.
-*   **병렬 컨텍스트 효율화**: 여러 작업을 동시에 처리할 경우, 각 병렬 컨텍스트가 독립적으로 최소한의 정보를 유지하도록 설계합니다. 이는 `ai-agent-context-window-optimization-session-longevity`와 같은 원칙과도 일맥상통합니다.
+*   **병렬 컨텍스트 효율화**: 여러 작업을 동시에 처리할 경우, 각 병렬 컨텍스트가 독립적으로 최소한의 정보를 유지하도록 설계합니다. 이는 [AI Agent Context Optimization — Enhancing Session Longevity and Efficiency](/wiki/agents/ai-agent-context-window-optimization-session-longevity)와 같은 원칙과도 일맥상통합니다.
 *   **세션 분리**: 완전히 독립적인 작업은 별도의 Claude Code 세션으로 분리하여 컨텍스트 오염을 방지하고 비용을 격리합니다.
 
 ### 3. 프롬프트 캐싱 (Prompt Caching)
 
-자주 사용되는 프롬프트나 동일한 입력에 대해 이전에 생성된 결과를 캐시하여 중복 호출을 줄이는 전략입니다. 이는 `llm-prompt-caching-cost-optimization-patterns`에서 상세히 다루는 접근 방식입니다.
+자주 사용되는 프롬프트나 동일한 입력에 대해 이전에 생성된 결과를 캐시하여 중복 호출을 줄이는 전략입니다. 이는 [LLM Prompt Caching: 비용 최적화 및 구현 패턴](/wiki/prompt-engineering/llm-prompt-caching-cost-optimization-patterns)에서 상세히 다루는 접근 방식입니다.
 
 *   **Deterministic Outputs**: 동일한 입력에 대해 항상 동일한 또는 매우 유사한 출력을 기대할 수 있는 경우 효과적입니다.
 *   **고정 템플릿으로 캐시 적중률 확보**: 반복해 쓰는 시스템 프롬프트와 지시문은 같은 템플릿을 그대로 유지합니다. 앞부분이 자주 바뀌면 프롬프트 캐시가 맞지 않아 같은 입력을 매번 정가로 다시 계산하게 됩니다.

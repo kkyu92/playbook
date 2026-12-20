@@ -20,7 +20,7 @@ description: wiki connections 측정 스크립트가 YAML list format만 인식 
 
 ## 사건 원인 (cycle 1015, 2026-05-23)
 
-**현상**: entry #279 (`agentic-wiki-connection-graph-health-metrics`) 주장 — "278 entries 중 216개(78%)가 connections 0. avg 0.84."
+**현상**: entry #279 ([Wiki Connection Graph Health — 카테고리별 연결 희소성과 지식 사일로 패턴](/wiki/context-engineering/agentic-wiki-connection-graph-health-metrics)) 주장 — "278 entries 중 216개(78%)가 connections 0. avg 0.84."
 
 **실측 재검증**: 282 entries 전체 connections 존재 (0% zero), avg 6.25, cross-category 51.8%.
 
@@ -117,7 +117,7 @@ orphan 스캔 시 `>-` 자체가 orphan target으로 보고됨 (실제 orphan X)
 ## Evidence
 
 - 2026-05-23: cycle 1015 curate — entry #279 측정 재검증. `re.search(r'connections:\s*\[([^\]]+)\]', content)` 추가로 즉시 0% zero 확인.
-- entry #279 (`agentic-wiki-connection-graph-health-metrics`) 수정: 78%→0%, avg 0.84→6.25
+- entry #279 ([Wiki Connection Graph Health — 카테고리별 연결 희소성과 지식 사일로 패턴](/wiki/context-engineering/agentic-wiki-connection-graph-health-metrics)) 수정: 78%→0%, avg 0.84→6.25
 
 ## 관련 패턴
 

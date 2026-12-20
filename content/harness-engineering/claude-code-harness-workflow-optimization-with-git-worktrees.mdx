@@ -104,15 +104,15 @@ echo "All parallel Claude Code sessions completed."
 
 ### 컨텍스트 엔지니어링 (Context Engineering)
 
-각 worktree의 특정 태스크에 필요한 최소한의 컨텍스트만 제공하도록 프롬프트와 컨텍스트 플러그인을 최적화합니다. 불필요한 파일이나 과거 대화 기록을 필터링하여 토큰 사용량을 줄이고, 에이전트의 집중도를 높입니다. `context-engineering/claude-code-ctx-plugin-context-persistence`와 같은 패턴을 참조하여 세션 간 컨텍스트를 효과적으로 유지 및 활용하는 방법을 모색합니다.
+각 worktree의 특정 태스크에 필요한 최소한의 컨텍스트만 제공하도록 프롬프트와 컨텍스트 플러그인을 최적화합니다. 불필요한 파일이나 과거 대화 기록을 필터링하여 토큰 사용량을 줄이고, 에이전트의 집중도를 높입니다. [CTX — Claude Code 세션 사이의 기억을 잇는 훅과 안전하게 설치하는 법](/wiki/infrastructure/claude-code-ctx-plugin-context-persistence)와 같은 패턴을 참조하여 세션 간 컨텍스트를 효과적으로 유지 및 활용하는 방법을 모색합니다.
 
 ### 자동화된 테스트 및 검증
 
-Claude Code가 생성한 코드는 각 worktree 내에서 자동화된 테스트 파이프라인(예: CI/CD)을 통해 즉시 검증되어야 합니다. 이는 에이전트의 실수를 조기에 발견하고, 빠른 피드백 루프를 통해 수정 과정을 가속화합니다. `evaluation/claude-code-generation-validation-pipeline-extension`에서 영감을 얻을 수 있습니다.
+Claude Code가 생성한 코드는 각 worktree 내에서 자동화된 테스트 파이프라인(예: CI/CD)을 통해 즉시 검증되어야 합니다. 이는 에이전트의 실수를 조기에 발견하고, 빠른 피드백 루프를 통해 수정 과정을 가속화합니다. [Claude Code Generation Reliability — Enhanced Validation Pipeline](/wiki/evaluation/claude-code-generation-validation-pipeline-extension)에서 영감을 얻을 수 있습니다.
 
 ### 프롬프트 엔지니어링 최적화
 
-각 worktree의 목표에 맞춰 구체적이고 명확한 프롬프트를 설계합니다. 예를 들어, `prompt-engineering/llm-prompt-optimization-role-definition-constraint-design`에서 논의된 바와 같이, 에이전트의 역할과 제약 조건을 명확히 정의하여 의도된 방향으로 코드 생성을 유도합니다.
+각 worktree의 목표에 맞춰 구체적이고 명확한 프롬프트를 설계합니다. 예를 들어, [LLM Prompt Optimization: Role Definition and Constraint Design](/wiki/prompt-engineering/llm-prompt-optimization-role-definition-constraint-design)에서 논의된 바와 같이, 에이전트의 역할과 제약 조건을 명확히 정의하여 의도된 방향으로 코드 생성을 유도합니다.
 
 ## Git Worktree 기반 Claude Code 워크플로
 
@@ -198,6 +198,6 @@ Claude Code 하네스 워크플로에 Git worktree 전략을 적용할 때 다�
 *   [ ] **컨텍스트 격리 검증**: 각 worktree의 Claude Code 세션이 독립적인 파일 시스템 컨텍스트에서 실행되며, 다른 worktree의 컨텍스트에 영향을 받지 않음을 확인했는가?
 *   [ ] **병렬 세션 모니터링**: 여러 Claude Code 세션의 실행 상태, 로그, 자원 사용량을 실시간으로 모니터링할 수 있는 대시보드 또는 도구를 구축했는가?
 *   [ ] **병렬 작업 결과 통합 전략**: 각 worktree에서 완성된 코드 변경 사항을 메인 브랜치로 안전하고 효율적으로 병합(merge)하는 프로세스(예: Squash & Merge, Rebase)를 정의하고 팀에 공유했는가?
-*   [ ] **비용 최적화**: 여러 병렬 세션으로 인한 LLM API 사용량 증가를 관리하기 위한 비용 모니터링 및 할당 전략(예: `project-ops/claude-code-cost-optimization-strategies`)을 수립했는가?
+*   [ ] **비용 최적화**: 여러 병렬 세션으로 인한 LLM API 사용량 증가를 관리하기 위한 비용 모니터링 및 할당 전략(예: [Claude Code Cost Optimization - Strategic Usage & Budget Management](/wiki/infrastructure/claude-code-cost-optimization-strategies))을 수립했는가?
 *   [ ] **에이전트 역할 명확화**: 각 worktree의 Claude Code 에이전트에게 부여된 역할(role)과 목표(goal)가 명확하게 정의되어 있으며, 이들이 서로 다른 작업을 수행하도록 프롬프트가 최적화되었는가?
 *   [ ] **변경 사항 동기화 전략**: 메인 브랜치의 업데이트 사항을 진행 중인 모든 worktree에 주기적으로 반영하여, 작업 중인 브랜치들이 너무 뒤쳐지지 않도록 하는 자동화된 동기화 메커니즘을 갖추었는가?

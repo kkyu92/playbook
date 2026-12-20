@@ -76,7 +76,7 @@ grep -L "\.error" apps/moneyball/app/debug/*.tsx 2>/dev/null
 
 ## assertSelectOk 연결
 
-DB silent drift 방어에서 assertSelectOk 는 "빈 결과" 를, `.error` 체크는 "쿼리 실패" 를 담당 (`db-query-type-safety-assert-select-ok-pattern` 참조).
+DB silent drift 방어에서 assertSelectOk 는 "빈 결과" 를, `.error` 체크는 "쿼리 실패" 를 담당 ([DB 쿼리 타입 안전성 강제 — assertSelectOk 패턴으로 silent drift 방지](/wiki/infrastructure/db-query-type-safety-assert-select-ok-pattern) 참조).
 
 debug 페이지에도 동일 적용 — **특히 debug 페이지는 인시던트 중에 사용되기 때문에 신뢰도 요구사항이 더 높다.**
 

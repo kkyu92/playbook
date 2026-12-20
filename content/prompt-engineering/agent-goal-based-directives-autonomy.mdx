@@ -169,7 +169,7 @@ execute_goal(my_other_agent, doc_goal, doc_constraints)
 
 *   **멀티모달 (Multimodal) 능력 강화:** 텍스트뿐만 아니라 이미지, 비디오, 음성 등 다양한 형태의 정보를 이해하고 활용하여 더욱 풍부한 컨텍스트에서 목표를 달성할 수 있게 됩니다.
 *   **실시간 환경 적응 (Real-time Environmental Adaptation):** 동적으로 변화하는 외부 환경 정보(예: 시스템 로그, 사용자 피드백)를 실시간으로 학습하고 반영하여 실행 경로를 조정하는 능력이 중요해집니다.
-*   **자율 학습 및 경험 축적 (Autonomous Learning & Experience Accumulation):** 성공 및 실패 경험을 바탕으로 내부 모델을 지속적으로 업데이트하고, 유사한 목표에 대한 성능을 향상시키는 메커니즘이 보편화될 것입니다. 이는 `agents/agent-rationale-storage-decision-learning-system`과 같은 패턴과 연결됩니다.
+*   **자율 학습 및 경험 축적 (Autonomous Learning & Experience Accumulation):** 성공 및 실패 경험을 바탕으로 내부 모델을 지속적으로 업데이트하고, 유사한 목표에 대한 성능을 향상시키는 메커니즘이 보편화될 것입니다.
 
 ---
 
@@ -183,11 +183,11 @@ execute_goal(my_other_agent, doc_goal, doc_constraints)
 
 *   **낮은 인간 개입 vs. 디버깅 난이도:**
     *   **언제 좋음:** 반복적이고 루틴한 작업에서 인간의 개입을 최소화하여 생산성을 높일 수 있습니다. 에이전트 시스템 확장에 용이합니다.
-    *   **언제 나쁨:** 에이전트가 실패했을 때, 그 원인을 파악하기가 어려울 수 있습니다. 에이전트의 내부 추론 과정이 불투명하여 문제 발생 시 디버깅에 더 많은 시간과 노력이 소요될 수 있습니다. `agents/autonomous-agent-reasoning-debugging-optimization`과 같은 도구가 필요합니다.
+    *   **언제 나쁨:** 에이전트가 실패했을 때, 그 원인을 파악하기가 어려울 수 있습니다. 에이전트의 내부 추론 과정이 불투명하여 문제 발생 시 디버깅에 더 많은 시간과 노력이 소요될 수 있습니다. [자율 에이전트 추론 과정 디버깅 및 최적화 — 신뢰성과 성능 향상 기법](/wiki/agents/autonomous-agent-reasoning-debugging-optimization)과 같은 도구가 필요합니다.
 
 *   **유연한 적응 vs. 목표 모호성 위험:**
     *   **언제 좋음:** 목표가 추상적이고 달성 경로가 여러 가지일 수 있는 탐색적 작업에 적합합니다. 새로운 정보를 발견하고 그에 따라 전략을 변경해야 할 때 강점을 보입니다.
-    *   **언제 나쁨:** 목표 정의가 모호하거나, 성공 기준이 불분명할 경우 에이전트가 의도와 다르게 작동하거나 무한 루프에 빠질 위험이 있습니다. 이 경우 `prompt-engineering/llm-prompt-optimization-role-definition-constraint-design`을 통해 목표를 명확히 해야 합니다.
+    *   **언제 나쁨:** 목표 정의가 모호하거나, 성공 기준이 불분명할 경우 에이전트가 의도와 다르게 작동하거나 무한 루프에 빠질 위험이 있습니다. 이 경우 [LLM Prompt Optimization: Role Definition and Constraint Design](/wiki/prompt-engineering/llm-prompt-optimization-role-definition-constraint-design)을 통해 목표를 명확히 해야 합니다.
 
 *   **초기 설정 복잡성 vs. 장기적 효율성:**
     *   **언제 좋음:** 에이전트가 오랜 기간 반복적으로 유사한 문제를 해결해야 할 때, 초기 드리프트 감지 및 피드백 루프 설정에 투자하는 비용이 장기적으로 큰 효율성으로 돌아옵니다.

@@ -77,7 +77,7 @@ graph TD
 5.  **Knowledge Graph Lookup & Traversal (Enrichment)**: 초기 검색 결과에서 부족하거나 편향될 수 있는 지점(예: 5학년 이후 개념)이 발견되면, 지식 그래프를 탐색하여 관련 엔티티와 관계에 대한 추가적이고 구조화된 정보를 추출한다. 이는 Karpathy LLM Wiki 패턴처럼 체계적인 지식 구조를 LLM에 제공하는 방식과 유사하다.
 6.  **Context Fusion**: 초기 검색 결과와 지식 그래프에서 추출된 정보를 결합하여 최종 컨텍스트를 구성한다. 이 컨텍스트는 양질의 다양하고 균형 잡힌 정보로 이루어져야 한다.
 7.  **LLM Inference**: 구성된 컨텍스트를 LLM에 입력하여 답변을 생성한다.
-8.  **Bias & Fact Check (Post-processing)**: 생성된 응답에 대한 추가적인 편향 감지 및 사실 확인 프로세스를 거친다. 이는 `evaluation/llm-output-evaluation-anthropomorphic-bias-objectivity`와 같은 평가 메트릭을 활용할 수 있다.
+8.  **Bias & Fact Check (Post-processing)**: 생성된 응답에 대한 추가적인 편향 감지 및 사실 확인 프로세스를 거친다. 이는 [LLM Output Evaluation: Removing Anthropomorphic Bias for Enhanced Objectivity](/wiki/evaluation/llm-output-evaluation-anthropomorphic-bias-objectivity)와 같은 평가 메트릭을 활용할 수 있다.
 
 ## 코드 예제: 지식 그래프 활용 RAG (Python)
 
@@ -236,8 +236,8 @@ LLM 학습 데이터 편향에 대응하기 위한 컨텍스트 엔지니어링 
 
 - [ ] **데이터 소스 다양성 확보**: LLM에 제공되는 컨텍스트의 원천이 특정 관점이나 도메인에 치우치지 않고, 다양한 신뢰할 수 있는 소스에서 수집되는지 확인한다.
 - [ ] **지식 그래프 스키마 설계 및 확장**: 해결하고자 하는 편향 유형(예: 연령, 문화, 도메인)을 고려하여 지식 그래프의 엔티티, 속성, 관계 스키마가 적절히 설계되었는지, 필요한 경우 새로운 지식 영역을 확장할 수 있는지 검토한다.
-- [ ] **JIT 검색 임베딩 모델 최적화**: 로컬 임베딩 모델이 프로젝트의 도메인 특성을 잘 반영하고, 검색 대상 문서와의 의미적 관련성을 높이도록 정기적으로 재훈련하거나 미세 조정한다. (참고: `context-engineering/e5-multilingual-embedding-query-passage-prefix-requirement`)
+- [ ] **JIT 검색 임베딩 모델 최적화**: 로컬 임베딩 모델이 프로젝트의 도메인 특성을 잘 반영하고, 검색 대상 문서와의 의미적 관련성을 높이도록 정기적으로 재훈련하거나 미세 조정한다. (참고: [E5 Multilingual Embedding — Query/Passage Prefix Requirement](/wiki/context-engineering/e5-multilingual-embedding-query-passage-prefix-requirement))
 - [ ] **검색 관련성 알고리즘 복합 적용**: 벡터 유사도 외에 키워드 매칭, 엔티티 매칭, 지식 그래프 트래버설 등 여러 검색 기법을 조합하여 최적의 관련성 높은 컨텍스트를 확보하는지 평가한다.
 - [ ] **컨텍스트 융합 전략 정의**: 검색된 문서 컨텍스트와 지식 그래프에서 추출된 구조화된 컨텍스트를 LLM 프롬프트에 어떻게 통합할지(예: 순서, 포맷) 명확한 전략을 수립하고 테스트한다.
-- [ ] **편향 감지 및 평가 메트릭 구축**: 지식 그래프 및 컨텍스트 엔지니어링 적용 전후 LLM 응답의 편향성을 측정할 수 있는 정량적/정성적 평가 메트릭(예: `evaluation/llm-output-evaluation-anthropomorphic-bias-objectivity`)을 구축하고 주기적으로 평가한다.
+- [ ] **편향 감지 및 평가 메트릭 구축**: 지식 그래프 및 컨텍스트 엔지니어링 적용 전후 LLM 응답의 편향성을 측정할 수 있는 정량적/정성적 평가 메트릭(예: [LLM Output Evaluation: Removing Anthropomorphic Bias for Enhanced Objectivity](/wiki/evaluation/llm-output-evaluation-anthropomorphic-bias-objectivity))을 구축하고 주기적으로 평가한다.
 - [ ] **지식 그래프 업데이트 및 동기화 전략**: 지식 그래프에 포함된 정보의 신선도와 정확성을 유지하기 위한 자동화된 업데이트 파이프라인 또는 수동 검토 프로세스를 정의하고 구현한다.

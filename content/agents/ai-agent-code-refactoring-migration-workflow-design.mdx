@@ -44,8 +44,8 @@ Bun의 사례를 'Claude Code 하네스' 내 워크플로에 반영하여 다음
 
 #### 2. 병렬 변환 및 코드 생성 (Parallel Transformation & Code Generation)
 
-*   **멀티-에이전트 오케스트레이션**: 분할된 작업 단위를 여러 AI 에이전트에게 병렬로 할당합니다. 각 에이전트는 할당된 코드 조각을 목표 언어/스타일로 변환합니다. 이때 `agents/ai-agent-parallel-task-orchestration-and-auto-merge` 패턴이 중요합니다.
-*   **Contextual Refactoring**: 에이전트는 단순히 구문을 변환하는 것을 넘어, 인접 코드와 전체 프로젝트 컨텍스트를 이해하여 의미론적으로 올바른 리팩토링을 수행합니다. `context-engineering/claude-code-harness-large-codebase-architecture-patterns`와 같은 기술이 필요합니다.
+*   **멀티-에이전트 오케스트레이션**: 분할된 작업 단위를 여러 AI 에이전트에게 병렬로 할당합니다. 각 에이전트는 할당된 코드 조각을 목표 언어/스타일로 변환합니다. 이때 [AI Agent Orchestration - Playbook의 병렬 작업 관제 및 자동 병합 전략](/wiki/agents/ai-agent-parallel-task-orchestration-and-auto-merge) 패턴이 중요합니다.
+*   **Contextual Refactoring**: 에이전트는 단순히 구문을 변환하는 것을 넘어, 인접 코드와 전체 프로젝트 컨텍스트를 이해하여 의미론적으로 올바른 리팩토링을 수행합니다. [Claude Code Harness Architecture: Large Codebase Integration Patterns](/wiki/context-engineering/claude-code-harness-large-codebase-architecture-patterns)와 같은 기술이 필요합니다.
 
 ```python
 # agents/refactoring_agent.py
@@ -91,7 +91,7 @@ class MigrationOrchestrator:
 #### 3. 검증 및 적대적 검토 (Validation & Adversarial Review)
 
 *   **자동화된 테스트**: 변환된 코드에 대해 기존 유닛/통합/시스템 테스트를 실행하여 기능적 올바름을 검증합니다. 실패 시 해당 에이전트에게 피드백을 주어 자체 수정을 유도합니다.
-*   **AI 기반 코드 리뷰**: 다른 AI 에이전트(또는 '심사위원' 에이전트)가 변환된 코드를 검토하여 잠재적인 버그, 비효율성, 스타일 불일치, 보안 취약점 등을 식별합니다. 이는 Bun의 첫 번째 적대적 검토와 유사하며, `evaluation/generative-ai-hallucination-automated-detection-evaluation` 기술을 활용합니다.
+*   **AI 기반 코드 리뷰**: 다른 AI 에이전트(또는 '심사위원' 에이전트)가 변환된 코드를 검토하여 잠재적인 버그, 비효율성, 스타일 불일치, 보안 취약점 등을 식별합니다. 이는 Bun의 첫 번째 적대적 검토와 유사하며, [Generative AI Hallucination: Automated Detection and Evaluation Methods](/wiki/evaluation/generative-ai-hallucination-automated-detection-evaluation) 기술을 활용합니다.
 *   **Human-in-the-Loop (HITL) 검증**: 중요한 마이그레이션 단계나 복잡한 로직의 경우, 사람 개발자가 최종적으로 코드를 검토하고 승인합니다.
 
 #### 4. 반복 및 최적화 (Iteration & Optimization)
@@ -130,7 +130,7 @@ graph TD
 2026년에는 AI 에이전트 기반 리팩토링 및 마이그레이션 워크플로가 더욱 고도화될 것입니다.
 
 *   **Code Knowledge Graphs**: 에이전트는 코드 지식 그래프(Code Knowledge Graph)와 통합되어 단순 구문 변환을 넘어 설계 패턴 변경, 아키텍처 개선까지 수행할 것입니다.
-*   **Self-Improving Agents**: 에이전트가 지속적인 피드백 루프를 통해 자체적으로 학습하고 개선하는 `agents/autonomous-agent-feedback-loop-design-patterns`이 보편화될 것입니다.
+*   **Self-Improving Agents**: 에이전트가 지속적인 피드백 루프를 통해 자체적으로 학습하고 개선하는 구조가 보편화될 것입니다.
 *   **Multimodal Agents**: 코드 외 문서, 다이어그램 등 다양한 형태의 컨텍스트를 이해하여 더욱 정확한 마이그레이션 결정을 내릴 수 있는 멀티모달 에이전트가 등장할 것입니다.
 
 ## 트레이드오프
@@ -148,8 +148,8 @@ AI 에이전트 기반 코드 리팩토링 및 마이그레이션 워크플로�
 
 - [ ] **`PORTING.md` 또는 상세 마이그레이션 계획 문서화**: 마이그레이션 목표, 범위, 규칙, 예외 처리 등을 명확히 정의하는 문서를 작성하고, AI 에이전트가 참조할 수 있도록 준비했는가?
 - [ ] **소규모 유틸리티 코드에 대한 효과 검증**: 실제 대규모 코드베이스 적용 전, 작고 독립적인 코드에 워크플로를 적용하여 AI 에이전트의 성능과 정확성을 검증했는가?
-- [ ] **병렬 변환 단위 및 에이전트 할당 전략 수립**: 코드베이스를 어떤 기준으로 분할하고, 각 에이전트에게 작업을 어떻게 효율적으로 할당할 것인지에 대한 구체적인 전략이 있는가? (`agents/ai-agent-parallel-task-orchestration-and-auto-merge` 참조)
+- [ ] **병렬 변환 단위 및 에이전트 할당 전략 수립**: 코드베이스를 어떤 기준으로 분할하고, 각 에이전트에게 작업을 어떻게 효율적으로 할당할 것인지에 대한 구체적인 전략이 있는가? ([AI Agent Orchestration - Playbook의 병렬 작업 관제 및 자동 병합 전략](/wiki/agents/ai-agent-parallel-task-orchestration-and-auto-merge) 참조)
 - [ ] **자동화된 테스트 스위트 (Unit, Integration, E2E) 구축**: 변환된 코드의 기능적 올바름을 검증할 수 있는 강력하고 포괄적인 자동화 테스트 환경이 마련되어 있는가?
-- [ ] **AI 기반 적대적 검토 (Adversarial Review) 메커니즘 설계**: 다른 AI 에이전트가 변환된 코드를 검토하고 잠재적 문제를 식별할 수 있는 시스템을 구축했는가? (`evaluation/generative-ai-hallucination-automated-detection-evaluation` 참조)
+- [ ] **AI 기반 적대적 검토 (Adversarial Review) 메커니즘 설계**: 다른 AI 에이전트가 변환된 코드를 검토하고 잠재적 문제를 식별할 수 있는 시스템을 구축했는가? ([Generative AI Hallucination: Automated Detection and Evaluation Methods](/wiki/evaluation/generative-ai-hallucination-automated-detection-evaluation) 참조)
 - [ ] **컴파일-테스트-피드백 루프 자동화**: 코드 변환 후 컴파일 및 테스트를 자동으로 실행하고, 실패 시 에이전트에게 피드백을 주어 자체 수정을 유도하는 순환 프로세스가 구축되어 있는가?
 - [ ] **비용 모니터링 및 제어 시스템 통합**: AI API 사용량 및 관련 비용을 실시간으로 모니터링하고, 예상치 못한 비용 증가를 방지하기 위한 제어 메커니즘이 워크플로에 포함되어 있는가?

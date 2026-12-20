@@ -18,7 +18,7 @@ type: entry
 source: gap-pull
 ---
 
-LLM API 를 쓰는 쪽은 모델 서버를 고칠 수 없다. 대신 **어디서 기다리는지 나눠 재고, 기다리는 시간에 상한을 걸고, 느린 꼬리를 잘라 내는 일**은 호출하는 쪽에서만 할 수 있다. 이 글은 그 세 가지를 다룬다. 직접 GPU 로 서빙한다면 `harness-engineering/realtime-llm-latency-optimization-patterns` 를 본다.
+LLM API 를 쓰는 쪽은 모델 서버를 고칠 수 없다. 대신 **어디서 기다리는지 나눠 재고, 기다리는 시간에 상한을 걸고, 느린 꼬리를 잘라 내는 일**은 호출하는 쪽에서만 할 수 있다. 이 글은 그 세 가지를 다룬다. 직접 GPU 로 서빙한다면 [실시간 LLM 지연 시간 최적화 — 고성능 서비스 패턴](/wiki/harness-engineering/realtime-llm-latency-optimization-patterns) 를 본다.
 
 ## 먼저 나눠 재기
 
@@ -118,7 +118,7 @@ for limit in (8, 16):
 
 1. **출력 줄이기.** 생성 시간은 출력 토큰 수에 거의 비례한다. 필요한 필드만 요청하고, 설명이 필요 없으면 쓰지 말라고 지시한다. `max_tokens` 는 폭주를 막는 상한일 뿐이다. 낮추면 답이 짧아지는 것이 아니라 중간에 잘린다.
 2. **순서대로 부르던 것을 동시에 부르기.** 서로 결과를 쓰지 않는 호출은 `asyncio.TaskGroup` 이나 `asyncio.gather` 로 묶는다. 전체 시간이 합계에서 가장 느린 하나로 줄어든다.
-3. **프롬프트 캐싱.** 변하지 않는 지시문과 도구 정의를 앞에, 사용자 입력과 시각처럼 바뀌는 값을 뒤에 둔다. 긴 입력의 TTFT 가 줄어든다. 생성 시간은 줄지 않는다. 자세한 내용은 `prompt-engineering/llm-prompt-caching-cost-optimization-patterns`.
+3. **프롬프트 캐싱.** 변하지 않는 지시문과 도구 정의를 앞에, 사용자 입력과 시각처럼 바뀌는 값을 뒤에 둔다. 긴 입력의 TTFT 가 줄어든다. 생성 시간은 줄지 않는다. 자세한 내용은 [LLM Prompt Caching: 비용 최적화 및 구현 패턴](/wiki/prompt-engineering/llm-prompt-caching-cost-optimization-patterns).
 4. **작은 모델이나 낮은 추론 강도.** 품질이 달라지므로 평가셋으로 비교한 뒤 바꾼다. 라우터를 LLM 으로 만들면 그 호출 시간도 더해진다.
 5. **스트리밍.** 전체 시간은 그대로이고 사용자가 기다린다고 느끼는 시간이 준다. 결과를 프로그램이 받아 쓰는 단계에서는 효과가 거의 없다.
 6. **응답 캐싱.** 정확히 같은 요청에만 쓰는 것이 안전하다. 키에는 프롬프트뿐 아니라 모델, 시스템 지시문, 매개변수, 사용자 권한 범위를 넣는다. 프롬프트만 키로 쓰면 다른 사용자의 답이 나갈 수 있다.
@@ -209,7 +209,7 @@ asyncio.run(main())
 - 중단한 뒤에는 SDK 의 스트림도 닫는다. `async with` 로 열면 블록을 나갈 때 닫힌다.
 - 이미 화면에 내보낸 뒤 끊겼다면 처음부터 다시 생성했을 때 다른 문장이 나온다. 이어 붙이지 말고 앞의 내용을 지우고 다시 보여 준다.
 
-재시도는 한 층에서만 한다. SDK 가 2회 재시도하는데 바깥에서도 3번 시도하면 최대 9번 호출된다. 재시도 정책은 `harness-engineering/llm-api-reliability-policy-retry-logic-implementation` 에서 다룬다.
+재시도는 한 층에서만 한다. SDK 가 2회 재시도하는데 바깥에서도 3번 시도하면 최대 9번 호출된다. 재시도 정책은 [LLM API 호출 재시도와 장애 대응 — 재시도는 한 층, 차단기는 공급자 고장만](/wiki/harness-engineering/llm-api-reliability-policy-retry-logic-implementation) 에서 다룬다.
 
 ## 느린 꼬리 자르기
 

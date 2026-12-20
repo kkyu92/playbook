@@ -28,8 +28,8 @@ Kimi K3의 통합 목표는 현재 플레이북의 LLM 출력 검증 파이프�
 
 핵심 통합 단계는 다음과 같습니다:
 1.  **API Endpoints Configuration**: Kimi K3 API 엔드포인트를 플레이북의 LLM 라우터에 등록합니다. 이때, 요청/응답 스키마의 일관성을 위해 어댑터 패턴을 적용하여 기존 워크플로우와의 호환성을 확보합니다.
-2.  **Context Management Layer**: 100만 토큰 컨텍스트를 최대한 활용하기 위한 최적의 프롬프트 구성 전략을 개발합니다. 이는 `context-engineering` 모듈 내에서 관리되며, 장기 컨텍스트 유지를 위한 토큰 압축 (`context-engineering/agentic-context-compaction-commit-density-survival`) 및 관련 지식 주입 (`context-engineering/ambient-knowledge-injection`) 기법과 연동됩니다.
-3.  **Output Validation Metrics**: Kimi K3의 '장시간 코딩' 및 '추론' 작업 결과물에 특화된 새로운 검증 지표를 정의합니다. 예를 들어, 대규모 코드베이스 분석 후 생성된 리팩토링 제안의 정확성, 일관성, 그리고 실제 적용 가능성 등이 포함됩니다. 이는 `evaluation/claude-code-generation-validation-pipeline-extension` 및 `evaluation/llm-output-validation-quality-metrics-design` 엔트리의 원칙을 따라 발전됩니다.
+2.  **Context Management Layer**: 100만 토큰 컨텍스트를 최대한 활용하기 위한 최적의 프롬프트 구성 전략을 개발합니다. 이는 `context-engineering` 모듈 내에서 관리되며, 장기 컨텍스트 유지를 위한 토큰 압축 ([LLM Context Compaction 생존 전략 — 커밋 메시지 밀도가 요약 품질을 결정](/wiki/context-engineering/agentic-context-compaction-commit-density-survival)) 및 관련 지식 주입 ([Ambient Knowledge Injection via Symlink](/wiki/context-engineering/ambient-knowledge-injection)) 기법과 연동됩니다.
+3.  **Output Validation Metrics**: Kimi K3의 '장시간 코딩' 및 '추론' 작업 결과물에 특화된 새로운 검증 지표를 정의합니다. 예를 들어, 대규모 코드베이스 분석 후 생성된 리팩토링 제안의 정확성, 일관성, 그리고 실제 적용 가능성 등이 포함됩니다. 이는 [Claude Code Generation Reliability — Enhanced Validation Pipeline](/wiki/evaluation/claude-code-generation-validation-pipeline-extension) 및 [LLM Output Validation Metrics — Designing Robust Evaluation Frameworks](/wiki/evaluation/llm-output-validation-quality-metrics-design) 엔트리의 원칙을 따라 발전됩니다.
 
 ## Claude Code Harness에서의 Kimi K3 활용
 
@@ -108,7 +108,7 @@ if __name__ == "__main__":
         print("Failed to get a valid response from Kimi K3.")
 ```
 
-이 예제는 100만 토큰 컨텍스트를 활용하여 대규모 코드 스니펫을 직접 분석하고 개선 제안을 받는 시나리오를 보여줍니다. 실제 구현에서는 전체 프로젝트 구조, 종속성, 관련 문서 등을 컨텍스트로 제공하여 Kimi K3의 '장시간 코딩' 성능을 극대화할 수 있습니다. 이는 `context-engineering/claude-code-harness-large-codebase-architecture-patterns`에서 논의된 접근 방식과 유사합니다.
+이 예제는 100만 토큰 컨텍스트를 활용하여 대규모 코드 스니펫을 직접 분석하고 개선 제안을 받는 시나리오를 보여줍니다. 실제 구현에서는 전체 프로젝트 구조, 종속성, 관련 문서 등을 컨텍스트로 제공하여 Kimi K3의 '장시간 코딩' 성능을 극대화할 수 있습니다. 이는 [Claude Code Harness Architecture: Large Codebase Integration Patterns](/wiki/context-engineering/claude-code-harness-large-codebase-architecture-patterns)에서 논의된 접근 방식과 유사합니다.
 
 ### 지식 그래프 구축과 Kimi K3의 역할
 
@@ -131,7 +131,7 @@ graph TD
     C --> C1;
 ```
 
-이 프로세스는 `agents/ai-agent-code-knowledge-graph-integration-efficiency` 및 `context-engineering/ai-agent-long-term-memory-system-integration`과 직접적으로 연결됩니다. Kimi K3는 컨텍스트 내에서 복잡한 코드베이스의 설계 원칙, 아키텍처 패턴, 비즈니스 로직 등을 파악하고, 이를 지식 그래프의 노드와 엣지로 변환하는 작업을 자동화할 수 있습니다.
+이 프로세스는 [AI 에이전트 코드 이해 - 지식 그래프 통합을 통한 효율 최적화](/wiki/agents/ai-agent-code-knowledge-graph-integration-efficiency)과 직접적으로 연결됩니다. Kimi K3는 컨텍스트 내에서 복잡한 코드베이스의 설계 원칙, 아키텍처 패턴, 비즈니스 로직 등을 파악하고, 이를 지식 그래프의 노드와 엣지로 변환하는 작업을 자동화할 수 있습니다.
 
 ### Gemini 모델과의 성능 및 비용 효율성 비교
 
@@ -143,12 +143,12 @@ Kimi K3의 도입은 기존에 활용되던 Gemini 모델과의 직접적인 비
 *   **환각 (Hallucination) 감소**: 대규모 컨텍스트 제공 시 환각 비율 변화.
 *   **속도**: 동일 작업 수행 시 응답 시간.
 
-초기 평가는 Claude Code 하네스 내에서 동일한 일련의 작업을 Kimi K3와 Gemini 모델에 대해 병렬 수행하고, `evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth`에 따라 정량적/정성적 지표를 수집하는 방식으로 진행될 것입니다.
+초기 평가는 Claude Code 하네스 내에서 동일한 일련의 작업을 Kimi K3와 Gemini 모델에 대해 병렬 수행하고, [생성형 AI 모델 평가 — 정량적 및 정성적 접근법](/wiki/evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth)에 따라 정량적/정성적 지표를 수집하는 방식으로 진행될 것입니다.
 
 ## 트레이드오프
 
 ### 1. 거대한 컨텍스트 윈도우 (1M 토큰)
-*   **언제 좋고**: 매우 긴 문서, 전체 코드베이스, 광범위한 대화 히스토리 등 방대한 정보를 한 번에 처리하여 일관성 있는 추론과 정확한 정보 추출이 필요한 경우. 복잡한 시스템 아키텍처 분석, 대규모 리팩토링 제안, 장기 프로젝트 계획 수립 등에 유리합니다. `context-engineering/agentic-context-compaction-commit-density-survival`와 같은 토큰 압축 로직을 줄일 수 있습니다.
+*   **언제 좋고**: 매우 긴 문서, 전체 코드베이스, 광범위한 대화 히스토리 등 방대한 정보를 한 번에 처리하여 일관성 있는 추론과 정확한 정보 추출이 필요한 경우. 복잡한 시스템 아키텍처 분석, 대규모 리팩토링 제안, 장기 프로젝트 계획 수립 등에 유리합니다. [LLM Context Compaction 생존 전략 — 커밋 메시지 밀도가 요약 품질을 결정](/wiki/context-engineering/agentic-context-compaction-commit-density-survival)와 같은 토큰 압축 로직을 줄일 수 있습니다.
 *   **언제 나쁜지**: 요청당 비용이 비싸고, 응답 지연 시간이 길어질 수 있습니다. 짧고 명확한 질문이나 간단한 코드 스니펫 생성에는 과도한 리소스 낭비이며, 더 작은 컨텍스트 모델이 비용 효율적입니다. 불필요한 정보가 컨텍스트에 포함될 경우 "Garbage In, Garbage Out" 문제가 심화될 수 있습니다.
 
 ### 2. MoE (Mixture of Experts) 아키텍처
@@ -166,5 +166,5 @@ Kimi K3의 도입은 기존에 활용되던 Gemini 모델과의 직접적인 비
 *   [ ] **비용 효율성 분석**: Kimi K3의 1M 토큰 컨텍스트 사용 시 Gemini 대비 단위 작업당 비용 및 총 작업 비용을 분석하고, 성능 향상 대비 비용 증가가 합리적인지 평가했는가?
 *   [ ] **API 어댑터 및 컨텍스트 관리 모듈 개발**: 플레이북 LLM 출력 검증 파이프라인 및 Claude Code 하네스와 Kimi K3 간의 안정적인 API 연동을 위한 어댑터 패턴 및 1M 토큰 컨텍스트를 효율적으로 관리하는 모듈 (예: 토큰 압축, 관련 지식 주입)을 개발하고 테스트했는가?
 *   [ ] **지식 그래프 통합 PoC (Proof of Concept) 구현**: Kimi K3를 사용하여 비정형 코드/문서에서 엔티티 및 관계를 추출하여 지식 그래프를 구축하는 PoC를 구현하고, 그 효율성과 정확성을 검증했는가?
-*   [ ] **장기 컨텍스트 안정성 및 일관성 모니터링**: Kimi K3가 1M 토큰 컨텍스트에서 장시간 작업을 수행할 때, 일관성 저하, 정보 누락, 환각 증가와 같은 문제가 발생하지 않는지 지속적으로 모니터링하는 시스템을 구축했는가? (`evaluation/llm-output-safety-reliability-validation-enhancement` 참조)
-*   [ ] **폴백 (Fallback) 및 라우팅 전략 수립**: Kimi K3 사용 시 예상치 못한 오류, 비용 초과, 혹은 특정 작업에 대한 비효율성 발생 시, 자동으로 Gemini 등 다른 모델로 전환하는 폴백 및 동적 라우팅 전략을 수립하고 테스트했는가? (`harness-engineering/dynamic-ai-model-routing-cost-performance` 참조)
+*   [ ] **장기 컨텍스트 안정성 및 일관성 모니터링**: Kimi K3가 1M 토큰 컨텍스트에서 장시간 작업을 수행할 때, 일관성 저하, 정보 누락, 환각 증가와 같은 문제가 발생하지 않는지 지속적으로 모니터링하는 시스템을 구축했는가? ([LLM Output Validation: Strengthening Safety and Reliability Logic](/wiki/evaluation/llm-output-safety-reliability-validation-enhancement) 참조)
+*   [ ] **폴백 (Fallback) 및 라우팅 전략 수립**: Kimi K3 사용 시 예상치 못한 오류, 비용 초과, 혹은 특정 작업에 대한 비효율성 발생 시, 자동으로 Gemini 등 다른 모델로 전환하는 폴백 및 동적 라우팅 전략을 수립하고 테스트했는가? ([Multi-LLM Routing Patterns - 비용 효율적이고 성능 좋은 LLM 애플리케이션 디자인](/wiki/prompt-engineering/multi-llm-routing-design-patterns-cost-performance) 참조)

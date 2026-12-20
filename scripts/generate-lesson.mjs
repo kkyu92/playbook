@@ -33,6 +33,7 @@ import { findNearestSemantic, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs"
 import { activeSlugs, duplicatePool, resolveMergeTarget } from "./lib/archived-links.mjs";
 import { findUnsourcedIdentifiers, findUnsourcedClaims } from "./lib/unsourced-identifiers.mjs";
 import { stripYearAnchorCliche } from "./lib/year-anchor-cliche.mjs";
+import { buildMentionIndex, linkSlugMentions } from "./lib/slug-mentions.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 // 프롬프트의 "올해" 는 실행 시점에서 계산 — 상수로 박으면 1월 1일부터 생성 엔트리가 작년 기준으로 쓰인다
@@ -306,6 +307,7 @@ ${slugList || "(없음)"}
    - 2000-3000자
    - CVE·GHSA 같은 식별자는 주제나 참고 컨텍스트에 그대로 나온 것만 쓴다. 번호를 지어내지 마라 (생성 후 검사에서 거부됨). 예시가 필요하면 코드 블록 안에서만
    - title·description 의 버전 붙은 제품/모델명 (예: "Xxx 5.2", "Xxx-4") 과 퍼센트·금액 수치는 주제나 참고 컨텍스트에 나온 것만 쓴다 (생성 후 검사에서 거부됨). 없으면 수치 없이 서술
+   - 본문에서 다른 위키 글을 가리킬 때는 \`agents/foo\` 같은 코드 글씨가 아니라 [글 제목](/wiki/category/slug) 링크로 쓴다
    - h2(##), h3(###) 적절히 사용
    - MDX 문법 제약:
      * HTML void 태그는 self-closing (<br />, <hr />, <img />)
@@ -328,6 +330,7 @@ ${slugList || "(없음)"}
 
 ${ENTRY_FORMAT_INSTRUCTIONS}`;
 
+  const mentionIndex = buildMentionIndex(loadMdxEntries(CONTENT_DIR));
   return await generateWithValidation({
     basePrompt,
     generate: (prompt) =>
@@ -373,6 +376,15 @@ ${ENTRY_FORMAT_INSTRUCTIONS}`;
           console.log(`   🔧 f-string 중괄호 ${count}건 복구`);
         }
         return { autoFixed: count > 0, issues: [] };
+      },
+      // 본문의 백틱 글 언급 (`agents/foo`) → 위키 링크 (cycle 1831 — 활성 79편 268건이 눌리지 않는 코드 글씨였음)
+      (payload) => {
+        const { text, replaced } = linkSlugMentions(payload.body, `${category}/${payload.slug}`, mentionIndex);
+        if (replaced > 0) {
+          payload.body = text;
+          console.log(`   🔧 백틱 글 언급 ${replaced}건 링크로 교체`);
+        }
+        return { autoFixed: replaced > 0, issues: [] };
       },
       // Mermaid 블록 autoFix — validate-content.mjs 의 체크를 생성 루프에 당김
       // (mermaid subgraph 공백 2건이 CI 에서만 잡혀 수동 수정 필요했던 드리프트 차단)

@@ -53,7 +53,7 @@ Provide a Markdown table with columns: `Deprecated Endpoint`, `Suggested Replace
 
 ### 콘텍스트 최적화 (Context Optimization)
 
-불필요한 정보를 제거하고 필요한 정보만 압축하여 프롬프트의 콘텍스트 윈도우(context window)에 제공하는 것이 중요합니다. RAG (Retrieval Augmented Generation) 패턴을 활용하여 관련성 높은 코드 스니펫이나 문서만 검색하여 주입함으로써, 에이전트가 핵심 정보에 집중하고 불필요한 탐색을 줄일 수 있습니다. 이는 `context-engineering/claude-code-session-context-optimization` 및 `context-engineering/claude-code-advanced-context-playbook-strategy` 엔트리에서 상세히 다룹니다.
+불필요한 정보를 제거하고 필요한 정보만 압축하여 프롬프트의 콘텍스트 윈도우(context window)에 제공하는 것이 중요합니다. RAG (Retrieval Augmented Generation) 패턴을 활용하여 관련성 높은 코드 스니펫이나 문서만 검색하여 주입함으로써, 에이전트가 핵심 정보에 집중하고 불필요한 탐색을 줄일 수 있습니다. 이는 [Claude Code 세션 최적화 - 비용 효율적인 컨텍스트 관리 전략](/wiki/prompt-engineering/claude-code-session-context-optimization) 및 [Claude Code Context Engineering - Playbook 기반 복잡한 도메인 문제 해결 전략](/wiki/context-engineering/claude-code-advanced-context-playbook-strategy) 엔트리에서 상세히 다룹니다.
 
 ## 에이전트 아키텍처를 통한 자체 구현 안정화
 
@@ -61,11 +61,11 @@ Claude Code의 자체 구현 비율 19%는 개선 여지가 큽니다. 에이전
 
 ### 모듈형 도구 통합 (Modular Tool Integration)
 
-에이전트가 활용할 수 있는 도구(tool)들을 모듈화하고, 각 도구의 기능과 사용법을 명확히 정의하는 것이 중요합니다. 이는 에이전트가 올바른 도구를 적시에 선택하도록 유도하며, `agents/ai-agent-external-tool-integration-patterns` 엔트리에서 다루는 것처럼, 동적 도구 선택(dynamic tool selection) 및 통합(integration)을 통해 자체 구현 효율성을 높일 수 있습니다.
+에이전트가 활용할 수 있는 도구(tool)들을 모듈화하고, 각 도구의 기능과 사용법을 명확히 정의하는 것이 중요합니다. 이는 에이전트가 올바른 도구를 적시에 선택하도록 유도하며, [AI 에이전트 도구 사용 — 정의, 선별, 실행 루프, 권한 설계](/wiki/agents/ai-agent-external-tool-integration-patterns) 엔트리에서 다루는 것처럼, 동적 도구 선택(dynamic tool selection) 및 통합(integration)을 통해 자체 구현 효율성을 높일 수 있습니다.
 
 ### 피드백 루프 및 자가 수정 (Feedback Loops & Self-Correction)
 
-생성된 코드를 실제 샌드박스 환경(sandbox environment)에서 실행하고, 테스트를 통해 오류를 감지하며, 이 오류 정보를 에이전트에게 피드백하여 코드를 자가 수정(self-correction)하도록 설계해야 합니다. 이는 에이전트의 학습 능력을 향상시키고, 최종 코드의 품질과 안정성을 보장합니다. `agents/ai-agent-self-correction-design-principles` 및 `agents/autonomous-agent-reasoning-debugging-optimization` 엔트리를 참고할 수 있습니다.
+생성된 코드를 실제 샌드박스 환경(sandbox environment)에서 실행하고, 테스트를 통해 오류를 감지하며, 이 오류 정보를 에이전트에게 피드백하여 코드를 자가 수정(self-correction)하도록 설계해야 합니다. 이는 에이전트의 학습 능력을 향상시키고, 최종 코드의 품질과 안정성을 보장합니다. [AI Agent Self-Correction: Design Principles for Robust Autonomy](/wiki/agents/ai-agent-self-correction-design-principles) 및 [자율 에이전트 추론 과정 디버깅 및 최적화 — 신뢰성과 성능 향상 기법](/wiki/agents/autonomous-agent-reasoning-debugging-optimization) 엔트리를 참고할 수 있습니다.
 
 다음 Mermaid 다이어그램은 최적화된 Claude Code 하네스의 자가 수정 워크플로우를 보여줍니다.
 
@@ -82,7 +82,7 @@ graph TD
 
 ### 지속적 메모리 및 지식 그래프 통합 (Persistent Memory & Knowledge Graph Integration)
 
-에이전트가 이전에 해결했던 문제, 생성했던 코드, 학습했던 정보 등을 장기 메모리(long-term memory)나 지식 그래프(knowledge graph) 형태로 저장하고 재활용하는 시스템을 구축해야 합니다. 이는 Claude의 예측 불가능성을 줄이고, 과거의 성공 및 실패 사례를 바탕으로 더 효율적인 정보 탐색 및 자체 구현을 가능하게 합니다. `agents/ai-agent-persistent-memory-automated-context-management` 및 `agents/autonomous-agent-long-term-memory-management` 엔트리는 이러한 접근 방식의 중요성을 강조합니다.
+에이전트가 이전에 해결했던 문제, 생성했던 코드, 학습했던 정보 등을 장기 메모리(long-term memory)나 지식 그래프(knowledge graph) 형태로 저장하고 재활용하는 시스템을 구축해야 합니다. 이는 Claude의 예측 불가능성을 줄이고, 과거의 성공 및 실패 사례를 바탕으로 더 효율적인 정보 탐색 및 자체 구현을 가능하게 합니다. [AI Agent Persistent Memory: Bridging Session Gaps with Automated Context Management](/wiki/agents/ai-agent-persistent-memory-automated-context-management) 및 [LLM 자율 에이전트 — 장기 기억 및 학습 시스템 설계](/wiki/agents/llm-autonomous-agents-long-term-memory-learning-system) 엔트리는 이러한 접근 방식의 중요성을 강조합니다.
 
 ## 트레이드오프
 

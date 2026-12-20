@@ -35,7 +35,7 @@ FTL 지연의 주된 원인은 다음과 같습니다:
 
 *   **핵심 지침 집중**: 역할, 페르소나, 출력 형식 등 핵심 지침만 간결하게 포함합니다 (예: `You are a Python code expert.`).
 *   **불필요한 설명 제거**: "매우 유용하고 유능한 AI 어시스턴트" 같은 일반적인 수식어는 제거합니다.
-*   **동적 컨텍스트 활용**: 정적 시스템 프롬프트에 모든 정보를 담기보다, 필요한 코드 스니펫, 에러 로그, 문서 등은 RAG나 동적 컨텍스트 주입 방식으로 제공합니다. (`context-engineering/agentic-context-compaction-trigger-heuristics` 참조).
+*   **동적 컨텍스트 활용**: 정적 시스템 프롬프트에 모든 정보를 담기보다, 필요한 코드 스니펫, 에러 로그, 문서 등은 RAG나 동적 컨텍스트 주입 방식으로 제공합니다. ([Agentic Context Compaction Trigger Heuristics — 장기 에이전트의 히스토리 압축 시점 결정 패턴](/wiki/agents/agentic-context-compaction-trigger-heuristics) 참조).
 
 ```python
 # 기존 시스템 프롬프트 (conceptual)
@@ -48,7 +48,7 @@ lightweight_prompt = "You are a Python code expert. Provide concise, runnable Py
 ### 2. 도구 스키마 경량화
 Claude Code 하네스의 도구 스키마는 LLM 추론 성능에 직접적인 영향을 미칩니다.
 
-*   **필요한 도구만 노출**: 현재 작업의 도메인이나 단계에 따라 필요한 도구만 동적으로 선택하여 스키마를 구성합니다. (`agents/ai-agent-external-tool-integration-patterns` 참조).
+*   **필요한 도구만 노출**: 현재 작업의 도메인이나 단계에 따라 필요한 도구만 동적으로 선택하여 스키마를 구성합니다. ([AI 에이전트 도구 사용 — 정의, 선별, 실행 루프, 권한 설계](/wiki/agents/ai-agent-external-tool-integration-patterns) 참조).
 *   **간결하고 명확한 설명**: 각 도구의 이름, 설명, 인자는 LLM이 빠르게 이해할 수 있도록 간결하게 작성합니다.
 *   **스키마 구조 최적화**: 복잡한 `enum`이나 깊은 중첩 구조 대신, 가능한 한 플랫하고 단순한 데이터 타입을 사용합니다. `anyOf`, `oneOf` 같은 복잡한 스키마 정의는 LLM 처리 부담을 가중시킬 수 있습니다.
 
@@ -80,9 +80,9 @@ Claude Code 하네스의 도구 스키마는 LLM 추론 성능에 직접적인 �
 하네스 자체의 구현 방식도 응답성에 큰 영향을 미칩니다. 2026년 LLM 에이전트 개발 트렌드에서 하이브리드 접근 방식이 강조됨에 따라 하네스의 효율성이 더욱 중요해지고 있습니다.
 
 *   **스트리밍 응답 처리**: 첫 토큰 생성 즉시 사용자에게 스트리밍하여 응답하면, 사용자 인지 지연(perceived latency)을 크게 개선할 수 있습니다.
-*   **비동기 I/O**: LLM API 호출 및 외부 도구 실행 시 논블로킹(non-blocking) 비동기 I/O를 사용하여 하네스가 다른 작업을 동시에 처리하도록 합니다. (`harness-engineering/llm-api-performance-optimization-patterns` 참조).
+*   **비동기 I/O**: LLM API 호출 및 외부 도구 실행 시 논블로킹(non-blocking) 비동기 I/O를 사용하여 하네스가 다른 작업을 동시에 처리하도록 합니다. ([LLM API 지연 시간 줄이기 — 나눠 재기, 상한 걸기, 느린 꼬리 자르기](/wiki/harness-engineering/llm-api-performance-optimization-patterns) 참조).
 *   **캐싱 및 전처리**: 자주 사용되는 정적 프롬프트나 도구 스키마는 캐싱하거나 미리 토큰화하여 오버헤드를 줄입니다. RAG 조회 결과도 캐싱 대상이 될 수 있습니다.
-*   **컨텍스트 압축**: 과거 대화나 불필요한 컨텍스트는 요약하거나 제거하여 컨텍스트 윈도우 크기를 최소화합니다. (`context-engineering/agentic-context-compaction-commit-density-survival` 참조).
+*   **컨텍스트 압축**: 과거 대화나 불필요한 컨텍스트는 요약하거나 제거하여 컨텍스트 윈도우 크기를 최소화합니다. ([LLM Context Compaction 생존 전략 — 커밋 메시지 밀도가 요약 품질을 결정](/wiki/context-engineering/agentic-context-compaction-commit-density-survival) 참조).
 
 ## Claude Code Harness 최적화 흐름
 
@@ -140,4 +140,4 @@ Claude Code 하네스 응답성 최적화 및 프롬프트/도구 스키마 경�
 - [ ] **동적 컨텍스트 주입 시스템 구현**: RAG 또는 다른 컨텍스트 관리 시스템을 통해, LLM에 필요한 관련 컨텍스트만 동적으로 주입하는 메커니즘을 설계하고 구현합니다.
 - [ ] **API 호출 및 데이터 처리 최적화**: LLM API 호출 시 직렬화/역직렬화 오버헤드, 네트워크 지연을 최소화하기 위해 비동기 I/O를 활용하고 효율적인 데이터 구조를 사용합니다.
 - [ ] **스트리밍 응답 기능 구현**: LLM의 첫 토큰 생성 즉시 사용자에게 스트리밍하여 표시하는 기능을 구현, 사용자 인지 지연을 개선합니다.
-- [ ] **FTL 및 토큰 비용 모니터링 체계 구축**: 최적화 후에도 FTL과 토큰 비용을 지속적으로 모니터링하고, 설정된 임계값(threshold) 초과 시 알림 시스템을 구축합니다. (`reports/automated-ai-performance-reports` 통합 고려).
+- [ ] **FTL 및 토큰 비용 모니터링 체계 구축**: 최적화 후에도 FTL과 토큰 비용을 지속적으로 모니터링하고, 설정된 임계값(threshold) 초과 시 알림 시스템을 구축합니다. ([LLM 주간 보고서 자동화 — 우연한 변화와 실제 변화를 구분해 쓰기](/wiki/reports/automated-ai-performance-reports) 통합 고려).

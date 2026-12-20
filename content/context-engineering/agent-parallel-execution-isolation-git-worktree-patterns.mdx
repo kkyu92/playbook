@@ -107,7 +107,7 @@ agent/2 → 처리함: 위험; touch pwned
 - **명령은 문자열이 아니라 목록으로 넘긴다.** 작업 설명은 이슈 본문이나 모델 출력에서 온다. `shell=True` 에 넣으면 세 번째 작업의 `;` 뒤가 명령으로 실행된다.
 - **worktree 를 지우기 전에 커밋한다.** 커밋은 브랜치에 남지만 커밋하지 않은 파일은 worktree 와 함께 사라진다. `--force` 를 빼면 남은 변경이 있을 때 git 이 삭제를 거부한다.
 - **의존성은 worktree 마다 설치한다.** `.gitignore` 에 있는 가상 환경과 `node_modules`, `.env` 는 새 worktree 에 따라오지 않는다.
-- **worktree 는 보안 격리가 아니다.** 파일 충돌만 막는다. 에이전트는 다른 폴더와 네트워크에 그대로 접근할 수 있다. 접근을 제한하려면 `agents/ai-agent-harness-security-sandboxing-external-control` 을 본다.
+- **worktree 는 보안 격리가 아니다.** 파일 충돌만 막는다. 에이전트는 다른 폴더와 네트워크에 그대로 접근할 수 있다. 접근을 제한하려면 [AI 에이전트 샌드박스 — 격리 범위, 네트워크 통제, 새는 곳을 찾는 점검](/wiki/agents/ai-agent-harness-security-sandboxing-external-control) 을 본다.
 
 이 예제는 `main` 브랜치를 기반으로 여러 개의 `worktree`를 생성하고, 각 `worktree` 내에 독립적인 가상 환경을 설정한 뒤 에이전트 스크립트를 실행하는 과정을 시뮬레이션합니다. 작업 완료 후에는 `worktree`를 정리하여 시스템 자원을 확보합니다. 실제 시스템에서는 `asyncio`나 `multiprocessing` 라이브러리를 사용하여 병렬 실행을 구현하고, 에이전트 상태 및 결과 보고 메커니즘을 추가해야 합니다.
 

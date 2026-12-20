@@ -31,7 +31,7 @@ gh run list --workflow=<wf>.yml --limit 5
 gh run view <run-id> --json conclusion,jobs | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['conclusion'], len(d['jobs']), 'jobs')"
 ```
 
-0s = YAML 문제 (→ entry: `github-actions-workflow-zero-second-failure-diagnosis`)
+0s = YAML 문제 (→ entry: [GH Actions 워크플로 0초 실패 (jobs 없음) — 원인 진단 체크리스트](/wiki/harness-engineering/github-actions-workflow-zero-second-failure-diagnosis))
 
 ### 1b. YAML 로컬 유효성 검사
 
@@ -45,7 +45,7 @@ python3 -c "import yaml; yaml.safe_load(open('.github/workflows/<wf>.yml'))" && 
 
 - 단 하나의 가설만 테스트
 - 실패 시 롤백 후 다른 가설 시도
-- "혹시 모르니" 추가 변경 = fix-stacking 신호 (→ entry: `github-actions-fix-stacking-anti-pattern`)
+- "혹시 모르니" 추가 변경 = fix-stacking 신호 (→ entry: [GH Actions 픽스 스태킹 안티패턴 — 미확정 근본 원인 위에 수정 누적](/wiki/harness-engineering/github-actions-fix-stacking-anti-pattern))
 
 ---
 
@@ -62,13 +62,13 @@ gh run list --workflow=<other-wf>.yml --limit 3
 ```
 
 다른 workflow가 사용 중 + CI 성공 = 해당 버전 유효. AI 지식보다 repo 현황 우선.
-(→ entry: `ai-agent-external-version-confidence-calibration`)
+(→ entry: [AI 에이전트 외부 버전 추천 시 신뢰도 캘리브레이션 — 학습 컷오프 이후 릴리즈 감지](/wiki/harness-engineering/ai-agent-external-version-confidence-calibration))
 
 ### 2b. AI 버전 추천 교차 검증
 
 AI가 "버전 X가 최신"이라고 추천하면:
 - 현재 코드 버전 > AI 추천 버전 → AI 학습 컷오프 이후 릴리즈 가능
-- repo 다른 파일 우선 확인 (→ entry: `ai-agent-external-version-confidence-calibration`)
+- repo 다른 파일 우선 확인 (→ entry: [AI 에이전트 외부 버전 추천 시 신뢰도 캘리브레이션 — 학습 컷오프 이후 릴리즈 감지](/wiki/harness-engineering/ai-agent-external-version-confidence-calibration))
 
 ### 2c. 인라인 스크립트 안전 패턴 확인 (스크립트 변경 시)
 
@@ -79,7 +79,7 @@ AI가 "버전 X가 최신"이라고 추천하면:
 | `python3 -c "..."` 단일라인 | 안전 |
 | `cat > /tmp/script.py << 'EOF'` | 안전 (EOF는 `run:` 들여쓰기 내 위치) |
 
-(→ entry: `github-actions-inline-script-safe-patterns`)
+(→ entry: [GH Actions 인라인 스크립트 안전 패턴 — Python/bash 언어 경계 가이드](/wiki/infrastructure/github-actions-inline-script-safe-patterns))
 
 ---
 
@@ -97,11 +97,11 @@ git rev-list --left-right --count origin/main...main
 
 | 상황 | 방식 |
 |---|---|
-| origin/main에 버그 + 즉각 수정 필요 | origin/main 기반 fix 브랜치 → PR (→ entry: `branched-state-origin-main-targeted-fix-bypass`) |
+| origin/main에 버그 + 즉각 수정 필요 | origin/main 기반 fix 브랜치 → PR (→ entry: [BRANCHED 상태 우회 — origin/main 기반 타겟 픽스 브랜치 패턴](/wiki/harness-engineering/branched-state-origin-main-targeted-fix-bypass)) |
 | 로컬 전용 변경 (콘텐츠/docs) | local main에 직접 commit OK |
 | 워크플로/스크립트 변경 | CI 검증 필요 → origin/main 기반 PR 권장 |
 
-로컬에만 있는 워크플로 변경 = draft quality (→ entry: `branched-state-local-fix-quality-drift`)
+로컬에만 있는 워크플로 변경 = draft quality (→ entry: [BRANCHED 상태 로컬 전용 픽스 품질 드리프트 — CI 미검증 패치의 잠재적 오류](/wiki/harness-engineering/branched-state-local-fix-quality-drift))
 
 ### 3c. origin/main 기반 PR 체크리스트
 

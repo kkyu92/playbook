@@ -32,7 +32,7 @@ DPA 프레임워크는 데이터 팀이 비즈니스 가치를 창출하는 핵�
 *   **LLM 출력 검증 결과**: LLM이 생성한 콘텐츠나 코드에 대한 자동화된 검증(Validation) 및 평가(Evaluation) 결과는 LLM의 성능, 일관성, 의도 부합 여부를 측정하는 중요한 데이터입니다. 예를 들어, 생성된 콘텐츠의 특정 가이드라인 위반 여부, 코드의 컴파일 오류 유무 등이 여기에 해당합니다.
 *   **사용자 피드백 및 운영 데이터**: 실제 시스템 운영 중 발생하는 사용자 피드백, 에러 로그, 서비스 지표 등도 중요한 데이터 소스입니다. 이 데이터는 LLM 에이전트의 행동이 실제 비즈니스에 미치는 영향을 직접적으로 보여줍니다.
 
-이러한 데이터는 신뢰할 수 있고 일관된 방식으로 수집되어야 하며, `context-engineering/ai-agent-context-layer-data-warehousing`와 같은 패턴을 통해 효율적으로 관리될 수 있습니다.
+이러한 데이터는 신뢰할 수 있고 일관된 방식으로 수집되어야 하며, [AI Agent Context Layer — Data Warehouse 상호작용을 위한 구조화된 지식 통합](/wiki/context-engineering/ai-agent-context-layer-data-warehousing)와 같은 패턴을 통해 효율적으로 관리될 수 있습니다.
 
 ### Perspective (관점)
 
@@ -43,7 +43,7 @@ DPA 프레임워크는 데이터 팀이 비즈니스 가치를 창출하는 핵�
 *   **Raw Data**: `moneyballscore`가 지난 7일간 평균 20% 하락했습니다. 동시에 `blog-autopilot` 에이전트의 프롬프트 검증 실패율이 15% 증가했습니다.
 *   **Perspective (LLM 생성)**: "`moneyballscore` 하락은 `blog-autopilot` 에이전트의 프롬프트 유효성 검사 로직 약화와 연관된 것으로 보입니다. 이는 최신 트렌드 반영 미흡 또는 내부 가이드라인 업데이트 불일치로 인해 콘텐츠 품질이 저하되었을 가능성을 시사합니다. 특히, 최근 배포된 프롬프트 템플릿의 변경사항이 기존 검증 로직과의 충돌을 일으켰을 수 있습니다."
 
-이처럼 관점은 단순한 데이터 요약을 넘어, '왜' 이런 현상이 발생했는지에 대한 가설과 함께 비즈니스적 의미를 제시합니다. 이는 `evaluation/llm-output-validation-automation-failure-prevention` 같은 방식으로 LLM의 해석 능력을 지속적으로 검증하며 고도화될 수 있습니다.
+이처럼 관점은 단순한 데이터 요약을 넘어, '왜' 이런 현상이 발생했는지에 대한 가설과 함께 비즈니스적 의미를 제시합니다. 이는 [LLM 출력 검증 파이프라인 — 자동화 실패 방지를 위한 강화 전략](/wiki/evaluation/llm-output-validation-automation-failure-prevention) 같은 방식으로 LLM의 해석 능력을 지속적으로 검증하며 고도화될 수 있습니다.
 
 ### Action (행동)
 
@@ -51,10 +51,10 @@ DPA 프레임워크는 데이터 팀이 비즈니스 가치를 창출하는 핵�
 
 예를 들어, 위의 관점에서 도출될 수 있는 행동은 다음과 같습니다:
 
-*   **Automated Action**: "`blog-autopilot` 에이전트의 프롬프트 유효성 검사 체인을 롤백하고, 최신 가이드라인과의 정합성을 검토하기 위한 `context-engineering/agentic-closed-loop-self-repair-workflow-bug-discovery-fix` 워크플로를 트리거합니다."
+*   **Automated Action**: "`blog-autopilot` 에이전트의 프롬프트 유효성 검사 체인을 롤백하고, 최신 가이드라인과의 정합성을 검토하기 위한 [Agentic Closed-Loop Self-Repair — Hub 자체 Workflow 버그 발견·수정 패턴](/wiki/context-engineering/agentic-closed-loop-self-repair-workflow-bug-discovery-fix) 워크플로를 트리거합니다."
 *   **Manual Action Suggestion**: "콘텐츠 담당 팀에게 `moneyballscore` 하락 원인에 대한 LLM의 관점을 공유하고, 수동 검토 및 개선을 요청하는 슬랙 알림을 보냅니다."
 
-이러한 행동은 `agents/multi-stage-agent-task-planning-execution-patterns`나 `context-engineering/closed-loop-automation-design-philosophy-feedback-dimension`과 같은 패턴을 통해 더욱 정교하게 설계될 수 있습니다.
+이러한 행동은 [에이전트 작업 계획 — 계획 방식 선택, 분해 단위, 재계획 루프](/wiki/agents/multi-stage-agent-task-planning-execution-patterns)나 [Closed-Loop 자동화 설계 철학 — 피드백 차원이 핵심인 이유](/wiki/context-engineering/closed-loop-automation-design-philosophy-feedback-dimension)과 같은 패턴을 통해 더욱 정교하게 설계될 수 있습니다.
 
 ## 플레이북 내 DPA 워크플로 구현
 

@@ -196,7 +196,7 @@ This diagram shows how inputs are routed, processed by specialized components, i
 *   **- [ ] 핵심 멀티모달리티 정의 및 필요성 검증**: 프로젝트의 목표 달성을 위해 어떤 모달리티(이미지, 오디오, 비디오 등)가 필수적인지 명확히 정의하고, 각 모달리티가 제공하는 가치를 정량적으로 평가했는가?
 *   **- [ ] 기존 멀티모달 모델 및 툴 활용 전략 수립**: 외부 API (Google Vision API, Whisper 등) 또는 온프레미스(on-premise) 모델 중 비용, 성능, 보안 요구사항에 부합하는 최적의 솔루션을 선정하고 통합 계획을 수립했는가?
 *   **- [ ] 견고한 데이터 전처리 및 통합 파이프라인 구축**: 각 모달리티별 원시 데이터를 LLM이 이해할 수 있는 형식(텍스트 설명, 임베딩)으로 변환하고 통합하는 안정적인 파이프라인을 설계하고 구현했는가?
-*   **- [ ] 오류 처리 및 복구 메커니즘 설계**: 멀티모달 처리 과정에서 발생할 수 있는 데이터 손실, API 호출 실패, 모델 오류 등에 대한 예외 처리 및 복구 로직을 정의하고 테스트했는가? (e.g., `ai-agent-robust-tool-error-recovery`)
-*   **- [ ] 성능 및 비용 모니터링 시스템 구축**: 멀티모달 에이전트의 엔드 투 엔드(end-to-end) 지연 시간(latency), 처리량(throughput), 그리고 각 모달리티 처리 및 LLM 추론 비용을 실시간으로 모니터링하고 최적화할 수 있는 대시보드를 구축했는가? (e.g., `llm-cost-optimization-design-patterns`)
-*   **- [ ] 점진적 개선을 위한 피드백 루프 구현**: 사용자 피드백, 에이전트 성능 로그, 그리고 멀티모달 추론 결과를 분석하여 모델 선택, 프롬프트 엔지니어링, 툴 사용 전략을 지속적으로 개선할 수 있는 시스템을 마련했는가? (e.g., `autonomous-agent-feedback-loop-design-patterns`)
-*   **- [ ] 보안 및 개인정보 보호 강화**: 멀티모달 데이터(특히 민감 정보) 처리 과정에서 데이터 익명화, 접근 제어, 암호화 등 개인정보 보호 및 보안 규정을 준수했는가? (e.g., `ai-agent-security-privacy-hardening`)
+*   **- [ ] 오류 처리 및 복구 메커니즘 설계**: 멀티모달 처리 과정에서 발생할 수 있는 데이터 손실, API 호출 실패, 모델 오류 등에 대한 예외 처리 및 복구 로직을 정의하고 테스트했는가? (e.g., [AI 에이전트 견고성 — 도구 활용 오류 처리 및 자가 복구 구현](/wiki/agents/ai-agent-robust-tool-error-recovery))
+*   **- [ ] 성능 및 비용 모니터링 시스템 구축**: 멀티모달 에이전트의 엔드 투 엔드(end-to-end) 지연 시간(latency), 처리량(throughput), 그리고 각 모달리티 처리 및 LLM 추론 비용을 실시간으로 모니터링하고 최적화할 수 있는 대시보드를 구축했는가? (e.g., [LLM Harness Cost Optimization — Advanced Token Usage Management Strategies](/wiki/harness-engineering/llm-harness-token-cost-optimization))
+*   **- [ ] 점진적 개선을 위한 피드백 루프 구현**: 사용자 피드백, 에이전트 성능 로그, 그리고 멀티모달 추론 결과를 분석하여 모델 선택, 프롬프트 엔지니어링, 툴 사용 전략을 지속적으로 개선할 수 있는 시스템을 마련했는가?
+*   **- [ ] 보안 및 개인정보 보호 강화**: 멀티모달 데이터(특히 민감 정보) 처리 과정에서 데이터 익명화, 접근 제어, 암호화 등 개인정보 보호 및 보안 규정을 준수했는가? (e.g., [에이전트 개인정보 보호 — 모델에는 가명을, 밖으로 나가는 곳에서 마스킹을](/wiki/agents/ai-agent-security-privacy-hardening))

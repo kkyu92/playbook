@@ -14,6 +14,7 @@ import { categoryBreakdown, bulkView } from "./lib/lint-report.mjs";
 import { findMissingRawSources, findStaleRawSources } from "./lib/raw-source.mjs";
 import { checkArgs } from "./lib/cli-args.mjs";
 import { findBrokenBodyLinks, applyBodyLinkFixes } from "./lib/body-links.mjs";
+import { buildMentionIndex, linkSlugMentions, findSlugMentions } from "./lib/slug-mentions.mjs";
 
 checkArgs({ flags: ["--full", "--strict", "--fix-orphans", "--fix-archived-links", "--fix-body-links"], usage: "node scripts/lint-content.mjs [--full] [--strict] [--fix-orphans | --fix-archived-links | --fix-body-links]" });
 
@@ -160,6 +161,25 @@ function fixBodyLinks(entries) {
     replaced += n;
   }
   return { filesFixed, replaced, skipped: broken.filter((b) => !b.fix) };
+}
+
+// 본문의 백틱 글 언급(`category/slug`) → 위키 링크 (cycle 1831). frontmatter 는 건드리지 않는다.
+function fixSlugMentions(entries) {
+  const index = buildMentionIndex(entries);
+  let filesFixed = 0, replaced = 0;
+  const unresolved = [];
+  for (const e of entries) {
+    if (e.slug.startsWith("journal/") || isArchived(e)) continue;
+    const raw = fs.readFileSync(e.filePath, "utf-8");
+    const fm = raw.match(/^---\n[\s\S]*?\n---\n/)?.[0] ?? "";
+    const r = linkSlugMentions(raw.slice(fm.length), e.slug, index);
+    for (const u of r.unresolved) unresolved.push(`${e.slug}: ${u}`);
+    if (r.replaced === 0) continue;
+    fs.writeFileSync(e.filePath, fm + r.text, "utf-8");
+    filesFixed++;
+    replaced += r.replaced;
+  }
+  return { filesFixed, replaced, unresolved };
 }
 
 function fixArchivedLinks(entries) {
@@ -364,11 +384,18 @@ function main() {
     const r = fixBodyLinks(entries);
     console.log(`🔧 fix-body-links: ${r.filesFixed}개 파일, ${r.replaced}건 절대 경로로 교체`);
     if (r.skipped.length > 0) console.log(`   skip (대상 글 못 찾음/모호): ${r.skipped.length}건\n${JSON.stringify(r.skipped, null, 2)}`);
+    const m = fixSlugMentions(loadEntries());
+    console.log(`🔧 fix-body-links: 백틱 글 언급 ${m.replaced}건을 링크로 교체 (${m.filesFixed}개 파일)`);
+    if (m.unresolved.length > 0) console.log(`   skip (보관 글, 통합 대상 없음 — 손으로 문장 정리): ${m.unresolved.length}건\n${m.unresolved.join("\n")}`);
     return;
   }
 
   const connPrefixWarnings = checkConnectionPrefix(entries);
   const brokenBodyLinks = findBrokenBodyLinks(entries);
+  const slugMentions = findSlugMentions(entries);
+  // strict 는 링크로 바꿀 수 있는데 안 바꾼 언급만. 대상이 없는 언급(보관·삭제 사례 기록 등)은 보고만.
+  const slugMentionCount = slugMentions.reduce((n, m) => n + m.count, 0);
+  const slugMentionUnresolved = slugMentions.reduce((n, m) => n + m.unresolved.length, 0);
   const selfLinks = findSelfLinks(entries);
   const archivedLinks = findArchivedLinks(entries);
   const brokenChains = findBrokenMergeChains(entries);
@@ -415,6 +442,7 @@ function main() {
   console.log(`${sym(archivedLinks.length)} Archived Links:      ${archivedLinks.length}건 (활성 → archived 연결 — 공개 화면에서 사라짐)`);
   console.log(`${sym(brokenChains.length)} Broken Merge Chain:  ${brokenChains.length}건 (통합 표기가 활성 엔트리까지 안 이어짐)`);
   console.log(`${sym(brokenBodyLinks.length)} Broken Body Links:   ${brokenBodyLinks.length}건 (본문 내부 링크가 화면에서 404 — 상대 경로·없는 글, journal 제외)`);
+  console.log(`${sym(slugMentionCount)} Slug Mentions:       ${slugMentionCount}건 (본문이 다른 글을 백틱 코드로 적음 — 눌리지 않음, journal 제외)${slugMentionUnresolved ? ` + 대상 없는 언급 ${slugMentionUnresolved}건 (보고만)` : ""}`);
   console.log(`${sym(stale.length)} Stale:               ${stale.length}건 (confidence<3, ${STALE_DAYS}일+)`);
   console.log(`${sym(inProgress.length)} Long In-Progress:    ${inProgress.length}건 (${STALE_DAYS}일+)`);
   console.log(`${sym(invalidStatus.length)} Invalid Status:      ${invalidStatus.length}건 (schema enum 밖, journal 제외)`);
@@ -438,6 +466,7 @@ function main() {
   printSection("Archived Links (활성 entry 가 archived entry 를 가리킴)", archivedLinks, (l) => `${l.from} → ${l.to}`, "💡 pnpm run lint:wiki --fix-archived-links — 통합 대상으로 교체, 없으면 제거");
   printSection("Broken Merge Chain (archived 의 통합 표기가 활성 엔트리까지 안 이어짐)", brokenChains, (b) => `${b.slug} → ${b.target} (${b.reason})`, "💡 중간에 보관된 엔트리의 description 에 '(중복 — <활성 slug> 로 통합' 표기 추가, 또는 이 archived 의 표기를 활성 대상으로 수정");
   printSection("Broken Body Links (본문 링크를 누르면 404)", brokenBodyLinks, (b) => `${b.slug}: ${b.href} → ${b.resolved}${b.fix ? ` (고칠 경로 ${b.fix})` : " (대상 글 못 찾음)"}`, "💡 pnpm run lint:wiki --fix-body-links — 대상 글을 찾은 링크를 /wiki/<category>/<slug> 절대 경로로 교체");
+  printSection("Slug Mentions (다른 글을 백틱 코드로 적어 링크가 아님)", slugMentions, (m) => `${m.slug}: ${m.count}건${m.unresolved.length ? ` + 보관 글(통합 대상 없음) ${m.unresolved.join(", ")}` : ""}`, "💡 pnpm run lint:wiki --fix-body-links — 가리키는 글(보관 글이면 통합 대상)로 [제목](/wiki/<category>/<slug>) 링크 교체");
   printSection("Grave Candidates (curate 우선 대상 — archive 해도 그래프 안 깨짐)", grave, (g) => `${g.slug} — confidence ${g.confidence}, ${g.days}일 전, hit 0, inbound 0${absorbedNote(g.slug)}`, "💡 본문 훑고 가치 없으면 status: archived. 살릴 가치 있으면 connections 추가 또는 confidence 상향");
   printSection(
     `Semantic Dup (통합 가능성순 상위 ${semanticShown.length} / ${semanticDups.length} — 둘 다 confidence 1 먼저, 그 안은 점수순. 같은 주제 쌍은 앞선 쌍 뒤로 모음)`,
@@ -474,9 +503,9 @@ function main() {
   // --strict 모드 — orphan/isolated > 0 이면 exit 1 (회귀 가드)
   // ci.yml 이 PR 과 main push 마다 실행 → LLM 이 만든 잘못된 connections·깨진 본문 차단
   const strict = process.argv.includes("--strict");
-  if (strict && (orphans.length > 0 || isolated.length > 0 || selfLinks.length > 0 || archivedLinks.length > 0 || brokenChains.length > 0 || brokenBodyLinks.length > 0 || connPrefixWarnings.length > 0 || invalidStatus.length > 0 || malformedBody.length > 0 || missingRaw.length > 0 || staleRaw.length > 0)) {
+  if (strict && (orphans.length > 0 || isolated.length > 0 || selfLinks.length > 0 || archivedLinks.length > 0 || brokenChains.length > 0 || brokenBodyLinks.length > 0 || slugMentionCount > 0 || connPrefixWarnings.length > 0 || invalidStatus.length > 0 || malformedBody.length > 0 || missingRaw.length > 0 || staleRaw.length > 0)) {
     console.error("");
-    console.error(`❌ STRICT MODE FAIL — orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}, self-links=${selfLinks.length}, archived-links=${archivedLinks.length}, broken-merge-chain=${brokenChains.length}, broken-body-links=${brokenBodyLinks.length}, invalid-status=${invalidStatus.length}, malformed-body=${malformedBody.length}, missing-raw=${missingRaw.length}, stale-raw-path=${staleRaw.length}`);
+    console.error(`❌ STRICT MODE FAIL — orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}, self-links=${selfLinks.length}, archived-links=${archivedLinks.length}, broken-merge-chain=${brokenChains.length}, broken-body-links=${brokenBodyLinks.length}, slug-mentions=${slugMentionCount}, invalid-status=${invalidStatus.length}, malformed-body=${malformedBody.length}, missing-raw=${missingRaw.length}, stale-raw-path=${staleRaw.length}`);
     console.error("   회귀 가드: connections 변경 후 재검증 필요. orphan/isolated/conn-prefix 0 이어야 통과.");
     process.exit(1);
   }

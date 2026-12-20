@@ -81,7 +81,7 @@ def multi_agent_process(task, creator_model, critic_model):
 *   **하이퍼-전문화 에이전트**: 특정 도메인/패턴 전문성 극대화.
 *   **적응형 오케스트레이션**: 태스크, 자원, 비용 기반 최적 에이전트 조합 동적 선택.
 *   **자율 학습/개선**: 에이전트 팀 자체 학습 및 협업 전략 개선.
-*   **보안/신뢰성**: 데이터 프라이버시, 정보 유출 방지, 신뢰할 수 있는 통신 (`ephemeral-credentials-session-llm-harness` 연계).
+*   **보안/신뢰성**: 데이터 프라이버시, 정보 유출 방지, 신뢰할 수 있는 통신 ([LLM 하네스: 임시 크리덴셜 및 세션 관리 — 노-트레이스 실행 환경 구축](/wiki/context-engineering/ephemeral-credentials-session-llm-harness) 연계).
 *   **AI-Native IDE 통합**: IDE 내 멀티-에이전트 워크플로우 구성/모니터링, 실시간 생성/리뷰/테스트.
 
 ## 트레이드오프
@@ -100,4 +100,4 @@ def multi_agent_process(task, creator_model, critic_model):
 *   - [ ] 워크플로우 실행 시간 및 API 호출 비용 모니터링 및 최적화 계획 수립 여부.
 *   - [ ] 에이전트 실패 시 대체 전략, 재시도, 오류 처리 로직 구현 여부.
 *   - [ ] 주요 출력물 버전 관리(Version Control) 및 롤백(Rollback) 기능 지원 여부.
-*   - [ ] `production-db-ai-agent-guardrails`와 같은 안전 장치 마련 여부.
+*   - [ ] [Production Database 보안 강화 - AI 에이전트 가드레일 설계 및 구현](/wiki/project-ops/production-db-ai-agent-guardrails)와 같은 안전 장치 마련 여부.

@@ -29,7 +29,7 @@ source: gap-pull
 | 호출할 것과 순서가 정해져 있다 | 도구로 만들지 말고 코드에서 호출한 뒤 결과를 프롬프트에 넣는다 |
 | 입력에 따라 조회할 대상이 달라진다 | 조회 도구만 준다 |
 | 외부 상태를 바꿔야 한다 | 쓰기 도구를 따로 만들고 승인 단계를 둔다 |
-| 중간 결과가 크고 여러 호출을 조합한다 | 모델이 코드를 써서 도구를 부르게 한다 (`harness-engineering/codemode-llm-tool-orchestration-workflow-refinement`) |
+| 중간 결과가 크고 여러 호출을 조합한다 | 모델이 코드를 써서 도구를 부르게 한다 ([Codemode Pattern — LLM Tool Orchestration and Workflow Refinement](/wiki/harness-engineering/codemode-llm-tool-orchestration-workflow-refinement)) |
 
 ## 도구 정의
 
@@ -264,10 +264,10 @@ print("주문 상태:", ORDERS["A1"]["status"])
 
 ## 더 볼 글
 
-- 오류 분류와 복구: `agents/ai-agent-robust-tool-error-recovery`
-- 형식 오류와 재시도 비용: `prompt-engineering/llm-tool-calling-accuracy-cost-optimization`
-- 여러 에이전트의 도구 권한을 한 곳에서 관리: `infrastructure/ai-agent-tool-access-gateway-design`
-- 오래 걸리는 도구와 사용자 개입: `harness-engineering/agent-harness-async-tool-user-intervention-patterns`
+- 오류 분류와 복구: [AI 에이전트 견고성 — 도구 활용 오류 처리 및 자가 복구 구현](/wiki/agents/ai-agent-robust-tool-error-recovery)
+- 형식 오류와 재시도 비용: [LLM 도구 호출: 정확도 개선 및 비용 최적화 전략](/wiki/prompt-engineering/llm-tool-calling-accuracy-cost-optimization)
+- 여러 에이전트의 도구 권한을 한 곳에서 관리: [AI Agent Tool Access Gateway: Centralized Security and Control](/wiki/infrastructure/ai-agent-tool-access-gateway-design)
+- 오래 걸리는 도구와 사용자 개입: [에이전트 하네스 비동기 도구 호출 — 사용자 개입 패턴으로 효율성 극대화](/wiki/harness-engineering/agent-harness-async-tool-user-intervention-patterns)
 
 ## 출처
 
