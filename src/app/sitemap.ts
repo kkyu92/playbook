@@ -13,25 +13,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  // 정적 페이지 — 실제 src/app 라우트만 (tests/sitemap.test.ts 가 폴더 존재 대조. cycle 1840: 없는 /about 이 404 로 실려 있었음)
+  const pages: Array<{ path: string; changeFrequency: "daily" | "weekly"; priority: number }> = [
+    { path: "", changeFrequency: "daily", priority: 1 },
+    { path: "/wiki", changeFrequency: "daily", priority: 0.9 },
+    { path: "/timeline", changeFrequency: "daily", priority: 0.6 },
+    { path: "/dashboard", changeFrequency: "daily", priority: 0.6 },
+    { path: "/harness-journal", changeFrequency: "weekly", priority: 0.5 },
+    { path: "/projects", changeFrequency: "weekly", priority: 0.5 },
+  ];
+
   return [
-    {
-      url: BASE_URL,
+    ...pages.map((p) => ({
+      url: `${BASE_URL}${p.path}`,
       lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 1,
-    },
-    {
-      url: `${BASE_URL}/dashboard`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.6,
-    },
-    {
-      url: `${BASE_URL}/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
+      changeFrequency: p.changeFrequency,
+      priority: p.priority,
+    })),
     ...wikiEntries,
   ];
 }

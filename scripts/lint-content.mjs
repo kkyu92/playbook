@@ -13,6 +13,7 @@ import { absorbedBy, findArchivedLinks, findSelfLinks, findBrokenMergeChains, pl
 import { categoryBreakdown, bulkView } from "./lib/lint-report.mjs";
 import { findMissingRawSources, findStaleRawSources } from "./lib/raw-source.mjs";
 import { checkArgs } from "./lib/cli-args.mjs";
+import { CATEGORIES } from "./lib/categories.mjs";
 import { findBrokenBodyLinks, applyBodyLinkFixes } from "./lib/body-links.mjs";
 import { buildMentionIndex, linkSlugMentions, findSlugMentions } from "./lib/slug-mentions.mjs";
 
@@ -271,6 +272,16 @@ function checkInvalidEnums(entries, enums) {
     );
 }
 
+function checkCategoryDir(entries) {
+  // 폴더(content/<dir>/)가 카테고리 이름인데 frontmatter category 가 다르면 목록·사이드바·이전/다음 글이 다른 카테고리에 섞인다.
+  // cycle 1840: 주간 리포트 생성기가 category: harness-engineering 을 하드코딩 → reports/week-* 33편이 Harness Engineering 목록에 섞임.
+  // journal/ 은 카테고리가 아닌 시리즈 폴더라 제외 (CATEGORIES 에 없음).
+  return entries
+    .filter((e) => CATEGORIES.includes(e.slug.split("/")[0]))
+    .filter((e) => e.frontmatter.category !== e.slug.split("/")[0])
+    .map((e) => ({ slug: e.slug, category: e.frontmatter.category, dir: e.slug.split("/")[0] }));
+}
+
 function checkMalformedBody(entries) {
   // LLM 생성 본문 구조 결함 — 줄바꿈 소실 (헤딩·코드 펜스가 한 줄에 뭉침) + 중첩 헤딩 (`### ## 트레이드오프`).
   // generate-lesson 생성 루프에서 차단하지만 (cycle 1632), 수동 편집/다른 경로 유입 회귀 가드.
@@ -416,6 +427,7 @@ function main() {
   const inProgress = checkInProgressOldEntries(entries);
   const invalidEnum = checkInvalidEnums(entries, loadSchemaEnums());
   const malformedBody = checkMalformedBody(entries);
+  const categoryDir = checkCategoryDir(entries);
   const missingRaw = findMissingRawSources(entries);
   const staleRaw = findStaleRawSources(entries);
   const hits = loadHits();
@@ -454,6 +466,7 @@ function main() {
   console.log(`${sym(stale.length)} Stale:               ${stale.length}건 (confidence<3, ${STALE_DAYS}일+)`);
   console.log(`${sym(inProgress.length)} Long In-Progress:    ${inProgress.length}건 (${STALE_DAYS}일+)`);
   console.log(`${sym(invalidEnum.length)} Invalid Enum:        ${invalidEnum.length}건 (status/source 가 schema enum 밖, journal 제외)`);
+  console.log(`${sym(categoryDir.length)} Category≠Folder:     ${categoryDir.length}건 (frontmatter category 가 content/<폴더> 와 다름)`);
   console.log(`${sym(malformedBody.length)} Malformed Body:      ${malformedBody.length}건 (줄바꿈 소실 / 중첩 헤딩 / 잘림(열린 펜스·빈 끝 소절·문장 중간), journal·archived 제외)`);
   console.log(`${sym(missingRaw.length)} Missing Raw Source:  ${missingRaw.length}건 (raw_source 가 가리키는 원본 파일 없음)`);
   console.log(`${sym(staleRaw.length)} Stale Raw Path:      ${staleRaw.length}건 (원본은 있지만 raw_source 경로가 틀림)`);
@@ -492,6 +505,7 @@ function main() {
   printSection("Compiled Truth Drift (docs/solutions 미반영)", ctDrift, (f) => f, "💡 _compiled-truth.md 표에 행 추가 + 기존 게이트가 이 재발을 막는지 판단 (못 막으면 게이트 보강)");
   printBulkSection("Stale (보강 또는 아카이브)", stale, (s) => `${s.slug} — confidence ${s.confidence}, ${s.days}일 전`, null, full);
   printSection("Long In-Progress (status 변경 또는 보강)", inProgress, (s) => `${s.slug} — ${s.days}일 전 작성, 여전히 in-progress`);
+  printSection("Category ≠ Folder (frontmatter category 가 폴더와 다름 — 다른 카테고리 목록에 섞임)", categoryDir, (c) => `${c.slug} — category: ${c.category} (폴더: ${c.dir})`);
   printSection("Invalid Enum (status/source 가 schema enum 밖)", invalidEnum, (s) => `${s.slug} — ${s.field}: ${s.value} (허용: ${[...s.allowed].join("/")})`);
   printSection("Malformed Body (LLM 본문 구조 결함)", malformedBody, (m) => `${m.slug} — ${m.issue}`);
   printSection("Missing Raw Source (원본 파일 없음)", missingRaw, (m) => `${m.slug} → ${m.raw}`, "💡 글만 옮기고 원본을 빠뜨린 경우 — 원래 PR 브랜치 (refs/pull/<번호>/head) 나 git history 에서 raw-sources/ 파일을 복구");
@@ -511,9 +525,9 @@ function main() {
   // --strict 모드 — orphan/isolated > 0 이면 exit 1 (회귀 가드)
   // ci.yml 이 PR 과 main push 마다 실행 → LLM 이 만든 잘못된 connections·깨진 본문 차단
   const strict = process.argv.includes("--strict");
-  if (strict && (orphans.length > 0 || isolated.length > 0 || selfLinks.length > 0 || archivedLinks.length > 0 || brokenChains.length > 0 || brokenBodyLinks.length > 0 || slugMentionCount > 0 || connPrefixWarnings.length > 0 || invalidEnum.length > 0 || malformedBody.length > 0 || missingRaw.length > 0 || staleRaw.length > 0)) {
+  if (strict && (orphans.length > 0 || isolated.length > 0 || selfLinks.length > 0 || archivedLinks.length > 0 || brokenChains.length > 0 || brokenBodyLinks.length > 0 || slugMentionCount > 0 || connPrefixWarnings.length > 0 || invalidEnum.length > 0 || categoryDir.length > 0 || malformedBody.length > 0 || missingRaw.length > 0 || staleRaw.length > 0)) {
     console.error("");
-    console.error(`❌ STRICT MODE FAIL — orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}, self-links=${selfLinks.length}, archived-links=${archivedLinks.length}, broken-merge-chain=${brokenChains.length}, broken-body-links=${brokenBodyLinks.length}, slug-mentions=${slugMentionCount}, invalid-enum=${invalidEnum.length}, malformed-body=${malformedBody.length}, missing-raw=${missingRaw.length}, stale-raw-path=${staleRaw.length}`);
+    console.error(`❌ STRICT MODE FAIL — orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}, self-links=${selfLinks.length}, archived-links=${archivedLinks.length}, broken-merge-chain=${brokenChains.length}, broken-body-links=${brokenBodyLinks.length}, slug-mentions=${slugMentionCount}, invalid-enum=${invalidEnum.length}, category-dir=${categoryDir.length}, malformed-body=${malformedBody.length}, missing-raw=${missingRaw.length}, stale-raw-path=${staleRaw.length}`);
     console.error("   회귀 가드: connections 변경 후 재검증 필요. orphan/isolated/conn-prefix 0 이어야 통과.");
     process.exit(1);
   }

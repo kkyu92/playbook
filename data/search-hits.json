@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1418,
+  "totalInvocations": 1419,
   "skipped": 33,
-  "searched": 1385,
+  "searched": 1386,
   "hit": 769,
-  "noMatch": 616,
-  "lastUpdated": "2026-12-20T19:32:36.235Z",
+  "noMatch": 617,
+  "lastUpdated": "2026-12-20T19:35:10.678Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -666,6 +666,12 @@
       "timestamp": "2026-12-20T19:32:36.234Z",
       "topScore": 0.3301,
       "mode": "keyword"
+    },
+    {
+      "query": "sitemap RSS 초안 보관 공개 기준",
+      "timestamp": "2026-12-20T19:35:10.677Z",
+      "topScore": 0.4398,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -691,8 +697,9 @@
     "langium vscode-languageserver-types Module not found dev 500 mermaid": 1,
     "frontmatter enum 밖 값 schema drift lint": 1,
     "대시보드 stale 집계 journal 제외": 1,
-    "draft 초안 공개 필터 NODE_ENV 그래프": 1
+    "draft 초안 공개 필터 NODE_ENV 그래프": 1,
+    "sitemap RSS 초안 보관 공개 기준": 1
   },
-  "keywordSearched": 197,
-  "totalQueries": 1462
+  "keywordSearched": 198,
+  "totalQueries": 1463
 }

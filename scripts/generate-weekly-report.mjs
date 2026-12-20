@@ -83,7 +83,7 @@ function main() {
 
   const content = `---
 title: "${title}"
-category: harness-engineering
+category: reports
 date: "${endStr}"
 tags: [weekly-report, 학습리포트]
 confidence: 5
