@@ -16,7 +16,7 @@
  * 실패 항목이 있으면 exit 1.
  */
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { resolveEntry } from "./lib/ui-smoke-entry.mjs";
@@ -203,6 +203,11 @@ try {
   const homeHtml = await (await fetch(`${BASE}/`)).text();
   const listed = (homeHtml.match(/\\?"tags\\?":\[/g) || []).length;
   check("검색창: 검색 목록이 페이지 HTML 에 실리지 않는다", listed < 50, `홈 HTML ${Math.round(homeHtml.length / 1024)}KB, tags 배열 ${listed}개`);
+  // 보관(archived) 글은 목록·검색에서 빠지는데 홈 그래프에만 349개 노드로 남아 있었다 (cycle 1838)
+  const archivedIds = JSON.parse(readFileSync("src/generated/content-manifest.json", "utf-8"))
+    .entries.filter((e) => e.frontmatter.status === "archived").map((e) => e.slug);
+  const archivedOnHome = archivedIds.filter((id) => homeHtml.includes(`\\"id\\":\\"${id}\\"`) || homeHtml.includes(`"id":"${id}"`));
+  check("홈: 그래프에 보관 글 노드가 없다", archivedOnHome.length === 0, `보관 글 ${archivedIds.length}편 중 ${archivedOnHome.length}개 노출`);
   await key("k", "KeyK", 75, 4);
   await sleep(400);
   const s1 = await evJson(DIALOG);

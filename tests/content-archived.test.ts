@@ -14,6 +14,20 @@ describe("archived 엔트리 공개 노출 정책", () => {
     expect(getManifest().entries.length).toBe(full.entries.length - archivedSlugs.length);
   });
 
+  // cycle 1838 — 그래프 필터가 생성기의 NODE_ENV=production 분기에만 있어 로컬·환경변수 없는 빌드에서 홈 그래프에 archived 349편·간선 2220개가 그대로 그려짐
+  it("공개 manifest 그래프에도 archived 노드·간선이 없다", () => {
+    const archived = new Set(archivedSlugs);
+    expect(archived.size).toBeGreaterThan(0);
+    const { nodes, edges } = getManifest().graph;
+    expect(nodes.filter((n) => archived.has(n.id)).map((n) => n.id)).toEqual([]);
+    expect(edges.filter((e) => archived.has(e.source) || archived.has(e.target))).toEqual([]);
+  });
+
+  it("그래프 간선은 방향 무관하게 한 쌍당 하나 (A→B·B→A 가 같은 선을 두 번 그리지 않음)", () => {
+    const keys = full.graph.edges.map((e) => [e.source, e.target].sort().join("\u0000"));
+    expect(keys.length - new Set(keys).size).toBe(0);
+  });
+
   it("정적 경로에는 archived 도 포함된다 (옛 링크 404 방지)", () => {
     const slugs = new Set(getAllSlugs());
     for (const s of archivedSlugs) expect(slugs.has(s)).toBe(true);

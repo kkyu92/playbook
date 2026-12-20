@@ -160,11 +160,16 @@ function main() {
   const nodeIds = new Set(nodes.map((n) => n.id));
   const edges = [];
   const danglingConnections = [];
+  // 그래프는 화살표 없는 직선 — A→B 와 B→A 를 둘 다 넣으면 같은 선을 두 번 그리고 인력도 두 배 (cycle 1838: 7546 중 2013)
+  const edgeKeys = new Set();
 
   for (const entry of entries) {
     if (!nodeIds.has(entry.slug)) continue; // draft 등 필터된 엔트리는 edge도 스킵
     for (const target of entry.frontmatter.connections) {
       if (nodeIds.has(target)) {
+        const key = [entry.slug, target].sort().join("\u0000");
+        if (edgeKeys.has(key)) continue;
+        edgeKeys.add(key);
         edges.push({ source: entry.slug, target });
       } else if (!allSlugs.has(target)) {
         danglingConnections.push({ from: entry.slug, to: target });

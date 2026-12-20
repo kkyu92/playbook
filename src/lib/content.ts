@@ -33,9 +33,15 @@ export const isArchived = (fm: Pick<Frontmatter, "status">) => fm.status === "ar
 export function getManifest(): ContentManifest {
   if (!_publicManifestCache) {
     const full = getFullManifest();
+    // 그래프도 같이 거른다 — 생성기의 archived 제외는 NODE_ENV=production 일 때만 동작 (cycle 1838)
+    const archived = new Set(full.entries.filter((e) => isArchived(e.frontmatter)).map((e) => e.slug));
     _publicManifestCache = {
       ...full,
-      entries: full.entries.filter((e) => !isArchived(e.frontmatter)),
+      entries: full.entries.filter((e) => !archived.has(e.slug)),
+      graph: {
+        nodes: full.graph.nodes.filter((n) => !archived.has(n.id)),
+        edges: full.graph.edges.filter((e) => !archived.has(e.source) && !archived.has(e.target)),
+      },
     };
   }
   return _publicManifestCache!;
