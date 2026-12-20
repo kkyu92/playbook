@@ -28,6 +28,7 @@
  */
 
 import { CATEGORIES as ALL_CATEGORIES } from "./lib/categories.mjs";
+import { isSeriesEntry } from "./lib/wiki-grave.mjs";
 
 const TARGET_FLOOR = 8;
 const STALE_MONTHS = 6;
@@ -116,7 +117,11 @@ export function analyzeCoverage(manifest, { hitSlugs } = {}) {
     });
 
   // Stale entries (last_verified > 6 months)
+  // journal(append-only) · reports(주간 스냅샷) · series 는 last_verified 를 갱신하는 대상이 아니라
+  // 오래될수록 정상. 넣으면 대시보드 상단이 Journal 000~002 로 채워지고 건수 70건이 부풀려졌다
+  // (cycle 1835 실측 348 → 278). lint Stale 과 같은 제외 기준 (wiki-grave curatableEntries, cycle 1640).
   const staleEntries = entries
+    .filter((e) => !isSeriesEntry(e))
     .filter((e) => {
       const lv = e.frontmatter.last_verified || e.frontmatter.date;
       if (!lv) return false;

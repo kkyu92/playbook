@@ -190,3 +190,28 @@ describe("analyzeCoverage — 소비 피드백 (cycle 1697)", () => {
     expect(result.categories.find((c) => c.name === "reports").demand).toBe(1);
   });
 });
+
+describe("analyzeCoverage staleEntries — series 제외 (cycle 1835)", () => {
+  const OLD = "2025-01-01";
+  const entry = (slug, extra = {}) => ({
+    slug,
+    frontmatter: { title: slug, category: slug.split("/")[0], confidence: 2, date: OLD, ...extra },
+  });
+
+  it("journal / reports / series 는 오래돼도 stale 아님, 일반 entry 는 stale", () => {
+    const r = analyzeCoverage({
+      entries: [
+        entry("journal/playbook-journal-000-bootstrap", { series: "playbook-journal" }),
+        entry("reports/weekly-2025-01"),
+        entry("agents/series-part", { series: "some-series" }),
+        entry("agents/old-entry"),
+      ],
+    });
+    expect(r.staleEntries.map((e) => e.slug)).toEqual(["agents/old-entry"]);
+  });
+
+  it("archived 는 stale 아님", () => {
+    const r = analyzeCoverage({ entries: [entry("agents/gone", { status: "archived" })] });
+    expect(r.staleEntries).toEqual([]);
+  });
+});
