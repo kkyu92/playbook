@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1416,
+  "totalInvocations": 1417,
   "skipped": 33,
-  "searched": 1383,
+  "searched": 1384,
   "hit": 769,
-  "noMatch": 614,
-  "lastUpdated": "2026-12-20T19:07:25.531Z",
+  "noMatch": 615,
+  "lastUpdated": "2026-12-20T19:11:43.862Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -654,6 +654,12 @@
       "timestamp": "2026-12-20T19:02:11.469Z",
       "topScore": 0.4921,
       "mode": "keyword"
+    },
+    {
+      "query": "대시보드 stale 집계 journal 제외",
+      "timestamp": "2026-12-20T19:11:43.862Z",
+      "topScore": 0.3126,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -677,8 +683,9 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1,
     "langium vscode-languageserver-types Module not found dev 500 mermaid": 1,
-    "frontmatter enum 밖 값 schema drift lint": 1
+    "frontmatter enum 밖 값 schema drift lint": 1,
+    "대시보드 stale 집계 journal 제외": 1
   },
-  "keywordSearched": 195,
-  "totalQueries": 1460
+  "keywordSearched": 196,
+  "totalQueries": 1461
 }
