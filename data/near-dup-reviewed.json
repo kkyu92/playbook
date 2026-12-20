@@ -420,6 +420,12 @@
       "b": "agents/multi-agent-task-orchestration-delegation-patterns",
       "reason": "앞쪽은 충돌 해결(협상·합의, 중재, 투표, 자원 예약)이 중심이고, 뒤쪽은 태스크 위임 3종과 조정 6종이 중심. 블랙보드·계약망·계층 구조 설명이 겹침. 앞쪽은 도입~충돌 해결 소절 앞부분, 뒤쪽은 소제목만 보고 판정 — 본문 전체는 읽지 않음",
       "cycle": 1744
+    },
+    {
+      "a": "harness-engineering/llm-deployment-caching-strategies-inference-optimization",
+      "b": "harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows",
+      "reason": "앞쪽은 서빙 인프라 캐시(프롬프트·KV/Paged Attention·임베딩·엣지, 보안, Go+Redis), 뒤쪽은 체인 단계별 캐시 하네스(실행되는 Python 예제). 겹치던 정확 일치/의미 기반·TTL/LRU 설명은 뒤쪽에서 앞쪽 링크로 대체하고 서로 연결",
+      "cycle": 1828
     }
   ]
 }

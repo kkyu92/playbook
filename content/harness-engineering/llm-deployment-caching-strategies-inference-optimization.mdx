@@ -11,7 +11,7 @@ tags:
   - Performance
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/llm-cost-optimization-token-streaming-caching-systems, prompt-engineering/llm-prompt-caching-cost-optimization-patterns, harness-engineering/llm-gpu-inference-optimization-cost-management, harness-engineering/realtime-llm-latency-optimization-patterns, harness-engineering/llm-production-safety-security-harness-patterns, harness-engineering/efficient-large-scale-llm-deployment-mlops, harness-engineering/llm-application-state-management-session-persistence, harness-engineering/rag-realtime-data-updates-caching]
+connections: [harness-engineering/llm-cost-optimization-token-streaming-caching-systems, prompt-engineering/llm-prompt-caching-cost-optimization-patterns, harness-engineering/llm-gpu-inference-optimization-cost-management, harness-engineering/realtime-llm-latency-optimization-patterns, harness-engineering/llm-production-safety-security-harness-patterns, harness-engineering/efficient-large-scale-llm-deployment-mlops, harness-engineering/llm-application-state-management-session-persistence, harness-engineering/rag-realtime-data-updates-caching, harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows]
 status: draft
 description: 대규모 언어 모델(LLM) 배포에서 추론 비용과 지연 시간을 획기적으로 줄이기 위한 안전하고 효율적인 캐싱 전략을 다룹니다.
 type: entry
@@ -32,7 +32,7 @@ LLM 추론 과정에서 캐싱을 적용할 수 있는 주요 지점은 다음�
 가장 기본적인 형태로, 전체 프롬프트 또는 프롬프트의 일부에 대한 LLM 응답을 캐시합니다. 사용자의 요청이 이전에 처리된 요청과 정확히 일치하거나, 의미론적으로 유사할 때 캐시된 응답을 반환합니다.
 
 *   **완전 일치 프롬프트 캐싱**: 사용자의 입력 프롬프트가 정확히 동일한 경우 응답을 재사용합니다. 구현이 간단하지만, 프롬프트의 미세한 변화에도 캐시 미스가 발생하기 쉽습니다.
-*   **부분 프롬프트 캐싱 (Prefix Caching)**: 긴 대화나 체인(chain)형 프롬프트에서 프롬프트의 앞부분(prefix)이 동일하면, 해당 prefix에 대한 LLM의 내부 상태(KV Cache 등)를 저장하고 재사용합니다. 이는 특히 RAG(Retrieval Augmented Generation) 패턴이나 Agent 시스템에서 긴 컨텍스트가 유지되는 경우 매우 유용합니다.
+*   **부분 프롬프트 캐싱 (Prefix Caching)**: 긴 대화나 체인(chain)형 프롬프트에서 프롬프트의 앞부분(prefix)이 동일하면, 해당 prefix에 대한 LLM의 내부 상태(KV Cache 등)를 저장하고 재사용합니다. 이는 특히 RAG(Retrieval Augmented Generation) 패턴이나 Agent 시스템에서 긴 컨텍스트가 유지되는 경우 매우 유용합니다. 체인의 단계마다 응답을 따로 캐시하는 하네스는 [프롬프트 체인 캐싱 하네스](/wiki/harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows) 에 실행되는 예제가 있습니다.
 *   **의미론적 프롬프트 캐싱 (Semantic Caching)**: 입력 프롬프트의 의미가 동일하거나 유사할 경우 캐시된 응답을 반환합니다. 임베딩(embedding) 모델을 사용하여 프롬프트의 벡터 유사도를 계산하고, 미리 정의된 임계값 이상일 때 캐시 히트로 간주합니다. 이 방식은 높은 캐시 히트율을 제공하지만, 임베딩 계산 자체의 오버헤드와 유사도 검색에 필요한 벡터 데이터베이스(Vector Database)의 관리 복잡성을 수반합니다.
 
 ### 2. KV 캐시 (Key-Value Cache) 최적화

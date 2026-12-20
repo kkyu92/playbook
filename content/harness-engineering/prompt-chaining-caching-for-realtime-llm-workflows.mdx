@@ -11,7 +11,7 @@ tags:
   - CostOptimization
   - harness-engineering
 confidence: 1
-connections: [harness-engineering/multi-llm-api-standardization-harness-architecture, harness-engineering/llm-api-performance-optimization-patterns, harness-engineering/realtime-llm-latency-optimization-patterns, harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications, prompt-engineering/llm-prompt-caching-cost-optimization-patterns, prompt-engineering/dynamic-prompt-management-large-scale-llm-workflows, evaluation/llm-inference-reliability-validation-harness, frontend-ai/real-time-ai-interactive-frontend-components, harness-engineering/llm-cost-optimization-token-streaming-caching-systems]
+connections: [harness-engineering/llm-deployment-caching-strategies-inference-optimization, harness-engineering/multi-llm-api-standardization-harness-architecture, harness-engineering/llm-api-performance-optimization-patterns, harness-engineering/realtime-llm-latency-optimization-patterns, harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications, prompt-engineering/llm-prompt-caching-cost-optimization-patterns, prompt-engineering/dynamic-prompt-management-large-scale-llm-workflows, evaluation/llm-inference-reliability-validation-harness, frontend-ai/real-time-ai-interactive-frontend-components, harness-engineering/llm-cost-optimization-token-streaming-caching-systems]
 status: draft
 description: LLM 기반 서비스의 응답 속도와 비용 효율성을 극대화하기 위한 실용적인 프롬프트 체인 및 캐싱 하네스 구현 전략을 다룹니다.
 type: entry
@@ -39,14 +39,10 @@ LLM (Large Language Model) 기반 서비스는 실시간 상호작용과 대규�
 
 LLM 호출은 컴퓨팅 리소스와 비용이 많이 소모되는 작업입니다. 동일하거나 유사한 프롬프트에 대한 LLM의 응답을 캐시하여 재활용하면, 지연 시간을 크게 줄이고 API 호출 비용을 절감할 수 있습니다. 특히 실시간 시스템에서는 캐싱이 LLM 서비스의 핵심 성능 요소입니다.
 
-### 캐싱 전략
-*   **정확 일치 캐싱 (Exact Match Caching)**: 프롬프트 문자열이 완전히 동일한 경우에만 캐시된 응답을 반환합니다. 구현이 간단하지만, 프롬프트의 미세한 변화에도 캐시 미스(Cache Miss)가 발생할 수 있습니다.
-*   **의미 기반 캐싱 (Semantic Caching)**: 입력 프롬프트의 의미적 유사성을 기반으로 캐시 여부를 결정합니다. 임베딩(Embedding)을 활용하여 프롬프트 간의 유사도를 측정하고, 미리 정의된 임계값 이상인 경우 캐시를 히트(Hit)시킵니다. 이는 2026년 LLM 활용의 중요한 트렌드로, 캐시 히트율을 극대화합니다.
+캐싱 방식(정확 일치·의미 기반)과 만료 정책(TTL·LRU·콘텐츠 기반 무효화), KV·임베딩·엣지 캐시처럼 서빙 인프라 쪽 캐시는 [LLM Deployment Caching](/wiki/harness-engineering/llm-deployment-caching-strategies-inference-optimization) 에 정리되어 있습니다. 이 글은 그 위에서 **체인의 단계마다 캐시를 따로 두는 하네스**만 다룹니다. 체인에서 추가로 정할 것은 두 가지입니다.
 
-### 캐시 무효화 (Invalidation) 전략
-*   **TTL (Time-To-Live)**: 일정 시간 경과 후 캐시를 자동으로 만료시킵니다.
-*   **LRU (Least Recently Used) / LFU (Least Frequently Used)**: 캐시 공간이 부족할 때 가장 오래 사용되지 않았거나 가장 적게 사용된 항목을 제거합니다.
-*   **콘텐츠 기반 무효화 (Content-Based Invalidation)**: 기반 데이터가 변경될 때 관련 캐시 항목을 명시적으로 무효화합니다.
+*   **캐시 단위**: 단계별로 캐시하면 앞 단계가 같은 요청에서 뒤 단계만 다시 부릅니다. 체인 전체 입력이 자주 반복되면 최종 결과도 한 번 더 캐시합니다.
+*   **키 구성**: 단계 프롬프트에 앞 단계 출력이 들어가므로, 앞 단계가 매번 다른 문장을 내면 뒤 단계 키도 매번 달라집니다 (아래 예제 끝 설명 참고).
 
 ## 프롬프트 체인 및 캐싱 하네스 아키텍처
 
