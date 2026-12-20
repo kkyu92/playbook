@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1420,
+  "totalInvocations": 1421,
   "skipped": 33,
-  "searched": 1387,
-  "hit": 770,
+  "searched": 1388,
+  "hit": 771,
   "noMatch": 617,
-  "lastUpdated": "2026-12-20T19:42:02.373Z",
+  "lastUpdated": "2026-12-20T19:45:12.266Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -375,7 +375,7 @@
     "harness-engineering/stable-ai-model-canary-deployment-harness": 1,
     "harness-engineering/ai-model-performance-monitoring-automated-rollback": 2,
     "agents/multi-agent-reliability-conflict-resolution-patterns": 2,
-    "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 10,
+    "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 11,
     "infrastructure/claude-code-commit-message-hermes-md-monitoring-remediation": 1,
     "journal/playbook-journal-010-title-outdated-title-b": 2,
     "reports/automated-ai-performance-reports": 2,
@@ -701,6 +701,6 @@
     "draft 초안 공개 필터 NODE_ENV 그래프": 1,
     "sitemap RSS 초안 보관 공개 기준": 1
   },
-  "keywordSearched": 199,
-  "totalQueries": 1464
+  "keywordSearched": 200,
+  "totalQueries": 1465
 }
