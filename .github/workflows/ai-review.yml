@@ -26,6 +26,7 @@ env:
 permissions:
   contents: write
   pull-requests: write
+  actions: write  # 머지 후 notify-workers.yml dispatch
 
 jobs:
   auto-merge:
@@ -284,7 +285,7 @@ jobs:
             const isAutoIngest = context.ref.startsWith('refs/heads/auto-ingest/');
 
             try {
-              await github.rest.pulls.merge({
+              const { data: merged } = await github.rest.pulls.merge({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 pull_number: prNumber,
@@ -293,6 +294,7 @@ jobs:
               });
               console.log('✅ Squash Merge 완료');
               core.setOutput('merged', 'true');
+              core.setOutput('sha', merged.sha);
             } catch (err) {
               // auto-ingest/* race condition: parallel squash-merges advance main between rebase and
               // merge API call. Re-trigger via force-push instead of failing — workflow auto-retries.
@@ -362,6 +364,20 @@ jobs:
             echo "   Vercel 대시보드 > Settings > Git > Deploy Hooks에서 hook 생성 후"
             echo "   GitHub repo secrets에 VERCEL_DEPLOY_HOOK으로 추가하세요"
           fi
+
+      # ── 머지 후 워커 알림 (cycle 1826) ──
+      # GITHUB_TOKEN merge 는 notify-workers.yml 의 push 트리거도 못 깨운다 (위 Vercel 과 같은 gap).
+      # 다음 사람 push 의 before 는 이 머지 뒤라서 Daily Ingest 새 글이 workers 태깅·알림에서
+      # 통째로 빠졌다 (2026-12-13~20 신규 17건 전부 미태깅). workflow_dispatch 는 GITHUB_TOKEN 으로도
+      # 새 run 을 만든다. content 변경이 없으면 notify-workers 가 스스로 skip.
+      - name: Dispatch notify-workers
+        if: steps.merge.outputs.merged == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MERGE_SHA: ${{ steps.merge.outputs.sha }}
+        run: |
+          gh workflow run notify-workers.yml --repo "${{ github.repository }}" --ref main -f base_sha="${MERGE_SHA}~1"
+          echo "✅ notify-workers dispatch (base=${MERGE_SHA}~1)"
 
       # ── 머지 후 feature 브랜치를 main으로 리셋 ──
       # squash merge 후 feature 브랜치가 main과 diverge하는 문제 해결
