@@ -185,23 +185,40 @@ jobs:
           }
 
           notify_one() {
-            local repo="$1" count="$2" body="$3" existing err
+            local repo="$1" count="$2" body="$3" existing num old_title prev since today new_title err
             LAST_ERR=""
             if ! existing=$(gh issue list \
               --repo "$repo" \
               --state open \
               --label "hub-update" \
               --limit 1 \
-              --json number \
-              --jq '.[0].number // empty' 2>&1); then
+              --json number,title \
+              --jq '.[0] | select(. != null) | "\(.number)\t\(.title)"' 2>&1); then
               echo "$existing"
               LAST_ERR="$existing"
               return 1
             fi
 
             if [ -n "$existing" ]; then
-              echo "  ↳ 기존 open issue #$existing 에 comment append"
-              gh_keep_err gh issue comment "$existing" --repo "$repo" --body "$body" || return 1
+              num="${existing%%$'\t'*}"
+              old_title="${existing#*$'\t'}"
+              echo "  ↳ 기존 open issue #$num 에 comment append"
+              gh_keep_err gh issue comment "$num" --repo "$repo" --body "$body" || return 1
+              # 제목의 건수를 누적치로 갱신한다. 워커 세션 시작 훅은 제목만 보여 주는데, 코멘트로
+              # 덧붙일 때 제목을 안 고쳐 moneyball #3320 이 140건 대기 중에 "22 entries (12-14)" 로
+              # 보였다 (cycle 1852). 코멘트는 이미 전달됐으므로 제목 갱신 실패는 경고로만 남긴다.
+              prev=$(printf '%s' "$old_title" | sed -nE 's/.* ([0-9]+) entries.*/\1/p')
+              since=$(printf '%s' "$old_title" | sed -nE 's/.*\(([0-9]{4}-[0-9]{2}-[0-9]{2}).*/\1/p')
+              today=$(date -u +%Y-%m-%d)
+              if [ -n "$prev" ] && [ -n "$since" ]; then
+                new_title="📣 hub-update — $((prev + count)) entries 흡수 대기 (${since}"
+                [ "$since" != "$today" ] && new_title="${new_title}~${today}"
+                new_title="${new_title})"
+                gh issue edit "$num" --repo "$repo" --title "$new_title" >/dev/null 2>&1 \
+                  || echo "::warning::$repo #$num 제목 갱신 실패 (코멘트는 전달됨)"
+              else
+                echo "::warning::$repo #$num 제목에서 건수/날짜를 못 읽어 갱신 생략: $old_title"
+              fi
               return 0
             fi
 

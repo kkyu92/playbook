@@ -13,8 +13,11 @@ const WORKFLOW = path.join(process.cwd(), ".github", "workflows", "notify-worker
 const FAKE_GH = `#!/bin/bash
 args="$*"
 echo "$1 $2 $(echo "$args" | grep -o 'kkyu92/[a-z-]*' | head -1)" >> "$GH_LOG"
+[ "$1 $2" = "issue edit" ] && printf '%s\n' "$@" >> "$EDIT_LOG"
 case "$args" in
-  "issue list"*"$COMMENT_FAIL_REPO"*) echo 2; exit 0;;
+  "issue list"*"$COMMENT_FAIL_REPO"*) printf '2\t%s\n' "$EXISTING_TITLE"; exit 0;;
+  "issue list"*"$EXISTING_REPO"*) printf '7\t%s\n' "$EXISTING_TITLE"; exit 0;;
+  "issue edit"*) exit 0;;
   "issue list"*) exit 0;;
   "issue comment"*"$COMMENT_FAIL_REPO"*) echo "GraphQL: Resource not accessible by personal access token (addComment)" >&2; exit 1;;
   "api repos/$FAIL_REPO/labels/hub-update"*) exit 1;;
@@ -39,6 +42,9 @@ function runStep(env) {
       ...process.env,
       PATH: `${path.join(dir, "bin")}:${process.env.PATH}`,
       GH_LOG: path.join(dir, "gh.log"),
+      EDIT_LOG: path.join(dir, "edit.log"),
+      EXISTING_REPO: "none/none",
+      EXISTING_TITLE: "📣 hub-update — 22 entries 흡수 대기 (2026-12-14)",
       GH_TOKEN: "x",
       HUB_REPO: "kkyu92/playbook",
       HUB_RUN_URL: "u",
@@ -86,6 +92,7 @@ describe("notify-workers.yml — Notify worker repos 단계", () => {
     expect(r.status).toBe(1);
     expect(r.calls).toContain("issue create kkyu92/blog-autopilot");
     expect(r.calls).toContain("issue comment kkyu92/silver-autopilot");
+    expect(r.calls).not.toContain("issue edit kkyu92/silver-autopilot");
     const reasons = fs.readFileSync(path.join(dir, "notify-failed-reasons.txt"), "utf-8");
     expect(reasons).toContain("silver-autopilot (kkyu92/silver-autopilot)");
     expect(reasons).toContain("Resource not accessible by personal access token (addComment)");
@@ -111,5 +118,28 @@ describe("notify-workers.yml — Notify worker repos 단계", () => {
       "issue list kkyu92/silver-autopilot",
       "issue create kkyu92/silver-autopilot",
     ]);
+  });
+
+  // cycle 1852: 기존 이슈에 코멘트로 덧붙일 때 제목을 안 고쳐, 워커 세션 시작 훅(제목만 표시)에
+  // moneyball #3320 이 140건 대기 중에 "22 entries 흡수 대기 (2026-12-14)" 로 보였다.
+  it("기존 이슈에 덧붙이면 제목 건수를 누적치로, 날짜를 기간으로 갱신한다", () => {
+    const r = runStep({ EXISTING_REPO: "kkyu92/moneyballscore", ONLY_WORKER: "moneyball" });
+    expect(r.status).toBe(0);
+    expect(r.calls).toEqual([
+      "issue list kkyu92/moneyballscore",
+      "issue comment kkyu92/moneyballscore",
+      "issue edit kkyu92/moneyballscore",
+    ]);
+    const edit = fs.readFileSync(path.join(dir, "edit.log"), "utf-8").split("\n");
+    expect(edit[2]).toBe("7");
+    const today = new Date().toISOString().slice(0, 10);
+    expect(edit[edit.indexOf("--title") + 1]).toBe(`📣 hub-update — 23 entries 흡수 대기 (2026-12-14~${today})`);
+  });
+
+  it("제목 형식을 못 읽으면 제목은 건드리지 않고 전달은 성공", () => {
+    const r = runStep({ EXISTING_REPO: "kkyu92/moneyballscore", ONLY_WORKER: "moneyball", EXISTING_TITLE: "직접 고친 제목" });
+    expect(r.status).toBe(0);
+    expect(r.calls).not.toContain("issue edit kkyu92/moneyballscore");
+    expect(r.stdout).toContain("제목에서 건수/날짜를 못 읽어 갱신 생략");
   });
 });
