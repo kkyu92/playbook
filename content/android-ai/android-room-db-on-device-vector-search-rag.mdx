@@ -1,0 +1,115 @@
+---
+title: Room DB와 온디바이스 Vector Search를 결합한 Android 로컬 RAG 검색 구현 방법
+category: android-ai
+date: "2026-12-21"
+tags:
+  - android
+  - room-db
+  - vector-search
+  - rag
+  - on-device-ai
+  - android-ai
+confidence: 1
+connections: [android-ai/aicore, android-ai/gemini-nano, android-ai/ml-kit, context-engineering/on-device-vector-db-jit-semantic-search, harness-engineering/ai-agent-local-memory-module-session-context]
+status: draft
+description: 클라우드 의존성 없이 Android Room DB와 온디바이스 벡터 검색을 결합하여 로컬 RAG 컨텍스트를 주입하는 아키텍처 구현 가이드
+type: entry
+source: gap-pull
+---
+
+안드로이스 온디바이스 환경에서 클라우드 인프라에 대한 의존성을 제거하고, 로컬에 저장된 비구조화 데이터로부터 사용자의 의도에 부합하는 컨텍스트를 추출하여 대규모 언어 모델(Large Language Model)에 주입하는 패턴이 필수적인 요구사항으로 자리 잡고 있다. 네트워크 연결이 불안정한 환경이나 프라이버시가 엄격히 요구되는 도메인에서 [Gemini Nano](/wiki/android-ai/gemini-nano) 또는 로컬 경량 모델을 구동할 때, 구조화된 관계형 데이터베이스와 비정형 임베딩(Embedding) 벡터를 동시에 다루는 아키텍처가 필요하다.
+
+안드로이드의 표준 로컬 데이터베이스인 Room DB는 최근 버전에서 제공하는 강력한 확장성과 트랜잭션 안전성을 바탕으로, 벡터 연산 기능을 결합하여 온디바이스 RAG(Retrieval-Augmented Generation) 시스템의 기반 저장소 역할을 수행할 수 있다.
+
+## 아키텍처 개요
+
+로컬 RAG 파이프라인은 크게 세 가지 단계로 구성된다. 첫째, 사용자가 입력하거나 앱 내에서 생성된 텍스트 데이터를 온디바이스 임베딩 모델을 통해 벡터로 변환한다. 둘째, 변환된 고차원 벡터와 원본 메타데이터를 Room DB에 저장한다. 셋째, 런타임에 사용자 쿼리가 들어오면 코사인 유사도(Cosine Similarity) 또는 L2 노름(Norm) 계산을 통해 가장 관련성이 높은 상위 문서 조각을 검색하여 온디바이스 LLM의 컨텍스트로 주입한다.
+
+```mermaid
+graph TD
+    A["사용자 쿼리 (User Query)"] --> B["온디바이스 임베딩 생성 (Embedding Model)"]
+    B --> C["Room DB 벡터 유사도 검색 (Vector Search)"]
+    C --> D["상위 컨텍스트 추출 (Top-K Context)"]
+    D --> E["온디바이스 LLM 컨텍스트 주입 (Gemini Nano)"]
+```
+
+## Room DB를 활용한 벡터 데이터 관리 구현
+
+Room DB는 기본적으로 바이트 배열(`ByteArray`)이나 직렬화된 실수 배열을 통해 벡터 데이터를 보관할 수 있다. 고성능의 실시간 검색을 위해, 테이블 스키마에 임베딩 데이터를 저장할 컬럼을 정의하고 쿼리 시 수학적 연산 함수를 결합한다.
+
+```kotlin
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+import androidx.room.ColumnInfo
+
+@Entity(tableName = "vector_documents")
+data class VectorDocumentEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    @ColumnInfo(name = "content") val content: String,
+    @ColumnInfo(name = "embedding", typeAffinity = ColumnInfo.BLOB) val embedding: ByteArray
+)
+```
+
+임베딩 벡터를 바이트 배열로 변환하고 Room DAO를 통해 다루는 인터페이스는 다음과 같다.
+
+```kotlin
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+
+@Dao
+interface VectorDocumentDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertDocument(document: VectorDocumentEntity)
+
+    @Query("SELECT * FROM vector_documents")
+    suspend fun getAllDocuments(): List<VectorDocumentEntity>
+}
+```
+
+## 코사인 유사도 연산 및 검색 로직
+
+온디바이스 환경에서 대규모 벡터를 순차 스캔하는 경우 성능 저하가 발생할 수 있으므로, 데이터 규모에 따라 적절한 청크(Chunk) 단위 분할이나 사전 필터링을 적용해야 한다. 코사인 유사도를 계산하는 Kotlin 유틸리티 함수와 DAO 연동 구조의 예시는 아래와 같다.
+
+```kotlin
+import kotlin.math.sqrt
+
+object VectorMath {
+    fun cosineSimilarity(vectorA: FloatArray, vectorB: FloatArray): Float {
+        var dotProduct = 0.0f
+        var normA = 0.0f
+        var normB = 0.0f
+        for (i in vectorA.indices) {
+            dotProduct += vectorA[i] * vectorB[i]
+            normA += vectorA[i] * vectorA[i]
+            normB += vectorB[i] * vectorB[i]
+        }
+        return if (normA == 0.0f || normB == 0.0f) 0.0f
+        else dotProduct / (sqrt(normA) * sqrt(normB))
+    }
+
+    fun bytesToFloatArray(bytes: ByteArray): FloatArray {
+        val buffer = java.nio.ByteBuffer.wrap(bytes).asFloatArray()
+        val array = FloatArray(buffer.remaining())
+        buffer.get(array)
+        return array
+    }
+}
+```
+
+## 트레이드오프
+
+- **클라우드 독립성 및 프라이버시 보장**: 외부 서버로 데이터를 전송하지 않으므로 네트워크 비용이 들지 않고 민감한 사용자 정보를 안전하게 보호할 수 있다. (오프라인 환경 필수 및 보안 요구 도메인에 적합)
+- **모바일 하드웨어 리소스 제약**: 스마트폰의 CPU, 메모리, 배터리 용량 한계로 인해 대규모 고차원 벡터 인덱싱을 고속으로 처리하기 어렵다. (데이터량이 작고 빈도가 잦은 로컬 캐시 검색에 좋으나, 수만 건 이상의 대형 문서베이스에는 부적합)
+- **임베딩 모델 동기화 및 용량**: 앱 패키지 크기(APK Size)나 다운로드 용량 증가 문제가 발생하며, 온디바이스 모델의 성능 업그레이드 시 마이그레이션 전략이 필요하다. (가벼운 경량 임베딩 모델 사용 시 유리)
+- **복잡한 인덱싱 부재**: Room DB 자체는 전용 벡터 데이터베이스(예: HNSW 인덱스 지원 DB)가 아니므로 근사  K-최근접 이웃(ANN) 검색 구현 시 추가적인 연산 최적화 코드가 필요하다. (문서 개수가 수천 개 미만인 제한된 도메인에 적합)
+
+## 실전 체크리스트
+
+- [ ] Room DB 스키마에 임베딩 벡터가 바이트 배열(`ByteArray`) 형태로 올바르게 매핑되어 있는가?
+- [ ] 온디바이스 임베딩 모델의 출력 차원 크기(Dimension Size)가 저장소와 검색 로직 사이에서 일치하는가?
+- [ ] 코사인 유사도 연산 시 0으로 나누기(Division by Zero) 예외 처리가 구현되어 있는가?
+- [ ] 메인 스레드 블로킹을 방지하기 위해 벡터 검색 및 유사도 계산 로직이 `suspend` 함수와 적절한 `CoroutineDispatcher` 상에서 실행되는가?
+- [ ] 대용량 데이터 조회 시 메모리 부족(OOM)을 방지하기 위해 페이징(Paging) 또는 상위 K개(Top-K) 제한 필터링이 적용되어 있는가?
+- [ ] 온디바이스 LLM에 주입되는 컨텍스트 토큰 예산(Token Budget)을 초과하지 않도록 검색 결과 문서의 길이가 제어되는가?
