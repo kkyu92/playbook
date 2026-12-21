@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1428,
+  "totalInvocations": 1429,
   "skipped": 33,
-  "searched": 1395,
-  "hit": 777,
+  "searched": 1396,
+  "hit": 778,
   "noMatch": 618,
-  "lastUpdated": "2026-12-21T18:42:59.706Z",
+  "lastUpdated": "2026-12-21T18:44:33.035Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -194,7 +194,7 @@
     "solutions/develop-cycle-hub/2026-06-11-index-md-rebase-conflict-auto-regenerate": 7,
     "retros/2026-05-13-cycle-456": 2,
     "journal/playbook-journal-052-5-21-ci-silent-drift-feat-test-push-7": 1,
-    "solutions/ci-github-actions/2026-05-01-notify-workers-heredoc-eof-gap": 6,
+    "solutions/ci-github-actions/2026-05-01-notify-workers-heredoc-eof-gap": 7,
     "retros/2026-05-21-cycles-948-950": 1,
     "harness-engineering/agentic-jit-near-threshold-false-negative-ls-fallback": 1,
     "data-engineering/rag-embedding-update-pipeline-realtime-strategies": 3,
@@ -435,7 +435,7 @@
     "harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns": 1,
     "harness-engineering/llm-app-deployment-scaling-design-patterns": 1,
     "data-engineering/rag-unstructured-data-preprocessing-optimization": 1,
-    "solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed": 5,
+    "solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed": 6,
     "frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns": 2,
     "frontend-ai/real-time-ai-interactive-frontend-components": 1,
     "frontend-ai/ai-powered-personalized-ux-implementation": 2,
@@ -550,7 +550,8 @@
     "reports/week-2026-30": 1,
     "reports/week-2026-31": 1,
     "journal/playbook-journal-093-ci-main-3-incident-combo-check-data-5s-timeout-fla": 1,
-    "solutions/ci-github-actions/2026-12-16-audit-step-or-true-hid-critical-advisories": 1
+    "solutions/ci-github-actions/2026-12-16-audit-step-or-true-hid-critical-advisories": 1,
+    "solutions/ci-github-actions/2026-12-21-bot-merge-skips-notify-workers": 1
   },
   "noMatchQueries": [
     {
@@ -714,6 +715,6 @@
     "sitemap RSS 초안 보관 공개 기준": 1,
     "reports 폴더 지식 글 이동 보관": 1
   },
-  "keywordSearched": 207,
-  "totalQueries": 1472
+  "keywordSearched": 208,
+  "totalQueries": 1473
 }
