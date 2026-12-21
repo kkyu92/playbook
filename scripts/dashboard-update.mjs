@@ -14,7 +14,7 @@ import path from "path";
 import os from "os";
 import { execSync } from "child_process";
 import matter from "gray-matter";
-import { chainDistribution, chainsZeroInLastN, shipCount, consecutiveFail } from "./lib/cycle-metrics.mjs";
+import { chainDistribution, chainsZeroInLastN, shipCount, consecutiveFail, skillUpdateRequested } from "./lib/cycle-metrics.mjs";
 import { checkArgs } from "./lib/cli-args.mjs";
 
 checkArgs({ flags: ["--dry-run"], usage: "node scripts/dashboard-update.mjs [--dry-run]  (인자가 없으면 대시보드 글을 바로 수정)" });
@@ -59,8 +59,8 @@ function buildMetrics(cycles) {
   const lessonCount = countDispatch("lesson");
   const metaPatternCount = countDispatch("meta-pattern");
   const chainEvolutionCount = countDispatch("chain-evolution");
-  const recentMetaBody = git(`git log --branches --remotes --grep "subtype: meta-pattern" --format="%B" -10`);
-  const t4met = recentMetaBody.includes("SKILL 갱신 필요");
+  const latestMetaBody = git(`git log --branches --remotes --grep "subtype: meta-pattern" --format="%B" -1`);
+  const t4met = skillUpdateRequested([latestMetaBody]);
   const lastN = 20;
   const chainPool = [
     "fix-incident", "explore-idea", "polish-ui", "review-code", "curate",
@@ -80,7 +80,6 @@ function buildMetrics(cycles) {
     2: { current: fail5.met ? `${fail5.chain} 5연속` : "없음", threshold: 5, met: fail5.met },
     3: { current: lastCycle.cycle_n, threshold: 50, met: lastCycle.cycle_n % 50 === 0 && lastCycle.cycle_n > 0 },
     4: { current: t4met ? "감지됨" : "없음", threshold: 1, met: t4met },
-    5: { current: zeroChains.length, threshold: "자율", met: zeroChains.length > 0 },
   };
 
   return {
@@ -114,7 +113,7 @@ function renderMarkdown(m) {
 
   return `# Closed-Loop Health Dashboard
 
-> **자동 갱신** — develop-cycle-hub 매 사이클 retro 끝 + cron daily.
+> **자동 갱신** — develop-cycle-hub 매 사이클 retro 끝.
 > 직전 cycle: **${m.lastCycle}**. 마지막 update: ${updated}.
 
 ## 4차원 Metric
@@ -135,7 +134,8 @@ ${trigStr(1)}
 ${trigStr(2)}
 ${trigStr(3)}
 ${trigStr(4)}
-${trigStr(5)}
+
+0회 chain 은 cycle 1774 부터 trigger 가 아니다 (드물게 쓰는 chain 이 윈도우를 드나드는 것일 뿐). 위 Feedback 행은 참고용.
 
 ## 최근 Cycles (직전 5)
 
@@ -165,8 +165,7 @@ function triggerLabel(n) {
     "`chain-evolution` commit 누적",
     "같은 chain 5회 연속 fail",
     "`cycle_n % 50 == 0` (milestone)",
-    "`meta-pattern` body \"SKILL 갱신 필요\"",
-    "0회 chain (직전 20) + skip 조건 미충족",
+    "최신 `meta-pattern` body \"SKILL 갱신 필요\"",
   ][n];
 }
 

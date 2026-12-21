@@ -38,3 +38,11 @@ export function consecutiveFail(cycles, lastN = 5) {
   const met = recent.every((c) => c.chain_selected === chain && outcomeOf(c).includes("fail"));
   return { chain: met ? chain : null, met };
 }
+
+// trigger 4: 가장 최근 meta-pattern 커밋 1건만 본다. 예전 커밋까지 훑으면 이미 SE 로 처리된
+// "SKILL 갱신 필요" 가 영원히 ✅ 로 남는다 (cycle 1848 발견 — 11-12 커밋 하나로 40일째 ✅).
+// SE 가 끝나면 변경 내역을 meta-pattern 으로 새로 남기므로 그 커밋이 최신이 되어 자연히 꺼진다.
+// bodies: 최신순 커밋 본문 배열
+export function skillUpdateRequested(bodies) {
+  return Boolean(bodies[0]?.includes("SKILL 갱신 필요"));
+}

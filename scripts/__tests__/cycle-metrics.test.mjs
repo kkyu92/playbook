@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { chainDistribution, chainsZeroInLastN, shipCount, consecutiveFail } from "../lib/cycle-metrics.mjs";
+import { chainDistribution, chainsZeroInLastN, shipCount, consecutiveFail, skillUpdateRequested } from "../lib/cycle-metrics.mjs";
 
 const c = (n, chain, outcome, extra = {}) => ({ cycle_n: n, chain_selected: chain, execution: { outcome }, ...extra });
 
@@ -32,5 +32,13 @@ describe("cycle-metrics", () => {
     expect(retroOnly).toBe(1);
     expect(total).toBe(2);
     expect(chainsZeroInLastN(cycles, 2, ["curate", "polish-ui"])).toEqual(["polish-ui"]);
+  });
+
+  it("skillUpdateRequested 는 최신 meta-pattern 만 본다 — 이미 처리된 옛 요청은 무시", () => {
+    const handled = ["memory: meta-pattern SE #512 SKILL 변경 내역", "memory: meta-pattern — SKILL 갱신 필요 (JIT search)"];
+    expect(skillUpdateRequested(handled)).toBe(false);
+    expect(skillUpdateRequested(["memory: meta-pattern — SKILL 갱신 필요", "옛 커밋"])).toBe(true);
+    expect(skillUpdateRequested([])).toBe(false);
+    expect(skillUpdateRequested([""])).toBe(false);
   });
 });
