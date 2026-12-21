@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   extractFingerprint,
+  findStaleReminders,
   findUnacknowledgedIncidents,
   isBlockedExternal,
   lessonCovers,
@@ -147,5 +148,31 @@ describe("lessonCovers — lesson 커밋 본문 매칭 (cycle 1771)", () => {
 
   it("본문 없음 → false", () => {
     expect(lessonCovers({ createdAt: "2026-11-02T00:00:00Z" }, "aaa1", INC)).toBe(false);
+  });
+});
+
+describe("findStaleReminders — 허브 incident 가 닫힌 reminder (cycle 1849)", () => {
+  // 실제 reminder 본문 형식 (incident-followup.yml heredoc)
+  const body = (n) =>
+    `## 미해결 incident → lesson 변환 reminder\n\n**Hub incident:** https://github.com/kkyu92/playbook/issues/${n} (#${n})\n**Fingerprint:** \`x\``;
+  const states = { 6067: "CLOSED", 6211: "OPEN" };
+  const hubState = (n) => states[n] ?? null;
+
+  it("허브 incident 가 닫혔으면 대상", () => {
+    expect(findStaleReminders([{ number: 3264, body: body(6067) }], hubState)).toEqual([
+      { number: 3264, hubIssue: 6067 },
+    ]);
+  });
+
+  it("허브 incident 가 열려 있으면 유지", () => {
+    expect(findStaleReminders([{ number: 1, body: body(6211) }], hubState)).toEqual([]);
+  });
+
+  it("조회 실패(null) 는 닫지 않음", () => {
+    expect(findStaleReminders([{ number: 1, body: body(9999) }], hubState)).toEqual([]);
+  });
+
+  it("본문에 허브 링크가 없으면 건너뜀 — 사람이 만든 같은 라벨 이슈", () => {
+    expect(findStaleReminders([{ number: 1, body: "수동 메모 #6067" }, { number: 2 }], hubState)).toEqual([]);
   });
 });

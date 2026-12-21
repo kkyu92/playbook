@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1425,
+  "totalInvocations": 1426,
   "skipped": 33,
-  "searched": 1392,
-  "hit": 774,
+  "searched": 1393,
+  "hit": 775,
   "noMatch": 618,
-  "lastUpdated": "2026-12-21T18:24:36.091Z",
+  "lastUpdated": "2026-12-21T18:36:19.797Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -548,7 +548,8 @@
     "reports/week-2026-35": 1,
     "reports/week-2026-45": 1,
     "reports/week-2026-30": 1,
-    "reports/week-2026-31": 1
+    "reports/week-2026-31": 1,
+    "journal/playbook-journal-093-ci-main-3-incident-combo-check-data-5s-timeout-fla": 1
   },
   "noMatchQueries": [
     {
@@ -712,6 +713,6 @@
     "sitemap RSS 초안 보관 공개 기준": 1,
     "reports 폴더 지식 글 이동 보관": 1
   },
-  "keywordSearched": 204,
-  "totalQueries": 1469
+  "keywordSearched": 205,
+  "totalQueries": 1470
 }

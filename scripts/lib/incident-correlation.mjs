@@ -95,3 +95,22 @@ export function findUnacknowledgedIncidents(
   }
   return Array.from(oldestByFp.values());
 }
+
+/**
+ * 워커 저장소에 남은 reminder 중 닫아야 할 것 — 가리키는 허브 incident 가 이미 닫힌 경우.
+ * 허브는 incident 가 복구되면 닫지만 reminder 는 "수동 close" 라 열린 채 남았다 (cycle 1849 실측:
+ * blog-autopilot 9월분 2건, moneyball 12-09분 4건이 13~98일째 열림). 열린 reminder 는 같은 fp 의
+ * 새 incident reminder 를 dedup 으로 막기도 한다.
+ *
+ * @param {Array<{number: number, body?: string}>} reminders - 워커의 열린 lesson-pending 이슈
+ * @param {(hubIssue: number) => string|null} hubState - 허브 이슈 상태 ("OPEN"/"CLOSED"), 조회 실패면 null
+ * @returns {Array<{number: number, hubIssue: number}>}
+ */
+export function findStaleReminders(reminders, hubState) {
+  return reminders.flatMap((r) => {
+    const m = (r.body || "").match(/\*\*Hub incident:\*\*\s*https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/(\d+)/);
+    if (!m) return [];
+    const hubIssue = Number(m[1]);
+    return hubState(hubIssue) === "CLOSED" ? [{ number: r.number, hubIssue }] : [];
+  });
+}

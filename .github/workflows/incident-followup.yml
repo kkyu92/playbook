@@ -84,6 +84,13 @@ jobs:
           echo "incidents: $(jq 'length' /tmp/incidents.json)"
           echo "lessons:   $(jq 'length' /tmp/lessons.json)"
 
+      - name: Close reminders whose hub incident is closed
+        # 새 reminder 를 만들기 전에 — 남은 reminder 가 같은 fp 의 새 reminder 를 dedup 으로 막지 않게 (cycle 1849).
+        # 저장소별 실패는 경고만 남기고 다음 단계로 간다 (silver-autopilot 은 GH_PAT 쓰기 권한 없음, #6218).
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: node scripts/close-stale-reminders.mjs
+
       - name: Find unacknowledged incidents (correlation)
         id: correlate
         run: |
@@ -188,7 +195,7 @@ jobs:
           1. 본 워커에서 \`lesson:\` prefix commit 으로 회고 박제. **본문에 아래 줄을 그대로 넣어야 허브가 이 incident 와 연결합니다** (여러 건이면 여러 줄):
              \`fingerprint: ${FP}\`
           2. 또는 외부 요인이라 회수 불가능하면 → 본 reminder close
-          3. lesson commit 이 들어와도 본 reminder 는 자동으로 닫히지 않습니다 (수동 close)
+          3. 허브 incident 가 복구돼 닫히면 이 reminder 도 다음 날 자동으로 닫힙니다. lesson commit 만으로는 닫히지 않습니다
 
           ## 자동 생성
 
