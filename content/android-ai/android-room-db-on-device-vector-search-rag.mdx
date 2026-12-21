@@ -15,6 +15,7 @@ status: draft
 description: 클라우드 의존성 없이 Android Room DB와 온디바이스 벡터 검색을 결합하여 로컬 RAG 컨텍스트를 주입하는 아키텍처 구현 가이드
 type: entry
 source: gap-pull
+workers: []
 ---
 
 안드로이스 온디바이스 환경에서 클라우드 인프라에 대한 의존성을 제거하고, 로컬에 저장된 비구조화 데이터로부터 사용자의 의도에 부합하는 컨텍스트를 추출하여 대규모 언어 모델(Large Language Model)에 주입하는 패턴이 필수적인 요구사항으로 자리 잡고 있다. 네트워크 연결이 불안정한 환경이나 프라이버시가 엄격히 요구되는 도메인에서 [Gemini Nano](/wiki/android-ai/gemini-nano) 또는 로컬 경량 모델을 구동할 때, 구조화된 관계형 데이터베이스와 비정형 임베딩(Embedding) 벡터를 동시에 다루는 아키텍처가 필요하다.
