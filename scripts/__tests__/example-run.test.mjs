@@ -32,6 +32,19 @@ describe("findOutputMismatches", () => {
     expect(findOutputMismatches(doc('print("a")\nprint("b")', "a")).mismatches[0].message).toContain('"(없음)"');
   });
 
+  // cycle 1853: logging 은 기본으로 stderr 에 쓴다. 터미널에는 print 와 섞여 보이므로 모델은 출력 블록에
+  // INFO: 줄을 넣는데, stdout 만 비교해 12-19 scout 글이 3회 거부로 버려졌다 ("출력 블록 INFO:... / 실제 {").
+  it("stderr 로 나간 logging 줄까지 적은 출력 블록도, stdout 만 적은 출력 블록도 통과한다", () => {
+    const code = 'import logging\nlogging.basicConfig(level=logging.INFO)\nlog = logging.getLogger("Engine")\nlog.info("start")\nprint("result 1")\nlog.info("done")';
+    expect(findOutputMismatches(doc(code, "INFO:Engine:start\nresult 1\nINFO:Engine:done"))).toMatchObject({ mismatches: [], checked: 1 });
+    expect(findOutputMismatches(doc(code, "result 1"))).toMatchObject({ mismatches: [], checked: 1 });
+    // 순서가 틀리거나 없는 줄을 적으면 여전히 잡는다
+    expect(findOutputMismatches(doc(code, "result 1\nINFO:Engine:start\nINFO:Engine:done")).mismatches).toHaveLength(1);
+    expect(findOutputMismatches(doc(code, "INFO:Engine:start\nresult 2")).mismatches).toHaveLength(1);
+    // 예외 traceback 은 출력으로 치지 않고 실행 오류로 보고한다
+    expect(findOutputMismatches(doc('print("a")\nraise ValueError("x")', "a")).mismatches[0].message).toContain("ValueError");
+  });
+
   it("줄 끝 공백·빈 줄 차이는 무시한다", () => {
     expect(normalizeOutput("a  \n\nb\n")).toBe("a\nb");
     expect(findOutputMismatches(doc('print("a")\nprint()\nprint("b")', "a\nb")).mismatches).toEqual([]);

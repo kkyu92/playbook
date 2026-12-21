@@ -135,8 +135,21 @@ function skipReasons(codes) {
   return JSON.parse(r.stdout);
 }
 
-function runOnce(code, cwd) {
-  const r = spawnSync("python3", ["-I", "-B", "-c", `${PY_GUARD}\n${code}`], {
+// stderr 를 stdout 과 같은 스트림에 순서대로 합친다 — 터미널에서 보이는 출력 (logging 기본 처리기는 stderr).
+// 잡히지 않은 예외의 traceback 만 원래 stderr 로 보내 실행 오류·차단 판정은 그대로 둔다.
+const PY_MERGE_STDERR = `
+def _example_run_merge():
+    import sys, traceback
+    err = sys.stderr
+    sys.stderr = sys.stdout
+    sys.excepthook = lambda t, v, tb: traceback.print_exception(t, v, tb, file=err)
+_example_run_merge()
+del _example_run_merge
+`;
+
+function runOnce(code, cwd, { mergeStderr = false } = {}) {
+  const prefix = mergeStderr ? `${PY_GUARD}\n${PY_MERGE_STDERR}` : PY_GUARD;
+  const r = spawnSync("python3", ["-I", "-B", "-c", `${prefix}\n${code}`], {
     cwd,
     env: { PATH: process.env.PATH ?? "/usr/bin:/bin", PYTHONHASHSEED: "0" },
     encoding: "utf8",
@@ -188,6 +201,10 @@ export function findOutputMismatches(body) {
         return result.skipped.push({ line: p.line, reason: "실행마다 출력이 다름" });
       }
       result.checked++;
+      if (normalizeOutput(first.stdout) === normalizeOutput(p.expected)) return;
+      // 출력 블록이 logging 처럼 stderr 로 나간 줄까지 터미널 순서대로 적었으면 통과 (cycle 1853)
+      const merged = runOnce(p.code, cwd, { mergeStderr: true });
+      if (merged.stdout !== undefined && normalizeOutput(merged.stdout) === normalizeOutput(p.expected)) return;
       const actual = normalizeOutput(first.stdout).split("\n");
       const expected = normalizeOutput(p.expected).split("\n");
       const at = expected.findIndex((l, i) => l !== actual[i]);

@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1429,
+  "totalInvocations": 1430,
   "skipped": 33,
-  "searched": 1396,
-  "hit": 778,
+  "searched": 1397,
+  "hit": 779,
   "noMatch": 618,
-  "lastUpdated": "2026-12-21T18:44:33.035Z",
+  "lastUpdated": "2026-12-21T18:52:12.409Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -422,7 +422,7 @@
     "solutions/llm-generation/_compiled-truth": 6,
     "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1,
     "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 3,
-    "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 3,
+    "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 4,
     "agents/multi-agent-task-orchestration-delegation-patterns": 2,
     "harness-engineering/distributed-harness-patterns-for-llm-applications": 1,
     "data-engineering/vector-db-embedding-data-optimization-patterns": 2,
@@ -715,6 +715,6 @@
     "sitemap RSS 초안 보관 공개 기준": 1,
     "reports 폴더 지식 글 이동 보관": 1
   },
-  "keywordSearched": 208,
-  "totalQueries": 1473
+  "keywordSearched": 209,
+  "totalQueries": 1474
 }
