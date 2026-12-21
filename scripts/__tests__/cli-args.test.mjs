@@ -44,10 +44,10 @@ describe("변경을 일으키는 스크립트는 모르는 인자로 실행되�
     });
 
   it("대상을 실제로 찾았다", () => {
-    expect(guarded).toEqual(expect.arrayContaining(["raw-archive.mjs", "backfill-frontmatter.mjs", "lint-content.mjs"]));
+    expect(guarded).toEqual(expect.arrayContaining(["raw-archive.mjs", "backfill-bidirectional.mjs", "lint-content.mjs"]));
   });
 
-  // 소스 확인이 먼저 — 검사가 없는 스크립트는 실행하지 않는다 (backfill-frontmatter 는 cwd 와 무관하게 실제 content/ 를 본다).
+  // 소스 확인이 먼저 — 검사가 없는 스크립트는 실행하지 않는다 (검사보다 먼저 실제 content/ 를 읽는 스크립트가 있을 수 있다).
   it.each(guarded)("%s", (file) => {
     expect(fs.readFileSync(path.join(SCRIPTS, file), "utf-8")).toMatch(/^checkArgs\(/m);
     const typo = run(file, "--dryrun");
