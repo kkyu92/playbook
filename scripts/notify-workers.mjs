@@ -6,6 +6,8 @@
 //   (playbook 자체는 제외 — self-sync 의미 X)
 //   (workers: [] 또는 누락 entry 도 제외 — 명시 워커만)
 //   (workers: ["all"] 은 모든 등록 워커에 매핑)
+//   (status: archived 제외 — 중복/통합으로 보관한 글을 워커에 "흡수 대기"로 보내지 않는다.
+//    cycle 1845: 1843 curate 가 보관한 reports/ 글 2편이 run #70 으로 세 워커에 전달됨)
 
 import fs from "node:fs";
 import path from "node:path";
@@ -35,6 +37,7 @@ function summarize(filePath, registered) {
   if (!fs.existsSync(filePath)) return null;
   const raw = fs.readFileSync(filePath, "utf-8");
   const { data } = matter(raw);
+  if (data.status === "archived") return null;
   const workersField = data.workers;
   let targets = [];
   if (Array.isArray(workersField)) targets = workersField;
