@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1424,
+  "totalInvocations": 1425,
   "skipped": 33,
-  "searched": 1391,
-  "hit": 773,
+  "searched": 1392,
+  "hit": 774,
   "noMatch": 618,
-  "lastUpdated": "2026-12-21T18:21:46.940Z",
+  "lastUpdated": "2026-12-21T18:24:36.091Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -375,7 +375,7 @@
     "harness-engineering/stable-ai-model-canary-deployment-harness": 1,
     "harness-engineering/ai-model-performance-monitoring-automated-rollback": 2,
     "agents/multi-agent-reliability-conflict-resolution-patterns": 2,
-    "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 11,
+    "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 12,
     "infrastructure/claude-code-commit-message-hermes-md-monitoring-remediation": 1,
     "journal/playbook-journal-010-title-outdated-title-b": 2,
     "evaluation/automated-ai-performance-reports": 2,
@@ -419,7 +419,7 @@
     "infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary": 3,
     "solutions/ci-github-actions/2026-11-09-unpushed-fix-recurs-on-origin-based-branches": 1,
     "harness-engineering/llm-application-error-exception-handling-patterns": 1,
-    "solutions/llm-generation/_compiled-truth": 5,
+    "solutions/llm-generation/_compiled-truth": 6,
     "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1,
     "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 3,
     "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 3,
@@ -712,6 +712,6 @@
     "sitemap RSS 초안 보관 공개 기준": 1,
     "reports 폴더 지식 글 이동 보관": 1
   },
-  "keywordSearched": 203,
-  "totalQueries": 1468
+  "keywordSearched": 204,
+  "totalQueries": 1469
 }

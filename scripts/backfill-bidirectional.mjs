@@ -7,6 +7,14 @@
  *   2. source 필드 없는 entry 에 "manual" 명시 주입
  *   3. MAX_CONNECTIONS 15 초과 시 가장 오래된 last_verified 기준 축출
  *
+ * 보관(archived) entry 는 건드리지 않는다 (cycle 1846):
+ *   보관 글의 connections 는 활성 글을 가리킨 채 남아 있다. 이를 뒤집어 역방향을 채우면
+ *   활성 → 보관 연결이 대량으로 되살아난다 (실측 1407개 — cycle 1643 재배선을 되돌림).
+ *   그래서 역방향 추가·축출은 활성 entry 사이에서만 한다.
+ * 역방향 링크는 상대 entry 에 자리(MAX_CONNECTIONS 미만)가 있을 때만 넣는다 (cycle 1846):
+ *   예전에는 일단 넣고 cap 초과분을 last_verified 순으로 축출해, 사람이 고른 기존 연결
+ *   227개가 새 역방향 링크에 밀려 지워졌다. 축출은 원래부터 cap 을 넘던 entry 에만 남는다.
+ *
  * 특성:
  *   - Idempotent: 2회 실행 = 1회 결과 동일
  *   - Dry-run 지원: --dry-run 시 변경 사항만 출력
@@ -19,9 +27,11 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { validateConnections, MAX_CONNECTIONS, stringifyPreservingOrder } from "./lib/bidirectional-sync.mjs";
+import { stringifyPreservingOrder } from "./lib/bidirectional-sync.mjs";
+import { planBackfill } from "./lib/backfill-plan.mjs";
 import { loadMdxEntries } from "./lib/fs-helpers.mjs";
 import { checkArgs } from "./lib/cli-args.mjs";
+import { isArchived } from "./lib/entry-status.mjs";
 
 checkArgs({ flags: ["--dry-run"], usage: "node scripts/backfill-bidirectional.mjs [--dry-run]  (인자가 없으면 content/ 를 바로 수정)" });
 
@@ -29,81 +39,22 @@ const CONTENT_DIR = path.join(process.cwd(), "content");
 
 const DRY_RUN = process.argv.includes("--dry-run");
 
-// ─── 1. Backfill 적용 ────────────────────────────────────────────
+// ─── 2. 적용 ────────────────────────────────────────────────────
 
 function run() {
   const entries = loadMdxEntries(CONTENT_DIR);
-  console.log(`📦 로드: ${entries.length} entries`);
-
-  const allSlugs = entries.map((e) => e.slug);
-
-  // 정규화된 카피 (원본 frontmatter 보존)
-  const working = entries.map((e) => ({
-    slug: e.slug,
-    original: e,
-    newConnections: Array.isArray(e.frontmatter.connections)
-      ? [...e.frontmatter.connections]
-      : [],
-    newSource: e.frontmatter.source || "manual",
-  }));
-
-  // Step 1: invalid connection 제거 (manifest 에 없는 slug)
-  for (const w of working) {
-    const before = w.newConnections.length;
-    w.newConnections = validateConnections(w.newConnections, allSlugs);
-    if (w.newConnections.length !== before) {
-      console.log(
-        `  🧹 ${w.slug}: invalid connection ${before - w.newConnections.length}개 제거`,
-      );
-    }
-  }
-
-  // Step 2: 양방향 정규화
-  let addedCount = 0;
-  for (const source of working) {
-    for (const targetSlug of [...source.newConnections]) {
-      const target = working.find((w) => w.slug === targetSlug);
-      if (!target) continue;
-      if (!target.newConnections.includes(source.slug)) {
-        target.newConnections.push(source.slug);
-        addedCount++;
-      }
-    }
-  }
+  console.log(`📦 로드: ${entries.length} entries (보관 ${entries.filter(isArchived).length}개는 제외)`);
+  const { working, addedCount, evictions } = planBackfill(entries, console.log);
   console.log(`  🔗 역방향 링크 ${addedCount}개 추가`);
-
-  // Step 3: cap 초과 축출 (반대편도 제거)
-  const evictions = [];
-  for (const w of working) {
-    while (w.newConnections.length > MAX_CONNECTIONS) {
-      const candidates = w.newConnections
-        .map((slug) => {
-          const ent = working.find((x) => x.slug === slug)?.original;
-          const lv =
-            ent?.frontmatter?.last_verified || ent?.frontmatter?.date || "1970-01-01";
-          return { slug, lv };
-        })
-        .sort((a, b) => {
-          if (a.lv !== b.lv) return a.lv.localeCompare(b.lv);
-          return b.slug.localeCompare(a.slug);
-        });
-      const toEvict = candidates[0].slug;
-      w.newConnections = w.newConnections.filter((s) => s !== toEvict);
-      const other = working.find((x) => x.slug === toEvict);
-      if (other) {
-        other.newConnections = other.newConnections.filter((s) => s !== w.slug);
-      }
-      evictions.push({ from: w.slug, evicted: toEvict });
-    }
-  }
   if (evictions.length > 0) {
     console.log(`  ✂️  cap 초과 축출 ${evictions.length}건:`);
     for (const ev of evictions) console.log(`     ${ev.from} ✂ ${ev.evicted}`);
   }
 
-  // Step 4: 파일 업데이트 — 변경된 것만
+  // 파일 업데이트 — 변경된 것만
   let writes = 0;
   for (const w of working) {
+    if (w.archived) continue;
     const original = w.original;
     const beforeConn = Array.isArray(original.frontmatter.connections)
       ? original.frontmatter.connections
