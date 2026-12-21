@@ -1,7 +1,7 @@
 name: "🔇 Silent Skip Tracker"
 
-# 추적 대상 워크플로의 직전 5건 result 조회 → skipped/failure 가 임계 (3건) 이상
-# 누적 시 issue 자동 생성. fp dedup (같은 workflow + head_sha 8자) 으로 중복 차단.
+# 추적 대상 워크플로의 직전 5건 result 조회 → skipped 가 임계 (3건) 이상
+# 누적 시 issue 자동 생성. fp dedup (워크플로당 열린 이슈 1건) 으로 중복 차단.
 #
 # 박제 trigger: 2026-05-04 ai-review-chain.yml 5건 연속 skipped 1주일 누적
 # (5-3 ca91aac fix 후 수정 0건). 사용자 명시 질문 받기 전 미발견.
@@ -39,6 +39,8 @@ jobs:
           #   (chain 갭은 별개 carry-over: trigger workflow head_branch 와 PR head 분리 갭)
           # - auto-workers-tag.yml: cycle 1694 삭제 — 태깅을 notify-workers.yml 이 Gemini 로 흡수
           # 확장: 새 silent skip 사건 발견 시 추가.
+          # failure 는 세지 않는다 — 아래 find-failing-workflows.mjs 가 활성 워크플로 전부의 실패를 보고한다.
+          # 여기서도 세면 같은 실패가 제목이 다른 이슈 2건으로 올라온다 (cycle 1850).
           WORKFLOWS=(
             "daily-ingest-geeknews.yml"
             "curate-routine.yml"
@@ -53,11 +55,11 @@ jobs:
 
             COUNT=$(echo "$RUNS_JSON" | jq -r '
               [.[] | .conclusion]
-              | map(select(. == "skipped" or . == "failure"))
+              | map(select(. == "skipped"))
               | length
             ')
 
-            echo "::group::$WF — $COUNT silent fails / 5"
+            echo "::group::$WF — skipped $COUNT / 5"
             echo "$RUNS_JSON" | jq -r '.[] | "  \(.conclusion // "?") \(.createdAt) \(.databaseId)"'
             echo "::endgroup::"
 
@@ -65,8 +67,9 @@ jobs:
               continue
             fi
 
-            HEAD_SHA=$(echo "$RUNS_JSON" | jq -r '.[0].headSha[:8] // "unknown"')
-            FP="silent-skip-${WF%.yml}-${HEAD_SHA}"
+            # fp 에 head_sha 를 넣지 않는다 — 예약 작업은 main HEAD 가 매일 바뀌어 skip 이 이어지는 동안
+            # 매일 새 이슈가 생겼다 (cycle 1850). 워크플로당 열린 이슈 1건.
+            FP="silent-skip-${WF%.yml}"
 
             EXISTING=$(gh issue list --repo "$REPO" --state open \
               --search "in:title $FP" --json number --jq '.[0].number // empty')
