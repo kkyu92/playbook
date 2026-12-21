@@ -1,7 +1,7 @@
 # Playbook Wiki Index
-Updated: 2026-12-20T21:02:22.878Z
+Updated: 2026-12-21T21:01:28.839Z
 
-## 엔트리 (1161개)
+## 엔트리 (1162개)
 
 ### Prompt Engineering
 - [Agent Autonomy Enhancement - Moving Beyond Plan Mode with Goal-Based Directives](wiki/prompt-engineering/agent-goal-based-directives-autonomy) — confidence: 1, status: draft
@@ -1128,6 +1128,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [Android AI Edge vs Cloud 결정 프레임워크 — 온디바이스·클라우드·하이브리드 선택 기준](wiki/android-ai/android-ai-edge-vs-cloud-decision-framework) — confidence: 2, status: draft
 - [Android 백그라운드 AI 워크플로 — WorkManager 로 추론 스케줄링하기](wiki/android-ai/android-background-ai-workflow-workmanager) — confidence: 1, status: draft
 - [Android Local AI — On-Device Model Integration and Runtime Stack](wiki/android-ai/android-local-ai-model-integration-stack) — confidence: 1, status: archived
+- [Room DB와 온디바이스 Vector Search를 결합한 Android 로컬 RAG 검색 구현 방법](wiki/android-ai/android-room-db-on-device-vector-search-rag) — confidence: 1, status: draft
 - [Firebase AI Logic (구 Vertex AI in Firebase) — Android 클라이언트 SDK 통합](wiki/android-ai/firebase-ai-logic-android-client-sdk) — confidence: 1, status: draft
 - [Gemini in Android Studio — IDE 통합 AI 코딩 보조](wiki/android-ai/gemini-in-android-studio) — confidence: 1, status: draft
 - [Gemini Nano — Android 온디바이스 파운데이션 모델](wiki/android-ai/gemini-nano) — confidence: 1, status: draft
@@ -2795,6 +2796,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/aicore ↔ android-ai/on-device-llm-quantization-android-benchmarking
 - android-ai/aicore ↔ android-ai/needle-2-on-device-agentic-llm-android-application
 - android-ai/aicore ↔ android-ai/recly-on-device-ai-watch-app-pattern-analysis
+- android-ai/aicore ↔ android-ai/android-room-db-on-device-vector-search-rag
 - android-ai/android-ai-edge-vs-cloud-decision-framework ↔ android-ai/gemini-nano
 - android-ai/android-ai-edge-vs-cloud-decision-framework ↔ android-ai/firebase-ai-logic-android-client-sdk
 - android-ai/android-ai-edge-vs-cloud-decision-framework ↔ android-ai/on-device-llm-quantization-patterns-android
@@ -2819,6 +2821,10 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/android-local-ai-model-integration-stack ↔ android-ai/native-first-android-ai-development-strategy
 - android-ai/android-local-ai-model-integration-stack ↔ android-ai/needle-2-on-device-agentic-llm-android-application
 - android-ai/android-local-ai-model-integration-stack ↔ android-ai/recly-on-device-ai-watch-app-pattern-analysis
+- android-ai/android-room-db-on-device-vector-search-rag ↔ android-ai/gemini-nano
+- android-ai/android-room-db-on-device-vector-search-rag ↔ android-ai/ml-kit
+- android-ai/android-room-db-on-device-vector-search-rag ↔ context-engineering/on-device-vector-db-jit-semantic-search
+- android-ai/android-room-db-on-device-vector-search-rag ↔ harness-engineering/ai-agent-local-memory-module-session-context
 - android-ai/firebase-ai-logic-android-client-sdk ↔ infrastructure/vercel-breach-third-party-ai-oauth-supply-chain-security
 - android-ai/firebase-ai-logic-android-client-sdk ↔ infrastructure/claude-interaction-security-guidelines-endpoint-protection
 - android-ai/firebase-ai-logic-android-client-sdk ↔ infrastructure/vercel-env-oauth-security-enhancement
@@ -3373,12 +3379,10 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ android-ai/on-device-llm-quantization-patterns-android
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ context-engineering/ternlight-on-device-embedding-evaluation
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ data-engineering/vector-database-optimization-llm-rag-performance
-- context-engineering/on-device-vector-db-jit-semantic-search ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ frontend-ai/client-side-small-llm-optimization-web-utilization
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ context-engineering/rust-turbovec-jit-semantic-search-embedding-optimization
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ context-engineering/sovereign-ai-open-weight-models-strategy
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ context-engineering/weft-macos-semantic-search-index-agent-integration
-- context-engineering/on-device-vector-db-jit-semantic-search ↔ data-engineering/rag-embedding-update-pipeline-realtime-strategies
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
 - context-engineering/qwen-3-8-omni-flash-performance-integration ↔ agents/multimodal-ai-agent-tool-usage-design
 - context-engineering/qwen-3-8-omni-flash-performance-integration ↔ harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration
