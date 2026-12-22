@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1452,
+  "totalInvocations": 1453,
   "skipped": 33,
-  "searched": 1419,
-  "hit": 793,
+  "searched": 1420,
+  "hit": 794,
   "noMatch": 626,
-  "lastUpdated": "2026-12-22T19:39:34.028Z",
+  "lastUpdated": "2026-12-22T19:44:40.835Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -257,13 +257,13 @@
     "context-engineering/agentic-incident-knowledge-crystallization": 2,
     "retros/2026-05-12-cycle-312": 2,
     "journal/playbook-journal-037-pnpm-lock-yaml-ci-frozen-lockfile": 2,
-    "infrastructure/pnpm-transitive-cve-audit-gate-fix-pattern": 4,
+    "infrastructure/pnpm-transitive-cve-audit-gate-fix-pattern": 5,
     "infrastructure/github-actions-inline-script-safe-patterns": 2,
     "harness-engineering/github-actions-workflow-fix-end-to-end-checklist": 2,
     "solutions/react/2026-05-07-navlinks-setstate-in-useeffect-eslint": 6,
     "harness-engineering/agentic-batch-close-eligibility-decision-tree": 3,
     "solutions/develop-cycle-hub/2026-05-20-connections-slug-orphan-category-prefix": 2,
-    "infrastructure/pnpm-devdep-override-dual-source-lockfile-mismatch": 6,
+    "infrastructure/pnpm-devdep-override-dual-source-lockfile-mismatch": 7,
     "harness-engineering/agentic-diagnosis-source-priority-open-issue-first": 1,
     "journal/playbook-journal-035-setstate-in-effect-lesson-pending-false-positive-1": 1,
     "infrastructure/feature-flag-dead-code-cleanup-timing": 1,
@@ -554,7 +554,8 @@
     "solutions/ci-github-actions/2026-12-21-bot-merge-skips-notify-workers": 4,
     "solutions/ci-github-actions/2026-07-06-incident-auto-close-heredoc-column0-regression": 1,
     "context-engineering/typescript-content-mappers-api": 1,
-    "solutions/ci-github-actions/2026-12-20-ai-review-chain-refired-failing-bot-pr": 1
+    "solutions/ci-github-actions/2026-12-20-ai-review-chain-refired-failing-bot-pr": 1,
+    "infrastructure/pnpm-catalog-workspace-version-management": 1
   },
   "noMatchQueries": [
     {
@@ -770,6 +771,6 @@
     "statusline active-cycle 사이클 번호 표시": 1,
     "보관 글 필터 소비자마다 누락 archived 집계": 1
   },
-  "keywordSearched": 231,
-  "totalQueries": 1496
+  "keywordSearched": 232,
+  "totalQueries": 1497
 }

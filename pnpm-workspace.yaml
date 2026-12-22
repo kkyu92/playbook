@@ -9,7 +9,7 @@
 #
 # Lockfile stays lockfileVersion 9.0 — pnpm 10 and 12 both accept it frozen.
 overrides:
-  protobufjs: '>=8.4.1'
+  protobufjs: '>=8.8.0'
   shell-quote: '>=1.11.0'
   undici: '>=8.12.2'
   dompurify: '>=3.5.0'

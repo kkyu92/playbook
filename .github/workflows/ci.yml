@@ -20,18 +20,26 @@ jobs:
           node-version-file: .nvmrc
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
-      # 참고용 (실패해도 통과) — 운영 의존성 high 를 표 대신 run 요약의 경고로 남긴다.
+      # 참고용 (실패해도 통과) — 운영 의존성 high·moderate 를 표 대신 run 요약의 경고로 남긴다.
       # `pnpm audit || true` 표는 로그 안에 묻혀 sharp high 3건이 몇 주간 안 보였다 (cycle 1870).
-      - name: 운영 의존성 high 취약점 경고
+      # high 만 세던 동안 mermaid moderate 10건 (classDef CSS 주입·sanitize 누락·DoS) 이 그대로 있었다 —
+      # 위키 다이어그램은 외부 뉴스를 변환한 글에서 오므로 moderate 도 남긴다 (cycle 1871).
+      - name: 운영 의존성 high·moderate 취약점 경고
         if: ${{ !startsWith(github.head_ref, 'auto-ingest/') }}
         run: |
           pnpm audit --prod --json 2>/dev/null | node -e '
             let s=""; process.stdin.on("data",d=>s+=d).on("end",()=>{
               try {
-                const adv=Object.values(JSON.parse(s).advisories||{}).filter(a=>a.severity==="high");
-                const names=[...new Set(adv.map(a=>a.module_name))];
-                if (names.length) console.log(`::warning::운영 의존성 high ${adv.length}건 (${names.join(", ")}) — pnpm audit --prod 로 확인`);
-                else console.log("운영 의존성 high 0건");
+                const all=Object.values(JSON.parse(s).advisories||{});
+                let hit=false;
+                for (const sev of ["high","moderate"]) {
+                  const adv=all.filter(a=>a.severity===sev);
+                  if (!adv.length) continue;
+                  hit=true;
+                  const names=[...new Set(adv.map(a=>a.module_name))];
+                  console.log(`::warning::운영 의존성 ${sev} ${adv.length}건 (${names.join(", ")}) — pnpm audit --prod 로 확인`);
+                }
+                if (!hit) console.log("운영 의존성 high·moderate 0건");
               } catch { console.log("::warning::pnpm audit 응답을 해석하지 못함"); }
             });' || true
       # 아래는 실제로 배포되는 의존성의 critical 만 막는다.
