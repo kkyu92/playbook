@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1443,
+  "totalInvocations": 1445,
   "skipped": 33,
-  "searched": 1410,
-  "hit": 789,
+  "searched": 1412,
+  "hit": 791,
   "noMatch": 621,
-  "lastUpdated": "2026-12-22T19:19:52.702Z",
+  "lastUpdated": "2026-12-22T19:22:31.737Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -228,7 +228,7 @@
     "reports/week-2026-26": 1,
     "retros/2026-05-20-cycles-930-932": 9,
     "evaluation/llm-judgment-code-verification-separation-architecture": 1,
-    "context-engineering/wiki-category-migration-execution-runbook": 5,
+    "context-engineering/wiki-category-migration-execution-runbook": 7,
     "agents/ai-agent-context-window-optimization-session-longevity": 1,
     "context-engineering/agentic-context-compaction-commit-density-survival": 4,
     "agents/ai-agent-self-correction-design-principles": 1,
@@ -738,6 +738,6 @@
     "feedback-sync symlink 복사본 포크 메모리 풀 갱신 안 닿음": 1,
     "statusline active-cycle 사이클 번호 표시": 1
   },
-  "keywordSearched": 222,
-  "totalQueries": 1487
+  "keywordSearched": 224,
+  "totalQueries": 1489
 }
