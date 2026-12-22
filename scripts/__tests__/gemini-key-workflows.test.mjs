@@ -122,3 +122,92 @@ describe("gemini-key-health — 주 모델 호출", () => {
     expect(r.output).toMatch(/^unhealthy=PRIMARY \(HTTP 404\) \/ FALLBACK \(HTTP 404\)/m);
   });
 });
+
+// hub-prod job (cycle 1869): 테스트가 없던 job. 점검 경로를 바꾼 1741 이 이슈 안내 문구의 /login 을 놓쳤고,
+// 접속 실패 시 상태 코드가 000000 으로 기록됐다 → 두 단계 셸을 가짜 curl·gh·sleep 으로 실제 실행
+describe("gemini-key-health — hub-prod", () => {
+  const job = health.jobs["hub-prod"];
+  const probe = stepRun(health, "hub-prod", "허브 prod 응답 확인");
+  const report = stepRun(health, "hub-prod", "실패 시 issue");
+  let hd;
+  beforeAll(() => {
+    hd = fs.mkdtempSync(path.join(os.tmpdir(), "hub-prod-"));
+    fs.writeFileSync(
+      path.join(hd, "curl"),
+      `#!/bin/bash
+url=""; out=""
+while [ $# -gt 0 ]; do case "$1" in -o) out=$2; shift ;; http*) url=$1 ;; esac; shift; done
+echo "$url" >> "$FAKE_LOG"
+if [ "$FAKE_CODE" = "000" ]; then printf '000'; exit 7; fi
+printf 'Payment required' > "$out"; printf '%s' "$FAKE_CODE"
+`,
+      { mode: 0o755 },
+    );
+    fs.writeFileSync(path.join(hd, "sleep"), "#!/bin/bash\nexit 0\n", { mode: 0o755 });
+    fs.writeFileSync(
+      path.join(hd, "gh"),
+      `#!/bin/bash
+echo "gh $*" >> "$FAKE_LOG"
+if [ "$1 $2" = "issue list" ]; then printf '%s' "$FAKE_EXISTING"; fi
+`,
+      { mode: 0o755 },
+    );
+  });
+  afterAll(() => fs.rmSync(hd, { recursive: true, force: true }));
+
+  function sh(script, env) {
+    const log = path.join(hd, "log");
+    const out = path.join(hd, "out");
+    fs.writeFileSync(log, "");
+    fs.writeFileSync(out, "");
+    const r = spawnSync("bash", ["--noprofile", "--norc", "-eo", "pipefail", "-c", script], {
+      env: { PATH: `${hd}:${process.env.PATH}`, FAKE_LOG: log, GITHUB_OUTPUT: out, ...job.env, ...env },
+      encoding: "utf-8",
+    });
+    return { code: r.status, log: fs.readFileSync(log, "utf-8"), output: fs.readFileSync(out, "utf-8") };
+  }
+  const outVal = (output, k) => output.match(new RegExp(`^${k}=(.*)$`, "m"))?.[1];
+
+  it("점검 경로는 proxy 가 인증 없이 통과시키는 경로와 같다", () => {
+    const proxy = fs.readFileSync(path.join(process.cwd(), "src", "proxy.ts"), "utf-8");
+    expect(proxy).toContain(`pathname === "${job.env.PROBE_PATH}"`);
+  });
+
+  it("점검 URL 에 PROBE_PATH 를 쓰고 402 를 사용자 조치로 분류한다", () => {
+    const r = sh(probe, { SITE: "https://hub.example", FAKE_CODE: "402" });
+    expect(r.code).toBe(0);
+    expect(r.log.trim().split("\n")).toEqual(Array(2).fill(`https://hub.example${job.env.PROBE_PATH}`));
+    expect(outVal(r.output, "code")).toBe("402");
+    expect(outVal(r.output, "state")).toContain("402");
+  });
+
+  it("접속 실패는 000 으로 기록한다 (000000 아님)", () => {
+    const r = sh(probe, { SITE: "https://hub.example", FAKE_CODE: "000" });
+    expect(r.code).toBe(0);
+    expect(outVal(r.output, "code")).toBe("000");
+    expect(outVal(r.output, "state")).toBe("HTTP 000");
+  });
+
+  it("실패 시 기존 이슈에 코멘트하고 안내 URL 은 실제 점검 경로다", () => {
+    const r = sh(report, { CODE: "402", STATE: "402 (x)", BODY_SNIP: "Payment", SITE: "https://hub.example", FAKE_EXISTING: "6217" });
+    expect(r.code).toBe(0);
+    expect(r.log).toContain("gh issue comment 6217");
+    expect(r.log).toContain(`https://hub.example${job.env.PROBE_PATH}`);
+    expect(r.log).not.toMatch(/hub\.example\/login\b/);
+    expect(r.log).not.toContain("issue create");
+  });
+
+  it("열린 이슈가 없으면 새로 만든다", () => {
+    const r = sh(report, { CODE: "402", STATE: "402 (x)", BODY_SNIP: "", SITE: "https://hub.example", FAKE_EXISTING: "" });
+    expect(r.log).toContain("gh issue create");
+  });
+
+  it("200 이면 열린 이슈를 닫고, 없으면 아무것도 안 한다", () => {
+    const closed = sh(report, { CODE: "200", SITE: "https://hub.example", FAKE_EXISTING: "6217" });
+    expect(closed.code).toBe(0);
+    expect(closed.log).toContain("gh issue close 6217");
+    expect(closed.log).toContain(`https://hub.example${job.env.PROBE_PATH} → 200`);
+    const none = sh(report, { CODE: "200", SITE: "https://hub.example", FAKE_EXISTING: "" });
+    expect(none.log).not.toMatch(/issue (close|comment|create)/);
+  });
+});

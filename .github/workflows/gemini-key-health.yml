@@ -136,16 +136,22 @@ jobs:
 
   hub-prod:
     runs-on: ubuntu-latest
+    env:
+      # 인증 없이 열리는 페이지. 점검·이슈 안내·회복 코멘트가 모두 이 값 하나를 쓴다
+      # (cycle 1741 이 점검 경로만 바꾸고 이슈 안내는 /login 으로 남겨 둠 → cycle 1869)
+      PROBE_PATH: /admin/login
     steps:
       - name: 허브 prod 응답 확인
         id: probe
         env:
           SITE: ${{ vars.HUB_SITE_URL || 'https://playbook-virid-xi.vercel.app' }}
         run: |
-          # /admin/login = 인증 없이 열리는 페이지 (/login 은 없는 경로라 회복 후에도 404). 2회 시도 (일시 오류 흡수)
+          # /login 은 없는 경로라 회복 후에도 404. 2회 시도 (일시 오류 흡수)
           CODE=000
           for i in 1 2; do
-            CODE=$(curl -s -o /tmp/hub.txt -w "%{http_code}" --max-time 20 "$SITE/admin/login" || echo 000)
+            # 접속 실패 시 curl 이 -w 로 000 을 이미 찍으므로 `|| echo 000` 을 붙이면 000000 이 된다
+            CODE=$(curl -s -o /tmp/hub.txt -w "%{http_code}" --max-time 20 "$SITE$PROBE_PATH") || true
+            CODE=${CODE:-000}
             [ "$CODE" = "200" ] && break
             sleep 15
           done
@@ -174,12 +180,12 @@ jobs:
           RUN_URL="https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
           if [ "$CODE" = "200" ]; then
             if [ -n "$EXISTING" ]; then
-              gh issue close "$EXISTING" --comment "✅ 허브 prod 회복 확인 ($SITE/admin/login → 200). [run]($RUN_URL)"
+              gh issue close "$EXISTING" --comment "✅ 허브 prod 회복 확인 ($SITE$PROBE_PATH → 200). [run]($RUN_URL)"
             fi
             exit 0
           fi
           MSG="**상태**: ${STATE}
-          **확인 URL**: ${SITE}/login
+          **확인 URL**: ${SITE}${PROBE_PATH}
           **응답 앞부분**: \`${BODY_SNIP}\`
           [Actions run]($RUN_URL)
 

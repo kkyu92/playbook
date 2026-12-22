@@ -38,3 +38,12 @@
 - prod 는 402 로 막혀 있어 배포본 동작은 못 봤다. 로컬 `next start` 로 `/`, `/wiki`, 위키 글 1개, `/dashboard`, `/api/og`, `/feed.xml`, `/sitemap.xml` 200 과 `/admin` → 로그인 이동, `/api/admin/entries` 401 만 확인.
 - `eslint-config-next` 는 16.2.2 그대로 — 16.4.6 으로 올리면 `react-hooks/set-state-in-effect` 오류 3건 (`knowledge-graph.tsx:95`, `search-dialog.tsx:56,87`) 이 나와 이번엔 올리지 않았다.
 - moneyball 쪽은 워커 리포 몫 (TODOS 참조).
+
+## 후속 — 허브 prod 점검 경로 반쪽 수정 (2026-12-23, cycle 1869)
+
+이 커밋이 `gemini-key-health.yml` hub-prod job 의 점검 경로를 `/login` → `/admin/login` 으로 바꿨지만, 같은 job 의 이슈 본문 `**확인 URL**: ${SITE}/login` 은 그대로 남았다. #6217 에 매일 붙는 코멘트가 없는 경로를 안내하고 있었다 (402 가 풀린 뒤 누르면 404). 경로가 세 곳(점검·이슈 안내·회복 코멘트)에 따로 적혀 있었고 job 에 테스트가 없었다.
+
+- job `env.PROBE_PATH` 하나로 모으고 세 곳이 그 값을 쓰게 함.
+- 함께 발견: `CODE=$(curl ... -w "%{http_code}" ... || echo 000)` — 접속 실패 시 curl 이 이미 `000` 을 찍어서 `000000` 이 된다 (로컬 재현). `|| true` + 빈 값 기본값으로 교체.
+- 회귀 테스트 6건 (`scripts/__tests__/gemini-key-workflows.test.mjs`): 두 단계 셸을 가짜 `curl`·`gh`·`sleep` 으로 실행 + `PROBE_PATH` 가 `src/proxy.ts` 의 인증 예외 경로와 같은지. 수정 전 워크플로로 돌리면 2건 실패 확인.
+- 실제 응답 (로컬 `next dev`): `/admin/login` 200, `/login` 404, `/admin` 307.

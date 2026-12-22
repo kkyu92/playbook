@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1450,
+  "totalInvocations": 1451,
   "skipped": 33,
-  "searched": 1417,
-  "hit": 791,
+  "searched": 1418,
+  "hit": 792,
   "noMatch": 626,
-  "lastUpdated": "2026-12-22T19:32:22.461Z",
+  "lastUpdated": "2026-12-22T19:35:35.345Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -435,7 +435,7 @@
     "harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns": 1,
     "harness-engineering/llm-app-deployment-scaling-design-patterns": 1,
     "data-engineering/rag-unstructured-data-preprocessing-optimization": 1,
-    "solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed": 6,
+    "solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed": 7,
     "frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns": 2,
     "frontend-ai/real-time-ai-interactive-frontend-components": 1,
     "frontend-ai/ai-powered-personalized-ux-implementation": 2,
@@ -769,6 +769,6 @@
     "statusline active-cycle 사이클 번호 표시": 1,
     "보관 글 필터 소비자마다 누락 archived 집계": 1
   },
-  "keywordSearched": 229,
-  "totalQueries": 1494
+  "keywordSearched": 230,
+  "totalQueries": 1495
 }
