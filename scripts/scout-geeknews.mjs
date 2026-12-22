@@ -20,7 +20,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { fetchGeekNews, parseAtomFeed } from "./lib/rss-fetch.mjs";
+import { fetchGeekNews, parseAtomFeed, feedCoverage } from "./lib/rss-fetch.mjs";
 import { generateStructured, wrapExternalContent } from "./lib/gemini-client.mjs";
 import { generateCustomEntry, appendGithubOutput } from "./generate-lesson.mjs";
 import { KNOWLEDGE_CATEGORIES } from "./lib/categories.mjs";
@@ -313,6 +313,26 @@ ${match.action_plan}
   }
 }
 
+// 실행 간격 — cloudflare-worker/src/worker.ts 의 daily-ingest dispatch 주기와 같아야 한다 (현재 UTC 21시 하루 1회).
+const SCOUT_INTERVAL_HOURS = Number(process.env.SCOUT_INTERVAL_HOURS) || 24;
+
+/** 피드가 직전 실행 이후를 다 덮지 못하면 run 경고 + 요약에 놓친 규모를 남긴다 (cycle 1873). */
+function reportFeedCoverage(allArticles) {
+  const c = feedCoverage(allArticles, { now: Date.now(), intervalHours: SCOUT_INTERVAL_HOURS });
+  if (!c) {
+    console.log("::warning::피드 published 를 하나도 읽지 못해 커버리지 측정 불가 — 피드 형식 변경 의심");
+    return;
+  }
+  const line = `피드 커버리지 ${Math.round(c.ratio * 100)}% — ${allArticles.length}건이 ${c.spanHours.toFixed(1)}시간치, 실행 간격 ${SCOUT_INTERVAL_HOURS}시간 → 평가 못 한 기사 약 ${c.estimatedMissed}건`;
+  console.log(`   📏 ${line}`);
+  if (c.estimatedMissed > 0) {
+    console.log(`::warning::${line} (피드는 최신 20개만 줌 — 실행을 더 자주 하지 않으면 회복 불가)`);
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n> ⚠️ ${line}\n\n`);
+    }
+  }
+}
+
 // ─── Main ─────────────────────────────────────────────────────
 
 async function main() {
@@ -323,6 +343,7 @@ async function main() {
   const allArticles = parseAtomFeed(xml);
   const articles = allArticles.slice(0, ARTICLES_CAP);
   console.log(`   ${allArticles.length}개 기사 파싱 → ${articles.length}개 cap 적용\n`);
+  reportFeedCoverage(allArticles);
 
   if (articles.length === 0) {
     console.log("ℹ️ 기사 없음. 종료.");

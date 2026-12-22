@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseAtomFeed } from "../lib/rss-fetch.mjs";
+import { parseAtomFeed, feedCoverage } from "../lib/rss-fetch.mjs";
 
 // 실 피드 (news.hada.io/rss/news, 2026-12-14) 는 속성을 작은따옴표로 씀.
 // 큰따옴표만 잡던 정규식 때문에 scout 이슈·entry 의 원문 링크가 전부 빈 값이었음 (cycle 1659).
@@ -29,5 +29,44 @@ describe("parseAtomFeed", () => {
 
   it("feed 레벨 link 가 아닌 entry 안 link 를 씀", () => {
     expect(parseAtomFeed(singleQuoteFeed)[0].link).not.toBe("https://news.hada.io");
+  });
+});
+
+// 2026-12-23 06:00 KST 직전 실제 피드의 published 20개 (cycle 1873). 피드는 페이지 넘김이 없어 항상 최신 20개 — 약 13시간치.
+const realPublished = [
+  "2026-12-23T03:31:55+09:00", "2026-12-23T02:43:29+09:00", "2026-12-23T02:40:29+09:00", "2026-12-23T02:37:29+09:00",
+  "2026-12-23T01:36:36+09:00", "2026-12-23T01:33:36+09:00", "2026-12-22T23:31:14+09:00", "2026-12-22T22:49:54+09:00",
+  "2026-12-22T22:31:56+09:00", "2026-12-22T22:02:09+09:00", "2026-12-22T20:38:08+09:00", "2026-12-22T20:35:08+09:00",
+  "2026-12-22T19:55:35+09:00", "2026-12-22T19:30:58+09:00", "2026-12-22T18:37:11+09:00", "2026-12-22T18:34:11+09:00",
+  "2026-12-22T16:51:44+09:00", "2026-12-22T16:31:08+09:00", "2026-12-22T15:33:25+09:00", "2026-12-22T14:29:57+09:00",
+];
+const realArticles = realPublished.map((published, i) => ({ title: `기사 ${i}`, link: "", published, description: "" }));
+const at = (iso) => new Date(iso).getTime();
+
+describe("feedCoverage", () => {
+  it("실제 피드: 06:00 KST 하루 1회 실행이면 직전 24시간 중 약 15.5시간치만 보고, 놓친 기사를 추정한다", () => {
+    const c = feedCoverage(realArticles, { now: at("2026-12-23T06:00:00+09:00"), intervalHours: 24 });
+    expect(c.spanHours).toBeCloseTo(15.5, 1);
+    expect(c.ratio).toBeLessThan(0.7);
+    // 15.5시간에 20건 → 남은 8.5시간에 약 11건
+    expect(c.estimatedMissed).toBeGreaterThanOrEqual(10);
+    expect(c.estimatedMissed).toBeLessThanOrEqual(12);
+  });
+
+  it("실행 간격이 피드 범위 안이면 놓친 기사 0", () => {
+    const c = feedCoverage(realArticles, { now: at("2026-12-23T06:00:00+09:00"), intervalHours: 8 });
+    expect(c.ratio).toBe(1);
+    expect(c.estimatedMissed).toBe(0);
+  });
+
+  it("가장 오래된 기사가 배열 끝이 아니어도 최소값을 쓴다", () => {
+    const shuffled = [...realArticles].reverse();
+    const c = feedCoverage(shuffled, { now: at("2026-12-23T06:00:00+09:00"), intervalHours: 24 });
+    expect(c.spanHours).toBeCloseTo(15.5, 1);
+  });
+
+  it("published 가 하나도 없으면 측정 불가 (null) — 0건으로 꾸미지 않는다", () => {
+    const c = feedCoverage([{ title: "x", published: "" }], { now: Date.now(), intervalHours: 24 });
+    expect(c).toBeNull();
   });
 });

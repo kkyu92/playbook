@@ -27,6 +27,11 @@
 **그때까지**: content 가 바뀌는 push 마다 이 워커 전달만 실패하고 #6218 에 코멘트가 쌓인다 (이제 사유 포함). 누락분은 사이클이 로컬 인증으로 수동 전달 — 1705(21건), 1725(16건), 1807(12건, run #67·#68 범위 `4ef4de38...3be9ebbc`) 전달 완료. 다음 수동 전달은 `3be9ebbc` 이후 실패 run 부터 — #6218 의 실패 코멘트에 적힌 base_sha 로 `git diff --name-only --diff-filter=AM <base>...<head> -- 'content/**.mdx' | node scripts/notify-workers.mjs` 를 돌려 silver-autopilot 버킷만 #2 에 코멘트. **cycle 1826**: run #69(`599bb198...21ef0a35`) 미전달 + 봇 병합 누락분 백필 태깅 커밋(`969e6f4a`, silver 5건)도 다음 push 의 실패 run 에 포함됨 — 그 run base 부터 함께 전달. **cycle 1834**: `599bb198...ce0e871a`(run #69 + 1826 백필 포함 로컬 미push 분) silver 80건 전달 완료. 다음 batch push 의 실패 run 은 'cycle 1834 retro' 커밋까지 이미 전달된 범위 — 그 뒤 커밋부터만 전달. **cycle 1845**: run #70·#71 범위 `16d780fd...7b985c25`(1834 retro 뒤 ~ 12/21 태깅 커밋) silver 3건 전달 완료 — 다음은 `7b985c25` 뒤 커밋부터. 보관(archived) 글은 이제 notify-workers.mjs 가 뺀다.
 **관련**: `docs/solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed.md`
 
+## [P2] 긱뉴스 스카우트가 하루 기사의 절반 가까이를 못 봄 — 실행 빈도 결정 필요 (cycle 1873, 2026-12-23)
+**실측**: 피드(`news.hada.io/rss/news`)는 페이지 넘김 없이 항상 최신 20개만 준다 (`?page=` `?limit=` 무시, feedburner 동일, HTML `/new?page=2` 는 2건뿐). 12-23 기준 20개 = 약 13~15시간치. 스카우트는 하루 1회(06:00 KST)라 직전 24시간 중 9~10시간치(약 11~13건)를 평가 없이 넘긴다 — 주로 낮 시간대. topic id 증가로 본 게시량은 하루 약 60 id(공개 기사 약 45건). 실행은 매번 success.
+**이번 사이클 조치**: `scout-geeknews.mjs` 가 실행마다 `📏 피드 커버리지 N%` 를 찍고 놓친 추정 건수를 run 경고·요약에 남긴다 (해결 아님, 가시화).
+**결정할 것**: `cloudflare-worker/src/worker.ts` 에서 스카우트만 하루 3회(8시간 간격, 예: UTC 05·13·21) dispatch. 필요한 변경 — (1) `daily-ingest-geeknews.yml` 에 `scout_only` 입력 추가 (gap-pull·manifest PR 은 하루 1회 유지) (2) worker 시각 분기 추가 + 배포 (3) 스카우트 env `SCOUT_INTERVAL_HOURS=8`. Gemini 호출은 스카우트 1회당 매칭 1건 + entry 생성 최대 2건(PLAYBOOK_HIGH_CAP)이라 하루 최대 +6건 — entry 생성 상한을 하루 단위로 유지할지도 함께 결정. worker 배포가 사용자 영역이라 보류. 하지 않기로 하면 경고 문구의 "회복 불가" 를 받아들이는 것.
+
 ## [DONE 2026-12-17 cycle 1759] 코드 예제의 gpt-4o·gpt-4o-mini 교체 — 2027-01-14 종료 (cycle 1752)
 
 **상태**: ✅ 활성 글 56개 교체 (`99d2696e`). `RETIRING_MODELS` 도 활성 글 검사(vitest) 대상이 되어 규칙을 옮길 필요가 없어짐.
