@@ -194,6 +194,7 @@ feedback-sync stats
 3. **GEMINI_API_KEY plaintext in plist**: TODO macOS keychain 마이그레이션.
 4. **Cascade detector substring match**: 동명 슬러그 false positive 가능. Cascade report 는 박제만 — 자동 처리 안 함.
 5. **PATH 미설정**: `~/.local/share/feedback-sync/bin` 을 `~/.zshrc` 의 PATH 에 추가 필요.
+6. **장비 이전·폴더 복사가 링크를 풀어 복사본으로 만든다** (2026-12-23 발견): 12-09 PC 이전 뒤 moneyball 메모리의 공용 규칙 25개가 링크가 아닌 복사본이었다. 데몬은 매 5분 성공(57건 skipped), `status` 도 경고 0 — 2주간 moneyball 은 풀 갱신을 못 받았고, 그사이 `feedback_deploy_strategy` 는 허브(풀)와 moneyball(복사본)에서 따로 고쳐져 갈라졌다. `repair` 도 실제 파일을 '없음' 으로 오판해 `EEXIST` 로 죽는 상태여서 복구 수단이 없었다. 지금은 `status` 가 복사본(같은 내용/갈라짐)을 경고하고, `repair` 는 같은 내용만 링크로 바꾸고 갈라진 것은 `--include-diverged` 없이는 두지 않는다. **장비 이전 뒤엔 `feedback-sync status` 의 Warnings 부터 확인.**
 
 ## 관련
 

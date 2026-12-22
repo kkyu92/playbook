@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1432,
+  "totalInvocations": 1434,
   "skipped": 33,
-  "searched": 1399,
-  "hit": 780,
-  "noMatch": 619,
-  "lastUpdated": "2026-12-22T18:23:55.480Z",
+  "searched": 1401,
+  "hit": 781,
+  "noMatch": 620,
+  "lastUpdated": "2026-12-22T18:41:12.575Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -234,7 +234,7 @@
     "agents/ai-agent-self-correction-design-principles": 1,
     "agents/ai-agent-transparent-execution-knowledge-integration": 1,
     "harness-engineering/github-actions-workflow-zero-second-failure-diagnosis": 5,
-    "harness-engineering/github-actions-0s-failure-self-report-blind-spot": 6,
+    "harness-engineering/github-actions-0s-failure-self-report-blind-spot": 7,
     "harness-engineering/branched-state-origin-main-targeted-fix-bypass": 4,
     "context-engineering/agentic-branched-state-production-content-lag": 6,
     "harness-engineering/github-actions-cross-workflow-version-consistency-audit": 3,
@@ -551,7 +551,8 @@
     "reports/week-2026-31": 1,
     "journal/playbook-journal-093-ci-main-3-incident-combo-check-data-5s-timeout-fla": 1,
     "solutions/ci-github-actions/2026-12-16-audit-step-or-true-hid-critical-advisories": 1,
-    "solutions/ci-github-actions/2026-12-21-bot-merge-skips-notify-workers": 2
+    "solutions/ci-github-actions/2026-12-21-bot-merge-skips-notify-workers": 2,
+    "solutions/ci-github-actions/2026-07-06-incident-auto-close-heredoc-column0-regression": 1
   },
   "noMatchQueries": [
     {
@@ -692,6 +693,12 @@
       "timestamp": "2026-12-22T18:23:51.565Z",
       "topScore": 0.4835,
       "mode": "keyword"
+    },
+    {
+      "query": "feedback-sync symlink 복사본 포크 메모리 풀 갱신 안 닿음",
+      "timestamp": "2026-12-22T18:41:12.574Z",
+      "topScore": 0.1566,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -720,8 +727,9 @@
     "draft 초안 공개 필터 NODE_ENV 그래프": 1,
     "sitemap RSS 초안 보관 공개 기준": 1,
     "reports 폴더 지식 글 이동 보관": 1,
-    "workers 태깅 미지정 소급 backfill 워커 알림": 1
+    "workers 태깅 미지정 소급 backfill 워커 알림": 1,
+    "feedback-sync symlink 복사본 포크 메모리 풀 갱신 안 닿음": 1
   },
-  "keywordSearched": 211,
-  "totalQueries": 1476
+  "keywordSearched": 213,
+  "totalQueries": 1478
 }
