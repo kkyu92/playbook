@@ -2,12 +2,12 @@
 
 코드 게이트 승격: ✅ 완료 — `.claude/commands/ci-github-actions-guard.md` (2026-05-07, cycle 141)
 
-## 종합 (19건, 최종 갱신 2026-12-20)
+## 종합 (20건, 최종 갱신 2026-12-23)
 
 - **재발 횟수**: 28건+ (notify-workers 계열 4건 + billing-block 3 레포 + MockResult<T> type 재발 6건 + PR branch old-base audit 1건 + push race BRANCHED block 5건 + compareModels-shadow test sync gap 1건 + knip cleanup lockfile drift 1건 + worker unconditional inject test mismatch 5건 + issue body control chars jq parse 2건 + heredoc column-0 회귀 20+ 연속 + moneyball combo-check timeout 2건 + unpushed fix 재발 4건+)
 - **현재 최선 해결책**: `docs/solutions/ci-github-actions/` 개별 solution 참조
 - **코드 게이트 승격**: ✅ 완료 — `.claude/commands/ci-github-actions-guard.md` (2026-05-07)
-- **마지막 발생**: 2026-11-09 (로컬 전용 fix 가 unpush 상태라 origin 기반 daily-ingest PR 마다 같은 assertion 재발, cycle 1609)
+- **마지막 발생**: 2026-12-21 (봇이 병합한 Daily Ingest 글이 워커 태깅·알림에서 빠짐 — GITHUB_TOKEN 재귀 방지 3회째, cycle 1826)
 - **승격 후 재발 추적 (2026-12-14, cycle 1680)**: 승격(2026-05-07) 이후 #11~#13 이 이 문서에 반영 안 된 채 쌓여 있었음 — 승격 스캔은 "승격 완료" 카테고리를 다시 안 보기 때문. `scripts/lib/solution-scan.mjs` 의 compiled-truth 미반영 검사가 `pnpm run lint:wiki` (Compiled Truth Drift) 와 `scan-promotions` 에 노출.
 
 ### 주요 교훈 요약
@@ -28,8 +28,12 @@
 | 12 | moneyball `combo-check-data.test.ts` 5000ms timeout — CI 러너 경합 시 단일 테스트만 간헐 초과 | 해당 테스트 timeout 상향 또는 로딩 최적화 (moneyball 워커 영역, R6 외부 레포) | 2회 (hub #4732/#4880, 2026-10-19~20) |
 | 13 | 로컬 전용 fix 가 unpush → origin 기반으로 매일 새로 만드는 브랜치마다 같은 버그 재발 | fix 판정 기준을 `git merge-base --is-ancestor <sha> origin/main` 로. 회전 끝 `batch-push.sh` 자동 push (2026-12-10) + stale auto-ingest PR 경보 | 4회+ (PR #5589~#5693, cycle 1603→1609) — 메타 #4 의 3번째 사례 |
 | 14 | Push 정책 전환(PR 없이 main 직접 커밋) 후 PR 이벤트 전용 워크플로가 0회 실행으로 정지 + 얕은 checkout(`fetch-depth: 5`)이 큰 batch push 의 before SHA 를 못 찾아 `|| true` 로 빈 diff → "변경 없음" success | 태깅을 push 트리거 워크플로에 흡수 + full checkout. **게이트**: `workflow-yaml-parse.test.mjs` "PR 전용 트리거" 테스트 — 자동 트리거가 `pull_request*` 뿐인 워크플로 실패 (첫 실행에서 `auto-cross-update-shadow.yml` 검출 → 폐기) | 3회 (cycle 1692 대시보드 지표 / 1693 auto-workers-tag / 1694 notify-workers, 2026-12-14) |
+| 15 | notify-workers 워커별 루프가 라벨 생성 오류를 삼켜 한 워커만 사유 없이 "label not found" | 워커별 실패 격리 + `only_worker` 재전달 입력 + 단계 실행 테스트 | 같은 워크플로 오류 삼킴 2회째 (cycle 1705) |
+| 16 | `pnpm audit ... \|\| true` 가 운영 의존성 critical 권고를 5개월 가림 | 운영 의존성 critical 만 막는 CI 단계. 워크플로 전체 `\|\| true` 36곳은 하나씩 확인 (아래 게이트 판단) | 오류 삼킴 3회째 (cycle 1741) |
+| 17 | auto-connections 가 auto-ingest 에서 결함 3개가 겹쳐 한 번도 동작 안 했는데 exit 0 | 할 일을 못 하면 exit 1 + 워크플로와 같은 입력으로 통째로 실행하는 테스트 | "success 인데 실물은 빔" 계열 (cycle 1754) |
 | 18 | 월 1회 워크플로가 두 달 연속 실패했는데 감시 목록(2개)에 없어 45일간 모름. 직접 원인은 이슈 본문 65,536자 초과 — 새로 만들 때만 걸리고 기존 이슈 수정은 통과해서, 이슈를 닫은 다음 달부터 실패 | 본문에 싣는 행 수 제한. **게이트**: `find-failing-workflows.mjs` 가 매일 활성 워크플로 전부에서 첫 실패 후 24시간 넘게 성공이 없는 것을 이슈로 알림 | 2회 (2026-11-01·12-01, [상세](2026-12-17-monthly-workflow-failed-unnoticed-issue-body-limit.md), cycle 1755) |
 | 19 | 봇 PR 재발화 chain(`ai-review-chain`)에 멈춤 조건이 없어, Test Gate 실패한 Journal PR 에 auto-ingest 가 끝날 때마다 같은 내용의 빈 커밋 + 실패 코멘트가 쌓임 (#5485: 커밋 100·코멘트 377). chain 은 매번 success | 대상 PR HEAD 가 이미 재발화 커밋이면 skip (입력이 바뀔 때만 재시도). 막힌 PR 은 stale PR 경보가 알림. 게이트: `ai-review-chain-step.test.mjs` | 4회 (PR #5456/#5461/#5485/#5951, 2026-11-02~12-10, cycle 1805) — `2026-12-20-ai-review-chain-refired-failing-bot-pr` |
+| 20 | 봇(`ai-review.yml`, GITHUB_TOKEN)이 squash 병합한 Daily Ingest 글 17건이 notify-workers push 트리거를 못 깨워 태깅·알림에서 통째로 빠짐. 다음 사람 push 의 before 는 이미 병합 뒤라 범위 밖 | 병합 step 이 SHA 를 출력하고 바로 뒤에서 `gh workflow run notify-workers.yml -f base_sha=<sha>~1` (dispatch 는 GITHUB_TOKEN 으로도 실행됨). 게이트: `notify-workers-trigger.test.mjs` | GITHUB_TOKEN 재귀 방지 3회째 (Vercel 배포 · ai-review · notify-workers), cycle 1826 — `2026-12-21-bot-merge-skips-notify-workers` |
 
 ### 메타 패턴
 
@@ -65,6 +69,8 @@
 16. [2026-12-16 — audit step `|| true` hid critical advisories](2026-12-16-audit-step-or-true-hid-critical-advisories.md) — "오류 삼킴으로 신호 소실" 3회째 (#14·#15 에 이어). 일시 장애용 `|| true` 가 되돌릴 조건 없이 5개월 남아 운영 의존성 critical 5건을 가림. 운영 의존성 critical 만 막는 CI 단계 추가 (cycle 1741)
 17. [2026-12-17 — auto-connections never ran (exit 0)](2026-12-17-auto-connections-never-ran-exit-0.md) — 결함 3개가 겹쳐 자동 연결이 한 번도 동작하지 않았는데 success 로 표시. 실패를 exit 1 로 바꾸고 워크플로와 같은 입력으로 통째로 실행하는 테스트 추가 (cycle 1754)
 18. [2026-12-17 — monthly workflow failed unnoticed, issue body limit](2026-12-17-monthly-workflow-failed-unnoticed-issue-body-limit.md) — 월 1회 작업 실패를 45일간 모름. 게이트: `find-failing-workflows.mjs` (cycle 1755)
+19. [2026-12-20 — ai-review-chain refired failing bot PR](2026-12-20-ai-review-chain-refired-failing-bot-pr.md) — 멈춤 조건 없는 재발화 chain 이 막힌 봇 PR 에 커밋 100·코멘트 377 (cycle 1805)
+20. [2026-12-21 — bot merge skips notify-workers](2026-12-21-bot-merge-skips-notify-workers.md) — GITHUB_TOKEN 병합이 push 트리거를 못 깨워 Daily Ingest 글 17건 태깅·알림 누락 (cycle 1826)
 
 ## 승격 후보 분석
 
@@ -86,3 +92,7 @@
 > 2026-12-16 게이트 판단 (cycle 1744) — #16 은 기존 게이트로 못 막는다. YAML 파싱 테스트와 guard skip cascade 테스트는 구문과 `if` 조건만 보고, 명령 끝의 `|| true` 는 보지 않는다. cycle 1741 이 넣은 CI 단계는 감사(audit) 한 곳만 덮는다. 워크플로 전체에 `|| true` 36곳, `continue-on-error` 3곳이 있어 (2026-12-16 `grep -c` 실측) 일괄 금지 테스트는 넣지 않았다 — 36곳 중 어느 것이 신호를 가리는지는 아직 하나씩 보지 않았다.
 >
 > 2026-12-17 (cycle 1747) — `|| true` 와 `continue-on-error` 를 코드로 훑었다. 대부분 라벨 생성이고, 나머지도 빈 값 처리·재시도 중간 단계이거나 뒤에 별도 경보가 있다 (일일 수집은 부분 실패 이슈 단계가 있음). 새로 고칠 곳은 찾지 못했다. 실제 실패를 일으켜 본 것은 아니다.
+>
+> 2026-12-23 게이트 판단 (cycle 1863) — #20 의 게이트는 `pulls.merge(` 로 병합하는 job 만 봤다. GITHUB_TOKEN 으로 main 에 직접 `git push` 하는 job 이 4개 더 있는데 (auto-ingest · curate-routine · weekly-report · notify-workers) 검사 밖이었다. 실측: weekly-report 52주차(`6628c7df`)는 run #70 의 base 보다 앞이라 실제로 범위 밖이었고, 1826 이 수동으로 `workers: []` 태깅. 4개 모두 지금은 알림이 필요 없다 (main 직접 push 는 raw-sources/ 만이거나, 워커 대상이 아닌 reports/). 그래서 dispatch 를 넣지 않고 `notify-workers-trigger.test.mjs` 에 "main 에 push 하는 job 은 dispatch 하거나 `MAIN_PUSH_EXEMPT` 에 이유를 적는다" 검사를 추가했다 — 새 워크플로가 content/ 를 main 에 push 하면 이유 없이는 통과 못 한다. 가짜 워크플로로 실패 확인.
+>
+> 같은 날 발견: 이 문서의 표에 #15~#17 행이, 목록에 #19 가 빠져 있었다. 미반영 검사(`findUnreflected`)는 파일명이 본문 어디든 한 번 나오면 통과라서, 목록에만 있고 표에 없는 경우를 못 잡는다. 표와 목록을 둘 다 강제할지는 아직 정하지 않음 (지금은 손으로 맞춤).

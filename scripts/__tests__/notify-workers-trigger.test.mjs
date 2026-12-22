@@ -60,3 +60,36 @@ describe("GITHUB_TOKEN 병합 뒤 워커 알림", () => {
     expect(dispatchBypass).toBeLessThan(botSkip);
   });
 });
+
+// cycle 1863: 병합(pulls.merge) 말고도 GITHUB_TOKEN 으로 main 에 직접 `git push` 하는 job 이 4개 있다.
+// 위 검사는 병합만 봐서, 새로 content/ 를 main 에 push 하는 워크플로가 생겨도 조용히 통과했다.
+// → main 에 push 하는 job 은 notify-workers 를 dispatch 하거나, 아래 목록에 이유를 적어야 한다.
+const MAIN_PUSH_EXEMPT = {
+  "notify-workers.yml:notify": "알림을 보내는 쪽 자신 — 태깅 커밋을 push 한 뒤 같은 job 에서 알림",
+  "auto-ingest.yml:auto-ingest": "main 직접 push 는 raw-sources/ 만. content/ 는 PR 브랜치로 가서 ai-review 병합 뒤 dispatch",
+  "curate-routine.yml:curate": "raw-archive.mjs 는 raw-sources/ 만 옮긴다 (content/ add 는 방어용)",
+  "weekly-report.yml:generate-report": "reports/ 는 워커 대상이 아니다 — 48편 중 45편이 workers 없음, cycle 1826 은 52주차를 workers: [] 로 태깅",
+};
+
+function mainPushJobs() {
+  return fs.readdirSync(WORKFLOWS).filter((f) => f.endsWith(".yml")).flatMap((file) =>
+    Object.entries(load(file).jobs ?? {})
+      .filter(([, job]) => (job.steps ?? []).some((s) => /git push origin (HEAD:)?main\b/.test(s.run ?? "")))
+      .map(([name, job]) => ({ key: `${file}:${name}`, job })),
+  );
+}
+
+describe("GITHUB_TOKEN 으로 main 에 직접 push 하는 job", () => {
+  it("notify-workers 를 dispatch 하거나 예외 이유가 적혀 있다", () => {
+    const missing = mainPushJobs()
+      .filter(({ key }) => !MAIN_PUSH_EXEMPT[key])
+      .filter(({ job }) => !(job.steps ?? []).some((s) => /gh workflow run notify-workers\.yml/.test(s.run ?? "")))
+      .map(({ key }) => key);
+    expect(missing, "content/ 를 바꾸면 dispatch 추가, 아니면 MAIN_PUSH_EXEMPT 에 이유").toEqual([]);
+  });
+
+  it("예외 목록에 사라진 job 이 남아 있지 않다", () => {
+    const keys = new Set(mainPushJobs().map(({ key }) => key));
+    expect(Object.keys(MAIN_PUSH_EXEMPT).filter((k) => !keys.has(k))).toEqual([]);
+  });
+});
