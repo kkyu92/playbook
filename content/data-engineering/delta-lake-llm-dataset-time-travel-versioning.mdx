@@ -9,12 +9,14 @@ tags:
   - time-travel
   - data-engineering
 confidence: 1
-connections: [data-engineering/llm-dataset-construction-versioning-strategies, evaluation/llm-input-output-data-pipeline-design-patterns, harness-engineering/large-scale-llm-harness-deployment-operation-patterns]
+connections: [data-engineering/llm-dataset-construction-versioning-strategies, evaluation/llm-input-output-data-pipeline-design-patterns, harness-engineering/large-scale-llm-harness-deployment-operation-patterns, data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync]
 status: draft
 description: 대규모 비정형 데이터 파이프라인에서 Delta Lake의 타임 트래블 기능을 활용해 LLM 학습 데이터셋의 이력 추적과 재현성을 보장하는 엔지니어링 패턴
 type: entry
 source: gap-pull
-workers: [blog-autopilot, silver-autopilot]
+workers:
+  - blog-autopilot
+  - silver-autopilot
 ---
 
 대규모 언어 모델(Large Language Models) 학습 파이프라인에서 데이터셋의 재현성(Reproducibility)과 이력 추적(Lineage Tracking)은 모델 성능의 안정성을 결정짓는 핵심 요소이다. 비정형 텍스트와 멀티모달 데이터가 지속적으로 정제 및 필터링되는 과정에서, 특정 시점의 데이터 상태를 완벽히 복원하지 못하면 모델의 회귀 테스트나 디버깅이 불가능해진다. Delta Lake 기반의 타임 트래블(Time Travel)과 버전 관리 패턴은 스토리지 계층에서 ACID 트랜잭션을 보장하며 이 문제를 해결한다.
