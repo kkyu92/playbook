@@ -180,13 +180,12 @@ jobs:
         if: steps.sync.outputs.status != 'conflict'
         run: pnpm install --frozen-lockfile
 
-      - name: 🔒 Test Gate (audit + vitest + build)
+      # 의존성 감사는 ci.yml 이 맡는다 (pull_request + main push). 여기서 돌던 `pnpm audit || true` 는
+      # 같은 표를 로그에 한 번 더 찍을 뿐 아무도 안 봤다 — 12-21 run 에 high 3건이 그대로 묻혀 있었다 (cycle 1870).
+      - name: 🔒 Test Gate (vitest + build)
         id: test_gate
         if: steps.sync.outputs.status != 'conflict'
         run: |
-          echo "::group::security audit"
-          pnpm audit --audit-level high || true
-          echo "::endgroup::"
           echo "::group::vitest"
           pnpm test
           echo "::endgroup::"
@@ -343,30 +342,14 @@ jobs:
           git push origin HEAD:${{ github.ref_name }} --force-with-lease
           echo "✅ Re-triggered auto-merge via force-push (race condition recovery)"
 
-      # ── 머지 후 Vercel 배포 트리거 ──
-      # GITHUB_TOKEN으로 만든 squash merge는 Vercel webhook을 발동시키지 않음.
-      # Journal 021 — GITHUB_TOKEN deploy chain gap 패턴.
-      # Vercel API로 직접 배포를 트리거하여 프로덕션 배포 보장.
-      # Vercel Deploy Hook으로 프로덕션 배포 트리거.
-      # VERCEL_DEPLOY_HOOK은 Vercel 대시보드 > Settings > Git > Deploy Hooks에서 생성.
-      # 형식: https://api.vercel.com/v1/integrations/deploy/prj_xxx/yyy
-      # 설정 안 되어 있으면 이 스텝은 조용히 스킵.
-      - name: Trigger Vercel Deploy
-        if: steps.merge.outputs.merged == 'true'
-        env:
-          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
-        run: |
-          if [ -n "$VERCEL_DEPLOY_HOOK" ]; then
-            curl -s -X POST "$VERCEL_DEPLOY_HOOK" > /dev/null 2>&1
-            echo "✅ Vercel production deploy triggered via deploy hook"
-          else
-            echo "⚠️ VERCEL_DEPLOY_HOOK secret not set — Vercel deploy not triggered"
-            echo "   Vercel 대시보드 > Settings > Git > Deploy Hooks에서 hook 생성 후"
-            echo "   GitHub repo secrets에 VERCEL_DEPLOY_HOOK으로 추가하세요"
-          fi
+      # ── Vercel 배포는 Vercel GitHub App 이 직접 한다 (cycle 1870) ──
+      # 예전엔 "GITHUB_TOKEN 머지는 Vercel 을 못 깨운다" 는 전제로 VERCEL_DEPLOY_HOOK 을 POST 했지만
+      # secret 이 한 번도 설정되지 않아 매번 '설정하라' 안내만 찍었다. 실제로는 2026-12-11 21:05 봇 머지
+      # 28ae32b8 (Daily Ingest #6199) 을 Vercel 이 21:09 Production 배포했다 — hook 을 넣으면 배포가 2번
+      # 나가 일 100회 한도를 두 배로 쓴다. 아래 notify-workers 의 gap 은 Actions 규칙이라 별개로 실재한다.
 
       # ── 머지 후 워커 알림 (cycle 1826) ──
-      # GITHUB_TOKEN merge 는 notify-workers.yml 의 push 트리거도 못 깨운다 (위 Vercel 과 같은 gap).
+      # GITHUB_TOKEN merge 는 notify-workers.yml 의 push 트리거를 못 깨운다 (Actions 재귀 방지 규칙).
       # 다음 사람 push 의 before 는 이 머지 뒤라서 Daily Ingest 새 글이 workers 태깅·알림에서
       # 통째로 빠졌다 (2026-12-13~20 신규 17건 전부 미태깅). workflow_dispatch 는 GITHUB_TOKEN 으로도
       # 새 run 을 만든다. content 변경이 없으면 notify-workers 가 스스로 skip.

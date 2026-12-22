@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1451,
+  "totalInvocations": 1452,
   "skipped": 33,
-  "searched": 1418,
-  "hit": 792,
+  "searched": 1419,
+  "hit": 793,
   "noMatch": 626,
-  "lastUpdated": "2026-12-22T19:35:35.345Z",
+  "lastUpdated": "2026-12-22T19:39:34.028Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -551,9 +551,10 @@
     "reports/week-2026-31": 1,
     "journal/playbook-journal-093-ci-main-3-incident-combo-check-data-5s-timeout-fla": 1,
     "solutions/ci-github-actions/2026-12-16-audit-step-or-true-hid-critical-advisories": 1,
-    "solutions/ci-github-actions/2026-12-21-bot-merge-skips-notify-workers": 3,
+    "solutions/ci-github-actions/2026-12-21-bot-merge-skips-notify-workers": 4,
     "solutions/ci-github-actions/2026-07-06-incident-auto-close-heredoc-column0-regression": 1,
-    "context-engineering/typescript-content-mappers-api": 1
+    "context-engineering/typescript-content-mappers-api": 1,
+    "solutions/ci-github-actions/2026-12-20-ai-review-chain-refired-failing-bot-pr": 1
   },
   "noMatchQueries": [
     {
@@ -769,6 +770,6 @@
     "statusline active-cycle 사이클 번호 표시": 1,
     "보관 글 필터 소비자마다 누락 archived 집계": 1
   },
-  "keywordSearched": 230,
-  "totalQueries": 1495
+  "keywordSearched": 231,
+  "totalQueries": 1496
 }

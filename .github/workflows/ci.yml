@@ -20,10 +20,21 @@ jobs:
           node-version-file: .nvmrc
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
-      - name: Run pnpm audit
+      # 참고용 (실패해도 통과) — 운영 의존성 high 를 표 대신 run 요약의 경고로 남긴다.
+      # `pnpm audit || true` 표는 로그 안에 묻혀 sharp high 3건이 몇 주간 안 보였다 (cycle 1870).
+      - name: 운영 의존성 high 취약점 경고
         if: ${{ !startsWith(github.head_ref, 'auto-ingest/') }}
-        run: pnpm audit --audit-level high || true
-      # 위 단계는 참고용 (실패해도 통과). 아래는 실제로 배포되는 의존성의 critical 만 막는다.
+        run: |
+          pnpm audit --prod --json 2>/dev/null | node -e '
+            let s=""; process.stdin.on("data",d=>s+=d).on("end",()=>{
+              try {
+                const adv=Object.values(JSON.parse(s).advisories||{}).filter(a=>a.severity==="high");
+                const names=[...new Set(adv.map(a=>a.module_name))];
+                if (names.length) console.log(`::warning::운영 의존성 high ${adv.length}건 (${names.join(", ")}) — pnpm audit --prod 로 확인`);
+                else console.log("운영 의존성 high 0건");
+              } catch { console.log("::warning::pnpm audit 응답을 해석하지 못함"); }
+            });' || true
+      # 아래는 실제로 배포되는 의존성의 critical 만 막는다.
       # 감사 서버 응답을 못 읽으면 (endpoint 장애 등) 경고만 남기고 통과 — 2026-07 410 사고 재발 방지.
       - name: 운영 의존성 critical 취약점 차단
         if: ${{ !startsWith(github.head_ref, 'auto-ingest/') }}
