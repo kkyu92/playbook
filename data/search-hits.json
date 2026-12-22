@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1440,
+  "totalInvocations": 1441,
   "skipped": 33,
-  "searched": 1407,
-  "hit": 786,
+  "searched": 1408,
+  "hit": 787,
   "noMatch": 621,
-  "lastUpdated": "2026-12-22T19:08:59.227Z",
+  "lastUpdated": "2026-12-22T19:11:07.675Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -551,7 +551,7 @@
     "reports/week-2026-31": 1,
     "journal/playbook-journal-093-ci-main-3-incident-combo-check-data-5s-timeout-fla": 1,
     "solutions/ci-github-actions/2026-12-16-audit-step-or-true-hid-critical-advisories": 1,
-    "solutions/ci-github-actions/2026-12-21-bot-merge-skips-notify-workers": 2,
+    "solutions/ci-github-actions/2026-12-21-bot-merge-skips-notify-workers": 3,
     "solutions/ci-github-actions/2026-07-06-incident-auto-close-heredoc-column0-regression": 1,
     "context-engineering/typescript-content-mappers-api": 1
   },
@@ -738,6 +738,6 @@
     "feedback-sync symlink 복사본 포크 메모리 풀 갱신 안 닿음": 1,
     "statusline active-cycle 사이클 번호 표시": 1
   },
-  "keywordSearched": 219,
-  "totalQueries": 1484
+  "keywordSearched": 220,
+  "totalQueries": 1485
 }
