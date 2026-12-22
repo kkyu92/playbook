@@ -193,7 +193,8 @@ fi
 | `1.json` orphan 파일 | next_n=0 self-exit 누락 | cycle 회고 끝 `/exit` 발화 여부 |
 | 연속 FIRE_HANG 사건 | FIRE_PENDING 미전환 | 진단 첫 step 에 PID 박제 코드 존재 확인 |
 | cycle JSON `chain_selected: unknown` | watch.sh TIMEOUT_KILL 중단 | CYCLE_HARD 임계값 vs 실제 소요 시간 비교 |
-| 회전이 중간에 멈췄는데 알림이 없고 커밋이 다음 날까지 로컬에만 있음 | 새 claude 입력창에 prompt 가 안 들어감 (고정 20초 대기 뒤 입력이 TUI 준비 전에 유실) → FIRE_HANG 즉시 포기. 포기하면 끝 사이클이 없어 batch push 도 안 돈다. 알림은 텔레그램 주소가 있을 때만 갔다 | `watch.log` 의 마지막 사건이 `FIRE_HANG cycle=`·`fire ABORT`·`TIMEOUT_KILL` 인지. 대응: 같은 사이클에서 1회 재입력 후 포기, 알림 없으면 macOS 알림, 세션 시작 훅이 회전 중단 경고 (cycle 1856) |
+| 회전이 중간에 멈췄는데 알림이 없고 커밋이 다음 날까지 로컬에만 있음 | 새 claude 입력창에 prompt 가 안 들어감 → FIRE_HANG 즉시 포기. (1856 은 'TUI 준비 전 유실' 로 봤으나 1857 재현 결과 원인은 아래 행의 종료 확인 창) 포기하면 끝 사이클이 없어 batch push 도 안 돈다. 알림은 텔레그램 주소가 있을 때만 갔다 | `watch.log` 의 마지막 사건이 `FIRE_HANG cycle=`·`fire ABORT`·`TIMEOUT_KILL` 인지. 대응: 같은 사이클에서 1회 재입력 후 포기, 알림 없으면 macOS 알림, 세션 시작 훅이 회전 중단 경고 (cycle 1856) |
+| 새 claude 가 빈 입력창으로 대기 (FIRE_PENDING 10분) — 직전 세션 기록 끝에 `status: killed` 백그라운드 명령 | 끝난 사이클이 백그라운드 셸을 남긴 채 `/exit` → "Exit and stop tasks / Move to background / Stay" 확인 창이 뜨고 C-d 로는 안 닫힘. 고정 20초 뒤 보낸 `/develop-cycle-hub N` 의 Enter 가 창의 기본 선택을 눌러 claude 를 끝내고 글자는 사라진다 | 직전 세션 jsonl 마지막 `queue-operation` 에 `killed` 작업이 있는지. 대응: `restart_claude` 가 확인 창을 보면 Enter, 옛 claude PID 종료와 새 claude 상태줄을 확인한 뒤 prompt 전송 (cycle 1857, tmux 재현 2종 통과) |
 
 ---
 
