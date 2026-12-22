@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1430,
+  "totalInvocations": 1432,
   "skipped": 33,
-  "searched": 1397,
-  "hit": 779,
-  "noMatch": 618,
-  "lastUpdated": "2026-12-21T18:52:12.409Z",
+  "searched": 1399,
+  "hit": 780,
+  "noMatch": 619,
+  "lastUpdated": "2026-12-22T18:23:55.480Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -421,7 +421,7 @@
     "harness-engineering/llm-application-error-exception-handling-patterns": 1,
     "solutions/llm-generation/_compiled-truth": 6,
     "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1,
-    "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 3,
+    "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 4,
     "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 4,
     "agents/multi-agent-task-orchestration-delegation-patterns": 2,
     "harness-engineering/distributed-harness-patterns-for-llm-applications": 1,
@@ -551,7 +551,7 @@
     "reports/week-2026-31": 1,
     "journal/playbook-journal-093-ci-main-3-incident-combo-check-data-5s-timeout-fla": 1,
     "solutions/ci-github-actions/2026-12-16-audit-step-or-true-hid-critical-advisories": 1,
-    "solutions/ci-github-actions/2026-12-21-bot-merge-skips-notify-workers": 1
+    "solutions/ci-github-actions/2026-12-21-bot-merge-skips-notify-workers": 2
   },
   "noMatchQueries": [
     {
@@ -686,6 +686,12 @@
       "timestamp": "2026-12-20T19:48:37.973Z",
       "topScore": 0.3526,
       "mode": "keyword"
+    },
+    {
+      "query": "workers 태깅 미지정 소급 backfill 워커 알림",
+      "timestamp": "2026-12-22T18:23:51.565Z",
+      "topScore": 0.4835,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -713,8 +719,9 @@
     "대시보드 stale 집계 journal 제외": 1,
     "draft 초안 공개 필터 NODE_ENV 그래프": 1,
     "sitemap RSS 초안 보관 공개 기준": 1,
-    "reports 폴더 지식 글 이동 보관": 1
+    "reports 폴더 지식 글 이동 보관": 1,
+    "workers 태깅 미지정 소급 backfill 워커 알림": 1
   },
-  "keywordSearched": 209,
-  "totalQueries": 1474
+  "keywordSearched": 211,
+  "totalQueries": 1476
 }
