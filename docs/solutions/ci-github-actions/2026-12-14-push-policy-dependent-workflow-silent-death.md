@@ -22,6 +22,17 @@
 - `fetch-depth: 0` + base SHA 가 없으면 `exit 1` (조용한 skip 대신 실패).
 - 워커→레포 매핑을 `workers.config.json` 의 `workers.<name>.repo` 단일 소스로.
 
+## 소급 범위 — 1694 이전 entry 는 태깅하지 않는다 (cycle 1854 결정)
+
+2026-12-23 실측: content 1161편 중 1036편이 `workers` 필드 없음 (2026-04~12-14 추가분). 태깅은 1694 이후 신규(A) entry 에만 걸리고, 1826 이 12-15~21 누락 12건만 구출했다.
+
+소급하지 않는 이유:
+- 태깅 커밋은 수정(M) 파일로 잡혀 다음 batch push 때 `notify-workers` 가 전부 알린다. 1036편을 태깅하면 워커 `hub-update` 이슈에 수백 건이 한 번에 쌓인다 (moneyball 은 이미 140건 흡수 대기, cycle 1852)
+- 1694 dry-run·이후 실측에서 태깅 결과의 절반가량이 `[]` — 알려도 워커 쪽 할 일이 없는 글이 다수
+- 워커가 옛 지식이 필요하면 허브 검색(`pnpm run search`)으로 찾는다. push 채널은 새 지식 전달용
+
+그래서 `workers` 필드가 없는 옛 entry 는 결함이 아니다. 다시 발견해도 일괄 태깅하지 않는다. 특정 글을 워커에 보내야 하면 그 글만 `workers:` 를 손으로 적는다.
+
 ## 예방 체크리스트 (운영 정책을 바꿀 때)
 
 - `grep -l "pull_request" .github/workflows/` — PR 이벤트에만 반응하는 워크플로는 새 운영에서 트리거가 사라진다.
