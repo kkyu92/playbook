@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1445,
+  "totalInvocations": 1450,
   "skipped": 33,
-  "searched": 1412,
+  "searched": 1417,
   "hit": 791,
-  "noMatch": 621,
-  "lastUpdated": "2026-12-22T19:22:31.737Z",
+  "noMatch": 626,
+  "lastUpdated": "2026-12-22T19:32:22.461Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -706,6 +706,36 @@
       "timestamp": "2026-12-22T19:08:59.227Z",
       "topScore": 0.4961,
       "mode": "keyword"
+    },
+    {
+      "query": "frontmatter enum 밖 값 schema drift lint",
+      "timestamp": "2026-12-22T19:32:09.373Z",
+      "topScore": 0.4926,
+      "mode": "keyword"
+    },
+    {
+      "query": "draft 초안 공개 필터 NODE_ENV 그래프",
+      "timestamp": "2026-12-22T19:32:09.878Z",
+      "topScore": 0.4666,
+      "mode": "keyword"
+    },
+    {
+      "query": "대시보드 stale 집계 journal 제외",
+      "timestamp": "2026-12-22T19:32:10.395Z",
+      "topScore": 0.4962,
+      "mode": "keyword"
+    },
+    {
+      "query": "reports 폴더 지식 글 이동 보관",
+      "timestamp": "2026-12-22T19:32:10.885Z",
+      "topScore": 0.4436,
+      "mode": "keyword"
+    },
+    {
+      "query": "보관 글 필터 소비자마다 누락 archived 집계",
+      "timestamp": "2026-12-22T19:32:22.460Z",
+      "topScore": 0.4715,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -729,15 +759,16 @@
     "scout-idea 기각 사유 피드백 프롬프트 반영": 1,
     "gap-pull 생성 카테고리 이름 제품명 오독 Harness.io": 1,
     "langium vscode-languageserver-types Module not found dev 500 mermaid": 1,
-    "frontmatter enum 밖 값 schema drift lint": 1,
-    "대시보드 stale 집계 journal 제외": 1,
-    "draft 초안 공개 필터 NODE_ENV 그래프": 1,
+    "frontmatter enum 밖 값 schema drift lint": 2,
+    "대시보드 stale 집계 journal 제외": 2,
+    "draft 초안 공개 필터 NODE_ENV 그래프": 2,
     "sitemap RSS 초안 보관 공개 기준": 1,
-    "reports 폴더 지식 글 이동 보관": 1,
+    "reports 폴더 지식 글 이동 보관": 2,
     "workers 태깅 미지정 소급 backfill 워커 알림": 1,
     "feedback-sync symlink 복사본 포크 메모리 풀 갱신 안 닿음": 1,
-    "statusline active-cycle 사이클 번호 표시": 1
+    "statusline active-cycle 사이클 번호 표시": 1,
+    "보관 글 필터 소비자마다 누락 archived 집계": 1
   },
-  "keywordSearched": 224,
-  "totalQueries": 1489
+  "keywordSearched": 229,
+  "totalQueries": 1494
 }
