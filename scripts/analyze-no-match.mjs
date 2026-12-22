@@ -22,6 +22,7 @@ import path from "path";
 import { clearResolvedQuery } from "./lib/no-match-ledger.mjs";
 import { collectChunks } from "./lib/content-chunks.mjs";
 import { keywordSearch } from "./lib/keyword-search.mjs";
+import { rankNoMatch, thresholdFor, SEMANTIC_THRESHOLD, NEAR } from "./lib/no-match-report.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -74,55 +75,40 @@ if (Object.keys(queryCounts).length === 0) {
   process.exit(0);
 }
 
-const ranked = Object.entries(queryCounts)
-  .filter(([, count]) => count >= minCount)
-  .sort((a, b) => b[1] - a[1])
-  .slice(0, topK);
+const ranked = rankNoMatch(data, { topK, minCount });
 
-// query 별 최고 topScore (가장 가까이 갔던 score)
-const bestScores = {};
-for (const item of queryLog) {
-  const cur = bestScores[item.query];
-  if (cur == null || (item.topScore != null && item.topScore > cur)) {
-    bestScores[item.query] = item.topScore;
-  }
-}
-
-console.log(`# noMatch query top-${topK} (count ≥ ${minCount})\n`);
-console.log("rank\tcount\tbestScore\tquery");
-console.log("---\t---\t---\t---");
-for (const [i, [query, count]] of ranked.entries()) {
-  const best = bestScores[query];
-  const bestStr = best != null ? best.toFixed(3) : "—";
-  // query 너무 길면 자르기
-  const q = query.length > 80 ? query.slice(0, 77) + "..." : query;
-  console.log(`${i + 1}\t${count}\t${bestStr}\t${q}`);
+console.log(`# noMatch query top-${topK} (count ≥ ${minCount}, 같은 횟수면 최근 순)\n`);
+console.log("rank\tcount\tbest/기준\tmode\tquery");
+console.log("---\t---\t---\t---\t---");
+for (const [i, r] of ranked.entries()) {
+  const bestStr = r.best != null ? `${r.best.toFixed(3)}/${thresholdFor(r.mode)}` : "—";
+  const q = r.query.length > 80 ? r.query.slice(0, 77) + "..." : r.query;
+  console.log(`${i + 1}\t${r.count}\t${bestStr}\t${r.mode}\t${q}`);
 }
 
 console.log(`\n# 요약`);
 console.log(`- 총 noMatch query (dedup): ${Object.keys(queryCounts).length}`);
 console.log(`- 총 noMatch invocation: ${Object.values(queryCounts).reduce((s, n) => s + n, 0)}`);
 console.log(`- 최근 ring buffer 보존: ${queryLog.length} (max=200)`);
+console.log(`- 점수 잣대: semantic = 코사인 (기준 ${SEMANTIC_THRESHOLD}) / keyword = 단어 coverage (기준 ${thresholdFor("keyword")})`);
 
-// threshold 0.87 — bestScore 가 0.85+ 인 query = "거의 매칭" → alias/title 보강 후보
-const nearMisses = ranked.filter(([q]) => bestScores[q] != null && bestScores[q] >= 0.85);
+const nearMisses = ranked.filter((r) => r.kind === "near");
 if (nearMisses.length > 0) {
-  console.log(`\n# 거의 매칭 (bestScore ≥ 0.85, alias/title 보강 후보)`);
-  for (const [q, count] of nearMisses) {
-    console.log(`  - [${count}× score=${bestScores[q].toFixed(3)}] ${q.slice(0, 100)}`);
+  console.log(`\n# 거의 매칭 (semantic ≥ ${NEAR.semantic} / keyword ≥ ${NEAR.keyword}, description/tags 보강 후보)`);
+  for (const r of nearMisses) {
+    console.log(`  - [${r.count}× ${r.mode} ${r.best.toFixed(3)}] ${r.query.slice(0, 100)}`);
   }
 }
 
-// bestScore < 0.80 = 신규 entry 작성 후보
-const totalMisses = ranked.filter(([q]) => bestScores[q] != null && bestScores[q] < 0.80);
+const totalMisses = ranked.filter((r) => r.kind === "absent");
 if (totalMisses.length > 0) {
-  console.log(`\n# 완전 부재 (bestScore < 0.80, 신규 entry 작성 후보)`);
-  for (const [q, count] of totalMisses) {
-    console.log(`  - [${count}× score=${bestScores[q].toFixed(3)}] ${q.slice(0, 100)}`);
+  console.log(`\n# 완전 부재 (그 미만, 신규 entry 작성 후보)`);
+  for (const r of totalMisses) {
+    console.log(`  - [${r.count}× ${r.mode} ${r.best.toFixed(3)}] ${r.query.slice(0, 100)}`);
   }
 }
 
 console.log(`\n# 다음 행동`);
 console.log(`1. 거의 매칭 query → 기존 entry frontmatter description/tags 보강 (cycle 1043 entry #295 YAML escape 정밀 사례 참조)`);
 console.log(`2. 완전 부재 query → 신규 wiki entry 작성 (/expand-plan + /office-hours 또는 직접)`);
-console.log(`3. pnpm embed-content 재실행 → hit rate 측정 (target ≥ 50%)`);
+console.log(`3. 보강 후 --recheck → 이제 걸리는 질문은 기록에서 제거 (의미 검색 인덱스가 있으면 pnpm embed-content 먼저)`);
