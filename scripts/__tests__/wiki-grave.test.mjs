@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { findStale, findUnused, findGraveCandidates, inboundCounts } from "../lib/wiki-grave.mjs";
+import { findStale, findUnused, findGraveCandidates, inboundCounts, resolveMovedHits } from "../lib/wiki-grave.mjs";
 
 const NOW = new Date("2026-12-10T00:00:00Z").getTime();
 const OLD = "2026-09-01";
@@ -53,5 +53,24 @@ describe("wiki-grave", () => {
 
   it("hits 없으면 (통계 부족) 판정 불가 → 빈 배열", () => {
     expect(findGraveCandidates([e("agents/a")], null, opts)).toEqual([]);
+  });
+});
+
+describe("resolveMovedHits (cycle 1865)", () => {
+  it("카테고리 이동으로 옛 경로에 남은 hit 를 지금 경로로 합산", () => {
+    const hits = { "harness-engineering/a": 2, "infrastructure/a": 1, "solutions/x/y": 3 };
+    expect(resolveMovedHits(hits, ["infrastructure/a", "agents/b"])).toEqual({ "infrastructure/a": 3, "solutions/x/y": 3 });
+  });
+
+  it("같은 파일 이름이 둘 이상이면 옮기지 않고, 지금 경로와 정확히 같은 키는 그대로", () => {
+    const hits = { "old/dup": 1, "agents/dup": 4 };
+    expect(resolveMovedHits(hits, ["agents/dup", "infrastructure/dup"])).toEqual({ "old/dup": 1, "agents/dup": 4 });
+  });
+
+  it("이동된 글은 Unused·Grave 에서 빠진다", () => {
+    const entries = [e("infrastructure/moved"), e("agents/never")];
+    const hits = { "harness-engineering/moved": 1 };
+    expect(findUnused(entries, hits, opts).map((u) => u.slug)).toEqual(["agents/never"]);
+    expect(findGraveCandidates(entries, hits, opts).map((g) => g.slug)).toEqual(["agents/never"]);
   });
 });

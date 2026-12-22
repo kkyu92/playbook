@@ -193,6 +193,17 @@ describe("analyzeCoverage — 소비 피드백 (cycle 1697)", () => {
   });
 });
 
+describe("analyzeCoverage — 카테고리 이동 뒤 옛 경로 hit (cycle 1865)", () => {
+  it("옛 경로로 남은 hit 도 지금 카테고리의 소비로 센다", () => {
+    const moved = makeEntry("infrastructure");
+    const unused = makeEntry("android-ai");
+    const filler = Array(20).fill(0).map(() => makeEntry("agents"));
+    const oldKey = "harness-engineering/" + moved.slug.split("/").pop();
+    const result = analyzeCoverage({ entries: [moved, unused, ...filler] }, { hitSlugs: [oldKey] });
+    expect(result.categories.find((c) => c.name === "infrastructure").demand).toBe(1);
+  });
+});
+
 describe("analyzeCoverage — reports 는 커버리지 대상 아님 (cycle 1841)", () => {
   it("reports 가 비어 있어도 갭이 아니고, 카테고리 목록에도 없다", () => {
     const entries = COVERAGE_CATEGORIES.flatMap((c) => Array(10).fill(0).map(() => makeEntry(c)));

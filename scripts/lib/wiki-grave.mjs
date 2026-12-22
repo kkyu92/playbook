@@ -47,7 +47,31 @@ export function findStale(entries, { staleDays, now = Date.now() }) {
     .filter((s) => s.confidence < 3 && s.days > staleDays);
 }
 
-export function findUnused(entries, hits, { unusedDays, now = Date.now() }) {
+/**
+ * 카테고리 이동으로 옛 경로에 남은 hit 를 지금 경로로 옮겨 센다 (cycle 1865).
+ * search.mjs 는 검색 시점의 slug 로 기록하므로, harness-engineering/ 해체 같은 이동 뒤
+ * 옮겨진 글 16편의 hit 가 옛 키에 남아 "한 번도 안 걸림" 으로 무덤 판정됐다.
+ * 파일 이름(마지막 경로 조각)이 지금 글 하나와만 맞을 때만 옮긴다 — 같은 이름이 둘 이상이면
+ * 어느 쪽인지 모르므로 그대로 둔다. solutions/·retros/ 처럼 content 밖 키는 그대로 남는다.
+ */
+export function resolveMovedHits(hits, currentSlugs) {
+  if (!hits) return hits;
+  const current = new Set(currentSlugs);
+  const byName = new Map();
+  for (const s of current) {
+    const name = s.slice(s.lastIndexOf("/") + 1);
+    byName.set(name, byName.has(name) ? null : s);
+  }
+  const out = {};
+  for (const [key, count] of Object.entries(hits)) {
+    const target = current.has(key) ? key : byName.get(key.slice(key.lastIndexOf("/") + 1)) || key;
+    out[target] = (out[target] || 0) + count;
+  }
+  return out;
+}
+
+export function findUnused(entries, rawHits, { unusedDays, now = Date.now() }) {
+  const hits = resolveMovedHits(rawHits, entries.map((e) => e.slug));
   return curatableEntries(entries)
     .map((e) => ({ slug: e.slug, days: daysSince(e.frontmatter.date, now), count: hits[e.slug] || 0 }))
     .filter((e) => e.days >= unusedDays && e.count === 0)
