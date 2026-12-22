@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1441,
+  "totalInvocations": 1442,
   "skipped": 33,
-  "searched": 1408,
-  "hit": 787,
+  "searched": 1409,
+  "hit": 788,
   "noMatch": 621,
-  "lastUpdated": "2026-12-22T19:11:07.675Z",
+  "lastUpdated": "2026-12-22T19:17:16.326Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -503,7 +503,7 @@
     "infrastructure/gemini-custom-agent-token-cost-4x-increase-mitigation": 1,
     "context-engineering/rag-agent-memory-version-control-lambdadb": 1,
     "harness-engineering/multi-llm-api-standardization-harness-architecture": 1,
-    "infrastructure/claude-code-ctx-plugin-context-persistence": 2,
+    "infrastructure/claude-code-ctx-plugin-context-persistence": 3,
     "agents/agent-malfunction-cost-overrun-prevention-guard-test": 2,
     "agents/ai-agent-runaway-cost-prevention-control-systems": 1,
     "agents/antigravity-managed-agents-api-integration-review": 1,
@@ -738,6 +738,6 @@
     "feedback-sync symlink 복사본 포크 메모리 풀 갱신 안 닿음": 1,
     "statusline active-cycle 사이클 번호 표시": 1
   },
-  "keywordSearched": 220,
-  "totalQueries": 1485
+  "keywordSearched": 221,
+  "totalQueries": 1486
 }
