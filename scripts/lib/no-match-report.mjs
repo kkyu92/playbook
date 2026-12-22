@@ -27,10 +27,16 @@ export function nearFor(mode) {
 
 /**
  * @param {{ noMatchQueryCounts?: Record<string, number>, noMatchQueries?: Array<{query:string,timestamp?:string,topScore?:number|null,mode?:string}> }} data
- * @param {{ topK?: number, minCount?: number }} opts
- * @returns {Array<{ query: string, count: number, best: number|null, mode: string, lastSeen: string|null, kind: "near"|"absent"|"unknown" }>}
+ * rescore (cycle 1867): 키워드 기록을 지금 위키로 다시 잰다 — (query) => coverage | null.
+ * 사이클은 "검색 실패 → 그 주제로 글 작성" 순서로 일하는데 기록은 그대로 남아, 보고서가 이미 쓴 주제를
+ * "완전 부재" 로 다음 사이클에 추천했다 (1855 가 feedback-sync 글을 고친 뒤에도 1866 이 그 주제를 추천).
+ * 지금 기준을 넘으면 kind "resolved" — topK 자리를 차지하지 않고 맨 뒤에 붙는다. 못 넘으면 best 를 지금 값으로.
+ * 의미 검색 기록은 이 PC 에서 다시 잴 수 없어 그대로 둔다.
+ *
+ * @param {{ topK?: number, minCount?: number, rescore?: (query: string) => number | null }} opts
+ * @returns {Array<{ query: string, count: number, best: number|null, mode: string, lastSeen: string|null, kind: "near"|"absent"|"unknown"|"resolved" }>}
  */
-export function rankNoMatch(data, { topK = 20, minCount = 1 } = {}) {
+export function rankNoMatch(data, { topK = 20, minCount = 1, rescore } = {}) {
   const counts = data.noMatchQueryCounts ?? {};
   const info = {};
   for (const item of data.noMatchQueries ?? []) {
@@ -40,15 +46,20 @@ export function rankNoMatch(data, { topK = 20, minCount = 1 } = {}) {
     if (item.timestamp && (cur.lastSeen == null || item.timestamp > cur.lastSeen)) cur.lastSeen = item.timestamp;
   }
 
-  return Object.entries(counts)
+  const rows = Object.entries(counts)
     .filter(([, count]) => count >= minCount)
     .map(([query, count]) => {
-      const { best = null, mode = "semantic", lastSeen = null } = info[query] ?? {};
+      let { best = null, mode = "semantic", lastSeen = null } = info[query] ?? {};
+      if (rescore && mode === "keyword") {
+        const now = rescore(query);
+        if (now != null && now >= thresholdFor(mode)) return { query, count, best: now, mode, lastSeen, kind: "resolved" };
+        if (now != null) best = now;
+      }
       let kind = "unknown";
       if (best != null) kind = best >= nearFor(mode) ? "near" : "absent";
       return { query, count, best, mode, lastSeen, kind };
     })
     // 횟수 많은 순, 같으면 최근 것 먼저 — 오래된 순이면 동점일 때 새 질문이 topK 밖으로 밀린다
-    .sort((a, b) => b.count - a.count || (b.lastSeen ?? "").localeCompare(a.lastSeen ?? ""))
-    .slice(0, topK);
+    .sort((a, b) => b.count - a.count || (b.lastSeen ?? "").localeCompare(a.lastSeen ?? ""));
+  return [...rows.filter((r) => r.kind !== "resolved").slice(0, topK), ...rows.filter((r) => r.kind === "resolved")];
 }

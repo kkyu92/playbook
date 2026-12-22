@@ -163,7 +163,11 @@ export function keywordSearch(query, chunks, { topK = 5, minCoverage = DEFAULT_M
   }
   scored.sort((a, b) => b.score - a.score);
 
-  const best = scored[0] ? { score: scored[0].score, coverage: scored[0].coverage } : null;
+  // best = 통과 기준(coverage)에 가장 가까운 청크. BM25 1등 청크의 coverage 를 쓰면 다른 청크가 더 높아도
+  // 낮게 기록돼 noMatch 보고서가 "거의 매칭" 을 "완전 부재" 로 분류한다 (cycle 1867: 0.33 기록, 실제 최고 0.47).
+  let top = null;
+  for (const c of scored) if (!top || c.coverage > top.coverage) top = c;
+  const best = top ? { score: top.score, coverage: top.coverage } : null;
   const results = scored.filter((c) => c.coverage >= minCoverage).slice(0, topK);
   return { results, best };
 }

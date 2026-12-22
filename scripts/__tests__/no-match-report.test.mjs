@@ -48,4 +48,15 @@ describe("rankNoMatch", () => {
     const top = rankNoMatch({ noMatchQueries: [], noMatchQueryCounts: { gone: 2 } });
     expect(top).toEqual([{ query: "gone", count: 2, best: null, mode: "semantic", lastSeen: null, kind: "unknown" }]);
   });
+
+  it("rescore: 기록 뒤에 글이 생겨 지금 기준을 넘는 키워드 질문은 resolved — topK 자리를 차지하지 않는다", () => {
+    const log = [entry("written", 0.15, "keyword", "2026-12-03T00:00:00Z"), entry("still", 0.2, "keyword", "2026-12-02T00:00:00Z"), entry("sem", 0.7, undefined, "2026-12-01T00:00:00Z")];
+    const now = { written: 0.62, still: 0.44, sem: 0.99 };
+    const top = rankNoMatch({ noMatchQueries: log, noMatchQueryCounts: { written: 1, still: 1, sem: 1 } }, { topK: 2, rescore: (q) => now[q] });
+    expect(top.map((r) => [r.query, r.kind, r.best])).toEqual([
+      ["still", "near", 0.44], // 지금 값으로 다시 분류 (0.2 부재 → 0.44 거의)
+      ["sem", "absent", 0.7], // 의미 검색 기록은 다시 재지 않음
+      ["written", "resolved", 0.62],
+    ]);
+  });
 });

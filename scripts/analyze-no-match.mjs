@@ -75,9 +75,14 @@ if (Object.keys(queryCounts).length === 0) {
   process.exit(0);
 }
 
-const ranked = rankNoMatch(data, { topK, minCount });
+// 키워드 기록은 지금 위키로 다시 잰다 — 기록 뒤에 쓴 글로 이미 걸리는 질문을 "부재" 로 추천하지 않게 (cycle 1867)
+const { chunks } = collectChunks();
+const rescore = (q) => keywordSearch(q, chunks, { topK: 1 }).best?.coverage ?? null;
+const all = rankNoMatch(data, { topK, minCount, rescore });
+const ranked = all.filter((r) => r.kind !== "resolved");
+const nowResolved = all.filter((r) => r.kind === "resolved");
 
-console.log(`# noMatch query top-${topK} (count ≥ ${minCount}, 같은 횟수면 최근 순)\n`);
+console.log(`# noMatch query top-${topK} (count ≥ ${minCount}, 같은 횟수면 최근 순 — keyword 점수는 지금 위키로 다시 잰 값)\n`);
 console.log("rank\tcount\tbest/기준\tmode\tquery");
 console.log("---\t---\t---\t---\t---");
 for (const [i, r] of ranked.entries()) {
@@ -105,6 +110,13 @@ if (totalMisses.length > 0) {
   console.log(`\n# 완전 부재 (그 미만, 신규 entry 작성 후보)`);
   for (const r of totalMisses) {
     console.log(`  - [${r.count}× ${r.mode} ${r.best.toFixed(3)}] ${r.query.slice(0, 100)}`);
+  }
+}
+
+if (nowResolved.length > 0) {
+  console.log(`\n# 이제 걸림 (기록 뒤에 글이 생김 — 후보 아님, --recheck 로 기록 정리)`);
+  for (const r of nowResolved) {
+    console.log(`  - [${r.count}× keyword 지금 ${r.best.toFixed(3)}] ${r.query.slice(0, 100)}`);
   }
 }
 

@@ -100,4 +100,18 @@ describe("keywordSearch", () => {
     expect(keywordSearch("", chunks).results).toEqual([]);
     expect(keywordSearch("드리프트", []).results).toEqual([]);
   });
+
+  it("best = coverage 가 가장 높은 청크 — BM25 1등이 한 단어 반복뿐이어도 noMatch 기록이 낮아지지 않는다 (cycle 1867)", () => {
+    const filler = Array.from({ length: 8 }, (_, i) => chunk(`f/${i}`, "잡담", "x", `oauth 토큰 이야기 ${i}`));
+    const cs = [
+      chunk("a/rep", "kubernetes", "kubernetes", "kubernetes kubernetes kubernetes kubernetes"),
+      chunk("b/wide", "배포", "정리", "kubernetes 한 번, helm 차트와 oauth 토큰 설명 " + "기타 문장 ".repeat(30)),
+      ...filler,
+    ];
+    const { results, best } = keywordSearch("kubernetes helm oauth argo", cs, { topK: 10, minCoverage: 0 });
+    expect(results[0].slug).toBe("a/rep"); // BM25 1등
+    const wide = results.find((r) => r.slug === "b/wide");
+    expect(wide.coverage).toBeGreaterThan(results[0].coverage);
+    expect(best.coverage).toBe(wide.coverage);
+  });
 });
