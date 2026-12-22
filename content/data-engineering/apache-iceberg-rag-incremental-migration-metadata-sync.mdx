@@ -15,6 +15,7 @@ status: draft
 description: Apache Iceberg 테이블 스냅샷과 벡터 데이터베이스 간의 효율적인 증분 메타데이터 동기화 패턴 및 파이프라인 설계 전략
 type: entry
 source: gap-pull
+workers: []
 ---
 
 대규모 비정형 데이터 기반 검색 증강 생성(Retrieval-Augmented Generation, RAG) 시스템에서는 문서의 버전 관리와 실시간 임베딩 인덱스 갱신 효율을 동시에 확보하는 것이 핵심 과제이다. 전통적인 파일 시스템이나 단순 객체 스토리지 기반 파이프라인은 데이터 변경 이력(Time Travel)을 추적하기 어렵고, 변경된 파티션만 골라내어 벡터 인덱스(Vector Index)와 동기화하는 작업이 수동적이거나 비용이 과도하게 발생한다.
