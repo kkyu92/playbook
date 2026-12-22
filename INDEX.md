@@ -1,7 +1,7 @@
 # Playbook Wiki Index
-Updated: 2026-12-21T21:01:28.839Z
+Updated: 2026-12-22T21:01:27.161Z
 
-## 엔트리 (1162개)
+## 엔트리 (1163개)
 
 ### Prompt Engineering
 - [Agent Autonomy Enhancement - Moving Beyond Plan Mode with Goal-Based Directives](wiki/prompt-engineering/agent-goal-based-directives-autonomy) — confidence: 1, status: draft
@@ -1087,6 +1087,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [Unleash 기반 Feature Flag 시스템 도입 — 동적 기능 제어 및 A/B 테스트 전략](wiki/project-ops/unleash-feature-flag-system-adoption-review) — confidence: 1, status: archived
 
 ### Data Engineering
+- [Apache Iceberg 기반 RAG 지식 베이스 증분 마이그레이션 및 메타데이터 동기화 패턴](wiki/data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync) — confidence: 1, status: draft
 - [bigset: Knowledge Hub Data Automation with Natural Language Web Scraping](wiki/data-engineering/bigset-structured-data-collection-knowledge-hubs) — confidence: 1, status: draft
 - [Data Augmentation Patterns: Boosting AI Model Performance with Limited Data](wiki/data-engineering/data-augmentation-patterns-small-datasets-ai-training) — confidence: 1, status: draft
 - [Delta Lake 기반 LLM 학습 데이터셋 타임 트래블 및 버전 관리 패턴](wiki/data-engineering/delta-lake-llm-dataset-time-travel-versioning) — confidence: 1, status: draft
@@ -3392,6 +3393,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - context-engineering/rag-agent-memory-version-control-lambdadb ↔ context-engineering/silent-drift-family-pattern
 - context-engineering/rag-agent-memory-version-control-lambdadb ↔ data-engineering/llm-dataset-construction-versioning-strategies
 - context-engineering/rag-agent-memory-version-control-lambdadb ↔ harness-engineering/ai-agent-external-version-confidence-calibration
+- context-engineering/rag-agent-memory-version-control-lambdadb ↔ data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync
 - context-engineering/rust-turbovec-jit-semantic-search-embedding-optimization ↔ data-engineering/vector-database-optimization-llm-rag-performance
 - context-engineering/rust-turbovec-jit-semantic-search-embedding-optimization ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
 - context-engineering/rust-turbovec-jit-semantic-search-embedding-optimization ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
@@ -3434,6 +3436,10 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - context-engineering/wiki-jit-search-blind-spot-diagnosis ↔ infrastructure/wiki-journal-append-only-lint-false-positive-status
 - context-engineering/zerostack-rust-agent-harness-extension ↔ agents/ai-agent-external-tool-integration-patterns
 - context-engineering/zerostack-rust-agent-harness-extension ↔ project-ops/production-db-ai-agent-guardrails
+- data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync ↔ data-engineering/rag-embedding-update-pipeline-realtime-strategies
+- data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync ↔ data-engineering/delta-lake-llm-dataset-time-travel-versioning
+- data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync ↔ data-engineering/vector-database-optimization-llm-rag-performance
+- data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync ↔ harness-engineering/rag-pipeline-performance-cost-optimization-patterns
 - data-engineering/bigset-structured-data-collection-knowledge-hubs ↔ data-engineering/llm-data-acquisition-high-quality-datasets
 - data-engineering/bigset-structured-data-collection-knowledge-hubs ↔ agents/ai-agent-code-knowledge-graph-integration-efficiency
 - data-engineering/bigset-structured-data-collection-knowledge-hubs ↔ context-engineering/agent-multi-frequency-knowledge-pipeline
