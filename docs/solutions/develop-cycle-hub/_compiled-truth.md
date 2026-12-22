@@ -1,11 +1,11 @@
 # [develop-cycle-hub] Compiled Truth
 
-## 종합 (5건, 최종 갱신 2026-12-17)
+## 종합 (7건, 최종 갱신 2026-12-23)
 
-- **재발 횟수**: 5개 패턴, 합계 5건
+- **재발 횟수**: 7개 패턴, 합계 8건 (#7 은 SE #511 에 이은 2nd)
 - **현재 최선 해결책**: 각 패턴별 방어 (아래 요약)
 - **코드 게이트 승격**: ✅ 패턴 #2 — `scripts/lib/develop-cycle-hub-check.mjs` `checkConnectionPrefix()` + `lint-content.mjs` 통합 (2026-06-15, cycle 1097)
-- **마지막 발생**: 2026-12-17 (무인 실행 기본 모델 한도, cycle 1745)
+- **마지막 발생**: 2026-12-23 (handoff 가 없는 `checkpoint` 스킬 호출, cycle 1858)
 
 ### 주요 교훈 요약
 
@@ -16,6 +16,8 @@
 | 3 | INDEX.md rebase conflict (BRANCHED + auto-ingest PR 동시 수정) | `node scripts/generate-content-manifest.mjs` 재생성으로 즉시 해소 | 3rd+ 재발 (merge 마다 간헐적) |
 | 4 | active-cycle PID 오박제 (Claude Bash 안 `pgrep -P` blind → caffeinate/타 세션 PID) | SKILL 스니펫 pgrep 제거 → `$$` 조상 체인 `ps` 탐색 + comm 검증 출력 | 2nd 재발 (cycle 1625 수정 미동작 → 1634) |
 | 5 | 무인 claude 실행이 설정 기본 모델을 따라가다 모델 한도에 걸림 | 실행마다 `--model` 지정 + 점검 로그에 한도 원인 표시 | 허브 1회, 워커 오분류 5회 |
+| 6 | 임시 복제본에 node_modules 심볼릭 링크 → pnpm 12 가 진짜 링크를 복제본으로 재연결 | 복제본에선 `node scripts/...` 직접 실행, 복구는 `--force` 재설치 | 2nd (1827 → 1832) |
+| 7 | 스킬 문서가 이 환경 목록에 없는 스킬 이름을 불러 단계가 조용히 빠짐 | 위임 대신 직접 수행, 이름은 현재 스킬 목록과 대조 | 2nd (SE #511 → 1858 handoff) |
 
 ### 메타 패턴
 
@@ -32,3 +34,5 @@
 3. [index-md-rebase-conflict-auto-regenerate](2026-06-11-index-md-rebase-conflict-auto-regenerate.md) — INDEX.md 충돌 → 재생성 해소
 4. [active-cycle-pid-pgrep-blind](2026-12-10-active-cycle-pid-pgrep-blind.md) — pgrep blind → 잘못된 PID 박제, fallback 이 결함 은폐
 5. [unattended-claude-default-model-limit](2026-12-17-unattended-claude-default-model-limit.md) — 기본 모델 한도로 예약 사이클 0개
+6. [symlinked-node-modules-hoist-relink](2026-12-21-symlinked-node-modules-hoist-relink.md) — 복제본 node_modules 링크가 진짜 링크를 깨뜨림
+7. [skill-delegation-to-unlisted-skill](2026-12-23-skill-delegation-to-unlisted-skill.md) — 없는 스킬로 위임해 handoff save 가 조용히 실패

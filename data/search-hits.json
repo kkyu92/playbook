@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1437,
+  "totalInvocations": 1438,
   "skipped": 33,
-  "searched": 1404,
-  "hit": 784,
+  "searched": 1405,
+  "hit": 785,
   "noMatch": 620,
-  "lastUpdated": "2026-12-22T18:54:16.956Z",
+  "lastUpdated": "2026-12-22T18:56:08.839Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -130,7 +130,7 @@
     "context-engineering/jit-embedding-retrieval-context-cost-scale-invariant": 8,
     "harness-engineering/agentic-se-burst-length-window-rate-deficit-recovery": 2,
     "journal/playbook-journal-013-vercel-webhook-rapid-iteration-revert-cascade": 6,
-    "context-engineering/agentic-supervisor-session-liveness-contract": 8,
+    "context-engineering/agentic-supervisor-session-liveness-contract": 9,
     "context-engineering/agentic-knowledge-system-chain-economics-creation-vs-maintenance": 7,
     "harness-engineering/llm-agent-tool-call-reliability-forge-guardrails": 2,
     "evaluation/llm-document-integrity-validation-pipeline-enhancement": 4,
@@ -730,6 +730,6 @@
     "workers 태깅 미지정 소급 backfill 워커 알림": 1,
     "feedback-sync symlink 복사본 포크 메모리 풀 갱신 안 닿음": 1
   },
-  "keywordSearched": 216,
-  "totalQueries": 1481
+  "keywordSearched": 217,
+  "totalQueries": 1482
 }
