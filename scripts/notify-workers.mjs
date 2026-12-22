@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { isArchivedStatus } from "./lib/entry-status.mjs";
 
 const REPO_ROOT = process.cwd();
 const WORKERS_CONFIG_PATH = path.join(REPO_ROOT, "workers.config.json");
@@ -37,7 +38,7 @@ function summarize(filePath, registered) {
   if (!fs.existsSync(filePath)) return null;
   const raw = fs.readFileSync(filePath, "utf-8");
   const { data } = matter(raw);
-  if (data.status === "archived") return null;
+  if (isArchivedStatus(data.status)) return null;
   const workersField = data.workers;
   let targets = [];
   if (Array.isArray(workersField)) targets = workersField;

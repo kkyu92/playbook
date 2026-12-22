@@ -29,6 +29,7 @@
 
 import { KNOWLEDGE_CATEGORIES } from "./lib/categories.mjs";
 import { isSeriesEntry, resolveMovedHits } from "./lib/wiki-grave.mjs";
+import { isArchived } from "./lib/entry-status.mjs";
 
 // reports 는 주간 리포트·회고 스냅샷 폴더라 지식 커버리지가 아니다 (lint 의 isSeriesEntry 가 reports/ 전체를
 // 정리 대상에서 빼는 것과 같은 기준). 넣으면 (1) 주간 리포트가 harness-engineering 에 있던 동안 reports 가
@@ -51,7 +52,7 @@ const DEMAND_FLOOR = 0.25;
  * @returns {object} coverage analysis
  */
 export function analyzeCoverage(manifest, { hitSlugs } = {}) {
-  const entries = (manifest?.entries || []).filter((e) => e.frontmatter?.status !== "archived");
+  const entries = (manifest?.entries || []).filter((e) => !isArchived(e));
   // 카테고리 이동 뒤 옛 경로에 남은 hit 도 지금 카테고리의 소비로 센다 (cycle 1865).
   // 보관 글까지 넣어야 보관 글 자신의 hit 가 같은 이름의 다른 글로 옮겨지지 않는다
   const allSlugs = (manifest?.entries || []).map((e) => e.slug);

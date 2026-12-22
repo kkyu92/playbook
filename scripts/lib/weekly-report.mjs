@@ -9,6 +9,7 @@
 //    추가된 글도 함께 센다.
 
 import { KNOWLEDGE_CATEGORIES } from "./categories.mjs";
+import { isArchived } from "./entry-status.mjs";
 
 const WEEKLY_REPORT_SLUG = /^reports\/week-\d{4}-\d{2}$/;
 
@@ -33,7 +34,7 @@ export function selectWeekEntries(entries, { startStr, endStr, landedSlugs = new
   const out = [];
   for (const e of entries) {
     if (isWeeklyReport(e)) continue;
-    if (e.frontmatter?.status === "archived") continue;
+    if (isArchived(e)) continue;
     const d = String(e.frontmatter?.date ?? "").slice(0, 10);
     const dated = d >= startStr && d <= endStr;
     const landed = landedSlugs.has(e.slug);
@@ -59,7 +60,7 @@ export function recommendCategories(entries, weekEntries, limit = 3) {
   const active = new Map(KNOWLEDGE_CATEGORIES.map((c) => [c, 0]));
   for (const e of entries) {
     const c = e.frontmatter?.category;
-    if (active.has(c) && e.frontmatter?.status !== "archived") active.set(c, active.get(c) + 1);
+    if (active.has(c) && !isArchived(e)) active.set(c, active.get(c) + 1);
   }
   return KNOWLEDGE_CATEGORIES.filter((c) => !thisWeek.has(c))
     .map((c) => ({ category: c, active: active.get(c) }))
