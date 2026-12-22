@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1434,
+  "totalInvocations": 1435,
   "skipped": 33,
-  "searched": 1401,
-  "hit": 781,
+  "searched": 1402,
+  "hit": 782,
   "noMatch": 620,
-  "lastUpdated": "2026-12-22T18:41:12.575Z",
+  "lastUpdated": "2026-12-22T18:43:06.858Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -64,7 +64,7 @@
     "prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation": 3,
     "retros/2026-05-12-cycles-334-341": 7,
     "retros/2026-05-12-cycles-331-332": 6,
-    "infrastructure/zero-touch-develop-cycle-session-management": 19,
+    "infrastructure/zero-touch-develop-cycle-session-management": 20,
     "infrastructure/claude-code-cost-optimization-strategies": 5,
     "retros/2026-05-13-cycles-441-442": 5,
     "retros/2026-05-13-cycles-457-458": 1,
@@ -130,7 +130,7 @@
     "context-engineering/jit-embedding-retrieval-context-cost-scale-invariant": 8,
     "harness-engineering/agentic-se-burst-length-window-rate-deficit-recovery": 2,
     "journal/playbook-journal-013-vercel-webhook-rapid-iteration-revert-cascade": 6,
-    "context-engineering/agentic-supervisor-session-liveness-contract": 5,
+    "context-engineering/agentic-supervisor-session-liveness-contract": 6,
     "context-engineering/agentic-knowledge-system-chain-economics-creation-vs-maintenance": 7,
     "harness-engineering/llm-agent-tool-call-reliability-forge-guardrails": 2,
     "evaluation/llm-document-integrity-validation-pipeline-enhancement": 4,
@@ -730,6 +730,6 @@
     "workers 태깅 미지정 소급 backfill 워커 알림": 1,
     "feedback-sync symlink 복사본 포크 메모리 풀 갱신 안 닿음": 1
   },
-  "keywordSearched": 213,
-  "totalQueries": 1478
+  "keywordSearched": 214,
+  "totalQueries": 1479
 }

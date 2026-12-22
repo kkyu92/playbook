@@ -193,6 +193,7 @@ fi
 | `1.json` orphan 파일 | next_n=0 self-exit 누락 | cycle 회고 끝 `/exit` 발화 여부 |
 | 연속 FIRE_HANG 사건 | FIRE_PENDING 미전환 | 진단 첫 step 에 PID 박제 코드 존재 확인 |
 | cycle JSON `chain_selected: unknown` | watch.sh TIMEOUT_KILL 중단 | CYCLE_HARD 임계값 vs 실제 소요 시간 비교 |
+| 회전이 중간에 멈췄는데 알림이 없고 커밋이 다음 날까지 로컬에만 있음 | 새 claude 입력창에 prompt 가 안 들어감 (고정 20초 대기 뒤 입력이 TUI 준비 전에 유실) → FIRE_HANG 즉시 포기. 포기하면 끝 사이클이 없어 batch push 도 안 돈다. 알림은 텔레그램 주소가 있을 때만 갔다 | `watch.log` 의 마지막 사건이 `FIRE_HANG cycle=`·`fire ABORT`·`TIMEOUT_KILL` 인지. 대응: 같은 사이클에서 1회 재입력 후 포기, 알림 없으면 macOS 알림, 세션 시작 훅이 회전 중단 경고 (cycle 1856) |
 
 ---
 
