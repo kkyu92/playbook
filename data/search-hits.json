@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1453,
+  "totalInvocations": 1454,
   "skipped": 33,
-  "searched": 1420,
-  "hit": 794,
+  "searched": 1421,
+  "hit": 795,
   "noMatch": 626,
-  "lastUpdated": "2026-12-22T19:44:40.835Z",
+  "lastUpdated": "2026-12-22T19:49:59.560Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -199,14 +199,14 @@
     "harness-engineering/agentic-jit-near-threshold-false-negative-ls-fallback": 1,
     "data-engineering/rag-embedding-update-pipeline-realtime-strategies": 3,
     "retros/2026-05-20-cycles-928-929": 2,
-    "solutions/llm-generation/2026-04-23-model-tier-quota-per-account": 4,
+    "solutions/llm-generation/2026-04-23-model-tier-quota-per-account": 5,
     "infrastructure/github-token-anti-recursion-ghat-pat-workflow-trigger": 15,
     "retros/2026-05-21-cycles-937-945": 4,
     "agents/concurrent-fault-tolerant-ai-workflow-design-patterns": 2,
     "infrastructure/cross-fork-feedback-sync": 3,
     "agents/multi-stage-agent-task-scheduling-monitoring": 1,
     "prompt-engineering/llm-workflow-orchestration-business-logic-patterns": 1,
-    "infrastructure/gemini-api-http-status-key-health-classification": 2,
+    "infrastructure/gemini-api-http-status-key-health-classification": 3,
     "context-engineering/agent-multi-frequency-knowledge-pipeline": 3,
     "harness-engineering/agentic-cycle-chain-diversity-rebalancing": 2,
     "context-engineering/agentic-batch-session-context-budget": 5,
@@ -771,6 +771,6 @@
     "statusline active-cycle 사이클 번호 표시": 1,
     "보관 글 필터 소비자마다 누락 archived 집계": 1
   },
-  "keywordSearched": 232,
-  "totalQueries": 1497
+  "keywordSearched": 233,
+  "totalQueries": 1498
 }

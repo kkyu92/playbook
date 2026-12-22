@@ -19,6 +19,20 @@ const smoke = load("smoke-test-gemini-keys.yml");
 const health = load("gemini-key-health.yml");
 const stepRun = (doc, job, prefix) => doc.jobs[job].steps.find((s) => s.name.startsWith(prefix)).run;
 
+// 실제 429 본문 모양 (cycle 1872). 앞쪽 안내문은 실제 응답에서 받은 첫 200자, 둘째 줄은
+// docs/solutions/llm-generation/2026-04-23-model-tier-quota-per-account.md 의 본문.
+// 1795 테스트는 "Quota exceeded, limit: 0" 처럼 짧은 메시지를 써서, 두 워크플로가 메시지를
+// 120자·200자로 자른 뒤 찾는 바람에 실제로는 limit: 0 을 한 번도 못 찾는 것을 놓쳤다.
+const PREAMBLE =
+  "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h";
+const quota429 = (limit) =>
+  JSON.stringify({
+    error: {
+      code: 429,
+      message: `${PREAMBLE}\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: ${limit}, model: gemini-2.5-flash`,
+    },
+  });
+
 let dir;
 beforeAll(() => {
   dir = fs.mkdtempSync(path.join(os.tmpdir(), "gemini-wf-"));
@@ -89,11 +103,14 @@ describe("smoke-test-gemini-keys — 주 모델 호출", () => {
     expect(r.stdout).toContain("쓸 수 없는 키: PRIMARY FALLBACK");
   });
 
-  it("limit:0 은 실패, 일반 일일 한도 429 는 성공", () => {
-    const zero = run(script, { FAKE_GEN_CODE: "429", FAKE_GEN_BODY: '{"error":{"message":"Quota exceeded, limit: 0"}}' });
+  it("limit:0 은 실패, 일반 일일 한도 429 는 성공 (실제 길이의 메시지)", () => {
+    const zero = run(script, { FAKE_GEN_CODE: "429", FAKE_GEN_BODY: quota429(0) });
     expect(zero.code).not.toBe(0);
-    const daily = run(script, { FAKE_GEN_CODE: "429", FAKE_GEN_BODY: '{"error":{"message":"Quota exceeded, limit: 250"}}' });
+    expect(zero.stdout).toContain("limit:0");
+    const daily = run(script, { FAKE_GEN_CODE: "429", FAKE_GEN_BODY: quota429(250) });
     expect(daily.code).toBe(0);
+    const ten = run(script, { FAKE_GEN_CODE: "429", FAKE_GEN_BODY: quota429(0 + "5") });
+    expect(ten.code).toBe(0);
   });
 
   it("503 은 키 문제가 아니라 성공", () => {
@@ -115,6 +132,14 @@ describe("gemini-key-health — 주 모델 호출", () => {
     expect(r.code).toBe(0);
     expect(r.urls[0]).toContain(`/models/${clientModel}:generateContent`);
     expect(r.output).toMatch(/^unhealthy=$/m);
+  });
+
+  it("429 limit: 0 은 unhealthy, 일반 일일 한도는 정상 (실제 길이의 메시지)", () => {
+    const zero = run(script, { FAKE_GEN_CODE: "429", FAKE_GEN_BODY: quota429(0) });
+    expect(zero.output).toMatch(/^unhealthy=PRIMARY \(limit:0\) \/ FALLBACK \(limit:0\)/m);
+    const daily = run(script, { FAKE_GEN_CODE: "429", FAKE_GEN_BODY: quota429(250) });
+    expect(daily.output).toMatch(/^unhealthy=$/m);
+    expect(daily.output).toContain("QUOTA_EXCEEDED");
   });
 
   it("주 모델 404 면 unhealthy 로 보고한다", () => {

@@ -54,8 +54,9 @@ jobs:
 
             if [ "$CODE" = "429" ]; then
               local msg
-              msg=$(jq -r '.error.message' /tmp/r.json 2>/dev/null | head -c 200)
-              if echo "$msg" | grep -qi "limit: 0"; then
+              # 전체 메시지로 판정한다. 실제 본문은 안내문만 200자가 넘고 limit 줄이 그 뒤에 온다 (cycle 1872)
+              msg=$(jq -r '.error.message' /tmp/r.json 2>/dev/null)
+              if printf '%s' "$msg" | grep -Eqi 'limit: ?0([^0-9]|$)'; then
                 REPORT="${REPORT}- ${name}: ❌ limit:0 (quota 0 할당)"$'\n'
                 UNHEALTHY="${UNHEALTHY}${name} (limit:0) / "
               else

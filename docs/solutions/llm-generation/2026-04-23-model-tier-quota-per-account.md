@@ -14,6 +14,7 @@ connections:
 
 - FALLBACK_2 키 (방금 만든 신규 Gmail 계정, AI Studio 활성화 완료) 로 `gemini-2.0-flash` 호출 시 첫 호출부터 HTTP 429
 - 에러 body: `"Quota exceeded for metric: ...generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash"`
+- 위 줄은 본문의 **둘째 줄**이다. 첫 줄은 안내문 (`You exceeded your current quota, please check your plan and billing details. For more information ... To monitor your current usage, ...`) 으로 그것만 200자가 넘는다. 메시지를 120~200자로 자른 뒤 `limit: 0` 을 찾으면 절대 맞지 않는다 — 두 키 점검 워크플로가 이렇게 자르고 있어 limit:0 키를 "일일 한도 소진(정상)" 으로 분류했다 (cycle 1872 수정, 회귀 테스트는 실제 길이 본문 사용)
 - 동일 계정의 `gemini-2.5-flash` 호출은 HTTP 200 정상
 - listModels (read-only) 는 HTTP 200, 50개 모델 접근 가능
 
