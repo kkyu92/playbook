@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1438,
+  "totalInvocations": 1439,
   "skipped": 33,
-  "searched": 1405,
-  "hit": 785,
+  "searched": 1406,
+  "hit": 786,
   "noMatch": 620,
-  "lastUpdated": "2026-12-22T18:56:08.839Z",
+  "lastUpdated": "2026-12-22T19:04:40.971Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -37,7 +37,7 @@
     "journal/playbook-journal-023-h5-n-62-v1-5-75-vs-v1-6-36-96-38-04pp-cycle-14-53": 2,
     "journal/playbook-journal-019-develop-cycle-tier-2-n-3-2-candidate-5": 4,
     "harness-engineering/agentic-chain-saturation-detection": 7,
-    "context-engineering/stale-temporal-comment-cleanup-policy": 7,
+    "context-engineering/stale-temporal-comment-cleanup-policy": 8,
     "context-engineering/silent-drift-family-pattern": 1,
     "retros/2026-05-12-cycles-293-298": 4,
     "evaluation/prediction-model-calibration-inversion-detection": 5,
@@ -552,7 +552,8 @@
     "journal/playbook-journal-093-ci-main-3-incident-combo-check-data-5s-timeout-fla": 1,
     "solutions/ci-github-actions/2026-12-16-audit-step-or-true-hid-critical-advisories": 1,
     "solutions/ci-github-actions/2026-12-21-bot-merge-skips-notify-workers": 2,
-    "solutions/ci-github-actions/2026-07-06-incident-auto-close-heredoc-column0-regression": 1
+    "solutions/ci-github-actions/2026-07-06-incident-auto-close-heredoc-column0-regression": 1,
+    "context-engineering/typescript-content-mappers-api": 1
   },
   "noMatchQueries": [
     {
@@ -730,6 +731,6 @@
     "workers 태깅 미지정 소급 backfill 워커 알림": 1,
     "feedback-sync symlink 복사본 포크 메모리 풀 갱신 안 닿음": 1
   },
-  "keywordSearched": 217,
-  "totalQueries": 1482
+  "keywordSearched": 218,
+  "totalQueries": 1483
 }
