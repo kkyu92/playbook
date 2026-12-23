@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1456,
+  "totalInvocations": 1457,
   "skipped": 33,
-  "searched": 1423,
-  "hit": 797,
+  "searched": 1424,
+  "hit": 798,
   "noMatch": 626,
-  "lastUpdated": "2026-12-23T18:26:40.096Z",
+  "lastUpdated": "2026-12-23T18:30:12.678Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -47,7 +47,7 @@
     "journal/playbook-journal-027-cycle-59-sfr-h2h-prod-30-bias-bootstrap-ci-systema": 1,
     "retros/2026-05-08-cycles-291-292": 4,
     "retros/2026-05-08-cycles-286-290": 9,
-    "solutions/ci-github-actions/_compiled-truth": 8,
+    "solutions/ci-github-actions/_compiled-truth": 9,
     "retros/2026-05-12-cycles-305-307": 8,
     "solutions/ci-github-actions/2026-05-07-billing-block-all-workflows-blocked": 11,
     "journal/playbook-journal-009-claude-cli-hang-paperclip-4-step": 8,
@@ -772,6 +772,6 @@
     "statusline active-cycle 사이클 번호 표시": 1,
     "보관 글 필터 소비자마다 누락 archived 집계": 1
   },
-  "keywordSearched": 235,
-  "totalQueries": 1500
+  "keywordSearched": 236,
+  "totalQueries": 1501
 }
