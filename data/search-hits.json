@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1455,
+  "totalInvocations": 1456,
   "skipped": 33,
-  "searched": 1422,
-  "hit": 796,
+  "searched": 1423,
+  "hit": 797,
   "noMatch": 626,
-  "lastUpdated": "2026-12-23T18:24:59.011Z",
+  "lastUpdated": "2026-12-23T18:26:40.096Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -47,7 +47,7 @@
     "journal/playbook-journal-027-cycle-59-sfr-h2h-prod-30-bias-bootstrap-ci-systema": 1,
     "retros/2026-05-08-cycles-291-292": 4,
     "retros/2026-05-08-cycles-286-290": 9,
-    "solutions/ci-github-actions/_compiled-truth": 7,
+    "solutions/ci-github-actions/_compiled-truth": 8,
     "retros/2026-05-12-cycles-305-307": 8,
     "solutions/ci-github-actions/2026-05-07-billing-block-all-workflows-blocked": 11,
     "journal/playbook-journal-009-claude-cli-hang-paperclip-4-step": 8,
@@ -555,7 +555,8 @@
     "solutions/ci-github-actions/2026-07-06-incident-auto-close-heredoc-column0-regression": 1,
     "context-engineering/typescript-content-mappers-api": 1,
     "solutions/ci-github-actions/2026-12-20-ai-review-chain-refired-failing-bot-pr": 1,
-    "infrastructure/pnpm-catalog-workspace-version-management": 1
+    "infrastructure/pnpm-catalog-workspace-version-management": 1,
+    "journal/playbook-journal-074-26-gh-label-cron-pr-4-silent": 1
   },
   "noMatchQueries": [
     {
@@ -771,6 +772,6 @@
     "statusline active-cycle 사이클 번호 표시": 1,
     "보관 글 필터 소비자마다 누락 archived 집계": 1
   },
-  "keywordSearched": 234,
-  "totalQueries": 1499
+  "keywordSearched": 235,
+  "totalQueries": 1500
 }
