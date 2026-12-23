@@ -105,6 +105,19 @@ describe("notify-workers.yml — Notify worker repos 단계", () => {
     expect(reasons).toContain("blog-autopilot (kkyu92/blog-autopilot): HTTP 403");
   });
 
+  // cycle 1880: registered 에만 있고 workers 맵에 repo 가 없는 워커는 warning 후 skip → run success 로
+  // 그 워커만 경보 없이 빠졌다. 이제 실패로 모아 self-report 이슈에 사유를 싣는다.
+  it("workers 맵에 repo 가 없는 워커는 실패로 기록하고 나머지에는 전달한다", () => {
+    const entry = [{ title: "t", path: "content/x/y.mdx", description: "d" }];
+    fs.writeFileSync(path.join(dir, "buckets.json"), JSON.stringify({ ghost: entry, moneyball: entry }));
+    const r = runStep({});
+    expect(r.status).toBe(1);
+    expect(r.calls).toContain("issue create kkyu92/moneyballscore");
+    expect(fs.readFileSync(path.join(dir, "notify-failed.txt"), "utf-8").trim()).toBe("ghost");
+    const reasons = fs.readFileSync(path.join(dir, "notify-failed-reasons.txt"), "utf-8");
+    expect(reasons).toContain("workers.ghost.repo 가 없음");
+  });
+
   it("전부 성공하면 exit 0", () => {
     const r = runStep({});
     expect(r.status).toBe(0);

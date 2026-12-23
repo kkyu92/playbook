@@ -19,7 +19,7 @@ export const HUB_PERMISSIONS = [
 
 // 워커 저장소에서 GH_PAT 로 하는 일 — 권한별 사용처를 같이 적어 둬야 나중에 줄일지 판단할 수 있다
 export const WORKER_PERMISSIONS = [
-  "Issues: Read and write (notify-workers.yml — 허브 변경 알림 코멘트·hub-update 라벨)",
+  "Issues: Read and write (notify-workers.yml — 허브 변경 알림 코멘트·hub-update 라벨 / incident-followup.yml — lesson-pending 알림 생성·닫기·라벨)",
   "Contents: Read (incident-followup.yml — 워커 lesson 커밋 수집)",
   "Actions: Read (incident-auto-close.yml — 워커 실행 기록으로 복구 판정)",
 ];
@@ -32,9 +32,26 @@ export function workerRepos(config) {
   return [...new Set(repos)].sort();
 }
 
+// registered 에는 있는데 workers 맵에서 저장소를 못 찾는 워커 — 안내 목록에서 조용히 빠지면
+// 그 저장소 권한 없이 토큰을 발행하게 된다 (silver-autopilot 이 손 목록에서 빠졌던 1875~1877 과 같은 계열, cycle 1880)
+export function unmappedWorkers(config, hubName = "playbook") {
+  const workers = config?.workers ?? {};
+  return (config?.registered ?? [])
+    .filter((name) => name !== hubName)
+    .filter((name) => !/^[\w.-]+\/[\w.-]+$/.test(workers[name]?.repo ?? ""))
+    .sort();
+}
+
 export function requiredAccessMarkdown(config, hubRepo) {
   const repos = [hubRepo, ...workerRepos(config).filter((r) => r !== hubRepo)];
+  const missing = unmappedWorkers(config);
   const lines = [
+    ...(missing.length
+      ? [
+          `⚠️ 저장소를 알 수 없는 등록 워커: ${missing.map((m) => `\`${m}\``).join(", ")} — workers.config.json 의 workers.<이름>.repo 를 채운 뒤 이 저장소도 선택할 것`,
+          "",
+        ]
+      : []),
     `Repository access → Only select repositories 에 **${repos.length}개 모두** 선택 (workers.config.json 기준):`,
     ...repos.map((r) => `- \`${r}\``),
     "",

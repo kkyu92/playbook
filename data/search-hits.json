@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1461,
+  "totalInvocations": 1463,
   "skipped": 33,
-  "searched": 1428,
-  "hit": 802,
-  "noMatch": 626,
-  "lastUpdated": "2026-12-23T18:39:47.846Z",
+  "searched": 1430,
+  "hit": 803,
+  "noMatch": 627,
+  "lastUpdated": "2026-12-23T18:46:02.719Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -421,7 +421,7 @@
     "harness-engineering/llm-application-error-exception-handling-patterns": 1,
     "solutions/llm-generation/_compiled-truth": 6,
     "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1,
-    "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 4,
+    "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 5,
     "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 5,
     "agents/multi-agent-task-orchestration-delegation-patterns": 2,
     "harness-engineering/distributed-harness-patterns-for-llm-applications": 1,
@@ -435,7 +435,7 @@
     "harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns": 1,
     "harness-engineering/llm-app-deployment-scaling-design-patterns": 1,
     "data-engineering/rag-unstructured-data-preprocessing-optimization": 1,
-    "solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed": 7,
+    "solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed": 8,
     "frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns": 2,
     "frontend-ai/real-time-ai-interactive-frontend-components": 1,
     "frontend-ai/ai-powered-personalized-ux-implementation": 2,
@@ -739,6 +739,12 @@
       "timestamp": "2026-12-22T19:32:22.460Z",
       "topScore": 0.4715,
       "mode": "keyword"
+    },
+    {
+      "query": "workers.config.json registered workers 맵 어긋남 등록부 대조",
+      "timestamp": "2026-12-23T18:45:59.789Z",
+      "topScore": 0.4052,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -770,8 +776,9 @@
     "workers 태깅 미지정 소급 backfill 워커 알림": 1,
     "feedback-sync symlink 복사본 포크 메모리 풀 갱신 안 닿음": 1,
     "statusline active-cycle 사이클 번호 표시": 1,
-    "보관 글 필터 소비자마다 누락 archived 집계": 1
+    "보관 글 필터 소비자마다 누락 archived 집계": 1,
+    "workers.config.json registered workers 맵 어긋남 등록부 대조": 1
   },
-  "keywordSearched": 240,
-  "totalQueries": 1505
+  "keywordSearched": 242,
+  "totalQueries": 1507
 }

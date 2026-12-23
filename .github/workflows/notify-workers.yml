@@ -253,7 +253,12 @@ jobs:
             fi
             repo=$(jq -r --arg w "$worker" '.workers[$w].repo // empty' workers.config.json)
             if [ -z "$repo" ]; then
-              echo "::warning::unknown worker '$worker' (mapping 누락) — skip"
+              # registered 에는 있는데 workers 맵에 repo 가 없음. 예전엔 warning 후 skip 이라 run 이 success 로 끝나
+              # 이 워커만 아무 경보 없이 빠졌다 (cycle 1880). 실패로 모아 self-report 이슈에 싣는다.
+              echo "::error::unknown worker '$worker' — workers.config.json 의 workers 맵에 repo 없음"
+              FAILED+=("$worker")
+              echo "$worker" >> /tmp/notify-failed.txt
+              echo "- $worker: workers.config.json 의 workers.$worker.repo 가 없음 → 등록부 보완 필요 (registered 에만 있음)" >> /tmp/notify-failed-reasons.txt
               continue
             fi
 
