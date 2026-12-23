@@ -16,6 +16,7 @@ description: Apple Silicon 환경에서 대형 MoE(Mixture of Experts) 모델의
 type: entry
 source: scout
 source_url: https://news.hada.io/topic?id=39576&utm_source=geeknews&utm_medium=rss&utm_campaign=news
+workers: []
 ---
 
 Apple Silicon 환경에서 대형 MoE(Mixture of Experts) 모델을 구동할 때 발생하는 가장 큰 병목은 방대한 가중치(Weight)를 수용하기 위한 통합 메모리(Unified Memory) 용량의 한계이다. 디스크 용량이 거대한 모델을 로컬 디바이스에서 실행하려면, 모든 전문가(Expert) 레이어를 메모리에 상주시킬 것이 아니라 토큰 처리 시점에 필요한 전문가만 동적으로 불러오는 아키텍처적 전환이 필수적이다. 토큰마다 각 레이어의 수많은 전문가 중 소수만 활성화되는 MoE의 고유 특성을 활용하여, 메모리 대역폭과 SSD 읽기 성능을 최적화하는 전략을 다룬다.

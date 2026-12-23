@@ -16,6 +16,7 @@ description: Anthropic 구조화 출력 보장 철회 및 실패 응답 과금 �
 type: entry
 source: scout
 source_url: https://news.hada.io/topic?id=39572&utm_source=geeknews&utm_medium=rss&utm_campaign=news
+workers: [blog-autopilot, silver-autopilot]
 ---
 
 LLM API의 구조화된 출력(Structured Output) 기능은 애플리케이션 연동 안정성을 좌우하는 핵심 요소다. Anthropic이 Claude API의 지정된 JSON 스키마 준수 보장을 철회하고, 스키마 위반이나 실패 응답에도 정상 과금하기로 정책을 변경함에 따라 기존 연동 아키텍처의 전면적인 재검토가 불가피해졌다. API를 직접 호출할 때 스키마를 준수하지 못하더라도 요청 자체는 성공으로 처리되며, 공식 SDK가 자동으로 재시도(Retry)를 수행하지 않으므로 애플리케이션 레벨에서 응답 검증과 비용 방어 로직을 직접 구현해야 한다.
