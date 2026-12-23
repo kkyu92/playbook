@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1454,
+  "totalInvocations": 1455,
   "skipped": 33,
-  "searched": 1421,
-  "hit": 795,
+  "searched": 1422,
+  "hit": 796,
   "noMatch": 626,
-  "lastUpdated": "2026-12-22T19:49:59.560Z",
+  "lastUpdated": "2026-12-23T18:24:59.011Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -257,7 +257,7 @@
     "context-engineering/agentic-incident-knowledge-crystallization": 2,
     "retros/2026-05-12-cycle-312": 2,
     "journal/playbook-journal-037-pnpm-lock-yaml-ci-frozen-lockfile": 2,
-    "infrastructure/pnpm-transitive-cve-audit-gate-fix-pattern": 5,
+    "infrastructure/pnpm-transitive-cve-audit-gate-fix-pattern": 6,
     "infrastructure/github-actions-inline-script-safe-patterns": 2,
     "harness-engineering/github-actions-workflow-fix-end-to-end-checklist": 2,
     "solutions/react/2026-05-07-navlinks-setstate-in-useeffect-eslint": 6,
@@ -771,6 +771,6 @@
     "statusline active-cycle 사이클 번호 표시": 1,
     "보관 글 필터 소비자마다 누락 archived 집계": 1
   },
-  "keywordSearched": 233,
-  "totalQueries": 1498
+  "keywordSearched": 234,
+  "totalQueries": 1499
 }
