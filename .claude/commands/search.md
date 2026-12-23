@@ -8,7 +8,10 @@
 /search <질문>              # Top 5 검색, inject 모드 (컨텍스트 주입)
 /search <질문> 3            # Top 3 로 제한
 /search <질문> 3 --force    # 쿼리 라우터 skip 강제 (짧은 쿼리여도 실행)
+/search <질문> 3 --no-record  # data/search-hits.json 에 안 남김 — 무덤 후보 판정 같은 감사용 검색
 ```
+
+`--no-record` 를 쓰는 때: 어떤 글이 쓰이는지 **판정하려고** 그 글을 찾는 검색. 기록하면 그 글의 hit 가 올라 lint Grave Candidates(hit 0 조건)에서 빠진다 — cycle 1882 에 판정 검색 3번이 후보 5건 중 3건을 지웠다. 지식을 실제로 쓰려는 검색(JIT 선행 검색)은 그대로 기록한다.
 
 ## 동작
 

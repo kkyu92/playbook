@@ -509,7 +509,7 @@ function main() {
   printSection("Broken Merge Chain (archived 의 통합 표기가 활성 엔트리까지 안 이어짐)", brokenChains, (b) => `${b.slug} → ${b.target} (${b.reason})`, "💡 중간에 보관된 엔트리의 description 에 '(중복 — <활성 slug> 로 통합' 표기 추가, 또는 이 archived 의 표기를 활성 대상으로 수정");
   printSection("Broken Body Links (본문 링크를 누르면 404)", brokenBodyLinks, (b) => `${b.slug}: ${b.href} → ${b.resolved}${b.fix ? ` (고칠 경로 ${b.fix})` : " (대상 글 못 찾음)"}`, "💡 pnpm run lint:wiki --fix-body-links — 대상 글을 찾은 링크를 /wiki/<category>/<slug> 절대 경로로 교체");
   printSection("Slug Mentions (다른 글을 백틱 코드로 적어 링크가 아님)", slugMentions, (m) => `${m.slug}: ${m.count}건${m.unresolved.length ? ` + 보관 글(통합 대상 없음) ${m.unresolved.join(", ")}` : ""}`, "💡 pnpm run lint:wiki --fix-body-links — 가리키는 글(보관 글이면 통합 대상)로 [제목](/wiki/<category>/<slug>) 링크 교체");
-  printSection("Grave Candidates (curate 우선 대상 — archive 해도 그래프 안 깨짐)", grave, (g) => `${g.slug} — confidence ${g.confidence}, ${g.days}일 전, hit 0, inbound 0${absorbedNote(g.slug)}`, "💡 본문 훑고 가치 없으면 status: archived. 살릴 가치 있으면 connections 추가 또는 confidence 상향");
+  printSection("Grave Candidates (curate 우선 대상 — archive 해도 그래프 안 깨짐)", grave, (g) => `${g.slug} — confidence ${g.confidence}, ${g.days}일 전, hit 0, inbound 0${absorbedNote(g.slug)}`, "💡 본문 훑고 가치 없으면 status: archived. 살릴 가치 있으면 connections 추가 또는 confidence 상향. 판정용 검색은 --no-record (안 붙이면 hit 가 기록돼 후보에서 빠짐)");
   const remnantsShown = full ? remnants : remnants.slice(0, BULK_SHOW_TOP);
   const remnantsHidden = remnants.length - remnantsShown.length;
   printSection(

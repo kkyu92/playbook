@@ -50,7 +50,12 @@ const HITS_FILE = path.join(process.cwd(), "data", "search-hits.json");
 // noMatch query 분석용 ring buffer 크기 (최근 N개 보존)
 const NOMATCH_RING_SIZE = 200;
 
+// --no-record: 판정·감사용 검색 (curate 가 무덤 후보 본문을 찾는 검색 등) 은 기록하지 않는다 (cycle 1882).
+// Grave Candidates 가 "hit 0" 을 조건으로 쓰므로, 후보를 검색해 보는 것만으로 후보에서 빠졌다.
+const NO_RECORD = process.argv.includes("--no-record");
+
 function recordInvocation(outcome, slugs = [], query = null, topScore = null, mode = "embedding") {
+  if (NO_RECORD) return;
   // legacyQueries 는 schema v1 (totalQueries + hits dict 만 있던) 시절 누적치.
   // hit/noMatch/skip 분리 측정이 불가능했으므로 rate 분모에서 제외한다.
   const defaults = {
@@ -141,8 +146,9 @@ async function main() {
   const keywordMode = process.argv.includes("--keyword");
 
   if (!query) {
-    console.error('Usage: node scripts/search.mjs "<query>" [topK=5] [--force] [--inject] [--keyword]');
+    console.error('Usage: node scripts/search.mjs "<query>" [topK=5] [--force] [--inject] [--keyword] [--no-record]');
     console.error("  --inject: 에이전트 컨텍스트 주입용 — 청크 본문만 출력 (verbose 없음)");
+    console.error("  --no-record: data/search-hits.json 에 남기지 않음 — 무덤 후보 판정 등 감사용 검색");
     process.exit(1);
   }
 
