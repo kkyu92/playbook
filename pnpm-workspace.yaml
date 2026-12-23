@@ -23,6 +23,8 @@ overrides:
   source-map-js: '^1.2.2'
   # @xenova/transformers 2.17 이 sharp 0.32.6 을 고정 — high 3건 (libvips/libheif/librsvg). next 쪽은 이미 0.35.x
   'sharp@<0.35.5': '^0.35.6'
+  # parse5 8.0.0 = high (GHSA-wp8c-jm64-5g84, 잘못된 low-surrogate 짝으로 DoS). jsdom 29.0.2 가 8.0.0 으로 고정, hast-util-from-html 은 ^8 범위
+  'parse5@8': '^8.1.1'
 
 onlyBuiltDependencies:
   - sharp
