@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { findStale, findUnused, findGraveCandidates, inboundCounts, resolveMovedHits } from "../lib/wiki-grave.mjs";
+import { findStale, findUnused, findGraveCandidates, inboundCounts, resolveMovedHits, findTruncatedRemnants } from "../lib/wiki-grave.mjs";
 
 const NOW = new Date("2026-12-10T00:00:00Z").getTime();
 const OLD = "2026-09-01";
@@ -72,5 +72,35 @@ describe("resolveMovedHits (cycle 1865)", () => {
     const hits = { "harness-engineering/moved": 1 };
     expect(findUnused(entries, hits, opts).map((u) => u.slug)).toEqual(["agents/never"]);
     expect(findGraveCandidates(entries, hits, opts).map((g) => g.slug)).toEqual(["agents/never"]);
+  });
+
+  describe("findTruncatedRemnants (cycle 1879)", () => {
+    const full = "도입\n\n## 개념\n본문\n\n## 트레이드오프\n- a\n\n## 실전 체크리스트\n- [ ] b\n";
+    const cut = "도입 문단.\n\n## 모델 안전 게이트\n게이트 정의 한 문단으로 끝남.\n";
+    const g = (slug, body, fm = {}) => ({ ...e(slug, { source: "scout", ...fm }), body });
+
+    it("생성 글에서 두 소절이 모두 없으면 잔여, 짧은 순", () => {
+      const entries = [g("agents/long", cut + "x".repeat(500)), g("agents/short", cut), g("agents/ok", full)];
+      expect(findTruncatedRemnants(entries).map((r) => r.slug)).toEqual(["agents/short", "agents/long"]);
+    });
+
+    it("소절 하나라도 있으면 (### 포함) 잔여 아님", () => {
+      const entries = [g("agents/a", cut + "\n### 트레이드오프\n- a\n"), g("agents/b", cut + "\n## 실전 체크리스트\n- [ ] x\n")];
+      expect(findTruncatedRemnants(entries)).toEqual([]);
+    });
+
+    it("손으로 쓴 글 · 손본 글(confidence 2+) · archived · 시리즈 제외", () => {
+      const entries = [
+        g("agents/manual", cut, { source: "manual" }),
+        g("agents/curated", cut, { confidence: 2 }),
+        g("agents/old", cut, { status: "archived" }),
+        g("reports/week-1", cut, { source: "gap-pull" }),
+      ];
+      expect(findTruncatedRemnants(entries)).toEqual([]);
+    });
+
+    it("본문에서 '트레이드오프' 가 헤딩이 아닌 문장 속에만 있으면 잔여", () => {
+      expect(findTruncatedRemnants([g("agents/a", cut + "트레이드오프는 다음 글에서.\n")]).map((r) => r.slug)).toEqual(["agents/a"]);
+    });
   });
 });

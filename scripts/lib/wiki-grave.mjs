@@ -87,3 +87,26 @@ export function findGraveCandidates(entries, hits, { staleDays, unusedDays, now 
     .filter((s) => unused.has(s.slug) && !inbound[s.slug])
     .sort((a, b) => b.days - a.days);
 }
+
+/**
+ * 잘림 잔여 — 생성 글(scout / gap-pull) 인데 생성기가 반드시 쓰게 하는 두 소절
+ * (`## 트레이드오프` · `## 실전 체크리스트`, 2026-04-22 부터 필수) 이 둘 다 없고 아직 손보지 않은 (confidence 1) 글.
+ *
+ * 배경 (cycle 1879): cycle 1669 가 본문이 잘린 글 67건의 미완 소절만 잘라내고
+ * "남은 본문 500자+ · 헤딩 1개+" 면 살렸다 (500자는 생성 검사의 하한을 그대로 가져온 값).
+ * 그중 37건이 두 소절 없이 남았고, 7건은 도입부 + 첫 소절뿐인 1~2KB 글이었다 —
+ * 제목은 "안전 게이트 & 컨트롤 룸" 인데 게이트 정의 한 문단에서 끝나는 식.
+ * 문장이 끝나 있어 Malformed Body (detectTruncatedBody) 는 못 잡는다.
+ * 손으로 다시 쓴 통합 글은 confidence 2 로 올리므로 제외된다.
+ * 짧은 순 — 짧을수록 보관 후보, 길면 두 소절만 보강.
+ */
+export const GENERATED_SOURCES = new Set(["scout", "gap-pull"]);
+const REQUIRED_SECTION = /^#{2,3}\s.*(트레이드오프|체크리스트)/m;
+
+export function findTruncatedRemnants(entries) {
+  return curatableEntries(entries)
+    .filter((e) => GENERATED_SOURCES.has(e.frontmatter.source) && (e.frontmatter.confidence || 1) < 2)
+    .filter((e) => !REQUIRED_SECTION.test(e.body || ""))
+    .map((e) => ({ slug: e.slug, chars: (e.body || "").trim().length }))
+    .sort((a, b) => a.chars - b.chars);
+}

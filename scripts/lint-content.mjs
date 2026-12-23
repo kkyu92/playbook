@@ -6,7 +6,7 @@ import { checkConnectionPrefix } from "./lib/develop-cycle-hub-check.mjs";
 import { detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { findNearDuplicatePairs, excludeReviewedPairs, NEAR_DUP_THRESHOLD } from "./lib/entry-dedup.mjs";
 import { findSemanticDuplicatePairs, countSemanticBacklog, rankByMergeLikelihood, groupPairsByTopic, findTopicClusters, TOPIC_MIN_MEMBERS, takeWholeGroups, describePair, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
-import { daysSince, findStale, findUnused, findGraveCandidates } from "./lib/wiki-grave.mjs";
+import { daysSince, findStale, findUnused, findGraveCandidates, findTruncatedRemnants } from "./lib/wiki-grave.mjs";
 import { isArchived } from "./lib/entry-status.mjs";
 import { scanSolutionCategories } from "./lib/solution-scan.mjs";
 import { absorbedBy, findArchivedLinks, findSelfLinks, findBrokenMergeChains, planArchivedLinkRewire, replaceConnectionsLine } from "./lib/archived-links.mjs";
@@ -445,6 +445,7 @@ function main() {
   const hits = loadHits();
   const unused = checkUnusedEntries(entries, hits);
   const grave = findGraveCandidates(entries, hits, { staleDays: STALE_DAYS, unusedDays: UNUSED_WARN_DAYS });
+  const remnants = findTruncatedRemnants(entries);
   const nearDups = checkNearDuplicates(entries);
   const { groups: semanticGroups, backlog: semanticBacklog, clusters: topicClusters } = checkSemanticDuplicates(entries, nearDups);
   const semanticDups = semanticGroups.flat();
@@ -488,6 +489,7 @@ function main() {
   console.log(`   Topic Clusters:      ${topicClusters.length}묶음 / ${topicClusters.flatMap((c) => c.slugs).length}편 (비슷한 초안 ${TOPIC_MIN_MEMBERS}편+ 밀집 — 여러 편을 한 편으로 합칠 출발점)`);
   console.log(`${sym(unused.length)} JIT Unused:          ${unused.length}건 (hit=0, ${UNUSED_WARN_DAYS}일+) — search-hits.json 기반`);
   console.log(`${sym(grave.length)} Grave Candidates:    ${grave.length}건 (Stale ∧ JIT Unused ∧ inbound 0 — 바로 archive 가능한 curate 대상)`);
+  console.log(`${sym(remnants.length)} Truncated Remnant:   ${remnants.length}건 (생성 글인데 트레이드오프·체크리스트 소절 둘 다 없음 — 잘린 소절을 잘라낸 잔여, confidence 1)`);
   console.log(`${sym(ctDrift.length)} Compiled Truth Drift: ${ctDrift.length}건 (docs/solutions 중 _compiled-truth.md 미반영 — 승격 후 재발은 승격 스캔이 못 봄)`);
   const newPatterns = patterns.filter((p) => !p.promoted);
   console.log(`${newPatterns.length === 0 ? "  " : "💡"} Pattern Candidates:  ${newPatterns.length}건 신규 / ${patterns.length}건 전체 (Journal 태그 ${PATTERN_MIN_COUNT}회+)`);
@@ -502,6 +504,14 @@ function main() {
   printSection("Broken Body Links (본문 링크를 누르면 404)", brokenBodyLinks, (b) => `${b.slug}: ${b.href} → ${b.resolved}${b.fix ? ` (고칠 경로 ${b.fix})` : " (대상 글 못 찾음)"}`, "💡 pnpm run lint:wiki --fix-body-links — 대상 글을 찾은 링크를 /wiki/<category>/<slug> 절대 경로로 교체");
   printSection("Slug Mentions (다른 글을 백틱 코드로 적어 링크가 아님)", slugMentions, (m) => `${m.slug}: ${m.count}건${m.unresolved.length ? ` + 보관 글(통합 대상 없음) ${m.unresolved.join(", ")}` : ""}`, "💡 pnpm run lint:wiki --fix-body-links — 가리키는 글(보관 글이면 통합 대상)로 [제목](/wiki/<category>/<slug>) 링크 교체");
   printSection("Grave Candidates (curate 우선 대상 — archive 해도 그래프 안 깨짐)", grave, (g) => `${g.slug} — confidence ${g.confidence}, ${g.days}일 전, hit 0, inbound 0${absorbedNote(g.slug)}`, "💡 본문 훑고 가치 없으면 status: archived. 살릴 가치 있으면 connections 추가 또는 confidence 상향");
+  const remnantsShown = full ? remnants : remnants.slice(0, BULK_SHOW_TOP);
+  const remnantsHidden = remnants.length - remnantsShown.length;
+  printSection(
+    `Truncated Remnant (짧은 순 상위 ${remnantsShown.length} / ${remnants.length} — 제목이 약속한 내용이 남아 있는지 본문 확인)`,
+    remnantsShown,
+    (r) => `${r.slug} — 본문 ${r.chars}자`,
+    `${remnantsHidden ? `… 외 ${remnantsHidden}건 — 전체 목록: pnpm run lint:wiki --full\n  ` : ""}💡 짧고 제목이 약속한 내용이 없으면 status: archived (대신할 글이 있으면 description 에 '중복 — <slug> 로 통합') → --fix-archived-links. 길면 두 소절 보강 후 confidence 2`,
+  );
   printSection(
     `Semantic Dup (통합 가능성순 상위 ${semanticShown.length} / ${semanticDups.length} — 둘 다 confidence 1 먼저, 그 안은 점수순. 같은 주제 쌍은 앞선 쌍 뒤로 모음)`,
     semanticShown,
