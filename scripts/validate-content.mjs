@@ -60,7 +60,17 @@ async function main() {
       }
     }
 
-    const { content } = matter(raw);
+    // cycle 1881: frontmatter YAML 이 깨진 파일 하나가 전체 검증을 파일 이름 없이 멈췄다. 그 파일만 실패로 센다.
+    let content;
+    try {
+      ({ content } = matter(raw));
+    } catch (err) {
+      console.error(`❌ ${rel} (frontmatter YAML 에러)`);
+      console.error(`   ${err.reason ?? err.message}${err.mark ? ` (line ${err.mark.line + 1})` : ""}\n`);
+      mdxErrors++;
+      totalErrors++;
+      continue;
+    }
 
     // 1. MDX JSX 함정 사전 탐지 (컴파일 전 경고)
     const jsxWarnings = detectJsxTraps(content);

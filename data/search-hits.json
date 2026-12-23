@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1463,
+  "totalInvocations": 1464,
   "skipped": 33,
-  "searched": 1430,
-  "hit": 803,
+  "searched": 1431,
+  "hit": 804,
   "noMatch": 627,
-  "lastUpdated": "2026-12-23T18:46:02.719Z",
+  "lastUpdated": "2026-12-23T18:55:37.424Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -482,7 +482,7 @@
     "agents/multi-agent-redundancy-detection-cost-optimization": 2,
     "solutions/mdx/2026-12-17-mermaid-regex-validator-missed-broken-diagrams": 1,
     "harness-engineering/llm-api-reliability-policy-retry-logic-implementation": 2,
-    "solutions/mdx/2026-12-17-code-examples-never-parsed": 3,
+    "solutions/mdx/2026-12-17-code-examples-never-parsed": 4,
     "prompt-engineering/llm-output-quality-agent-guidelines": 1,
     "harness-engineering/ai-agent-sandbox-evasion-data-exfiltration-prevention": 1,
     "agents/ai-agent-harness-security-sandboxing-external-control": 2,
@@ -556,7 +556,8 @@
     "context-engineering/typescript-content-mappers-api": 1,
     "solutions/ci-github-actions/2026-12-20-ai-review-chain-refired-failing-bot-pr": 1,
     "infrastructure/pnpm-catalog-workspace-version-management": 1,
-    "journal/playbook-journal-074-26-gh-label-cron-pr-4-silent": 1
+    "journal/playbook-journal-074-26-gh-label-cron-pr-4-silent": 1,
+    "evaluation/llm-output-system-boundary-sanitization-pipeline": 1
   },
   "noMatchQueries": [
     {
@@ -779,6 +780,6 @@
     "보관 글 필터 소비자마다 누락 archived 집계": 1,
     "workers.config.json registered workers 맵 어긋남 등록부 대조": 1
   },
-  "keywordSearched": 242,
-  "totalQueries": 1507
+  "keywordSearched": 243,
+  "totalQueries": 1508
 }

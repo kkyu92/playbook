@@ -74,7 +74,13 @@ function loadSchemaEnums() {
 function loadEntries() {
   return findMdxFiles(CONTENT_DIR).map((filePath) => {
     const raw = fs.readFileSync(filePath, "utf-8");
-    const { data, content } = matter(raw);
+    let data, content;
+    try {
+      ({ data, content } = matter(raw));
+    } catch (err) {
+      // cycle 1881: 깨진 frontmatter 가 파일 이름 없는 스택으로 lint 전체를 멈췄다
+      throw new Error(`${path.relative(process.cwd(), filePath)}: frontmatter YAML 에러 — ${err.reason ?? err.message}`, { cause: err });
+    }
     const slug = path
       .relative(CONTENT_DIR, filePath)
       .replace(/\.mdx$/, "")
