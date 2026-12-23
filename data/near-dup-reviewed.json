@@ -438,6 +438,24 @@
       "b": "harness-engineering/llm-app-performance-monitoring-system",
       "reason": "앞쪽은 호출 기록·채점 결과로 주간 보고서를 만들고 변화가 우연인지 가리는 법(비율 평균·고정 기준의 함정), 뒤쪽은 호출을 빠짐없이 기록하는 계측과 실시간 알림 기준. 앞쪽 본문이 기록·알림은 뒤쪽으로 링크해 나눠 둠",
       "cycle": 1843
+    },
+    {
+      "a": "android-ai/mediapipe",
+      "b": "android-ai/ml-kit",
+      "reason": "둘 다 Google 온디바이스 ML 이지만 다른 제품 — MediaPipe 는 크로스플랫폼(Web/Python 포함) 미디어 파이프라인, ML Kit 은 Android/iOS 앱용 high-level SDK",
+      "cycle": 1893
+    },
+    {
+      "a": "agents/multi-agent-communication-error-handling-patterns",
+      "b": "harness-engineering/realtime-llm-pipeline-robust-error-recovery-patterns",
+      "reason": "앞쪽은 에이전트 사이 메시지 장애(백오프·서킷 브레이커·데드 레터 큐), 뒤쪽은 스트리밍 데이터 파이프라인의 손실·중단 복구",
+      "cycle": 1893
+    },
+    {
+      "a": "evaluation/llm-wiki-bad-page-automated-filtering-jev-model",
+      "b": "harness-engineering/jev-model-structured-validation-agent-optimization",
+      "reason": "같은 판정 모델 Jev 를 다른 용도로 씀 — 앞쪽은 위키 문서 재검토 대상 고르기와 기준값 정하기, 뒤쪽은 에이전트 다음 행동을 확률로 거르기",
+      "cycle": 1893
     }
   ]
 }
