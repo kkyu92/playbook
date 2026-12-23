@@ -9,7 +9,7 @@
  *
  * 옵션:
  *   --since   ISO date (default: 7일 전)
- *   --worker  단일 워커 repo path (default: 3 fork 전체)
+ *   --worker  단일 워커 repo path (default: workers.config.json 의 워커 전체)
  */
 
 import { execSync } from 'node:child_process';
@@ -31,10 +31,15 @@ const sinceDate = args.since ?? (() => {
 })();
 
 const HOME = process.env.HOME;
-const DEFAULT_WORKERS = [
-  { name: 'moneyball', path: `${HOME}/projects/moneyballscore` },
-  { name: 'blog-autopilot', path: `${HOME}/projects/blog-autopilot` },
-];
+// 워커 등록부(workers.config.json)에서 읽는다 — 손으로 쓴 목록은 silver-autopilot 을 빠뜨렸다 (cycle 1877).
+// 로컬 경로는 ~/projects/<저장소 이름> 관례. 클론이 없으면 아래에서 NOT_FOUND 로 표시된다.
+const WORKERS_CONFIG = JSON.parse(
+  fs.readFileSync(new URL('../workers.config.json', import.meta.url), 'utf8')
+);
+const DEFAULT_WORKERS = Object.entries(WORKERS_CONFIG.workers).map(([name, w]) => ({
+  name,
+  path: `${HOME}/projects/${w.repo.split('/')[1]}`,
+}));
 
 const workers = args.worker
   ? [{ name: path.basename(args.worker), path: args.worker }]
