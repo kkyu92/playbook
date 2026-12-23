@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1471,
+  "totalInvocations": 1472,
   "skipped": 33,
-  "searched": 1438,
-  "hit": 809,
+  "searched": 1439,
+  "hit": 810,
   "noMatch": 629,
-  "lastUpdated": "2026-12-23T19:26:42.758Z",
+  "lastUpdated": "2026-12-23T19:42:22.966Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -194,7 +194,7 @@
     "solutions/develop-cycle-hub/2026-06-11-index-md-rebase-conflict-auto-regenerate": 10,
     "retros/2026-05-13-cycle-456": 2,
     "journal/playbook-journal-052-5-21-ci-silent-drift-feat-test-push-7": 1,
-    "solutions/ci-github-actions/2026-05-01-notify-workers-heredoc-eof-gap": 7,
+    "solutions/ci-github-actions/2026-05-01-notify-workers-heredoc-eof-gap": 8,
     "retros/2026-05-21-cycles-948-950": 1,
     "harness-engineering/agentic-jit-near-threshold-false-negative-ls-fallback": 1,
     "data-engineering/rag-embedding-update-pipeline-realtime-strategies": 3,
@@ -435,7 +435,7 @@
     "harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns": 1,
     "harness-engineering/llm-app-deployment-scaling-design-patterns": 1,
     "data-engineering/rag-unstructured-data-preprocessing-optimization": 1,
-    "solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed": 8,
+    "solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed": 9,
     "frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns": 2,
     "frontend-ai/real-time-ai-interactive-frontend-components": 1,
     "frontend-ai/ai-powered-personalized-ux-implementation": 2,
@@ -551,7 +551,7 @@
     "reports/week-2026-31": 1,
     "journal/playbook-journal-093-ci-main-3-incident-combo-check-data-5s-timeout-fla": 1,
     "solutions/ci-github-actions/2026-12-16-audit-step-or-true-hid-critical-advisories": 1,
-    "solutions/ci-github-actions/2026-12-21-bot-merge-skips-notify-workers": 4,
+    "solutions/ci-github-actions/2026-12-21-bot-merge-skips-notify-workers": 5,
     "solutions/ci-github-actions/2026-07-06-incident-auto-close-heredoc-column0-regression": 1,
     "context-engineering/typescript-content-mappers-api": 1,
     "solutions/ci-github-actions/2026-12-20-ai-review-chain-refired-failing-bot-pr": 1,
@@ -796,6 +796,6 @@
     "fs.watch FSEvents 파일 감시 이벤트 미전달 polling": 1,
     "validate-content prebuild frontmatter 해석 차이 tags confidence 타입": 1
   },
-  "keywordSearched": 250,
-  "totalQueries": 1515
+  "keywordSearched": 251,
+  "totalQueries": 1516
 }
