@@ -72,6 +72,14 @@ function validateFrontmatter(data, filePath) {
     }
   }
 
+  // 따옴표 없는 date: 2026-12-24 는 YAML 이 Date 객체로 읽어, 아래 정렬의 localeCompare 에서
+  // 파일 이름 없이 전체가 죽는다 (validate-content 는 통과 → prebuild 에서만 실패, cycle 1883).
+  if (data.date !== undefined && data.date !== null &&
+      (typeof data.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(data.date))) {
+    const shown = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date);
+    errors.push(`date must be a quoted "YYYY-MM-DD" string, got: ${shown} (${data.date instanceof Date ? "unquoted → YAML Date" : typeof data.date})`);
+  }
+
   if (data.category && !CATEGORIES.includes(data.category)) {
     errors.push(
       `Invalid category "${data.category}". Must be one of: ${CATEGORIES.join(", ")}`

@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1464,
+  "totalInvocations": 1465,
   "skipped": 33,
-  "searched": 1431,
+  "searched": 1432,
   "hit": 804,
-  "noMatch": 627,
-  "lastUpdated": "2026-12-23T18:55:37.424Z",
+  "noMatch": 628,
+  "lastUpdated": "2026-12-23T19:05:15.027Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -746,6 +746,12 @@
       "timestamp": "2026-12-23T18:45:59.789Z",
       "topScore": 0.4052,
       "mode": "keyword"
+    },
+    {
+      "query": "fs.watch FSEvents 파일 감시 이벤트 미전달 polling",
+      "timestamp": "2026-12-23T19:05:15.027Z",
+      "topScore": 0.2791,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -778,8 +784,9 @@
     "feedback-sync symlink 복사본 포크 메모리 풀 갱신 안 닿음": 1,
     "statusline active-cycle 사이클 번호 표시": 1,
     "보관 글 필터 소비자마다 누락 archived 집계": 1,
-    "workers.config.json registered workers 맵 어긋남 등록부 대조": 1
+    "workers.config.json registered workers 맵 어긋남 등록부 대조": 1,
+    "fs.watch FSEvents 파일 감시 이벤트 미전달 polling": 1
   },
-  "keywordSearched": 243,
-  "totalQueries": 1508
+  "keywordSearched": 244,
+  "totalQueries": 1509
 }
