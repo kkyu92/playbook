@@ -2,11 +2,20 @@
 
 export const FAILED = new Set(["failure", "startup_failure", "timed_out"]);
 
-/** 최신순 실행 목록에서 마지막 성공 이후 이어진 실패. skipped·cancelled 는 성공도 실패도 아니라 건너뛴다. */
+/**
+ * 끝까지 돌지 못한 실행. job 이 timeout-minutes 를 넘기면 GitHub 는 실행 결과를 timed_out 이 아니라
+ * cancelled 로 남긴다 (job 주석 "exceeded the maximum execution time"). 예전엔 cancelled 를 건너뛰어
+ * embed-on-push 가 2026-09-19~25 매일 10분 시간 초과로 7일 연속 멈췄는데도 잡지 못했다 (cycle 1888).
+ * 러너가 없어 대기하다 취소된 실행도 cancelled 다 (silver-autopilot, cycle 1887).
+ * 동시 실행 대기 중 밀려난 실행도 cancelled 지만 곧 성공이 이어져 연속이 끊기고, 24시간 유예가 걸러 준다.
+ */
+export const INTERRUPTED = new Set(["cancelled"]);
+
+/** 최신순 실행 목록에서 마지막 성공 이후 이어진 실패·중단. skipped 는 성공도 실패도 아니라 건너뛴다. */
 export function failureStreak(runs) {
   const streak = [];
   for (const run of runs) {
-    if (FAILED.has(run.conclusion)) streak.push(run);
+    if (FAILED.has(run.conclusion) || INTERRUPTED.has(run.conclusion)) streak.push(run);
     else if (run.conclusion === "success") break;
   }
   return streak;
@@ -27,9 +36,11 @@ export function findUnrecovered(workflows, now, graceHours, runLimit = Infinity)
     const startUnknown = runs.length >= runLimit && !runs.some((r) => r.conclusion === "success");
     // job 0개 = 워크플로 파일 자체 오류 (YAML 파싱 등). 고치기 전엔 복구되지 않으니 기다리지 않는다.
     // 호출 측이 실패한 최신 실행에만 jobs 를 채운다 — 없으면 (undefined) 일반 실패로 본다.
-    const fileError = streak[0].jobs === 0;
+    // cancelled 는 job 0개여도 파일 오류가 아니다: 동시 실행 대기 중 밀려난 실행은 job 이 만들어지기 전에 끝난다.
+    const fileError = FAILED.has(streak[0].conclusion) && streak[0].jobs === 0;
     if (!fileError && !startUnknown && now - Date.parse(since) < graceHours * 3_600_000) return [];
-    return [{ file, name, count: streak.length, since, latest: streak[0], fileError }];
+    const interrupted = streak.filter((r) => INTERRUPTED.has(r.conclusion)).length;
+    return [{ file, name, count: streak.length, interrupted, since, latest: streak[0], fileError }];
   });
 }
 

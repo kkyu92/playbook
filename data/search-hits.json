@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1470,
+  "totalInvocations": 1471,
   "skipped": 33,
-  "searched": 1437,
-  "hit": 808,
+  "searched": 1438,
+  "hit": 809,
   "noMatch": 629,
-  "lastUpdated": "2026-12-23T19:17:41.839Z",
+  "lastUpdated": "2026-12-23T19:26:42.758Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -27,7 +27,7 @@
     "reports/closed-loop-health": 38,
     "journal/playbook-journal-001-drift-greenfield": 1,
     "harness-engineering/guard-test-pattern": 8,
-    "infrastructure/github-actions-billing-block-diagnosis-recovery": 20,
+    "infrastructure/github-actions-billing-block-diagnosis-recovery": 21,
     "context-engineering/nextjs-instrumentation-location": 4,
     "solutions/ci-github-actions/2026-05-02-notify-workers-guard-skip-cascade-gap": 3,
     "context-engineering/agentic-cycle-state-json-carry-over-design": 10,
@@ -49,7 +49,7 @@
     "retros/2026-05-08-cycles-286-290": 9,
     "solutions/ci-github-actions/_compiled-truth": 10,
     "retros/2026-05-12-cycles-305-307": 8,
-    "solutions/ci-github-actions/2026-05-07-billing-block-all-workflows-blocked": 11,
+    "solutions/ci-github-actions/2026-05-07-billing-block-all-workflows-blocked": 12,
     "journal/playbook-journal-009-claude-cli-hang-paperclip-4-step": 8,
     "retros/2026-05-13-cycles-452-455": 9,
     "solutions/ci-github-actions/2026-05-12-push-race-branched-fix-blocked": 21,
@@ -184,7 +184,7 @@
     "retros/2026-05-19-cycle-785": 2,
     "retros/2026-05-20-cycle-912": 1,
     "solutions/ci-github-actions/2026-05-13-refactor-const-rename-test-sync-gap": 3,
-    "journal/playbook-journal-016-submit-lesson-workflow-pr-commit-fix-100-27": 2,
+    "journal/playbook-journal-016-submit-lesson-workflow-pr-commit-fix-100-27": 3,
     "context-engineering/agentic-parallel-ecosystem-integration-lag-commit-density-asymmetry": 2,
     "harness-engineering/github-token-anti-recursion-ghat-pat-workflow-trigger": 2,
     "harness-engineering/skill-evolution-oscillation-skip-condition-steady-state": 2,
@@ -796,6 +796,6 @@
     "fs.watch FSEvents 파일 감시 이벤트 미전달 polling": 1,
     "validate-content prebuild frontmatter 해석 차이 tags confidence 타입": 1
   },
-  "keywordSearched": 249,
-  "totalQueries": 1514
+  "keywordSearched": 250,
+  "totalQueries": 1515
 }

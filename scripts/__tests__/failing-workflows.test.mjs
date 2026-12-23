@@ -33,6 +33,20 @@ describe("findUnrecovered", () => {
     expect(findUnrecovered(wf([{ ...broken, jobs: 1 }]), NOW, 24)).toEqual([]);
   });
 
+  it("시간 초과로 cancelled 가 이어지면 실패처럼 잡는다", () => {
+    // embed-on-push 2026-09-19~25: 10분 timeout 을 넘겨 7일 연속 cancelled — 실행 결과에 timed_out 은 안 남는다
+    const runs = [25, 24, 23, 22, 21, 20, 19].map((d, i) => ({ ...run("cancelled", `2026-09-${d}T14:00:00Z`, 30 - i), jobs: 1 }));
+    const found = findUnrecovered(wf([...runs, run("success", "2026-09-18T14:00:00Z")]), Date.parse("2026-09-26T00:00:00Z"), 24);
+    expect(found).toMatchObject([{ count: 7, interrupted: 7, fileError: false, latest: { databaseId: 30 } }]);
+  });
+
+  it("동시 실행 대기 중 밀려난 cancelled (job 0개) 는 파일 오류로 보지 않고 유예를 준다", () => {
+    // auto-ingest 2026-10-03: 같은 그룹 대기열에서 밀려난 실행은 job 이 만들어지기 전에 cancelled
+    const superseded = { ...run("cancelled", "2026-11-03T20:00:00Z", 9), jobs: 0 };
+    expect(findUnrecovered(wf([superseded]), NOW, 24)).toEqual([]);
+    expect(findUnrecovered(wf([superseded, run("success", "2026-11-03T19:00:00Z")]), NOW, 24)).toEqual([]);
+  });
+
   it("방금 실패했거나 이미 복구된 작업은 뺀다", () => {
     expect(findUnrecovered(wf([run("failure", "2026-11-03T20:00:00Z")]), NOW, 24)).toEqual([]);
     expect(findUnrecovered(wf([run("success", "2026-11-02T00:00:00Z"), run("failure", "2026-11-01T00:00:00Z")]), NOW, 24)).toEqual([]);
@@ -43,6 +57,11 @@ describe("findUnrecovered", () => {
 it("건너뛴 실행과 진행 중인 실행은 실패를 가리지 않는다", () => {
   const runs = [run("", "d"), run("skipped", "c"), run("failure", "b"), run("success", "a"), run("failure", "0")];
   expect(failureStreak(runs).map((r) => r.createdAt)).toEqual(["b"]);
+});
+
+it("cancelled 는 연속에 들어가고 success 에서 끊긴다", () => {
+  const runs = [run("cancelled", "c"), run("failure", "b"), run("cancelled", "a2"), run("success", "a"), run("cancelled", "0")];
+  expect(failureStreak(runs).map((r) => r.createdAt)).toEqual(["c", "b", "a2"]);
 });
 
 describe("isReported", () => {
