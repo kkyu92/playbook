@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * MDX 콘텐츠 검증 스크립트
- * - frontmatter 스키마 검증 (zod)
+ * - frontmatter YAML 파싱 가능 여부 (필드 타입·필수값 검사는 generate-content-manifest.mjs 가 한다)
  * - Mermaid 다이어그램 syntax 검증
  * - 일반적인 Mermaid 파서 에러 패턴 탐지 + 실제 Mermaid 파서 통과 여부
  *
