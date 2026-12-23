@@ -9,12 +9,16 @@
  *
  * 옵션:
  *   --since   ISO date (default: 7일 전)
- *   --worker  단일 워커 repo path (default: workers.config.json 의 워커 전체)
+ *   --worker  단일 워커 repo path (로컬 클론으로 측정)
+ *   --local   GitHub API 대신 로컬 클론 사용 (fetch 안 한 클론은 오래된 값)
+ *
+ * 기본은 workers.config.json 의 워커 전체를 GitHub API(기본 브랜치)로 측정한다.
  */
 
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import fs from 'node:fs';
+import { classifyMessages } from './lib/pull-evidence.mjs';
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -38,6 +42,7 @@ const WORKERS_CONFIG = JSON.parse(
 );
 const DEFAULT_WORKERS = Object.entries(WORKERS_CONFIG.workers).map(([name, w]) => ({
   name,
+  repo: w.repo,
   path: `${HOME}/projects/${w.repo.split('/')[1]}`,
 }));
 
@@ -45,60 +50,72 @@ const workers = args.worker
   ? [{ name: path.basename(args.worker), path: args.worker }]
   : DEFAULT_WORKERS;
 
-function grep(workerPath, pattern) {
+// 1순위: GitHub API (기본 브랜치). 로컬 클론은 fetch 하지 않으면 멈춰 있다 —
+// cycle 1878 실측: moneyball 로컬 최종 12-13, 실제 12-16 이후 5건인데 0 으로 측정. 클론 없는 워커도 측정 가능.
+function apiMessages(repo) {
+  const out = execFileSync(
+    'gh',
+    ['api', '--paginate', `repos/${repo}/commits?since=${sinceDate}T00:00:00Z&per_page=100`, '-q', '.[].commit.message | @json'],
+    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
+  );
+  return out.split('\n').filter(Boolean).map((l) => JSON.parse(l));
+}
+
+// 2순위 (gh 실패 / --worker 지정): 로컬 클론. total 과 from-hub 를 같은 범위(HEAD)로 센다.
+function localMessages(workerPath) {
+  const out = execFileSync(
+    'git',
+    ['-C', workerPath, 'log', `--since=${sinceDate}`, '--pretty=format:%B%x00'],
+    { encoding: 'utf8' }
+  );
+  return out.split('\0').map((m) => m.trim()).filter(Boolean);
+}
+
+function localLastCommit(workerPath) {
   try {
-    const out = execSync(
-      `git -C ${workerPath} log --all --grep "${pattern}" --since="${sinceDate}" --pretty=format:"%H" 2>/dev/null`,
-      { encoding: 'utf8' }
-    );
-    return out.split('\n').filter(Boolean).length;
+    return execFileSync('git', ['-C', workerPath, 'log', '-1', '--format=%cs'], { encoding: 'utf8' }).trim();
   } catch {
-    return 0;
+    return '?';
   }
 }
 
-function totalCommits(workerPath) {
-  try {
-    const out = execSync(
-      `git -C ${workerPath} log --since="${sinceDate}" --oneline 2>/dev/null | wc -l`,
-      { encoding: 'utf8' }
-    );
-    return parseInt(out.trim(), 10);
-  } catch {
-    return 0;
+function collect(w) {
+  if (w.repo && !args.local) {
+    try {
+      return { source: 'api', messages: apiMessages(w.repo) };
+    } catch (e) {
+      console.error(`[warn] ${w.name}: gh api 실패 → 로컬 클론으로 대체 (${String(e.message).split('\n')[0]})`);
+    }
   }
+  if (!fs.existsSync(w.path)) return null;
+  return { source: `local(최종 ${localLastCommit(w.path)})`, messages: localMessages(w.path) };
 }
 
 console.log(`# Hub-Pull Evidence — measurement (since ${sinceDate})\n`);
 
-const headers = ['worker', 'total', 'from-hub', 'wiki', 'issue', 'memory', 'cross-update', 'other', 'rate'];
+const headers = ['worker', 'total', 'from-hub', 'wiki', 'issue', 'memory', 'cross-update', 'other', 'rate', 'source'];
 console.log(headers.join('\t'));
 console.log(headers.map(() => '---').join('\t'));
 
 const totals = { workers: 0, total: 0, fromHub: 0, wiki: 0, issue: 0, memory: 0, cross: 0, other: 0 };
 
 for (const w of workers) {
-  if (!fs.existsSync(w.path)) {
+  const got = collect(w);
+  if (!got) {
     console.log(`${w.name}\tNOT_FOUND`);
     continue;
   }
-  const total = totalCommits(w.path);
-  const fromHub = grep(w.path, '^from-hub:');
-  const wiki = grep(w.path, '^from-hub: wiki/');
-  const issue = grep(w.path, '^from-hub: issue');
-  const memory = grep(w.path, '^from-hub: memory/');
-  const cross = grep(w.path, '^from-hub: cross-update-shadow');
-  const other = fromHub - wiki - issue - memory - cross;
-  const rate = total > 0 ? ((fromHub / total) * 100).toFixed(1) + '%' : '0%';
-  console.log([w.name, total, fromHub, wiki, issue, memory, cross, Math.max(0, other), rate].join('\t'));
+  const c = classifyMessages(got.messages);
+  const rate = c.total > 0 ? ((c.fromHub / c.total) * 100).toFixed(1) + '%' : '0%';
+  console.log([w.name, c.total, c.fromHub, c.wiki, c.issue, c.memory, c.cross, c.other, rate, got.source].join('\t'));
   totals.workers += 1;
-  totals.total += total;
-  totals.fromHub += fromHub;
-  totals.wiki += wiki;
-  totals.issue += issue;
-  totals.memory += memory;
-  totals.cross += cross;
-  totals.other += Math.max(0, other);
+  totals.total += c.total;
+  totals.fromHub += c.fromHub;
+  totals.wiki += c.wiki;
+  totals.issue += c.issue;
+  totals.memory += c.memory;
+  totals.cross += c.cross;
+  totals.other += c.other;
 }
 
 console.log(headers.map(() => '---').join('\t'));
