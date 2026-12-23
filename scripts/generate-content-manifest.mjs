@@ -352,11 +352,14 @@ function main() {
 function generateIndex(entries, edges, byCategory) {
   const INDEX_FILE = path.join(process.cwd(), "INDEX.md");
 
-  const now = new Date().toISOString();
+  // 생성 시각을 적으면 글이 그대로여도 실행마다 이 줄이 바뀐다. 그래서 build·dev·vitest 뒤
+  // "INDEX.md 되돌리기" 관례가 생겼고, 그 되돌리기가 진짜 변경분까지 지워 낡은 INDEX 가 커밋됐다
+  // (cycle 1884 보관 6건 누락). 글에서만 값을 뽑아, 같은 글이면 같은 INDEX 가 나오게 한다 (cycle 1886).
+  const latest = entries.reduce((m, e) => (e.frontmatter.date > m ? e.frontmatter.date : m), "");
   const lines = [];
 
   lines.push(`# Playbook Wiki Index`);
-  lines.push(`Updated: ${now}`);
+  lines.push(`Latest entry date: ${latest || "(없음)"}`);
   lines.push("");
 
   // ── Entries by category ──

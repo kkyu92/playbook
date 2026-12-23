@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1467,
+  "totalInvocations": 1468,
   "skipped": 33,
-  "searched": 1434,
-  "hit": 805,
+  "searched": 1435,
+  "hit": 806,
   "noMatch": 629,
-  "lastUpdated": "2026-12-23T19:11:16.901Z",
+  "lastUpdated": "2026-12-23T19:14:46.867Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -191,7 +191,7 @@
     "harness-engineering/skill-evolution-skip-condition-mode-dependency": 3,
     "harness-engineering/e5-multilingual-embedding-query-passage-prefix-requirement": 1,
     "infrastructure/cross-fork-ci-failure-fix-propagation-boundary": 5,
-    "solutions/develop-cycle-hub/2026-06-11-index-md-rebase-conflict-auto-regenerate": 7,
+    "solutions/develop-cycle-hub/2026-06-11-index-md-rebase-conflict-auto-regenerate": 8,
     "retros/2026-05-13-cycle-456": 2,
     "journal/playbook-journal-052-5-21-ci-silent-drift-feat-test-push-7": 1,
     "solutions/ci-github-actions/2026-05-01-notify-workers-heredoc-eof-gap": 7,
@@ -794,6 +794,6 @@
     "fs.watch FSEvents 파일 감시 이벤트 미전달 polling": 1,
     "validate-content prebuild frontmatter 해석 차이 tags confidence 타입": 1
   },
-  "keywordSearched": 246,
-  "totalQueries": 1511
+  "keywordSearched": 247,
+  "totalQueries": 1512
 }

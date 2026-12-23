@@ -1,5 +1,5 @@
 # Playbook Wiki Index
-Updated: 2026-12-23T19:13:01.476Z
+Latest entry date: 2026-12-22
 
 ## 엔트리 (1163개)
 
