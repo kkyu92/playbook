@@ -1,6 +1,7 @@
 import { Header } from "@/components/header";
 import { PROJECTS } from "@/config/projects";
 import { getProjectStatus, type ProjectStatus } from "@/lib/github-projects";
+import { runBadge } from "@/lib/stalled-workflows";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -18,15 +19,20 @@ function timeAgo(dateStr: string): string {
   return `${Math.floor(diff / 86400)}일 전`;
 }
 
-function CIBadge({ conclusion }: { conclusion: string | null }) {
-  if (!conclusion) return <span className="text-warning">● 진행중</span>;
-  if (conclusion === "success") return <span className="text-success">✓ 성공</span>;
-  if (conclusion === "failure") return <span className="text-error">✗ 실패</span>;
-  return <span className="text-muted">○ {conclusion}</span>;
+const TONE_CLASS = {
+  success: "text-success",
+  error: "text-error",
+  warning: "text-warning",
+  muted: "text-muted",
+} as const;
+
+function CIBadge({ status, conclusion }: { status: string; conclusion: string | null }) {
+  const { label, tone } = runBadge({ status, conclusion });
+  return <span className={TONE_CLASS[tone]}>{label}</span>;
 }
 
 function ProjectCard({ status }: { status: ProjectStatus }) {
-  const { project, commits, pullRequests, ciRuns, repoInfo, error } = status;
+  const { project, commits, pullRequests, ciRuns, stalledWorkflows, repoInfo, error } = status;
 
   if (error) {
     return (
@@ -74,6 +80,18 @@ function ProjectCard({ status }: { status: ProjectStatus }) {
         </div>
       )}
 
+      {/* 러너에 한 번도 잡히지 않은 워크플로 — dispatch 성공(204)만으로는 안 보이는 정지 */}
+      {stalledWorkflows.length > 0 && (
+        <div className="rounded-md border border-[var(--border)] px-3 py-2 text-sm">
+          {stalledWorkflows.map((w) => (
+            <p key={w.name} className="text-error">
+              ⚠ {w.name} — 최근 {w.notExecuted}회 실행되지 않음 (취소·장기 대기, 마지막 {timeAgo(w.lastCreatedAt)}).
+              러너 연결을 확인하세요.
+            </p>
+          ))}
+        </div>
+      )}
+
       {/* CI Status */}
       {ciRuns.length > 0 && (
         <div>
@@ -82,7 +100,7 @@ function ProjectCard({ status }: { status: ProjectStatus }) {
             {ciRuns.slice(0, 3).map((run, i) => (
               <div key={i} className="flex items-center justify-between text-sm">
                 <div className="flex items-center gap-2">
-                  <CIBadge conclusion={run.conclusion} />
+                  <CIBadge status={run.status} conclusion={run.conclusion} />
                   <a
                     href={run.url}
                     target="_blank"

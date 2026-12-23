@@ -1,4 +1,5 @@
 import type { ProjectConfig } from "@/config/projects";
+import { findStalledWorkflows, type StalledWorkflow } from "@/lib/stalled-workflows";
 
 interface Commit {
   sha: string;
@@ -36,6 +37,8 @@ export interface ProjectStatus {
   commits: Commit[];
   pullRequests: PullRequest[];
   ciRuns: WorkflowRun[];
+  // 최근 실행이 전부 취소·장기 대기인 워크플로 (러너 없음 등, cycle 1887)
+  stalledWorkflows: StalledWorkflow[];
   deployments: Deployment[];
   repoInfo: {
     defaultBranch: string;
@@ -81,7 +84,7 @@ export async function getProjectStatus(
       githubFetch(`/repos/${repo}`),
       githubFetch(`/repos/${repo}/commits?per_page=5`),
       githubFetch(`/repos/${repo}/pulls?state=all&per_page=5&sort=updated&direction=desc`),
-      githubFetch(`/repos/${repo}/actions/runs?per_page=5`),
+      githubFetch(`/repos/${repo}/actions/runs?per_page=30`),
       githubFetch(`/repos/${repo}/deployments?per_page=3`),
     ]);
 
@@ -113,8 +116,8 @@ export async function getProjectStatus(
   );
 
   const workflowRuns = ((runsData as Record<string, unknown>)?.workflow_runs ?? []) as Record<string, unknown>[];
-  const ciRuns: WorkflowRun[] = workflowRuns
-    .slice(0, 5)
+  // 30건을 받아 멈춘 워크플로 판정에 쓰고, 화면 목록은 앞 5건만 (하루 1회 실행이 다른 워크플로에 묻히지 않게)
+  const allRuns: WorkflowRun[] = workflowRuns
     .map((run: Record<string, unknown>) => ({
       name: run.name as string,
       status: run.status as string,
@@ -122,6 +125,8 @@ export async function getProjectStatus(
       url: run.html_url as string,
       createdAt: run.created_at as string,
     }));
+  const ciRuns = allRuns.slice(0, 5);
+  const stalledWorkflows = findStalledWorkflows(allRuns);
 
   const deployments: Deployment[] = (deploymentsData ?? []).map(
     (d: Record<string, unknown>) => ({
@@ -146,6 +151,7 @@ export async function getProjectStatus(
     commits,
     pullRequests,
     ciRuns,
+    stalledWorkflows,
     deployments,
     repoInfo,
     error: !GITHUB_TOKEN ? "GITHUB_TOKEN 미설정" : null,

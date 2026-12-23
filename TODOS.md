@@ -11,6 +11,15 @@
 **추적 이슈 (cycle 1660)**: #6208 을 `blocked-external` 라벨로 열어둠 — 재발은 여기 코멘트로 쌓이고 새 이슈가 안 생김. 402 해소 확인 후 close.
 **감지 (cycle 1656)**: 허브 자기 사이트 확인 job 추가 — `gemini-key-health.yml` `hub-prod` (매일 KST 08:00, Cloudflare dispatch). 실패 시 `hub-prod-health` 라벨 issue 1개 유지, 200 회복 시 자동 close → 해소 여부를 사람이 따로 확인할 필요 없음. batch push 후 첫 실행부터 동작.
 
+## [P1] silver-autopilot Run Pipeline 이 한 번도 실행되지 않음 — 러너 0대 (cycle 1887, 2026-12-24)
+
+**증상**: `run-pipeline.yml` 은 `runs-on: [self-hosted, home]` 인데 silver-autopilot 저장소에 등록된 러너가 0대. 허브 Cloudflare 워커가 매일 UTC 16:00 dispatch (204 정상) → 24시간 queued → cancelled. 조회 가능한 196회(최소 2026-06~) 전부 cancelled, 성공 0. 이 장비의 러너 `home-mbp` (`~/actions-runner`) 는 blog-autopilot 전용이고, `runner-watchdog.sh` 도 blog-autopilot 만 봄. silver 마지막 커밋 224일 전 (사실상 휴면).
+**허브 쪽 조치 완료**: 관제탑 `/projects` 가 이제 "⚠ Run Pipeline — 최근 N회 실행되지 않음" 경고 + queued 를 "대기"(진행중 아님), cancelled 를 경고색으로 표시 (`src/lib/stalled-workflows.ts`).
+**Action (사용자, 셋 중 하나)**:
+1. silver 를 계속 돌릴 거면 러너 등록 — 단 저장소가 **PUBLIC** 이라 GitHub 권고상 self-hosted 러너는 비공개 저장소에서만 쓰는 것이 안전. 비공개 전환 후 등록 권장
+2. 집 장비가 필요 없는 단계면 `runs-on: ubuntu-latest` 로 변경
+3. 휴면이면 `cloudflare-worker/src/worker.ts` 의 `utcHour === 16` silver dispatch 제거 후 `wrangler deploy` (Cloudflare 배포 = 사용자 영역)
+
 ## [P1] blog-autopilot 한도 판정 정규식 3곳 — 사용량 한도를 "재로그인" 으로 보고 (cycle 1786, 2026-12-19)
 
 **증상**: #6220 — stdout `You've hit your Fable limit · resets Dec 20 at 7pm` 인데 critical `claude-cli-token-dead-*` + "claude logout && claude login" 안내. 5회+ 재발 (#4725/#5883/#5902/12-06 7건).
