@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1457,
+  "totalInvocations": 1458,
   "skipped": 33,
-  "searched": 1424,
-  "hit": 798,
+  "searched": 1425,
+  "hit": 799,
   "noMatch": 626,
-  "lastUpdated": "2026-12-23T18:30:12.678Z",
+  "lastUpdated": "2026-12-23T18:34:42.016Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -295,7 +295,7 @@
     "context-engineering/agentic-feature-page-incremental-layer-decomposition": 1,
     "prompt-engineering/llm-interactive-ui-frontend-implementation": 1,
     "project-ops/react-doctor-ai-code-validation-pipeline": 2,
-    "infrastructure/agentic-worker-dispatch-filter-registration-gap": 2,
+    "infrastructure/agentic-worker-dispatch-filter-registration-gap": 3,
     "journal/playbook-journal-015-self-develop-yml-push-step-fire-1-10-9035f22": 1,
     "prompt-engineering/llm-generated-content-ai-smell-detection-prompt-defense": 1,
     "evaluation/llm-generated-content-ai-smell-detection-prompt-defense": 1,
@@ -772,6 +772,6 @@
     "statusline active-cycle 사이클 번호 표시": 1,
     "보관 글 필터 소비자마다 누락 archived 집계": 1
   },
-  "keywordSearched": 236,
-  "totalQueries": 1501
+  "keywordSearched": 237,
+  "totalQueries": 1502
 }
