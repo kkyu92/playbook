@@ -642,7 +642,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [AI 에이전트 외부 툴 연동 설계 — 실제 업무 자동화를 위한 필수 전략](wiki/agents/external-tool-integration-for-ai-agents) — confidence: 1, status: archived
 - [Gemini 3.5 Flash — Agentic AI 및 코딩 최적화 모델 성능 평가](wiki/agents/gemini-3-5-flash-agentic-coding-evaluation-integration) — confidence: 1, status: draft
 - [Gemini 4 Carbon Upgrade — Enhanced Agent Capabilities and Cyber Security](wiki/agents/gemini-4-carbon-agent-upgrade-cyber-security-review) — confidence: 1, status: draft
-- [Gemini 4 Carbon Integration — Enhancing LLM Agent Reasoning and Coding Performance](wiki/agents/gemini-4-carbon-llm-backend-agent-upgrade) — confidence: 1, status: draft
+- [Gemini 4 Carbon Integration — Enhancing LLM Agent Reasoning and Coding Performance](wiki/agents/gemini-4-carbon-llm-backend-agent-upgrade) — confidence: 1, status: archived
 - [Gemini 에이전트 기반 자동 버그 수정 워크플로 – LLM 출력 검증 실패 처리 PoC](wiki/agents/gemini-agent-automated-bug-fix-workflow-poc) — confidence: 1, status: draft
 - [Gemini Agent 장기 추론 및 코딩 능력 — Harness Engineering 최적화](wiki/agents/gemini-agent-long-term-reasoning-coding-harness-optimization) — confidence: 1, status: draft
 - [생성형 AI 에이전트: 자율적 문제 해결 흐름 설계 패턴](wiki/agents/generative-ai-agent-autonomous-problem-solving-patterns) — confidence: 1, status: archived
@@ -1316,7 +1316,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-code-refactoring-migration-workflow-design ↔ android-ai/native-first-android-ai-development-strategy
 - agents/ai-agent-code-refactoring-migration-workflow-design ↔ evaluation/llm-code-quality-refinement-validation-pipeline
 - agents/ai-agent-code-refactoring-migration-workflow-design ↔ evaluation/llm-generated-code-quality-management-enhancement
-- agents/ai-agent-code-refactoring-migration-workflow-design ↔ agents/gemini-4-carbon-llm-backend-agent-upgrade
+- agents/ai-agent-code-refactoring-migration-workflow-design ↔ agents/gemini-4-carbon-agent-upgrade-cyber-security-review
 - agents/ai-agent-context-window-optimization-session-longevity ↔ context-engineering/kimi-k3-context-engineering-knowledge-processing
 - agents/ai-agent-context-window-optimization-session-longevity ↔ harness-engineering/gpt-5-6-ultrafast-mode-agent-output-optimization
 - agents/ai-agent-context-window-optimization-session-longevity ↔ prompt-engineering/claude-code-session-context-optimization
@@ -1885,6 +1885,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/gemini-4-carbon-agent-upgrade-cyber-security-review ↔ agents/gemini-agent-long-term-reasoning-coding-harness-optimization
 - agents/gemini-4-carbon-agent-upgrade-cyber-security-review ↔ evaluation/llm-output-validation-pipeline-enhancement
 - agents/gemini-4-carbon-llm-backend-agent-upgrade ↔ agents/multi-stage-agent-task-planning-execution-patterns
+- agents/gemini-4-carbon-llm-backend-agent-upgrade ↔ agents/ai-agent-code-refactoring-migration-workflow-design
 - agents/gemini-4-carbon-llm-backend-agent-upgrade ↔ harness-engineering/multi-llm-api-standardization-harness-architecture
 - agents/gemini-4-carbon-llm-backend-agent-upgrade ↔ prompt-engineering/llm-prompt-optimization-role-definition-constraint-design
 - agents/gemini-4-carbon-llm-backend-agent-upgrade ↔ evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth
@@ -3797,6 +3798,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth ↔ evaluation/automated-ai-performance-reports
 - evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth ↔ harness-engineering/llm-performance-cost-benchmarking-harness-design
 - evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth ↔ harness-engineering/claude-sonnet-5-5-performance-efficiency-transition
+- evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth ↔ agents/gemini-4-carbon-agent-upgrade-cyber-security-review
 - evaluation/llm-agent-autonomy-guardrail-enhancement ↔ evaluation/llm-output-validation-automation-failure-prevention
 - evaluation/llm-agent-autonomy-guardrail-enhancement ↔ prompt-engineering/llm-output-validation-prompt-constraints-robustness
 - evaluation/llm-agent-autonomy-guardrail-enhancement ↔ harness-engineering/llm-production-safety-security-harness-patterns
@@ -6624,6 +6626,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - prompt-engineering/llm-prompt-optimization-role-definition-constraint-design ↔ prompt-engineering/pseudocode-driven-ai-coding-control-experiment
 - prompt-engineering/llm-prompt-optimization-role-definition-constraint-design ↔ prompt-engineering/llm-prompt-security-bias-guardrails-validation
 - prompt-engineering/llm-prompt-optimization-role-definition-constraint-design ↔ prompt-engineering/llm-tool-calling-accuracy-cost-optimization
+- prompt-engineering/llm-prompt-optimization-role-definition-constraint-design ↔ agents/gemini-4-carbon-agent-upgrade-cyber-security-review
 - prompt-engineering/llm-prompt-security-bias-guardrails-validation ↔ harness-engineering/llm-production-safety-security-harness-patterns
 - prompt-engineering/llm-scalable-service-architecture-patterns ↔ agents/distributed-ai-harness-design
 - prompt-engineering/llm-scalable-service-architecture-patterns ↔ harness-engineering/llm-deployment-caching-strategies-inference-optimization
