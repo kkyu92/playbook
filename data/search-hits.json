@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1472,
+  "totalInvocations": 1473,
   "skipped": 33,
-  "searched": 1439,
-  "hit": 810,
+  "searched": 1440,
+  "hit": 811,
   "noMatch": 629,
-  "lastUpdated": "2026-12-23T19:42:22.966Z",
+  "lastUpdated": "2026-12-23T19:44:19.134Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -559,7 +559,8 @@
     "journal/playbook-journal-074-26-gh-label-cron-pr-4-silent": 1,
     "evaluation/llm-output-system-boundary-sanitization-pipeline": 1,
     "context-engineering/ai-agent-context-management-project-memory": 2,
-    "evaluation/pr-test-verification-ai-human-code-review": 2
+    "evaluation/pr-test-verification-ai-human-code-review": 3,
+    "agents/ai-agent-artifacts-local-hosting-validation-pipeline": 1
   },
   "noMatchQueries": [
     {
@@ -796,6 +797,6 @@
     "fs.watch FSEvents 파일 감시 이벤트 미전달 polling": 1,
     "validate-content prebuild frontmatter 해석 차이 tags confidence 타입": 1
   },
-  "keywordSearched": 251,
-  "totalQueries": 1516
+  "keywordSearched": 252,
+  "totalQueries": 1517
 }
