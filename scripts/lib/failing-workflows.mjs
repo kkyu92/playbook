@@ -96,3 +96,37 @@ export function stalledReport(stalled) {
     ].join("\n"),
   };
 }
+
+/**
+ * 최근 실행이 전부 skipped 인 워크플로 — job 의 if 조건이 늘 거짓이라 매번 깨어나도 아무 일도 안 한다.
+ * 실패도 멈춤도 아니라 findUnrecovered·findStalled 둘 다 못 본다.
+ * 전부 skipped 만 본다: 조건부 job 은 원래 자주 건너뛰므로 "5건 중 3건" 같은 비율은 정상 워크플로도 걸린다.
+ * 예전 silent-skip-tracker.yml 의 Scan 단계는 감시 목록 2개가 job 조건이 없어 skipped 가 나올 수 없었다
+ * (2026-05 이후 실행 481건 중 0건, cycle 1875). 그래서 목록 없이 활성 워크플로 전부를 본다.
+ */
+export function findAlwaysSkipped(workflows, minRuns = 5) {
+  return workflows.flatMap(({ file, name, runs }) =>
+    runs.length >= minRuns && runs.every((r) => r.conclusion === "skipped")
+      ? [{ file, name, count: runs.length, latest: runs[0] }]
+      : [],
+  );
+}
+
+/** 계속 건너뛰는 워크플로를 이슈 하나로 묶는다. key 는 isReported 에 넘길 값. */
+export function skippedReport(skipped) {
+  const latest = skipped.map((s) => s.latest).reduce((a, b) => (b.databaseId > a.databaseId ? b : a));
+  const label = "job 계속 건너뜀";
+  return {
+    key: { file: label, latest },
+    title: `🚨 ${label} — ${skipped.length}개 [run:${latest.databaseId}]`,
+    body: [
+      "아래 워크플로는 최근 실행이 전부 skipped 입니다. 실행은 되지만 job 의 `if:` 조건이 매번 거짓이라 아무 일도 하지 않았습니다.",
+      "",
+      "| 워크플로 | 최근 실행 | 전부 skipped |",
+      "|---|---|---|",
+      ...skipped.map((s) => `| ${s.file} | ${s.latest.createdAt} | ${s.count}건 |`),
+      "",
+      "job 의 `if:` 가 기대하는 값(브랜치·이벤트·라벨·작성자)이 바뀌지 않았는지 확인하세요. 일부러 끈 워크플로면 `gh workflow disable` 로 끄고 이 이슈를 닫으면 됩니다.",
+    ].join("\n"),
+  };
+}

@@ -1,16 +1,15 @@
 name: "🔇 Silent Skip Tracker"
 
-# 추적 대상 워크플로의 직전 5건 result 조회 → skipped 가 임계 (3건) 이상
-# 누적 시 issue 자동 생성. fp dedup (워크플로당 열린 이슈 1건) 으로 중복 차단.
+# 활성 워크플로 전부에서 실패 후 미복구 / 예약 실행 멈춤 / job 계속 건너뜀 을 찾아 이슈로 알린다
+# (scripts/find-failing-workflows.mjs). 감시 목록은 두지 않는다.
 #
-# 박제 trigger: 2026-05-04 ai-review-chain.yml 5건 연속 skipped 1주일 누적
-# (5-3 ca91aac fix 후 수정 0건). 사용자 명시 질문 받기 전 미발견.
-# `feedback_risk_evidence_impact_analysis` + `feedback_lazy_enrichment` 적용 범위
-# 정정의 인프라 layer 구현. 메모리 박제만으론 자가 호출 보장 X → 시스템 강제 visibility.
+# 이력: 2026-05-04 ai-review-chain.yml 5건 연속 skipped 를 1주일 늦게 알아챈 뒤 만든 워크플로.
+# 첫 단계(Scan)는 목록에 적은 워크플로의 직전 5건 중 skipped 3건 이상을 봤지만, 목록에 남은 두 개
+# (daily-ingest-geeknews·curate-routine)는 job 에 if 조건이 없어 skipped 가 나올 수 없었다
+# (2026-05 이후 실행 481건 중 0건). gh 오류도 `|| echo "[]"` 로 0건 처리했다.
+# 7개월 동안 경보를 낼 수 없던 단계라 지우고 findAlwaysSkipped 로 옮겼다 (cycle 1875).
 #
-# cron 신뢰성: 기본 GH schedule + workflow_dispatch. 향후 cloudflare-worker 분기
-# 추가 가능 (`feedback_cloudflare_cron_slot_conservation` 정합 — 단일 expression
-# + decideMode 분기로 슬롯 보존).
+# cron 신뢰성: 기본 GH schedule + workflow_dispatch. 하루 이상 밀려도 다음 실행이 같은 것을 다시 본다.
 
 on:
   schedule:
@@ -26,99 +25,15 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-      - name: Scan tracked workflows
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-
-          # 추적 대상 — silent skip/fail 누적 위험이 있는 핵심 워크플로만.
-          # 의도된 skip 영역 제외 원칙:
-          # - ai-review-chain.yml: workflow_run.head_branch != main 가드 = 의도 정합
-          #   (chain 갭은 별개 carry-over: trigger workflow head_branch 와 PR head 분리 갭)
-          # - auto-workers-tag.yml: cycle 1694 삭제 — 태깅을 notify-workers.yml 이 Gemini 로 흡수
-          # 확장: 새 silent skip 사건 발견 시 추가.
-          # failure 는 세지 않는다 — 아래 find-failing-workflows.mjs 가 활성 워크플로 전부의 실패를 보고한다.
-          # 여기서도 세면 같은 실패가 제목이 다른 이슈 2건으로 올라온다 (cycle 1850).
-          WORKFLOWS=(
-            "daily-ingest-geeknews.yml"
-            "curate-routine.yml"
-          )
-
-          THRESHOLD=3
-          CREATED=0
-
-          for WF in "${WORKFLOWS[@]}"; do
-            RUNS_JSON=$(gh run list --repo "$REPO" --workflow="$WF" --limit 5 \
-              --json conclusion,createdAt,databaseId,headSha 2>/dev/null || echo "[]")
-
-            COUNT=$(echo "$RUNS_JSON" | jq -r '
-              [.[] | .conclusion]
-              | map(select(. == "skipped"))
-              | length
-            ')
-
-            echo "::group::$WF — skipped $COUNT / 5"
-            echo "$RUNS_JSON" | jq -r '.[] | "  \(.conclusion // "?") \(.createdAt) \(.databaseId)"'
-            echo "::endgroup::"
-
-            if [ "$COUNT" -lt "$THRESHOLD" ]; then
-              continue
-            fi
-
-            # fp 에 head_sha 를 넣지 않는다 — 예약 작업은 main HEAD 가 매일 바뀌어 skip 이 이어지는 동안
-            # 매일 새 이슈가 생겼다 (cycle 1850). 워크플로당 열린 이슈 1건.
-            FP="silent-skip-${WF%.yml}"
-
-            EXISTING=$(gh issue list --repo "$REPO" --state open \
-              --search "in:title $FP" --json number --jq '.[0].number // empty')
-
-            if [ -n "$EXISTING" ]; then
-              echo "::notice::$WF — fp $FP issue #$EXISTING already open, skip"
-              continue
-            fi
-
-            LATEST_ID=$(echo "$RUNS_JSON" | jq -r '.[0].databaseId // "unknown"')
-            KST_NOW=$(TZ='Asia/Seoul' date '+%Y-%m-%d %H:%M KST')
-            ORGANISM="${WF%.yml}"
-
-            {
-              echo "https://github.com/${REPO}/actions/runs/${LATEST_ID}"
-              echo ""
-              echo "silent skip — ${COUNT}/${THRESHOLD} events in last 5 runs (fp: \`$FP\`)"
-              echo ""
-              echo "Next: \`gh run view ${LATEST_ID} --repo ${REPO} --log\`"
-              echo ""
-              echo "---"
-              echo "source: plan #1 / organism: ${ORGANISM}"
-            } > /tmp/silent-skip-body.md
-
-            gh issue create --repo "$REPO" \
-              --title "[organism] ${ORGANISM} silent-skip [$FP] @ ${KST_NOW}" \
-              --label hub-self-report \
-              --body-file /tmp/silent-skip-body.md
-
-            CREATED=$((CREATED + 1))
-            echo "::warning::Created silent skip issue for $WF ($COUNT/$THRESHOLD)"
-          done
-
-          echo "Total issues created: $CREATED"
-
       - uses: actions/checkout@v5
-        if: always()
 
       - uses: actions/setup-node@v5
-        if: always()
         with:
           node-version-file: .nvmrc
 
-      # 위 검사가 못 보는 것: 감시 목록에 없는 워크플로의 일반 실패 (월 1회 작업 포함),
-      # 워크플로 파일 오류 (job 0개 실패 — 유예 없이 바로 보고), 실패 없이 실행 자체가 멈춘 예약 작업.
-      # 파일 오류는 예전에 별도 단계(시작~갱신 10초 미만)로 봤지만 빠른 일반 실패를 파일 오류로 세고
-      # 고친 뒤 남은 과거 실패로 이슈를 만들어(#2266) 이 스크립트로 합쳤다 (cycle 1792).
-      - name: Report workflows left failing or stalled
-        if: always()
+      # 감시 목록 없이 활성 워크플로 전부: 실패 후 미복구 (월 1회 작업 포함), 워크플로 파일 오류
+      # (job 0개 — 유예 없이 바로 보고), 실패 없이 실행 자체가 멈춘 예약 작업, 최근 실행이 전부 skipped.
+      - name: Report workflows left failing, stalled or always skipped
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/find-failing-workflows.mjs

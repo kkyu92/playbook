@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 실패한 채 방치됐거나 실행이 멈춘 워크플로를 찾아 이슈로 알린다 (silent-skip-tracker.yml 이 매일 실행).
+ * 실패한 채 방치됐거나, 실행이 멈췄거나, job 을 계속 건너뛰는 워크플로를 찾아 이슈로 알린다 (silent-skip-tracker.yml 이 매일 실행).
  *
  *   node scripts/find-failing-workflows.mjs            — 이슈 생성
  *   node scripts/find-failing-workflows.mjs --dry-run  — 찾은 것만 출력
@@ -10,7 +10,7 @@
  */
 import { execFileSync } from "child_process";
 import path from "path";
-import { failureStreak, findStalled, findUnrecovered, isReported, issueTitle, stalledReport } from "./lib/failing-workflows.mjs";
+import { failureStreak, findAlwaysSkipped, findStalled, findUnrecovered, isReported, issueTitle, skippedReport, stalledReport } from "./lib/failing-workflows.mjs";
 import { checkArgs } from "./lib/cli-args.mjs";
 
 checkArgs({ flags: ["--dry-run"], usage: "node scripts/find-failing-workflows.mjs [--dry-run]  (인자가 없으면 이슈를 바로 생성)" });
@@ -45,9 +45,10 @@ const workflows = ghJson("workflow", "list", "--limit", "100", "--json", "name,p
 
 const failing = findUnrecovered(workflows, Date.now(), GRACE_HOURS, RUN_LIMIT);
 const stalled = findStalled(workflows, Date.now(), GRACE_HOURS);
-console.log(`워크플로 ${workflows.length}개 확인 — 실패 후 미복구 ${failing.length}개, 실행 멈춤 ${stalled.length}개`);
+const skipped = findAlwaysSkipped(workflows);
+console.log(`워크플로 ${workflows.length}개 확인 — 실패 후 미복구 ${failing.length}개, 실행 멈춤 ${stalled.length}개, 계속 건너뜀 ${skipped.length}개`);
 
-if (failing.length + stalled.length > 0) {
+if (failing.length + stalled.length + skipped.length > 0) {
   const issues = ghJson("issue", "list", "--state", "all", "--label", "hub-self-report", "--limit", "300", "--json", "title,state");
   for (const f of failing) {
     const title = issueTitle(f);
@@ -74,6 +75,12 @@ if (failing.length + stalled.length > 0) {
     const { key, title, body } = stalledReport(stalled);
     const reported = isReported(key, issues);
     console.log(`  ${title}: ${stalled.map((s) => s.file).join(", ")}${reported ? " — 이미 알림 있음" : ""}`);
+    if (!reported && !dryRun) gh("issue", "create", "--title", title, "--label", "hub-self-report", "--body", body);
+  }
+  if (skipped.length > 0) {
+    const { key, title, body } = skippedReport(skipped);
+    const reported = isReported(key, issues);
+    console.log(`  ${title}: ${skipped.map((s) => s.file).join(", ")}${reported ? " — 이미 알림 있음" : ""}`);
     if (!reported && !dryRun) gh("issue", "create", "--title", title, "--label", "hub-self-report", "--body", body);
   }
 }

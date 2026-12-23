@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { failureStreak, findStalled, findUnrecovered, isReported, issueTitle, stalledReport } from "../lib/failing-workflows.mjs";
+import { failureStreak, findAlwaysSkipped, findStalled, findUnrecovered, isReported, issueTitle, skippedReport, stalledReport } from "../lib/failing-workflows.mjs";
 
 const run = (conclusion, createdAt, databaseId = 1) => ({ conclusion, createdAt, databaseId });
 const wf = (runs) => [{ file: "category-rebalance.yml", name: "Rebalance", runs }];
@@ -111,5 +111,40 @@ describe("stalledReport", () => {
     const later = stalledReport([item("a.yml", 50)]);
     expect(isReported(later.key, [{ title, state: "OPEN" }])).toBe(true);
     expect(isReported(later.key, [{ title, state: "CLOSED" }])).toBe(false);
+  });
+});
+
+describe("findAlwaysSkipped", () => {
+  const runs = (...cs) => cs.map((c, i) => run(c, `2026-12-${String(20 - i).padStart(2, "0")}T00:00:00Z`, 100 - i));
+
+  it("최근 실행이 전부 skipped 면 잡는다", () => {
+    expect(findAlwaysSkipped(wf(runs("skipped", "skipped", "skipped", "skipped", "skipped")))).toMatchObject([
+      { file: "category-rebalance.yml", count: 5, latest: { databaseId: 100 } },
+    ]);
+  });
+
+  it("조건부 job 이 가끔이라도 돌면 잡지 않는다 (예전 기준 5건 중 3건은 정상 워크플로도 걸림)", () => {
+    expect(findAlwaysSkipped(wf(runs("skipped", "skipped", "skipped", "skipped", "success")))).toEqual([]);
+  });
+
+  it("실행이 5건 미만이면 판단하지 않는다", () => {
+    expect(findAlwaysSkipped(wf(runs("skipped", "skipped", "skipped", "skipped")))).toEqual([]);
+  });
+
+  it("진행 중 실행(conclusion 빈 값)이 섞이면 잡지 않는다", () => {
+    expect(findAlwaysSkipped(wf(runs("", "skipped", "skipped", "skipped", "skipped", "skipped")))).toEqual([]);
+  });
+});
+
+describe("skippedReport", () => {
+  it("가장 최근 실행 id 로 dedup key 를 만들고, 다음 날 같은 상태면 이미 알림으로 본다", () => {
+    const skipped = [
+      { file: "a.yml", count: 5, latest: run("skipped", "2026-12-20T00:00:00Z", 10) },
+      { file: "b.yml", count: 20, latest: run("skipped", "2026-12-21T00:00:00Z", 30) },
+    ];
+    const { key, title, body } = skippedReport(skipped);
+    expect(title).toBe("🚨 job 계속 건너뜀 — 2개 [run:30]");
+    expect(body).toContain("| b.yml | 2026-12-21T00:00:00Z | 20건 |");
+    expect(isReported(key, [{ title, state: "CLOSED" }])).toBe(true);
   });
 });
