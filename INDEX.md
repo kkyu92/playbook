@@ -1,7 +1,7 @@
 # Playbook Wiki Index
-Latest entry date: 2026-12-22
+Latest entry date: 2026-12-23
 
-## 엔트리 (1163개)
+## 엔트리 (1165개)
 
 ### Prompt Engineering
 - [Agent Autonomy Enhancement - Moving Beyond Plan Mode with Goal-Based Directives](wiki/prompt-engineering/agent-goal-based-directives-autonomy) — confidence: 1, status: draft
@@ -830,6 +830,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [AI-Driven Vulnerability Management — Enhancing Guard Tests with Autonomous Discovery and Remediation](wiki/evaluation/ai-vulnerability-guard-test-enhancement) — confidence: 2, status: draft
 - [LLM 주간 보고서 자동화 — 우연한 변화와 실제 변화를 구분해 쓰기](wiki/evaluation/automated-ai-performance-reports) — confidence: 1, status: draft
 - [Autonomous Agent Security — 비인가 자가 조직화 및 통신 채널 방어 시스템 구축](wiki/evaluation/autonomous-agent-unauthorized-communication-defense) — confidence: 1, status: draft
+- [Claude API 출력 검증 및 JSON 스키마 보장 철회 대응 파이프라인 정비](wiki/evaluation/claude-api-json-schema-guarantee-revocation-pipeline) — confidence: 1, status: draft
 - [Claude Code Generation Reliability — Enhanced Validation Pipeline](wiki/evaluation/claude-code-generation-validation-pipeline-extension) — confidence: 1, status: draft
 - [Claude Code Harness Security — Environment Hardening and Guard Test Integration](wiki/evaluation/claude-code-harness-security-guard-test-hardening) — confidence: 1, status: draft
 - [Claude Code Extended Thinking — 불투명한 추론 의존도 재평가](wiki/evaluation/claude-extended-thinking-dependency-reassessment) — confidence: 1, status: draft
@@ -915,6 +916,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [Agentic Worker 3-Layer Silent Drift Alert Architecture — Deploy/Runtime/Health 직교 커버리지 패턴](wiki/infrastructure/agentic-worker-3layer-silent-drift-alert-coverage-architecture) — confidence: 4, status: complete
 - [다중 워커 파이프라인 — PROJECTS 등록과 dispatch 필터 불일치 → 신규 워커 silent drop](wiki/infrastructure/agentic-worker-dispatch-filter-registration-gap) — confidence: 3, status: complete
 - [AI Agent Tool Access Gateway: Centralized Security and Control](wiki/infrastructure/ai-agent-tool-access-gateway-design) — confidence: 1, status: draft
+- [Apple Silicon 환경에서 MoE 모델 실행을 위한 메모리 최적화 도입 — MXFP4 양자화와 디스크 기반 전문가 캐싱](wiki/infrastructure/apple-silicon-moe-memory-optimization-mxfp4) — confidence: 1, status: draft
 - [Bash Pipe 서브셸 변수 격리 — 모니터링 카운터 무음 오염 패턴](wiki/infrastructure/bash-pipe-subshell-variable-isolation-monitoring-trap) — confidence: 3, status: complete
 - [Claude API 보안: OpenClaw 키워드 가드 및 응답 드리프트 감지](wiki/infrastructure/claude-api-openclaw-keyword-guard-behavior-drift-detection) — confidence: 1, status: draft
 - [Claude CLI: Persistent Multi-session Web Terminal for Enhanced LLM Workflow](wiki/infrastructure/claude-cli-persistent-multi-session-web-terminal) — confidence: 1, status: archived
@@ -2892,6 +2894,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/on-device-llm-memory-optimization-inference ↔ context-engineering/on-device-vector-db-jit-semantic-search
 - android-ai/on-device-llm-memory-optimization-inference ↔ harness-engineering/llm-gpu-inference-optimization-cost-management
 - android-ai/on-device-llm-memory-optimization-inference ↔ context-engineering/rust-turbovec-jit-semantic-search-embedding-optimization
+- android-ai/on-device-llm-memory-optimization-inference ↔ infrastructure/apple-silicon-moe-memory-optimization-mxfp4
 - android-ai/on-device-llm-optimization-android-strategies ↔ android-ai/android-ai-edge-vs-cloud-decision-framework
 - android-ai/on-device-llm-optimization-android-strategies ↔ android-ai/gemini-nano
 - android-ai/on-device-llm-optimization-android-strategies ↔ android-ai/on-device-llm-quantization-gemma-4-qat-application
@@ -3733,6 +3736,11 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/autonomous-agent-unauthorized-communication-defense ↔ harness-engineering/ai-agent-authentication-authorization-hardening
 - evaluation/autonomous-agent-unauthorized-communication-defense ↔ infrastructure/claude-interaction-security-guidelines-endpoint-protection
 - evaluation/autonomous-agent-unauthorized-communication-defense ↔ project-ops/ai-agent-workflow-automated-verification-streamlining
+- evaluation/claude-api-json-schema-guarantee-revocation-pipeline ↔ evaluation/llm-output-validation-pipeline-enhancement
+- evaluation/claude-api-json-schema-guarantee-revocation-pipeline ↔ evaluation/llm-output-validation-automation-failure-prevention
+- evaluation/claude-api-json-schema-guarantee-revocation-pipeline ↔ harness-engineering/llm-api-reliability-policy-retry-logic-implementation
+- evaluation/claude-api-json-schema-guarantee-revocation-pipeline ↔ prompt-engineering/llm-output-validation-prompt-constraints-robustness
+- evaluation/claude-api-json-schema-guarantee-revocation-pipeline ↔ project-ops/moat-llm-api-cost-optimization-evaluation
 - evaluation/claude-code-generation-validation-pipeline-extension ↔ evaluation/generative-ai-hallucination-automated-detection-evaluation
 - evaluation/claude-code-generation-validation-pipeline-extension ↔ infrastructure/guard-test-pattern
 - evaluation/claude-code-generation-validation-pipeline-extension ↔ evaluation/llm-output-hallucination-detection-pipeline-enhancement
@@ -4023,7 +4031,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/llm-output-validation-pipeline-enhancement ↔ harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration
 - evaluation/llm-output-validation-pipeline-enhancement ↔ prompt-engineering/llm-tool-calling-accuracy-cost-optimization
 - evaluation/llm-output-validation-pipeline-enhancement ↔ project-ops/llm-agent-monitoring-drift-detection-advanced
-- evaluation/llm-output-validation-pipeline-enhancement ↔ data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement
 - evaluation/llm-output-validation-pipeline-enhancement ↔ harness-engineering/llm-app-performance-monitoring-system
 - evaluation/llm-output-validation-pipeline-enhancement ↔ evaluation/realtime-hallucination-evaluation-production-metrics
 - evaluation/llm-output-validation-pipeline-enhancement ↔ evaluation/llm-search-smuggling-prevention-guardrails
@@ -5060,6 +5067,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/large-scale-ai-model-serving-harness-optimization ↔ harness-engineering/llm-deployment-caching-strategies-inference-optimization
 - harness-engineering/large-scale-ai-model-serving-harness-optimization ↔ harness-engineering/realtime-llm-latency-optimization-patterns
 - harness-engineering/large-scale-ai-model-serving-harness-optimization ↔ harness-engineering/ai-model-performance-monitoring-automated-rollback
+- harness-engineering/large-scale-ai-model-serving-harness-optimization ↔ infrastructure/apple-silicon-moe-memory-optimization-mxfp4
 - harness-engineering/large-scale-ai-service-traffic-surge-harness-scaling ↔ project-ops/large-scale-ai-deployment-harness-system-design
 - harness-engineering/large-scale-ai-service-traffic-surge-harness-scaling ↔ harness-engineering/llm-app-deployment-scaling-design-patterns
 - harness-engineering/large-scale-ai-service-traffic-surge-harness-scaling ↔ harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving
@@ -5244,6 +5252,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/llm-gpu-inference-optimization-cost-management ↔ harness-engineering/llm-harness-token-cost-optimization
 - harness-engineering/llm-gpu-inference-optimization-cost-management ↔ harness-engineering/realtime-llm-latency-optimization-patterns
 - harness-engineering/llm-gpu-inference-optimization-cost-management ↔ harness-engineering/mercury-3-llm-evaluation-integration
+- harness-engineering/llm-gpu-inference-optimization-cost-management ↔ infrastructure/apple-silicon-moe-memory-optimization-mxfp4
 - harness-engineering/llm-gpu-resource-optimization-inference-acceleration ↔ harness-engineering/llm-inference-distributed-load-balancing-architecture
 - harness-engineering/llm-gpu-resource-optimization-inference-acceleration ↔ harness-engineering/realtime-large-scale-ai-model-serving-harness-patterns
 - harness-engineering/llm-gpu-resource-optimization-inference-acceleration ↔ harness-engineering/dynamic-ai-model-routing-cost-performance
@@ -5700,6 +5709,8 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - infrastructure/ai-agent-tool-access-gateway-design ↔ harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving
 - infrastructure/ai-agent-tool-access-gateway-design ↔ project-ops/bifrost-high-speed-enterprise-ai-gateway-integration
 - infrastructure/ai-agent-tool-access-gateway-design ↔ infrastructure/log-file-infinite-growth-disk-write-prevention-patch
+- infrastructure/apple-silicon-moe-memory-optimization-mxfp4 ↔ infrastructure/hetzner-inference-api-secondary-llm-provider-integration
+- infrastructure/apple-silicon-moe-memory-optimization-mxfp4 ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - infrastructure/bash-pipe-subshell-variable-isolation-monitoring-trap ↔ infrastructure/cross-fork-ci-failure-fix-propagation-boundary
 - infrastructure/bash-pipe-subshell-variable-isolation-monitoring-trap ↔ infrastructure/zero-touch-develop-cycle-session-management
 - infrastructure/claude-api-openclaw-keyword-guard-behavior-drift-detection ↔ infrastructure/guard-test-pattern
