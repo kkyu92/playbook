@@ -19,7 +19,9 @@ source_url: https://news.hada.io/topic?id=39572&utm_source=geeknews&utm_medium=r
 workers: [blog-autopilot, silver-autopilot]
 ---
 
-LLM API의 구조화된 출력(Structured Output) 기능은 애플리케이션 연동 안정성을 좌우하는 핵심 요소다. Anthropic이 Claude API의 지정된 JSON 스키마 준수 보장을 철회하고, 스키마 위반이나 실패 응답에도 정상 과금하기로 정책을 변경함에 따라 기존 연동 아키텍처의 전면적인 재검토가 불가피해졌다. API를 직접 호출할 때 스키마를 준수하지 못하더라도 요청 자체는 성공으로 처리되며, 공식 SDK가 자동으로 재시도(Retry)를 수행하지 않으므로 애플리케이션 레벨에서 응답 검증과 비용 방어 로직을 직접 구현해야 한다.
+LLM API의 구조화된 출력(Structured Output) 기능은 애플리케이션 연동 안정성을 좌우하는 핵심 요소다. 2026-12 Claude 5.6 발표와 함께 Anthropic이 지정된 JSON 스키마 준수 보장을 없애고, 스키마를 지키지 못한 응답에도 과금한다고 보도됐다 ([Notebookcheck](https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html), 2026-12-22 — 2차 보도이므로 세부는 [공식 문서](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)로 확인할 것).
+
+적용 범위는 출시일이 아니라 **버전 번호** 기준이다. 보도에 따르면 5.5 보다 버전이 높은 모델(Claude 5.6 계열)부터 해당되고, Claude 5.5·Fable 5.2·Mythos Preview 는 영향이 없다. 따라서 5.6 으로 올리는 순간 기존에 "스키마가 보장된다"고 가정한 코드가 조용히 깨질 수 있다. 직접 API 호출은 스키마를 지키지 못해도 요청을 성공으로 처리하고 응답 안에 `schema_enforcement_failed` 표시를 넣는다고 하며, 성공 응답이므로 공식 SDK의 자동 재시도(네트워크·5xx 대상)도 동작하지 않는다. 애플리케이션 레벨에서 응답 검증과 비용 방어 로직을 직접 구현해야 한다.
 
 또한 도구 호출(Tool Use)이나 JSON 출력 생성 전에 모델 내부적으로 처리되었으나 외부로 반환되지 않은 텍스트 토큰까지 응답 한도와 과금 대상에 포함될 수 있다. 따라서 중간 잘림 현상(Truncation)을 방지하고 불필요한 토큰 비용 낭비를 막기 위한 정교한 방어 파이프라인 정비가 요구된다.
 
@@ -30,7 +32,7 @@ LLM API의 구조화된 출력(Structured Output) 기능은 애플리케이션 �
 ```mermaid
 sequenceDiagram
     participant App as 애플리케이션
-    participant Claude as Claude API (claude-sonnet-5-5)
+    participant Claude as Claude API (claude-sonnet-5-6)
     participant Zod as Zod 검증 엔진
 
     App->>Claude: API 요청 (구조화 출력 프롬프트)
@@ -69,7 +71,7 @@ async function callClaudeWithValidation(prompt: string, maxRetries = 3): Promise
   while (attempt < maxRetries) {
     attempt++;
     const response = await anthropic.messages.create({
-      model: 'claude-sonnet-5-5',
+      model: 'claude-sonnet-5-6', // 5.5 이하는 스키마 보장 유지 — 이 검증이 필요한 건 5.6 이상
       max_tokens: 1024,
       messages: [{ role: 'user', content: currentPrompt }],
     });
@@ -91,7 +93,7 @@ async function callClaudeWithValidation(prompt: string, maxRetries = 3): Promise
       return responseSchema.parse(parsedData);
     } catch (error) {
       if (attempt >= maxRetries) {
-        throw new Error(`Failed to validate output after (maxRetries) attempts: (error)`);
+        throw new Error(`Failed to validate output after ${maxRetries} attempts: ${error}`);
       }
       // 실패한 응답도 과금되므로 피드백을 포함하여 프롬프트 보정 후 재시도
       currentPrompt = `${prompt}\n\nPrevious response failed validation: ${error}. Please return strictly valid JSON matching the schema.`;
@@ -116,6 +118,8 @@ async function callClaudeWithValidation(prompt: string, maxRetries = 3): Promise
 
 ## 실전 체크리스트
 
+- [ ] 모델을 5.6 이상으로 올리기 전에, 스키마 보장을 전제로 검증 없이 `JSON.parse` 결과를 바로 쓰는 코드가 없는가?
+- [ ] 응답의 `schema_enforcement_failed` 표시를 로그·지표로 남기는가? (위치는 공식 structured-outputs 문서 확인)
 - [ ] API 응답 처리 로직에서 스키마 검증 실패 시 예외를 무시하지 않고 명시적으로 캐치하는가?
 - [ ] 공식 SDK 응답 객체에서 `content` 배열 중 `type: 'text'` 인 블록을 안전하게 필터링하여 파싱하는가?
 - [ ] 스키마 불일치 응답도 과금된다는 점을 고려하여 재시도 횟수(Max Retries) 상한선이 설정되어 있는가?
