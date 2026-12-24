@@ -48,16 +48,20 @@ export default function AdminDashboard() {
     if (!confirm(`"${entry.frontmatter.title}" 삭제하시겠습니까?`)) return;
 
     try {
+      // 응답을 확인하지 않으면 조회·삭제가 실패해도 목록에서 빠져 지워진 것처럼 보인다 (cycle 1907)
       const res = await fetch(`/api/admin/entries/${entry.slug}`, {
         method: "GET",
       });
-      const { sha } = await res.json();
+      const got = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(got.error || `조회 실패 (${res.status})`);
 
-      await fetch(`/api/admin/entries/${entry.slug}`, {
+      const del = await fetch(`/api/admin/entries/${entry.slug}`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sha }),
+        body: JSON.stringify({ sha: got.sha }),
       });
+      const deleted = await del.json().catch(() => ({}));
+      if (!del.ok) throw new Error(deleted.error || `삭제 실패 (${del.status})`);
 
       setEntries((prev) => prev.filter((e) => e.slug !== entry.slug));
     } catch (err) {

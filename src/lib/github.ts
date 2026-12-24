@@ -73,7 +73,7 @@ export async function updateFile(
   if (!res.ok) {
     const err = await res.json();
     console.error("[GitHub] update failed:", err.message);
-    throw new Error("파일 수정에 실패했습니다.");
+    throw new GitHubFileError("파일 수정에 실패했습니다.", res.status);
   }
   const data = await res.json();
   return { sha: data.content.sha };
@@ -92,6 +92,6 @@ export async function deleteFile(
   if (!res.ok) {
     const err = await res.json();
     console.error("[GitHub] delete failed:", err.message);
-    throw new Error("파일 삭제에 실패했습니다.");
+    throw new GitHubFileError("파일 삭제에 실패했습니다.", res.status);
   }
 }

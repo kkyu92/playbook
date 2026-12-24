@@ -1,11 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { frontmatterSchema } from "@/lib/schema";
-import { getFileFromGitHub, updateFile, deleteFile } from "@/lib/github";
+import { getFileFromGitHub, updateFile, deleteFile, GitHubFileError } from "@/lib/github";
 import matter from "gray-matter";
 import { readJsonObject } from "@/lib/request-body";
 import { slugFromParams } from "@/lib/slug-params";
 
 const badSlug = () => NextResponse.json({ error: "잘못된 글 경로입니다." }, { status: 400 });
+
+// 화면을 연 뒤 다른 곳(자동 커밋·다른 탭)에서 파일이 바뀌면 GitHub 가 sha 불일치로 409 를 준다.
+// 이전에는 500 '서버 오류' 로 보여 무엇을 해야 할지 알 수 없었다 (cycle 1907).
+const conflict = (err: unknown) =>
+  err instanceof GitHubFileError && err.status === 409
+    ? NextResponse.json(
+        { error: "다른 곳에서 이 글이 먼저 바뀌었습니다. 새로고침해 최신 내용을 불러온 뒤 다시 시도하세요." },
+        { status: 409 }
+      )
+    : null;
 
 // GET: 단일 엔트리 (GitHub에서 최신 + SHA)
 export async function GET(
@@ -71,6 +81,8 @@ export async function PUT(
     );
     return NextResponse.json({ ok: true, sha: updated.sha });
   } catch (err) {
+    const res = conflict(err);
+    if (res) return res;
     console.error("[Admin] 엔트리 수정 실패:", (err as Error).message);
     return NextResponse.json(
       { error: "서버 오류가 발생했습니다." },
@@ -98,6 +110,8 @@ export async function DELETE(
     await deleteFile(filePath, sha, `글 삭제: ${slug}`);
     return NextResponse.json({ ok: true });
   } catch (err) {
+    const res = conflict(err);
+    if (res) return res;
     console.error("[Admin] 엔트리 삭제 실패:", (err as Error).message);
     return NextResponse.json(
       { error: "서버 오류가 발생했습니다." },
