@@ -456,6 +456,24 @@
       "b": "harness-engineering/jev-model-structured-validation-agent-optimization",
       "reason": "같은 판정 모델 Jev 를 다른 용도로 씀 — 앞쪽은 위키 문서 재검토 대상 고르기와 기준값 정하기, 뒤쪽은 에이전트 다음 행동을 확률로 거르기",
       "cycle": 1893
+    },
+    {
+      "a": "android-ai/aicore",
+      "b": "android-ai/ml-kit",
+      "reason": "AICore 는 Gemini Nano 모델 배포·가속을 맡는 Android 시스템 서비스, ML Kit 은 앱이 부르는 Vision/NL/GenAI SDK. ML Kit GenAI 가 AICore 위에서 돈다는 관계일 뿐 다른 계층",
+      "cycle": 1897
+    },
+    {
+      "a": "data-engineering/llm-dataset-construction-versioning-strategies",
+      "b": "data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement",
+      "reason": "앞쪽은 학습 데이터셋 구축과 버전 관리(재현성·계보) 중심, 뒤쪽은 파인튜닝 데이터의 정제 기법 7단계(노이즈·중복·포맷·증강). 정제가 겹치지만 앞쪽은 요약 한 소절",
+      "cycle": 1897
+    },
+    {
+      "a": "agents/ai-agent-robust-tool-error-recovery",
+      "b": "agents/autonomous-agent-reliability-stability-patterns",
+      "reason": "앞쪽은 도구 호출 실패의 종류와 복구 7전략(재시도·대체 도구·재계획) 심화, 뒤쪽은 관측·자기 수정·HITL 까지 포함한 신뢰성 개관이고 도구 오류는 한 소절",
+      "cycle": 1897
     }
   ]
 }
