@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import { rehypeMermaid } from "@/lib/remark-mermaid";
 import rehypeShiki from "@shikijs/rehype";
 import { getEntry, getAllSlugs, getManifest, resolveMergeTarget, isArchived } from "@/lib/content";
+import { slugFromParams } from "@/lib/slug-params";
 import { SummaryCard } from "@/components/summary-card";
 import { mdxComponents } from "@/components/mdx-components";
 import { EntryNav } from "@/components/entry-nav";
@@ -29,9 +30,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string[] }>;
 }): Promise<Metadata> {
   const { slug: slugParts } = await params;
-  const slug = slugParts.join("/");
-  const entry = getEntry(slug);
-  if (!entry) return { title: "Not Found" };
+  const slug = slugFromParams(slugParts);
+  const entry = slug ? getEntry(slug) : null;
+  if (!slug || !entry) return { title: "Not Found" };
 
   const ogUrl = new URL("/api/og", process.env.NEXT_PUBLIC_SITE_URL || "https://playbook-virid-xi.vercel.app");
   ogUrl.searchParams.set("title", entry.frontmatter.title);
@@ -69,10 +70,10 @@ export default async function WikiEntryPage({
   params: Promise<{ slug: string[] }>;
 }) {
   const { slug: slugParts } = await params;
-  const slug = slugParts.join("/");
-  const entry = getEntry(slug);
+  const slug = slugFromParams(slugParts);
+  const entry = slug ? getEntry(slug) : null;
 
-  if (!entry) notFound();
+  if (!slug || !entry) notFound();
 
   // 읽기 시간 계산 (한국어 평균 500자/분)
   const charCount = entry.content.length;

@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1481,
+  "totalInvocations": 1482,
   "skipped": 33,
-  "searched": 1448,
+  "searched": 1449,
   "hit": 817,
-  "noMatch": 631,
-  "lastUpdated": "2026-12-24T18:57:21.690Z",
+  "noMatch": 632,
+  "lastUpdated": "2026-12-24T19:00:24.002Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -774,6 +774,12 @@
       "timestamp": "2026-12-24T18:57:21.689Z",
       "topScore": 0.5272,
       "mode": "keyword"
+    },
+    {
+      "query": "관리자 새 글 slug 한글 파일명 URL 인코딩",
+      "timestamp": "2026-12-24T19:00:24.001Z",
+      "topScore": 0.5715,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -810,8 +816,9 @@
     "fs.watch FSEvents 파일 감시 이벤트 미전달 polling": 1,
     "validate-content prebuild frontmatter 해석 차이 tags confidence 타입": 1,
     "검색창 최근 엔트리 정렬 manifest 순서": 1,
-    "server action 쿠키 삭제 후 redirect 없음 로그아웃 화면 그대로": 1
+    "server action 쿠키 삭제 후 redirect 없음 로그아웃 화면 그대로": 1,
+    "관리자 새 글 slug 한글 파일명 URL 인코딩": 1
   },
-  "keywordSearched": 260,
-  "totalQueries": 1525
+  "keywordSearched": 261,
+  "totalQueries": 1526
 }

@@ -3,14 +3,18 @@ import { frontmatterSchema } from "@/lib/schema";
 import { getFileFromGitHub, updateFile, deleteFile } from "@/lib/github";
 import matter from "gray-matter";
 import { readJsonObject } from "@/lib/request-body";
+import { slugFromParams } from "@/lib/slug-params";
+
+const badSlug = () => NextResponse.json({ error: "잘못된 글 경로입니다." }, { status: 400 });
 
 // GET: 단일 엔트리 (GitHub에서 최신 + SHA)
 export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ slug: string[] }> }
 ) {
-  const { slug } = await params;
-  const filePath = `content/${slug.join("/")}.mdx`;
+  const slug = slugFromParams((await params).slug);
+  if (!slug) return badSlug();
+  const filePath = `content/${slug}.mdx`;
 
   try {
     const { content, sha } = await getFileFromGitHub(filePath);
@@ -30,7 +34,8 @@ export async function PUT(
   req: NextRequest,
   { params }: { params: Promise<{ slug: string[] }> }
 ) {
-  const { slug } = await params;
+  const slug = slugFromParams((await params).slug);
+  if (!slug) return badSlug();
   const parsed = await readJsonObject(req);
   if (!parsed.ok) return parsed.response;
   const { frontmatter, content, sha } = parsed.body;
@@ -54,7 +59,7 @@ export async function PUT(
     );
   }
 
-  const filePath = `content/${slug.join("/")}.mdx`;
+  const filePath = `content/${slug}.mdx`;
   const mdxContent = matter.stringify(typeof content === "string" ? content : "", result.data);
 
   try {
@@ -79,17 +84,18 @@ export async function DELETE(
   req: NextRequest,
   { params }: { params: Promise<{ slug: string[] }> }
 ) {
-  const { slug } = await params;
+  const slug = slugFromParams((await params).slug);
+  if (!slug) return badSlug();
   const parsed = await readJsonObject(req);
   if (!parsed.ok) return parsed.response;
   const { sha } = parsed.body;
   if (typeof sha !== "string" || !sha) {
     return NextResponse.json({ error: "sha 가 필요합니다." }, { status: 400 });
   }
-  const filePath = `content/${slug.join("/")}.mdx`;
+  const filePath = `content/${slug}.mdx`;
 
   try {
-    await deleteFile(filePath, sha, `글 삭제: ${slug.join("/")}`);
+    await deleteFile(filePath, sha, `글 삭제: ${slug}`);
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("[Admin] 엔트리 삭제 실패:", (err as Error).message);
