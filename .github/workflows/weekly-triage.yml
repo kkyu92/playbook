@@ -126,7 +126,7 @@ jobs:
 
           ---
 
-          *자동 생성: \`.github/workflows/weekly-triage.yml\` — 매주 월 09:05 KST*
+          *자동 생성: \`.github/workflows/weekly-triage.yml\` — 매주 월 06:00 KST*
           BODYEND
           )
 

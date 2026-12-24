@@ -109,7 +109,7 @@ wrangler.toml 의 cron 표현식은 **매시 정각 1개** (`0 * * * *`). worker
 |---|---|---|
 | 09:00 sun | 일요일 18:00 | weekly-report |
 | 14:00 매일 | 매일 23:00 | embed-on-push |
-| **21:00 매일** | 매일 06:00 | daily-ingest-geeknews + incident-followup (+ 일요일 = promotion-scan + weekly-triage, + 금요일 = pat-expiry-check, + 매월1일 = category-rebalance) |
+| **21:00 매일** | 매일 06:00 | daily-ingest-geeknews + incident-followup (+ 일요일 = promotion-scan + weekly-triage, + 금요일 = pat-expiry-check, + UTC 매월1일 = category-rebalance → KST 매월2일 06:00) |
 | 23:00 매일 | 매일 08:00 | gemini-key-health |
 | 그 외 20시각 | — | 0개 매핑 (즉시 return) |
 
@@ -120,7 +120,7 @@ wrangler.toml 의 cron 표현식은 **매시 정각 1개** (`0 * * * *`). worker
 - 분 정밀도 손실: gemini-key-health KST 08:37 → 08:00 (37분 차이, 무관).
 - 시간 통합 (이미 GH 시절):
   - weekly-triage: 06:05 → 06:00 (5분 차이 무관)
-  - category-rebalance: 매월1일 09:00 → 매월1일 06:00 (월 1회 docs 점검, 시각 민감도 0)
+  - category-rebalance: 매월1일 09:00 → 매월2일 06:00 KST (decideJobs 가 UTC 날짜로 판정해 KST 하루 밀림. 월 1회 점검이라 날짜 민감도 0)
 
 ## 메타 교훈
 

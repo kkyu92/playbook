@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1487,
+  "totalInvocations": 1488,
   "skipped": 33,
-  "searched": 1454,
-  "hit": 820,
+  "searched": 1455,
+  "hit": 821,
   "noMatch": 634,
-  "lastUpdated": "2026-12-24T19:13:26.488Z",
+  "lastUpdated": "2026-12-24T19:18:35.025Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -32,7 +32,7 @@
     "solutions/ci-github-actions/2026-05-02-notify-workers-guard-skip-cascade-gap": 3,
     "context-engineering/agentic-cycle-state-json-carry-over-design": 10,
     "journal/playbook-journal-011-mid-review-dialectic-2026-04-28": 5,
-    "reports/mid-review-2026-04-28": 9,
+    "reports/mid-review-2026-04-28": 10,
     "journal/playbook-journal-025-cycle-52-30-47-sfr-h2h-systematic-bias-91": 8,
     "journal/playbook-journal-023-h5-n-62-v1-5-75-vs-v1-6-36-96-38-04pp-cycle-14-53": 2,
     "journal/playbook-journal-019-develop-cycle-tier-2-n-3-2-candidate-5": 4,
@@ -561,7 +561,8 @@
     "context-engineering/ai-agent-context-management-project-memory": 2,
     "evaluation/pr-test-verification-ai-human-code-review": 3,
     "agents/ai-agent-artifacts-local-hosting-validation-pipeline": 1,
-    "journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle-": 1
+    "journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle-": 1,
+    "journal/playbook-journal-017-agent-loop-cron-develop-cycle-skill-manual-trigger": 1
   },
   "noMatchQueries": [
     {
@@ -833,6 +834,6 @@
     "관리자 수정 저장 sha 충돌 409 서버 오류": 1,
     "admin 목록 manifest 삭제 후 새로고침 되살아남": 1
   },
-  "keywordSearched": 266,
-  "totalQueries": 1531
+  "keywordSearched": 267,
+  "totalQueries": 1532
 }

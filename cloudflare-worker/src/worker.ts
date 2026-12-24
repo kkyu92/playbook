@@ -25,7 +25,7 @@ interface WorkflowJob {
   pat: string;
 }
 
-function decideJobs(scheduledTime: number, env: Env): WorkflowJob[] {
+export function decideJobs(scheduledTime: number, env: Env): WorkflowJob[] {
   // wrangler.toml 의 cron 은 매시 정각 fire 1개. 분 정밀도는 여기서 판정 X (utcMin 항상 0).
   // 시각/요일/날짜만으로 매핑 — 매시 24회 fire 중 실제 dispatch 는 필요한 시각만.
   const d = new Date(scheduledTime);

@@ -8,7 +8,7 @@ name: "🗂️ Category Rebalance Scan"
 # 참조: memory/feedback_snapshot_as_constraint_fallacy.md
 
 on:
-  workflow_dispatch:  # cron 은 cloudflare-worker/ 가 매월1일 KST 06:00 dispatch
+  workflow_dispatch:  # cron 은 cloudflare-worker/ 가 매월 UTC 1일 21:00 (매월2일 KST 06:00) dispatch
 
 # Node 20 deprecation 대응 — GitHub Actions runner가 2026-06-02부터 Node 24로 전환.
 # 지금 opt-in해서 새 런타임 기반으로 선제 전환. 롤백은 이 env 블록 제거만.
@@ -119,7 +119,7 @@ jobs:
 
           ---
 
-          > 자동 스캔: 매월 1일 09:00 KST
+          > 자동 스캔: 매월 2일 06:00 KST (UTC 1일 21:00)
           > Gate: N_total < 30 silent exit, N_cluster < 10 그 카테고리 분석만 skip
           > 로컬 재현: \`pnpm embed-content && node scripts/category-rebalance.mjs\`
           EOF
