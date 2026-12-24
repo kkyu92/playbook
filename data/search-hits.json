@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1480,
+  "totalInvocations": 1481,
   "skipped": 33,
-  "searched": 1447,
+  "searched": 1448,
   "hit": 817,
-  "noMatch": 630,
-  "lastUpdated": "2026-12-24T18:53:40.703Z",
+  "noMatch": 631,
+  "lastUpdated": "2026-12-24T18:57:21.690Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -768,6 +768,12 @@
       "timestamp": "2026-12-24T18:53:40.702Z",
       "topScore": 0.5351,
       "mode": "keyword"
+    },
+    {
+      "query": "server action 쿠키 삭제 후 redirect 없음 로그아웃 화면 그대로",
+      "timestamp": "2026-12-24T18:57:21.689Z",
+      "topScore": 0.5272,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -803,8 +809,9 @@
     "workers.config.json registered workers 맵 어긋남 등록부 대조": 1,
     "fs.watch FSEvents 파일 감시 이벤트 미전달 polling": 1,
     "validate-content prebuild frontmatter 해석 차이 tags confidence 타입": 1,
-    "검색창 최근 엔트리 정렬 manifest 순서": 1
+    "검색창 최근 엔트리 정렬 manifest 순서": 1,
+    "server action 쿠키 삭제 후 redirect 없음 로그아웃 화면 그대로": 1
   },
-  "keywordSearched": 259,
-  "totalQueries": 1524
+  "keywordSearched": 260,
+  "totalQueries": 1525
 }
