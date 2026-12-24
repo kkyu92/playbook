@@ -596,11 +596,6 @@
       "topScore": 0.8368
     },
     {
-      "query": "BRANCHED local commits production deployment lag content not live",
-      "timestamp": "2026-07-04T23:34:33.801Z",
-      "topScore": 0.8411
-    },
-    {
       "query": "cross-link backfill graph density edge growth trajectory batch",
       "timestamp": "2026-07-04T23:40:20.669Z",
       "topScore": 0.8473
@@ -681,33 +676,9 @@
       "mode": "keyword"
     },
     {
-      "query": "draft 초안 공개 필터 NODE_ENV 그래프",
-      "timestamp": "2026-12-20T19:32:36.234Z",
-      "topScore": 0.3301,
-      "mode": "keyword"
-    },
-    {
       "query": "sitemap RSS 초안 보관 공개 기준",
       "timestamp": "2026-12-20T19:35:10.677Z",
       "topScore": 0.4398,
-      "mode": "keyword"
-    },
-    {
-      "query": "reports 폴더 지식 글 이동 보관",
-      "timestamp": "2026-12-20T19:48:37.973Z",
-      "topScore": 0.3526,
-      "mode": "keyword"
-    },
-    {
-      "query": "workers 태깅 미지정 소급 backfill 워커 알림",
-      "timestamp": "2026-12-22T18:23:51.565Z",
-      "topScore": 0.4835,
-      "mode": "keyword"
-    },
-    {
-      "query": "feedback-sync symlink 복사본 포크 메모리 풀 갱신 안 닿음",
-      "timestamp": "2026-12-22T18:41:12.574Z",
-      "topScore": 0.1566,
       "mode": "keyword"
     },
     {
@@ -723,33 +694,9 @@
       "mode": "keyword"
     },
     {
-      "query": "draft 초안 공개 필터 NODE_ENV 그래프",
-      "timestamp": "2026-12-22T19:32:09.878Z",
-      "topScore": 0.4666,
-      "mode": "keyword"
-    },
-    {
       "query": "대시보드 stale 집계 journal 제외",
       "timestamp": "2026-12-22T19:32:10.395Z",
       "topScore": 0.4962,
-      "mode": "keyword"
-    },
-    {
-      "query": "reports 폴더 지식 글 이동 보관",
-      "timestamp": "2026-12-22T19:32:10.885Z",
-      "topScore": 0.4436,
-      "mode": "keyword"
-    },
-    {
-      "query": "보관 글 필터 소비자마다 누락 archived 집계",
-      "timestamp": "2026-12-22T19:32:22.460Z",
-      "topScore": 0.4715,
-      "mode": "keyword"
-    },
-    {
-      "query": "workers.config.json registered workers 맵 어긋남 등록부 대조",
-      "timestamp": "2026-12-23T18:45:59.789Z",
-      "topScore": 0.4052,
       "mode": "keyword"
     },
     {
@@ -808,7 +755,6 @@
     "R6 user decision zone TODOS indefinite carry-over accumulation": 1,
     "automation R6 zone boundary agent cannot act": 1,
     "review-code PASS perfect score no debt zero technical debt stable": 1,
-    "BRANCHED local commits production deployment lag content not live": 1,
     "cross-link backfill graph density edge growth trajectory batch": 1,
     "periodic architectural review chain low frequency high impact audit": 1,
     "self-referential knowledge base wiki documents own operation meta-wiki": 1,
@@ -824,14 +770,8 @@
     "langium vscode-languageserver-types Module not found dev 500 mermaid": 1,
     "frontmatter enum 밖 값 schema drift lint": 2,
     "대시보드 stale 집계 journal 제외": 2,
-    "draft 초안 공개 필터 NODE_ENV 그래프": 2,
     "sitemap RSS 초안 보관 공개 기준": 1,
-    "reports 폴더 지식 글 이동 보관": 2,
-    "workers 태깅 미지정 소급 backfill 워커 알림": 1,
-    "feedback-sync symlink 복사본 포크 메모리 풀 갱신 안 닿음": 1,
     "statusline active-cycle 사이클 번호 표시": 1,
-    "보관 글 필터 소비자마다 누락 archived 집계": 1,
-    "workers.config.json registered workers 맵 어긋남 등록부 대조": 1,
     "fs.watch FSEvents 파일 감시 이벤트 미전달 polling": 1,
     "validate-content prebuild frontmatter 해석 차이 tags confidence 타입": 1,
     "검색창 최근 엔트리 정렬 manifest 순서": 1,
