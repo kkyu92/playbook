@@ -28,7 +28,7 @@ import { findOutputMismatches } from "./lib/example-run.mjs";
 import { CURRENT_MODEL_IDS, findRetiredModelUsage } from "./lib/retired-models.mjs";
 import { generateWithValidation } from "./lib/llm-gen-validate.mjs";
 import { ENTRY_FORMAT_INSTRUCTIONS, parseEntryResponse } from "./lib/entry-response.mjs";
-import { findNearDuplicateSlug, formatExistingTitlesForPrompt } from "./lib/entry-dedup.mjs";
+import { findNearDuplicateSlug, formatExistingTitlesForPrompt, formatRejectedTopics } from "./lib/entry-dedup.mjs";
 import { findNearestSemantic, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
 import { activeSlugs, duplicatePool, resolveMergeTarget } from "./lib/archived-links.mjs";
 import { findUnsourcedIdentifiers, findUnsourcedClaims } from "./lib/unsourced-identifiers.mjs";
@@ -609,9 +609,10 @@ export async function generateCustomEntry({ topicText, category, extraContext, s
 // ─── suggest / auto (gap-pull) ────────────────────────────────
 
 /**
- * coverage-analyzer 결과를 Gemini 에게 주고 구체 주제 2개 제안 받음.
+ * coverage-analyzer 결과를 Gemini 에게 주고 구체 주제 count 개 제안 받음.
+ * rejected 가 있으면 같은 실행에서 중복으로 버려진 주제의 대체 주제를 고르는 호출 (cycle 1908).
  */
-async function pickGapTopicsByGemini(coverage, entries = []) {
+export async function pickGapTopicsByGemini(coverage, entries = [], { count = 2, rejected = [] } = {}) {
   const catSummary = coverage.categories
     .map((c) => `- ${c.name} (${CATEGORY_LABELS[c.name] || c.name}): ${c.count} entries, 검색 활용률 ${c.hitRate === null ? "-" : Math.round(c.hitRate * 100) + "%"}, gapScore ${c.gapScore}, status=${c.status}`)
     .join("\n");
@@ -631,11 +632,16 @@ async function pickGapTopicsByGemini(coverage, entries = []) {
       },
       required: ["category", "topic_text", "rationale"],
     },
-    minItems: 2,
-    maxItems: 2,
+    minItems: count,
+    maxItems: count,
   };
 
-  const prompt = `당신은 AI 엔지니어링 위키 큐레이터입니다. 아래 커버리지 분석을 보고, 갭을 가장 잘 채울 **구체적 엔트리 주제 2개** 를 제안하세요.
+  const rejectedList = formatRejectedTopics(rejected, new Map(entries.map((e) => [e.slug, e])));
+  const rejectedSection = rejectedList
+    ? `\n## 방금 중복으로 버려진 주제\n${rejectedList}\n\n위 주제와 겹친 기존 글의 하위 주제 전체를 피하라. 같은 기술(예: 같은 런타임·같은 저장소)을 다른 말로 다시 고르지 말고, 기존 목록에 없는 다른 문제를 골라라.\n`
+    : "";
+
+  const prompt = `당신은 AI 엔지니어링 위키 큐레이터입니다. 아래 커버리지 분석을 보고, 갭을 가장 잘 채울 **구체적 엔트리 주제 ${count}개** 를 제안하세요.
 
 ## 카테고리 현황 (${coverage.categories.length}개)
 ${catSummary}
@@ -652,13 +658,13 @@ ${topGaps}
 
 ## 기존 entry (카테고리별 최신순)
 ${existingTitles}
-
-반드시 2개만 제안. category 는 Top gaps 중에서만.`;
+${rejectedSection}
+반드시 ${count}개만 제안. category 는 Top gaps 중에서만.`;
 
   return await generateStructured({
     prompt,
     responseSchema: schema,
-    validate: (p) => (Array.isArray(p) && p.length === 2) ? true : "need 2",
+    validate: (p) => (Array.isArray(p) && p.length === count) ? true : `need ${count}`,
   });
 }
 
@@ -694,33 +700,75 @@ async function suggest() {
   return topics;
 }
 
+/**
+ * gap-pull 생성 라운드 — 중복 skip 한 자리는 대체 주제로 한 번만 다시 채운다 (cycle 1908).
+ * 예전엔 skip 이 그날 몫을 그대로 버려 12-16~12-23 8회 실행에서 16자리 중 7자리가 비었다.
+ * 대체 주제도 중복이면 거기서 멈춘다 (생성 호출 상한 = 처음 주제 수의 2배).
+ * generate/pickReplacements 를 주입받아 Gemini·파일 없이 시험한다.
+ * @param {{topics: object[], generate: (t: object, i: number, round: number) => Promise<object>, pickReplacements: (rejected: object[]) => Promise<object[]>, log?: Function}} opts
+ */
+export async function runGapPullRounds({ topics, generate, pickReplacements, log = console.log }) {
+  const results = [];
+  const skipped = [];
+  let attempted = 0;
+  const runRound = async (round, roundNo) => {
+    const roundSkipped = [];
+    for (const [i, t] of round.entries()) {
+      attempted++;
+      try {
+        const r = await generate(t, i, roundNo);
+        if (r.skipped) roundSkipped.push({ ...r, topicText: t.topic_text });
+        else results.push(r);
+      } catch (err) {
+        console.error(`❌ 생성 실패 [${t.category}] ${t.topic_text}: ${err.message}`);
+        // E6: 실패 시 Issue 자동 생성은 workflow 레벨에서 처리. 여기서는 log + continue.
+      }
+    }
+    skipped.push(...roundSkipped);
+    return roundSkipped;
+  };
+
+  const firstSkipped = await runRound(topics, 0);
+  if (firstSkipped.length > 0) {
+    try {
+      const replacements = await pickReplacements(firstSkipped);
+      if (replacements.length > 0) {
+        log(`\n🔁 중복 skip ${firstSkipped.length}건 대체 주제:`);
+        replacements.forEach((t) => log(`  - [${CATEGORY_LABELS[t.category] || t.category}] ${t.topic_text}`));
+        await runRound(replacements.slice(0, firstSkipped.length), 1);
+      }
+    } catch (err) {
+      // 대체 주제는 덤이다. 고르기가 실패해도 첫 라운드 결과로 끝낸다
+      log(`::warning::대체 주제 선정 실패 — ${err.message}`);
+    }
+  }
+  return { results, skipped, attempted, failed: attempted - results.length - skipped.length };
+}
+
 async function auto() {
   const topics = await suggest();
   console.log("\n🚀 auto 모드 — 2개 주제 자동 생성 시작\n");
-  const results = [];
-  const skipped = [];
-  for (const [i, t] of topics.entries()) {
-    try {
-      const r = await generateCustomEntry({
-        topicText: t.topic_text,
-        category: t.category,
-        extraContext: `갭 분석: ${t.rationale}`,
-        source: "gap-pull",
-        skipRegen: i === 0,
-      });
-      if (r.skipped) skipped.push(r);
-      else results.push(r);
-    } catch (err) {
-      console.error(`❌ 생성 실패 [${t.category}] ${t.topic_text}: ${err.message}`);
-      // E6: 실패 시 Issue 자동 생성은 workflow 레벨에서 처리. 여기서는 log + continue.
-    }
-  }
-  console.log(`\n✅ auto 완료: ${results.length}/${topics.length} 생성, ${skipped.length} 중복 skip`);
+  const { results, skipped, attempted, failed } = await runGapPullRounds({
+    topics,
+    generate: (t, i, round) => generateCustomEntry({
+      topicText: t.topic_text,
+      category: t.category,
+      extraContext: `갭 분석: ${t.rationale}`,
+      source: "gap-pull",
+      skipRegen: round === 0 && i === 0,
+    }),
+    pickReplacements: async (rejected) => {
+      const manifest = loadManifest();
+      const coverage = analyzeCoverage(manifest, { hitSlugs: loadHitSlugs() });
+      if (coverage.gaps.length === 0) return [];
+      return pickGapTopicsByGemini(coverage, manifest.entries, { count: rejected.length, rejected });
+    },
+  });
 
-  const failed = topics.length - results.length - skipped.length;
+  console.log(`\n✅ auto 완료: ${results.length}/${attempted} 생성, ${skipped.length} 중복 skip`);
   appendGithubOutput({
     entries_created: results.length,
-    topics_targeted: topics.length,
+    topics_targeted: attempted,
     skipped_duplicates: skipped.length,
     failed_count: failed,
   });

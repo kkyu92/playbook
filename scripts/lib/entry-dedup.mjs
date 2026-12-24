@@ -119,3 +119,18 @@ export function formatExistingTitlesForPrompt(entries, categories, maxPerCategor
   }
   return sections.length > 0 ? sections.join("\n\n") : "(없음)";
 }
+
+/**
+ * gap-pull 대체 주제 프롬프트에 넣을 "방금 중복으로 버려진 주제" 목록 (cycle 1908).
+ * 제목 목록만으로는 본문이 겹치는 인접 주제를 못 막는다 — 12-16~12-23 실행 8회 중 5회가 frontend-ai 에서
+ * 본문 중복 skip, 그중 3번이 같은 글(offline-first-pwa-webassembly-small-llm)에 걸렸다. 버려진 주제와
+ * 겹친 기존 글을 짝으로 보여줘야 LLM 이 그 하위 주제 자체를 피한다.
+ * @param {{topicText: string, duplicateOf: string}[]} rejected
+ * @param {Map<string, {frontmatter?: {title?: string}}>} bySlug
+ */
+export function formatRejectedTopics(rejected, bySlug) {
+  if (!rejected?.length) return "";
+  return rejected
+    .map((r) => `- "${r.topicText}" → 기존 "${bySlug.get(r.duplicateOf)?.frontmatter?.title ?? r.duplicateOf}" (${r.duplicateOf}) 와 본문이 겹쳐 버려짐`)
+    .join("\n");
+}

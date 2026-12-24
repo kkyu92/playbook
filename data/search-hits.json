@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1485,
+  "totalInvocations": 1487,
   "skipped": 33,
-  "searched": 1452,
-  "hit": 819,
-  "noMatch": 633,
-  "lastUpdated": "2026-12-24T19:08:16.675Z",
+  "searched": 1454,
+  "hit": 820,
+  "noMatch": 634,
+  "lastUpdated": "2026-12-24T19:13:26.488Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -375,7 +375,7 @@
     "harness-engineering/stable-ai-model-canary-deployment-harness": 1,
     "harness-engineering/ai-model-performance-monitoring-automated-rollback": 2,
     "agents/multi-agent-reliability-conflict-resolution-patterns": 2,
-    "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 12,
+    "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 13,
     "infrastructure/claude-code-commit-message-hermes-md-monitoring-remediation": 1,
     "journal/playbook-journal-010-title-outdated-title-b": 2,
     "evaluation/automated-ai-performance-reports": 2,
@@ -786,6 +786,12 @@
       "timestamp": "2026-12-24T19:08:16.663Z",
       "topScore": 0.5117,
       "mode": "keyword"
+    },
+    {
+      "query": "admin 목록 manifest 삭제 후 새로고침 되살아남",
+      "timestamp": "2026-12-24T19:11:37.461Z",
+      "topScore": 0.4959,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -824,8 +830,9 @@
     "검색창 최근 엔트리 정렬 manifest 순서": 1,
     "server action 쿠키 삭제 후 redirect 없음 로그아웃 화면 그대로": 1,
     "관리자 새 글 slug 한글 파일명 URL 인코딩": 1,
-    "관리자 수정 저장 sha 충돌 409 서버 오류": 1
+    "관리자 수정 저장 sha 충돌 409 서버 오류": 1,
+    "admin 목록 manifest 삭제 후 새로고침 되살아남": 1
   },
-  "keywordSearched": 264,
-  "totalQueries": 1529
+  "keywordSearched": 266,
+  "totalQueries": 1531
 }
