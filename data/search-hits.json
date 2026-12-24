@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1476,
+  "totalInvocations": 1477,
   "skipped": 33,
-  "searched": 1443,
-  "hit": 814,
+  "searched": 1444,
+  "hit": 815,
   "noMatch": 629,
-  "lastUpdated": "2026-12-24T18:27:08.073Z",
+  "lastUpdated": "2026-12-24T18:32:19.323Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -443,7 +443,7 @@
     "harness-engineering/large-scale-llm-workflow-stability-efficiency-harness": 1,
     "project-ops/mlops-pipeline-design-ai-model-deployment-monitoring": 1,
     "agents/multimodal-agent-vision-language-reasoning-patterns": 1,
-    "journal/playbook-journal-062-ci-pnpm-audit-410-gone-npm-endpoint-incident-25-fi": 1,
+    "journal/playbook-journal-062-ci-pnpm-audit-410-gone-npm-endpoint-incident-25-fi": 2,
     "agents/llm-multi-agent-system-design-orchestration-patterns": 2,
     "agents/multi-agent-collaboration-protocol-design": 1,
     "reports/week-2026-51": 2,
@@ -798,6 +798,6 @@
     "fs.watch FSEvents 파일 감시 이벤트 미전달 polling": 1,
     "validate-content prebuild frontmatter 해석 차이 tags confidence 타입": 1
   },
-  "keywordSearched": 255,
-  "totalQueries": 1520
+  "keywordSearched": 256,
+  "totalQueries": 1521
 }

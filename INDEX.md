@@ -246,7 +246,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Claude Code Harness 자기 개선 — 피드백 루프 통합을 통한 에이전트 다듬기](wiki/harness-engineering/claude-code-harness-self-improvement-feedback-loop) — confidence: 1, status: draft
 - [Claude Code Harness: 컨텍스트 격리 및 세션/캐시 누출 방지 강화](wiki/harness-engineering/claude-code-harness-session-cache-leakage-prevention) — confidence: 1, status: draft
 - [Claude Code Harness: Token Efficiency Review and Optimization](wiki/harness-engineering/claude-code-harness-token-efficiency-optimization) — confidence: 1, status: draft
-- [Claude Code 하네스 워크플로 최적화 — 병렬 에이전트 개발을 위한 Git Worktree 활용 전략](wiki/harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees) — confidence: 1, status: draft
+- [Claude Code 하네스 워크플로 최적화 — 병렬 에이전트 개발을 위한 Git Worktree 활용 전략](wiki/harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees) — confidence: 1, status: archived
 - [Claude Code 병렬 실행: 리소스 충돌 방지를 위한 Bulkhead 패턴 적용](wiki/harness-engineering/claude-code-parallel-execution-resource-bulkhead-pattern) — confidence: 1, status: draft
 - [Claude Code Harness 프롬프트 최적화: 메타 시그널 성능 저하 완화](wiki/harness-engineering/claude-code-prompt-performance-degradation-prevention) — confidence: 1, status: draft
 - [Claude Code Skill Adaptation & Change Management – LLM Harness를 위한 도구 및 프로세스](wiki/harness-engineering/claude-code-skill-adaptation-change-management) — confidence: 1, status: archived
@@ -1011,7 +1011,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [AI 응답 안전망 구축 — 프론트엔드 환경에서의 검증, 적응 및 피드백 루프](wiki/frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop) — confidence: 1, status: draft
 - [Generative AI UI/UX Patterns — Crafting Adaptive Frontend Experiences](wiki/frontend-ai/generative-ai-ui-ux-design-patterns) — confidence: 1, status: archived
 - [하드코딩 기준선 정확도 임계값 사문화 — 모델 개선 시 동적화 필요](wiki/frontend-ai/hardcoded-baseline-accuracy-threshold-staleness) — confidence: 2, status: complete
-- [지식 허브 시각화 - Next.js 트리맵 UI 컴포넌트 개발](wiki/frontend-ai/knowledge-hub-treemap-visualization-nextjs-ui) — confidence: 1, status: draft
+- [지식 허브 시각화 - Next.js 트리맵 UI 컴포넌트 개발](wiki/frontend-ai/knowledge-hub-treemap-visualization-nextjs-ui) — confidence: 1, status: archived
 - [Local Markdown Knowledge Hub: Kuku Concepts for Playbook Integration with AI and Graph View](wiki/frontend-ai/kuku-concepts-playbook-local-markdown-enhancement) — confidence: 1, status: draft
 - [LLM 기반 동적 UI/UX: 프론트엔드 구현 패턴 및 전략](wiki/frontend-ai/llm-dynamic-ui-ux-frontend-implementation-patterns) — confidence: 1, status: archived
 - [Next.js Security Hardening — Patching Vulnerabilities and Enhancing Defense](wiki/frontend-ai/nextjs-security-patching-defense-logic-reinforcement) — confidence: 1, status: draft
@@ -1299,7 +1299,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-artifacts-local-hosting-validation-pipeline ↔ agents/ai-agent-control-validation-mechanisms
 - agents/ai-agent-artifacts-local-hosting-validation-pipeline ↔ evaluation/claude-code-generation-validation-pipeline-extension
 - agents/ai-agent-artifacts-local-hosting-validation-pipeline ↔ harness-engineering/llm-app-automated-regression-testing
-- agents/ai-agent-artifacts-local-hosting-validation-pipeline ↔ harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees
+- agents/ai-agent-artifacts-local-hosting-validation-pipeline ↔ context-engineering/agent-parallel-execution-isolation-git-worktree-patterns
 - agents/ai-agent-artifacts-local-hosting-validation-pipeline ↔ evaluation/llm-output-validation-pipeline-enhancement
 - agents/ai-agent-artifacts-local-hosting-validation-pipeline ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - agents/ai-agent-artifacts-local-hosting-validation-pipeline ↔ context-engineering/claude-code-harness-large-codebase-architecture-patterns
@@ -1313,7 +1313,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-code-refactoring-migration-workflow-design ↔ agents/ai-agent-parallel-task-orchestration-and-auto-merge
 - agents/ai-agent-code-refactoring-migration-workflow-design ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/ai-agent-code-refactoring-migration-workflow-design ↔ context-engineering/claude-code-harness-large-codebase-architecture-patterns
-- agents/ai-agent-code-refactoring-migration-workflow-design ↔ harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees
+- agents/ai-agent-code-refactoring-migration-workflow-design ↔ context-engineering/agent-parallel-execution-isolation-git-worktree-patterns
 - agents/ai-agent-code-refactoring-migration-workflow-design ↔ evaluation/generative-ai-hallucination-automated-detection-evaluation
 - agents/ai-agent-code-refactoring-migration-workflow-design ↔ android-ai/native-first-android-ai-development-strategy
 - agents/ai-agent-code-refactoring-migration-workflow-design ↔ evaluation/llm-code-quality-refinement-validation-pipeline
@@ -1772,7 +1772,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/coding-agent-bottleneck-resolution-task-management ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/coding-agent-bottleneck-resolution-task-management ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/coding-agent-bottleneck-resolution-task-management ↔ prompt-engineering/multi-llm-routing-design-patterns-cost-performance
-- agents/coding-agent-bottleneck-resolution-task-management ↔ harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees
+- agents/coding-agent-bottleneck-resolution-task-management ↔ context-engineering/agent-parallel-execution-isolation-git-worktree-patterns
 - agents/coding-agent-bottleneck-resolution-task-management ↔ agents/llm-code-optimization-agent-workflow
 - agents/collaboration-conflict-resolution-multi-agent-systems ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/collaboration-conflict-resolution-multi-agent-systems ↔ context-engineering/agentic-push-defer-divergence-concurrent-writes
@@ -1896,7 +1896,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/gemini-agent-automated-bug-fix-workflow-poc ↔ context-engineering/agentic-closed-loop-self-repair-workflow-bug-discovery-fix
 - agents/gemini-agent-automated-bug-fix-workflow-poc ↔ evaluation/llm-output-validation-automation-failure-prevention
 - agents/gemini-agent-automated-bug-fix-workflow-poc ↔ evaluation/ai-vulnerability-guard-test-enhancement
-- agents/gemini-agent-long-term-reasoning-coding-harness-optimization ↔ harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees
+- agents/gemini-agent-long-term-reasoning-coding-harness-optimization ↔ context-engineering/agent-parallel-execution-isolation-git-worktree-patterns
 - agents/gemini-agent-long-term-reasoning-coding-harness-optimization ↔ context-engineering/agentic-coding-claude-harness-playbook-strategy
 - agents/generative-ai-agent-autonomous-problem-solving-patterns ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/generative-ai-agent-error-debugging-recovery-patterns ↔ agents/ai-agent-robust-tool-error-recovery
@@ -2102,7 +2102,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/llm-agent-tool-utilization-optimization ↔ agents/ai-agent-external-tool-integration-patterns
 - agents/llm-agent-workflow-management-validation ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/llm-agent-workflow-management-validation ↔ context-engineering/agent-parallel-execution-isolation-git-worktree-patterns
-- agents/llm-agent-workflow-management-validation ↔ harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees
 - agents/llm-agent-workflow-management-validation ↔ project-ops/ai-agent-workflow-automated-verification-streamlining
 - agents/llm-autonomous-agent-error-recovery-strategies ↔ agents/ai-agent-robust-tool-error-recovery
 - agents/llm-autonomous-agent-error-recovery-strategies ↔ agents/ai-agent-self-correction-design-principles
@@ -3190,7 +3189,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - context-engineering/claude-5-context-engineering-prompt-optimization ↔ context-engineering/claude-code-advanced-context-playbook-strategy
 - context-engineering/claude-5-context-engineering-prompt-optimization ↔ prompt-engineering/claude-fable-5-safeguards-prompt-engineering-recalibration
 - context-engineering/claude-5-context-engineering-prompt-optimization ↔ agents/ai-agent-code-knowledge-graph-integration-efficiency
-- context-engineering/claude-5-context-engineering-prompt-optimization ↔ harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees
+- context-engineering/claude-5-context-engineering-prompt-optimization ↔ context-engineering/agent-parallel-execution-isolation-git-worktree-patterns
 - context-engineering/claude-5-context-engineering-prompt-optimization ↔ evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth
 - context-engineering/claude-5-context-engineering-prompt-optimization ↔ prompt-engineering/claude-fable-5-1-prompt-reevaluation-optimization
 - context-engineering/claude-5-context-engineering-prompt-optimization ↔ prompt-engineering/claude-opus-5-5-prompt-effort-deliberation-optimization
@@ -4678,12 +4677,12 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/claude-code-harness-data-analysis-pattern-discovery ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - harness-engineering/claude-code-harness-maximization-strategy ↔ agents/ai-agent-harness-feature-extension-integration-strategy
 - harness-engineering/claude-code-harness-maximization-strategy ↔ evaluation/claude-code-generation-validation-pipeline-extension
-- harness-engineering/claude-code-harness-maximization-strategy ↔ harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees
+- harness-engineering/claude-code-harness-maximization-strategy ↔ context-engineering/agent-parallel-execution-isolation-git-worktree-patterns
 - harness-engineering/claude-code-harness-maximization-strategy ↔ harness-engineering/claude-code-harness-self-improvement-feedback-loop
 - harness-engineering/claude-code-harness-maximization-strategy ↔ context-engineering/claude-code-harness-large-codebase-architecture-patterns
 - harness-engineering/claude-code-harness-maximization-strategy ↔ harness-engineering/llm-agent-full-automation-development-pipeline-expansion
 - harness-engineering/claude-code-harness-maximization-strategy ↔ harness-engineering/claude-code-harness-cost-optimization-via-pxpipe
-- harness-engineering/claude-code-harness-performance-optimization-info-seeking ↔ harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees
+- harness-engineering/claude-code-harness-performance-optimization-info-seeking ↔ context-engineering/agent-parallel-execution-isolation-git-worktree-patterns
 - harness-engineering/claude-code-harness-performance-optimization-info-seeking ↔ prompt-engineering/claude-code-session-context-optimization
 - harness-engineering/claude-code-harness-performance-optimization-info-seeking ↔ harness-engineering/llm-api-performance-optimization-patterns
 - harness-engineering/claude-code-harness-performance-optimization-info-seeking ↔ agents/ai-agent-code-knowledge-graph-integration-efficiency
@@ -4732,8 +4731,15 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees ↔ project-ops/claude-goal-playbook-worker-automation
 - harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees ↔ harness-engineering/flutter-flame-game-launch-harness-claude-code-optimization
 - harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees ↔ agents/ai-agent-code-knowledge-graph-integration-efficiency
+- harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees ↔ context-engineering/claude-5-context-engineering-prompt-optimization
+- harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees ↔ agents/ai-agent-code-refactoring-migration-workflow-design
 - harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees ↔ harness-engineering/claude-system-prompt-explicit-control-optimization
+- harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees ↔ harness-engineering/claude-code-harness-performance-optimization-info-seeking
+- harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees ↔ agents/llm-agent-workflow-management-validation
+- harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees ↔ agents/coding-agent-bottleneck-resolution-task-management
 - harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees ↔ harness-engineering/claude-code-parallel-execution-resource-bulkhead-pattern
+- harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees ↔ agents/ai-agent-artifacts-local-hosting-validation-pipeline
+- harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees ↔ agents/gemini-agent-long-term-reasoning-coding-harness-optimization
 - harness-engineering/claude-code-parallel-execution-resource-bulkhead-pattern ↔ harness-engineering/realtime-llm-latency-optimization-patterns
 - harness-engineering/claude-code-parallel-execution-resource-bulkhead-pattern ↔ agents/ai-agent-harness-security-sandboxing-external-control
 - harness-engineering/claude-code-parallel-execution-resource-bulkhead-pattern ↔ agents/distributed-ai-harness-design
@@ -4805,6 +4811,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/claude-sonnet-5-5-performance-efficiency-transition ↔ prompt-engineering/llm-api-cost-optimization-harness-design-patterns
 - harness-engineering/claude-sonnet-5-5-performance-efficiency-transition ↔ infrastructure/claude-code-cost-optimization-strategies
 - harness-engineering/claude-system-prompt-explicit-control-optimization ↔ prompt-engineering/llm-prompt-optimization-role-definition-constraint-design
+- harness-engineering/claude-system-prompt-explicit-control-optimization ↔ context-engineering/agent-parallel-execution-isolation-git-worktree-patterns
 - harness-engineering/claude-system-prompt-explicit-control-optimization ↔ prompt-engineering/claude-fable-5-1-prompt-reevaluation-optimization
 - harness-engineering/claude-system-prompt-explicit-control-optimization ↔ prompt-engineering/claude-opus-5-5-prompt-effort-deliberation-optimization
 - harness-engineering/closed-loop-automation-design-philosophy-feedback-dimension ↔ context-engineering/hub-worker-compounding-pattern
@@ -4918,6 +4925,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/flowcraft-metaprompt-visualization-workflow-optimization ↔ context-engineering/claude-code-advanced-context-playbook-strategy
 - harness-engineering/flowcraft-metaprompt-visualization-workflow-optimization ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - harness-engineering/flowcraft-metaprompt-visualization-workflow-optimization ↔ frontend-ai/ai-inference-visualization-design-patterns
+- harness-engineering/flutter-flame-game-launch-harness-claude-code-optimization ↔ context-engineering/agent-parallel-execution-isolation-git-worktree-patterns
 - harness-engineering/flutter-flame-game-launch-harness-claude-code-optimization ↔ context-engineering/agentic-coding-claude-harness-playbook-strategy
 - harness-engineering/flutter-flame-game-launch-harness-claude-code-optimization ↔ project-ops/claude-goal-playbook-worker-automation
 - harness-engineering/flutter-flame-game-launch-harness-claude-code-optimization ↔ context-engineering/closed-loop-automation-design-philosophy-feedback-dimension
