@@ -24,13 +24,16 @@ jobs:
       # `pnpm audit || true` 표는 로그 안에 묻혀 sharp high 3건이 몇 주간 안 보였다 (cycle 1870).
       # high 만 세던 동안 mermaid moderate 10건 (classDef CSS 주입·sanitize 누락·DoS) 이 그대로 있었다 —
       # 위키 다이어그램은 외부 뉴스를 변환한 글에서 오므로 moderate 도 남긴다 (cycle 1871).
+      # 감사 서버 오류 ({"error":...}, 410 등) 를 "0건" 으로 보고하던 것을 경고로 바꿈 (cycle 1898).
       - name: 운영 의존성 high·moderate 취약점 경고
         if: ${{ !startsWith(github.head_ref, 'auto-ingest/') }}
         run: |
           pnpm audit --prod --json 2>/dev/null | node -e '
             let s=""; process.stdin.on("data",d=>s+=d).on("end",()=>{
               try {
-                const all=Object.values(JSON.parse(s).advisories||{});
+                const d=JSON.parse(s);
+                if (d.error || !d.advisories) throw 0;
+                const all=Object.values(d.advisories);
                 let hit=false;
                 for (const sev of ["high","moderate"]) {
                   const adv=all.filter(a=>a.severity===sev);
