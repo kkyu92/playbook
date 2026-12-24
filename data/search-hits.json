@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1473,
+  "totalInvocations": 1474,
   "skipped": 33,
-  "searched": 1440,
-  "hit": 811,
+  "searched": 1441,
+  "hit": 812,
   "noMatch": 629,
-  "lastUpdated": "2026-12-23T19:44:19.134Z",
+  "lastUpdated": "2026-12-24T18:21:51.837Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -435,7 +435,7 @@
     "harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns": 1,
     "harness-engineering/llm-app-deployment-scaling-design-patterns": 1,
     "data-engineering/rag-unstructured-data-preprocessing-optimization": 1,
-    "solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed": 9,
+    "solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed": 10,
     "frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns": 2,
     "frontend-ai/real-time-ai-interactive-frontend-components": 1,
     "frontend-ai/ai-powered-personalized-ux-implementation": 2,
@@ -797,6 +797,6 @@
     "fs.watch FSEvents 파일 감시 이벤트 미전달 polling": 1,
     "validate-content prebuild frontmatter 해석 차이 tags confidence 타입": 1
   },
-  "keywordSearched": 252,
-  "totalQueries": 1517
+  "keywordSearched": 253,
+  "totalQueries": 1518
 }
