@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getFullManifest } from "@/lib/content";
 import { frontmatterSchema } from "@/lib/schema";
-import { createFile } from "@/lib/github";
+import { createFile, GitHubFileError } from "@/lib/github";
+import { slugFromTitle } from "@/lib/entry-slug";
 import matter from "gray-matter";
 import { readJsonObject } from "@/lib/request-body";
 
@@ -35,12 +36,19 @@ export async function POST(req: NextRequest) {
   }
 
   const fm = result.data;
-  const slug = fm.title
-    .toLowerCase()
-    .replace(/[^a-z0-9가-힣\s-]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-")
-    .trim();
+  const slug = slugFromTitle(fm.title);
+  if (!slug) {
+    return NextResponse.json(
+      { error: "제목에 글자나 숫자가 없어 파일 이름을 만들 수 없습니다." },
+      { status: 400 }
+    );
+  }
+  const exists = () =>
+    NextResponse.json(
+      { error: `같은 이름의 글이 이미 있습니다 (${fm.category}/${slug}). 제목을 바꿔 주세요.` },
+      { status: 409 }
+    );
+  if (getFullManifest().entries.some((e) => e.slug === `${fm.category}/${slug}`)) return exists();
 
   const filePath = `content/${fm.category}/${slug}.mdx`;
   const mdxContent = matter.stringify(typeof content === "string" ? content : "", fm);
@@ -49,6 +57,8 @@ export async function POST(req: NextRequest) {
     await createFile(filePath, mdxContent, `글 추가: ${fm.title}`);
     return NextResponse.json({ ok: true, slug: `${fm.category}/${slug}` });
   } catch (err) {
+    // manifest 는 빌드 시점 기준이라 그 뒤 발행한 글은 GitHub 422 로만 드러난다
+    if (err instanceof GitHubFileError && err.status === 422) return exists();
     console.error("[Admin] 엔트리 생성 실패:", (err as Error).message);
     return NextResponse.json(
       { error: "서버 오류가 발생했습니다." },

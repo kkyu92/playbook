@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1482,
+  "totalInvocations": 1483,
   "skipped": 33,
-  "searched": 1449,
-  "hit": 817,
+  "searched": 1450,
+  "hit": 818,
   "noMatch": 632,
-  "lastUpdated": "2026-12-24T19:00:24.002Z",
+  "lastUpdated": "2026-12-24T19:04:42.835Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -419,10 +419,10 @@
     "infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary": 3,
     "solutions/ci-github-actions/2026-11-09-unpushed-fix-recurs-on-origin-based-branches": 1,
     "harness-engineering/llm-application-error-exception-handling-patterns": 1,
-    "solutions/llm-generation/_compiled-truth": 6,
+    "solutions/llm-generation/_compiled-truth": 7,
     "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1,
     "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 5,
-    "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 6,
+    "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 7,
     "agents/multi-agent-task-orchestration-delegation-patterns": 2,
     "harness-engineering/distributed-harness-patterns-for-llm-applications": 1,
     "data-engineering/vector-db-embedding-data-optimization-patterns": 2,
@@ -819,6 +819,6 @@
     "server action 쿠키 삭제 후 redirect 없음 로그아웃 화면 그대로": 1,
     "관리자 새 글 slug 한글 파일명 URL 인코딩": 1
   },
-  "keywordSearched": 261,
-  "totalQueries": 1526
+  "keywordSearched": 262,
+  "totalQueries": 1527
 }

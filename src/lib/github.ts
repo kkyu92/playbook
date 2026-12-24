@@ -24,6 +24,14 @@ export async function getFileFromGitHub(
   return { content, sha: data.sha };
 }
 
+/** GitHub contents API 실패 — 호출측이 상태 코드로 사용자 문구를 고를 수 있게 status 를 싣는다. */
+export class GitHubFileError extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message);
+    this.name = "GitHubFileError";
+  }
+}
+
 export async function createFile(
   path: string,
   content: string,
@@ -40,7 +48,8 @@ export async function createFile(
   if (!res.ok) {
     const err = await res.json();
     console.error("[GitHub] create failed:", err.message);
-    throw new Error("파일 생성에 실패했습니다.");
+    // sha 없이 이미 있는 경로에 PUT 하면 422 ("sha" wasn't supplied) — 같은 제목 재발행
+    throw new GitHubFileError("파일 생성에 실패했습니다.", res.status);
   }
   const data = await res.json();
   return { sha: data.content.sha };
