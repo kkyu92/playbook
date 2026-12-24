@@ -1,7 +1,7 @@
 # Playbook Wiki Index
-Latest entry date: 2026-12-23
+Latest entry date: 2026-12-24
 
-## 엔트리 (1165개)
+## 엔트리 (1167개)
 
 ### Prompt Engineering
 - [Agent Autonomy Enhancement - Moving Beyond Plan Mode with Goal-Based Directives](wiki/prompt-engineering/agent-goal-based-directives-autonomy) — confidence: 1, status: draft
@@ -1090,6 +1090,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 
 ### Data Engineering
 - [Apache Iceberg 기반 RAG 지식 베이스 증분 마이그레이션 및 메타데이터 동기화 패턴](wiki/data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync) — confidence: 1, status: draft
+- [Apache Spark 기반 LLM 로그 분산 파이프라인 익명화 및 민감 정보 마스킹 패턴 — 대규모 데이터 정제 갭 해소](wiki/data-engineering/apache-spark-llm-log-anonymization-masking-pipeline) — confidence: 1, status: draft
 - [bigset: Knowledge Hub Data Automation with Natural Language Web Scraping](wiki/data-engineering/bigset-structured-data-collection-knowledge-hubs) — confidence: 1, status: draft
 - [Data Augmentation Patterns: Boosting AI Model Performance with Limited Data](wiki/data-engineering/data-augmentation-patterns-small-datasets-ai-training) — confidence: 1, status: draft
 - [Delta Lake 기반 LLM 학습 데이터셋 타임 트래블 및 버전 관리 패턴](wiki/data-engineering/delta-lake-llm-dataset-time-travel-versioning) — confidence: 1, status: draft
@@ -1138,6 +1139,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [Genkit — Google OSS GenAI 프레임워크와 Android 백엔드 통합 패턴](wiki/android-ai/genkit-android-backend-genai-framework) — confidence: 1, status: draft
 - [GoModel 기반 LLM 게이트웨이 도입 – 멀티 LLM 연동 및 성능 최적화 전략](wiki/android-ai/gomodel-llm-gateway-introduction-strategy) — confidence: 1, status: draft
 - [Jetpack Compose + AI 통합 패턴 — 스트리밍 UI 와 A2UI 기반 에이전트 UX](wiki/android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns) — confidence: 1, status: draft
+- [Jetpack Compose 상태 관리와 온디바이스 스트리밍 LLM 응답 결합 패턴](wiki/android-ai/jetpack-compose-state-streaming-llm-pattern) — confidence: 1, status: draft
 - [MediaPipe — 크로스플랫폼 온디바이스 ML 파이프라인](wiki/android-ai/mediapipe) — confidence: 1, status: draft
 - [ML Kit — Android/iOS 무료 온디바이스 ML SDK](wiki/android-ai/ml-kit) — confidence: 1, status: draft
 - [Android AI Development: Native-First Approach with AI Agent Synergy](wiki/android-ai/native-first-android-ai-development-strategy) — confidence: 1, status: draft
@@ -2800,6 +2802,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/aicore ↔ android-ai/needle-2-on-device-agentic-llm-android-application
 - android-ai/aicore ↔ android-ai/recly-on-device-ai-watch-app-pattern-analysis
 - android-ai/aicore ↔ android-ai/android-room-db-on-device-vector-search-rag
+- android-ai/aicore ↔ android-ai/jetpack-compose-state-streaming-llm-pattern
 - android-ai/android-ai-edge-vs-cloud-decision-framework ↔ android-ai/gemini-nano
 - android-ai/android-ai-edge-vs-cloud-decision-framework ↔ android-ai/firebase-ai-logic-android-client-sdk
 - android-ai/android-ai-edge-vs-cloud-decision-framework ↔ android-ai/on-device-llm-quantization-patterns-android
@@ -2842,13 +2845,13 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/gemini-nano ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - android-ai/gemini-nano ↔ context-engineering/ai-agent-remote-management-ux-persistent-web-terminals
 - android-ai/gemini-nano ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
-- android-ai/gemini-nano ↔ evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth
 - android-ai/gemini-nano ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - android-ai/gemini-nano ↔ android-ai/on-device-llm-quantization-android-benchmarking
 - android-ai/gemini-nano ↔ android-ai/needle-2-on-device-agentic-llm-android-application
 - android-ai/gemini-nano ↔ android-ai/on-device-llm-quantization-patterns-android
 - android-ai/gemini-nano ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - android-ai/gemini-nano ↔ android-ai/recly-on-device-ai-watch-app-pattern-analysis
+- android-ai/gemini-nano ↔ android-ai/jetpack-compose-state-streaming-llm-pattern
 - android-ai/genkit-android-backend-genai-framework ↔ frontend-ai/ai-powered-personalized-ux-implementation
 - android-ai/genkit-android-backend-genai-framework ↔ android-ai/gomodel-llm-gateway-introduction-strategy
 - android-ai/genkit-android-backend-genai-framework ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
@@ -2870,6 +2873,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns ↔ prompt-engineering/multi-turn-prompt-design-complex-intent-clarification
 - android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns ↔ android-ai/native-first-android-ai-development-strategy
 - android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns ↔ frontend-ai/remote-ai-agent-mobile-control-web-ui
+- android-ai/jetpack-compose-state-streaming-llm-pattern ↔ frontend-ai/react-server-components-streaming-llm-ui-rendering
 - android-ai/mediapipe ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - android-ai/mediapipe ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - android-ai/mediapipe ↔ frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop
@@ -3442,6 +3446,12 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync ↔ data-engineering/delta-lake-llm-dataset-time-travel-versioning
 - data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync ↔ data-engineering/vector-database-optimization-llm-rag-performance
 - data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync ↔ harness-engineering/rag-pipeline-performance-cost-optimization-patterns
+- data-engineering/apache-spark-llm-log-anonymization-masking-pipeline ↔ data-engineering/rag-unstructured-data-preprocessing-optimization
+- data-engineering/apache-spark-llm-log-anonymization-masking-pipeline ↔ data-engineering/delta-lake-llm-dataset-time-travel-versioning
+- data-engineering/apache-spark-llm-log-anonymization-masking-pipeline ↔ infrastructure/log-file-infinite-growth-disk-write-prevention-patch
+- data-engineering/apache-spark-llm-log-anonymization-masking-pipeline ↔ infrastructure/sentry-pii-scrubbing-beforesend
+- data-engineering/apache-spark-llm-log-anonymization-masking-pipeline ↔ project-ops/ai-agent-secret-exposure-prevention-key-amnesia
+- data-engineering/apache-spark-llm-log-anonymization-masking-pipeline ↔ prompt-engineering/claude-api-guard-test-data-leakage-prompt-injection-defense
 - data-engineering/bigset-structured-data-collection-knowledge-hubs ↔ data-engineering/llm-data-acquisition-high-quality-datasets
 - data-engineering/bigset-structured-data-collection-knowledge-hubs ↔ agents/ai-agent-code-knowledge-graph-integration-efficiency
 - data-engineering/bigset-structured-data-collection-knowledge-hubs ↔ context-engineering/agent-multi-frequency-knowledge-pipeline

@@ -1,0 +1,99 @@
+---
+title: Jetpack Compose 상태 관리와 온디바이스 스트리밍 LLM 응답 결합 패턴
+category: android-ai
+date: "2026-12-24"
+tags:
+  - jetpack-compose
+  - on-device-llm
+  - state-management
+  - android-ai
+confidence: 1
+connections: [android-ai/gemini-nano, android-ai/aicore, frontend-ai/react-server-components-streaming-llm-ui-rendering]
+status: draft
+description: 안드리이드 네이티브 UI에서 온디바이스 텍스트 토큰을 안정적으로 렌더링하기 위한 Jetpack Compose 상태 관리 방법론
+type: entry
+source: gap-pull
+---
+
+안드로이드 네이티브 애플리케이션에서 온디바이스 대규모 언어 모델(On-device Large Language Model)을 구동할 때, 실시간으로 생성되는 텍스트 토큰 스트림을 UI 레이어에 매끄럽게 반영하는 것은 고성능 사용자 경험(UX)을 좌우하는 핵심 과제이다. 클라우드 기반 LLM 호출과 달리 온디바이스 인스턴스는 초당 수십 개의 토큰을 파편화된 비동기 콜백이나 Flow 형태로 쏟아내며, 이를 불필요한 리컴포지션(Recomposition) 없이 Jetpack Compose 상태 트리와 결합해야 렌더링 병목과 프레임 드랍을 방지할 수 있다.
+
+핵심 요구사항은 메인 스레드의 블로킹을 차단하면서 `SnapshotState` 기반의 상태 컨테이너가 고속 스트리밍 데이터의 업데이트 주기를 안전하게 흡수하는 구조를 확립하는 것이다.
+
+```mermaid
+sequenceDiagram
+    participant Model as 온디바이스 LLM (Gemini Nano)
+    participant Flow as Kotlin Flow / Channel
+    participant VM as ViewModel (StateFlow)
+    participant UI as Jetpack Compose UI
+
+    Model->>Flow: 실시간 토큰 발행 (Token Stream)
+    Flow->>VM: 비동기 데이터 수집 (collect)
+    VM->>VM: 버퍼링 및 스로틀링 (Batching / Conflation)
+    VM->>UI: State / Compose State Update
+    UI->>UI: 타겟 컴포저블 리컴포지션 (Targeted Recomposition)
+```
+
+## 아키텍처 구현 패턴
+
+온디바이스 스트리밍 텍스트를 처리할 때는 고주파 업데이트로 인한 UI 스레드 과부하를 막기 위해 ViewModel 레벨에서 적절한 스로틀링(Throttling) 또는 버퍼링 전략을 적용해야 한다. 아래는 Kotlin Coroutines와 Compose State를 연동하는 표준 구현 예제이다.
+
+```kotlin
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+
+class StreamingViewModel : ViewModel() {
+    private val _uiState = MutableStateFlow("")
+    val uiState: StateFlow<String> = _uiState.asStateFlow()
+
+    fun generateText(prompt: String) {
+        viewModelScope.launch {
+            // 온디바이스 스트리밍 토큰 소스를 가정
+            fakeOnDeviceTokenStream(prompt)
+                .conflate() // 고주파 토큰 유입 시 중간 상태 압축
+                .collect { token ->
+                    _uiState.value += token
+                }
+        }
+    }
+
+    private fun fakeOnDeviceTokenStream(prompt: String) = flow {
+        val words = "온디바이스 LLM 응답 스트리밍 테스트 문장입니다.".split(" ")
+        for (word in words) {
+            kotlinx.coroutines.delay(50)
+            emit("$word ")
+        }
+    }
+}
+```
+
+UI 레이어에서는 `collectAsStateWithLifecycle`을 활용하여 생명주기 안전성을 확보하고, 텍스트가 변경될 때 전체 화면이 아닌 텍스트 노드만 선택적으로 리컴포지션되도록 유도한다.
+
+## 트레이드오프
+
+- **고주파 토큰 Conflation 적용**
+  - 언제 좋고: 초당 토큰 생성량이 UI 렌더링 주기(60fps/120fps)를 초과하여 프레임 드랍이 우려될 때.
+  - 언제 나쁜지: 타이핑 애니메이션의 실시간 반응성이 매우 민감하여 모든 단일 토큰의 즉각적 출력이 필수적일 때.
+- **ViewModel 내 직접 State 누적**
+  - 언제 좋고: 상태 관리 로직이 단순하고 화면 회전 등 구성 변경 시 스트리밍 세션의 연속성을 유지해야 할 때.
+  - 언제 나쁜지: 복잡한 멀티모달 프롬프트나 상태 머신 결합으로 인해 비즈니스 로직이 비대해질 때.
+- **컴포저블 범위의 수동 State Holder 분리**
+  - 언제 좋고: 재사용 가능한 독립형 채팅 버블 컴포넌트를 설계할 때.
+  - 언제 나쁜지: 전역 앱 상태나 영속적 세션 관리와 연동할 때 아키텍처 복잡도가 증가할 때.
+
+## 실전 체크리스트
+
+- [ ] 온디바이스 토큰 스트림 수집 시 메인 스레드(Dispatchers.Main) 블로킹이 발생하지 않는가?
+- [ ] 고주파 토큰 유입으로 인한 과도한 리컴포지션을 방지하기 위해 `conflate` 또는 시간 기반 버퍼링이 적용되었는가?
+- [ ] 화면 회전(Configuration Change) 또는 프로세스 사민 시 스트리밍 중이던 상태가 유실되지 않도록 ViewModel이나 SavedStateHandle에 보존되는가?
+- [ ] 컴포저블 내부에서 익명 람다나 무거운 연산이 매 토큰마다 재할당되어 메모리 누수를 유발하지 않는가?
+- [ ] LLM 응답 완료 시점과 에러 발생 시점의 로딩 상태(Loading State)가 UI에 정확히 반영되는가?
+- [ ] 메모리 부족(OOM) 상황이나 모델 추론 실패 시 예외 처리가 안정적으로 래핑되어 있는가?
