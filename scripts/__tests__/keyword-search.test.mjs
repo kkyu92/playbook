@@ -115,3 +115,19 @@ describe("keywordSearch", () => {
     expect(best.coverage).toBe(wide.coverage);
   });
 });
+
+describe("keywordSearch — 파일명도 제목 신호 (cycle 1899)", () => {
+  it("한국어 제목 글을 파일명의 영문 주제어로 찾는다", () => {
+    const chunks = [
+      chunk("solutions/ci/2026-05-02-notify-workers-heredoc-eof-gap", "알림 워크플로 종료 표식 누락", "문제", "본문에 해당 단어가 없다."),
+      chunk("b/other", "다른 글", "원인", "전혀 무관한 내용."),
+    ];
+    const { results } = keywordSearch("heredoc eof", chunks, { minCoverage: 0.6 });
+    expect(results.map((r) => r.slug)).toEqual(["solutions/ci/2026-05-02-notify-workers-heredoc-eof-gap"]);
+  });
+
+  it("파일명 앞 날짜는 term 이 아니다", () => {
+    const chunks = [chunk("solutions/ci/2026-05-02-gap", "제목", "문제", "본문")];
+    expect(keywordSearch("2026", chunks, { minCoverage: 0 }).results).toEqual([]);
+  });
+});

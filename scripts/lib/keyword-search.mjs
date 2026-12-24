@@ -35,7 +35,10 @@ const STOPWORDS = new Set([
 // 0.5 = cycle 1791 재측정 (붙은 bigram 판정 적용 후, scripts/bench-keyword-search.mjs — 재현 20 / 위키에 없는
 // 주제 30): 0.45 → 17/20·9/30, 0.5 → 17/20·7/30, 0.55 → 15/20·6/30, 0.6 → 15/20·3/30. 재현율이 안 깎이는
 // 데까지만 올림. 남은 오탐은 흔한 단어 ("수명"·"연장"·"계획") 만 맞은 경우라 임계값으로는 재현율과 맞바꿈.
-export const DEFAULT_MIN_COVERAGE = 0.5;
+// 0.6 = cycle 1899 재측정 (솔루션·회고 제목을 파일명 → H1 로 바꾸고 파일명을 heading term 에 추가한 뒤):
+// 0.5 → 17/20·7/30, 0.55 → 17/20·6/30, 0.6 → 17/20·2/30, 0.65 → 15/20·2/30. 같은 규칙 (재현율이 안 깎이는
+// 데까지) 으로 한 칸 더 올라감 — 제목 신호가 늘어 진짜 주제 청크의 coverage 가 오른 만큼.
+export const DEFAULT_MIN_COVERAGE = 0.6;
 const BM25_K1 = 1.2;
 const BM25_B = 0.75;
 // 제목·H2 는 섹션 주제 시그널 — 임베딩 쪽 buildEmbeddingText 가 제목/H2 를 본문 앞에 붙이는 것과 같은 의도
@@ -108,16 +111,22 @@ const wordMatched = (terms, has, text) => {
 // "Mermaid 렌더 에러" 검색 상위로 올렸다 (cycle 1688 실측). 다이어그램 본문 (노드 라벨) 은 유지.
 const FENCE_INFO_RE = /^([ \t]*(?:`{3,}|~{3,}))[^\n`]*$/gm;
 
+// 파일명 (slug 마지막 조각, 날짜 접두 제거) — 영문 주제어 ("notify-workers-heredoc-eof-gap") 를 담는다.
+// 제목이 한국어라 이 단어들은 파일명에만 있는 경우가 많다 (cycle 1899: 솔루션 제목을 파일명 → H1 로 바꾸자
+// "notify-workers heredoc EOF 누락" 재현이 빠짐). 제목과 같은 heading 가중치.
+const slugName = (slug) => (slug || "").split("/").pop().replace(/^\d{4}-\d{2}-\d{2}-/, "").replace(/-/g, " ");
+
 function termFreq(chunk) {
   const tf = new Map();
   const add = (tokens, weight) => {
     for (const t of tokens) tf.set(t, (tf.get(t) || 0) + weight);
   };
   const docOpts = { headUnigram: true };
-  add(tokenize(`${chunk.title || ""} ${chunk.h2_title || ""}`, docOpts), HEADING_WEIGHT);
+  const name = slugName(chunk.slug);
+  add(tokenize(`${chunk.title || ""} ${name} ${chunk.h2_title || ""}`, docOpts), HEADING_WEIGHT);
   const body = tokenize((chunk.chunk_text || "").replace(FENCE_INFO_RE, "$1"), docOpts);
   add(body, 1);
-  const text = `${chunk.title || ""} ${chunk.h2_title || ""} ${chunk.chunk_text || ""}`.normalize("NFKC").toLowerCase();
+  const text = `${chunk.title || ""} ${name} ${chunk.h2_title || ""} ${chunk.chunk_text || ""}`.normalize("NFKC").toLowerCase();
   return { tf, len: body.length, text };
 }
 

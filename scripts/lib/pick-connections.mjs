@@ -4,7 +4,7 @@
  */
 import { keywordSearch } from "./keyword-search.mjs";
 
-// 검색 (DEFAULT_MIN_COVERAGE 0.45) 보다 낮다: 저널 제목은 길고 사건 고유어 (PR 번호, 파일명) 가 많아
+// 검색 (DEFAULT_MIN_COVERAGE 0.6) 보다 낮다: 저널 제목은 길고 사건 고유어 (PR 번호, 파일명) 가 많아
 // 관련 글도 coverage 가 낮게 나온다. 저널 7편을 눈으로 대조 (cycle 1754) — 0.3 위는 같은 사건·같은
 // 주제, 0.2 대부터 낱말만 겹친 글이 섞인다. 표본이 작으니 무관한 연결이 보이면 다시 잴 것.
 export const CONNECTION_MIN_COVERAGE = 0.3;

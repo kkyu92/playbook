@@ -90,6 +90,18 @@ export function chunkByH2(content) {
   return final.filter((c) => c.text.length >= 50); // 너무 짧은 잔여물 제거
 }
 
+// frontmatter title 이 없는 글 (docs/solutions 대부분·docs/retros 전부) 의 제목 = 본문 첫 H1.
+// 예전엔 파일명 ("2026-12-17-monthly-workflow-failed-unnoticed-issue-body-limit") 으로 떨어져, 제목에
+// 가중치를 주는 키워드 검색과 제목을 본문 앞에 붙이는 임베딩 양쪽이 한국어 제목을 못 봤다 — 솔루션 59 중 46,
+// 회고 71 전부 (cycle 1899 실측). 앞의 "[카테고리]" 표기는 category 필드와 겹쳐 뺀다.
+export function deriveTitle(data, content, basename) {
+  if (typeof data.title === "string" && data.title.trim()) return data.title;
+  const h1 = content.match(/^#[ \t]+(.+?)[ \t]*#*[ \t]*$/m);
+  if (!h1) return basename;
+  const title = h1[1].replace(/^\[[^\]]*\]\s*/, "").trim();
+  return title || basename;
+}
+
 function deriveSlug(source, parts, basename) {
   if (source.source_type === "entry") {
     const category = parts[1];
@@ -126,6 +138,7 @@ export function collectChunks(root = process.cwd()) {
       const basename = parts[parts.length - 1].slice(0, -source.ext.length);
       const { category, slug } = deriveSlug(source, parts, basename);
 
+      const title = deriveTitle(data, content, basename);
       const chunks = chunkByH2(content);
       for (let i = 0; i < chunks.length; i++) {
         const chunk = chunks[i];
@@ -133,7 +146,7 @@ export function collectChunks(root = process.cwd()) {
           source: source.source_type,
           slug,
           category,
-          title: data.title || basename,
+          title,
           tags: data.tags || [],
           date: data.date || null,
           confidence: data.confidence ?? null,
