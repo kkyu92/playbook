@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1478,
+  "totalInvocations": 1479,
   "skipped": 33,
-  "searched": 1445,
-  "hit": 816,
+  "searched": 1446,
+  "hit": 817,
   "noMatch": 629,
-  "lastUpdated": "2026-12-24T18:36:57.210Z",
+  "lastUpdated": "2026-12-24T18:44:17.169Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -85,7 +85,7 @@
     "context-engineering/debug-page-silent-drift-trap": 13,
     "journal/playbook-journal-029-lesson-pending-false-positive-batch-close": 4,
     "retros/2026-05-12-cycles-350-355": 11,
-    "frontend-ai/nextjs-security-patching-defense-logic-reinforcement": 8,
+    "frontend-ai/nextjs-security-patching-defense-logic-reinforcement": 9,
     "infrastructure/npm-pnpm-supply-chain-security-enhancement": 5,
     "infrastructure/llm-agent-artifact-first-diagnosis": 1,
     "harness-engineering/deepseek-v4-pro-llm-backend-integration": 1,
@@ -798,6 +798,6 @@
     "fs.watch FSEvents 파일 감시 이벤트 미전달 polling": 1,
     "validate-content prebuild frontmatter 해석 차이 tags confidence 타입": 1
   },
-  "keywordSearched": 257,
-  "totalQueries": 1522
+  "keywordSearched": 258,
+  "totalQueries": 1523
 }

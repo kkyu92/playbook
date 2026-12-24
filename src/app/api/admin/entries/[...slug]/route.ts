@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { frontmatterSchema } from "@/lib/schema";
 import { getFileFromGitHub, updateFile, deleteFile } from "@/lib/github";
 import matter from "gray-matter";
+import { readJsonObject } from "@/lib/request-body";
 
 // GET: 단일 엔트리 (GitHub에서 최신 + SHA)
 export async function GET(
@@ -30,8 +31,12 @@ export async function PUT(
   { params }: { params: Promise<{ slug: string[] }> }
 ) {
   const { slug } = await params;
-  const body = await req.json();
-  const { frontmatter, content, sha } = body;
+  const parsed = await readJsonObject(req);
+  if (!parsed.ok) return parsed.response;
+  const { frontmatter, content, sha } = parsed.body;
+  if (typeof sha !== "string" || !sha) {
+    return NextResponse.json({ error: "sha 가 필요합니다." }, { status: 400 });
+  }
 
   // 100KB 크기 제한
   if (content && typeof content === "string" && content.length > 100_000) {
@@ -50,7 +55,7 @@ export async function PUT(
   }
 
   const filePath = `content/${slug.join("/")}.mdx`;
-  const mdxContent = matter.stringify(content || "", result.data);
+  const mdxContent = matter.stringify(typeof content === "string" ? content : "", result.data);
 
   try {
     const updated = await updateFile(
@@ -75,7 +80,12 @@ export async function DELETE(
   { params }: { params: Promise<{ slug: string[] }> }
 ) {
   const { slug } = await params;
-  const { sha } = await req.json();
+  const parsed = await readJsonObject(req);
+  if (!parsed.ok) return parsed.response;
+  const { sha } = parsed.body;
+  if (typeof sha !== "string" || !sha) {
+    return NextResponse.json({ error: "sha 가 필요합니다." }, { status: 400 });
+  }
   const filePath = `content/${slug.join("/")}.mdx`;
 
   try {

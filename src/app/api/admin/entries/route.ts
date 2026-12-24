@@ -3,6 +3,7 @@ import { getFullManifest } from "@/lib/content";
 import { frontmatterSchema } from "@/lib/schema";
 import { createFile } from "@/lib/github";
 import matter from "gray-matter";
+import { readJsonObject } from "@/lib/request-body";
 
 // GET: 전체 엔트리 목록
 export async function GET() {
@@ -12,8 +13,9 @@ export async function GET() {
 
 // POST: 새 엔트리 생성
 export async function POST(req: NextRequest) {
-  const body = await req.json();
-  const { frontmatter, content } = body;
+  const parsed = await readJsonObject(req);
+  if (!parsed.ok) return parsed.response;
+  const { frontmatter, content } = parsed.body;
 
   // 100KB 크기 제한
   if (content && typeof content === "string" && content.length > 100_000) {
@@ -41,7 +43,7 @@ export async function POST(req: NextRequest) {
     .trim();
 
   const filePath = `content/${fm.category}/${slug}.mdx`;
-  const mdxContent = matter.stringify(content || "", fm);
+  const mdxContent = matter.stringify(typeof content === "string" ? content : "", fm);
 
   try {
     await createFile(filePath, mdxContent, `글 추가: ${fm.title}`);

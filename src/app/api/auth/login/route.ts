@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyPassword, createToken } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { readJsonObject } from "@/lib/request-body";
 
 export async function POST(req: NextRequest) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
@@ -16,9 +17,11 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const { password } = await req.json();
+  const parsed = await readJsonObject(req);
+  if (!parsed.ok) return parsed.response;
+  const { password } = parsed.body;
 
-  if (!(await verifyPassword(password))) {
+  if (typeof password !== "string" || !(await verifyPassword(password))) {
     return NextResponse.json({ error: "잘못된 비밀번호" }, { status: 401 });
   }
 
