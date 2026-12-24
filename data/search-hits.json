@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1488,
+  "totalInvocations": 1489,
   "skipped": 33,
-  "searched": 1455,
+  "searched": 1456,
   "hit": 821,
-  "noMatch": 634,
-  "lastUpdated": "2026-12-24T19:18:35.025Z",
+  "noMatch": 635,
+  "lastUpdated": "2026-12-24T19:21:52.896Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -793,6 +793,12 @@
       "timestamp": "2026-12-24T19:11:37.461Z",
       "topScore": 0.4959,
       "mode": "keyword"
+    },
+    {
+      "query": "scout 기각 사유 되먹임 프롬프트",
+      "timestamp": "2026-12-24T19:21:52.896Z",
+      "topScore": 0.5092,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -832,8 +838,9 @@
     "server action 쿠키 삭제 후 redirect 없음 로그아웃 화면 그대로": 1,
     "관리자 새 글 slug 한글 파일명 URL 인코딩": 1,
     "관리자 수정 저장 sha 충돌 409 서버 오류": 1,
-    "admin 목록 manifest 삭제 후 새로고침 되살아남": 1
+    "admin 목록 manifest 삭제 후 새로고침 되살아남": 1,
+    "scout 기각 사유 되먹임 프롬프트": 1
   },
-  "keywordSearched": 267,
-  "totalQueries": 1532
+  "keywordSearched": 268,
+  "totalQueries": 1533
 }

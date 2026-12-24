@@ -25,9 +25,10 @@
 ## 환경변수
 - ADMIN_PASSWORD — 로그인 비밀번호
 - ADMIN_SECRET — HMAC 토큰 서명 (16자 이상)
-- GITHUB_TOKEN — Classic PAT (playbook write + moneyball read)
+- GITHUB_TOKEN — Classic PAT (playbook write + 워커 저장소 read — 대상은 `src/config/projects.ts`)
 - GITHUB_REPO — kkyu92/playbook
-- GEMINI_API_KEY — Gemini API
+- GEMINI_API_KEY — Gemini API (스크립트용. `_FALLBACK`, `_FALLBACK_2`, `_FALLBACK_3` 예비 키 지원)
+- KV_REST_API_URL / KV_REST_API_TOKEN — Upstash Redis, 로그인 시도 제한 (`src/lib/rate-limit.ts`). 없으면 인스턴스별 메모리로 대체돼 제한을 우회할 수 있음
 
 ## 위키 관리 규칙 (Karpathy LLM Wiki 패턴)
 
