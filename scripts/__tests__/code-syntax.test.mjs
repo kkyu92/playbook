@@ -113,6 +113,12 @@ describe("restoreFStringPlaceholders", () => {
     expect(fix(`d = [1]\nprint(f"{len(d[0])} (d[0])")`)).toBe(md(`d = [1]\nprint(f"{len(d[0])} {d[0]}")`));
     expect(fix(`name = 1\nprint(f"run(name) 에 (name)")`)).toBe(md(`name = 1\nprint(f"run(name) 에 {name}")`));
     expect(fix(`a = 1\nprint(f"줄바꿈\\n(a)")`)).toBe(md(`a = 1\nprint(f"줄바꿈\\n{a}")`));
+    // 형식 지정자가 붙은 값 (cycle 1913 — 실제 글에 나간 형태)
+    expect(fix(`class C:\n    def f(self):\n        return f"사용 (self.usage:.2f) GB, (self.name!r)"`)).toBe(
+      md(`class C:\n    def f(self):\n        return f"사용 {self.usage:.2f} GB, {self.name!r}"`),
+    );
+    // 공백 섞인 설명은 형식 지정이 아니다
+    expect(fix(`acc = 1\nprint(f"정확도 (acc: 90%) 기준")`)).toBe(md(`acc = 1\nprint(f"정확도 (acc: 90%) 기준")`));
   });
 
   it("고칠 것이 없거나 파싱이 안 되면 원본 그대로", () => {

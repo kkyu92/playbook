@@ -41,27 +41,27 @@ graph TD
 Apple Silicon의 Metal API와 Rust 기반 추론 엔진에서 디스크 기반 전문가 캐시와 양자화를 시뮬레이트하는 파이썬 구현이다. 실제 하드웨어 바인딩 전 메모리 상한과 전문가 교체 로직을 검증한다.
 
 ```python
-import os
-import time
+from collections import OrderedDict
 
 class MoEExpertCache:
-    def __init__(self, max_cache_size_gb: int):
+    def __init__(self, max_cache_size_gb: float):
         self.max_cache_size_gb = max_cache_size_gb
-        self.loaded_experts = {}
+        self.loaded_experts: OrderedDict[int, float] = OrderedDict()
         self.current_usage_gb = 0.0
 
     def access_expert(self, expert_id: int, weight_size_gb: float) -> str:
         if expert_id in self.loaded_experts:
+            self.loaded_experts.move_to_end(expert_id)  # 최근 사용으로 갱신 (LRU)
             return f"Cache Hit: Expert {expert_id} loaded from memory."
         
-        # 캐시 용량 초과 시 오래된 전문가 교체 (LRU 시뮬레이션)
+        # 캐시 용량 초과 시 가장 오래 안 쓴 전문가부터 교체 (LRU)
         while self.current_usage_gb + weight_size_gb > self.max_cache_size_gb and self.loaded_experts:
             evict_id, evict_size = self.loaded_experts.popitem(last=False)
             self.current_usage_gb -= evict_size
             
         self.loaded_experts[expert_id] = weight_size_gb
         self.current_usage_gb += weight_size_gb
-        return f"Cache Miss: Expert {expert_id} fetched from SSD (Usage: (self.current_usage_gb:.2f) GB)"
+        return f"Cache Miss: Expert {expert_id} fetched from SSD (Usage: {self.current_usage_gb:.2f} GB)"
 
 # 시뮬레이션 실행
 cache = MoEExpertCache(max_cache_size_gb=19)
@@ -71,9 +71,9 @@ print(cache.access_expert(204, 2.0))
 ```
 
 ```text
-Cache Miss: Expert 101 fetched from SSD (Usage: 1.50) GB
+Cache Miss: Expert 101 fetched from SSD (Usage: 1.50 GB)
 Cache Hit: Expert 101 loaded from memory.
-Cache Miss: Expert 204 fetched from SSD (Usage: 3.50) GB
+Cache Miss: Expert 204 fetched from SSD (Usage: 3.50 GB)
 ```
 
 ## 트레이드오프

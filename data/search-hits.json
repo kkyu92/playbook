@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1490,
+  "totalInvocations": 1491,
   "skipped": 33,
-  "searched": 1457,
+  "searched": 1458,
   "hit": 821,
-  "noMatch": 636,
-  "lastUpdated": "2026-12-24T19:29:53.743Z",
+  "noMatch": 637,
+  "lastUpdated": "2026-12-24T19:32:15.893Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -752,6 +752,12 @@
       "timestamp": "2026-12-24T19:29:53.742Z",
       "topScore": 0.5359,
       "mode": "keyword"
+    },
+    {
+      "query": "scout 생성 글 원문 요약만 보고 사실 오류 범위 누락",
+      "timestamp": "2026-12-24T19:32:15.892Z",
+      "topScore": 0.5516,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -786,8 +792,9 @@
     "관리자 수정 저장 sha 충돌 409 서버 오류": 1,
     "admin 목록 manifest 삭제 후 새로고침 되살아남": 1,
     "scout 기각 사유 되먹임 프롬프트": 1,
-    "scout 생성 글 출처 사실 불일치 모델 ID 예제": 1
+    "scout 생성 글 출처 사실 불일치 모델 ID 예제": 1,
+    "scout 생성 글 원문 요약만 보고 사실 오류 범위 누락": 1
   },
-  "keywordSearched": 269,
-  "totalQueries": 1534
+  "keywordSearched": 270,
+  "totalQueries": 1535
 }

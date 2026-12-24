@@ -81,7 +81,8 @@ def missing_names(code, tree, earlier):
                 return [n.lineno, f"{name}.{n.attr} 를 쓰는데 {name} import 가 없음"]
     return None
 
-PAREN_EXPR = re.compile(r"(?<!\\w)\\(([A-Za-z_]\\w*)(?:\\.\\w+|\\[[^\\]]*\\])*(?:\\s*[-+*/]\\s*\\w+)?\\)")
+# 끝의 !r · :.2f 는 형식 지정 — 이 표기가 붙으면 라벨일 수 없다 (cycle 1913: "(self.usage:.2f)" 를 못 잡아 값 대신 글자로 나간 글)
+PAREN_EXPR = re.compile(r"(?<!\\w)\\(([A-Za-z_]\\w*)(?:\\.\\w+|\\[[^\\]]*\\])*(?:\\s*[-+*/]\\s*\\w+)?(?:![rsa])?(?::[<>=^+\\-#0-9,_.]*[a-zA-Z%]?)?\\)")
 
 def lost_placeholders(tree):
     names = set()
