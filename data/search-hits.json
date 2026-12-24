@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1475,
+  "totalInvocations": 1476,
   "skipped": 33,
-  "searched": 1442,
-  "hit": 813,
+  "searched": 1443,
+  "hit": 814,
   "noMatch": 629,
-  "lastUpdated": "2026-12-24T18:25:58.091Z",
+  "lastUpdated": "2026-12-24T18:27:08.073Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -312,7 +312,7 @@
     "harness-engineering/llm-api-dependency-reassessment-model-diversification": 1,
     "solutions/llm-generation/2026-05-19-agent-seed-connection-path-doubling": 2,
     "evaluation/ai-agent-prompt-injection-gitlost-defense-strategy": 1,
-    "solutions/monitoring/2026-07-23-supabase-cloudflare-gateway-timeout-sentry-noise": 5,
+    "solutions/monitoring/2026-07-23-supabase-cloudflare-gateway-timeout-sentry-noise": 6,
     "infrastructure/claude-api-openclaw-keyword-guard-behavior-drift-detection": 1,
     "prompt-engineering/claude-api-guard-test-data-leakage-prompt-injection-defense": 2,
     "harness-engineering/claude-code-harness-session-cache-leakage-prevention": 1,
@@ -352,9 +352,9 @@
     "retros/2026-05-20-cycle-905": 1,
     "harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration": 1,
     "project-ops/ai-code-accountability-platform-regulation-guardrails": 1,
-    "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 13,
+    "solutions/monitoring/2026-10-27-moneyball-vercel-deployment-disabled-payment-required": 14,
     "solutions/monitoring/2026-10-14-moneyball-health-api-sustained-fetch-failed-supabase": 5,
-    "solutions/monitoring/_compiled-truth": 7,
+    "solutions/monitoring/_compiled-truth": 8,
     "journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy": 1,
     "journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final": 1,
     "harness-engineering/wiki-journal-append-only-lint-false-positive-status": 1,
@@ -798,6 +798,6 @@
     "fs.watch FSEvents 파일 감시 이벤트 미전달 polling": 1,
     "validate-content prebuild frontmatter 해석 차이 tags confidence 타입": 1
   },
-  "keywordSearched": 254,
-  "totalQueries": 1519
+  "keywordSearched": 255,
+  "totalQueries": 1520
 }
