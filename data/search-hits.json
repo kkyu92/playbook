@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1474,
+  "totalInvocations": 1475,
   "skipped": 33,
-  "searched": 1441,
-  "hit": 812,
+  "searched": 1442,
+  "hit": 813,
   "noMatch": 629,
-  "lastUpdated": "2026-12-24T18:21:51.837Z",
+  "lastUpdated": "2026-12-24T18:25:58.091Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -218,7 +218,7 @@
     "infrastructure/vercel-deploy-rate-limit-auto-merge-blocked": 6,
     "infrastructure/github-actions-monitoring-smoke-alert-isolation": 5,
     "journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958": 2,
-    "journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig": 1,
+    "journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig": 2,
     "context-engineering/agentic-wiki-connection-graph-health-metrics": 7,
     "context-engineering/agentic-explore-idea-topic-discovery-friction-coverage-signal": 11,
     "context-engineering/embedding-index-staleness-detection-after-slug-migration": 5,
@@ -560,7 +560,8 @@
     "evaluation/llm-output-system-boundary-sanitization-pipeline": 1,
     "context-engineering/ai-agent-context-management-project-memory": 2,
     "evaluation/pr-test-verification-ai-human-code-review": 3,
-    "agents/ai-agent-artifacts-local-hosting-validation-pipeline": 1
+    "agents/ai-agent-artifacts-local-hosting-validation-pipeline": 1,
+    "journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle-": 1
   },
   "noMatchQueries": [
     {
@@ -797,6 +798,6 @@
     "fs.watch FSEvents 파일 감시 이벤트 미전달 polling": 1,
     "validate-content prebuild frontmatter 해석 차이 tags confidence 타입": 1
   },
-  "keywordSearched": 253,
-  "totalQueries": 1518
+  "keywordSearched": 254,
+  "totalQueries": 1519
 }
