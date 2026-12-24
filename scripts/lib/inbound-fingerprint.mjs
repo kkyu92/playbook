@@ -17,7 +17,10 @@ const MAX_TAG = 80;
  * (blog-autopilot `claude-cli-token-dead-2026-12-19` — 이전에는 30자 절단이 우연히 월 단위로 묶었다).
  */
 export function normalizeFingerprint(raw) {
+  // 소문자부터: 대문자를 허용 외 문자로 지우면 `ABC-timeout`·`XYZ-timeout` 이 둘 다 `timeout` 이 되어
+  // 서로 다른 오류가 한 이슈로 합쳐진다 (cycle 1896 실물 대조 — 실데이터는 아직 전부 소문자)
   return String(raw ?? "")
+    .toLowerCase()
     .replace(/[^a-z0-9-]/g, "-")
     .replace(/-+/g, "-")
     .replace(/^-|-$/g, "")

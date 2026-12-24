@@ -26,9 +26,21 @@ describe("normalizeFingerprint", () => {
   });
 
   it("허용 외 문자는 - 로, 연속 - 는 하나로, 80자 제한", () => {
-    expect(normalizeFingerprint("Foo bar__baz")).toBe("oo-bar-baz");
+    expect(normalizeFingerprint("Foo bar__baz")).toBe("foo-bar-baz");
     expect(normalizeFingerprint("a".repeat(100))).toHaveLength(80);
     expect(normalizeFingerprint("")).toBe("");
+  });
+});
+
+describe("대문자 fingerprint (cycle 1896)", () => {
+  it("대문자를 지우지 않고 소문자로 바꾼다", () => {
+    expect(normalizeFingerprint("Health-Alert-Failure")).toBe("health-alert-failure");
+    expect(normalizeFingerprint("Sentry: TypeError")).toBe("sentry-typeerror");
+  });
+
+  it("접두사만 대문자로 다른 두 오류를 한 이슈로 합치지 않는다", () => {
+    expect(findOpenIssue([issue(1, "ABC-timeout")], { fingerprint: "XYZ-timeout" })).toBeNull();
+    expect(findOpenIssue([issue(1, "health-alert-failure")], { fingerprint: "Health-Alert-Failure" })).toBe(1);
   });
 });
 
