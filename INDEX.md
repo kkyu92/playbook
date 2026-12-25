@@ -1,7 +1,7 @@
 # Playbook Wiki Index
-Latest entry date: 2026-12-24
+Latest entry date: 2026-12-25
 
-## 엔트리 (1167개)
+## 엔트리 (1168개)
 
 ### Prompt Engineering
 - [Agent Autonomy Enhancement - Moving Beyond Plan Mode with Goal-Based Directives](wiki/prompt-engineering/agent-goal-based-directives-autonomy) — confidence: 1, status: draft
@@ -1026,6 +1026,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [실시간 AI 스트리밍 응답 프론트엔드 UI/UX 패턴 — 사용자 경험 최적화 가이드라인](wiki/frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns) — confidence: 1, status: archived
 - [Realtime LLM Output Frontend — Dynamic UI/UX Design Patterns](wiki/frontend-ai/realtime-llm-output-frontend-ux-design) — confidence: 1, status: archived
 - [AI Agent Remote Control - Mobile-First Web Interface for Playbook Hubs](wiki/frontend-ai/remote-ai-agent-mobile-control-web-ui) — confidence: 1, status: draft
+- [Tailwind CSS v4 기반 AI 생성 UI 동적 테마 주입 방법 — 실시간 스타일 커스텀](wiki/frontend-ai/tailwind-v4-ai-generated-ui-dynamic-theme-injection) — confidence: 1, status: draft
 - [TypeScript satisfies 연산자 — 타입 확인 + 타입 확장 방지](wiki/frontend-ai/typescript-satisfies-operator-type-narrowing-without-widening) — confidence: 2, status: complete
 - [사용자 행동 예측을 위한 프론트엔드 AI 모델 통합 — 실시간 개인화 UX 구현 전략](wiki/frontend-ai/user-behavior-prediction-ai-model-integration) — confidence: 1, status: archived
 - [Zod v4 런타임 스키마 검증 — Next.js API/Server Actions 경계 방어](wiki/frontend-ai/zod-v4-runtime-schema-validation-nextjs-api) — confidence: 2, status: complete
@@ -4010,6 +4011,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/llm-output-style-tone-drift-detection-mitigation ↔ prompt-engineering/llm-generated-content-ai-smell-detection-prompt-defense
 - evaluation/llm-output-style-tone-drift-detection-mitigation ↔ prompt-engineering/llm-output-authenticity-validation-prompt-refinement
 - evaluation/llm-output-style-tone-drift-detection-mitigation ↔ project-ops/llm-agent-monitoring-drift-detection-advanced
+- evaluation/llm-output-style-tone-drift-detection-mitigation ↔ frontend-ai/tailwind-v4-ai-generated-ui-dynamic-theme-injection
 - evaluation/llm-output-system-boundary-sanitization-pipeline ↔ infrastructure/zero-touch-develop-cycle-session-management
 - evaluation/llm-output-system-boundary-sanitization-pipeline ↔ prompt-engineering/llm-output-validation-prompt-constraints-robustness
 - evaluation/llm-output-system-boundary-sanitization-pipeline ↔ project-ops/react-doctor-ai-code-validation-pipeline
@@ -4174,6 +4176,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/ai-powered-personalized-ux-implementation ↔ frontend-ai/client-side-small-llm-optimization-web-utilization
 - frontend-ai/ai-powered-personalized-ux-implementation ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/ai-powered-personalized-ux-implementation ↔ frontend-ai/dynamic-frontend-generative-ui-implementation
+- frontend-ai/ai-powered-personalized-ux-implementation ↔ frontend-ai/tailwind-v4-ai-generated-ui-dynamic-theme-injection
 - frontend-ai/ai-powered-ux-frontend-design-patterns ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/ai-powered-ux-frontend-design-patterns ↔ project-ops/ai-project-scope-management-complexity-change
 - frontend-ai/ai-powered-ux-frontend-design-patterns ↔ frontend-ai/claude-code-html-output-ux-enhancement
@@ -4197,6 +4200,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/dynamic-frontend-generative-ui-implementation ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/dynamic-frontend-generative-ui-implementation ↔ harness-engineering/llm-app-deployment-scaling-design-patterns
 - frontend-ai/dynamic-frontend-generative-ui-implementation ↔ frontend-ai/react-server-components-streaming-llm-ui-rendering
+- frontend-ai/dynamic-frontend-generative-ui-implementation ↔ frontend-ai/tailwind-v4-ai-generated-ui-dynamic-theme-injection
 - frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop ↔ project-ops/react-doctor-ai-code-validation-pipeline
 - frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop ↔ reports/closed-loop-health
 - frontend-ai/generative-ai-ui-ux-design-patterns ↔ prompt-engineering/multimodal-prompt-engineering-complex-problem-solving
@@ -4250,6 +4254,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/react-server-components-streaming-llm-ui-rendering ↔ infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary
 - frontend-ai/react-server-components-streaming-llm-ui-rendering ↔ harness-engineering/realtime-llm-latency-optimization-patterns
 - frontend-ai/react-server-components-streaming-llm-ui-rendering ↔ prompt-engineering/multi-turn-prompt-design-complex-intent-clarification
+- frontend-ai/react-server-components-streaming-llm-ui-rendering ↔ frontend-ai/tailwind-v4-ai-generated-ui-dynamic-theme-injection
 - frontend-ai/react-useoptimistic-optimistic-ui-update-pattern ↔ infrastructure/nextjs-server-actions-form-mutation-api-route-alternative
 - frontend-ai/react-useoptimistic-optimistic-ui-update-pattern ↔ infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization
 - frontend-ai/react-useoptimistic-optimistic-ui-update-pattern ↔ frontend-ai/real-time-ai-interactive-frontend-components
@@ -4296,6 +4301,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/remote-ai-agent-mobile-control-web-ui ↔ harness-engineering/oh-my-portal-browser-ai-agent-remote-control
 - frontend-ai/remote-ai-agent-mobile-control-web-ui ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/remote-ai-agent-mobile-control-web-ui ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
+- frontend-ai/tailwind-v4-ai-generated-ui-dynamic-theme-injection ↔ infrastructure/tailwind-v4-css-theme-config-migration
 - frontend-ai/typescript-satisfies-operator-type-narrowing-without-widening ↔ infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary
 - frontend-ai/typescript-satisfies-operator-type-narrowing-without-widening ↔ infrastructure/nextjs-hmac-cookie-private-site-auth
 - frontend-ai/typescript-satisfies-operator-type-narrowing-without-widening ↔ frontend-ai/zod-v4-runtime-schema-validation-nextjs-api
