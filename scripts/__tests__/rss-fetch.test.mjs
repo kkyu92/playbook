@@ -30,6 +30,24 @@ describe("parseAtomFeed", () => {
   it("feed 레벨 link 가 아닌 entry 안 link 를 씀", () => {
     expect(parseAtomFeed(singleQuoteFeed)[0].link).not.toBe("https://news.hada.io");
   });
+
+  // 2026-12-26 실제 피드 (Ruby 4.1 / Coinbase 기사) 그대로. 요약에 `&amp;nil` 이 남고,
+  // 인라인 태그 자리에 공백이 들어가 "공식 발표 로 확인함" 처럼 띄어쓰기가 깨졌다 (cycle 1926).
+  it("본문 HTML 엔티티를 디코드한다 — 태그를 먼저 벗기므로 코드 속 &lt;div&gt; 는 글자로 남는다", () => {
+    const xml = `<entry><title><![CDATA[Ruby 4.1에서 달라진 점]]></title>
+      <content type='html'><![CDATA[<ul><li><code>&amp;nil</code>로 블록을 거부 &quot;가능&quot; &#39;x&#39; &#x2F; <code>&lt;div&gt;</code></li></ul>]]></content></entry>`;
+    expect(parseAtomFeed(xml)[0].description).toBe(`&nil로 블록을 거부 "가능" 'x' / <div>`);
+  });
+
+  it("인라인 태그는 공백 없이, 블록 태그는 공백으로 벗긴다", () => {
+    const xml = `<entry><title>T</title><content type='html'><![CDATA[<div><ul><li>Coinbase가 <strong>공식 발표</strong>로 확인함</li><li>둘째<br>줄</li></ul><p>문단</p></div>]]></content></entry>`;
+    expect(parseAtomFeed(xml)[0].description).toBe("Coinbase가 공식 발표로 확인함 둘째 줄 문단");
+  });
+
+  it("CDATA 아닌 제목의 엔티티도 디코드", () => {
+    const xml = `<entry><title>A &amp; B &lt;C&gt;</title></entry>`;
+    expect(parseAtomFeed(xml)[0].title).toBe("A & B <C>");
+  });
 });
 
 // 2026-12-23 06:00 KST 직전 실제 피드의 published 20개 (cycle 1873). 피드는 페이지 넘김이 없어 항상 최신 20개 — 약 13시간치.

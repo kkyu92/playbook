@@ -27,6 +27,35 @@ export async function fetchGeekNews() {
   return res.text();
 }
 
+// 이름 있는 엔티티는 피드에 실제로 나오는 것만. &amp; 를 마지막에 풀어야 &amp;lt; 가 < 로 두 번 풀리지 않는다.
+const NAMED_ENTITIES = { lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+export function decodeEntities(s) {
+  return s
+    .replace(/&#x([0-9a-f]+);/gi, (m, h) => safeCodePoint(parseInt(h, 16), m))
+    .replace(/&#(\d+);/g, (m, d) => safeCodePoint(Number(d), m))
+    .replace(/&(lt|gt|quot|apos|nbsp);/g, (_, n) => NAMED_ENTITIES[n])
+    .replace(/&amp;/g, "&");
+}
+function safeCodePoint(n, fallback) {
+  return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : fallback;
+}
+
+// 요소 안 텍스트. CDATA 면 그대로, 아니면 XML 이스케이프를 한 번 푼다.
+function elementText(raw) {
+  const cdata = raw.match(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/);
+  return cdata ? cdata[1].trim() : decodeEntities(raw).trim();
+}
+
+// 블록 태그는 공백, 인라인 태그(strong·code·a 등)는 빈 문자열로 — 모두 공백으로 바꾸면
+// "<strong>공식 발표</strong>로" 가 "공식 발표 로" 가 된다 (cycle 1926). 엔티티는 태그를 벗긴 뒤에 풀어야
+// 코드 예제의 &lt;div&gt; 가 태그로 오인돼 지워지지 않는다.
+const BLOCK_TAG = /<\/?(?:p|div|li|ul|ol|br|hr|h[1-6]|blockquote|pre|table|tr|td|th|section|article)\b[^>]*>/gi;
+export function htmlToText(html) {
+  return decodeEntities(html.replace(BLOCK_TAG, " ").replace(/<[^>]+>/g, ""))
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function parseAtomFeed(xml) {
   const entries = [];
   const entryRegex = /<entry>([\s\S]*?)<\/entry>/g;
@@ -34,17 +63,13 @@ export function parseAtomFeed(xml) {
 
   while ((match = entryRegex.exec(xml)) !== null) {
     const entry = match[1];
-    const title =
-      entry.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1]
-        ?.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/, "$1")
-        .trim() || "";
+    const titleRaw = entry.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1];
+    const title = titleRaw ? elementText(titleRaw) : "";
     // 실 피드는 href='...' (작은따옴표). 큰따옴표만 잡으면 링크가 전부 빈 값 (cycle 1659)
-    const link = (entry.match(/<link[^>]*href=(["'])([^"']+)\1/)?.[2] || "").replace(/&amp;/g, "&");
+    const link = decodeEntities(entry.match(/<link[^>]*href=(["'])([^"']+)\1/)?.[2] || "");
     const published = entry.match(/<published>([\s\S]*?)<\/published>/)?.[1]?.trim() || "";
-    const content = entry.match(/<content[^>]*>([\s\S]*?)<\/content>/)?.[1]
-      ?.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/, "$1")
-      .trim() || "";
-    const description = content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 500);
+    const contentRaw = entry.match(/<content[^>]*>([\s\S]*?)<\/content>/)?.[1];
+    const description = contentRaw ? htmlToText(elementText(contentRaw)).slice(0, 500) : "";
 
     if (title) entries.push({ title, link, published, description });
   }

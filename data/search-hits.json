@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1504,
+  "totalInvocations": 1507,
   "skipped": 33,
-  "searched": 1471,
-  "hit": 828,
-  "noMatch": 643,
-  "lastUpdated": "2026-12-25T19:33:10.950Z",
+  "searched": 1474,
+  "hit": 829,
+  "noMatch": 645,
+  "lastUpdated": "2026-12-25T19:36:55.631Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -163,7 +163,7 @@
     "context-engineering/agentic-manual-batch-vs-zero-touch-session-tradeoffs": 3,
     "context-engineering/agentic-multi-agent-chain-pool-ecosystem-specialization": 2,
     "infrastructure/agentic-git-history-ground-truth-checkpoint-resilience": 4,
-    "infrastructure/develop-cycle-feature-branch-vercel-dispatch-noise": 8,
+    "infrastructure/develop-cycle-feature-branch-vercel-dispatch-noise": 9,
     "context-engineering/hub-pull-evidence-tracking-from-hub-convention": 9,
     "harness-engineering/claude-max-subscription-github-actions-self-hosted-runner-pattern": 1,
     "agents/autonomous-ai-agent-decision-logic-implementation-patterns": 4,
@@ -191,7 +191,7 @@
     "harness-engineering/skill-evolution-skip-condition-mode-dependency": 3,
     "harness-engineering/e5-multilingual-embedding-query-passage-prefix-requirement": 1,
     "infrastructure/cross-fork-ci-failure-fix-propagation-boundary": 5,
-    "solutions/develop-cycle-hub/2026-06-11-index-md-rebase-conflict-auto-regenerate": 10,
+    "solutions/develop-cycle-hub/2026-06-11-index-md-rebase-conflict-auto-regenerate": 11,
     "retros/2026-05-13-cycle-456": 2,
     "journal/playbook-journal-052-5-21-ci-silent-drift-feat-test-push-7": 1,
     "solutions/ci-github-actions/2026-05-01-notify-workers-heredoc-eof-gap": 8,
@@ -796,6 +796,18 @@
       "timestamp": "2026-12-25T19:33:10.949Z",
       "topScore": 0.4614,
       "mode": "keyword"
+    },
+    {
+      "query": "RSS 파서 HTML 엔티티 &amp; 디코드 안 됨",
+      "timestamp": "2026-12-25T19:36:52.877Z",
+      "topScore": 0.2667,
+      "mode": "keyword"
+    },
+    {
+      "query": "RSS 파서 HTML 엔티티 디코드",
+      "timestamp": "2026-12-25T19:36:55.630Z",
+      "topScore": 0.4118,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -837,8 +849,10 @@
     "connections 15 cap 초과 병합 union": 1,
     "Mermaid 노드 id 공백 대괄호 Parse error 생성 검증 실패": 1,
     "Mermaid 구문 에러 자동 보정": 1,
-    "frontmatter enum 검사 누락 빈 본문 lint strict": 1
+    "frontmatter enum 검사 누락 빈 본문 lint strict": 1,
+    "RSS 파서 HTML 엔티티 &amp; 디코드 안 됨": 1,
+    "RSS 파서 HTML 엔티티 디코드": 1
   },
-  "keywordSearched": 283,
-  "totalQueries": 1548
+  "keywordSearched": 286,
+  "totalQueries": 1551
 }
