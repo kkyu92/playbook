@@ -55,13 +55,40 @@ function titleOf(e) {
   return String(e?.frontmatter?.title ?? e.slug.split("/").at(-1)).replace(/[[\]]/g, "").replace(/\|/g, "\\|"); // 표 칸 안에서 열 구분자로 읽히지 않게
 }
 
+const FENCE_RE = /^[ \t]*(`{3,}|~{3,})/;
+
+/**
+ * 본문을 [본문, 코드 블록, 본문, ...] 조각으로 나눈다 (홀수 번째가 코드 블록).
+ * 예전엔 ``` 정규식 split 이라 `~~~` 펜스 안 언급을 링크로 바꿔 코드 내용을 깨뜨렸다 (cycle 1928).
+ * 닫는 펜스 = 같은 문자·여는 길이 이상·뒤에 다른 글자 없음. 안 닫히면 끝까지 코드.
+ */
+function splitFences(body) {
+  const segs = [""];
+  let open = null;
+  for (const line of body.split(/(?<=\n)/)) {
+    const m = line.match(FENCE_RE);
+    if (open) {
+      segs[segs.length - 1] += line;
+      if (m && m[1][0] === open[0] && m[1].length >= open.length && line.trim() === m[1]) {
+        open = null;
+        segs.push("");
+      }
+    } else if (m && !(m[1][0] === "`" && line.slice(line.indexOf(m[1]) + m[1].length).includes("`"))) {
+      // 백틱 펜스의 정보 문자열엔 백틱이 올 수 없다 — "```a``` 설명" 같은 줄은 인라인 코드
+      open = m[1];
+      segs.push(line);
+    } else segs[segs.length - 1] += line;
+  }
+  return segs;
+}
+
 /**
  * 코드 블록 밖의 본문에서 글 언급을 링크로 바꾼 결과.
  * 이미 링크 텍스트 안에 있는 언급 (`[\`x\`](...)`) 은 건드리지 않는다.
  * → { text, replaced, unresolved: [mention] }
  */
 export function linkSlugMentions(body, fromSlug, index) {
-  const segments = (body ?? "").split(/(```[\s\S]*?```)/g);
+  const segments = splitFences(body ?? "");
   let replaced = 0;
   const unresolved = [];
   const text = segments

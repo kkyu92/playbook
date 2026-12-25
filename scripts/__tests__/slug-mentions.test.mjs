@@ -39,6 +39,19 @@ describe("linkSlugMentions", () => {
     expect(link(body).text).toBe(body);
     expect(link("`loop-design`", "agents/loop-design").replaced).toBe(0);
   });
+  it("~~~ 펜스·백틱 4개 펜스·목록 안 들여쓴 펜스·안 닫힌 펜스 안 언급은 코드라 바꾸지 않는다 (cycle 1928)", () => {
+    for (const code of [
+      "~~~bash\necho `drift-check`\n~~~\n",
+      "````md\n```\nx\n```\n`drift-check`\n````\n",
+      "- 목록\n  ~~~\n  `drift-check`\n  ~~~\n",
+      "~~~~\n`drift-check`\n~~~\n`drift-check`\n~~~~\n",
+      "```\n`drift-check`\n",
+    ]) expect(link(code).text).toBe(code);
+  });
+  it("펜스가 닫힌 뒤 본문 언급과 인라인 ```코드``` 줄은 그대로 링크 대상이다", () => {
+    expect(link("~~~\nx\n~~~\n밖 `drift-check`").text).toBe("~~~\nx\n~~~\n밖 [드리프트 검사](/wiki/context-engineering/drift-check)");
+    expect(link("```a``` 와 `drift-check`").replaced).toBe(1);
+  });
   it("바꾼 링크는 본문 링크 검사(브라우저 방식) 를 통과한다", () => {
     const { text } = link("`agents/old-loop` `harness-engineering/drift-check`", "infrastructure/x");
     const broken = findBrokenBodyLinks([...wiki, { slug: "infrastructure/x", body: text, frontmatter: {} }]);
