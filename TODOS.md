@@ -11,6 +11,11 @@
 **추적 이슈 (cycle 1660)**: #6208 을 `blocked-external` 라벨로 열어둠 — 재발은 여기 코멘트로 쌓이고 새 이슈가 안 생김. 402 해소 확인 후 close.
 **감지 (cycle 1656)**: 허브 자기 사이트 확인 job 추가 — `gemini-key-health.yml` `hub-prod` (매일 KST 08:00, Cloudflare dispatch). 실패 시 `hub-prod-health` 라벨 issue 1개 유지, 200 회복 시 자동 close → 해소 여부를 사람이 따로 확인할 필요 없음. batch push 후 첫 실행부터 동작.
 
+## [P1] moneyball 사이클이 12-10 이후 멈춤 — 402 가 풀려도 저절로 재개되지 않을 수 있음 (cycle 1922, 2026-12-26)
+**실측**: moneyball 의 마지막 사이클 커밋은 cycle 4360 (2026-12-10 12:30Z, `release` partial, 다음 추천 `release-retry`). 그 뒤 moneyball 커밋은 봇 `data(...)` 8개뿐이다. 허브가 받은 worker-lesson 도 12-10 12:30Z 가 마지막 (11월 183건, 12월 119건 → 그 뒤 15일 0건). 계정 전체 402 는 그보다 하루 뒤(12-11 12:37Z)에 시작됐다.
+**왜 적어 두나**: heartbeat-stale incident(#6209)는 `blocked-external`(402) 로 묶여 사이클 선택 대상에서 빠져 있다. 그런데 heartbeat 가 보는 Supabase `pipeline_runs` 마지막 성공은 12-12 03:17Z 로 402 시작보다 뒤이고, 사이클은 402 전에 이미 멈췄다. 402 와 다른 원인(사이클을 돌리던 장비·스케줄러)일 수 있다. 이 PC 에는 moneyball 사이클 launchd 가 없다 (`launchctl list` 에 dch-* 와 feedback-sync 만 있음).
+**Action (사용자)**: moneyball 사이클을 어느 장비에서 돌릴지 확인. 402 해소 후에도 heartbeat-stale 이 계속 열려 있으면 이 항목이 원인이다.
+
 ## [P1] silver-autopilot Run Pipeline 이 한 번도 실행되지 않음 — 러너 0대 (cycle 1887, 2026-12-24)
 
 **증상**: `run-pipeline.yml` 은 `runs-on: [self-hosted, home]` 인데 silver-autopilot 저장소에 등록된 러너가 0대. 허브 Cloudflare 워커가 매일 UTC 16:00 dispatch (204 정상) → 24시간 queued → cancelled. 조회 가능한 196회(최소 2026-06~) 전부 cancelled, 성공 0. 이 장비의 러너 `home-mbp` (`~/actions-runner`) 는 blog-autopilot 전용이고, `runner-watchdog.sh` 도 blog-autopilot 만 봄. silver 마지막 커밋 224일 전 (사실상 휴면).
