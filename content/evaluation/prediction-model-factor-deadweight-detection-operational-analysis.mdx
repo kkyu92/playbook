@@ -1,6 +1,6 @@
 ---
 title: 예측 모델 요소 사문화 탐지 — 운영 분석으로 0 기여 팩터 12% 검출
-category: frontend-ai
+category: evaluation
 date: "2026-07-09"
 tags:
   - prediction-model
@@ -10,7 +10,7 @@ tags:
   - feature-engineering
   - ml-monitoring
 confidence: 2
-connections: [frontend-ai/hardcoded-baseline-accuracy-threshold-staleness, frontend-ai/ai-powered-personalized-ux-implementation, project-ops/question-own-defaults]
+connections: [evaluation/hardcoded-baseline-accuracy-threshold-staleness, evaluation/ml-pipeline-normalization-range-assumption, evaluation/prediction-model-calibration-inversion-detection, project-ops/question-own-defaults]
 status: complete
 description: 예측 모델 팩터가 코드상 가중치(8%+4%)를 가지더라도 데이터 버그로 실제 기여도 0%인 상태. 운영 분석(W28 주간 리뷰)으로 WAR+park_factor 12% 사문화 탐지 → 즉시 수정 또는 가중치 0 처리 필요.
 type: entry
@@ -106,9 +106,9 @@ if (deadFactors.length > 0) {
 3. **normalize edge case** — min == max 케이스 처리 (데이터 없음 = 0 기여)
 4. **stub 잔재 확인** — "TODO: 실 데이터 연결" 주석 또는 하드코딩 0/빈배열
 
-[question-own-defaults](/wiki/project-ops/question-own-defaults) 프로토콜 + [hardcoded-baseline-accuracy-threshold-staleness](/wiki/frontend-ai/hardcoded-baseline-accuracy-threshold-staleness) 패턴과 동일 근원.
+[question-own-defaults](/wiki/project-ops/question-own-defaults) 프로토콜 + [hardcoded-baseline-accuracy-threshold-staleness](/wiki/evaluation/hardcoded-baseline-accuracy-threshold-staleness) 패턴과 동일 근원.
 
 ## 관련 패턴
 
-- [hardcoded-baseline-accuracy-threshold-staleness](/wiki/frontend-ai/hardcoded-baseline-accuracy-threshold-staleness): 상수 사문화 — 기준선 값이 모델 개선 후 stale
+- [hardcoded-baseline-accuracy-threshold-staleness](/wiki/evaluation/hardcoded-baseline-accuracy-threshold-staleness): 상수 사문화 — 기준선 값이 모델 개선 후 stale
 - normalize(0,0) silent fallback → 0.5 고착 = 설계상 예외처리지만 운영상 신호 소실

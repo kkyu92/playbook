@@ -839,6 +839,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [Evalship 도입을 통한 AI 호출 모니터링 및 CI 검증 — 프로덕션 LLM 관측성과 파이프라인 통합](wiki/evaluation/evalship-ai-call-monitoring-ci-validation) — confidence: 1, status: archived
 - [Generative AI Hallucination: Automated Detection and Evaluation Methods](wiki/evaluation/generative-ai-hallucination-automated-detection-evaluation) — confidence: 1, status: draft
 - [생성형 AI 모델 평가 — 정량적 및 정성적 접근법](wiki/evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth) — confidence: 1, status: draft
+- [하드코딩 기준선 정확도 임계값 사문화 — 모델 개선 시 동적화 필요](wiki/evaluation/hardcoded-baseline-accuracy-threshold-staleness) — confidence: 2, status: complete
 - [LLM Agent Autonomy: 가드레일 및 출력 검증 파이프라인 강화](wiki/evaluation/llm-agent-autonomy-guardrail-enhancement) — confidence: 1, status: draft
 - [LLM Agent Guardrails and Access Control: Proactive Defense Against Unauthorized Actions](wiki/evaluation/llm-agent-guardrails-access-control-hardening) — confidence: 1, status: archived
 - [LLM Agent 관측 플랫폼 — Spanlens 오픈소스 트레이스 통합 패턴](wiki/evaluation/llm-agent-observability-spanlens-trace-monitoring) — confidence: 1, status: draft
@@ -891,6 +892,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [PR Test Verification — Strengthening AI Agent & Human Code Review](wiki/evaluation/pr-test-verification-ai-human-code-review) — confidence: 1, status: draft
 - [사전학습 데이터 필터링을 통한 에이전트 정렬 실패 방지 — AI 모델 안전성 강화 전략](wiki/evaluation/pre-training-data-filtering-agent-alignment) — confidence: 1, status: archived
 - [예측 모델 Calibration 역전 감지 — confidence bucket vs 실제 적중률 불일치](wiki/evaluation/prediction-model-calibration-inversion-detection) — confidence: 2, status: complete
+- [예측 모델 요소 사문화 탐지 — 운영 분석으로 0 기여 팩터 12% 검출](wiki/evaluation/prediction-model-factor-deadweight-detection-operational-analysis) — confidence: 2, status: complete
 - [RAG 애플리케이션 평가 — 검색 정확도 및 생성 품질 측정 전략](wiki/evaluation/rag-application-evaluation-retrieval-generation-quality) — confidence: 1, status: draft
 - [LLM 실시간 환각 평가 파이프라인 — 프로덕션 신뢰성 확보를 위한 아키텍처](wiki/evaluation/real-time-llm-hallucination-evaluation-pipeline) — confidence: 1, status: draft
 - [LLM 프로덕션 환경의 실시간 성능 평가 자동화 — 아키텍처와 구현 패턴](wiki/evaluation/real-time-llm-production-performance-evaluation-automation) — confidence: 1, status: archived
@@ -1010,14 +1012,12 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [Generative UI 기반 동적 프런트엔드: 사용자 경험 혁신 구현 가이드](wiki/frontend-ai/dynamic-frontend-generative-ui-implementation) — confidence: 1, status: draft
 - [AI 응답 안전망 구축 — 프론트엔드 환경에서의 검증, 적응 및 피드백 루프](wiki/frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop) — confidence: 1, status: draft
 - [Generative AI UI/UX Patterns — Crafting Adaptive Frontend Experiences](wiki/frontend-ai/generative-ai-ui-ux-design-patterns) — confidence: 1, status: archived
-- [하드코딩 기준선 정확도 임계값 사문화 — 모델 개선 시 동적화 필요](wiki/frontend-ai/hardcoded-baseline-accuracy-threshold-staleness) — confidence: 2, status: complete
 - [지식 허브 시각화 - Next.js 트리맵 UI 컴포넌트 개발](wiki/frontend-ai/knowledge-hub-treemap-visualization-nextjs-ui) — confidence: 1, status: archived
 - [Local Markdown Knowledge Hub: Kuku Concepts for Playbook Integration with AI and Graph View](wiki/frontend-ai/kuku-concepts-playbook-local-markdown-enhancement) — confidence: 1, status: draft
 - [LLM 기반 동적 UI/UX: 프론트엔드 구현 패턴 및 전략](wiki/frontend-ai/llm-dynamic-ui-ux-frontend-implementation-patterns) — confidence: 1, status: archived
 - [Next.js Security Hardening — Patching Vulnerabilities and Enhancing Defense](wiki/frontend-ai/nextjs-security-patching-defense-logic-reinforcement) — confidence: 1, status: draft
 - [오프라인 퍼스트 PWA 환경에서 WebAssembly 기반 소형 LLM 구동 아키텍처](wiki/frontend-ai/offline-first-pwa-webassembly-small-llm) — confidence: 1, status: draft
 - [Open API 기반 목록 일괄 조회 및 상태 필터링 UX 패턴 — 실시간성 한계 극복과 우선순위 정렬 시스템](wiki/frontend-ai/openapi-batch-query-state-filtering-ux-pattern) — confidence: 1, status: archived
-- [예측 모델 요소 사문화 탐지 — 운영 분석으로 0 기여 팩터 12% 검출](wiki/frontend-ai/prediction-model-factor-deadweight-detection-operational-analysis) — confidence: 2, status: complete
 - [React Server Components — Streaming LLM UI State Rendering Patterns](wiki/frontend-ai/react-server-components-streaming-llm-ui-rendering) — confidence: 1, status: draft
 - [React useOptimistic — 낙관적 UI 업데이트 패턴](wiki/frontend-ai/react-useoptimistic-optimistic-ui-update-pattern) — confidence: 2, status: complete
 - [Real-time AI Feedback — Interactive Frontend Component Development](wiki/frontend-ai/real-time-ai-interactive-frontend-components) — confidence: 1, status: draft
@@ -3816,6 +3816,9 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth ↔ harness-engineering/llm-performance-cost-benchmarking-harness-design
 - evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth ↔ harness-engineering/claude-sonnet-5-5-performance-efficiency-transition
 - evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth ↔ agents/gemini-4-carbon-agent-upgrade-cyber-security-review
+- evaluation/hardcoded-baseline-accuracy-threshold-staleness ↔ project-ops/question-own-defaults
+- evaluation/hardcoded-baseline-accuracy-threshold-staleness ↔ evaluation/ml-pipeline-normalization-range-assumption
+- evaluation/hardcoded-baseline-accuracy-threshold-staleness ↔ evaluation/prediction-model-factor-deadweight-detection-operational-analysis
 - evaluation/llm-agent-autonomy-guardrail-enhancement ↔ evaluation/llm-output-validation-automation-failure-prevention
 - evaluation/llm-agent-autonomy-guardrail-enhancement ↔ prompt-engineering/llm-output-validation-prompt-constraints-robustness
 - evaluation/llm-agent-autonomy-guardrail-enhancement ↔ harness-engineering/llm-production-safety-security-harness-patterns
@@ -4105,6 +4108,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/llm-workload-management-mlops-pipeline-design-patterns ↔ harness-engineering/realtime-llm-latency-optimization-patterns
 - evaluation/ml-pipeline-normalization-range-assumption ↔ evaluation/prediction-model-calibration-inversion-detection
 - evaluation/ml-pipeline-normalization-range-assumption ↔ project-ops/question-own-defaults
+- evaluation/ml-pipeline-normalization-range-assumption ↔ evaluation/prediction-model-factor-deadweight-detection-operational-analysis
 - evaluation/pr-test-verification-ai-human-code-review ↔ evaluation/llm-output-validation-pipeline-enhancement
 - evaluation/pr-test-verification-ai-human-code-review ↔ evaluation/llm-agent-autonomy-guardrail-enhancement
 - evaluation/pr-test-verification-ai-human-code-review ↔ harness-engineering/forge-harness-ai-code-verification-gate-strategy
@@ -4125,6 +4129,8 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/prediction-model-calibration-inversion-detection ↔ journal/playbook-journal-033-w21-head-to-head-noise-14-3-lineup-woba-cycle-333
 - evaluation/prediction-model-calibration-inversion-detection ↔ journal/playbook-journal-034-w22-w21-20-5-cycle-339
 - evaluation/prediction-model-calibration-inversion-detection ↔ journal/playbook-journal-036-extract-pattern-3-cjk-og-prediction-type-filter-pe
+- evaluation/prediction-model-factor-deadweight-detection-operational-analysis ↔ evaluation/prediction-model-calibration-inversion-detection
+- evaluation/prediction-model-factor-deadweight-detection-operational-analysis ↔ project-ops/question-own-defaults
 - evaluation/rag-application-evaluation-retrieval-generation-quality ↔ project-ops/claude-code-harness-skillset-reinforcement-agent-playbook
 - evaluation/rag-application-evaluation-retrieval-generation-quality ↔ frontend-ai/nextjs-security-patching-defense-logic-reinforcement
 - evaluation/rag-application-evaluation-retrieval-generation-quality ↔ project-ops/bifrost-high-speed-enterprise-ai-gateway-integration
@@ -4208,9 +4214,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/generative-ai-ui-ux-design-patterns ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/generative-ai-ui-ux-design-patterns ↔ frontend-ai/llm-dynamic-ui-ux-frontend-implementation-patterns
 - frontend-ai/generative-ai-ui-ux-design-patterns ↔ frontend-ai/dynamic-frontend-generative-ui-implementation
-- frontend-ai/hardcoded-baseline-accuracy-threshold-staleness ↔ project-ops/question-own-defaults
-- frontend-ai/hardcoded-baseline-accuracy-threshold-staleness ↔ frontend-ai/ai-powered-personalized-ux-implementation
-- frontend-ai/hardcoded-baseline-accuracy-threshold-staleness ↔ frontend-ai/prediction-model-factor-deadweight-detection-operational-analysis
 - frontend-ai/knowledge-hub-treemap-visualization-nextjs-ui ↔ frontend-ai/ai-inference-visualization-design-patterns
 - frontend-ai/knowledge-hub-treemap-visualization-nextjs-ui ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
 - frontend-ai/knowledge-hub-treemap-visualization-nextjs-ui ↔ frontend-ai/dynamic-frontend-generative-ui-implementation
@@ -4243,8 +4246,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ data-engineering/mcp-korean-public-api-data-interpretation-ai-agent
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ infrastructure/realtime-ai-service-load-balancing-api-gateway-design
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ evaluation/llm-output-validation-automation-failure-prevention
-- frontend-ai/prediction-model-factor-deadweight-detection-operational-analysis ↔ frontend-ai/ai-powered-personalized-ux-implementation
-- frontend-ai/prediction-model-factor-deadweight-detection-operational-analysis ↔ project-ops/question-own-defaults
 - frontend-ai/react-server-components-streaming-llm-ui-rendering ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/react-server-components-streaming-llm-ui-rendering ↔ infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary
 - frontend-ai/react-server-components-streaming-llm-ui-rendering ↔ harness-engineering/realtime-llm-latency-optimization-patterns

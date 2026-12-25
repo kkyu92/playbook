@@ -71,18 +71,20 @@ source: manual
 </div>
 ```
 
-Tailwind 4 기본 @container 중단점: `@xs`(320px), `@sm`(384px), `@md`(448px), `@lg`(512px), `@xl`(576px), `@2xl`(672px).
+Tailwind 4 기본 @container 중단점: `@3xs`(256px), `@2xs`(288px), `@xs`(320px), `@sm`(384px), `@md`(448px), `@lg`(512px), `@xl`(576px), `@2xl`(672px) … `@7xl`(1280px). 값은 `tailwindcss/theme.css` 의 `--container-*` 변수다.
 
-커스텀 중단점:
+커스텀 중단점은 CSS 의 `@theme` 에 `--container-*` 변수를 더한다:
 ```css
-/* tailwind.config.ts */
-theme: {
-  containers: {
-    'narrow': '300px',
-    'wide': '800px',
-  }
+/* app/globals.css */
+@import "tailwindcss";
+
+@theme {
+  --container-narrow: 300px;  /* @narrow: */
+  --container-wide: 800px;    /* @wide: */
 }
 ```
+
+v3 플러그인(`@tailwindcss/container-queries`) 시절의 `tailwind.config` `theme.containers` 는 v4 에서 쓰지 않는다. v4 는 설정 파일을 자동으로 읽지 않고, `@config` 로 불러와도 `@narrow:` 규칙이 생기지 않으며 기본 중단점(`@md:` 등)까지 사라진다 (tailwindcss 4.2.2 로 컴파일해 확인).
 
 ## container-type 값
 
