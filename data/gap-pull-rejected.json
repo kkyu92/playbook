@@ -1,0 +1,45 @@
+{
+  "_comment": "gap-pull 이 본문 중복으로 버린 주제 — 다음 실행의 주제 추천 프롬프트에 넣어 같은 주제 재추천을 막는다 (generate-lesson.mjs auto, cycle 1919). 막은 글(duplicateOf)이 사라지면 자동 제거.",
+  "rejected": [
+    {
+      "date": "2026-12-24",
+      "topicText": "Web Worker를 활용한 브라우저 환경 온디바이스 LLM 메인스레드 차단 방지 패턴",
+      "duplicateOf": "frontend-ai/offline-first-pwa-webassembly-small-llm"
+    },
+    {
+      "date": "2026-12-23",
+      "topicText": "Web Workers를 활용한 클라이언트 사이드 소형 LLM 스트리밍 UI 렌더링 최적화 방법",
+      "duplicateOf": "frontend-ai/offline-first-pwa-webassembly-small-llm"
+    },
+    {
+      "date": "2026-12-23",
+      "topicText": "Delta Lake 메타데이터 기반 RAG 지식 베이스 실시간 증분 인덱싱 파이프라인 구축 방법",
+      "duplicateOf": "data-engineering/delta-lake-llm-dataset-time-travel-versioning"
+    },
+    {
+      "date": "2026-12-22",
+      "topicText": "Web Worker를 활용한 브라우저 내 소형 LLM 비동기 추론 UI 구현 패턴",
+      "duplicateOf": "frontend-ai/offline-first-pwa-webassembly-small-llm"
+    },
+    {
+      "date": "2026-12-21",
+      "topicText": "React 컴포넌트 단위 AI 에이전트 스트리밍 UI 상태 동기화 패턴",
+      "duplicateOf": "frontend-ai/react-server-components-streaming-llm-ui-rendering"
+    },
+    {
+      "date": "2026-12-20",
+      "topicText": "Web Worker 기반 브라우저 내 오프라인 RAG 검색 구현 패턴",
+      "duplicateOf": "frontend-ai/offline-first-pwa-webassembly-small-llm"
+    },
+    {
+      "date": "2026-12-16",
+      "topicText": "React 컴포넌트 실시간 스트리밍 UI 상태 관리하는 방법",
+      "duplicateOf": "frontend-ai/react-server-components-streaming-llm-ui-rendering"
+    },
+    {
+      "date": "2026-12-16",
+      "topicText": "대규모 RAG 인덱스 증분 업데이트 파이프라인 구축하는 방법",
+      "duplicateOf": "data-engineering/rag-embedding-update-pipeline-realtime-strategies"
+    }
+  ]
+}

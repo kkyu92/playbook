@@ -74,7 +74,9 @@ jobs:
         id: changes
         if: always()
         run: |
-          if git status --porcelain content/ | grep -q .; then
+          # data/gap-pull-rejected.json: gap-pull 이 중복으로 버린 주제 기록 — 새 글 없이 skip 만 난 날도
+          # 남겨야 다음 실행이 같은 주제를 다시 고르지 않는다 (cycle 1919)
+          if git status --porcelain content/ data/gap-pull-rejected.json | grep -q .; then
             echo "has_changes=true" >> $GITHUB_OUTPUT
             NEW_FILES=$(git status --porcelain content/ | awk '/^\?\?/ {print $2}' | wc -l | tr -d ' ')
             MODIFIED=$(git status --porcelain content/ | awk '/^ M|^M/ {print $2}' | wc -l | tr -d ' ')

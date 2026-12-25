@@ -30,6 +30,7 @@ import { generateWithValidation } from "./lib/llm-gen-validate.mjs";
 import { ENTRY_FORMAT_INSTRUCTIONS, parseEntryResponse } from "./lib/entry-response.mjs";
 import { findNearDuplicateSlug, formatExistingTitlesForPrompt, formatRejectedTopics } from "./lib/entry-dedup.mjs";
 import { findNearestSemantic, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
+import { loadRejections, pruneRejections, mergeRejections, saveRejections } from "./lib/gap-pull-rejections.mjs";
 import { activeSlugs, duplicatePool, resolveMergeTarget } from "./lib/archived-links.mjs";
 import { findUnsourcedIdentifiers, findUnsourcedClaims } from "./lib/unsourced-identifiers.mjs";
 import { stripYearAnchorCliche } from "./lib/year-anchor-cliche.mjs";
@@ -41,6 +42,7 @@ const CONTENT_DIR = path.join(process.cwd(), "content");
 const CURRENT_YEAR = new Date().getFullYear();
 const MANIFEST_PATH = path.join(process.cwd(), "src", "generated", "content-manifest.json");
 const SEARCH_HITS_PATH = path.join(process.cwd(), "data", "search-hits.json");
+const GAP_REJECTED_PATH = path.join(process.cwd(), "data", "gap-pull-rejected.json");
 
 export function appendGithubOutput(entries) {
   if (!process.env.GITHUB_OUTPUT) return;
@@ -645,7 +647,7 @@ export async function pickGapTopicsByGemini(coverage, entries = [], { count = 2,
 
   const rejectedList = formatRejectedTopics(rejected, new Map(entries.map((e) => [e.slug, e])));
   const rejectedSection = rejectedList
-    ? `\n## 방금 중복으로 버려진 주제\n${rejectedList}\n\n위 주제와 겹친 기존 글의 하위 주제 전체를 피하라. 같은 기술(예: 같은 런타임·같은 저장소)을 다른 말로 다시 고르지 말고, 기존 목록에 없는 다른 문제를 골라라.\n`
+    ? `\n## 중복으로 버려진 주제 (이번 실행 + 지난 실행)\n${rejectedList}\n\n위 주제와 겹친 기존 글의 하위 주제 전체를 피하라. 같은 기술(예: 같은 런타임·같은 저장소)을 다른 말로 다시 고르지 말고, 기존 목록에 없는 다른 문제를 골라라.\n`
     : "";
 
   const prompt = `당신은 AI 엔지니어링 위키 큐레이터입니다. 아래 커버리지 분석을 보고, 갭을 가장 잘 채울 **구체적 엔트리 주제 ${count}개** 를 제안하세요.
@@ -675,7 +677,7 @@ ${rejectedSection}
   });
 }
 
-async function suggest() {
+async function suggest({ rejected = [] } = {}) {
   regenerateManifest();
   const manifest = loadManifest();
   const coverage = analyzeCoverage(manifest, { hitSlugs: loadHitSlugs() });
@@ -689,7 +691,7 @@ async function suggest() {
     return [];
   }
 
-  const topics = await pickGapTopicsByGemini(coverage, manifest.entries);
+  const topics = await pickGapTopicsByGemini(coverage, manifest.entries, { rejected });
 
   console.log("📚 추천 주제 2개:\n");
   topics.forEach((t, i) => {
@@ -753,7 +755,11 @@ export async function runGapPullRounds({ topics, generate, pickReplacements, log
 }
 
 async function auto() {
-  const topics = await suggest();
+  // 지난 실행에서 버려진 주제 — 막은 글이 아직 있는 것만 (cycle 1919, lib/gap-pull-rejections.mjs)
+  const existing = new Set(loadMdxEntries(CONTENT_DIR).map((e) => e.slug));
+  const pastRejected = pruneRejections(loadRejections(GAP_REJECTED_PATH), existing);
+  if (pastRejected.length > 0) console.log(`🧠 지난 실행에서 중복으로 버려진 주제 ${pastRejected.length}건을 추천 프롬프트에 넣음`);
+  const topics = await suggest({ rejected: pastRejected });
   console.log("\n🚀 auto 모드 — 2개 주제 자동 생성 시작\n");
   const { results, skipped, attempted, failed } = await runGapPullRounds({
     topics,
@@ -768,9 +774,15 @@ async function auto() {
       const manifest = loadManifest();
       const coverage = analyzeCoverage(manifest, { hitSlugs: loadHitSlugs() });
       if (coverage.gaps.length === 0) return [];
-      return pickGapTopicsByGemini(coverage, manifest.entries, { count: rejected.length, rejected });
+      return pickGapTopicsByGemini(coverage, manifest.entries, { count: rejected.length, rejected: [...rejected, ...pastRejected] });
     },
   });
+
+  const today = new Date().toISOString().slice(0, 10);
+  const nextRejected = mergeRejections(pastRejected, skipped, today);
+  if (JSON.stringify(nextRejected) !== JSON.stringify(loadRejections(GAP_REJECTED_PATH))) {
+    saveRejections(GAP_REJECTED_PATH, nextRejected);
+  }
 
   console.log(`\n✅ auto 완료: ${results.length}/${attempted} 생성, ${skipped.length} 중복 skip`);
   appendGithubOutput({

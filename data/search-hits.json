@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1496,
+  "totalInvocations": 1497,
   "skipped": 33,
-  "searched": 1463,
+  "searched": 1464,
   "hit": 825,
-  "noMatch": 638,
-  "lastUpdated": "2026-12-25T18:45:30.684Z",
+  "noMatch": 639,
+  "lastUpdated": "2026-12-25T19:03:21.204Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -765,6 +765,12 @@
       "timestamp": "2026-12-25T18:29:53.004Z",
       "topScore": 0.5349,
       "mode": "keyword"
+    },
+    {
+      "query": "본문 중복 skip semantic-dup 임계값 오탐",
+      "timestamp": "2026-12-25T19:03:21.203Z",
+      "topScore": 0.4754,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -801,8 +807,9 @@
     "scout 기각 사유 되먹임 프롬프트": 1,
     "scout 생성 글 출처 사실 불일치 모델 ID 예제": 1,
     "scout 생성 글 원문 요약만 보고 사실 오류 범위 누락": 1,
-    "Delta Lake SparkSession configure_spark_with_delta_pip DATA_SOURCE_NOT_FOUND 패키지 설정 누락": 1
+    "Delta Lake SparkSession configure_spark_with_delta_pip DATA_SOURCE_NOT_FOUND 패키지 설정 누락": 1,
+    "본문 중복 skip semantic-dup 임계값 오탐": 1
   },
-  "keywordSearched": 275,
-  "totalQueries": 1540
+  "keywordSearched": 276,
+  "totalQueries": 1541
 }
