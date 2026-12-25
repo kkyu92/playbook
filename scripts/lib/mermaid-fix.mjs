@@ -112,6 +112,29 @@ export function fixAndValidateMermaid(code, _filename) {
     fixed = fixed.replace(/(?<=\w)\{(?!\{)([^{}"\n]*[()][^{}"\n]*)\}(?!\})/g, '{"$1"}');
   }
 
+  // AUTO-FIX #5: 노드 id 와 모양 괄호 사이 공백 제거 — `AgentHarness ["x"]` → `AgentHarness["x"]`
+  // cycle 1924: 실제 파서가 이 공백을 거부하는데 생성 모델이 재시도 3회 모두 같은 형태로 내보내 scout 글이
+  // 버려졌다 (12-24 Firecracker/gVisor). subgraph 의 `subgraph id ["제목"]` 은 정상 문법이라 손대지 않는다.
+  // 줄 맨 앞과 화살표(`-->` `---` `==>` `-.->`, 뒤의 `|라벨|` 포함) 바로 뒤의 id 만 본다 —
+  // `A -- 설명 (x) --> B` 같은 엣지 설명 글은 `--` 뒤에 공백이 와서 해당하지 않는다.
+  // ⚠️ `&` 뒤는 보지 않는다: 엣지 설명·라벨 안의 `Analysis & Context (Logs)` 까지 `Context(Logs)` 로 붙였다
+  //    (첫 구현에서 기존 글 5편 손상). 따옴표 안 글자도 가려 두고 바꾼다.
+  if (/^\s*(?:%%[^\n]*\n\s*)*(?:graph|flowchart)\b/.test(fixed)) {
+    fixed = fixed
+      .split("\n")
+      .map((line) => {
+        if (/^\s*(?:subgraph|style|classDef|class|click|linkStyle|direction|end|%%)\b/.test(line)) return line;
+        const quoted = [];
+        const masked = line.replace(/"[^"\n]*"/g, (q) => `\u0000${quoted.push(q) - 1}\u0000`);
+        const out = masked.replace(
+          /(^\s*|(?:-{2,}>|={2,}>|-\.+->|-{3,}|={3,}|-\.+-)\s*(?:\|[^|\n]*\|\s*)?)([A-Za-z_][\w-]*)[ \t]+(?=[[({])/g,
+          "$1$2",
+        );
+        return out === masked ? line : out.replace(/\u0000(\d+)\u0000/g, (_, i) => quoted[i]);
+      })
+      .join("\n");
+  }
+
   const fixedLines = fixed.split("\n");
   const fixedContent = fixed;
   // 아래 2~4 번 검사는 flowchart 문법 (`[라벨]`, `-->|라벨|`) 기준이다. sequenceDiagram 메시지의 `f[x (y)]`,

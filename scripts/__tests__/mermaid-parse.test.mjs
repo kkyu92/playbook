@@ -121,3 +121,39 @@ describe("flowchart 전용 정규식 검사를 다른 다이어그램에 적용�
     expect(fixAndValidateMermaid(code).errors.length).toBeGreaterThan(0);
   });
 });
+
+describe("노드 id 와 모양 괄호 사이 공백 (cycle 1924)", () => {
+  // 12-24 scout: 생성 모델이 `AgentHarness ["..."]` 형태를 재시도 3회 모두 내보내 글이 버려졌다
+  it("실제 실패 블록 — 보정 전 파서 거부, 보정 후 통과", async () => {
+    const code =
+      'graph TD\n    subgraph Sys["System"]\n        AgentHarness ["AI Agent Harness"]\n        KVM ["KVM / Linux Kernel"]\n    end\n    AgentHarness --> KVM\n';
+    expect(await parseMermaid(code)).not.toBeNull();
+    expect(fix(code)).toContain('AgentHarness["AI Agent Harness"]');
+    expect(await parseMermaid(fix(code))).toBeNull();
+  });
+
+  it("화살표·라벨 뒤의 노드 정의도 보정", async () => {
+    const code = 'flowchart LR\n  A ("시작") -->|요청| B {"판단"}\n  B -.-> C [완료]\n';
+    const out = fix(code);
+    expect(out).toContain('A("시작") -->|요청| B{"판단"}');
+    expect(out).toContain('B -.-> C[완료]');
+    expect(await parseMermaid(out)).toBeNull();
+  });
+
+  it("subgraph id [제목]·엣지 설명 글·다른 종류는 그대로", async () => {
+    const sub = 'graph TD\n  subgraph core ["Core"]\n    A\n  end\n';
+    expect(fix(sub)).toBe(sub);
+    const edgeText = "graph TD\n  A -- 설명 (x) --> B\n";
+    expect(fix(edgeText)).toBe(edgeText);
+    // 첫 구현이 `&` 뒤를 노드로 봐서 이 글자들을 `Context(Logs)` 로 붙였다 (기존 글 5편)
+    const amp = 'graph TD\n  D -- Analysis & Context (Logs) --> E["Lookup & Traversal (x)"]\n  G --> H["a --> b (c)"]\n';
+    expect(fix(amp)).toBe(amp);
+    const seq = "sequenceDiagram\n  Alice ->> Bob: hi (x)\n";
+    expect(fix(seq)).toBe(seq);
+  });
+
+  it("두 번 돌려도 같은 결과", () => {
+    const code = 'graph TD\n  A ["x"] --> B ["y"]\n';
+    expect(fix(fix(code))).toBe(fix(code));
+  });
+});

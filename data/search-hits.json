@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1501,
+  "totalInvocations": 1503,
   "skipped": 33,
-  "searched": 1468,
+  "searched": 1470,
   "hit": 828,
-  "noMatch": 640,
-  "lastUpdated": "2026-12-25T19:21:11.944Z",
+  "noMatch": 642,
+  "lastUpdated": "2026-12-25T19:26:33.835Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -778,6 +778,18 @@
       "timestamp": "2026-12-25T19:10:08.175Z",
       "topScore": 0.5459,
       "mode": "keyword"
+    },
+    {
+      "query": "Mermaid 노드 id 공백 대괄호 Parse error 생성 검증 실패",
+      "timestamp": "2026-12-25T19:26:30.246Z",
+      "topScore": 0.5662,
+      "mode": "keyword"
+    },
+    {
+      "query": "Mermaid 구문 에러 자동 보정",
+      "timestamp": "2026-12-25T19:26:33.835Z",
+      "topScore": 0.553,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -816,8 +828,10 @@
     "scout 생성 글 원문 요약만 보고 사실 오류 범위 누락": 1,
     "Delta Lake SparkSession configure_spark_with_delta_pip DATA_SOURCE_NOT_FOUND 패키지 설정 누락": 1,
     "본문 중복 skip semantic-dup 임계값 오탐": 1,
-    "connections 15 cap 초과 병합 union": 1
+    "connections 15 cap 초과 병합 union": 1,
+    "Mermaid 노드 id 공백 대괄호 Parse error 생성 검증 실패": 1,
+    "Mermaid 구문 에러 자동 보정": 1
   },
-  "keywordSearched": 280,
-  "totalQueries": 1545
+  "keywordSearched": 282,
+  "totalQueries": 1547
 }

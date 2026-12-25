@@ -324,7 +324,8 @@ async function main() {
     console.warn(`   ⚠️ skip ${match.project_id} "${match.action_title}" — ${reason}. Gemini 환각 가능성`);
   }
 
-  console.log(`3️⃣ playbook entry 생성: ${plan.playbook.length}개`);
+  // 후보 수다 — 성공 수처럼 읽혀 12-24 실행(생성 실패 1건)이 "생성 1개" 로 보였다 (cycle 1924)
+  console.log(`3️⃣ playbook entry 후보: ${plan.playbook.length}개`);
   const entriesCreated = [];
   for (const { match: m, article } of plan.playbook) {
     console.log(`\n   🎓 ${m.action_title}`);
@@ -354,6 +355,10 @@ ${m.action_plan}`;
       console.error(`   ❌ entry 생성 실패: ${err.message}`);
       // E6: workflow 레벨에서 Issue 자동. 여기서는 log + continue.
     }
+  }
+
+  if (!dryRun && plan.playbook.length > 0) {
+    console.log(`   → 생성 ${entriesCreated.length} / 실패 ${plan.playbook.length - entriesCreated.length}`);
   }
 
   console.log(`\n4️⃣ 워커 Issue dispatch: ${plan.workers.length}개 매칭`);
