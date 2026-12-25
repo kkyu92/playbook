@@ -1,0 +1,87 @@
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { listFieldErrors, sanitizeListFields } from "../lib/frontmatter-lists.mjs";
+
+// cycle 1933: 목록 필드 타입 검사가 manifest 생성기에만 있어서, CI 가 빌드보다 먼저 돌리는
+// `lint:wiki --strict` 는 connections: [42] 에서 파일 이름 없는 TypeError 로 죽었다.
+// 문자열 한 줄이면 접두사 검사가 글자마다 경고를 49건 쏟았다.
+const REPO = process.cwd();
+const LINT = path.join(REPO, "scripts", "lint-content.mjs");
+
+describe("listFieldErrors / sanitizeListFields", () => {
+  it("문자열 배열·빈 값은 통과", () => {
+    expect(listFieldErrors({ tags: ["a"], connections: [], workers: undefined })).toEqual([]);
+    expect(listFieldErrors({ connections: null })).toEqual([]);
+  });
+
+  it("숫자·null 항목, 문자열 한 줄을 잡는다", () => {
+    expect(listFieldErrors({ connections: ["a/b", 42] })).toEqual([expect.stringContaining("connections")]);
+    expect(listFieldErrors({ connections: ["a/b", null] })).toHaveLength(1);
+    expect(listFieldErrors({ tags: "a, b" })).toEqual([expect.stringContaining('string "a, b"')]);
+  });
+
+  it("다른 검사용 값은 문자열만 남기고, 배열이 아니면 [] — 원본은 그대로", () => {
+    const data = { connections: ["a/b", 42], tags: "a, b", workers: ["w"] };
+    expect(sanitizeListFields(data)).toEqual({ connections: ["a/b"], tags: [], workers: ["w"] });
+    expect(data.connections).toEqual(["a/b", 42]);
+  });
+});
+
+describe("단일 정의 — manifest 생성기와 lint 가 같은 검사를 쓴다", () => {
+  it("generate-content-manifest 에 자체 목록 검사가 없다", () => {
+    const src = fs.readFileSync(path.join(REPO, "scripts", "generate-content-manifest.mjs"), "utf-8");
+    expect(src).toContain("listFieldErrors(data)");
+    expect(src).not.toContain("must be a list of strings");
+  });
+});
+
+describe("lint-content --strict — 목록 필드 타입", () => {
+  let dir;
+  beforeAll(() => {
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), "lint-lists-"));
+    fs.mkdirSync(path.join(dir, "src", "lib"), { recursive: true });
+    fs.copyFileSync(path.join(REPO, "src", "lib", "schema.ts"), path.join(dir, "src", "lib", "schema.ts"));
+  });
+  afterAll(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+  function lint(connections, args = ["--strict"]) {
+    fs.rmSync(path.join(dir, "content"), { recursive: true, force: true });
+    const write = (slug, conn) => {
+      const file = path.join(dir, "content", "agents", `${slug}.mdx`);
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, `---\ntitle: ${slug}\ncategory: agents\ndate: "2026-12-01"\ntags: [x]\ndescription: d\nstatus: complete\nconnections: ${conn}\n---\n본문\n`);
+    };
+    write("a", connections);
+    write("b", "[agents/a]");
+    return spawnSync("node", [LINT, ...args], { cwd: dir, encoding: "utf-8" });
+  }
+
+  it("정상 목록이면 목록 필드 0건", () => {
+    const r = lint("[agents/b]");
+    expect(r.stdout).toContain("Bad List Field:      0건");
+  });
+
+  it("숫자 항목이면 TypeError 대신 글 이름과 함께 strict 실패", () => {
+    const r = lint("[agents/b, 42]");
+    expect(r.stderr).not.toContain("TypeError");
+    expect(r.stdout).toContain("agents/a: connections must be a list of strings");
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("bad-list-field=1");
+  });
+
+  it("문자열 한 줄이면 글자마다 접두사 경고를 내지 않는다", () => {
+    const r = lint("agents/b");
+    expect(r.stdout).toContain("Conn Prefix Missing: 0건");
+    expect(r.stderr).toContain("bad-list-field=1");
+  });
+
+  it("--fix-* 는 잘못된 항목을 조용히 지우지 않고 멈춘다", () => {
+    const r = lint("[agents/b, 42]", ["--fix-orphans"]);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("content/agents/a.mdx");
+    expect(fs.readFileSync(path.join(dir, "content", "agents", "a.mdx"), "utf-8")).toContain("connections: [agents/b, 42]");
+  });
+});

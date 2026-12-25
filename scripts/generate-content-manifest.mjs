@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { CATEGORIES, CATEGORY_LABELS } from "./lib/categories.mjs";
 import { loadMdxEntries } from "./lib/fs-helpers.mjs";
+import { listFieldErrors } from "./lib/frontmatter-lists.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const OUTPUT_FILE = path.join(
@@ -80,17 +81,8 @@ function validateFrontmatter(data, filePath) {
     errors.push(`date must be a quoted "YYYY-MM-DD" string, got: ${shown} (${data.date instanceof Date ? "unquoted → YAML Date" : typeof data.date})`);
   }
 
-  // 목록 필드는 문자열 배열이어야 한다 (src/lib/schema.ts 의 z.array(z.string()) 과 같은 기준).
-  // 문자열 한 줄을 적으면 connections 는 글자마다 그래프 노드가 생기고(c, o, n, ...),
-  // tags 문자열은 summary-card 의 tags.map 에서 화면이 죽는다 (cycle 1885).
-  for (const field of ["tags", "connections", "workers"]) {
-    const v = data[field];
-    if (v === undefined || v === null) continue;
-    if (!Array.isArray(v) || v.some((x) => typeof x !== "string")) {
-      const shown = Array.isArray(v) ? JSON.stringify(v) : `${typeof v} ${JSON.stringify(v)}`;
-      errors.push(`${field} must be a list of strings like [a, b], got: ${shown}`);
-    }
-  }
+  // 목록 필드는 문자열 배열이어야 한다 — 기준·이유는 lib/frontmatter-lists.mjs (lint-content 와 공용, cycle 1885·1933)
+  errors.push(...listFieldErrors(data));
 
   if (data.category && !CATEGORIES.includes(data.category)) {
     errors.push(

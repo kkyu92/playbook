@@ -3,6 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 import { findMdxFiles } from "./lib/fs-helpers.mjs";
 import { checkConnectionPrefix } from "./lib/develop-cycle-hub-check.mjs";
+import { listFieldErrors, sanitizeListFields } from "./lib/frontmatter-lists.mjs";
 import { detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { findNearDuplicatePairs, excludeReviewedPairs, NEAR_DUP_THRESHOLD } from "./lib/entry-dedup.mjs";
 import { findSemanticDuplicatePairs, countSemanticBacklog, rankByMergeLikelihood, groupPairsByTopic, findTopicClusters, TOPIC_MIN_MEMBERS, takeWholeGroups, describePair, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
@@ -86,7 +87,10 @@ function loadEntries() {
       .relative(CONTENT_DIR, filePath)
       .replace(/\.mdx$/, "")
       .replace(/\\/g, "/");
-    return { slug, frontmatter: data, filePath, body: content };
+    // cycle 1933: connections: [42] 같은 값이 checkConnectionPrefix 에서 파일 이름 없는 TypeError 로 lint 를 멈췄다
+    // (CI 는 빌드보다 lint --strict 를 먼저 돌려 manifest 생성기의 친절한 오류까지 못 갔다). 오류는 따로 보고하고,
+    // 다른 검사에는 문자열 배열로 맞춘 값을 넘긴다.
+    return { slug, frontmatter: sanitizeListFields(data), filePath, body: content, listErrors: listFieldErrors(data) };
   });
 }
 
@@ -401,6 +405,14 @@ function printBulkSection(title, items, formatItem, footer, full) {
 
 function main() {
   const entries = loadEntries();
+  // --fix-* 는 정리된 frontmatter 로 connections 줄을 다시 쓴다 — 잘못된 항목이 조용히 사라지지 않게 먼저 멈춘다
+  const fixMode = process.argv.some((a) => a.startsWith("--fix-"));
+  const listErrorsForFix = entries.filter((e) => e.listErrors.length > 0);
+  if (fixMode && listErrorsForFix.length > 0) {
+    for (const e of listErrorsForFix) console.error(`❌ ${path.relative(process.cwd(), e.filePath)}: ${e.listErrors.join("; ")}`);
+    console.error("목록 필드를 [a, b] 형식으로 먼저 고친 뒤 다시 실행");
+    process.exit(1);
+  }
   const orphans = checkOrphans(entries);
 
   if (process.argv.includes("--fix-orphans")) {
@@ -431,6 +443,7 @@ function main() {
   }
 
   const connPrefixWarnings = checkConnectionPrefix(entries);
+  const badLists = entries.flatMap((e) => e.listErrors.map((error) => ({ slug: e.slug, error })));
   const brokenBodyLinks = findBrokenBodyLinks(entries);
   const slugMentions = findSlugMentions(entries);
   // strict 는 링크로 바꿀 수 있는데 안 바꾼 언급만. 대상이 없는 언급(보관·삭제 사례 기록 등)은 보고만.
@@ -477,6 +490,7 @@ function main() {
   console.log("═".repeat(50));
   console.log(`Total entries: ${entries.length}`);
   console.log("");
+  console.log(`${sym(badLists.length)} Bad List Field:      ${badLists.length}건 (tags/connections/workers 가 문자열 배열이 아님 — 빌드 실패)`);
   console.log(`${sym(orphans.length)} Orphan Links:        ${orphans.length}건`);
   console.log(`${sym(connPrefixWarnings.length)} Conn Prefix Missing: ${connPrefixWarnings.length}건 (category/ 접두사 없는 connections)`);
   console.log(`${sym(isolated.length)} Isolated Nodes:      ${isolated.length}건`);
@@ -504,6 +518,7 @@ function main() {
   console.log(`${newPatterns.length === 0 ? "  " : "💡"} Pattern Candidates:  ${newPatterns.length}건 신규 / ${patterns.length}건 전체 (Journal 태그 ${PATTERN_MIN_COUNT}회+)`);
   console.log("");
 
+  printSection("Bad List Field (문자열 배열이 아닌 목록 필드)", badLists, (b) => `${b.slug}: ${b.error}`, "💡 [a, b] 형식으로 — 숫자·빈 항목은 따옴표 문자열로 바꾸거나 지운다");
   printSection("Orphans (참조하지만 엔트리 없음)", orphans, (o) => `${o.from} → ${o.to}`);
   printSection("Conn Prefix Missing (category/ 접두사 없는 connections — orphan 원인)", connPrefixWarnings, (w) => `${w.entry}: connections 에 '${w.connection}' — <category>/${w.connection} 형식 필요`);
   printSection("Isolated (connections 없음)", isolated, (s) => s);
@@ -558,9 +573,9 @@ function main() {
   // --strict 모드 — orphan/isolated > 0 이면 exit 1 (회귀 가드)
   // ci.yml 이 PR 과 main push 마다 실행 → LLM 이 만든 잘못된 connections·깨진 본문 차단
   const strict = process.argv.includes("--strict");
-  if (strict && (orphans.length > 0 || isolated.length > 0 || selfLinks.length > 0 || archivedLinks.length > 0 || brokenChains.length > 0 || brokenBodyLinks.length > 0 || slugMentionCount > 0 || connPrefixWarnings.length > 0 || invalidEnum.length > 0 || categoryDir.length > 0 || malformedBody.length > 0 || missingRaw.length > 0 || staleRaw.length > 0)) {
+  if (strict && (badLists.length > 0 || orphans.length > 0 || isolated.length > 0 || selfLinks.length > 0 || archivedLinks.length > 0 || brokenChains.length > 0 || brokenBodyLinks.length > 0 || slugMentionCount > 0 || connPrefixWarnings.length > 0 || invalidEnum.length > 0 || categoryDir.length > 0 || malformedBody.length > 0 || missingRaw.length > 0 || staleRaw.length > 0)) {
     console.error("");
-    console.error(`❌ STRICT MODE FAIL — orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}, self-links=${selfLinks.length}, archived-links=${archivedLinks.length}, broken-merge-chain=${brokenChains.length}, broken-body-links=${brokenBodyLinks.length}, slug-mentions=${slugMentionCount}, invalid-enum=${invalidEnum.length}, category-dir=${categoryDir.length}, malformed-body=${malformedBody.length}, missing-raw=${missingRaw.length}, stale-raw-path=${staleRaw.length}`);
+    console.error(`❌ STRICT MODE FAIL — bad-list-field=${badLists.length}, orphans=${orphans.length}, conn-prefix-missing=${connPrefixWarnings.length}, isolated=${isolated.length}, self-links=${selfLinks.length}, archived-links=${archivedLinks.length}, broken-merge-chain=${brokenChains.length}, broken-body-links=${brokenBodyLinks.length}, slug-mentions=${slugMentionCount}, invalid-enum=${invalidEnum.length}, category-dir=${categoryDir.length}, malformed-body=${malformedBody.length}, missing-raw=${missingRaw.length}, stale-raw-path=${staleRaw.length}`);
     console.error("   회귀 가드: connections 변경 후 재검증 필요. orphan/isolated/conn-prefix 0 이어야 통과.");
     process.exit(1);
   }
