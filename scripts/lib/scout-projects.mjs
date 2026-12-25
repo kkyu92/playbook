@@ -59,6 +59,7 @@ export const PROJECTS = [
 - ffmpeg 합성 (배경 이미지 Cloudflare Workers AI + 음성 + 자막 burn-in) → 1920×1080 mp4
 - 예정: 썸네일, YouTube 업로드, self-hosted cron
 실행 환경: 로컬 macOS + SQLite(drizzle) + Next.js. 직접 운영하는 서버 없음
+제약: 대본·음성·자막이 전부 한국어 — 한국어를 지원하지 않는 TTS·LLM 은 후보가 아니다. 대본 품질(7500자+ 한국어 장문)이 우선이라 로컬 소형 LLM 으로 바꾸는 제안은 맞지 않는다. 새 macOS 버전에서만 되는 기능은 실행 장비 OS 를 먼저 확인할 것 (cycle 1930: Kokoro TTS·로컬 추론 모델·macOS 27 전용 VM 스냅샷 3건 기각)
 관심: 스크레이핑 안정성, LLM 장문 대본 품질, TTS/자막 파이프라인, ffmpeg 영상 합성, YouTube API, 생성형 이미지`,
   },
 ];
