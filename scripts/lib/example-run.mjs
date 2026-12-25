@@ -31,7 +31,7 @@ const SAFE_MODULES = [
   "abc", "asyncio", "base64", "bisect", "collections", "contextlib", "copy", "dataclasses", "datetime", "decimal",
   "difflib", "enum", "fractions", "functools", "hashlib", "heapq", "hmac", "itertools", "json", "math", "operator",
   "pprint", "queue", "random", "re", "secrets", "statistics", "string", "struct", "textwrap", "threading", "time",
-  "types", "typing", "uuid", "weakref", "zlib", "concurrent", "graphlib", "numbers", "array", "logging", "traceback",
+  "types", "typing", "unicodedata", "uuid", "weakref", "zlib", "concurrent", "graphlib", "numbers", "array", "logging", "traceback",
 ];
 
 const PY_SAFETY = `
@@ -219,4 +219,18 @@ export function findOutputMismatches(body) {
     fs.rmSync(cwd, { recursive: true, force: true });
   }
   return result;
+}
+
+/**
+ * 출력 블록이 붙었는데 import 때문에 실행 대조를 못 한 예제 (cycle 1915).
+ * 생성 모델은 아무것도 실행하지 않으므로 이 출력은 검증 안 된 추측이다 — PySpark 글 2편(1914·1915)의 출력 표가 실제 show() 와 달랐고,
+ * 그중 하나는 코드가 첫 줄부터 실패하는데도 정상 출력을 붙이고 있었다. 실행 대조가 되는 표준 모듈만 출력 블록을 허용한다.
+ * 시간·난수로 출력이 흔들려 건너뛴 경우는 코드를 돌려 본 것이라 넣지 않는다.
+ * @param {{skipped: Array<{line: number, reason: string}>}} run findOutputMismatches 결과
+ * @returns {Array<{line: number, module: string}>}
+ */
+export function findUnverifiableOutputs(run) {
+  return run.skipped
+    .filter((s) => s.reason.startsWith("import "))
+    .map((s) => ({ line: s.line, module: s.reason.slice("import ".length) }));
 }

@@ -35,62 +35,77 @@ graph TD
     style D fill:#bbf,stroke:#333,stroke-width:2px
 ```
 
-아래는 Python과 PySpark 환경에서 Delta Lake를 활용해 LLM 학습 데이터셋의 버전을 관리하고 타임 트래블 쿼리를 수행하는 실제 코드 예제이다. 표준 라이브러리 및 호환 패키지를 사용하여 데이터 프레임을 기록하고 특정 버전으로 조회한다.
+아래는 PySpark 에서 Delta Lake 로 LLM 학습 데이터셋의 버전을 관리하고 타임 트래블 쿼리를 수행하는 예제이다. `pip install delta-spark` (PySpark 가 함께 설치된다) 와 Java 17 이상이 필요하고, 첫 실행 때 Delta jar 를 Maven 에서 내려받는다. delta-spark 4.5 · PySpark 4.3 에서 실행한 출력을 붙였다.
 
 ```python
 from pyspark.sql import SparkSession
+from delta import configure_spark_with_delta_pip
 from delta.tables import DeltaTable
 
+TABLE_PATH = "/tmp/delta-llm-dataset"
+
 # SparkSession 및 Delta 지원 설정
-spark = SparkSession.builder \
+builder = SparkSession.builder \
     .appName("LLMDatasetVersionControl") \
     .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension") \
-    .config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog") \
-    .getOrCreate()
+    .config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog")
+# pip 로 설치한 delta-spark 의 jar 를 Spark 에 붙인다 — 빠지면 DATA_SOURCE_NOT_FOUND: delta
+spark = configure_spark_with_delta_pip(builder).getOrCreate()
 
 # 초기 LLM 학습 데이터셋 생성 및 저장 (Version 0)
 initial_data = [
     (1, "The quick brown fox jumps over the lazy dog.", "clean"),
-    (2, "Machine learning pipelines require strict reproducibility.", "clean")
+    (2, "Machine learning pipelines require strict reproducibility.", "clean"),
 ]
-df_v1 = spark.createDataFrame(initial_data, ["id", "text", "status"])
-df_v1.write.format("delta").mode("overwrite").save("/tmp/delta-llm-dataset")
+df_v0 = spark.createDataFrame(initial_data, ["id", "text", "status"])
+df_v0.write.format("delta").mode("overwrite").save(TABLE_PATH)
 
-# 데이터셋 업데이트 (정제 필터 추가, Version 1)
-deltaTable = DeltaTable.forPath(spark, "/tmp/delta-llm-dataset")
+# 데이터셋 업데이트 (검수 표시, Version 1)
+deltaTable = DeltaTable.forPath(spark, TABLE_PATH)
 deltaTable.update(
     condition="id = 1",
-    set={"status": "verified"}
+    # 값은 SQL 식이다 — 따옴표 없이 "verified" 를 주면 같은 이름의 열을 찾다 UNRESOLVED_COLUMN 으로 실패
+    set={"status": "'verified'"},
 )
 
-# 최신 버전 데이터 조회
+# 최신 버전 데이터 조회 (행 순서는 파일 순서라 정렬해서 본다)
 print("--- Latest Version (v1) ---")
-spark.read.format("delta").load("/tmp/delta-llm-dataset").show(truncate=False)
+spark.read.format("delta").load(TABLE_PATH).orderBy("id").show(truncate=False)
 
 # 타임 트래블을 이용한 이전 버전(Version 0) 데이터 조회
 print("--- Time Travel: Version 0 ---")
-df_historical = spark.read.format("delta").option("versionAsOf", 0).load("/tmp/delta-llm-dataset")
-df_historical.show(truncate=False)
+df_historical = spark.read.format("delta").option("versionAsOf", 0).load(TABLE_PATH)
+df_historical.orderBy("id").show(truncate=False)
+
+# 어떤 작업이 어느 버전을 만들었는지 — 학습 실행 기록에 함께 남길 값
+deltaTable.history().select("version", "operation").orderBy("version").show()
 
 spark.stop()
 ```
 
 ```text
 --- Latest Version (v1) ---
-+---+---------------------------------------------------+-------+
-|id |text                                               |status |
-+---+---------------------------------------------------+-------+
-|1  |The quick brown fox jumps over the lazy dog.       |verified|
-|2  |Machine learning pipelines require strict reproducibility.|clean  |
-+---+---------------------------------------------------+-------+
++---+----------------------------------------------------------+--------+
+|id |text                                                      |status  |
++---+----------------------------------------------------------+--------+
+|1  |The quick brown fox jumps over the lazy dog.              |verified|
+|2  |Machine learning pipelines require strict reproducibility.|clean   |
++---+----------------------------------------------------------+--------+
 
 --- Time Travel: Version 0 ---
-+---+---------------------------------------------------+-------+
-|id |text                                               |status |
-+---+---------------------------------------------------+-------+
-|1  |The quick brown fox jumps over the lazy dog.       |clean  |
-|2  |Machine learning pipelines require strict reproducibility.|clean  |
-+---+---------------------------------------------------+-------+
++---+----------------------------------------------------------+------+
+|id |text                                                      |status|
++---+----------------------------------------------------------+------+
+|1  |The quick brown fox jumps over the lazy dog.              |clean |
+|2  |Machine learning pipelines require strict reproducibility.|clean |
++---+----------------------------------------------------------+------+
+
++-------+---------+
+|version|operation|
++-------+---------+
+|      0|    WRITE|
+|      1|   UPDATE|
++-------+---------+
 ```
 
 ## 트레이드오프

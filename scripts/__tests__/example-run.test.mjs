@@ -4,7 +4,7 @@
  */
 import fs from "node:fs";
 import { describe, it, expect } from "vitest";
-import { findExamplePairs, findOutputMismatches, normalizeOutput } from "../lib/example-run.mjs";
+import { findExamplePairs, findOutputMismatches, findUnverifiableOutputs, normalizeOutput } from "../lib/example-run.mjs";
 
 const doc = (code, out, between = "") =>
   `본문\n\n\`\`\`python\n${code}\n\`\`\`\n${between}\n\`\`\`text\n${out}\n\`\`\`\n`;
@@ -149,5 +149,29 @@ describe("findExamplePairs", () => {
     const broken = body.replace("        worker.active += 1           #", "        pass  #");
     expect(broken).not.toBe(body);
     expect(findOutputMismatches(broken).mismatches).toHaveLength(1);
+  });
+});
+
+describe("findUnverifiableOutputs (cycle 1915)", () => {
+  const SPARK = 'from pyspark.sql import SparkSession\nspark = SparkSession.builder.getOrCreate()\nspark.range(1).show()';
+
+  it("실행 대조를 못 하는 import 뒤에 붙은 출력 블록을 잡는다", () => {
+    const run = findOutputMismatches(doc(SPARK, "+---+\n| id|\n+---+\n|  0|\n+---+"));
+    expect(findUnverifiableOutputs(run)).toEqual([{ line: 3, module: "pyspark.sql" }]);
+    const os = findOutputMismatches(doc("import os\nprint(os.sep)", "/"));
+    expect(findUnverifiableOutputs(os)).toEqual([{ line: 3, module: "os" }]);
+  });
+
+  it("출력 블록 없는 외부 패키지 예제, 실행 대조된 예제, 출력이 흔들려 건너뛴 예제는 잡지 않는다", () => {
+    expect(findUnverifiableOutputs(findOutputMismatches(`본문\n\n\`\`\`python\n${SPARK}\n\`\`\`\n`))).toEqual([]);
+    expect(findUnverifiableOutputs(findOutputMismatches(doc("print(1)", "1")))).toEqual([]);
+    const flaky = findOutputMismatches(doc("import random\nprint(random.random())", "0.5"));
+    expect(flaky.skipped).toEqual([{ line: 3, reason: "실행마다 출력이 다름" }]);
+    expect(findUnverifiableOutputs(flaky)).toEqual([]);
+  });
+
+  it("unicodedata 는 실행 대조 대상이다", () => {
+    const r = findOutputMismatches(doc('import unicodedata\nprint(unicodedata.normalize("NFC", "e\\u0301") == "\\u00e9")', "True"));
+    expect(r).toMatchObject({ checked: 1, mismatches: [], skipped: [] });
   });
 });
