@@ -120,6 +120,15 @@ describe("applyMermaidAutoFix — 치환 문자열 특수 패턴 무해화", () 
     expect(r.body.startsWith("앞\n```mermaid")).toBe(true);
   });
 
+  it("~~~mermaid 도 고치고, ~~~ 안의 ```mermaid 예시는 건드리지 않는다 (cycle 1932)", () => {
+    const example = "~~~md\n```mermaid\ngraph TD\n  A[x (y)] --> B\n```\n~~~\n";
+    const body = "앞\n\n" + example + "\n~~~mermaid\ngraph TD\n  C[p (q)] --> D\n~~~\n뒤";
+    const r = applyMermaidAutoFix(body);
+    expect(r.autoFixed).toBe(true);
+    expect(r.body).toContain(example);
+    expect(r.body).toContain('~~~mermaid\ngraph TD\n  C["p (q)"] --> D\n~~~\n뒤');
+  });
+
   it("수정할 것 없으면 원문 그대로", () => {
     const body = "```mermaid\ngraph TD\n  A --> B\n```";
     const r = applyMermaidAutoFix(body);

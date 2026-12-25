@@ -14,30 +14,19 @@
  * - bash 는 `<자리표시자>` 가 리다이렉션으로 읽혀 오탐이 대부분이라 보지 않는다.
  */
 import { spawnSync } from "node:child_process";
+import { extractFencedBlocks } from "./md-fences.mjs";
 
 const JS_LANGS = new Set(["js", "javascript", "mjs", "jsx", "ts", "typescript", "tsx"]);
 const JSX_LANGS = new Set(["js", "javascript", "mjs", "jsx"]);
 const ELLIPSIS = /\.\.\.(?![\w$([{'"`])/;
 
-/** 펜스 블록 추출 — 닫는 펜스는 여는 펜스보다 짧지 않아야 한다 (CommonMark). line 은 여는 펜스의 1-based 행. */
+/**
+ * 펜스 블록 추출 — md-fences 공용 규칙 (``` 와 ~~~, 닫는 펜스는 같은 문자·여는 길이 이상).
+ * line 은 여는 펜스의 1-based 행. 이전 자체 구현은 ``` 만 봐서 ~~~python 은 검사 밖,
+ * ~~~ 안의 ```python 예시는 검사 대상이었다 (cycle 1932).
+ */
 export function extractCodeBlocks(body) {
-  const lines = body.split("\n");
-  const blocks = [];
-  for (let i = 0; i < lines.length; i++) {
-    const open = lines[i].match(/^(\s*)(`{3,})([\w+#-]*)/);
-    if (!open) continue;
-    const [, indent, fence, lang] = open;
-    const code = [];
-    let j = i + 1;
-    for (; j < lines.length; j++) {
-      const close = lines[j].match(/^\s*(`{3,})\s*$/);
-      if (close && close[1].length >= fence.length) break;
-      code.push(lines[j].startsWith(indent) ? lines[j].slice(indent.length) : lines[j]);
-    }
-    blocks.push({ lang: lang.toLowerCase(), line: i + 1, code: code.join("\n") });
-    i = j;
-  }
-  return blocks;
+  return extractFencedBlocks(body).map((b) => ({ lang: b.lang.match(/^[\w+#-]*/)[0].toLowerCase(), line: b.line, code: b.code }));
 }
 
 const PY_CHECK = `

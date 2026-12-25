@@ -43,3 +43,53 @@ export function mapProse(body, fn) {
     .map((seg, i) => (i % 2 === 1 ? seg : fn(seg)))
     .join("");
 }
+
+/**
+ * 펜스 코드 블록 목록 (cycle 1932). 화면(remark → language-<lang>) 과 같은 규칙:
+ * lang = 정보 문자열 첫 단어 (대소문자 그대로), ``` 와 ~~~ 둘 다, 안 닫히면 끝까지.
+ * code 는 여는 펜스의 들여쓰기만큼 각 줄 앞 공백을 걷어내고 닫는 펜스는 뺀다.
+ * line 은 여는 펜스의 1-based 행. 이전엔 validate-content·generate-lesson 의 Mermaid 검사와
+ * code-syntax 가 ``` 만 봐서 ~~~ 블록은 검사 밖, ~~~ 안의 ``` 예시는 진짜 블록으로 취급했다.
+ */
+export function extractFencedBlocks(body) {
+  const blocks = [];
+  let line = 1;
+  splitFences(body).forEach((seg, i) => {
+    if (i % 2 === 1) {
+      const lines = seg.replace(/\n$/, "").split("\n");
+      const [, indent, fence, info] = lines[0].match(/^([ \t]*)(`{3,}|~{3,})(.*)$/);
+      let inner = lines.slice(1);
+      const close = (inner[inner.length - 1] ?? "").trim();
+      const closed = close.length >= fence.length && close === fence[0].repeat(close.length);
+      if (closed) inner = inner.slice(0, -1);
+      const strip = (l) => {
+        let k = 0;
+        while (k < indent.length && (l[k] === " " || l[k] === "\t")) k++;
+        return l.slice(k);
+      };
+      blocks.push({
+        lang: info.trim().split(/\s+/)[0] || "",
+        fence,
+        line,
+        code: inner.map(strip).join("\n"),
+        openLine: lines[0],
+        closeLine: closed ? lines[lines.length - 1] : null,
+      });
+    }
+    line += (seg.match(/\n/g) || []).length;
+  });
+  return blocks;
+}
+
+/** 코드 블록마다 fn(block) 을 불러 반환한 문자열(없으면 원래 블록) 로 바꿔 잇는다 */
+export function mapFencedBlocks(body, fn) {
+  const blocks = extractFencedBlocks(body);
+  let k = 0;
+  return splitFences(body)
+    .map((seg, i) => {
+      if (i % 2 === 0) return seg;
+      const out = fn(blocks[k++], seg);
+      return out == null ? seg : out;
+    })
+    .join("");
+}

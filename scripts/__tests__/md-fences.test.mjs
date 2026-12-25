@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { splitFences, stripFences, mapProse } from "../lib/md-fences.mjs";
+import { splitFences, stripFences, mapProse, extractFencedBlocks, mapFencedBlocks } from "../lib/md-fences.mjs";
 import { extractInternalHrefs, applyBodyLinkFixes } from "../lib/body-links.mjs";
 import { findUnsourcedIdentifiers } from "../lib/unsourced-identifiers.mjs";
 import { stripYearAnchorCliche } from "../lib/year-anchor-cliche.mjs";
@@ -38,5 +38,23 @@ describe("~~~ 펜스 안은 소비 lib 가 건드리지 않는다", () => {
   it("year-anchor-cliche: 코드 안 문구는 바꾸지 않는다", () => {
     expect(stripYearAnchorCliche(TILDE)).toEqual({ fixed: TILDE, count: 0 });
     expect(stripYearAnchorCliche("2026년 현재, 값\n`2026년 현재, x`").fixed).toBe("최근 값\n`2026년 현재, x`");
+  });
+});
+
+describe("extractFencedBlocks / mapFencedBlocks (cycle 1932)", () => {
+  const BODY = "a\n```mermaid\ngraph TD\n```\n\n~~~md\n```mermaid\nNOT\n```\n~~~\n\n  ~~~mermaid title\n  graph LR\n  ~~~\n```py\nx=1\n";
+
+  it("``` 와 ~~~ 블록을 화면과 같은 규칙으로 뽑는다 — ~~~ 안 ``` 예시는 블록 아님, 안 닫힌 블록은 끝까지", () => {
+    expect(extractFencedBlocks(BODY).map((b) => [b.lang, b.line, b.code, b.closeLine])).toEqual([
+      ["mermaid", 2, "graph TD", "```"],
+      ["md", 6, "```mermaid\nNOT\n```", "~~~"],
+      ["mermaid", 12, "graph LR", "  ~~~"],
+      ["py", 15, "x=1", null],
+    ]);
+  });
+
+  it("고른 블록만 바꾸고 나머지는 원문 그대로", () => {
+    const out = mapFencedBlocks(BODY, (b) => (b.lang === "py" ? "```py\nx = 2\n" : null));
+    expect(out).toBe(BODY.replace("x=1\n", "x = 2\n"));
   });
 });

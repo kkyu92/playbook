@@ -21,6 +21,7 @@ import { analyzeCoverage } from "./coverage-analyzer.mjs";
 import { KNOWLEDGE_CATEGORIES, CATEGORY_LABELS } from "./lib/categories.mjs";
 import { validateMdxContent, detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
+import { extractFencedBlocks, mapFencedBlocks } from "./lib/md-fences.mjs";
 import { parseMermaid } from "./lib/mermaid-parse.mjs";
 import { findCodeSyntaxErrors, restoreFStringPlaceholders } from "./lib/code-syntax.mjs";
 import { findAssumedImports, findMissingPackages } from "./lib/example-packages.mjs";
@@ -264,12 +265,15 @@ export function slugifyTitle(title) {
 export function applyMermaidAutoFix(body) {
   const issues = [];
   let autoFixed = false;
-  const out = body.replace(/```mermaid\n([\s\S]*?)```/g, (whole, code) => {
-    const result = fixAndValidateMermaid(code);
+  // ``` 와 ~~~ 둘 다, ~~~ 안의 ```mermaid 예시는 건드리지 않는다 (cycle 1932)
+  const out = mapFencedBlocks(body, (block) => {
+    if (block.lang !== "mermaid") return null;
+    const result = fixAndValidateMermaid(block.code + "\n");
     for (const e of result.errors) issues.push(`Mermaid line ~${e.line}: ${e.message}`);
-    if (!result.autoFixed) return whole;
+    if (!result.autoFixed) return null;
     autoFixed = true;
-    return "```mermaid\n" + result.fixed + "```";
+    const fixed = result.fixed.endsWith("\n") ? result.fixed : result.fixed + "\n";
+    return block.openLine + "\n" + fixed + (block.closeLine == null ? "" : block.closeLine + "\n");
   });
   return { body: out, autoFixed, issues };
 }
@@ -418,8 +422,8 @@ ${ENTRY_FORMAT_INSTRUCTIONS}`;
         for (const w of v.jsxWarnings) {
           issues.push(`Line ~${w.line}: ${w.message}`);
         }
-        for (const [, code] of payload.body.matchAll(/```mermaid\n([\s\S]*?)```/g)) {
-          const err = await parseMermaid(code);
+        for (const { code } of extractFencedBlocks(payload.body).filter((b) => b.lang === "mermaid")) {
+          const err = await parseMermaid(code + "\n");
           if (err) issues.push(`Mermaid 구문 에러 (블록 ${err.line}번째 줄): ${err.message}`);
         }
         // 코드 예제 문법 — 활성 글 42건이 깨진 채 통과했음 (cycle 1750)

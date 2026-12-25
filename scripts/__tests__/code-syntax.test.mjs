@@ -71,6 +71,13 @@ describe("findCodeSyntaxErrors", () => {
 });
 
 describe("extractCodeBlocks", () => {
+  it("~~~python 도 검사하고 ~~~ 안의 ```python 예시는 검사하지 않는다 (cycle 1932)", async () => {
+    const body = "~~~md\n```python\ndef broken(:\n```\n~~~\n\n~~~python\nif x\n~~~\n";
+    expect(extractCodeBlocks(body).map((b) => [b.lang, b.line])).toEqual([["md", 1], ["python", 7]]);
+    const [errs] = await findCodeSyntaxErrors([body]);
+    expect(errs.map((e) => e.line)).toEqual([8]);
+  });
+
   it("백틱 4개 펜스 안의 3개 펜스는 내용으로 본다", () => {
     const blocks = extractCodeBlocks('````python\nx = """\n```js\n1\n```\n"""\n````\n\n```json\n{}\n```');
     expect(blocks.map((b) => [b.lang, b.line])).toEqual([["python", 1], ["json", 9]]);
