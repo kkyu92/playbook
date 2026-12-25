@@ -37,3 +37,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/find-failing-workflows.mjs
+
+      # 워크플로는 정상인데 입력이 끊긴 경우. moneyball worker-lesson 이 12-10 이후 15일 0건이었지만
+      # auto-ingest 는 incident 로 계속 돌아 위 단계로는 볼 수 없었다 (cycle 1923). 앞 단계가 실패해도 실행.
+      - name: Report workers whose lesson inflow stopped
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/find-silent-inflow.mjs
