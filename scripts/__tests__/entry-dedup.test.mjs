@@ -23,6 +23,21 @@ describe("entry-dedup", () => {
     )).toBe(1);
   });
 
+  it("영문만 4글자 꼬리는 단어로 본다 — 꼬리를 뗀 slug 가 목록에 있을 때만 충돌 접미사 (cycle 1918)", () => {
+    // 이전: -auth / -cron 을 접미사로 떼서 1.0 → 다른 주제 생성 후보가 근사 중복 skip
+    expect(findNearDuplicateSlug("agents/webhook-retry-queue-auth", ["agents/webhook-retry-queue-cron"])).toBeNull();
+    expect([...slugTokens("data-engineering/on-device-vector-db-jit-semantic-search-lsm-hnsw")]).toContain("hnsw");
+    expect([...slugTokens("journal/playbook-journal-060-cycle-1550")]).toContain("1550");
+    // 실측 충돌 fagy (영문만) — 원본이 목록에 있으면 뗀다
+    const known = new Set(["agents/multi-agent-task-delegation-coordination-patterns"]);
+    expect(slugSimilarity("agents/multi-agent-task-delegation-coordination-patterns-fagy",
+      "agents/multi-agent-task-delegation-coordination-patterns", known)).toBe(1);
+    expect(findNearDuplicatePairs([
+      "agents/multi-agent-task-delegation-coordination-patterns-fagy",
+      "agents/multi-agent-task-delegation-coordination-patterns",
+    ])[0].score).toBe(1);
+  });
+
   it("실측 중복: 꼬리 단어 1개 차이 (-pipeline) 는 임계값 이상", () => {
     expect(slugSimilarity(
       "data-engineering/llm-finetuning-high-quality-dataset-refinement-pipeline",

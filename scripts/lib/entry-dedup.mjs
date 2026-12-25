@@ -9,6 +9,10 @@
  *
  * 판정: 카테고리 prefix 와 충돌 접미사 `-xxxx` 를 떼고, 범용어 (llm, ai, patterns, design ...) 를
  * 빼고 남은 의미 토큰 집합의 Jaccard.
+ * 충돌 접미사는 마지막 4글자 토큰이 (a) 영문·숫자가 섞였거나 (b) 그 토큰을 뗀 slug 가 비교 목록에 있을
+ * 때만 뗀다 (cycle 1918). 4글자 꼬리를 무조건 떼던 시절엔 지금까지 만든 4글자 꼬리 slug 44개 중
+ * 진짜 충돌은 5개뿐이고 39개 (`-hnsw` `-bias` `-code` `-trap` `-loop` `-1550` ...) 는 주제어를 잃었다 —
+ * `x-y-z-auth` 와 `x-y-z-cron` 이 1.0 으로 같은 주제 판정.
  * 임계값 근거 (2026-12-10 active 1089건 동일 카테고리 pair 실측):
  *   1.0 = 35쌍 — 전부 어순/범용어만 다른 같은 주제 (예: multi-llm-external-api-harness-integration-patterns
  *         vs multi-llm-external-api-integration-harness-patterns)
@@ -26,17 +30,27 @@ const STOP_WORDS = new Set([
   "system", "systems", "and", "for", "the", "of", "with", "in", "a", "to",
 ]);
 
-const COLLISION_SUFFIX_RE = /-[a-z0-9]{4}$/;
+const COLLISION_SUFFIX_RE = /-([a-z0-9]{4})$/;
+// resolveCollisionSlug 의 접미사 = Date.now().toString(36) 끝 4자. 영문·숫자가 섞이면 단어일 리 없다
+const MIXED_ALNUM_RE = /^(?=.*[a-z])(?=.*[0-9])/;
 
-/** "category/topic-slug" 또는 "topic-slug" → 의미 토큰 Set */
-export function slugTokens(slug) {
-  const topic = String(slug ?? "").split("/").pop().replace(COLLISION_SUFFIX_RE, "");
+/**
+ * "category/topic-slug" 또는 "topic-slug" → 의미 토큰 Set
+ * @param {Set<string>} [known] — 비교 목록. 꼬리를 뗀 slug 가 여기 있으면 충돌 접미사로 본다
+ */
+export function slugTokens(slug, known) {
+  const full = String(slug ?? "");
+  let topic = full.split("/").pop();
+  const m = topic.match(COLLISION_SUFFIX_RE);
+  if (m && (MIXED_ALNUM_RE.test(m[1]) || known?.has(full.slice(0, -m[0].length)))) {
+    topic = topic.slice(0, -m[0].length);
+  }
   return new Set(topic.split("-").filter((w) => w && !STOP_WORDS.has(w)));
 }
 
-export function slugSimilarity(a, b) {
-  const A = slugTokens(a);
-  const B = slugTokens(b);
+export function slugSimilarity(a, b, known) {
+  const A = slugTokens(a, known);
+  const B = slugTokens(b, known);
   if (A.size === 0 || B.size === 0) return 0;
   let inter = 0;
   for (const t of A) if (B.has(t)) inter++;
@@ -51,13 +65,14 @@ export function slugSimilarity(a, b) {
  */
 export function findNearDuplicateSlug(slug, existingSlugs, threshold = NEAR_DUP_THRESHOLD) {
   const cat = slug.split("/")[0];
+  const known = new Set(existingSlugs);
   let best = null;
   for (const other of existingSlugs) {
     // 정확 일치도 중복으로 센다 — 호출측 (generate-lesson) 의 slug 는 아직 저장 전 후보라
     // 목록 안의 같은 slug 는 "자기 자신" 이 아니라 기존 entry. 이걸 건너뛰던 탓에 정확 충돌이
     // `-xxxx` 접미사로 저장됨 (cycle 1657: 12-11~14 h7hc / li7y / w9o7).
     if (other.split("/")[0] !== cat) continue;
-    const score = slugSimilarity(slug, other);
+    const score = slugSimilarity(slug, other, known);
     if (score >= threshold && (!best || score > best.score)) best = { slug: other, score };
   }
   return best;
@@ -75,11 +90,12 @@ export function findNearDuplicatePairs(slugs, threshold = NEAR_DUP_THRESHOLD) {
     if (!byCat.has(cat)) byCat.set(cat, []);
     byCat.get(cat).push(s);
   }
+  const known = new Set(slugs);
   const pairs = [];
   for (const list of byCat.values()) {
     for (let i = 0; i < list.length; i++) {
       for (let j = i + 1; j < list.length; j++) {
-        const score = slugSimilarity(list[i], list[j]);
+        const score = slugSimilarity(list[i], list[j], known);
         if (score >= threshold) pairs.push({ a: list[i], b: list[j], score });
       }
     }
