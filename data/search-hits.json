@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1498,
+  "totalInvocations": 1499,
   "skipped": 33,
-  "searched": 1465,
-  "hit": 825,
+  "searched": 1466,
+  "hit": 826,
   "noMatch": 640,
-  "lastUpdated": "2026-12-25T19:10:08.176Z",
+  "lastUpdated": "2026-12-25T19:13:15.842Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -563,7 +563,8 @@
     "agents/ai-agent-artifacts-local-hosting-validation-pipeline": 1,
     "journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle-": 1,
     "journal/playbook-journal-017-agent-loop-cron-develop-cycle-skill-manual-trigger": 1,
-    "solutions/llm-generation/2026-12-26-unverifiable-output-block": 2
+    "solutions/llm-generation/2026-12-26-unverifiable-output-block": 2,
+    "harness-engineering/backfill-bidirectional-curate-pass-pattern": 1
   },
   "noMatchQueries": [
     {
@@ -817,6 +818,6 @@
     "본문 중복 skip semantic-dup 임계값 오탐": 1,
     "connections 15 cap 초과 병합 union": 1
   },
-  "keywordSearched": 277,
-  "totalQueries": 1542
+  "keywordSearched": 278,
+  "totalQueries": 1543
 }

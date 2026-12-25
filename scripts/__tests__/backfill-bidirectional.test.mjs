@@ -31,11 +31,19 @@ describe("planBackfill (cycle 1846)", () => {
     expect(evictions).toEqual([]);
   });
 
-  it("원래부터 cap 을 넘던 entry 는 여전히 cap 까지 줄인다", () => {
+  it("원래부터 cap 을 넘던 entry 는 깎지 않고 반대편 연결도 지우지 않는다 (cycle 1921)", () => {
     const over = Array.from({ length: MAX_CONNECTIONS + 2 }, (_, i) => `a/n${i}`);
     const entries = [e("a/hub", over), ...over.map((s) => e(s, ["a/hub"]))];
     const { working, evictions } = planBackfill(entries);
-    expect(conns(working, "a/hub")).toHaveLength(MAX_CONNECTIONS);
-    expect(evictions).toHaveLength(2);
+    expect(conns(working, "a/hub")).toEqual(over);
+    expect(evictions).toEqual([]);
+    for (const s of over) expect(conns(working, s)).toEqual(["a/hub"]);
+  });
+
+  it("원래부터 cap 을 넘던 entry 에는 역방향을 더 넣지 않는다", () => {
+    const over = Array.from({ length: MAX_CONNECTIONS + 1 }, (_, i) => `a/n${i}`);
+    const entries = [e("a/hub", over), e("a/x", ["a/hub"]), ...over.map((s) => e(s))];
+    const { working } = planBackfill(entries);
+    expect(conns(working, "a/hub")).toEqual(over);
   });
 });

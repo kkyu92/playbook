@@ -5,7 +5,8 @@
  * 목적:
  *   1. 기존 entries 의 connections 양방향 정규화 (A → B 면 B → A 도)
  *   2. source 필드 없는 entry 에 "manual" 명시 주입
- *   3. MAX_CONNECTIONS 15 초과 시 가장 오래된 last_verified 기준 축출
+ *   3. 이번 실행이 MAX_CONNECTIONS 15 를 넘긴 만큼만 가장 오래된 last_verified 기준 축출
+ *      (원래부터 15 를 넘던 글은 그대로 둔다 — cycle 1921)
  *
  * 보관(archived) entry 는 건드리지 않는다 (cycle 1846):
  *   보관 글의 connections 는 활성 글을 가리킨 채 남아 있다. 이를 뒤집어 역방향을 채우면
@@ -13,7 +14,8 @@
  *   그래서 역방향 추가·축출은 활성 entry 사이에서만 한다.
  * 역방향 링크는 상대 entry 에 자리(MAX_CONNECTIONS 미만)가 있을 때만 넣는다 (cycle 1846):
  *   예전에는 일단 넣고 cap 초과분을 last_verified 순으로 축출해, 사람이 고른 기존 연결
- *   227개가 새 역방향 링크에 밀려 지워졌다. 축출은 원래부터 cap 을 넘던 entry 에만 남는다.
+ *   227개가 새 역방향 링크에 밀려 지워졌다. 원래부터 cap 을 넘던 entry 도 이제는 깎지 않는다 (cycle 1921 —
+ *   그 초과분은 사람이 합친 연결이고, 깎을 때 반대편 글의 연결까지 같이 지워졌다).
  *
  * 특성:
  *   - Idempotent: 2회 실행 = 1회 결과 동일

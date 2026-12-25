@@ -48,11 +48,20 @@ export function planBackfill(entries, log = () => {}) {
       }
     }
   }
-  // Step 3: cap 초과 축출 (반대편도 제거)
+  // Step 3: 이번 계획이 만든 cap 초과분만 축출 (반대편도 제거).
+  // 원래부터 cap 을 넘던 글은 그 길이를 한도로 본다 (cycle 1921). 그 초과분은 머지 union·curate 통합처럼
+  // 사람이 합친 연결이고, 예전에는 여기서 cap 까지 깎으면서 반대편 글이 직접 걸어 둔 연결까지 지웠다
+  // (2026-12-26 dry-run: 5편에서 12개 축출, 그중 4개는 한도 안의 상대 글 쪽 연결). generate-lesson 의
+  // 역링크 한도(cycle 1920)와 같은 규칙. Step 2 가 가득 찬 글에 넣지 않으므로 지금은 축출이 일어나지 않는다 —
+  // Step 2 규칙이 바뀌어도 새 초과분만 잘리도록 남겨 둔 안전망이다.
   const evictions = [];
   for (const w of working) {
     if (w.archived) continue;
-    while (w.newConnections.length > MAX_CONNECTIONS) {
+    const before = Array.isArray(w.original.frontmatter.connections)
+      ? w.original.frontmatter.connections.length
+      : 0;
+    const limit = Math.max(MAX_CONNECTIONS, before);
+    while (w.newConnections.length > limit) {
       const candidates = w.newConnections
         .map((slug) => {
           const ent = bySlug.get(slug)?.original;
