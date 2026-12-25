@@ -4,7 +4,7 @@
  */
 import fs from "node:fs";
 import { describe, it, expect } from "vitest";
-import { findExamplePairs, findOutputMismatches, findUnverifiableOutputs, normalizeOutput } from "../lib/example-run.mjs";
+import { findExamplePairs, findOutputMismatches, findUncheckedLanguageOutputs, findUnverifiableOutputs, normalizeOutput } from "../lib/example-run.mjs";
 
 const doc = (code, out, between = "") =>
   `본문\n\n\`\`\`python\n${code}\n\`\`\`\n${between}\n\`\`\`text\n${out}\n\`\`\`\n`;
@@ -173,5 +173,30 @@ describe("findUnverifiableOutputs (cycle 1915)", () => {
   it("unicodedata 는 실행 대조 대상이다", () => {
     const r = findOutputMismatches(doc('import unicodedata\nprint(unicodedata.normalize("NFC", "e\\u0301") == "\\u00e9")', "True"));
     expect(r).toMatchObject({ checked: 1, mismatches: [], skipped: [] });
+  });
+});
+
+describe("findUncheckedLanguageOutputs (cycle 1916)", () => {
+  const pair = (lang, code, out, between = "") => `본문\n\n\`\`\`${lang}\n${code}\n\`\`\`\n${between}\n\`\`\`text\n${out}\n\`\`\`\n`;
+
+  it("python 외 언어 예제가 출력하고 바로 뒤에 출력 블록이 붙으면 잡는다", () => {
+    expect(findUncheckedLanguageOutputs(pair("javascript", "console.log(1)", "1"))).toEqual([{ line: 3, lang: "javascript" }]);
+    expect(findUncheckedLanguageOutputs(pair("ts", "process.stdout.write('a')", "a", "출력:"))).toEqual([{ line: 3, lang: "ts" }]);
+    expect(findUncheckedLanguageOutputs(pair("kotlin", 'println("x")', "x"))).toEqual([{ line: 3, lang: "kotlin" }]);
+    expect(findUncheckedLanguageOutputs(pair("go", 'fmt.Println("x")', "x"))).toEqual([{ line: 3, lang: "go" }]);
+  });
+
+  it("출력하지 않는 코드 뒤 체크리스트, python·bash, 헤딩으로 떨어진 블록은 잡지 않는다", () => {
+    expect(findUncheckedLanguageOutputs(pair("typescript", "const a = 1;", "□ 경계값 테스트 추가"))).toEqual([]);
+    expect(findUncheckedLanguageOutputs(pair("python", "print(1)", "1"))).toEqual([]);
+    expect(findUncheckedLanguageOutputs(pair("bash", "echo hi", "hi"))).toEqual([]);
+    expect(findUncheckedLanguageOutputs(pair("javascript", "console.log(1)", "1", "## 다음 절"))).toEqual([]);
+  });
+
+  it("실제 글: 손으로 쓴 TS 예제 뒤 체크리스트는 통과하고, 생성 글의 지어낸 진단 출력 형태는 잡힌다", () => {
+    const hand = fs.readFileSync("content/evaluation/ml-pipeline-normalization-range-assumption.mdx", "utf8");
+    expect(findUncheckedLanguageOutputs(hand)).toEqual([]);
+    const jsx = "import React from 'react';\nconst A = () => { console.log('x'); return null; };";
+    expect(findUncheckedLanguageOutputs(pair("jsx", jsx, "React Doctor Report:\nOverall Score: 60/100", "진단 출력은 다음과 유사할 수 있습니다:"))).toEqual([{ line: 3, lang: "jsx" }]);
   });
 });

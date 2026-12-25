@@ -107,22 +107,47 @@ export function normalizeOutput(s) {
 
 /**
  * python 블록과 바로 뒤 출력 블록 쌍.
- * @returns {Array<{line: number, code: string, expected: string}>} line = python 여는 펜스 행 (1-based)
+ * @returns {Array<{line: number, lang: string, code: string, expected: string}>} line = python 여는 펜스 행 (1-based)
  */
 export function findExamplePairs(body) {
+  return pairsOf(body, (lang) => lang === "python" || lang === "py");
+}
+
+function pairsOf(body, isCodeLang) {
   const lines = body.split("\n");
   const blocks = extractCodeBlocks(body);
   const pairs = [];
   for (let i = 0; i + 1 < blocks.length; i++) {
     const b = blocks[i];
     const next = blocks[i + 1];
-    if ((b.lang !== "python" && b.lang !== "py") || !OUTPUT_LANGS.has(next.lang)) continue;
+    if (!isCodeLang(b.lang) || !OUTPUT_LANGS.has(next.lang)) continue;
     const end = b.line + b.code.split("\n").length + 1; // 닫는 펜스 행
     const between = lines.slice(end, next.line - 1).filter((l) => l.trim());
     if (between.length > 2 || between.some((l) => /^\s*#/.test(l))) continue;
-    pairs.push({ line: b.line, code: b.code, expected: next.code });
+    pairs.push({ line: b.line, lang: b.lang, code: b.code, expected: next.code });
   }
   return pairs;
+}
+
+// 실행 대조를 하지 않는 언어. bash·sh 는 뺐다 — 설치 명령 뒤 로그처럼 사람이 붙인 출력이 흔하고, 명령 출력은 환경마다 다르다
+const UNCHECKED_LANGS = new Set([
+  "javascript", "js", "jsx", "mjs", "typescript", "ts", "tsx", "kotlin", "kt", "java", "go", "golang",
+  "rust", "rs", "swift", "csharp", "cs", "c#", "cpp", "c++", "c", "ruby", "rb", "php", "scala", "dart",
+]);
+// 표준 출력으로 무언가를 내보내는 호출 — 없으면 뒤 text 블록은 출력이 아니라 체크리스트·설명이다
+const PRINTS = /\b(console\.(log|info|warn|error|table)|process\.stdout\.write|print(ln|f)?|fmt\.(Print|Fprint)\w*|System\.out\.\w+|puts|echo|Console\.Write\w*|std::cout|cout|dbg!)\s*[(<!]?/;
+
+/**
+ * python 이 아닌 언어의 예제 바로 뒤에 붙은 출력 블록 (cycle 1916).
+ * 1915 는 python 의 외부 패키지 예제만 막았다. js/ts 등은 아예 실행하지 않으므로 출력 블록이 붙으면 전부 검증 안 된 추측이다 —
+ * 활성 글 중 이렇게 생성된 쌍 3개 (ternlight·typesafe·trueforge) 가 모두 없는 패키지·지어낸 출력이었고, 1783·1784 에서 사람이 고쳤다.
+ * 코드가 아무것도 출력하지 않으면 뒤 블록은 출력이 아니므로 넘긴다.
+ * @returns {Array<{line: number, lang: string}>}
+ */
+export function findUncheckedLanguageOutputs(body) {
+  return pairsOf(body, (lang) => UNCHECKED_LANGS.has(lang))
+    .filter((p) => PRINTS.test(p.code))
+    .map((p) => ({ line: p.line, lang: p.lang }));
 }
 
 function skipReasons(codes) {

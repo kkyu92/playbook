@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1494,
+  "totalInvocations": 1495,
   "skipped": 33,
-  "searched": 1461,
-  "hit": 823,
+  "searched": 1462,
+  "hit": 824,
   "noMatch": 638,
-  "lastUpdated": "2026-12-25T18:29:53.005Z",
+  "lastUpdated": "2026-12-25T18:38:41.022Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -562,7 +562,8 @@
     "evaluation/pr-test-verification-ai-human-code-review": 3,
     "agents/ai-agent-artifacts-local-hosting-validation-pipeline": 1,
     "journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle-": 1,
-    "journal/playbook-journal-017-agent-loop-cron-develop-cycle-skill-manual-trigger": 1
+    "journal/playbook-journal-017-agent-loop-cron-develop-cycle-skill-manual-trigger": 1,
+    "solutions/llm-generation/2026-12-26-unverifiable-output-block": 1
   },
   "noMatchQueries": [
     {
@@ -802,6 +803,6 @@
     "scout 생성 글 원문 요약만 보고 사실 오류 범위 누락": 1,
     "Delta Lake SparkSession configure_spark_with_delta_pip DATA_SOURCE_NOT_FOUND 패키지 설정 누락": 1
   },
-  "keywordSearched": 273,
-  "totalQueries": 1538
+  "keywordSearched": 274,
+  "totalQueries": 1539
 }

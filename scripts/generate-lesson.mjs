@@ -24,7 +24,7 @@ import { fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
 import { parseMermaid } from "./lib/mermaid-parse.mjs";
 import { findCodeSyntaxErrors, restoreFStringPlaceholders } from "./lib/code-syntax.mjs";
 import { findAssumedImports, findMissingPackages } from "./lib/example-packages.mjs";
-import { findOutputMismatches, findUnverifiableOutputs } from "./lib/example-run.mjs";
+import { findOutputMismatches, findUncheckedLanguageOutputs, findUnverifiableOutputs } from "./lib/example-run.mjs";
 import { CURRENT_MODEL_IDS, findRetiredModelUsage } from "./lib/retired-models.mjs";
 import { generateWithValidation } from "./lib/llm-gen-validate.mjs";
 import { ENTRY_FORMAT_INSTRUCTIONS, parseEntryResponse } from "./lib/entry-response.mjs";
@@ -330,7 +330,7 @@ ${slugList || "(없음)"}
    - Claude 호출 예제: 응답은 content 에서 type 이 "text" 인 블록을 골라 읽고 (content[0] 은 thinking 블록일 수 있음), temperature·top_p·budget_tokens 는 넣지 않는다 (400 오류)
    - 예제에서 import 하거나 설치하는 npm·PyPI 패키지는 실제로 있는 이름만 쓴다 (생성 후 레지스트리에서 확인해 거부됨). 소개하는 제품의 패키지 이름을 모르면 지어내지 말고 표준 라이브러리나 알려진 패키지로 쓴다. "가정된 SDK", "Hypothetical" 주석을 붙여도 거부됨. 제품의 API 주소·클래스·메서드도 원문에서 확인한 것만 쓴다 (주소를 지어내면 API 키가 남의 서버로 간다)
    - 코드 블록은 표기한 언어의 문법에 맞아야 한다 (생성 후 검사에서 거부됨). 의사코드는 \`\`\`text, 주석 있는 JSON 은 \`\`\`jsonc. 코드 안에 \`\`\` 가 들어가면 바깥 펜스를 백틱 4개로
-   - python 예제를 표준 라이브러리만으로 실행되게 쓰면, 바로 뒤에 \`\`\`text 블록으로 그 실행 출력을 붙인다 (생성 후 실제로 실행해 대조하고, 다르거나 출력 블록이 없으면 거부됨). 입력은 주제의 동작이 실제로 일어나게 짠다: 분배 예제면 작업이 둘 이상에 나뉘고, 충돌 해결 예제면 쓰기가 실제로 겹치고, 분기 예제면 양쪽 경로가 모두 실행되게. 출력이 의도와 다르면 출력 블록이 아니라 코드를 고친다. 외부 패키지(pyspark·pandas 등)나 os·subprocess·sqlite3 처럼 실행 대조를 안 하는 모듈을 쓰는 예제에는 출력 블록을 붙이지 않는다 — 실행해 볼 수 없어 지어낸 출력이 되고, 생성 후 거부된다
+   - python 예제를 표준 라이브러리만으로 실행되게 쓰면, 바로 뒤에 \`\`\`text 블록으로 그 실행 출력을 붙인다 (생성 후 실제로 실행해 대조하고, 다르거나 출력 블록이 없으면 거부됨). 입력은 주제의 동작이 실제로 일어나게 짠다: 분배 예제면 작업이 둘 이상에 나뉘고, 충돌 해결 예제면 쓰기가 실제로 겹치고, 분기 예제면 양쪽 경로가 모두 실행되게. 출력이 의도와 다르면 출력 블록이 아니라 코드를 고친다. 외부 패키지(pyspark·pandas 등)나 os·subprocess·sqlite3 처럼 실행 대조를 안 하는 모듈을 쓰는 예제에는 출력 블록을 붙이지 않는다 — 실행해 볼 수 없어 지어낸 출력이 되고, 생성 후 거부된다. javascript·typescript 등 python 이 아닌 언어의 예제와 도구 실행 결과(CLI 진단 보고서 등)에도 출력 블록을 붙이지 않는다 — 같은 이유로 거부된다
 
 2. title: 구어체/요청문 제거, "핵심 키워드 — 부제" 형식
 3. description: 한 줄 요약
@@ -443,6 +443,10 @@ ${ENTRY_FORMAT_INSTRUCTIONS}`;
         }
         for (const u of findUnverifiableOutputs(run)) {
           issues.push(`python 예제 (${u.line}행) 가 ${u.module} 를 써서 실행 대조를 못 하는데 \`\`\`text 출력 블록이 붙어 있음 — 검증 안 된 출력은 지워라 (출력을 보여야 하면 파일·프로세스·네트워크를 안 쓰는 표준 라이브러리 예제로)`);
+        }
+        // js/ts 등은 실행 대조를 안 하므로 출력 블록은 전부 추측이다 (cycle 1916 — 생성 글 4편 모두 지어낸 출력)
+        for (const u of findUncheckedLanguageOutputs(payload.body)) {
+          issues.push(`${u.lang} 예제 (${u.line}행) 뒤에 \`\`\`text 출력 블록이 붙어 있음 — python 외 언어는 실행 대조를 안 해 검증 안 된 출력이다. 지워라 (출력을 보여야 하면 표준 라이브러리만 쓰는 python 예제로)`);
         }
         for (const line of run.unpaired) {
           issues.push(`python 예제 (${line}행) 가 무언가를 출력하는데 바로 뒤 \`\`\`text 출력 블록이 없음 — 실행 출력을 붙여라`);
