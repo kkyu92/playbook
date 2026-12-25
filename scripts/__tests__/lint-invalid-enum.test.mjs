@@ -66,4 +66,29 @@ describe("lint-content — frontmatter enum 검사 (status/source)", () => {
     expect(r.stdout).toContain("agents/a — status: published");
     expect(r.status).toBe(1);
   });
+
+  // cycle 1925: type 은 lint·validate·manifest 셋 다 검사하지 않아 `type: blah` 가 통과했다
+  it("type 이 enum 밖이면 strict 실패", () => {
+    const r = lint(dir, {
+      a: entry("a", "b", "status: complete\ntype: blah"),
+      b: entry("b", "a", "status: complete\ntype: til"),
+    });
+    expect(r.stdout).toContain("agents/a — type: blah (허용: entry/til)");
+    expect(r.stdout).not.toContain("agents/b — type");
+    expect(r.status).toBe(1);
+  });
+
+  // cycle 1925: frontmatter 만 있는 글이 모든 검사를 통과해 빈 페이지로 나갔다
+  it("본문이 비었거나 헤딩뿐이면 strict 실패", () => {
+    const head = (slug, other) => entry(slug, other, "status: complete").split("---\n본문")[0] + "---\n";
+    const r = lint(dir, {
+      a: head("a", "b"),
+      b: head("b", "a") + "\n## 제목만\n\n",
+      c: entry("c", "a", "status: complete"),
+    });
+    expect(r.stdout).toContain("agents/a — 본문 비어 있음");
+    expect(r.stdout).toContain("agents/b — 본문 비어 있음");
+    expect(r.stdout).not.toContain("agents/c — 본문 비어 있음");
+    expect(r.status).toBe(1);
+  });
 });

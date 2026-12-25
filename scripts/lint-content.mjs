@@ -54,18 +54,19 @@ const NOISE_TAGS = loadNoiseTags();
 const SCHEMA_FILE = path.join(process.cwd(), "src", "lib", "schema.ts");
 // source 도 같은 구조 (cycle 1833): 사이클이 쓴 글 139편이 source 에 explore-idea·harness-engineering 등
 // 카테고리·체인 이름을 적어, 대시보드 Source Mix·Growth 에서 128편이 빠지고 admin 편집이 400 으로 막혔다.
+// type 도 같은 구조 (cycle 1925): lint·validate·manifest 셋 다 type 을 안 봐서 `type: blah` 가 전부 통과했다.
 function loadSchemaEnums() {
   try {
     const src = fs.readFileSync(SCHEMA_FILE, "utf-8");
     const out = {};
-    for (const field of ["status", "source"]) {
+    for (const field of ["status", "source", "type"]) {
       const m = src.match(new RegExp(`\\b${field}:\\s*z\\.enum\\(\\[([^\\]]+)\\]\\)`));
       if (!m) throw new Error(`frontmatterSchema.${field} z.enum 패턴 미발견`);
       out[field] = new Set([...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]));
     }
     return out;
   } catch (err) {
-    console.warn(`[lint-content] enum 로드 실패 — status/source 검사 skip: ${err.message}`);
+    console.warn(`[lint-content] enum 로드 실패 — status/source/type 검사 skip: ${err.message}`);
     return null;
   }
 }
@@ -265,7 +266,7 @@ function checkInProgressOldEntries(entries) {
 }
 
 function checkInvalidEnums(entries, enums) {
-  // frontmatter status/source 가 schema enum 밖 → manifest 는 통과시키지만 admin API 편집 시 safeParse 실패.
+  // frontmatter status/source/type 가 schema enum 밖 → manifest 는 통과시키지만 admin API 편집 시 safeParse 실패.
   // status 는 prod 필터 (draft/archived 제외) 우회, source 는 대시보드 집계 누락. 미지정은 default 라 정상.
   // journal 제외: append-only 정책 — 5월 Gemini 산출 published/stable/done 13건은 동결 유산.
   if (!enums) return [];
@@ -311,6 +312,8 @@ function checkMalformedBody(entries) {
       if (collapsed) out.push({ slug: e.slug, issue: collapsed });
       const truncated = detectTruncatedBody(e.body || "");
       if (truncated) out.push({ slug: e.slug, issue: truncated });
+      // cycle 1925: frontmatter 만 있고 본문이 빈 글은 lint·validate·manifest 를 모두 통과해 빈 페이지로 나갔다.
+      if (!(e.body || "").split("\n").some((l) => l.trim() && !/^\s*#{1,6}(\s|$)/.test(l))) out.push({ slug: e.slug, issue: "본문 비어 있음 (헤딩 외 내용 없음)" });
       const { count } = normalizeNestedHeadings(e.body || "");
       if (count > 0) out.push({ slug: e.slug, issue: `중첩 헤딩 ${count}건 (\`### ## X\` / \`**## X**\`)` });
       return out;
@@ -484,10 +487,10 @@ function main() {
   console.log(`${sym(slugMentionCount)} Slug Mentions:       ${slugMentionCount}건 (본문이 다른 글을 백틱 코드로 적음 — 눌리지 않음, journal 제외)${slugMentionUnresolved ? ` + 대상 없는 언급 ${slugMentionUnresolved}건 (보고만)` : ""}`);
   console.log(`${sym(stale.length)} Stale:               ${stale.length}건 (confidence<3, ${STALE_DAYS}일+)`);
   console.log(`${sym(inProgress.length)} Long In-Progress:    ${inProgress.length}건 (${STALE_DAYS}일+)`);
-  console.log(`${sym(invalidEnum.length)} Invalid Enum:        ${invalidEnum.length}건 (status/source 가 schema enum 밖, journal 제외)`);
+  console.log(`${sym(invalidEnum.length)} Invalid Enum:        ${invalidEnum.length}건 (status/source/type 가 schema enum 밖, journal 제외)`);
   console.log(`${sym(categoryDir.length)} Category≠Folder:     ${categoryDir.length}건 (frontmatter category 가 content/<폴더> 와 다름)`);
   console.log(`${sym(knowledgeInReports.length)} Knowledge in Reports: ${knowledgeInReports.length}건 (생성기 글이 주간 리포트 폴더에 — 중복 검사 밖)`);
-  console.log(`${sym(malformedBody.length)} Malformed Body:      ${malformedBody.length}건 (줄바꿈 소실 / 중첩 헤딩 / 잘림(열린 펜스·빈 끝 소절·문장 중간), journal·archived 제외)`);
+  console.log(`${sym(malformedBody.length)} Malformed Body:      ${malformedBody.length}건 (빈 본문 / 줄바꿈 소실 / 중첩 헤딩 / 잘림(열린 펜스·빈 끝 소절·문장 중간), journal·archived 제외)`);
   console.log(`${sym(missingRaw.length)} Missing Raw Source:  ${missingRaw.length}건 (raw_source 가 가리키는 원본 파일 없음)`);
   console.log(`${sym(staleRaw.length)} Stale Raw Path:      ${staleRaw.length}건 (원본은 있지만 raw_source 경로가 틀림)`);
   console.log(`${sym(nearDups.length)} Near-Duplicate:      ${nearDups.length}쌍 (slug 의미 토큰 Jaccard ≥ ${NEAR_DUP_THRESHOLD}, 같은 카테고리)`);
@@ -536,7 +539,7 @@ function main() {
   printSection("Long In-Progress (status 변경 또는 보강)", inProgress, (s) => `${s.slug} — ${s.days}일 전 작성, 여전히 in-progress`);
   printSection("Category ≠ Folder (frontmatter category 가 폴더와 다름 — 다른 카테고리 목록에 섞임)", categoryDir, (c) => `${c.slug} — category: ${c.category} (폴더: ${c.dir})`);
   printSection("Knowledge in Reports (생성기 글이 reports/ 에 — 지식 카테고리로 이동 또는 보관)", knowledgeInReports, (k) => `${k.slug} — source: ${k.source}`);
-  printSection("Invalid Enum (status/source 가 schema enum 밖)", invalidEnum, (s) => `${s.slug} — ${s.field}: ${s.value} (허용: ${[...s.allowed].join("/")})`);
+  printSection("Invalid Enum (status/source/type 가 schema enum 밖)", invalidEnum, (s) => `${s.slug} — ${s.field}: ${s.value} (허용: ${[...s.allowed].join("/")})`);
   printSection("Malformed Body (LLM 본문 구조 결함)", malformedBody, (m) => `${m.slug} — ${m.issue}`);
   printSection("Missing Raw Source (원본 파일 없음)", missingRaw, (m) => `${m.slug} → ${m.raw}`, "💡 글만 옮기고 원본을 빠뜨린 경우 — 원래 PR 브랜치 (refs/pull/<번호>/head) 나 git history 에서 raw-sources/ 파일을 복구");
   printSection("Stale Raw Path (경로 틀림)", staleRaw, (m) => `${m.slug}: ${m.raw} → ${m.actual}`, "💡 node scripts/raw-archive.mjs 가 실제 위치로 고친다");

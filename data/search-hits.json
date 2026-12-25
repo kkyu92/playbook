@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1503,
+  "totalInvocations": 1504,
   "skipped": 33,
-  "searched": 1470,
+  "searched": 1471,
   "hit": 828,
-  "noMatch": 642,
-  "lastUpdated": "2026-12-25T19:26:33.835Z",
+  "noMatch": 643,
+  "lastUpdated": "2026-12-25T19:33:10.950Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -790,6 +790,12 @@
       "timestamp": "2026-12-25T19:26:33.835Z",
       "topScore": 0.553,
       "mode": "keyword"
+    },
+    {
+      "query": "frontmatter enum 검사 누락 빈 본문 lint strict",
+      "timestamp": "2026-12-25T19:33:10.949Z",
+      "topScore": 0.4614,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -830,8 +836,9 @@
     "본문 중복 skip semantic-dup 임계값 오탐": 1,
     "connections 15 cap 초과 병합 union": 1,
     "Mermaid 노드 id 공백 대괄호 Parse error 생성 검증 실패": 1,
-    "Mermaid 구문 에러 자동 보정": 1
+    "Mermaid 구문 에러 자동 보정": 1,
+    "frontmatter enum 검사 누락 빈 본문 lint strict": 1
   },
-  "keywordSearched": 282,
-  "totalQueries": 1547
+  "keywordSearched": 283,
+  "totalQueries": 1548
 }
