@@ -2,6 +2,16 @@
   "_comment": "gap-pull 이 본문 중복으로 버린 주제 — 다음 실행의 주제 추천 프롬프트에 넣어 같은 주제 재추천을 막는다 (generate-lesson.mjs auto, cycle 1919). 막은 글(duplicateOf)이 사라지면 자동 제거.",
   "rejected": [
     {
+      "date": "2026-12-25",
+      "topicText": "Room DB FTS5와 온디바이스 Vector Search를 결합한 모바일 하이브리드 검색 구현 방법",
+      "duplicateOf": "android-ai/android-room-db-on-device-vector-search-rag"
+    },
+    {
+      "date": "2026-12-25",
+      "topicText": "Tailwind CSS 컨테이너 쿼리와 Web Components를 결합한 AI 위젯 격리 패턴",
+      "duplicateOf": "frontend-ai/css-container-queries-component-responsive-design"
+    },
+    {
       "date": "2026-12-24",
       "topicText": "Web Worker를 활용한 브라우저 환경 온디바이스 LLM 메인스레드 차단 방지 패턴",
       "duplicateOf": "frontend-ai/offline-first-pwa-webassembly-small-llm"
