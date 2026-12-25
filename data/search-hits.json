@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1491,
+  "totalInvocations": 1492,
   "skipped": 33,
-  "searched": 1458,
-  "hit": 821,
+  "searched": 1459,
+  "hit": 822,
   "noMatch": 637,
-  "lastUpdated": "2026-12-24T19:32:15.893Z",
+  "lastUpdated": "2026-12-25T18:21:38.196Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -435,7 +435,7 @@
     "harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns": 1,
     "harness-engineering/llm-app-deployment-scaling-design-patterns": 1,
     "data-engineering/rag-unstructured-data-preprocessing-optimization": 2,
-    "solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed": 11,
+    "solutions/ci-github-actions/2026-12-15-notify-workers-label-create-error-swallowed": 12,
     "frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns": 2,
     "frontend-ai/real-time-ai-interactive-frontend-components": 1,
     "frontend-ai/ai-powered-personalized-ux-implementation": 2,
@@ -795,6 +795,6 @@
     "scout 생성 글 출처 사실 불일치 모델 ID 예제": 1,
     "scout 생성 글 원문 요약만 보고 사실 오류 범위 누락": 1
   },
-  "keywordSearched": 270,
-  "totalQueries": 1535
+  "keywordSearched": 271,
+  "totalQueries": 1536
 }

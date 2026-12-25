@@ -48,40 +48,54 @@ spark = SparkSession.builder \
     .appName("LLMLogAnonymizationPipeline") \
     .getOrCreate()
 
-def mask_sensitive_data(text: str) -> str:
-    if not text:
-        return text
-    # 이메일 주소 마스킹 패턴
-    text = re.sub(r'([a-zA-Z0-9_.+-]+)@([a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+)', r'[EMAIL_MASKED]', text)
-    # API 키 / 토큰 패턴 (sk-ant- 등)
-    text = re.sub(r'(sk-ant-[a-zA-Z0-9\-_]{20,})', r'[API_KEY_MASKED]', text)
-    # 주민등록번호 패턴
-    text = re.sub(r'\d{6}-[1-4]\d{6}', r'[REGID_MASKED]', text)
-    return text
+EMAIL = re.compile(r'[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+')
+API_KEY = re.compile(r'sk-ant-[a-zA-Z0-9\-_]{20,}')
+# 앞뒤가 숫자가 아닐 때만 — 긴 주문번호·타임스탬프 안쪽을 잘라 가리지 않도록
+REGID = re.compile(r'(?<!\d)\d{6}-[1-4]\d{6}(?!\d)')
+
+def mask_sensitive_data(text):
+    if text is None:
+        return ""
+    try:
+        text = EMAIL.sub('[EMAIL_MASKED]', text)
+        text = API_KEY.sub('[API_KEY_MASKED]', text)
+        return REGID.sub('[REGID_MASKED]', text)
+    except Exception:
+        return None  # 마스킹 실패 → null 로 표시해 격리 대상으로 보낸다
 
 mask_udf = udf(mask_sensitive_data, StringType())
 
 # 샘플 로그 데이터프레임 생성
 data = [
-    ("User asked about error with key sk-ant-api03-abcdef1234567890 and email test@example.com",),
-    ("System normal operation, user id 12345 registered.",)
+    ("User asked about error with key sk-ant-api03-abcdef1234567890 and email test@example.com.",),
+    ("주민번호 900101-1234567 로 가입, 주문번호 1234567900101-1234567890",),
+    ("System normal operation, user id 12345 registered.",),
 ]
 df = spark.createDataFrame(data, ["raw_log"])
 
-# 마스킹 적용
-anonymized_df = df.withColumn("sanitized_log", mask_udf(col("raw_log")))
+masked = df.withColumn("sanitized_log", mask_udf(col("raw_log")))
+
+# 마스킹에 실패한 행은 원문째 격리 저장소로, 나머지는 정제본만 데이터 레이크로
+quarantine_df = masked.filter(col("sanitized_log").isNull()).select("raw_log")
+anonymized_df = masked.filter(col("sanitized_log").isNotNull()).select("sanitized_log")
 
 anonymized_df.show(truncate=False)
+print("quarantined:", quarantine_df.count())
 ```
 
 ```text
-+-----------------------------------------------------------------------------------------+-------------------------------------------------------------+
-|raw_log                                                                                  |sanitized_log                                                |
-+-----------------------------------------------------------------------------------------+-------------------------------------------------------------+
-|User asked about error with key sk-ant-api03-abcdef1234567890 and email test@example.com |User asked about error with key [API_KEY_MASKED] and email [EMAIL_MASKED]|
-|System normal operation, user id 12345 registered.                                       |System normal operation, user id 12345 registered.           |
-+-----------------------------------------------------------------------------------------+-------------------------------------------------------------+
++--------------------------------------------------------------------------+
+|sanitized_log                                                             |
++--------------------------------------------------------------------------+
+|User asked about error with key [API_KEY_MASKED] and email [EMAIL_MASKED].|
+|주민번호 [REGID_MASKED] 로 가입, 주문번호 1234567900101-1234567890        |
+|System normal operation, user id 12345 registered.                        |
++--------------------------------------------------------------------------+
+
+quarantined: 0
 ```
+
+PySpark 4.3 + Java 24 로 실행한 결과다. 주민번호 정규식은 앞뒤에 숫자가 없을 때만 맞으므로 주문번호 안쪽의 `900101-1234567` 은 그대로 남는다 (경계 없이 쓰면 `1234567[REGID_MASKED]890` 처럼 숫자열 중간을 잘라 가린다). 한글은 `show()` 가 글자 수로 폭을 맞춰 터미널에서 줄이 어긋나 보일 뿐 값은 정상이다. 정규식 치환 자체는 거의 실패하지 않으므로, 실제 운영에서 격리 큐로 가는 것은 주로 앞 단계의 JSON 파싱 실패·인코딩 오류 행이다 — 같은 null 표시 방식으로 함께 보내면 된다.
 
 ## 트레이드오프
 
@@ -101,5 +115,5 @@ anonymized_df.show(truncate=False)
 - [ ] 정규식 UDF가 Python 프로세스(Worker)와 JVM 간의 직렬화 병목을 유발하지 않도록 pandas_udf 또는 Scala 네이티브 UDF로 최적화 검토가 되었는가?
 - [ ] 마스킹 대상 패턴(API Key, Email, PII)이 최신 LLM 프로바이더의 토큰 포맷 변화에 맞춰 정기적으로 업데이트되는가?
 - [ ] 마스킹 실패 또는 파싱 에러가 발생한 레코드가 유실되지 않고 Dead-Letter Queue(DLQ)로 안전하게 라우팅되는가?
-- [ ] 정제된 로그 데이터가 [Delta Lake LLM Dataset Time Travel Versioning](/wiki/data-engineering/delta-lake-llm-dataset-time-travel-versioning) 표준에 맞춰 버전 관리 및 감사(Audit)가 가능한 상태로 적재되는가는?
+- [ ] 정제된 로그 데이터가 [Delta Lake LLM Dataset Time Travel Versioning](/wiki/data-engineering/delta-lake-llm-dataset-time-travel-versioning) 표준에 맞춰 버전 관리 및 감사(Audit)가 가능한 상태로 적재되는가?
 - [ ] 로그 스토리지 접근 권한이 익명화 파이프라인 서비스 계정 외의 일반 사용자에게 철저히 차단되어 있는가?
