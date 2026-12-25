@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1507,
+  "totalInvocations": 1508,
   "skipped": 33,
-  "searched": 1474,
-  "hit": 829,
+  "searched": 1475,
+  "hit": 830,
   "noMatch": 645,
-  "lastUpdated": "2026-12-25T19:36:55.631Z",
+  "lastUpdated": "2026-12-25T19:40:24.802Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -395,7 +395,7 @@
     "agents/llm-agent-tool-utilization-optimization": 1,
     "agents/llm-agent-tool-use-design-patterns": 1,
     "data-engineering/embedding-data-preprocessing-for-rag-efficiency": 2,
-    "data-engineering/rag-data-preprocessing-embedding-optimization-strategies": 3,
+    "data-engineering/rag-data-preprocessing-embedding-optimization-strategies": 4,
     "solutions/mdx/2026-06-29-comparison-operator-jsx-tag-trap": 1,
     "prompt-engineering/multimodal-prompt-engineering-complex-problem-solving": 1,
     "harness-engineering/generative-ai-guardrails-secure-deployment-patterns": 2,
@@ -853,6 +853,6 @@
     "RSS 파서 HTML 엔티티 &amp; 디코드 안 됨": 1,
     "RSS 파서 HTML 엔티티 디코드": 1
   },
-  "keywordSearched": 286,
-  "totalQueries": 1551
+  "keywordSearched": 287,
+  "totalQueries": 1552
 }
