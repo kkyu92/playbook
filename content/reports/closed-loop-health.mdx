@@ -17,14 +17,14 @@ connections:
 status: complete
 description: develop-cycle-hub 자율 사이클의 4차원 metric 자동 박제 페이지. cycle retro 끝 자동 갱신.
 auto_updated: true
-last_updated: '2026-12-25T18:25:43.858Z'
-last_cycle: 1914
+last_updated: '2026-12-25T18:37:21.449Z'
+last_cycle: 1915
 source: manual
 ---
 # Closed-Loop Health Dashboard
 
 > **자동 갱신** — develop-cycle-hub 매 사이클 retro 끝.
-> 직전 cycle: **1914**. 마지막 update: 2026-12-25T18:25:43.855Z.
+> 직전 cycle: **1915**. 마지막 update: 2026-12-25T18:37:21.447Z.
 
 ## 4차원 Metric
 
@@ -32,7 +32,7 @@ source: manual
 |---|---|---|
 | **Input** | dispatch 누적 (lesson / meta-pattern / chain-evolution) | 18 / 31 / 1 |
 | **Process** | chain pool 분포 (직전 20) | fix-incident=18 / curate=1 / skill-evolution=1 |
-| **Process** | retro-only 비율 | 2/20 (10%) |
+| **Process** | retro-only 비율 | 1/20 (5%) |
 | **Output** | ship — PR 또는 main 직접 커밋 (직전 10) | 10 |
 | **Feedback** | 0회 chain (직전 20) | explore-idea, polish-ui, review-code, worker-incident-triage, closed-loop-design, dimension-cycle, expand-scope, design-system |
 
@@ -42,7 +42,7 @@ source: manual
 |---|---|---|---|---|
 | 1 | `chain-evolution` commit 누적 | 1 | 5 | ❌ |
 | 2 | 같은 chain 5회 연속 fail | 없음 | 5 | ❌ |
-| 3 | `cycle_n % 50 == 0` (milestone) | 1914 | 50 | ❌ |
+| 3 | `cycle_n % 50 == 0` (milestone) | 1915 | 50 | ❌ |
 | 4 | 최신 `meta-pattern` body "SKILL 갱신 필요" | 없음 | 1 | ❌ |
 
 0회 chain 은 cycle 1774 부터 trigger 가 아니다 (드물게 쓰는 chain 이 윈도우를 드나드는 것일 뿐). 위 Feedback 행은 참고용.
@@ -51,11 +51,11 @@ source: manual
 
 | Cycle | Chain | Outcome | PR |
 |---|---|---|---|
+| 1915 | fix-incident | success | — |
 | 1914 | fix-incident | success | — |
 | 1913 | fix-incident | success | — |
 | 1912 | fix-incident | success | — |
 | 1911 | fix-incident | partial | — |
-| 1910 | fix-incident | success | — |
 
 ## Methodology
 

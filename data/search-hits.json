@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1492,
+  "totalInvocations": 1494,
   "skipped": 33,
-  "searched": 1459,
-  "hit": 822,
-  "noMatch": 637,
-  "lastUpdated": "2026-12-25T18:21:38.196Z",
+  "searched": 1461,
+  "hit": 823,
+  "noMatch": 638,
+  "lastUpdated": "2026-12-25T18:29:53.005Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 17,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -385,7 +385,7 @@
     "harness-engineering/ci-failure-detection-latency-manual-hub-mode": 1,
     "data-engineering/url-tracking-parameter-cleansing-knowledge-hub": 1,
     "prompt-engineering/agent-human-readable-writing-guidelines": 1,
-    "solutions/llm-generation/2026-12-10-unsourced-identifiers-claims": 1,
+    "solutions/llm-generation/2026-12-10-unsourced-identifiers-claims": 2,
     "journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea": 3,
     "journal/playbook-journal-090-incident-followup-reminder-3-health-alert-heartbea": 1,
     "journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error-": 3,
@@ -534,7 +534,7 @@
     "reports/llm-agent-logs-to-engineering-reports": 1,
     "reports/llm-infra-cost-token-anomaly-detection-report": 1,
     "agents/llm-agent-safety-reliability-design-patterns": 1,
-    "solutions/llm-generation/2026-12-20-example-does-not-exercise-topic": 1,
+    "solutions/llm-generation/2026-12-20-example-does-not-exercise-topic": 2,
     "project-ops/llm-generated-code-dependency-management-policy": 1,
     "project-ops/llm-privacy-agent-access-control-guardrails": 1,
     "agents/multi-agent-communication-error-handling-patterns": 1,
@@ -758,6 +758,12 @@
       "timestamp": "2026-12-24T19:32:15.892Z",
       "topScore": 0.5516,
       "mode": "keyword"
+    },
+    {
+      "query": "Delta Lake SparkSession configure_spark_with_delta_pip DATA_SOURCE_NOT_FOUND 패키지 설정 누락",
+      "timestamp": "2026-12-25T18:29:53.004Z",
+      "topScore": 0.5349,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -793,8 +799,9 @@
     "admin 목록 manifest 삭제 후 새로고침 되살아남": 1,
     "scout 기각 사유 되먹임 프롬프트": 1,
     "scout 생성 글 출처 사실 불일치 모델 ID 예제": 1,
-    "scout 생성 글 원문 요약만 보고 사실 오류 범위 누락": 1
+    "scout 생성 글 원문 요약만 보고 사실 오류 범위 누락": 1,
+    "Delta Lake SparkSession configure_spark_with_delta_pip DATA_SOURCE_NOT_FOUND 패키지 설정 누락": 1
   },
-  "keywordSearched": 271,
-  "totalQueries": 1536
+  "keywordSearched": 273,
+  "totalQueries": 1538
 }
