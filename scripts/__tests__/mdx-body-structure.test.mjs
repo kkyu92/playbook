@@ -4,7 +4,7 @@
  *   - normalizeNestedHeadings: `### ## 트레이드오프` / `**## X**` (19건)
  */
 import { describe, it, expect } from "vitest";
-import { detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings } from "../lib/mdx-validate.mjs";
+import { detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings, detectJsxTraps } from "../lib/mdx-validate.mjs";
 
 describe("detectCollapsedBody", () => {
   it("정상 본문은 null", () => {
@@ -103,5 +103,35 @@ describe("detectTruncatedBody — 펜스 밖 끊김 (cycle 1727, 실측 활성 4
 
   it("코드 블록 안의 `#` 주석 줄은 헤딩으로 보지 않음", () => {
     expect(detectTruncatedBody("## a\n\n```bash\n# 마지막 주석\n```")).toBeNull();
+  });
+});
+
+describe("~~~ 와 4백틱 펜스 안은 본문 아님 (cycle 1931)", () => {
+  const tilde = "## 예시\n\n~~~md\n### ## 트레이드오프\n본문 {name} 값\na## b c## d\n~~~\n\n끝.\n";
+
+  it("normalizeNestedHeadings 가 ~~~ 안 코드를 고쳐 쓰지 않음", () => {
+    expect(normalizeNestedHeadings(tilde)).toEqual({ fixed: tilde, count: 0 });
+  });
+
+  it("normalizeNestedHeadings 가 ````md 안 ``` 줄에서 코드 판정이 뒤집히지 않음", () => {
+    const body = "````md\n```\n### ## 안쪽\n````\n\n### ## 바깥\n";
+    const { fixed, count } = normalizeNestedHeadings(body);
+    expect(count).toBe(1);
+    expect(fixed).toBe("````md\n```\n### ## 안쪽\n````\n\n## 바깥\n");
+  });
+
+  it("detectJsxTraps 가 ~~~ 안 {중괄호} 를 경고하지 않고 밖은 경고", () => {
+    expect(detectJsxTraps(tilde)).toEqual([]);
+    const w = detectJsxTraps(tilde + "\n밖 {name}\n");
+    expect(w).toHaveLength(1);
+    expect(w[0].line).toBe(tilde.split("\n").length + 1);
+  });
+
+  it("detectCollapsedBody 가 ~~~ 안 헤딩 모양을 세지 않음", () => {
+    expect(detectCollapsedBody(tilde)).toBeNull();
+  });
+
+  it("detectCollapsedBody 는 안 닫힌 펜스 뒤 본문도 계속 판정", () => {
+    expect(detectCollapsedBody("```bash\n도입.## 개념 설명.## 다음")).not.toBeNull();
   });
 });

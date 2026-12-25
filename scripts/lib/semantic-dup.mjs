@@ -14,6 +14,8 @@
  * MIN_SCORE 0.28 = 실측 8쌍 최저값 (표본 8개 — 새 통합 사례가 더 낮으면 내릴 것).
  */
 
+import { stripFences } from "./md-fences.mjs";
+
 export const SEMANTIC_MIN_SCORE = 0.28;
 
 // 거의 모든 entry 에 나오는 범용어 — idf 로도 깎이지만 제목 가중치 3 이 부풀리는 것을 막는다
@@ -27,7 +29,8 @@ const FIELD_WEIGHTS = { title: 3, description: 2, tags: 2, headings: 2, body: 1 
 /** 영문 3자+ 단어 (범용어 제외) + 한글 음절 bigram. 코드 펜스는 버린다 (예시 코드가 유사도를 지배). */
 export function tokenize(text) {
   const out = [];
-  const s = String(text ?? "").toLowerCase().replace(/```[\s\S]*?```/g, " ");
+  // cycle 1931: ``` 정규식이라 ~~~ 펜스 코드가 유사도에 섞였다 — 공용 펜스 판정으로
+  const s = stripFences(String(text ?? "")).toLowerCase();
   for (const w of s.match(/[a-z][a-z0-9]{2,}/g) || []) if (!STOP_WORDS.has(w)) out.push(w);
   for (const h of s.match(/[가-힣]{2,}/g) || []) {
     for (let i = 0; i < h.length - 1; i++) out.push(h.slice(i, i + 2));
@@ -43,7 +46,8 @@ export function termFrequencies(entry) {
     title: fm.title,
     description: fm.description,
     tags: Array.isArray(fm.tags) ? fm.tags.join(" ") : "",
-    headings: (body.match(/^#{2,3} .+$/gm) || []).join(" "),
+    // 코드 블록 안 "## 주석" 줄을 소제목(가중치 2)으로 세지 않는다 (cycle 1931)
+    headings: (stripFences(body).match(/^#{2,3} .+$/gm) || []).join(" "),
     body,
   };
   const tf = new Map();

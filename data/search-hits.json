@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1513,
+  "totalInvocations": 1514,
   "skipped": 33,
-  "searched": 1480,
-  "hit": 832,
+  "searched": 1481,
+  "hit": 833,
   "noMatch": 648,
-  "lastUpdated": "2026-12-25T19:48:52.435Z",
+  "lastUpdated": "2026-12-25T19:50:39.744Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -389,7 +389,7 @@
     "journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea": 3,
     "journal/playbook-journal-090-incident-followup-reminder-3-health-alert-heartbea": 1,
     "journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error-": 3,
-    "solutions/llm-generation/2026-12-10-collapsed-body-nested-heading": 1,
+    "solutions/llm-generation/2026-12-10-collapsed-body-nested-heading": 2,
     "harness-engineering/ai-agent-self-rationalization-prevention-git-worktree": 1,
     "agents/ai-agent-tool-use-architecture-design": 2,
     "agents/llm-agent-tool-utilization-optimization": 1,
@@ -422,7 +422,7 @@
     "solutions/llm-generation/_compiled-truth": 7,
     "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1,
     "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 5,
-    "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 7,
+    "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 8,
     "agents/multi-agent-task-orchestration-delegation-patterns": 2,
     "harness-engineering/distributed-harness-patterns-for-llm-applications": 1,
     "data-engineering/vector-db-embedding-data-optimization-patterns": 2,
@@ -459,7 +459,7 @@
     "project-ops/ai-native-engineering-workflow-automation-quality": 1,
     "project-ops/ai-agent-workflow-automated-verification-streamlining": 1,
     "evaluation/eval-driven-development-llm-output-validation": 1,
-    "solutions/mdx/_compiled-truth": 2,
+    "solutions/mdx/_compiled-truth": 3,
     "android-ai/aicore": 1,
     "project-ops/llm-privacy-setting-drift-detection-monitoring": 1,
     "harness-engineering/claude-code-harness-responsiveness-prompt-tool-optimization": 1,
@@ -874,6 +874,6 @@
     "로컬 LLM 경량화 추론 모델 도입 silver-autopilot": 1,
     "TTS 음성 합성 모델 silver-autopilot": 1
   },
-  "keywordSearched": 292,
-  "totalQueries": 1557
+  "keywordSearched": 293,
+  "totalQueries": 1558
 }

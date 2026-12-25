@@ -11,6 +11,22 @@
 import matter from "gray-matter";
 import { compile } from "@mdx-js/mdx";
 import remarkGfm from "remark-gfm";
+import { splitFences, mapProse } from "./md-fences.mjs";
+
+/**
+ * 줄마다 코드 블록 안(펜스 줄 포함)이면 true. split("\n") 줄 번호와 맞춘다.
+ * cycle 1931: 이 파일의 세 검사가 줄 앞 ``` 토글로 코드 블록을 판정해 ~~~ 펜스를 본문으로 취급했다
+ * (normalizeNestedHeadings 는 ~~~ 안 "### ## x" 를 고쳐 써 생성 글의 코드 내용을 바꿨다).
+ */
+function codeLineMask(text) {
+  const mask = [];
+  splitFences(text).forEach((seg, i) => {
+    const n = seg.split("\n").length - 1; // 조각은 줄바꿈으로 끝난다 (마지막 조각 제외)
+    for (let k = 0; k < n; k++) mask.push(i % 2 === 1);
+    if (!seg.endsWith("\n") && seg !== "") mask.push(i % 2 === 1);
+  });
+  return mask;
+}
 
 /**
  * AI 생성 콘텐츠에서 반복되는 JSX 파싱 함정 탐지.
@@ -21,7 +37,7 @@ import remarkGfm from "remark-gfm";
 export function detectJsxTraps(content) {
   const warnings = [];
   const lines = content.split("\n");
-  let inCodeBlock = false;
+  const inCode = codeLineMask(content);
   let inFrontmatter = false;
 
   for (let i = 0; i < lines.length; i++) {
@@ -32,8 +48,7 @@ export function detectJsxTraps(content) {
     if (inFrontmatter && line.trim() === "---") { inFrontmatter = false; continue; }
     if (inFrontmatter) continue;
 
-    if (line.trim().startsWith("```")) { inCodeBlock = !inCodeBlock; continue; }
-    if (inCodeBlock) continue;
+    if (inCode[i]) continue;
 
     const withoutInlineCode = line.replace(/`[^`]+`/g, "");
 
@@ -74,7 +89,12 @@ export function detectJsxTraps(content) {
  */
 export function detectCollapsedBody(body) {
   // 정상 fenced code (개행으로 열고 닫힌 블록) + 인라인 코드 제거 후 판정 — 코드 안 `##` 오탐 차단
-  const prose = body.replace(/^```[^\n]*\n[\s\S]*?^```/gm, "").replace(/`[^`\n]*`/g, "");
+  // 닫힌 블록만 뺀다 — 안 닫힌 펜스(줄바꿈 소실로 닫는 펜스가 줄 중간에 붙은 경우)는 끝까지 지우면 판정 대상이 사라진다
+  const segs = splitFences(body);
+  const prose = segs
+    .map((seg, i) => (i % 2 === 1 && i !== segs.length - 1 ? "\n" : seg))
+    .join("")
+    .replace(/`[^`\n]*`/g, "");
   const midLineHeadings = (prose.match(/[^\s#*]#{2,4} \S/g) || []).length;
   if (midLineHeadings >= 2) {
     return `본문 줄바꿈 소실 — 헤딩이 문장 뒤에 붙음 ${midLineHeadings}건 (헤딩/문단/코드 펜스마다 실제 개행 \\n 필수)`;
@@ -140,17 +160,15 @@ const DANGLING_END = /([,，(\[{=]|하고|이며|하며|그리고|또는|및|을
  */
 export function normalizeNestedHeadings(body) {
   let count = 0;
-  let inCode = false;
-  const lines = body.split("\n").map((line) => {
-    if (line.trim().startsWith("```")) { inCode = !inCode; return line; }
-    if (inCode) return line;
+  const fixLine = (line) => {
     const nested = line.match(/^#{1,4} (#{2,4} .+)$/);
     if (nested) { count++; return nested[1]; }
     const bold = line.match(/^\*\*(#{2,4} [^*]+)\*\*$/);
     if (bold) { count++; return bold[1]; }
     return line;
-  });
-  return { fixed: lines.join("\n"), count };
+  };
+  const fixed = mapProse(body, (seg) => seg.split("\n").map(fixLine).join("\n"));
+  return { fixed, count };
 }
 
 /**
