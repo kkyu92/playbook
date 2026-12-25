@@ -93,10 +93,13 @@ export function addBacklinksWithCap(workingMap, newEntry) {
   for (const targetSlug of newEntry.frontmatter.connections) {
     const target = workingMap.get(targetSlug);
     if (!target) continue;
+    // 역링크 1개로 밀려나는 기존 연결은 최대 1개. 병합·통합으로 이미 cap 을 넘은 entry(cycle 1920
+    // 실측 8편, 16~22개)를 15개까지 한꺼번에 깎으면 사람이 합친 연결 4~7개가 지워진다
+    const limit = Math.max(MAX_CONNECTIONS, target.newConnections.length);
     if (!target.newConnections.includes(newEntry.slug)) {
       target.newConnections.push(newEntry.slug);
     }
-    while (target.newConnections.length > MAX_CONNECTIONS) {
+    while (target.newConnections.length > limit) {
       const candidates = target.newConnections
         .filter((s) => s !== newEntry.slug)
         .map((slug) => {

@@ -52,6 +52,18 @@ describe("addBacklinksWithCap — 역방향 링크 + cap 축출", () => {
     addBacklinksWithCap(map, { slug: "c/new", frontmatter: { connections: ["c/target"] } });
     expect(map.get("c/target").newConnections).toContain("c/new");
   });
+
+  // cycle 1920: 병합·통합으로 이미 cap 을 넘은 entry 가 8편 (16~22개). 예전 while 루프는 역링크 1개에
+  // 15개까지 한꺼번에 깎아 사람이 합친 연결 4~7개를 지웠다
+  it("이미 cap 을 넘은 대상은 역링크 1개에 기존 연결 1개만 밀려남", () => {
+    const over = Array.from({ length: MAX_CONNECTIONS + 4 }, (_, i) => `d/n${String(i).padStart(2, "0")}`);
+    const entries = [node("d/target", over), ...over.map((s) => node(s, ["d/target"], "2026-06-01"))];
+    const map = new Map(entries.map((e) => [e.slug, e]));
+    const evictions = addBacklinksWithCap(map, { slug: "d/new", frontmatter: { connections: ["d/target"] } });
+    expect(evictions).toHaveLength(1);
+    expect(map.get("d/target").newConnections).toHaveLength(MAX_CONNECTIONS + 4);
+    expect(map.get("d/target").newConnections).toContain("d/new");
+  });
 });
 
 describe("inferCategoryFromText — 짧은 영문 키워드는 단어 단위", () => {
