@@ -18,6 +18,7 @@ import { parseMermaid } from "./lib/mermaid-parse.mjs";
 import { detectJsxTraps } from "./lib/mdx-validate.mjs";
 import { findMdxFiles } from "./lib/fs-helpers.mjs";
 import { extractFencedBlocks } from "./lib/md-fences.mjs";
+import { isArchivedStatus } from "./lib/entry-status.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -134,7 +135,7 @@ async function main() {
 
     // archived 글은 목록·검색에서 빠지고 색인 제외라 빌드를 막지 않고 경고만 (cycle 1932:
     // ~~~ 포함 펜스 추출로 바꾸자 본문이 잘려 Mermaid 펜스가 안 닫힌 archived 글 24개가 드러남 — 활성 글은 0)
-    if (fileErrors.length > 0 && data?.status === "archived") {
+    if (fileErrors.length > 0 && isArchivedStatus(data?.status)) {
       console.warn(`⚠️  ${rel} (Mermaid, archived — 경고만)`);
       for (const err of fileErrors) console.warn(`   Line ~${err.line}: ${err.message}`);
       archivedMermaidWarnings += fileErrors.length;
