@@ -19,6 +19,18 @@ describe("routeQuery", () => {
     }
   });
 
+  it("한 단어라도 한국어 개념어·키워드는 검색 (cycle 1927 — 5자 이하 규칙이 정답 있는 질의를 버림)", () => {
+    for (const q of ["하네스", "임베딩", "드리프트", "무덤", "tuist", "OAuth", "RAG", "MDX", "pnpm", "Shiki"]) {
+      expect(routeQuery(q).shouldSearch, q).toBe(true);
+    }
+  });
+
+  it("검색할 내용 없는 한 단어는 skip", () => {
+    for (const q of ["음", "뭐?", "ㅁㄴㅇㄹ", "?", "xyz", "a1"]) {
+      expect(routeQuery(q).shouldSearch, q).toBe(false);
+    }
+  });
+
   it("인사 단독(공백 포함)은 skip — 한글 인사도 매칭 (cycle 1686)", () => {
     for (const q of ["안녕하세요 ~", "감사합니다!", "thank you", "ㅋㅋ ㅋㅋ"]) {
       expect(routeQuery(q).shouldSearch, q).toBe(false);

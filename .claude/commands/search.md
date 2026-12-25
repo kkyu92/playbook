@@ -24,7 +24,7 @@
 | `/search ...` 명시 트리거 | 검색 실행 |
 | "error", "실패", "TypeError" 등 에러 키워드 | 검색 실행 (high confidence) |
 | "mermaid", "prompt", "RAG" 등 기술 용어 | 검색 실행 |
-| "안녕", 5자 이하 | skip |
+| "안녕", 내용 없는 한 단어 ("음", "abc") | skip — "하네스"·"tuist" 같은 한 단어 개념어는 검색 |
 | 20자+ 긴 쿼리 | 검색 실행 (low confidence) |
 
 ### 결과 형식 (inject 모드)
@@ -54,7 +54,7 @@ CI 자동화: `.github/workflows/embed-on-push.yml` 이 main push 시 자동 실
 ## 안티패턴
 
 - ❌ `/search 안녕` — 라우터 skip. 일반 대화 X
-- ❌ `/search xx` — 5자 이하 skip
+- ❌ `/search xx` — 라틴 3자 이하 한 단어는 skip
 - ❌ 검색 결과 확인 없이 답변 (검증 필요) — hit tracking 에 반영됨
 
 ## 히트 추적

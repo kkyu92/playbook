@@ -59,6 +59,7 @@ const TECH_KEYWORDS = [
   /tuist/i,
   /swiftui/i,
   /next\.?js/i,
+  /mdx/i,
   /github\s*actions/i,
   /self-hosted/i,
   /runner/i,
@@ -125,8 +126,21 @@ const TECH_KEYWORDS = [
 //  - JS `\b` 는 ASCII 단어 경계라 한글 대안(안녕/감사/네…)은 절대 매칭 안 되는 죽은 코드였음
 const SKIP_PATTERNS = [
   /^(안녕(하세요)?|hi|hello|hey|감사(합니다|해요)?|고마워(요)?|thanks?( you)?|좋아(요)?|ok(ay)?|네|ㅇㅇ|ㅋ+|ㅎ+)[\s!.~?ㅋㅎ]*$/i,
-  /^\S{0,5}$/,  // 공백 없는 한 단어 5자 이하 (너무 짧은 쿼리). "무덤 진단" 같은 두 단어는 검색
 ];
+
+/**
+ * 공백 없는 한 단어 중 검색할 내용이 없는 것 ("abc", "음", "ㅁㄴㅇ", "?").
+ * 예전 규칙 `^\S{0,5}$` 는 글자 수만 봐서 한국어 개념어를 버렸다 (cycle 1927):
+ * "하네스"·"임베딩"·"드리프트" 는 위키에 제목이 정확히 맞는 글이 있는데 skip 됐고, TECH_KEYWORDS 에 적힌
+ * "tuist"·"oauth"·"rag" 도 한 단어로 물으면 이 규칙이 먼저 걸려 키워드 목록이 죽어 있었다.
+ * 한글은 1음절에 라틴 2~3자만큼의 뜻이 들어가므로 같은 글자 수 기준을 쓸 수 없다.
+ */
+function isEmptyOneWord(q, keywordHit) {
+  if (/\s/.test(q) || keywordHit) return false;
+  if ((q.match(/[가-힣]/g) ?? []).length >= 2) return false;  // 한글 2음절 이상 = 낱말 ("무덤", "토큰")
+  if (/[가-힣]/.test(q)) return q.replace(/[^가-힣]/g, "").length < 2;  // "음", "뭐?"
+  return q.replace(/[ㄱ-ㅎㅏ-ㅣ]|[^\p{L}\p{N}]/gu, "").length <= 3;  // 자모·기호만, 또는 라틴 3자 이하 ("abc", "ㅁㄴㅇㄹ")
+}
 
 /**
  * 쿼리 라우팅 결정.
@@ -137,11 +151,10 @@ const SKIP_PATTERNS = [
 export function routeQuery(query) {
   const trimmed = query.trim();
 
-  // 1. 무시 패턴 체크
-  for (const pattern of SKIP_PATTERNS) {
-    if (pattern.test(trimmed)) {
-      return { shouldSearch: false, reason: "skip_pattern", confidence: "high" };
-    }
+  // 1. 무시 패턴 체크 — 한 단어는 키워드 목록에 있으면 길이와 상관없이 검색
+  const keywordHit = [...EXPLICIT_TRIGGERS, ...ERROR_KEYWORDS, ...TECH_KEYWORDS].some((p) => p.test(trimmed));
+  if (SKIP_PATTERNS.some((p) => p.test(trimmed)) || isEmptyOneWord(trimmed, keywordHit)) {
+    return { shouldSearch: false, reason: "skip_pattern", confidence: "high" };
   }
 
   // 2. 명시 트리거 체크
