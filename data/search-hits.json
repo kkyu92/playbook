@@ -1,13 +1,13 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1500,
+  "totalInvocations": 1501,
   "skipped": 33,
-  "searched": 1467,
-  "hit": 827,
+  "searched": 1468,
+  "hit": 828,
   "noMatch": 640,
-  "lastUpdated": "2026-12-25T19:15:51.817Z",
+  "lastUpdated": "2026-12-25T19:21:11.944Z",
   "hits": {
-    "context-engineering/hub-worker-compounding-pattern": 17,
+    "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
     "prompt-engineering/prompt-versioning-and-testing": 3,
     "prompt-engineering/llm-prompt-optimization-role-definition-constraint-design": 2,
@@ -818,6 +818,6 @@
     "본문 중복 skip semantic-dup 임계값 오탐": 1,
     "connections 15 cap 초과 병합 union": 1
   },
-  "keywordSearched": 279,
-  "totalQueries": 1544
+  "keywordSearched": 280,
+  "totalQueries": 1545
 }
