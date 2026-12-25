@@ -8,13 +8,15 @@
  * 본문 링크는 검사가 없어 화면에서만 깨져 있었다.
  */
 
+import { stripFences, splitFences } from "./md-fences.mjs";
+
 const BASE = "https://hub.invalid";
 /** 위키 밖의 앱 경로 (src/app) — 이 접두사로 풀리는 링크는 검사하지 않는다 */
 const APP_ROUTES = ["/projects", "/timeline", "/dashboard", "/harness-journal", "/admin", "/feed.xml", "/api"];
 
 /** 코드 블록·인라인 코드를 뺀 본문에서 내부 링크 href 목록 */
 export function extractInternalHrefs(body) {
-  const text = (body || "").replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
+  const text = stripFences(body || "").replace(/`[^`\n]*`/g, "");
   const out = [];
   for (const m of text.matchAll(/\]\(([^)\s]+)(?:\s+"[^"]*")?\)|href=["']([^"']+)["']/g)) {
     const href = m[1] || m[2];
@@ -79,7 +81,7 @@ export function findBrokenBodyLinks(entries) {
 
 /** 본문의 `](href)` / `href="href"` 를 fix 로 교체한 새 본문 (코드 블록 안은 건드리지 않음) */
 export function applyBodyLinkFixes(raw, fixes) {
-  const segments = raw.split(/(```[\s\S]*?```)/g);
+  const segments = splitFences(raw);
   let replaced = 0;
   const next = segments
     .map((seg, i) => {

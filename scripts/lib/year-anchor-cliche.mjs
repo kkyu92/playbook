@@ -15,7 +15,9 @@ const RULES = [
   [/20\d{2}년 현재(?:,\s*|\s+)/g, "최근 "],
 ];
 
-const CODE_RE = /(```[\s\S]*?```|`[^`\n]*`)/;
+import { mapProse } from "./md-fences.mjs";
+
+const INLINE_CODE_RE = /(`[^`\n]*`)/;
 
 /**
  * @param {string} text — 마크다운 본문 (frontmatter 제외)
@@ -23,14 +25,17 @@ const CODE_RE = /(```[\s\S]*?```|`[^`\n]*`)/;
  */
 export function stripYearAnchorCliche(text) {
   let count = 0;
-  const parts = String(text ?? "").split(CODE_RE);
-  for (let i = 0; i < parts.length; i += 2) {
-    for (const [re, rep] of RULES) {
-      parts[i] = parts[i].replace(re, () => {
-        count++;
-        return rep;
-      });
+  const fixed = mapProse(text, (prose) => {
+    const parts = prose.split(INLINE_CODE_RE);
+    for (let i = 0; i < parts.length; i += 2) {
+      for (const [re, rep] of RULES) {
+        parts[i] = parts[i].replace(re, () => {
+          count++;
+          return rep;
+        });
+      }
     }
-  }
-  return { fixed: parts.join(""), count };
+    return parts.join("");
+  });
+  return { fixed, count };
 }

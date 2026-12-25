@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1509,
+  "totalInvocations": 1510,
   "skipped": 33,
-  "searched": 1476,
-  "hit": 830,
+  "searched": 1477,
+  "hit": 831,
   "noMatch": 646,
-  "lastUpdated": "2026-12-25T19:44:29.271Z",
+  "lastUpdated": "2026-12-25T19:46:28.269Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -459,7 +459,7 @@
     "project-ops/ai-native-engineering-workflow-automation-quality": 1,
     "project-ops/ai-agent-workflow-automated-verification-streamlining": 1,
     "evaluation/eval-driven-development-llm-output-validation": 1,
-    "solutions/mdx/_compiled-truth": 1,
+    "solutions/mdx/_compiled-truth": 2,
     "android-ai/aicore": 1,
     "project-ops/llm-privacy-setting-drift-detection-monitoring": 1,
     "harness-engineering/claude-code-harness-responsiveness-prompt-tool-optimization": 1,
@@ -482,7 +482,7 @@
     "agents/multi-agent-redundancy-detection-cost-optimization": 2,
     "solutions/mdx/2026-12-17-mermaid-regex-validator-missed-broken-diagrams": 1,
     "harness-engineering/llm-api-reliability-policy-retry-logic-implementation": 2,
-    "solutions/mdx/2026-12-17-code-examples-never-parsed": 4,
+    "solutions/mdx/2026-12-17-code-examples-never-parsed": 5,
     "prompt-engineering/llm-output-quality-agent-guidelines": 1,
     "harness-engineering/ai-agent-sandbox-evasion-data-exfiltration-prevention": 1,
     "agents/ai-agent-harness-security-sandboxing-external-control": 2,
@@ -860,6 +860,6 @@
     "RSS 파서 HTML 엔티티 디코드": 1,
     "코드 블록 펜스 ~~~ 인식 누락 본문 치환이 코드 안을 바꿈": 1
   },
-  "keywordSearched": 288,
-  "totalQueries": 1553
+  "keywordSearched": 289,
+  "totalQueries": 1554
 }

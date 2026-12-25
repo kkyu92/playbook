@@ -6,11 +6,10 @@
 //
 // 코드 블록 안 식별자는 예시 데이터 (예: Datalog 예제의 CVE-2023-1234) 라 검사에서 제외.
 
+import { stripFences } from "./md-fences.mjs";
+
 const IDENTIFIER_RE = /\b(CVE-\d{4}-\d{4,7}|GHSA(?:-[0-9a-z]{4}){3})\b/gi;
 
-function stripFencedCode(text) {
-  return String(text || "").replace(/```[\s\S]*?```/g, "");
-}
 
 /**
  * @param {{title?: string, description?: string, body?: string}} payload
@@ -19,7 +18,7 @@ function stripFencedCode(text) {
  */
 export function findUnsourcedIdentifiers(payload, sourceText) {
   const source = String(sourceText || "").toUpperCase();
-  const prose = [payload?.title, payload?.description, stripFencedCode(payload?.body)].join("\n");
+  const prose = [payload?.title, payload?.description, stripFences(payload?.body)].join("\n");
   const found = new Set();
   for (const m of prose.matchAll(IDENTIFIER_RE)) {
     const id = m[1].toUpperCase();
