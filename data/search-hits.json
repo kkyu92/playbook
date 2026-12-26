@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1516,
+  "totalInvocations": 1517,
   "skipped": 33,
-  "searched": 1483,
+  "searched": 1484,
   "hit": 834,
-  "noMatch": 649,
-  "lastUpdated": "2026-12-25T20:02:18.382Z",
+  "noMatch": 650,
+  "lastUpdated": "2026-12-26T18:21:39.854Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -832,6 +832,12 @@
       "timestamp": "2026-12-25T20:02:18.381Z",
       "topScore": 0.351,
       "mode": "keyword"
+    },
+    {
+      "query": "워커 lesson 유입 멈춤 moneyball",
+      "timestamp": "2026-12-26T18:21:39.853Z",
+      "topScore": 0.5825,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -879,8 +885,9 @@
     "코드 블록 펜스 ~~~ 인식 누락 본문 치환이 코드 안을 바꿈": 1,
     "로컬 LLM 경량화 추론 모델 도입 silver-autopilot": 1,
     "TTS 음성 합성 모델 silver-autopilot": 1,
-    "frontmatter 목록 필드 문자열 배열 lint 크래시 TypeError": 1
+    "frontmatter 목록 필드 문자열 배열 lint 크래시 TypeError": 1,
+    "워커 lesson 유입 멈춤 moneyball": 1
   },
-  "keywordSearched": 295,
-  "totalQueries": 1560
+  "keywordSearched": 296,
+  "totalQueries": 1561
 }
