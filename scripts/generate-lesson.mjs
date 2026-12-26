@@ -272,7 +272,12 @@ export function applyMermaidAutoFix(body) {
     for (const e of result.errors) issues.push(`Mermaid line ~${e.line}: ${e.message}`);
     if (!result.autoFixed) return null;
     autoFixed = true;
-    const fixed = result.fixed.endsWith("\n") ? result.fixed : result.fixed + "\n";
+    // 목록 들여쓰기·인용 표시(`> `)를 코드 줄마다 되돌린다 — 빠지면 목록/인용이 끊겨 블록이 깨진다 (cycle 1939)
+    const fixed = result.fixed
+      .replace(/\n$/, "")
+      .split("\n")
+      .map((l) => block.prefix + l)
+      .join("\n") + "\n";
     return block.openLine + "\n" + fixed + (block.closeLine == null ? "" : block.closeLine + "\n");
   });
   return { body: out, autoFixed, issues };

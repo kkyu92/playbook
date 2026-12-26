@@ -58,3 +58,20 @@ describe("extractFencedBlocks / mapFencedBlocks (cycle 1932)", () => {
     expect(out).toBe(BODY.replace("x=1\n", "x = 2\n"));
   });
 });
+
+// cycle 1939: 인용문 안 코드 블록(`> ```js`) 을 본문으로 취급했다 — 코드 안이 링크 치환·검사 대상
+describe("인용문 안 코드 블록", () => {
+  const QUOTED = "앞\n\n> ```md\n> 코드 안 [예시](./foo)\n> ```\n\n뒤 [c](./baz)\n";
+  it("인용 표시를 뗀 코드로 추출한다", () => {
+    expect(extractFencedBlocks(QUOTED)).toMatchObject([{ lang: "md", code: "코드 안 [예시](./foo)", prefix: "> " }]);
+    expect(extractInternalHrefs(QUOTED)).toEqual(["./baz"]);
+  });
+  it("인용문이 끝나면 닫는 펜스가 없어도 코드 블록이 끝난다", () => {
+    const body = "> ```\n> x\n\n본문 [b](./bar)\n";
+    expect(stripFences(body)).toContain("./bar");
+    expect(extractFencedBlocks(body)).toMatchObject([{ code: "x", closeLine: null }]);
+  });
+  it("중첩 인용 깊이를 지킨다", () => {
+    expect(extractFencedBlocks(">> ~~~\n>> y\n>> ~~~\n")).toMatchObject([{ code: "y", prefix: ">> " }]);
+  });
+});

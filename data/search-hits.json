@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1520,
+  "totalInvocations": 1521,
   "skipped": 33,
-  "searched": 1487,
+  "searched": 1488,
   "hit": 835,
-  "noMatch": 652,
-  "lastUpdated": "2026-12-26T18:39:56.386Z",
+  "noMatch": 653,
+  "lastUpdated": "2026-12-26T18:42:58.318Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -850,6 +850,12 @@
       "timestamp": "2026-12-26T18:39:56.385Z",
       "topScore": 0.5969,
       "mode": "keyword"
+    },
+    {
+      "query": "코드 펜스 인용문 blockquote 안 코드 블록 인식 실패",
+      "timestamp": "2026-12-26T18:42:58.317Z",
+      "topScore": 0.4019,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -900,8 +906,9 @@
     "frontmatter 목록 필드 문자열 배열 lint 크래시 TypeError": 1,
     "워커 lesson 유입 멈춤 moneyball": 1,
     "frontmatter 타입 오류 lint TypeError 파일 이름 없음": 1,
-    "category-rebalance 이슈 본문 로컬 재현 embeddings artifact": 1
+    "category-rebalance 이슈 본문 로컬 재현 embeddings artifact": 1,
+    "코드 펜스 인용문 blockquote 안 코드 블록 인식 실패": 1
   },
-  "keywordSearched": 299,
-  "totalQueries": 1564
+  "keywordSearched": 300,
+  "totalQueries": 1565
 }

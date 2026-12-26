@@ -129,6 +129,14 @@ describe("applyMermaidAutoFix — 치환 문자열 특수 패턴 무해화", () 
     expect(r.body).toContain('~~~mermaid\ngraph TD\n  C["p (q)"] --> D\n~~~\n뒤');
   });
 
+  it("목록 들여쓰기·인용 표시를 코드 줄마다 되돌린다 (cycle 1939)", () => {
+    const list = applyMermaidAutoFix("- 단계\n\n  ```mermaid\n  graph TD\n  A[x (y)] --> B\n  ```\n\n끝\n");
+    expect(list.body).toBe('- 단계\n\n  ```mermaid\n  graph TD\n  A["x (y)"] --> B\n  ```\n\n끝\n');
+    const quote = applyMermaidAutoFix("> ```mermaid\n> graph TD\n> A[x (y)] --> B\n> ```\n");
+    expect(quote.autoFixed).toBe(true);
+    expect(quote.body).toBe('> ```mermaid\n> graph TD\n> A["x (y)"] --> B\n> ```\n');
+  });
+
   it("수정할 것 없으면 원문 그대로", () => {
     const body = "```mermaid\ngraph TD\n  A --> B\n```";
     const r = applyMermaidAutoFix(body);

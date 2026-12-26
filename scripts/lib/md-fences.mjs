@@ -11,19 +11,55 @@
  */
 const FENCE_RE = /^[ \t]*(`{3,}|~{3,})/;
 
+/**
+ * 줄 앞 인용 표시(`> `) 를 depth 개까지 떼어 낸다 (cycle 1939). 인용문 안 코드 블록
+ * (`> ```js`) 을 이전엔 본문으로 취급해 그 안 코드가 링크 치환·검사 대상이 됐다.
+ * 반환: { depth: 실제로 뗀 개수, rest: 나머지, prefix: 뗀 원문 }
+ */
+function quotePrefix(line, max = Infinity) {
+  let depth = 0;
+  let len = 0;
+  while (depth < max) {
+    const m = line.slice(len).match(/^[ \t]{0,3}>[ \t]?/);
+    if (!m) break;
+    len += m[0].length;
+    depth++;
+  }
+  return { depth, rest: line.slice(len), prefix: line.slice(0, len) };
+}
+
+const opensFence = (rest) => {
+  const m = rest.match(FENCE_RE);
+  if (!m) return null;
+  // 백틱 펜스의 정보 문자열엔 백틱이 올 수 없다
+  if (m[1][0] === "`" && rest.slice(rest.indexOf(m[1]) + m[1].length).includes("`")) return null;
+  return m[1];
+};
+
 export function splitFences(body) {
   const segs = [""];
-  let open = null;
+  let open = null; // { fence, depth }
   for (const line of String(body ?? "").split(/(?<=\n)/)) {
-    const m = line.match(FENCE_RE);
     if (open) {
-      segs[segs.length - 1] += line;
-      if (m && m[1][0] === open[0] && m[1].length >= open.length && line.trim() === m[1]) {
+      const q = quotePrefix(line, open.depth);
+      if (q.depth < open.depth) {
+        // 인용문이 끝나면 그 안의 코드 블록도 닫힌다 (CommonMark — 펜스 코드엔 lazy 연속 없음)
         open = null;
         segs.push("");
+      } else {
+        segs[segs.length - 1] += line;
+        const m = q.rest.match(FENCE_RE);
+        if (m && m[1][0] === open.fence[0] && m[1].length >= open.fence.length && q.rest.trim() === m[1]) {
+          open = null;
+          segs.push("");
+        }
+        continue;
       }
-    } else if (m && !(m[1][0] === "`" && line.slice(line.indexOf(m[1]) + m[1].length).includes("`"))) {
-      open = m[1];
+    }
+    const q = quotePrefix(line);
+    const fence = opensFence(q.rest);
+    if (fence) {
+      open = { fence, depth: q.depth };
       segs.push(line);
     } else segs[segs.length - 1] += line;
   }
@@ -47,7 +83,7 @@ export function mapProse(body, fn) {
 /**
  * 펜스 코드 블록 목록 (cycle 1932). 화면(remark → language-<lang>) 과 같은 규칙:
  * lang = 정보 문자열 첫 단어 (대소문자 그대로), ``` 와 ~~~ 둘 다, 안 닫히면 끝까지.
- * code 는 여는 펜스의 들여쓰기만큼 각 줄 앞 공백을 걷어내고 닫는 펜스는 뺀다.
+ * code 는 인용 표시(`> `)와 여는 펜스의 들여쓰기만큼 각 줄 앞 공백을 걷어내고 닫는 펜스는 뺀다.
  * line 은 여는 펜스의 1-based 행. 이전엔 validate-content·generate-lesson 의 Mermaid 검사와
  * code-syntax 가 ``` 만 봐서 ~~~ 블록은 검사 밖, ~~~ 안의 ``` 예시는 진짜 블록으로 취급했다.
  */
@@ -57,21 +93,25 @@ export function extractFencedBlocks(body) {
   splitFences(body).forEach((seg, i) => {
     if (i % 2 === 1) {
       const lines = seg.replace(/\n$/, "").split("\n");
-      const [, indent, fence, info] = lines[0].match(/^([ \t]*)(`{3,}|~{3,})(.*)$/);
-      let inner = lines.slice(1);
-      const close = (inner[inner.length - 1] ?? "").trim();
-      const closed = close.length >= fence.length && close === fence[0].repeat(close.length);
-      if (closed) inner = inner.slice(0, -1);
+      const q = quotePrefix(lines[0]);
+      const [, indent, fence, info] = q.rest.match(/^([ \t]*)(`{3,}|~{3,})(.*)$/);
       const strip = (l) => {
+        const rest = quotePrefix(l, q.depth).rest;
         let k = 0;
-        while (k < indent.length && (l[k] === " " || l[k] === "\t")) k++;
-        return l.slice(k);
+        while (k < indent.length && (rest[k] === " " || rest[k] === "\t")) k++;
+        return rest.slice(k);
       };
+      let inner = lines.slice(1);
+      const close = strip(inner[inner.length - 1] ?? "").trim();
+      const closed = inner.length > 0 && close.length >= fence.length && close === fence[0].repeat(close.length);
+      if (closed) inner = inner.slice(0, -1);
       blocks.push({
         lang: info.trim().split(/\s+/)[0] || "",
         fence,
         line,
         code: inner.map(strip).join("\n"),
+        // 코드 줄을 되쓸 때 앞에 붙일 것 — 인용 표시 + 여는 펜스 들여쓰기 (cycle 1939)
+        prefix: q.prefix + indent,
         openLine: lines[0],
         closeLine: closed ? lines[lines.length - 1] : null,
       });
