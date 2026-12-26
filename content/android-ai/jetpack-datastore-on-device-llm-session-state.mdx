@@ -13,6 +13,7 @@ status: draft
 description: 온디바이스 경량 LLM의 세션 상태를 Jetpack DataStore로 안정적으로 영속화하고 관리하는 방법
 type: entry
 source: gap-pull
+workers: []
 ---
 
 모바일 환경에서 온디바이스 경량 언어 모델(On-device Lightweight LLM)을 구동할 때 가장 까다로운 과제 중 하나는 대화 세션 상태(Session State)의 안정적인 유지 관리이다. 기존의 [Gemini Nano](/wiki/android-ai/gemini-nano) 및 [AICore](/wiki/android-ai/aicore) 기반 에이전트 아키텍처에서는 방대한 벡터 검색(Vector Search)이나 무거운 [Android Room DB 온디바이스 벡터 검색 RAG](/wiki/android-ai/android-room-db-on-device-vector-search-rag) 패턴을 사용해 세션을 관리하려 시도했으나, 리소스가 제한된 모바일 런타임 환경에서는 과도한 I/O 오버헤드와 메모리 압박을 유발하는 갭이 존재했다. 
