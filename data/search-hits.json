@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1521,
+  "totalInvocations": 1523,
   "skipped": 33,
-  "searched": 1488,
-  "hit": 835,
-  "noMatch": 653,
-  "lastUpdated": "2026-12-26T18:42:58.318Z",
+  "searched": 1490,
+  "hit": 836,
+  "noMatch": 654,
+  "lastUpdated": "2026-12-26T18:47:52.813Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -480,7 +480,7 @@
     "agents/multi-stage-agent-task-planning-execution-patterns": 1,
     "agents/autonomous-agent-reasoning-debugging-optimization": 1,
     "agents/multi-agent-redundancy-detection-cost-optimization": 2,
-    "solutions/mdx/2026-12-17-mermaid-regex-validator-missed-broken-diagrams": 1,
+    "solutions/mdx/2026-12-17-mermaid-regex-validator-missed-broken-diagrams": 2,
     "harness-engineering/llm-api-reliability-policy-retry-logic-implementation": 2,
     "solutions/mdx/2026-12-17-code-examples-never-parsed": 5,
     "prompt-engineering/llm-output-quality-agent-guidelines": 1,
@@ -856,6 +856,12 @@
       "timestamp": "2026-12-26T18:42:58.317Z",
       "topScore": 0.4019,
       "mode": "keyword"
+    },
+    {
+      "query": "frontmatter connections 교체 서식 보존 YAML",
+      "timestamp": "2026-12-26T18:45:24.860Z",
+      "topScore": 0.4532,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -907,8 +913,9 @@
     "워커 lesson 유입 멈춤 moneyball": 1,
     "frontmatter 타입 오류 lint TypeError 파일 이름 없음": 1,
     "category-rebalance 이슈 본문 로컬 재현 embeddings artifact": 1,
-    "코드 펜스 인용문 blockquote 안 코드 블록 인식 실패": 1
+    "코드 펜스 인용문 blockquote 안 코드 블록 인식 실패": 1,
+    "frontmatter connections 교체 서식 보존 YAML": 1
   },
-  "keywordSearched": 300,
-  "totalQueries": 1565
+  "keywordSearched": 302,
+  "totalQueries": 1567
 }
