@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1525,
+  "totalInvocations": 1526,
   "skipped": 33,
-  "searched": 1492,
-  "hit": 837,
+  "searched": 1493,
+  "hit": 838,
   "noMatch": 655,
-  "lastUpdated": "2026-12-26T18:54:52.703Z",
+  "lastUpdated": "2026-12-26T18:56:39.655Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -521,7 +521,7 @@
     "solutions/monitoring/2026-12-19-claude-cli-usage-limit-misclassified-as-auth": 3,
     "solutions/develop-cycle-hub/2026-12-17-unattended-claude-default-model-limit": 1,
     "solutions/ci-github-actions/2026-12-17-monthly-workflow-failed-unnoticed-issue-body-limit": 1,
-    "solutions/develop-cycle-hub/_compiled-truth": 1,
+    "solutions/develop-cycle-hub/_compiled-truth": 2,
     "agents/agent-based-verification-loop-claude-code-team": 1,
     "evaluation/llm-output-hallucination-prevention-validation-pipeline": 2,
     "evaluation/real-time-llm-hallucination-evaluation-pipeline": 2,
@@ -923,6 +923,6 @@
     "frontmatter connections 교체 서식 보존 YAML": 1,
     "본문 앵커 링크 제목 id 검증 목차": 1
   },
-  "keywordSearched": 304,
-  "totalQueries": 1569
+  "keywordSearched": 305,
+  "totalQueries": 1570
 }
