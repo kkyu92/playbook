@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1531,
+  "totalInvocations": 1532,
   "skipped": 33,
-  "searched": 1498,
+  "searched": 1499,
   "hit": 842,
-  "noMatch": 656,
-  "lastUpdated": "2026-12-26T19:19:28.809Z",
+  "noMatch": 657,
+  "lastUpdated": "2026-12-26T19:26:19.964Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -876,6 +876,12 @@
       "timestamp": "2026-12-26T19:15:58.264Z",
       "topScore": 0.3621,
       "mode": "keyword"
+    },
+    {
+      "query": "워크플로 setup-node 없이 러너 기본 node 버전 의존",
+      "timestamp": "2026-12-26T19:26:19.963Z",
+      "topScore": 0.5743,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -930,8 +936,9 @@
     "코드 펜스 인용문 blockquote 안 코드 블록 인식 실패": 1,
     "frontmatter connections 교체 서식 보존 YAML": 1,
     "본문 앵커 링크 제목 id 검증 목차": 1,
-    "멈춘 워크플로 감지 self-hosted 러너 queued cancelled 최근 실행 창": 1
+    "멈춘 워크플로 감지 self-hosted 러너 queued cancelled 최근 실행 창": 1,
+    "워크플로 setup-node 없이 러너 기본 node 버전 의존": 1
   },
-  "keywordSearched": 310,
-  "totalQueries": 1575
+  "keywordSearched": 311,
+  "totalQueries": 1576
 }
