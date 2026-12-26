@@ -61,3 +61,42 @@ describe("applyBodyLinkFixes", () => {
     expect(text).toBe("[a](/wiki/harness-engineering/saturation) <a href=\"/wiki/harness-engineering/saturation\">b</a>\n```\n[a](./saturation)\n```\n");
   });
 });
+
+import { headingTexts, findBrokenBodyAnchors } from "../lib/body-links.mjs";
+
+describe("headingTexts — 화면 목차가 id 를 붙이는 h2·h3 (cycle 1941)", () => {
+  it("h1·h4 는 빼고, 코드 블록 안 제목도 뺀다", () => {
+    expect(headingTexts("# 큰 제목\n## 둘\n### 셋\n#### 넷\n```\n## 코드\n```")).toEqual(["둘", "셋"]);
+  });
+  it("MDX 는 들여쓴 코드 블록이 없어 4칸 들여쓴 제목도 제목이다", () => {
+    expect(headingTexts("    ## 들여쓴 제목")).toEqual(["들여쓴 제목"]);
+  });
+  it("인용문·목록 안 제목, 닫는 #, 여러 줄 밑줄 제목을 실제 파서처럼 잡는다", () => {
+    expect(headingTexts("> ## 인용\n- ## 목록\n## 닫음 ##\n\n첫 줄\n둘째 줄\n---\n")).toEqual(["인용", "목록", "닫음", "첫 줄\n둘째 줄"]);
+  });
+  it("목록 항목 다음 --- 는 구분선이지 제목이 아니다", () => {
+    expect(headingTexts("- 항목\n---\n")).toEqual([]);
+  });
+  it("링크·코드·이미지 표기를 벗긴 글자", () => {
+    expect(headingTexts("## [링크](/x) 와 `코드` ![img](a.png)")).toEqual(["링크 와 코드"]);
+  });
+});
+
+describe("findBrokenBodyAnchors", () => {
+  const target = entry("context-engineering/drift", "## 차원 재정의 trigger\n## self-hosted runner\n#### 깊은 제목");
+  it("제목 id 와 맞는 앵커는 통과", () => {
+    const src = entry("agents/a", "## 위\n[위로](#위) [다른 글](/wiki/context-engineering/drift#차원-재정의-trigger) [인코딩](/wiki/context-engineering/drift#%EC%B0%A8%EC%9B%90-%EC%9E%AC%EC%A0%95%EC%9D%98-trigger)");
+    expect(findBrokenBodyAnchors([target, src])).toEqual([]);
+  });
+  it("없는 제목·GitHub 식 하이픈·h4 앵커를 잡는다", () => {
+    const src = entry("agents/a", "[없음](#없는-제목) [gh](/wiki/context-engineering/drift#self-hosted-runner) [h4](/wiki/context-engineering/drift#깊은-제목)");
+    const r = findBrokenBodyAnchors([target, src]);
+    expect(r.map((b) => b.anchor)).toEqual(["없는-제목", "self-hosted-runner", "깊은-제목"]);
+    expect(r[1].near).toBe("selfhosted-runner");
+  });
+  it("대상 글이 없는 링크·외부 링크·journal 은 이 검사 몫이 아니다", () => {
+    const src = entry("agents/a", "[x](/wiki/no/such#a) [y](https://x.com/#a) `[z](#q)`");
+    const j = entry("journal/2026-01-01", "[없음](#없는-제목)");
+    expect(findBrokenBodyAnchors([target, src, j])).toEqual([]);
+  });
+});

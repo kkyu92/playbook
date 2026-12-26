@@ -21,3 +21,11 @@ describe("headingIds", () => {
     expect(new Set(ids).size).toBe(2);
   });
 });
+
+describe("headingIds — scripts/lib/body-links.mjs 사본과 같은 결과 (lint 앵커 검사가 화면과 어긋나지 않게)", () => {
+  it("같은 입력에 같은 id", async () => {
+    const { headingIds: scriptIds } = await import("../scripts/lib/body-links.mjs");
+    const texts = ["차원 재정의 trigger", "self-hosted_runner", "원인", "원인", "원인 2", "🚀", "Café № 1", "  앞뒤 공백 ", "A\nB"];
+    expect(scriptIds(texts)).toEqual(headingIds(texts));
+  });
+});

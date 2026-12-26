@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1523,
+  "totalInvocations": 1524,
   "skipped": 33,
-  "searched": 1490,
+  "searched": 1491,
   "hit": 836,
-  "noMatch": 654,
-  "lastUpdated": "2026-12-26T18:47:52.813Z",
+  "noMatch": 655,
+  "lastUpdated": "2026-12-26T18:51:05.914Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -862,6 +862,12 @@
       "timestamp": "2026-12-26T18:45:24.860Z",
       "topScore": 0.4532,
       "mode": "keyword"
+    },
+    {
+      "query": "본문 앵커 링크 제목 id 검증 목차",
+      "timestamp": "2026-12-26T18:51:05.913Z",
+      "topScore": 0.443,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -914,8 +920,9 @@
     "frontmatter 타입 오류 lint TypeError 파일 이름 없음": 1,
     "category-rebalance 이슈 본문 로컬 재현 embeddings artifact": 1,
     "코드 펜스 인용문 blockquote 안 코드 블록 인식 실패": 1,
-    "frontmatter connections 교체 서식 보존 YAML": 1
+    "frontmatter connections 교체 서식 보존 YAML": 1,
+    "본문 앵커 링크 제목 id 검증 목차": 1
   },
-  "keywordSearched": 302,
-  "totalQueries": 1567
+  "keywordSearched": 303,
+  "totalQueries": 1568
 }
