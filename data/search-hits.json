@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1530,
+  "totalInvocations": 1531,
   "skipped": 33,
-  "searched": 1497,
-  "hit": 841,
+  "searched": 1498,
+  "hit": 842,
   "noMatch": 656,
-  "lastUpdated": "2026-12-26T19:15:58.264Z",
+  "lastUpdated": "2026-12-26T19:19:28.809Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -273,7 +273,7 @@
     "journal/playbook-journal-028-cycle-60-fancy-stats-ts-silent-fallback-risk-sfr-0": 4,
     "harness-engineering/agentic-gap-trigger-chain-health-check": 3,
     "journal/playbook-journal-036-extract-pattern-3-cjk-og-prediction-type-filter-pe": 1,
-    "infrastructure/eslint-major-bump-plugin-compatibility-crash": 1,
+    "infrastructure/eslint-major-bump-plugin-compatibility-crash": 2,
     "harness-engineering/inbound-incident-accumulation-r6-root-cause-persistence-signal": 2,
     "context-engineering/agentic-batch-vs-cascade-session-context-isolation": 4,
     "agents/autonomous-agent-long-run-phase-transition-pattern": 1,
@@ -554,7 +554,7 @@
     "solutions/ci-github-actions/2026-12-21-bot-merge-skips-notify-workers": 5,
     "solutions/ci-github-actions/2026-07-06-incident-auto-close-heredoc-column0-regression": 1,
     "context-engineering/typescript-content-mappers-api": 1,
-    "solutions/ci-github-actions/2026-12-20-ai-review-chain-refired-failing-bot-pr": 1,
+    "solutions/ci-github-actions/2026-12-20-ai-review-chain-refired-failing-bot-pr": 2,
     "infrastructure/pnpm-catalog-workspace-version-management": 1,
     "journal/playbook-journal-074-26-gh-label-cron-pr-4-silent": 1,
     "evaluation/llm-output-system-boundary-sanitization-pipeline": 1,
@@ -565,7 +565,8 @@
     "journal/playbook-journal-017-agent-loop-cron-develop-cycle-skill-manual-trigger": 1,
     "solutions/llm-generation/2026-12-26-unverifiable-output-block": 2,
     "harness-engineering/backfill-bidirectional-curate-pass-pattern": 1,
-    "harness-engineering/llm-production-safety-security-harness-patterns": 2
+    "harness-engineering/llm-production-safety-security-harness-patterns": 2,
+    "infrastructure/cron-natural-fire-production-validation-pattern": 1
   },
   "noMatchQueries": [
     {
@@ -931,6 +932,6 @@
     "본문 앵커 링크 제목 id 검증 목차": 1,
     "멈춘 워크플로 감지 self-hosted 러너 queued cancelled 최근 실행 창": 1
   },
-  "keywordSearched": 309,
-  "totalQueries": 1574
+  "keywordSearched": 310,
+  "totalQueries": 1575
 }
