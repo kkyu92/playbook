@@ -3,6 +3,7 @@ import path from "path";
 import readline from "readline";
 import { CATEGORIES } from "./lib/categories.mjs";
 import { isMain } from "./lib/is-main.mjs";
+import { fitSlugLength } from "./lib/slug-length.mjs";
 
 // cycle 1881: 제목·설명을 따옴표 처리 없이 "${title}" 로 넣어, 제목에 " 나 \ 가 있으면 YAML 이 깨졌다.
 // 깨진 파일 하나가 validate-content·lint-content 전체를 멈춘다. JSON 문자열은 YAML 큰따옴표 스칼라로 그대로 유효하다.
@@ -14,13 +15,13 @@ export function kstToday(now = new Date()) {
 }
 
 export function slugify(title) {
-  return title
+  return fitSlugLength(title
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9가-힣\s-]/g, "")
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
+    .replace(/^-|-$/g, ""));
 }
 
 export function buildEntry({ category, title, description, type, today }) {

@@ -1,3 +1,5 @@
+import { fitSlugLength } from "../../scripts/lib/slug-length.mjs";
+
 /**
  * 관리자 '발행' 의 제목 → 파일 slug.
  *
@@ -8,6 +10,7 @@
  *
  * 글자·숫자는 문자 종류와 무관하게 남기고 (`/wiki` 는 cycle 1905 부터 비ASCII slug 를 연다),
  * 나머지는 `-` 로 바꾼 뒤 앞뒤 `-` 를 지운다. 남는 게 없으면 null — 호출측이 400 으로 돌려준다.
+ * 긴 제목은 Linux 파일 이름 한도 안으로 자른다 (scripts/lib/slug-length.mjs, cycle 1952).
  */
 export function slugFromTitle(title: string): string | null {
   const slug = title
@@ -16,5 +19,5 @@ export function slugFromTitle(title: string): string | null {
     .replace(/['’]/g, "") // don't → dont (단어 중간 분리 방지)
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
     .replace(/^-+|-+$/g, "");
-  return slug || null;
+  return fitSlugLength(slug) || null;
 }

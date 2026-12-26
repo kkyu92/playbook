@@ -42,4 +42,10 @@ describe("slugify", () => {
   it("쓸 문자가 없으면 빈 문자열 (CLI 가 거부)", () => {
     expect(slugify("!!! ???")).toBe("");
   });
+  it("긴 한글 제목은 파일 이름 한도 안으로 자른다 (cycle 1952)", () => {
+    const slug = slugify("가나다라마바사아자차 ".repeat(20));
+    expect(encodeURIComponent(slug).length).toBeLessThanOrEqual(200);
+    expect(Buffer.byteLength(`${slug}.mdx`)).toBeLessThan(255);
+    expect(slug).not.toMatch(/-$/);
+  });
 });

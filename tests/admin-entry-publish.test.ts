@@ -47,6 +47,24 @@ describe("slugFromTitle", () => {
   it("경로 구분자·점은 slug 에 남지 않는다", () => {
     expect(slugFromTitle("../../etc/passwd")).toBe("etc-passwd");
   });
+
+  // cycle 1952: 한도 없이 한글 86자 제목이면 `<slug>.mdx` 가 255바이트를 넘어 Linux 체크아웃이 깨진다
+  it("긴 제목은 파일 이름 한도 안으로 자르고 끝 하이픈을 남기지 않는다", () => {
+    const korean = slugFromTitle("가나다라마바사아자차 ".repeat(20))!;
+    expect(encodeURIComponent(korean).length).toBeLessThanOrEqual(200);
+    expect(Buffer.byteLength(`${korean}.mdx`)).toBeLessThan(255);
+    expect(korean).not.toMatch(/-$/);
+    expect(korean.startsWith("가나다라마바사아자차-가나다라마바사아자차")).toBe(true);
+
+    const ascii = slugFromTitle("word ".repeat(100))!;
+    expect(ascii.length).toBeLessThanOrEqual(200);
+    expect(ascii).not.toMatch(/-$/);
+  });
+
+  it("짧은 제목은 자르지 않는다", () => {
+    const title = "agentic worker incident triage transient vs structural ci failure classification";
+    expect(slugFromTitle(title)).toBe(title.replaceAll(" ", "-"));
+  });
 });
 
 describe("관리자 발행 POST", () => {
