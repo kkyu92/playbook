@@ -12,10 +12,10 @@ tags:
   - evaluation
 confidence: 1
 connections: [evaluation/llm-agent-observability-spanlens-trace-monitoring, agents/ai-agent-robust-tool-error-recovery, harness-engineering/agent-state-context-evidence-propagation-mechanisms, context-engineering/agentic-closed-loop-self-repair-workflow-bug-discovery-fix, agents/ai-agent-transparent-execution-knowledge-integration, agents/multi-agent-communication-error-handling-patterns, evaluation/automated-ai-performance-reports]
-status: draft
-description: Systematically recording AI agent execution for enhanced debugging, validation, and recovery in complex workflows.
+description: Systematically recording AI agent execution for enhanced debugging, validation, and recovery in complex workflows. (중복 — evaluation/llm-agent-observability-spanlens-trace-monitoring 로 통합, 기록 항목 나열과 도식만 남은 잘린 글, cycle 1948 curate)
 type: entry
 source: scout
+status: archived
 ---
 
 AI 에이전트의 복잡성 증가에 따라, `Apache Maka`에서 영감을 받은 `AI 에이전트 실행 과정 기록 및 복구 시스템`은 `moneyballscore`, `blog-autopilot` 에이전트의 모든 활동(대화, 도구 호출, 결과, 권한 승인, 종료 상태)을 체계적으로 기록한다. 이는 `디버깅`, `평가`, `LLM 출력 검증`, `드리프트 감지`, 그리고 `비정상 종료 후 복구`를 위한 필수 인프라이다.

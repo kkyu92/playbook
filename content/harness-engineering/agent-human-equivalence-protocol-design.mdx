@@ -10,7 +10,7 @@ tags:
   - Harness Engineering
   - Hybrid Systems
   - harness-engineering
-confidence: 1
+confidence: 2
 connections: [agents/multi-agent-task-orchestration-delegation-patterns, harness-engineering/hub-worker-automation-loop-resilience-external-control, context-engineering/agentic-hub-worker-diverged-commit-flow-design-signal-vs-debt, agents/ai-agent-control-validation-mechanisms, prompt-engineering/llm-call-orchestration-reliability-enhancement, project-ops/ai-automation-human-system-understanding-sre]
 status: draft
 description: Explores the design and implementation of communication protocols where AI agents and human users interact through a single, unified interface, leveraging the OpenMMO 'Agent-Human Equivalence' concept.
@@ -32,3 +32,18 @@ source: scout
 ## 프로토콜 설계 및 구현
 
 에이전트-인간 동등성 프로토콜은 일반적으로 WebSocket과 같은 양방향 (bidirectional) 통신 채널을 기반으로 설계됩니다. 메시지 페이로드 (message payload)는 JSON과 같은 구조화된 데이터 형식을 사용하여 액션 (actions), 관찰 (observations), 에러 (errors), 지식 업데이트 (knowledge updates) 등 다양한 유형의 상호작용을 처리합니다.
+
+## 트레이드오프
+
+- **권한 경계가 흐려진다**: 서버가 에이전트와 사람을 구분하지 못하면, 사람에게만 허용할 행동(결제 승인, 데이터 삭제)을 프로토콜 밖에서 따로 막아야 한다. 동등성은 *입출력 형식* 에 적용하고, *권한* 은 인증 주체별로 나누는 편이 안전하다.
+- **속도·빈도 차이**: 에이전트는 사람보다 훨씬 빠르고 많이 요청한다. 같은 프로토콜을 쓰더라도 주체별 요청 제한은 따로 둬야 한다.
+- **사람용 편의 기능이 빠진다**: 화면 전용 정보(툴팁, 미리보기)를 프로토콜에 다 넣으면 메시지가 비대해지고, 빼면 사람 클라이언트가 별도 호출을 하게 된다. 공통 메시지는 최소로 두고 표시용 정보는 클라이언트가 조립한다.
+- **이점이 큰 경우**: 사람이 하던 작업을 에이전트가 이어받거나 그 반대가 잦을 때, 그리고 에이전트로 사람 행동을 재현하는 테스트가 중요할 때다. 한쪽 주체만 쓰는 기능이 대부분이면 통합 비용이 이점보다 크다.
+
+## 실전 체크리스트
+
+- [ ] 메시지 형식(액션·관찰·에러)이 주체와 무관하게 같은가
+- [ ] 권한 검사가 프로토콜이 아니라 인증 주체 기준으로 이뤄지는가
+- [ ] 에이전트 주체에 별도 요청 제한이 걸려 있는가
+- [ ] 같은 시나리오를 사람 클라이언트와 에이전트로 각각 실행해 결과가 같은지 확인했는가
+- [ ] 감사 로그에는 주체 종류(사람/에이전트)를 남기는가 — 서버 로직은 구분하지 않아도 사후 추적은 필요하다
