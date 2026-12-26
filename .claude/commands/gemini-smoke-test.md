@@ -28,7 +28,7 @@
    # 통과 여부 — failure 면 주 모델을 못 쓰는 키가 있다
    gh run view "$RUN_ID" --json conclusion -q .conclusion
 
-   # 요약 로그 (gh run view --log 는 빈 출력을 돌려주는 경우가 있어 jobs 로그 API 사용)
+   # 요약 로그 (jobs 로그 API — gh 버전과 무관. gh 2.67 의 `gh run view --log` 는 새 로그 압축 형식을 못 읽어 빈 출력: docs/solutions/ci-github-actions/2026-12-27-gh-run-view-log-empty-old-gh.md)
    for J in $(gh api "repos/{owner}/{repo}/actions/runs/$RUN_ID/jobs" -q '.jobs[].id'); do
      gh api "repos/{owner}/{repo}/actions/jobs/$J/logs" | grep -E "(===|✅|⚠️|⏳|❌|::error|listModels)" | grep -v "echo " | head -60
    done
