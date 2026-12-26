@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1526,
+  "totalInvocations": 1528,
   "skipped": 33,
-  "searched": 1493,
-  "hit": 838,
+  "searched": 1495,
+  "hit": 840,
   "noMatch": 655,
-  "lastUpdated": "2026-12-26T18:56:39.655Z",
+  "lastUpdated": "2026-12-26T18:59:36.612Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -191,7 +191,7 @@
     "harness-engineering/skill-evolution-skip-condition-mode-dependency": 3,
     "harness-engineering/e5-multilingual-embedding-query-passage-prefix-requirement": 1,
     "infrastructure/cross-fork-ci-failure-fix-propagation-boundary": 5,
-    "solutions/develop-cycle-hub/2026-06-11-index-md-rebase-conflict-auto-regenerate": 11,
+    "solutions/develop-cycle-hub/2026-06-11-index-md-rebase-conflict-auto-regenerate": 13,
     "retros/2026-05-13-cycle-456": 2,
     "journal/playbook-journal-052-5-21-ci-silent-drift-feat-test-push-7": 1,
     "solutions/ci-github-actions/2026-05-01-notify-workers-heredoc-eof-gap": 8,
@@ -564,7 +564,8 @@
     "journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle-": 1,
     "journal/playbook-journal-017-agent-loop-cron-develop-cycle-skill-manual-trigger": 1,
     "solutions/llm-generation/2026-12-26-unverifiable-output-block": 2,
-    "harness-engineering/backfill-bidirectional-curate-pass-pattern": 1
+    "harness-engineering/backfill-bidirectional-curate-pass-pattern": 1,
+    "harness-engineering/llm-production-safety-security-harness-patterns": 2
   },
   "noMatchQueries": [
     {
@@ -923,6 +924,6 @@
     "frontmatter connections 교체 서식 보존 YAML": 1,
     "본문 앵커 링크 제목 id 검증 목차": 1
   },
-  "keywordSearched": 305,
-  "totalQueries": 1570
+  "keywordSearched": 307,
+  "totalQueries": 1572
 }
