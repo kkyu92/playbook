@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1517,
+  "totalInvocations": 1518,
   "skipped": 33,
-  "searched": 1484,
+  "searched": 1485,
   "hit": 834,
-  "noMatch": 650,
-  "lastUpdated": "2026-12-26T18:21:39.854Z",
+  "noMatch": 651,
+  "lastUpdated": "2026-12-26T18:24:41.099Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -838,6 +838,12 @@
       "timestamp": "2026-12-26T18:21:39.853Z",
       "topScore": 0.5825,
       "mode": "keyword"
+    },
+    {
+      "query": "frontmatter 타입 오류 lint TypeError 파일 이름 없음",
+      "timestamp": "2026-12-26T18:24:41.098Z",
+      "topScore": 0.5564,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -886,8 +892,9 @@
     "로컬 LLM 경량화 추론 모델 도입 silver-autopilot": 1,
     "TTS 음성 합성 모델 silver-autopilot": 1,
     "frontmatter 목록 필드 문자열 배열 lint 크래시 TypeError": 1,
-    "워커 lesson 유입 멈춤 moneyball": 1
+    "워커 lesson 유입 멈춤 moneyball": 1,
+    "frontmatter 타입 오류 lint TypeError 파일 이름 없음": 1
   },
-  "keywordSearched": 296,
-  "totalQueries": 1561
+  "keywordSearched": 297,
+  "totalQueries": 1562
 }

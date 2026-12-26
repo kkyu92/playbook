@@ -21,6 +21,24 @@ export function listFieldErrors(data) {
   return errors;
 }
 
+// cycle 1935: title·description 도 schema.ts 는 z.string() 인데 zod 검사는 admin API 편집 경로에만 있다.
+// LLM 파이프라인이 직접 쓴 `title: 123`·`title: true`·`title: ""` 는 lint·validate·manifest 를 모두 통과하고,
+// 검색창(search-dialog.tsx)의 e.title.toLowerCase() 에서 아무 검색어나 치는 순간 검색이 통째로 죽는다.
+export const TEXT_FIELDS = ["title", "description"];
+
+/** 글자 필드 타입 오류 메시지. 값이 없는 경우는 manifest 생성기의 필수 필드 검사가 따로 잡으므로 여기선 건너뛴다. */
+export function textFieldErrors(data) {
+  const errors = [];
+  for (const field of TEXT_FIELDS) {
+    const v = data[field];
+    if (v === undefined || v === null) continue;
+    if (typeof v === "string" && v.trim()) continue;
+    const shown = typeof v === "string" ? "빈 문자열" : `${typeof v} ${JSON.stringify(v)}`;
+    errors.push(`${field} must be a non-empty string, got: ${shown}`);
+  }
+  return errors;
+}
+
 /**
  * 다른 검사가 죽지 않도록 목록 필드를 문자열 배열로 맞춘 복사본. 배열이면 문자열 항목만 남기고,
  * 배열이 아니면 [] — 문자열 한 줄을 그대로 두면 for...of 가 글자마다 돌아 엉뚱한 경고가 쏟아진다.

@@ -12,7 +12,7 @@ const LINT = path.join(REPO, "scripts", "lint-content.mjs");
 
 function entry(slug, category, other) {
   return `---
-title: ${slug}
+title: "${slug}"
 category: ${category}
 date: "2026-12-01"
 tags: [x]

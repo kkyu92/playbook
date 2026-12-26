@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { listFieldErrors, sanitizeListFields } from "../lib/frontmatter-lists.mjs";
+import { listFieldErrors, sanitizeListFields, textFieldErrors } from "../lib/frontmatter-lists.mjs";
 
 // cycle 1933: 목록 필드 타입 검사가 manifest 생성기에만 있어서, CI 가 빌드보다 먼저 돌리는
 // `lint:wiki --strict` 는 connections: [42] 에서 파일 이름 없는 TypeError 로 죽었다.
@@ -30,11 +30,24 @@ describe("listFieldErrors / sanitizeListFields", () => {
   });
 });
 
+describe("textFieldErrors — title·description (cycle 1935)", () => {
+  it("비어 있지 않은 문자열·값 없음은 통과 (없음은 manifest 필수 필드 검사 담당)", () => {
+    expect(textFieldErrors({ title: "t", description: "d" })).toEqual([]);
+    expect(textFieldErrors({})).toEqual([]);
+  });
+
+  it("숫자·불리언·빈 문자열을 잡는다 — 검색창 e.title.toLowerCase() 가 죽는 값", () => {
+    expect(textFieldErrors({ title: 123 })).toEqual([expect.stringContaining("title must be a non-empty string, got: number 123")]);
+    expect(textFieldErrors({ title: true, description: "  " })).toHaveLength(2);
+  });
+});
+
 describe("단일 정의 — manifest 생성기와 lint 가 같은 검사를 쓴다", () => {
   it("generate-content-manifest 에 자체 목록 검사가 없다", () => {
     const src = fs.readFileSync(path.join(REPO, "scripts", "generate-content-manifest.mjs"), "utf-8");
     expect(src).toContain("listFieldErrors(data)");
     expect(src).not.toContain("must be a list of strings");
+    expect(src).toContain("textFieldErrors(data)");
   });
 });
 
@@ -47,12 +60,12 @@ describe("lint-content --strict — 목록 필드 타입", () => {
   });
   afterAll(() => fs.rmSync(dir, { recursive: true, force: true }));
 
-  function lint(connections, args = ["--strict"]) {
+  function lint(connections, args = ["--strict"], titleOfA) {
     fs.rmSync(path.join(dir, "content"), { recursive: true, force: true });
     const write = (slug, conn) => {
       const file = path.join(dir, "content", "agents", `${slug}.mdx`);
       fs.mkdirSync(path.dirname(file), { recursive: true });
-      fs.writeFileSync(file, `---\ntitle: ${slug}\ncategory: agents\ndate: "2026-12-01"\ntags: [x]\ndescription: d\nstatus: complete\nconnections: ${conn}\n---\n본문\n`);
+      fs.writeFileSync(file, `---\ntitle: ${slug === "a" && titleOfA !== undefined ? titleOfA : slug}\ncategory: agents\ndate: "2026-12-01"\ntags: [x]\ndescription: d\nstatus: complete\nconnections: ${conn}\n---\n본문\n`);
     };
     write("a", connections);
     write("b", "[agents/a]");
@@ -68,6 +81,13 @@ describe("lint-content --strict — 목록 필드 타입", () => {
     const r = lint("[agents/b, 42]");
     expect(r.stderr).not.toContain("TypeError");
     expect(r.stdout).toContain("agents/a: connections must be a list of strings");
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("bad-list-field=1");
+  });
+
+  it("숫자 title 이면 글 이름과 함께 strict 실패 (cycle 1935)", () => {
+    const r = lint("[agents/b]", ["--strict"], "123");
+    expect(r.stdout).toContain("agents/a: title must be a non-empty string, got: number 123");
     expect(r.status).toBe(1);
     expect(r.stderr).toContain("bad-list-field=1");
   });

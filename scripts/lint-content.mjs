@@ -3,7 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 import { findMdxFiles } from "./lib/fs-helpers.mjs";
 import { checkConnectionPrefix } from "./lib/develop-cycle-hub-check.mjs";
-import { listFieldErrors, sanitizeListFields } from "./lib/frontmatter-lists.mjs";
+import { listFieldErrors, sanitizeListFields, textFieldErrors } from "./lib/frontmatter-lists.mjs";
 import { detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { findNearDuplicatePairs, excludeReviewedPairs, NEAR_DUP_THRESHOLD } from "./lib/entry-dedup.mjs";
 import { findSemanticDuplicatePairs, countSemanticBacklog, rankByMergeLikelihood, groupPairsByTopic, findTopicClusters, TOPIC_MIN_MEMBERS, takeWholeGroups, describePair, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
@@ -90,7 +90,7 @@ function loadEntries() {
     // cycle 1933: connections: [42] 같은 값이 checkConnectionPrefix 에서 파일 이름 없는 TypeError 로 lint 를 멈췄다
     // (CI 는 빌드보다 lint --strict 를 먼저 돌려 manifest 생성기의 친절한 오류까지 못 갔다). 오류는 따로 보고하고,
     // 다른 검사에는 문자열 배열로 맞춘 값을 넘긴다.
-    return { slug, frontmatter: sanitizeListFields(data), filePath, body: content, listErrors: listFieldErrors(data) };
+    return { slug, frontmatter: sanitizeListFields(data), filePath, body: content, listErrors: [...listFieldErrors(data), ...textFieldErrors(data)] };
   });
 }
 
@@ -490,7 +490,7 @@ function main() {
   console.log("═".repeat(50));
   console.log(`Total entries: ${entries.length}`);
   console.log("");
-  console.log(`${sym(badLists.length)} Bad List Field:      ${badLists.length}건 (tags/connections/workers 가 문자열 배열이 아님 — 빌드 실패)`);
+  console.log(`${sym(badLists.length)} Bad List Field:      ${badLists.length}건 (tags/connections/workers 가 문자열 배열이 아님, title/description 이 빈 값·문자열 아님 — 빌드 실패)`);
   console.log(`${sym(orphans.length)} Orphan Links:        ${orphans.length}건`);
   console.log(`${sym(connPrefixWarnings.length)} Conn Prefix Missing: ${connPrefixWarnings.length}건 (category/ 접두사 없는 connections)`);
   console.log(`${sym(isolated.length)} Isolated Nodes:      ${isolated.length}건`);
@@ -518,7 +518,7 @@ function main() {
   console.log(`${newPatterns.length === 0 ? "  " : "💡"} Pattern Candidates:  ${newPatterns.length}건 신규 / ${patterns.length}건 전체 (Journal 태그 ${PATTERN_MIN_COUNT}회+)`);
   console.log("");
 
-  printSection("Bad List Field (문자열 배열이 아닌 목록 필드)", badLists, (b) => `${b.slug}: ${b.error}`, "💡 [a, b] 형식으로 — 숫자·빈 항목은 따옴표 문자열로 바꾸거나 지운다");
+  printSection("Bad List Field (문자열 배열이 아닌 목록 필드 · 문자열 아닌 title/description)", badLists, (b) => `${b.slug}: ${b.error}`, "💡 [a, b] 형식으로 — 숫자·빈 항목은 따옴표 문자열로 바꾸거나 지운다");
   printSection("Orphans (참조하지만 엔트리 없음)", orphans, (o) => `${o.from} → ${o.to}`);
   printSection("Conn Prefix Missing (category/ 접두사 없는 connections — orphan 원인)", connPrefixWarnings, (w) => `${w.entry}: connections 에 '${w.connection}' — <category>/${w.connection} 형식 필요`);
   printSection("Isolated (connections 없음)", isolated, (s) => s);
