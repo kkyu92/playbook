@@ -180,7 +180,7 @@ function main() {
   console.log();
 
   if (alreadyPromoted.length > 0) {
-    console.log(`✅ 이미 승격 완료 (${alreadyPromoted.length} 카테고리, _compiled-truth.md "코드 게이트 승격: ✅" marker 검출):`);
+    console.log(`✅ 이미 승격 완료 (${alreadyPromoted.length} 카테고리, _compiled-truth.md "코드 게이트 승격: ✅ 또는 완료" 검출):`);
     for (const cat of alreadyPromoted) {
       console.log(`  ${cat.name}: ${cat.count}건`);
     }

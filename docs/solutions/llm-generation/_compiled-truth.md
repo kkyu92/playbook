@@ -52,6 +52,7 @@
 9. [2026-12-14 truncated-body-unclosed-fence](2026-12-14-truncated-body-unclosed-fence.md) — 열린 코드 펜스로 끝난 잘린 본문 77건 (MDX 컴파일 통과). finishReason 검사 + 펜스 균형 validator + lint. 같은 계열 (구조 결함 표면 통과) 3번째. 잘리는 원인은 JSON 문자열 안의 코드 따옴표 — 본문을 JSON 밖에서 받도록 수정 (cycle 1766)
 10. [2026-12-20 example-does-not-exercise-topic](2026-12-20-example-does-not-exercise-topic.md) — 문법·패키지·MDX 다 통과했지만 실행하면 주제의 동작이 안 일어나는 예제 (1804·1808·1809 curate 에서 3회). `example-run.mjs` 가 python 예제를 실행해 바로 뒤 출력 블록과 대조. 정적 검사 다음 층 = 실행 대조
 11. [2026-12-26 unverifiable-output-block](2026-12-26-unverifiable-output-block.md) — 실행 대조가 건너뛴 외부 패키지 예제(PySpark)에 지어낸 출력 블록 (1914·1915 2회). 건너뜀 = 검증 없는 통과 → 출력 블록이 붙어 있으면 재생성. 10번 실행 대조 층의 빈틈
+12. [2026-12-26 mermaid-node-id-space-before-shape](2026-12-26-mermaid-node-id-space-before-shape.md) — 노드 id 와 모양 괄호 사이 공백 (`AgentHarness ["..."]`) 이 재시도 3회 내내 반복돼 scout 글이 버려짐 (cycle 1924). 생성 Mermaid 계열 4번째 — 프롬프트보다 auto-fix 가 확실하다는 04-23 결론을 다시 확인, mermaid-fix.mjs 에 규칙 추가
 
 ## 향후 확장 예정
 
