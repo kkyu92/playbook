@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { listFieldErrors, sanitizeListFields, textFieldErrors } from "../lib/frontmatter-lists.mjs";
+import { listFieldErrors, quizFieldErrors, sanitizeListFields, textFieldErrors } from "../lib/frontmatter-lists.mjs";
 
 // cycle 1933: 목록 필드 타입 검사가 manifest 생성기에만 있어서, CI 가 빌드보다 먼저 돌리는
 // `lint:wiki --strict` 는 connections: [42] 에서 파일 이름 없는 TypeError 로 죽었다.
@@ -103,5 +103,33 @@ describe("lint-content --strict — 목록 필드 타입", () => {
     expect(r.status).toBe(1);
     expect(r.stderr).toContain("content/agents/a.mdx");
     expect(fs.readFileSync(path.join(dir, "content", "agents", "a.mdx"), "utf-8")).toContain("connections: [agents/b, 42]");
+  });
+});
+
+// cycle 1936: quiz 모양은 어떤 검사도 보지 않았다. 한 줄 형식 options: [x, y] 는 자동 교정에서도 빠져
+// 글 화면이 q.choices.map 에서 죽고, answer 가 문자열·범위 밖이면 정답을 골라도 항상 오답이다.
+describe("quizFieldErrors", () => {
+  const ok = { question: "Q?", choices: ["a", "b"], answer: 1 };
+  it("정상 퀴즈·퀴즈 없음은 통과", () => {
+    expect(quizFieldErrors({})).toEqual([]);
+    expect(quizFieldErrors({ quiz: [ok, { ...ok, answer: 0, explanation: "e" }] })).toEqual([]);
+  });
+  it("choices 대신 options 면 안내와 함께 실패", () => {
+    const [e] = quizFieldErrors({ quiz: [{ question: "Q?", options: ["a", "b"], answer: 0 }] });
+    expect(e).toContain("quiz[0].choices");
+    expect(e).toContain("options 가 아니라 choices");
+  });
+  it("answer 가 문자열·범위 밖·음수면 실패", () => {
+    for (const answer of ["1", 2, -1, 0.5]) {
+      expect(quizFieldErrors({ quiz: [{ ...ok, answer }] })[0]).toContain("quiz[0].answer");
+    }
+  });
+  it("quiz 가 목록이 아니거나 항목이 객체가 아니면 실패", () => {
+    expect(quizFieldErrors({ quiz: "x" })[0]).toContain("quiz must be a list");
+    expect(quizFieldErrors({ quiz: ["x"] })[0]).toContain("quiz[0] must be an object");
+  });
+  it("보기 1개·빈 질문이면 실패", () => {
+    expect(quizFieldErrors({ quiz: [{ ...ok, choices: ["a"], answer: 0 }] })[0]).toContain("choices");
+    expect(quizFieldErrors({ quiz: [{ ...ok, question: "" }] })[0]).toContain("question");
   });
 });

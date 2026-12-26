@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { CATEGORIES, CATEGORY_LABELS } from "./lib/categories.mjs";
 import { loadMdxEntries } from "./lib/fs-helpers.mjs";
-import { listFieldErrors, textFieldErrors } from "./lib/frontmatter-lists.mjs";
+import { listFieldErrors, quizFieldErrors, textFieldErrors } from "./lib/frontmatter-lists.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const OUTPUT_FILE = path.join(
@@ -82,7 +82,7 @@ function validateFrontmatter(data, filePath) {
   }
 
   // 목록 필드는 문자열 배열이어야 한다 — 기준·이유는 lib/frontmatter-lists.mjs (lint-content 와 공용, cycle 1885·1933)
-  errors.push(...listFieldErrors(data), ...textFieldErrors(data));
+  errors.push(...listFieldErrors(data), ...textFieldErrors(data), ...quizFieldErrors(data));
 
   if (data.category && !CATEGORIES.includes(data.category)) {
     errors.push(

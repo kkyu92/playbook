@@ -53,3 +53,37 @@ export function sanitizeListFields(data) {
   }
   return out;
 }
+
+// cycle 1936: quiz 는 schema.ts 의 quizQuestionSchema (question 문자열 · choices 문자열 2개+ · answer 0 기반 정수)
+// 인데 어떤 검사도 이 모양을 보지 않았다. validate-content 의 options→choices 자동 교정은 블록 형식
+// (`options:` 다음 줄 `- x`) 만 고쳐서, 한 줄 형식 `options: [x, y]` 는 그대로 통과하고 글 화면이
+// quiz.tsx 의 q.choices.map 에서 죽는다. answer: "1" (문자열)·answer 가 보기 수 이상(1 기반으로 적음)이면
+// 화면은 뜨지만 정답을 골라도 항상 오답 처리된다 — 아무도 알아채지 못하는 실패.
+/** quiz 필드 형식 오류 메시지. 없으면 빈 배열. */
+export function quizFieldErrors(data) {
+  const q = data.quiz;
+  if (q === undefined || q === null) return [];
+  if (!Array.isArray(q)) return [`quiz must be a list of questions, got: ${typeof q}`];
+  const errors = [];
+  q.forEach((item, i) => {
+    const at = `quiz[${i}]`;
+    if (!item || typeof item !== "object" || Array.isArray(item)) {
+      errors.push(`${at} must be an object with question/choices/answer`);
+      return;
+    }
+    if (typeof item.question !== "string" || !item.question.trim()) errors.push(`${at}.question must be a non-empty string`);
+    const choices = item.choices;
+    if (!Array.isArray(choices) || choices.length < 2 || !choices.every((c) => typeof c === "string")) {
+      const hint = item.options !== undefined ? " (options 가 아니라 choices)" : "";
+      errors.push(`${at}.choices must be a list of 2+ strings${hint}`);
+    }
+    const n = Array.isArray(choices) ? choices.length : 0;
+    if (!Number.isInteger(item.answer) || item.answer < 0 || (n > 0 && item.answer >= n)) {
+      errors.push(`${at}.answer must be a 0-based index into choices (0..${Math.max(n - 1, 0)}), got: ${typeof item.answer} ${JSON.stringify(item.answer)}`);
+    }
+    if (item.explanation !== undefined && item.explanation !== null && typeof item.explanation !== "string") {
+      errors.push(`${at}.explanation must be a string`);
+    }
+  });
+  return errors;
+}
