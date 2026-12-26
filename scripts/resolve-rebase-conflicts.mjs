@@ -106,6 +106,8 @@ function main() {
 
 // 경로 문자열 대신 실제 경로로 비교한다. batch-push.sh 가 복사해 두는 mktemp 폴더(/var/...)는 macOS 에서
 // /private/var 링크라, 문자열 비교면 main() 이 안 돌고 exit 0 — 해소 "성공" 인데 충돌이 그대로 남았다 (cycle 1800)
+// lib/is-main.mjs 를 import 하지 않는다: batch-push.sh 가 `git show main:<이 파일>` 로 이 파일 하나만 꺼내 실행하므로
+// 상대 경로 import 는 ERR_MODULE_NOT_FOUND 로 깨진다 (cycle 1943). 의존성 없는 한 파일로 유지.
 const isEntry = (() => {
   try {
     return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));

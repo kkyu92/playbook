@@ -36,6 +36,7 @@ import { activeSlugs, duplicatePool, resolveMergeTarget } from "./lib/archived-l
 import { findUnsourcedIdentifiers, findUnsourcedClaims } from "./lib/unsourced-identifiers.mjs";
 import { stripYearAnchorCliche } from "./lib/year-anchor-cliche.mjs";
 import { buildMentionIndex, linkSlugMentions } from "./lib/slug-mentions.mjs";
+import { isMain } from "./lib/is-main.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 // 프롬프트의 "올해" 는 실행 시점에서 계산 — 상수로 박으면 1월 1일부터 생성 엔트리가 작년 기준으로 쓰인다
@@ -841,7 +842,7 @@ const args = process.argv.slice(2);
 const mode = args[0];
 
 // Only run CLI if this file was executed directly (not imported by scout)
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const run = async () => {
     if (mode === "suggest" || !mode) await suggest();
     else if (mode === "auto") await auto();

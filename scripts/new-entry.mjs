@@ -1,8 +1,8 @@
 import fs from "fs";
 import path from "path";
 import readline from "readline";
-import { pathToFileURL } from "url";
 import { CATEGORIES } from "./lib/categories.mjs";
+import { isMain } from "./lib/is-main.mjs";
 
 // cycle 1881: 제목·설명을 따옴표 처리 없이 "${title}" 로 넣어, 제목에 " 나 \ 가 있으면 YAML 이 깨졌다.
 // 깨진 파일 하나가 validate-content·lint-content 전체를 멈춘다. JSON 문자열은 YAML 큰따옴표 스칼라로 그대로 유효하다.
@@ -95,7 +95,7 @@ async function main() {
   rl.close();
 }
 
-if (import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1] ?? "")).href) {
+if (isMain(import.meta.url)) {
   main().catch((e) => {
     console.error(e);
     process.exit(1);

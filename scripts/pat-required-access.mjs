@@ -8,7 +8,7 @@
 // 워커 전달이 전부 끊긴다 — silver-autopilot 하나가 빠져 생긴 #6218 이 그 축소판.
 import fs from "fs";
 import path from "path";
-import { fileURLToPath } from "url";
+import { isMain } from "./lib/is-main.mjs";
 
 export const HUB_PERMISSIONS = [
   "Contents: Read and write",
@@ -66,8 +66,7 @@ export function requiredAccessMarkdown(config, hubRepo) {
   return lines.join("\n");
 }
 
-const isMain = process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
-if (isMain) {
+if (isMain(import.meta.url)) {
   const configPath = process.argv[2] ?? path.join(process.cwd(), "workers.config.json");
   const hubRepo = process.argv[3] ?? process.env.GITHUB_REPOSITORY ?? "kkyu92/playbook";
   const config = JSON.parse(fs.readFileSync(configPath, "utf-8"));

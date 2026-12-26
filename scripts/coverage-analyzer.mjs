@@ -30,6 +30,7 @@
 import { KNOWLEDGE_CATEGORIES } from "./lib/categories.mjs";
 import { isSeriesEntry, resolveMovedHits } from "./lib/wiki-grave.mjs";
 import { isArchived } from "./lib/entry-status.mjs";
+import { isMain } from "./lib/is-main.mjs";
 
 // reports 는 주간 리포트·회고 스냅샷 폴더라 지식 커버리지가 아니다 (lint 의 isSeriesEntry 가 reports/ 전체를
 // 정리 대상에서 빼는 것과 같은 기준). 넣으면 (1) 주간 리포트가 harness-engineering 에 있던 동안 reports 가
@@ -228,7 +229,7 @@ function round(n, digits = 2) {
 export { TARGET_FLOOR, DEMAND_FLOOR, COVERAGE_CATEGORIES };
 
 // CLI smoke test: node scripts/coverage-analyzer.mjs
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const fs = await import("fs");
   const path = await import("path");
   const manifestPath = path.join(process.cwd(), "src", "generated", "content-manifest.json");
