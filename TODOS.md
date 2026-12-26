@@ -15,6 +15,7 @@
 **실측**: moneyball 의 마지막 사이클 커밋은 cycle 4360 (2026-12-10 12:30Z, `release` partial, 다음 추천 `release-retry`). 그 뒤 moneyball 커밋은 봇 `data(...)` 8개뿐이다. 허브가 받은 worker-lesson 도 12-10 12:30Z 가 마지막 (11월 183건, 12월 119건 → 그 뒤 15일 0건). 계정 전체 402 는 그보다 하루 뒤(12-11 12:37Z)에 시작됐다.
 **왜 적어 두나**: heartbeat-stale incident(#6209)는 `blocked-external`(402) 로 묶여 사이클 선택 대상에서 빠져 있다. 그런데 heartbeat 가 보는 Supabase `pipeline_runs` 마지막 성공은 12-12 03:17Z 로 402 시작보다 뒤이고, 사이클은 402 전에 이미 멈췄다. 402 와 다른 원인(사이클을 돌리던 장비·스케줄러)일 수 있다. 이 PC 에는 moneyball 사이클 launchd 가 없다 (`launchctl list` 에 dch-* 와 feedback-sync 만 있음).
 **Action (사용자)**: moneyball 사이클을 어느 장비에서 돌릴지 확인. 402 해소 후에도 heartbeat-stale 이 계속 열려 있으면 이 항목이 원인이다.
+**원인 확정 (cycle 1934, 2026-12-27)**: 사이클을 띄우던 것은 구 PC 의 crontab `0 17 * * * ~/.develop-cycle/fire-daily.sh` (매일 17:00 KST `/develop-cycle 40`). `~/.develop-cycle/fire-daily.log` 의 마지막 자동 실행은 12-06 이고 로그 경로가 구 PC 홈(`/Users/kyusikkim/...`). 이 PC 는 `crontab -l` 이 비어 있고 moneyball 용 launchd 도 없다 — 12-10 의 4311~4360 은 수동 실행. `fire-daily.sh` 자체는 이 PC 경로로 이미 고쳐져 있다(12-07). 허브 #6236(유입 멈춤 알림, cycle 1933 신설 검사의 첫 실제 감지)이 같은 원인. 재개하려면 예약 1개만 다시 걸면 되지만, launchd 로 걸 땐 허브와 같은 함정(`AbandonProcessGroup`, `cd`, PATH — 메모리 pc-migration)을 피하고, Vercel Hobby 하루 배포 한도·402 가 남아 있어 사용량·배포 영향을 같이 판단해야 한다. 일부러 멈춘 것이면 #6236 을 닫는다(같은 멈춤으로 다시 만들지 않음).
 
 ## [P1] silver-autopilot Run Pipeline 이 한 번도 실행되지 않음 — 러너 0대 (cycle 1887, 2026-12-24)
 
