@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1528,
+  "totalInvocations": 1529,
   "skipped": 33,
-  "searched": 1495,
-  "hit": 840,
+  "searched": 1496,
+  "hit": 841,
   "noMatch": 655,
-  "lastUpdated": "2026-12-26T18:59:36.612Z",
+  "lastUpdated": "2026-12-26T19:03:03.112Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -422,7 +422,7 @@
     "solutions/llm-generation/_compiled-truth": 7,
     "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1,
     "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 5,
-    "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 8,
+    "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 9,
     "agents/multi-agent-task-orchestration-delegation-patterns": 2,
     "harness-engineering/distributed-harness-patterns-for-llm-applications": 1,
     "data-engineering/vector-db-embedding-data-optimization-patterns": 2,
@@ -534,7 +534,7 @@
     "reports/llm-agent-logs-to-engineering-reports": 1,
     "reports/llm-infra-cost-token-anomaly-detection-report": 1,
     "agents/llm-agent-safety-reliability-design-patterns": 1,
-    "solutions/llm-generation/2026-12-20-example-does-not-exercise-topic": 2,
+    "solutions/llm-generation/2026-12-20-example-does-not-exercise-topic": 3,
     "project-ops/llm-generated-code-dependency-management-policy": 1,
     "project-ops/llm-privacy-agent-access-control-guardrails": 1,
     "agents/multi-agent-communication-error-handling-patterns": 1,
@@ -924,6 +924,6 @@
     "frontmatter connections 교체 서식 보존 YAML": 1,
     "본문 앵커 링크 제목 id 검증 목차": 1
   },
-  "keywordSearched": 307,
-  "totalQueries": 1572
+  "keywordSearched": 308,
+  "totalQueries": 1573
 }

@@ -42,6 +42,8 @@ const CONTENT_DIR = path.join(process.cwd(), "content");
 // 프롬프트의 "올해" 는 실행 시점에서 계산 — 상수로 박으면 1월 1일부터 생성 엔트리가 작년 기준으로 쓰인다
 // (머니볼 cycle 4313~4318 연도 전환 하드코딩 결함과 같은 유형, 허브 cycle 1644).
 const CURRENT_YEAR = new Date().getFullYear();
+// 본문 마지막 소절 — 프롬프트 지시와 응답 파서(끝 표시를 빠뜨린 응답의 완성 판정, cycle 1944)가 같은 값을 본다
+const FINAL_SECTION = { heading: "## 실전 체크리스트", minItems: 5 };
 const MANIFEST_PATH = path.join(process.cwd(), "src", "generated", "content-manifest.json");
 const SEARCH_HITS_PATH = path.join(process.cwd(), "data", "search-hits.json");
 const GAP_REJECTED_PATH = path.join(process.cwd(), "data", "gap-pull-rejected.json");
@@ -326,7 +328,7 @@ ${slugList || "(없음)"}
    - Mermaid 다이어그램 1개 이상 (\`\`\`mermaid 코드 블록)
    - 최신 동향 반영 (지금은 ${CURRENT_YEAR}년). 단 title·description·본문 어디에도 "${CURRENT_YEAR}년 현재," 같은 연도 고정 표현을 쓰지 마라 (해가 바뀌면 엔트리가 낡아 보인다 — 작성 시점은 frontmatter date 가 기록한다). 사건·발표 시점 같은 사실 날짜는 써도 된다
    - 중간에 "## 트레이드오프" 섹션: 이 패턴/접근의 장단점 3~5개. 각 항목에 "언제 좋고/언제 나쁜지" 명시 (다른 엔트리가 이 문서를 참조할 때 판단 근거)
-   - 마지막에 "## 실전 체크리스트" 섹션: 이 지식을 프로젝트에 적용할 때 검증할 항목 5~7개 (구체적 / 측정 가능 / 체크박스 형식 "- [ ] ...")
+   - 마지막에 "${FINAL_SECTION.heading}" 섹션: 이 지식을 프로젝트에 적용할 때 검증할 항목 ${FINAL_SECTION.minItems}~7개 (구체적 / 측정 가능 / 체크박스 형식 "- [ ] ...")
    - 1인칭 학습 관점 금지 — "이해했는가?" "공부해보라" 같은 표현 금지. 프로젝트 지식 그래프의 노드 관점으로 작성.
    - 한국어 + 영어 기술 용어 원문
    - 2000-3000자
@@ -361,7 +363,7 @@ ${ENTRY_FORMAT_INSTRUCTIONS}`;
     generate: (prompt) =>
       generateStructured({
         prompt,
-        parse: parseEntryResponse,
+        parse: (text) => parseEntryResponse(text, { finalSection: FINAL_SECTION }),
         validate: (p) => {
           if (!p.body) return "body missing";
           // 원문에 없는 CVE/GHSA → 재생성 (cycle 1647 — cycle 1646 의 지어낸 CVE entry 재발 차단)
