@@ -11,7 +11,7 @@ tags:
   - TUI
   - prompt-engineering
 confidence: 1
-connections: [prompt-engineering/claude-code-output-conciseness-readability-refinement, harness-engineering/multi-llm-api-standardization-harness-architecture, agents/gemini-3-5-flash-agentic-coding-evaluation-integration, prompt-engineering/llm-output-quality-agent-guidelines, harness-engineering/claude-code-dynamic-workflows-harness-integration]
+connections: [harness-engineering/multi-llm-api-standardization-harness-architecture, agents/gemini-3-5-flash-agentic-coding-evaluation-integration, prompt-engineering/llm-output-quality-agent-guidelines, harness-engineering/claude-code-dynamic-workflows-harness-integration]
 status: draft
 description: Claude Code의 장황한 설명을 Gemini를 활용하여 간결하게 재작성하고 가독성을 높이는 통합 전략.
 type: entry
@@ -184,3 +184,4 @@ Gemini를 활용한 Claude Code 설명 재작성 전략은 여러 이점을 제�
 *   [ ] Gemini 프롬프트가 코드 설명의 특성을 반영하여 '간결성', '핵심 정보 집중', '개발자 친화적' 등의 명확한 재작성 지침을 포함하는가?
 *   [ ] 특정 설명 유형 (예: 에러 메시지, API 사용 예시, 복잡한 알고리즘) 에 대한 재작성 예외 처리 또는 특화된 프롬프트 전략이 구현되어 있는가?
 *   [ ] Gemini 호출 실패 시 (API 오류, Rate Limit 등) 원본 Claude 설명을 폴백 (Fallback) 으로 제공하는 에러 처리 로직이 구현되었는가?
+*   [ ] 재작성된 결과를 다시 Claude 에 넘겨 다듬게 하지 않는가? 다시 넘기면 원래의 장황한 말투가 되살아나므로, 재작성 모델의 출력을 그대로 최종본으로 쓴다.

@@ -10,7 +10,7 @@ Latest entry date: 2026-12-25
 - [Best-of-K Sampling: LLM 출력 검증 파이프라인 신뢰성 강화](wiki/prompt-engineering/best-of-k-sampling-llm-output-validation-pipeline) — confidence: 1, status: draft
 - [Claude API Cost Optimization: `claude-ns-hub` for Efficient Context Management](wiki/prompt-engineering/claude-api-cost-optimization-context-hub) — confidence: 1, status: draft
 - [Claude API Guard Testing: 데이터 유출 및 프롬프트 인젝션 방어 강화](wiki/prompt-engineering/claude-api-guard-test-data-leakage-prompt-injection-defense) — confidence: 1, status: draft
-- [Claude Code 출력 간결성 및 가독성 정제: 후처리 기법 활용](wiki/prompt-engineering/claude-code-output-conciseness-readability-refinement) — confidence: 1, status: draft
+- [Claude Code 출력 간결성 및 가독성 정제: 후처리 기법 활용](wiki/prompt-engineering/claude-code-output-conciseness-readability-refinement) — confidence: 1, status: archived
 - [Claude Code 세션 최적화 - 비용 효율적인 컨텍스트 관리 전략](wiki/prompt-engineering/claude-code-session-context-optimization) — confidence: 1, status: draft
 - [Claude Fable 5.1 프롬프트 — 재평가 및 최적화 전략](wiki/prompt-engineering/claude-fable-5-1-prompt-reevaluation-optimization) — confidence: 1, status: draft
 - [Claude Fable 5 보호장치 업데이트: 프롬프트 엔지니어링 전략 재정립](wiki/prompt-engineering/claude-fable-5-safeguards-prompt-engineering-recalibration) — confidence: 1, status: draft
@@ -597,9 +597,9 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [AI Agent 웹 검색 강화: 로컬 우선 데이터 수집 및 재정렬 전략](wiki/agents/ai-agent-web-search-data-collection-re-ranking) — confidence: 1, status: draft
 - [AI 에이전트 워크플로 루프 엔지니어링 — 자율성 제어 및 안정성 확보](wiki/agents/ai-agent-workflow-loop-engineering) — confidence: 1, status: draft
 - [AI Collaboration 5 Principles — Playbook Agent Workflow Optimization](wiki/agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi) — confidence: 1, status: draft
-- [AI Agent & Human Collaboration — Unified Workspace Architecture via Buzz](wiki/agents/ai-human-collaborative-workspace-architecture-buzz) — confidence: 1, status: draft
+- [AI Agent & Human Collaboration — Unified Workspace Architecture via Buzz](wiki/agents/ai-human-collaborative-workspace-architecture-buzz) — confidence: 1, status: archived
 - [AI Worker Agent Isolation — Automated Code Generation with Containerized Environments](wiki/agents/ai-worker-agent-isolation-automated-code-generation) — confidence: 1, status: draft
-- [Antigravity 2.0 & Managed Agents API — AI 에이전트 개발 및 오케스트레이션 가이드](wiki/agents/antigravity-managed-agents-api-integration-review) — confidence: 1, status: draft
+- [Antigravity 2.0 & Managed Agents API — AI 에이전트 개발 및 오케스트레이션 가이드](wiki/agents/antigravity-managed-agents-api-integration-review) — confidence: 1, status: archived
 - [AI Agent Command Approval – Automated Threat Detection Reinforcement](wiki/agents/automated-threat-detection-ai-agent-commands) — confidence: 1, status: draft
 - [자율 에이전트 행동 계획 및 추론 시스템 - 아키텍처 설계 및 구현 전략](wiki/agents/autonomous-agent-behavioral-planning-reasoning-system-design) — confidence: 1, status: archived
 - [자율 에이전트 — 복잡한 의사결정 로직 구현 패턴](wiki/agents/autonomous-agent-complex-decision-logic-patterns) — confidence: 1, status: archived
@@ -885,7 +885,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [LLM 검색 밀수 방지용 검증 가드레일 도입 — AI 선입견 조작 탐지 및 파이프라인 무결성 확보](wiki/evaluation/llm-search-smuggling-prevention-guardrails) — confidence: 1, status: draft
 - [LLM Self-Rewriting Integration — Enhancing Output Accuracy in Validation Pipelines](wiki/evaluation/llm-self-rewriting-output-validation-pipeline) — confidence: 1, status: archived
 - [LLM Output Validation - Shell Environment Safety & Isolation](wiki/evaluation/llm-shell-safety-isolation-pipeline) — confidence: 1, status: archived
-- [LLM 시스템 UX 평가 — 지표 설계 및 측정 전략](wiki/evaluation/llm-ux-evaluation-metrics-design-measurement) — confidence: 1, status: draft
+- [LLM 시스템 UX 평가 — 지표 설계 및 측정 전략](wiki/evaluation/llm-ux-evaluation-metrics-design-measurement) — confidence: 2, status: draft
 - [Jev 로 위키에서 다시 볼 문서 고르기 — 질문 설계와 기준값 정하기](wiki/evaluation/llm-wiki-bad-page-automated-filtering-jev-model) — confidence: 1, status: draft
 - [Large-scale LLM Workload Management: MLOps Pipeline Design Patterns](wiki/evaluation/llm-workload-management-mlops-pipeline-design-patterns) — confidence: 1, status: archived
 - [ML 파이프라인 정규화 함수 입력 범위 가정 — 피처 확장 시 silent 오계산](wiki/evaluation/ml-pipeline-normalization-range-assumption) — confidence: 2, status: complete
@@ -1100,7 +1100,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [LLM Fine-tuning: 고품질 학습 데이터셋 구축 전략](wiki/data-engineering/high-quality-dataset-construction-llm-fine-tuning) — confidence: 1, status: archived
 - [증분 계산(Incremental Computation) — 시계열 스포츠 분석 엔진 재계산 비용 절감](wiki/data-engineering/incremental-computation-time-series-sports-analytics-engine) — confidence: 1, status: archived
 - [LLM 데이터셋 구축: 고품질 학습 및 파인튜닝 전략](wiki/data-engineering/llm-data-acquisition-high-quality-datasets) — confidence: 1, status: draft
-- [LLM 데이터 엔지니어링: 대규모 데이터셋 구축 및 버전 관리 전략](wiki/data-engineering/llm-dataset-construction-versioning-strategies) — confidence: 1, status: draft
+- [LLM 데이터 엔지니어링: 대규모 데이터셋 구축 및 버전 관리 전략](wiki/data-engineering/llm-dataset-construction-versioning-strategies) — confidence: 1, status: archived
 - [LLM Fine-tuning 데이터셋 준비 – 고품질 데이터 구축 전략](wiki/data-engineering/llm-fine-tuning-dataset-preparation-strategies) — confidence: 1, status: archived
 - [LLM 파인튜닝 데이터셋 — 고품질 데이터 구축 및 관리 전략](wiki/data-engineering/llm-fine-tuning-high-quality-data-construction-management) — confidence: 1, status: archived
 - [LLM Fine-tuning Data Quality — Strategies for High-Impact Dataset Construction](wiki/data-engineering/llm-fine-tuning-high-quality-data-construction) — confidence: 1, status: archived
@@ -1549,7 +1549,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-shared-brain-system-context-persistence-collaborati ↔ agents/mirage-ai-agent-unified-filesystem-integration
 - agents/ai-agent-shared-brain-system-context-persistence-collaborati ↔ context-engineering/agentic-multi-layer-state-persistence-decision-framework
 - agents/ai-agent-shared-brain-system-context-persistence-collaborati ↔ context-engineering/ai-agent-context-management-project-memory
-- agents/ai-agent-shared-brain-system-context-persistence-collaborati ↔ agents/ai-human-collaborative-workspace-architecture-buzz
+- agents/ai-agent-shared-brain-system-context-persistence-collaborati ↔ harness-engineering/agent-human-equivalence-protocol-design
 - agents/ai-agent-shared-brain-system-context-persistence-collaborati ↔ harness-engineering/gvs5h-llm-agent-collaboration-system-prototype
 - agents/ai-agent-superpowers-guardrails-intent-alignment ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/ai-agent-superpowers-guardrails-intent-alignment ↔ agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti
@@ -1588,14 +1588,15 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi ↔ project-ops/claude-goal-playbook-worker-automation
 - agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi ↔ agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti
 - agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi ↔ agents/multi-agent-task-orchestration-delegation-patterns
-- agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi ↔ agents/antigravity-managed-agents-api-integration-review
 - agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi ↔ agents/multi-stage-agent-task-scheduling-monitoring
 - agents/ai-human-collaborative-workspace-architecture-buzz ↔ agents/multi-agent-task-orchestration-delegation-patterns
+- agents/ai-human-collaborative-workspace-architecture-buzz ↔ agents/ai-agent-shared-brain-system-context-persistence-collaborati
 - agents/ai-human-collaborative-workspace-architecture-buzz ↔ harness-engineering/multi-llm-api-standardization-harness-architecture
 - agents/ai-human-collaborative-workspace-architecture-buzz ↔ project-ops/software-factory-playbook-architecture-enhancement
 - agents/ai-worker-agent-isolation-automated-code-generation ↔ agents/ai-agent-issue-pr-workflow-automation
 - agents/ai-worker-agent-isolation-automated-code-generation ↔ agents/ai-agent-control-accountability-guardrails
 - agents/ai-worker-agent-isolation-automated-code-generation ↔ agents/ai-agent-security-privacy-hardening
+- agents/antigravity-managed-agents-api-integration-review ↔ agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi
 - agents/antigravity-managed-agents-api-integration-review ↔ agents/ai-agent-external-tool-integration-patterns
 - agents/antigravity-managed-agents-api-integration-review ↔ agents/google-agents-cli-agent-development-acceleration
 - agents/antigravity-managed-agents-api-integration-review ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
@@ -1754,7 +1755,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/claude-code-harness-user-feedback-analysis ↔ harness-engineering/claude-code-harness-auto-progression-guardrail-strengthening
 - agents/claude-code-harness-user-feedback-analysis ↔ harness-engineering/agent-harness-code-execution-feedback-principles
 - agents/claude-code-harness-user-feedback-analysis ↔ evaluation/claude-code-generation-validation-pipeline-extension
-- agents/claude-code-harness-user-feedback-analysis ↔ prompt-engineering/claude-code-output-conciseness-readability-refinement
+- agents/claude-code-harness-user-feedback-analysis ↔ prompt-engineering/gemini-concise-claude-code-explanation-rewriting
 - agents/claude-code-harness-user-feedback-analysis ↔ harness-engineering/claude-code-harness-data-analysis-pattern-discovery
 - agents/claude-code-harness-user-feedback-analysis ↔ harness-engineering/mercury-3-llm-evaluation-integration
 - agents/claude-fable-multi-agent-collaboration-patterns ↔ agents/multi-agent-task-orchestration-delegation-patterns
@@ -2533,7 +2534,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-persona-llm-output-validation-enhancement ↔ project-ops/claude-goal-playbook-worker-automation
 - agents/multi-persona-llm-output-validation-enhancement ↔ prompt-engineering/llm-output-validation-prompt-constraints-robustness
 - agents/multi-persona-llm-output-validation-enhancement ↔ agents/collaboration-conflict-resolution-multi-agent-systems
-- agents/multi-persona-llm-output-validation-enhancement ↔ prompt-engineering/claude-code-output-conciseness-readability-refinement
+- agents/multi-persona-llm-output-validation-enhancement ↔ prompt-engineering/gemini-concise-claude-code-explanation-rewriting
 - agents/multi-stage-agent-decision-logic-design ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/multi-stage-agent-task-planning-execution-patterns ↔ agents/ai-agent-external-tool-integration-patterns
 - agents/multi-stage-agent-task-planning-execution-patterns ↔ harness-engineering/agent-loop-patterns-autonomous-task-completion
@@ -2608,7 +2609,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multimodal-agent-vision-language-reasoning-patterns ↔ prompt-engineering/multimodal-prompt-engineering-complex-problem-solving
 - agents/multimodal-agent-vision-language-reasoning-patterns ↔ agents/multimodal-agent-situational-awareness-decision-logic
 - agents/multimodal-agent-vision-language-reasoning-patterns ↔ agents/multimodal-agent-complex-task-design-patterns
-- agents/multimodal-agentic-workspace-integration-pattern ↔ agents/ai-human-collaborative-workspace-architecture-buzz
+- agents/multimodal-agentic-workspace-integration-pattern ↔ harness-engineering/agent-human-equivalence-protocol-design
 - agents/multimodal-agentic-workspace-integration-pattern ↔ agents/designing-multimodal-agent-systems
 - agents/multimodal-agentic-workspace-integration-pattern ↔ agents/collaboration-conflict-resolution-multi-agent-systems
 - agents/multimodal-agentic-workspace-integration-pattern ↔ agents/ai-agent-harness-feature-extension-integration-strategy
@@ -3214,7 +3215,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - context-engineering/claude-code-advanced-context-playbook-strategy ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - context-engineering/claude-code-advanced-context-playbook-strategy ↔ prompt-engineering/claude-code-session-context-optimization
 - context-engineering/claude-code-advanced-context-playbook-strategy ↔ harness-engineering/claude-system-prompt-explicit-control-optimization
-- context-engineering/claude-code-advanced-context-playbook-strategy ↔ prompt-engineering/claude-code-output-conciseness-readability-refinement
+- context-engineering/claude-code-advanced-context-playbook-strategy ↔ prompt-engineering/gemini-concise-claude-code-explanation-rewriting
 - context-engineering/claude-code-advanced-context-playbook-strategy ↔ harness-engineering/claude-code-harness-performance-optimization-info-seeking
 - context-engineering/claude-code-advanced-context-playbook-strategy ↔ harness-engineering/claude-code-skill-pattern-optimization-triggering
 - context-engineering/claude-code-advanced-context-playbook-strategy ↔ harness-engineering/claude-code-harness-data-analysis-pattern-discovery
@@ -3402,7 +3403,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - context-engineering/qwen-3-8-omni-flash-performance-integration ↔ harness-engineering/llm-performance-cost-benchmarking-harness-design
 - context-engineering/rag-agent-memory-version-control-lambdadb ↔ agents/llm-autonomous-agents-long-term-memory-learning-system
 - context-engineering/rag-agent-memory-version-control-lambdadb ↔ context-engineering/silent-drift-family-pattern
-- context-engineering/rag-agent-memory-version-control-lambdadb ↔ data-engineering/llm-dataset-construction-versioning-strategies
+- context-engineering/rag-agent-memory-version-control-lambdadb ↔ data-engineering/delta-lake-llm-dataset-time-travel-versioning
 - context-engineering/rag-agent-memory-version-control-lambdadb ↔ harness-engineering/ai-agent-external-version-confidence-calibration
 - context-engineering/rag-agent-memory-version-control-lambdadb ↔ data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync
 - context-engineering/rust-turbovec-jit-semantic-search-embedding-optimization ↔ data-engineering/vector-database-optimization-llm-rag-performance
@@ -3468,7 +3469,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - data-engineering/data-augmentation-patterns-small-datasets-ai-training ↔ evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth
 - data-engineering/data-augmentation-patterns-small-datasets-ai-training ↔ evaluation/ml-pipeline-normalization-range-assumption
 - data-engineering/data-augmentation-patterns-small-datasets-ai-training ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
-- data-engineering/delta-lake-llm-dataset-time-travel-versioning ↔ data-engineering/llm-dataset-construction-versioning-strategies
 - data-engineering/delta-lake-llm-dataset-time-travel-versioning ↔ evaluation/llm-input-output-data-pipeline-design-patterns
 - data-engineering/delta-lake-llm-dataset-time-travel-versioning ↔ harness-engineering/large-scale-llm-harness-deployment-operation-patterns
 - data-engineering/embedding-data-preprocessing-for-rag-efficiency ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
@@ -3507,13 +3507,16 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - data-engineering/llm-data-acquisition-high-quality-datasets ↔ data-engineering/vector-db-embedding-data-optimization-patterns
 - data-engineering/llm-data-acquisition-high-quality-datasets ↔ prompt-engineering/multimodal-prompt-engineering-complex-problem-solving
 - data-engineering/llm-data-acquisition-high-quality-datasets ↔ evaluation/generative-ai-hallucination-automated-detection-evaluation
-- data-engineering/llm-data-acquisition-high-quality-datasets ↔ data-engineering/llm-dataset-construction-versioning-strategies
+- data-engineering/llm-data-acquisition-high-quality-datasets ↔ data-engineering/delta-lake-llm-dataset-time-travel-versioning
 - data-engineering/llm-data-acquisition-high-quality-datasets ↔ evaluation/llm-output-validation-quality-metrics-design
 - data-engineering/llm-data-acquisition-high-quality-datasets ↔ data-engineering/url-tracking-parameter-cleansing-knowledge-hub
 - data-engineering/llm-data-acquisition-high-quality-datasets ↔ project-ops/prompt-model-version-management-large-scale-ai
+- data-engineering/llm-dataset-construction-versioning-strategies ↔ data-engineering/llm-data-acquisition-high-quality-datasets
 - data-engineering/llm-dataset-construction-versioning-strategies ↔ evaluation/llm-input-output-data-pipeline-design-patterns
 - data-engineering/llm-dataset-construction-versioning-strategies ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
+- data-engineering/llm-dataset-construction-versioning-strategies ↔ context-engineering/rag-agent-memory-version-control-lambdadb
 - data-engineering/llm-dataset-construction-versioning-strategies ↔ data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement
+- data-engineering/llm-dataset-construction-versioning-strategies ↔ data-engineering/delta-lake-llm-dataset-time-travel-versioning
 - data-engineering/llm-fine-tuning-dataset-preparation-strategies ↔ data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement
 - data-engineering/llm-fine-tuning-dataset-preparation-strategies ↔ project-ops/ai-project-planning-roadmap-initial-strategy
 - data-engineering/llm-fine-tuning-dataset-preparation-strategies ↔ infrastructure/claude-code-cost-optimization-strategies
@@ -4933,6 +4936,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/large-scale-llm-harness-deployment-operation-patterns
 - harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ harness-engineering/llm-app-automated-regression-testing
 - harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ prompt-engineering/prompt-versioning-and-testing
+- harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ data-engineering/delta-lake-llm-dataset-time-travel-versioning
 - harness-engineering/efficient-large-scale-llm-deployment-mlops ↔ project-ops/llm-agent-monitoring-drift-detection-advanced
 - harness-engineering/enterprise-multi-llm-api-integration-harness-design ↔ harness-engineering/multi-llm-api-integration-harness-patterns
 - harness-engineering/enterprise-multi-llm-api-integration-harness-design ↔ harness-engineering/multi-llm-api-standardization-harness-architecture
@@ -5369,7 +5373,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/llm-output-validation-dark-factory-evolution ↔ agents/ai-agent-control-validation-mechanisms
 - harness-engineering/llm-output-validation-dark-factory-evolution ↔ harness-engineering/llm-response-quality-automated-harness-testing
 - harness-engineering/llm-output-validation-dark-factory-evolution ↔ evaluation/llm-output-safety-reliability-validation-enhancement
-- harness-engineering/llm-output-validation-dark-factory-evolution ↔ prompt-engineering/claude-code-output-conciseness-readability-refinement
+- harness-engineering/llm-output-validation-dark-factory-evolution ↔ prompt-engineering/gemini-concise-claude-code-explanation-rewriting
 - harness-engineering/llm-output-validation-dark-factory-evolution ↔ harness-engineering/llm-prompt-response-validation-integration-pattern
 - harness-engineering/llm-output-validation-dark-factory-evolution ↔ harness-engineering/claude-code-harness-self-improvement-feedback-loop
 - harness-engineering/llm-parallel-processing-harness-design ↔ harness-engineering/realtime-llm-latency-optimization-patterns
@@ -6508,6 +6512,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - project-ops/self-hosted-control-tower-agent-workflow-automation ↔ infrastructure/operational-resilience-emergency-management-tooling
 - project-ops/self-hosted-control-tower-agent-workflow-automation ↔ agents/ai-agent-harness-security-sandboxing-external-control
 - project-ops/software-factory-playbook-architecture-enhancement ↔ agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi
+- project-ops/software-factory-playbook-architecture-enhancement ↔ harness-engineering/agent-human-equivalence-protocol-design
 - project-ops/streamlined-ai-agent-harness-design ↔ harness-engineering/agent-harness-code-execution-feedback-principles
 - project-ops/streamlined-ai-agent-harness-design ↔ agents/ai-agent-harness-feature-extension-integration-strategy
 - project-ops/streamlined-ai-agent-harness-design ↔ agents/ai-agent-control-validation-mechanisms
@@ -6553,10 +6558,14 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - prompt-engineering/claude-api-guard-test-data-leakage-prompt-injection-defense ↔ agents/ai-agent-safety-constraint-control-design-patterns
 - prompt-engineering/claude-api-guard-test-data-leakage-prompt-injection-defense ↔ infrastructure/guard-test-pattern
 - prompt-engineering/claude-api-guard-test-data-leakage-prompt-injection-defense ↔ prompt-engineering/llm-output-xpia-defense-pipeline-strengthening
+- prompt-engineering/claude-code-output-conciseness-readability-refinement ↔ agents/multi-persona-llm-output-validation-enhancement
 - prompt-engineering/claude-code-output-conciseness-readability-refinement ↔ prompt-engineering/llm-output-validation-prompt-constraints-robustness
+- prompt-engineering/claude-code-output-conciseness-readability-refinement ↔ harness-engineering/llm-output-validation-dark-factory-evolution
 - prompt-engineering/claude-code-output-conciseness-readability-refinement ↔ prompt-engineering/llm-generated-content-ai-smell-detection-prompt-defense
 - prompt-engineering/claude-code-output-conciseness-readability-refinement ↔ prompt-engineering/llm-prompt-optimization-role-definition-constraint-design
+- prompt-engineering/claude-code-output-conciseness-readability-refinement ↔ context-engineering/claude-code-advanced-context-playbook-strategy
 - prompt-engineering/claude-code-output-conciseness-readability-refinement ↔ prompt-engineering/gemini-concise-claude-code-explanation-rewriting
+- prompt-engineering/claude-code-output-conciseness-readability-refinement ↔ agents/claude-code-harness-user-feedback-analysis
 - prompt-engineering/claude-code-session-context-optimization ↔ prompt-engineering/llm-api-cost-optimization-harness-design-patterns
 - prompt-engineering/claude-code-session-context-optimization ↔ prompt-engineering/llm-prompt-caching-cost-optimization-patterns
 - prompt-engineering/claude-code-session-context-optimization ↔ evaluation/automated-ai-performance-reports
@@ -6653,6 +6662,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - prompt-engineering/llm-output-authenticity-validation-prompt-refinement ↔ prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation
 - prompt-engineering/llm-output-quality-agent-guidelines ↔ prompt-engineering/llm-output-validation-prompt-constraints-robustness
 - prompt-engineering/llm-output-quality-agent-guidelines ↔ prompt-engineering/llm-prompt-optimization-role-definition-constraint-design
+- prompt-engineering/llm-output-validation-prompt-constraints-robustness ↔ prompt-engineering/gemini-concise-claude-code-explanation-rewriting
 - prompt-engineering/llm-output-xpia-defense-pipeline-strengthening ↔ prompt-engineering/llm-prompt-injection-defense-rules-implementation
 - prompt-engineering/llm-output-xpia-defense-pipeline-strengthening ↔ evaluation/llm-output-safety-reliability-validation-enhancement
 - prompt-engineering/llm-output-xpia-defense-pipeline-strengthening ↔ prompt-engineering/llm-generated-content-ai-smell-detection-prompt-defense
@@ -6670,6 +6680,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - prompt-engineering/llm-prompt-injection-defense-enhancement ↔ harness-engineering/ai-agent-data-leakage-prevention-security-hardening
 - prompt-engineering/llm-prompt-injection-defense-enhancement ↔ evaluation/llm-backdoor-defense-output-validation-guard-test
 - prompt-engineering/llm-prompt-optimization-role-definition-constraint-design ↔ prompt-engineering/pseudocode-driven-ai-coding-control-experiment
+- prompt-engineering/llm-prompt-optimization-role-definition-constraint-design ↔ prompt-engineering/gemini-concise-claude-code-explanation-rewriting
 - prompt-engineering/llm-prompt-optimization-role-definition-constraint-design ↔ prompt-engineering/llm-prompt-security-bias-guardrails-validation
 - prompt-engineering/llm-prompt-optimization-role-definition-constraint-design ↔ prompt-engineering/llm-tool-calling-accuracy-cost-optimization
 - prompt-engineering/llm-prompt-optimization-role-definition-constraint-design ↔ agents/gemini-4-carbon-agent-upgrade-cyber-security-review
