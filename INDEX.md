@@ -388,7 +388,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [모니터링 시간 창 lag — fix 배포 후 생성되는 false positive 알림 판별](wiki/harness-engineering/monitoring-window-lag-false-positive-detection) — confidence: 2, status: complete
 - [Multi-Agent Framework Interoperability 
 
-— SDK for Token and Inference Control](wiki/harness-engineering/multi-agent-framework-sdk-token-inference-control) — confidence: 1, status: draft
+— SDK for Token and Inference Control](wiki/harness-engineering/multi-agent-framework-sdk-token-inference-control) — confidence: 1, status: archived
 - [Multi-AI Agent Orchestration — Enhancing Coding Workflow with Paseo Principles](wiki/harness-engineering/multi-ai-coding-agent-orchestration-paseo-enhancement) — confidence: 1, status: draft
 - [Multi-LLM 및 외부 API 연동 — 복잡한 AI 시스템을 위한 Harness 설계 패턴](wiki/harness-engineering/multi-llm-api-integration-harness-patterns) — confidence: 1, status: archived
 - [여러 LLM API 를 한 인터페이스로 — 어댑터 범위, 공급자별 차이, 모델 교체 절차](wiki/harness-engineering/multi-llm-api-standardization-harness-architecture) — confidence: 1, status: draft
@@ -548,7 +548,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Playbook Journal 095 — incident-followup reminder 4건(health-alert/heartbeat-stale/runtime-error-alert/deploy-drift-alert) 재발 = prod 402 DEPLOYMENT_DISABLED 단일 근본원인, 외부 요인 회수 불가](wiki/journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea) — confidence: 3, status: in-progress
 
 ### Agents
-- [Acryl 사례: 로컬 파일 시스템 상호작용을 통한 플레이북 워커 자동화 확장](wiki/agents/acryl-local-file-agent-playbook-worker-extension) — confidence: 1, status: draft
+- [Acryl 사례: 로컬 파일 시스템 상호작용을 통한 플레이북 워커 자동화 확장](wiki/agents/acryl-local-file-agent-playbook-worker-extension) — confidence: 1, status: archived
 - [AI Agent 고급 도구 사용 패턴 — 복잡성 관리와 신뢰성 확보](wiki/agents/advanced-ai-agent-tool-use-patterns) — confidence: 1, status: archived
 - [Agent-Based Verification Loop — Implementing Claude Code Team's Approach](wiki/agents/agent-based-verification-loop-claude-code-team) — confidence: 1, status: draft
 - [Agent Codebase Exploration Visualization – Enhancing Session Transparency](wiki/agents/agent-codebase-exploration-visualization-tool) — confidence: 1, status: draft
@@ -2498,6 +2498,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/multi-agent-task-orchestration-delegation-patterns ↔ agents/multi-llm-agent-workload-partitioning-patterns
 - agents/multi-agent-task-orchestration-delegation-patterns ↔ agents/ai-agent-runaway-cost-prevention-control-systems
 - agents/multi-agent-task-orchestration-delegation-patterns ↔ harness-engineering/agent-task-delegation-constraint-driven-workflows
+- agents/multi-agent-task-orchestration-delegation-patterns ↔ harness-engineering/ai-agent-3-layer-orchestration-kit-adoption-strategy
 - agents/multi-agent-task-orchestration-workflow-patterns ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - agents/multi-agent-task-orchestration-workflow-patterns ↔ agents/multi-agent-workflow-design-business-automation
 - agents/multi-agent-task-orchestration-workflow-patterns ↔ agents/llm-multi-agent-system-design-orchestration-patterns
@@ -3913,6 +3914,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/llm-formal-verification-pipeline-strengthening ↔ evaluation/llm-output-validation-pipeline-enhancement
 - evaluation/llm-formal-verification-pipeline-strengthening ↔ harness-engineering/forge-harness-ai-code-verification-gate-strategy
 - evaluation/llm-formal-verification-pipeline-strengthening ↔ infrastructure/guard-test-pattern
+- evaluation/llm-formal-verification-pipeline-strengthening ↔ evaluation/llm-output-validation-formal-methods-boundary-tests
 - evaluation/llm-generated-code-quality-management-enhancement ↔ project-ops/ai-code-accountability-platform-regulation-guardrails
 - evaluation/llm-generated-code-quality-management-enhancement ↔ harness-engineering/ai-agent-prompt-harness-standardization-oh-my-harness
 - evaluation/llm-generated-content-ai-smell-detection-prompt-defense ↔ evaluation/llm-output-validation-quality-metrics-design
@@ -4026,7 +4028,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - evaluation/llm-output-validation-automation-failure-prevention ↔ infrastructure/critical-database-backup-recovery-validation-system
 - evaluation/llm-output-validation-automation-failure-prevention ↔ harness-engineering/llm-app-automated-regression-testing
 - evaluation/llm-output-validation-formal-methods-boundary-tests ↔ evaluation/llm-output-validation-pipeline-enhancement
-- evaluation/llm-output-validation-formal-methods-boundary-tests ↔ evaluation/llm-formal-verification-pipeline-strengthening
 - evaluation/llm-output-validation-formal-methods-boundary-tests ↔ harness-engineering/tla-plus-formal-verification-llm-output-agent-harness
 - evaluation/llm-output-validation-formal-methods-boundary-tests ↔ agents/ai-agent-control-validation-mechanisms
 - evaluation/llm-output-validation-formal-methods-boundary-tests ↔ evaluation/llm-agent-software-output-verification-beyond-loc
@@ -4455,7 +4456,6 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - harness-engineering/agentic-trigger-skip-dual-condition-homeostasis ↔ harness-engineering/branched-state-local-lint-false-positive-signal-drift
 - harness-engineering/agentic-trigger-skip-dual-condition-homeostasis ↔ infrastructure/agentic-git-commit-body-dispatch-transport
 - harness-engineering/agentic-trigger-skip-dual-condition-homeostasis ↔ infrastructure/agentic-retro-soft-scheduling-recommendation-signal
-- harness-engineering/ai-agent-3-layer-orchestration-kit-adoption-strategy ↔ agents/multi-agent-task-orchestration-delegation-patterns
 - harness-engineering/ai-agent-3-layer-orchestration-kit-adoption-strategy ↔ agents/ai-agent-parallel-task-orchestration-and-auto-merge
 - harness-engineering/ai-agent-3-layer-orchestration-kit-adoption-strategy ↔ agents/ai-agent-context-window-optimization-session-longevity
 - harness-engineering/ai-agent-3-layer-orchestration-kit-adoption-strategy ↔ harness-engineering/hub-worker-automation-loop-resilience-external-control
