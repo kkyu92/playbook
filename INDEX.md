@@ -1,7 +1,7 @@
 # Playbook Wiki Index
-Latest entry date: 2026-12-25
+Latest entry date: 2026-12-26
 
-## 엔트리 (1168개)
+## 엔트리 (1170개)
 
 ### Prompt Engineering
 - [Agent Autonomy Enhancement - Moving Beyond Plan Mode with Goal-Based Directives](wiki/prompt-engineering/agent-goal-based-directives-autonomy) — confidence: 1, status: draft
@@ -1025,6 +1025,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [Real-time AI Streaming: Frontend Interface Implementation for Enhanced User Experience](wiki/frontend-ai/realtime-ai-response-streaming-frontend-implementation) — confidence: 1, status: archived
 - [실시간 AI 스트리밍 응답 프론트엔드 UI/UX 패턴 — 사용자 경험 최적화 가이드라인](wiki/frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns) — confidence: 1, status: archived
 - [Realtime LLM Output Frontend — Dynamic UI/UX Design Patterns](wiki/frontend-ai/realtime-llm-output-frontend-ux-design) — confidence: 1, status: archived
+- [Web Audio API와 온디바이스 음성 모델을 활용한 실시간 음성 기반 AI 어시스턴트 구현 방법](wiki/frontend-ai/realtime-voice-ai-assistant-web-audio-api) — confidence: 1, status: draft
 - [AI Agent Remote Control - Mobile-First Web Interface for Playbook Hubs](wiki/frontend-ai/remote-ai-agent-mobile-control-web-ui) — confidence: 1, status: draft
 - [Tailwind CSS v4 기반 AI 생성 UI 동적 테마 주입 방법 — 실시간 스타일 커스텀](wiki/frontend-ai/tailwind-v4-ai-generated-ui-dynamic-theme-injection) — confidence: 1, status: draft
 - [TypeScript satisfies 연산자 — 타입 확인 + 타입 확장 방지](wiki/frontend-ai/typescript-satisfies-operator-type-narrowing-without-widening) — confidence: 2, status: complete
@@ -1141,6 +1142,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [GoModel 기반 LLM 게이트웨이 도입 – 멀티 LLM 연동 및 성능 최적화 전략](wiki/android-ai/gomodel-llm-gateway-introduction-strategy) — confidence: 1, status: draft
 - [Jetpack Compose + AI 통합 패턴 — 스트리밍 UI 와 A2UI 기반 에이전트 UX](wiki/android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns) — confidence: 1, status: draft
 - [Jetpack Compose 상태 관리와 온디바이스 스트리밍 LLM 응답 결합 패턴](wiki/android-ai/jetpack-compose-state-streaming-llm-pattern) — confidence: 1, status: draft
+- [Jetpack DataStore와 온디바이스 경량 LLM 세션 상태 연동](wiki/android-ai/jetpack-datastore-on-device-llm-session-state) — confidence: 1, status: draft
 - [MediaPipe — 크로스플랫폼 온디바이스 ML 파이프라인](wiki/android-ai/mediapipe) — confidence: 1, status: draft
 - [ML Kit — Android/iOS 무료 온디바이스 ML SDK](wiki/android-ai/ml-kit) — confidence: 1, status: draft
 - [Android AI Development: Native-First Approach with AI Agent Synergy](wiki/android-ai/native-first-android-ai-development-strategy) — confidence: 1, status: draft
@@ -1336,6 +1338,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - agents/ai-agent-context-window-optimization-session-longevity ↔ harness-engineering/mcp-lazy-loading-token-budget-optimization
 - agents/ai-agent-context-window-optimization-session-longevity ↔ harness-engineering/codex-responses-api-persistent-mode-review
 - agents/ai-agent-context-window-optimization-session-longevity ↔ harness-engineering/terminal-coding-agent-context-compaction-and-tool-pattern
+- agents/ai-agent-context-window-optimization-session-longevity ↔ android-ai/jetpack-datastore-on-device-llm-session-state
 - agents/ai-agent-control-accountability-guardrails ↔ agents/ai-agent-safety-constraint-control-design-patterns
 - agents/ai-agent-control-accountability-guardrails ↔ agents/autonomous-ai-agent-safety-control-mechanisms-design
 - agents/ai-agent-control-accountability-guardrails ↔ harness-engineering/llm-production-safety-security-harness-patterns
@@ -2809,6 +2812,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/aicore ↔ android-ai/recly-on-device-ai-watch-app-pattern-analysis
 - android-ai/aicore ↔ android-ai/android-room-db-on-device-vector-search-rag
 - android-ai/aicore ↔ android-ai/jetpack-compose-state-streaming-llm-pattern
+- android-ai/aicore ↔ android-ai/jetpack-datastore-on-device-llm-session-state
 - android-ai/android-ai-edge-vs-cloud-decision-framework ↔ android-ai/gemini-nano
 - android-ai/android-ai-edge-vs-cloud-decision-framework ↔ android-ai/firebase-ai-logic-android-client-sdk
 - android-ai/android-ai-edge-vs-cloud-decision-framework ↔ android-ai/on-device-llm-quantization-patterns-android
@@ -2818,6 +2822,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/android-ai-edge-vs-cloud-decision-framework ↔ android-ai/on-device-llm-quantization-android-benchmarking
 - android-ai/android-ai-edge-vs-cloud-decision-framework ↔ android-ai/native-first-android-ai-development-strategy
 - android-ai/android-ai-edge-vs-cloud-decision-framework ↔ android-ai/recly-on-device-ai-watch-app-pattern-analysis
+- android-ai/android-ai-edge-vs-cloud-decision-framework ↔ android-ai/jetpack-datastore-on-device-llm-session-state
 - android-ai/android-background-ai-workflow-workmanager ↔ frontend-ai/ai-inference-visualization-design-patterns
 - android-ai/android-background-ai-workflow-workmanager ↔ agents/ai-agent-external-tool-integration-patterns
 - android-ai/android-background-ai-workflow-workmanager ↔ agents/multi-stage-agent-task-planning-execution-patterns
@@ -2855,9 +2860,9 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/gemini-nano ↔ android-ai/on-device-llm-quantization-android-benchmarking
 - android-ai/gemini-nano ↔ android-ai/needle-2-on-device-agentic-llm-android-application
 - android-ai/gemini-nano ↔ android-ai/on-device-llm-quantization-patterns-android
-- android-ai/gemini-nano ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - android-ai/gemini-nano ↔ android-ai/recly-on-device-ai-watch-app-pattern-analysis
 - android-ai/gemini-nano ↔ android-ai/jetpack-compose-state-streaming-llm-pattern
+- android-ai/gemini-nano ↔ android-ai/jetpack-datastore-on-device-llm-session-state
 - android-ai/genkit-android-backend-genai-framework ↔ frontend-ai/ai-powered-personalized-ux-implementation
 - android-ai/genkit-android-backend-genai-framework ↔ android-ai/gomodel-llm-gateway-introduction-strategy
 - android-ai/genkit-android-backend-genai-framework ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
@@ -2880,6 +2885,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns ↔ android-ai/native-first-android-ai-development-strategy
 - android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns ↔ frontend-ai/remote-ai-agent-mobile-control-web-ui
 - android-ai/jetpack-compose-state-streaming-llm-pattern ↔ frontend-ai/react-server-components-streaming-llm-ui-rendering
+- android-ai/jetpack-datastore-on-device-llm-session-state ↔ harness-engineering/ai-agent-local-memory-module-session-context
 - android-ai/mediapipe ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - android-ai/mediapipe ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - android-ai/mediapipe ↔ frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop
@@ -4202,6 +4208,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ context-engineering/jit-embedding-retrieval-context-cost-scale-invariant
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ data-engineering/rag-embedding-update-pipeline-realtime-strategies
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ frontend-ai/offline-first-pwa-webassembly-small-llm
+- frontend-ai/client-side-small-llm-optimization-web-utilization ↔ frontend-ai/realtime-voice-ai-assistant-web-audio-api
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/nextjs-parallel-intercepting-routes-modal-pattern
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/nextjs-og-imagereponse-edge-dynamic-social-card
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization
@@ -4253,6 +4260,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/offline-first-pwa-webassembly-small-llm ↔ frontend-ai/react-server-components-streaming-llm-ui-rendering
 - frontend-ai/offline-first-pwa-webassembly-small-llm ↔ infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization
 - frontend-ai/offline-first-pwa-webassembly-small-llm ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
+- frontend-ai/offline-first-pwa-webassembly-small-llm ↔ frontend-ai/realtime-voice-ai-assistant-web-audio-api
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ frontend-ai/ai-powered-personalized-ux-implementation
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ frontend-ai/realtime-ai-response-streaming-frontend-implementation
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ data-engineering/mcp-korean-public-api-data-interpretation-ai-agent
@@ -4270,6 +4278,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/real-time-ai-interactive-frontend-components ↔ harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows
 - frontend-ai/real-time-ai-interactive-frontend-components ↔ harness-engineering/realtime-llm-latency-optimization-patterns
 - frontend-ai/real-time-ai-interactive-frontend-components ↔ infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary
+- frontend-ai/real-time-ai-interactive-frontend-components ↔ frontend-ai/realtime-voice-ai-assistant-web-audio-api
 - frontend-ai/realtime-ai-interaction-frontend-patterns ↔ frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns
 - frontend-ai/realtime-ai-interaction-frontend-patterns ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
 - frontend-ai/realtime-ai-interaction-frontend-patterns ↔ frontend-ai/generative-ai-ui-ux-design-patterns
@@ -4306,6 +4315,8 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - frontend-ai/realtime-llm-output-frontend-ux-design ↔ frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns
 - frontend-ai/realtime-llm-output-frontend-ux-design ↔ evaluation/llm-ux-evaluation-metrics-design-measurement
 - frontend-ai/realtime-llm-output-frontend-ux-design ↔ harness-engineering/realtime-llm-latency-optimization-patterns
+- frontend-ai/realtime-voice-ai-assistant-web-audio-api ↔ harness-engineering/realtime-llm-latency-optimization-patterns
+- frontend-ai/realtime-voice-ai-assistant-web-audio-api ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - frontend-ai/remote-ai-agent-mobile-control-web-ui ↔ harness-engineering/oh-my-portal-browser-ai-agent-remote-control
 - frontend-ai/remote-ai-agent-mobile-control-web-ui ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/remote-ai-agent-mobile-control-web-ui ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications

@@ -1,0 +1,90 @@
+---
+title: Jetpack DataStore와 온디바이스 경량 LLM 세션 상태 연동
+category: android-ai
+date: "2026-12-26"
+tags:
+  - jetpack-datastore
+  - on-device-llm
+  - session-state
+  - android-ai
+confidence: 1
+connections: [android-ai/gemini-nano, android-ai/aicore, android-ai/android-ai-edge-vs-cloud-decision-framework, agents/ai-agent-context-window-optimization-session-longevity, harness-engineering/ai-agent-local-memory-module-session-context]
+status: draft
+description: 온디바이스 경량 LLM의 세션 상태를 Jetpack DataStore로 안정적으로 영속화하고 관리하는 방법
+type: entry
+source: gap-pull
+---
+
+모바일 환경에서 온디바이스 경량 언어 모델(On-device Lightweight LLM)을 구동할 때 가장 까다로운 과제 중 하나는 대화 세션 상태(Session State)의 안정적인 유지 관리이다. 기존의 [Gemini Nano](/wiki/android-ai/gemini-nano) 및 [AICore](/wiki/android-ai/aicore) 기반 에이전트 아키텍처에서는 방대한 벡터 검색(Vector Search)이나 무거운 [Android Room DB 온디바이스 벡터 검색 RAG](/wiki/android-ai/android-room-db-on-device-vector-search-rag) 패턴을 사용해 세션을 관리하려 시도했으나, 리소스가 제한된 모바일 런타임 환경에서는 과도한 I/O 오버헤드와 메모리 압박을 유발하는 갭이 존재했다. 
+
+Jetpack DataStore(특히 Proto DataStore)는 타입 안전성(Type Safety)과 코루틴(Coroutines) 기반의 비동기 스트리밍을 제공하므로, 가벼운 LLM 컨텍스트 메타데이터, 대화 턴(Turn) 카운터, 그리고 압축된 세션 요약 상태를 지연 없이 영속화하는 데 최적의 갭 채우기 솔루션이 된다.
+
+## 세션 상태 아키텍처 개요
+
+온디바이스 LLM 세션 관리 시 메모리에만 상태를 유지하면 애플리케이션 프로세스가 백그라운드에서 회수(Kill)되었을 때 대화 맥락이 완전히 유실된다. 반면, 복잡한 관계형 데이터베이스를 구축하는 것은 가벼운 에이전트 설계 사상에 위배된다. 
+
+DataStore를 활용하면 직렬화된 프로토콜 버퍼(Protocol Buffers) 스키마를 통해 세션 식별자, 토큰 사용량 할당량, 최근 대화 요약 문자열을 안전하게 저장할 수 있다.
+
+```mermaid
+graph TD
+    A[UI / ViewModel] -->|동작 요청| B[LLM Session Manager]
+    B -->|프롬프트 및 세션 상태 전달| C[Gemini Nano / 온디바이스 LLM]
+    C -->|응답 및 상태 갱신| B
+    B -->|상태 직렬화 영속화| D[Jetpack Proto DataStore]
+    D -->|비동기 Flow 스트리밍| B
+```
+
+## 구현 코드 예제
+
+안드로이드 코틀린 환경에서 Proto DataStore를 사용하여 온디바이스 LLM 세션 상태를 정의하고 관리하는 구현이다.
+
+```kotlin
+import androidx.datastore.core.Serializer
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import java.io.InputStream
+import java.io.OutputStream
+
+@Serializable
+data class LlmSessionState(
+    val sessionId: String = "",
+    val turnCount: Int = 0,
+    val contextSummary: String = "",
+    val lastActiveTimestamp: Long = 0L
+)
+
+class LlmSessionStateSerializer : Serializer<LlmSessionState> {
+    override val defaultValue: LlmSessionState = LlmSessionState()
+
+    override suspend fun readFrom(input: InputStream): LlmSessionState {
+        return try {
+            Json.decodeFromString(
+                LlmSessionState.serializer(),
+                input.readBytes().decodeToString()
+            )
+        } catch (e: Exception) {
+            defaultValue
+        }
+    }
+
+    override suspend fun writeTo(t: LlmSessionState, output: OutputStream) {
+        output.write(
+            Json.encodeToString(LlmSessionState.serializer(), t).encodeToByteArray()
+        )
+    }
+}
+```
+
+## 트레이드오프
+
+- **타입 안전성 (Type Safety)**: Kotlin Serialization과 Proto DataStore를 결합하여 컴파일 타임에 세션 스키마 무결성을 보장한다. 언제 좋고: 세션 구조가 자주 변경되거나 엄격한 데이터 계약이 필요할 때 / 언제 나쁜지: 단순한 키-값 형태의 플래그 저장에는 과도한 보일러플레이트가 될 수 있음.
+- **비동기 I/O 성능**: 디스크 I/O가 메인 스레드를 블로킹하지 않고 코루틴 Flow로 처리된다. 언제 좋고: 빈번한 세션 업데이트가 UI 성능에 영향을 주지 않아야 할 때 / 언제 나쁜지: 동기적 조회가 강제되는 레거시 코드베이스와 통합할 때 래퍼가 추가로 필요함.
+- **용량 제한 제약**: DataStore는 대규모 벡터 임베딩이나 수천 턴의 전체 대화 기록을 저장하기에는 적합하지 않다. 언제 좋고: 요약된 메타데이터와 최신 세션 제어 변수만 가볍게 들고 있을 때 / 언제 나쁜지: 전체 대화 히스토리를 로컬에 무기한 누적해야 하는 에이전트 서비스 구조.
+
+## 실전 체크리스트
+
+- [ ] 세션 상태 데이터 클래스에 불필요한 대용량 필드가 포함되어 있지 않고 메타데이터 위주로 설계되었는가?
+- [ ] Proto DataStore 또는 JSON 기반 커스텀 Serializer가 예외 상황(손상된 파일)에서 안전하게 기본값(defaultValue)을 반환하는가?
+- [ ] UI 레이어에서 세션 상태 변경을 관찰할 때 불필요한 리컴포지션(Recomposition)이 발생하지 않도록 Flow 수집 범위를 최적화했는가?
+- [ ] 프로세스 강제 종료 및 백그라운드 전환 테스트 시 세션의 `turnCount`와 `contextSummary`가 유실되지 않고 복구되는가?
+- [ ] 온디바이스 LLM 추론 루프와 DataStore 비동기 쓰기 작업 간의 경합 상태(Race Condition)가 적절한 Mutex로 제어되고 있는가?
