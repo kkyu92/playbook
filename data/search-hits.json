@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1532,
+  "totalInvocations": 1533,
   "skipped": 33,
-  "searched": 1499,
+  "searched": 1500,
   "hit": 842,
-  "noMatch": 657,
-  "lastUpdated": "2026-12-26T19:26:19.964Z",
+  "noMatch": 658,
+  "lastUpdated": "2026-12-26T19:31:58.586Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -882,6 +882,12 @@
       "timestamp": "2026-12-26T19:26:19.963Z",
       "topScore": 0.5743,
       "mode": "keyword"
+    },
+    {
+      "query": "파일 이름 길이 제한 slug ENAMETOOLONG",
+      "timestamp": "2026-12-26T19:31:58.585Z",
+      "topScore": 0.4683,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -937,8 +943,9 @@
     "frontmatter connections 교체 서식 보존 YAML": 1,
     "본문 앵커 링크 제목 id 검증 목차": 1,
     "멈춘 워크플로 감지 self-hosted 러너 queued cancelled 최근 실행 창": 1,
-    "워크플로 setup-node 없이 러너 기본 node 버전 의존": 1
+    "워크플로 setup-node 없이 러너 기본 node 버전 의존": 1,
+    "파일 이름 길이 제한 slug ENAMETOOLONG": 1
   },
-  "keywordSearched": 311,
-  "totalQueries": 1576
+  "keywordSearched": 312,
+  "totalQueries": 1577
 }
