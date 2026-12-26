@@ -229,8 +229,13 @@ export function inferCategoryFromText(topicText) {
 export function stripCategoryPrefix(slug, cat) {
   if (!slug || !cat) return slug;
   if (!slug.startsWith(cat)) return slug;
+  const rest = slug.slice(cat.length);
+  // 붙은 경우는 남은 첫 단어가 4자 이상일 때만 자른다 — 카테고리 이름으로 시작하는 단어
+  // (cat=evaluation 의 "evaluations-at-scale", cat=agents 의 "agentsdk-intro") 를
+  // "s-at-scale"·"dk-intro" 로 망가뜨리지 않게 (cycle 1953 실물 대조)
+  if (rest && !rest.startsWith("-") && rest.split("-")[0].length < 4) return slug;
   // dash 분리든 붙어있든 cat 길이 만큼 자른 후 앞 dash 제거
-  const stripped = slug.slice(cat.length).replace(/^-+/, "");
+  const stripped = rest.replace(/^-+/, "");
   // 너무 짧아지면 (의도적 포함일 수도) 원본 유지
   if (stripped.length < 3) return slug;
   return stripped;

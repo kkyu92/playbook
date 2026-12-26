@@ -28,6 +28,12 @@ describe("stripCategoryPrefix — slug 에서 category 중복 제거", () => {
       .toBe("multi-agent-patterns");
   });
 
+  it("카테고리 이름으로 시작하는 단어 → 원본 유지 (cycle 1953)", () => {
+    expect(stripCategoryPrefix("evaluations-at-scale", "evaluation")).toBe("evaluations-at-scale");
+    expect(stripCategoryPrefix("agentsdk-intro", "agents")).toBe("agentsdk-intro");
+    expect(stripCategoryPrefix("evaluationset-builder", "evaluation")).toBe("evaluationset-builder");
+  });
+
   it("empty slug 또는 cat → 그대로", () => {
     expect(stripCategoryPrefix("", "harness-engineering")).toBe("");
     expect(stripCategoryPrefix("foo", "")).toBe("foo");
