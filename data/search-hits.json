@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1529,
+  "totalInvocations": 1530,
   "skipped": 33,
-  "searched": 1496,
+  "searched": 1497,
   "hit": 841,
-  "noMatch": 655,
-  "lastUpdated": "2026-12-26T19:03:03.112Z",
+  "noMatch": 656,
+  "lastUpdated": "2026-12-26T19:15:58.264Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -869,6 +869,12 @@
       "timestamp": "2026-12-26T18:51:05.913Z",
       "topScore": 0.443,
       "mode": "keyword"
+    },
+    {
+      "query": "멈춘 워크플로 감지 self-hosted 러너 queued cancelled 최근 실행 창",
+      "timestamp": "2026-12-26T19:15:58.264Z",
+      "topScore": 0.3621,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -922,8 +928,9 @@
     "category-rebalance 이슈 본문 로컬 재현 embeddings artifact": 1,
     "코드 펜스 인용문 blockquote 안 코드 블록 인식 실패": 1,
     "frontmatter connections 교체 서식 보존 YAML": 1,
-    "본문 앵커 링크 제목 id 검증 목차": 1
+    "본문 앵커 링크 제목 id 검증 목차": 1,
+    "멈춘 워크플로 감지 self-hosted 러너 queued cancelled 최근 실행 창": 1
   },
-  "keywordSearched": 308,
-  "totalQueries": 1573
+  "keywordSearched": 309,
+  "totalQueries": 1574
 }
