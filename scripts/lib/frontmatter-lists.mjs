@@ -39,6 +39,26 @@ export function textFieldErrors(data) {
   return errors;
 }
 
+// cycle 1937: 날짜 필드. date 형식 검사는 manifest 생성기에만 있어 CI 가 먼저 돌리는 lint 를 지나쳤고,
+// last_verified 는 아무도 검사하지 않았다. 형식이 틀린 last_verified("2026.12.17"·"미검증") 는
+// 대시보드(coverage-analyzer monthsSince → 0)에선 "절대 안 오래됨", lint Stale(daysSince → Infinity)에선
+// "언제나 오래됨" 으로 정반대로 읽힌다. 따옴표 없는 값은 YAML 이 Date 객체로 읽어 정렬(localeCompare)에서 죽는다.
+export const DATE_FIELDS = ["date", "last_verified"];
+
+/** 날짜 필드 형식 오류 메시지. 값이 없으면 건너뛴다 (date 누락은 manifest 필수 필드 검사가 잡는다). */
+export function dateFieldErrors(data) {
+  const errors = [];
+  for (const field of DATE_FIELDS) {
+    const v = data[field];
+    if (v === undefined || v === null) continue;
+    if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(new Date(v).getTime())) continue;
+    const isDate = v instanceof Date;
+    const shown = isDate ? (isNaN(v.getTime()) ? "Invalid Date" : v.toISOString().slice(0, 10)) : String(v);
+    errors.push(`${field} must be a quoted "YYYY-MM-DD" string, got: ${shown} (${isDate ? "unquoted → YAML Date" : typeof v})`);
+  }
+  return errors;
+}
+
 /**
  * 다른 검사가 죽지 않도록 목록 필드를 문자열 배열로 맞춘 복사본. 배열이면 문자열 항목만 남기고,
  * 배열이 아니면 [] — 문자열 한 줄을 그대로 두면 for...of 가 글자마다 돌아 엉뚱한 경고가 쏟아진다.

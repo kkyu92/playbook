@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { listFieldErrors, quizFieldErrors, sanitizeListFields, textFieldErrors } from "../lib/frontmatter-lists.mjs";
+import { dateFieldErrors, listFieldErrors, quizFieldErrors, sanitizeListFields, textFieldErrors } from "../lib/frontmatter-lists.mjs";
 
 // cycle 1933: 목록 필드 타입 검사가 manifest 생성기에만 있어서, CI 가 빌드보다 먼저 돌리는
 // `lint:wiki --strict` 는 connections: [42] 에서 파일 이름 없는 TypeError 로 죽었다.
@@ -42,12 +42,31 @@ describe("textFieldErrors — title·description (cycle 1935)", () => {
   });
 });
 
+describe("dateFieldErrors — date·last_verified (cycle 1937)", () => {
+  it("따옴표 YYYY-MM-DD 와 값 없음은 정상", () => {
+    expect(dateFieldErrors({ date: "2026-12-01", last_verified: "2026-12-17" })).toEqual([]);
+    expect(dateFieldErrors({ date: "2026-12-01" })).toEqual([]);
+  });
+
+  it("형식 틀린 last_verified 는 실패 — 대시보드는 '절대 안 오래됨', lint 는 '언제나 오래됨' 으로 갈라진다", () => {
+    expect(dateFieldErrors({ last_verified: "2026.12.17" })[0]).toContain("last_verified");
+    expect(dateFieldErrors({ last_verified: "미검증" })[0]).toContain("last_verified");
+    expect(dateFieldErrors({ last_verified: "2026-13-45" })[0]).toContain("last_verified");
+  });
+
+  it("따옴표 없는 값(YAML Date)은 날짜를 보여 주며 실패", () => {
+    expect(dateFieldErrors({ date: new Date("2026-12-24") })[0]).toContain("2026-12-24 (unquoted → YAML Date)");
+  });
+});
+
 describe("단일 정의 — manifest 생성기와 lint 가 같은 검사를 쓴다", () => {
   it("generate-content-manifest 에 자체 목록 검사가 없다", () => {
     const src = fs.readFileSync(path.join(REPO, "scripts", "generate-content-manifest.mjs"), "utf-8");
     expect(src).toContain("listFieldErrors(data)");
     expect(src).not.toContain("must be a list of strings");
     expect(src).toContain("textFieldErrors(data)");
+    expect(src).toContain("dateFieldErrors(data)");
+    expect(src).not.toContain("data.date instanceof Date");
   });
 });
 
@@ -88,6 +107,13 @@ describe("lint-content --strict — 목록 필드 타입", () => {
   it("숫자 title 이면 글 이름과 함께 strict 실패 (cycle 1935)", () => {
     const r = lint("[agents/b]", ["--strict"], "123");
     expect(r.stdout).toContain("agents/a: title must be a non-empty string, got: number 123");
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("bad-list-field=1");
+  });
+
+  it("형식 틀린 last_verified 면 글 이름과 함께 strict 실패 (cycle 1937)", () => {
+    const r = lint("[agents/b]\nlast_verified: 2026.12.17");
+    expect(r.stdout).toContain("agents/a: last_verified must be a quoted");
     expect(r.status).toBe(1);
     expect(r.stderr).toContain("bad-list-field=1");
   });

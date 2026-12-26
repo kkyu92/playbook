@@ -41,9 +41,15 @@ export function inboundCounts(entries) {
   return counts;
 }
 
+/**
+ * 기준일 = last_verified, 없으면 date (cycle 1937). 대시보드(coverage-analyzer)·위키 계약
+ * (agentic-wiki-confidence-lifecycle "last_verified > 30일") 과 같은 기준. 예전엔 date 만 봐서
+ * 12-17 에 실측 사례를 보강하고 last_verified 를 갱신한 글이 "250일 전" Stale 상위 2위에 남았다 —
+ * JIT hit·inbound 가 0 이면 Grave 로 archive 될 수 있었다.
+ */
 export function findStale(entries, { staleDays, now = Date.now() }) {
   return curatableEntries(entries)
-    .map((e) => ({ slug: e.slug, confidence: e.frontmatter.confidence || 1, days: daysSince(e.frontmatter.date, now) }))
+    .map((e) => ({ slug: e.slug, confidence: e.frontmatter.confidence || 1, days: daysSince(e.frontmatter.last_verified || e.frontmatter.date, now) }))
     .filter((s) => s.confidence < 3 && s.days > staleDays);
 }
 

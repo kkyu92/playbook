@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { CATEGORIES, CATEGORY_LABELS } from "./lib/categories.mjs";
 import { loadMdxEntries } from "./lib/fs-helpers.mjs";
-import { listFieldErrors, quizFieldErrors, textFieldErrors } from "./lib/frontmatter-lists.mjs";
+import { dateFieldErrors, listFieldErrors, quizFieldErrors, textFieldErrors } from "./lib/frontmatter-lists.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const OUTPUT_FILE = path.join(
@@ -74,12 +74,8 @@ function validateFrontmatter(data, filePath) {
   }
 
   // 따옴표 없는 date: 2026-12-24 는 YAML 이 Date 객체로 읽어, 아래 정렬의 localeCompare 에서
-  // 파일 이름 없이 전체가 죽는다 (validate-content 는 통과 → prebuild 에서만 실패, cycle 1883).
-  if (data.date !== undefined && data.date !== null &&
-      (typeof data.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(data.date))) {
-    const shown = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date);
-    errors.push(`date must be a quoted "YYYY-MM-DD" string, got: ${shown} (${data.date instanceof Date ? "unquoted → YAML Date" : typeof data.date})`);
-  }
+  // 파일 이름 없이 전체가 죽는다 (cycle 1883). date·last_verified 형식 검사는 lint 와 공용 (cycle 1937)
+  errors.push(...dateFieldErrors(data));
 
   // 목록 필드는 문자열 배열이어야 한다 — 기준·이유는 lib/frontmatter-lists.mjs (lint-content 와 공용, cycle 1885·1933)
   errors.push(...listFieldErrors(data), ...textFieldErrors(data), ...quizFieldErrors(data));

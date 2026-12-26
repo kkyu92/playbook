@@ -24,6 +24,11 @@ describe("wiki-grave", () => {
     expect(findStale(entries, opts).map((s) => s.slug)).toEqual(["agents/c"]);
   });
 
+  it("Stale 기준일은 last_verified, 없으면 date (cycle 1937)", () => {
+    const entries = [e("agents/a", { last_verified: NEW }), e("agents/b"), e("agents/c", { date: NEW, last_verified: OLD })];
+    expect(findStale(entries, opts).map((s) => s.slug)).toEqual(["agents/b", "agents/c"]);
+  });
+
   it("Unused 는 archived 제외, hit 있으면 제외", () => {
     const entries = [e("agents/a"), e("agents/b", { status: "archived" }), e("agents/c")];
     expect(findUnused(entries, { "agents/c": 2 }, opts).map((u) => u.slug)).toEqual(["agents/a"]);
