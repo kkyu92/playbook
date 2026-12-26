@@ -35,6 +35,13 @@ describe("parseMermaid — 배치 단계 오류", () => {
 });
 
 describe("parseMermaid — 브라우저 전용 API", () => {
+  it("gantt 의 없는 날짜는 오류 — 구문은 맞아도 화면에선 Invalid date (cycle 1940)", async () => {
+    const bad = "gantt\n  dateFormat YYYY-MM-DD\n  section S\n  Task :a1, 2024-13-45, 3d\n";
+    expect((await parseMermaid(bad))?.message).toMatch(/Invalid date/);
+    const ok = "gantt\n  dateFormat YYYY-MM-DD\n  section S\n  Task :a1, 2024-01-05, 3d\n  T2 :after a1, 2d\n";
+    expect(await parseMermaid(ok)).toBeNull();
+  });
+
   it("sequenceDiagram box 를 오류로 오인하지 않고 window 를 남기지 않는다", async () => {
     expect(await parseMermaid("sequenceDiagram\n  box LLM Adapters\n    participant A\n  end\n  A->>A: x\n")).toBeNull();
     expect("window" in globalThis).toBe(false);

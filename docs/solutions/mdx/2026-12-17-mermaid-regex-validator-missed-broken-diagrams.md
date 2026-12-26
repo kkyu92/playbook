@@ -49,3 +49,12 @@ headless Chrome 에서 `mermaid.render()` 로 전 블록을 그림: 수정 전 1
 대조 방법: 입력 19개를 정규식 검사와 `parseMermaid` 에 함께 넣고 `정규식 거부 + 파서 통과` 조합을 찾는다.
 1787 에서 2~4번 검사를 flowchart 에만 적용했다. 남은 정규식 오류 메시지는 LLM 재시도에 수정 방법을 알려 주는 용도다.
 정규식 오류가 새로 거부를 일으키면 먼저 파서 판정과 같은지 확인한다.
+
+## 재발 — 파서도 못 보는 그리기 단계 오류 (cycle 1940)
+
+`mermaid.parse` 는 구문만 본다. gantt 날짜(`2024-13-45`)는 그릴 때 작업 목록을 만들며 해석해서, 파서를 통과하고
+화면에서만 `Invalid date` 로 깨졌다. 위키에 gantt 가 아직 0개라 화면 피해는 없었지만 글 생성 검증이 같은 검사기를 쓴다.
+
+대조 방법: 블록 전체를 headless Chrome 에서 실제 `mermaid.render` 로 그려 `parseMermaid` 판정과 비교
+(756블록 일치), 이어서 구문은 맞고 배치에서 던질 만한 입력 20개를 양쪽에 넣었다 — 어긋난 것은 gantt 날짜 1건.
+`parseMermaid` 가 gantt 면 `diagram.db.getTasks()` 를 불러 같은 해석을 한다.

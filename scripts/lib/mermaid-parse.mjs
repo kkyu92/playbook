@@ -5,7 +5,7 @@
  *
  * Node 에는 DOM 이 없어 dompurify 가 빈 껍데기로 뜨고 라벨 정화 단계에서 죽는다. 여기서는 구문만
  * 보므로 dompurify 만 통과 함수로 바꾼다 (결과를 화면에 쓰지 않는다). 좌표 계산·그리기는 검사하지 않는다
- * (예외: 자기 자신을 품은 subgraph).
+ * (예외: 자기 자신을 품은 subgraph, gantt 날짜 해석).
  */
 import { registerHooks } from "node:module";
 
@@ -45,6 +45,9 @@ export async function parseMermaid(code) {
     const diagram = await mermaid.mermaidAPI.getDiagramFromText(code);
     const loop = diagram.db.getSubGraphs?.().find((g) => g.nodes.includes(g.id));
     if (loop) return { line: 1, message: `subgraph "${loop.id}" 안에 같은 id 의 노드가 있음 — 둘 중 하나의 id 를 바꾸세요` };
+    // gantt 날짜는 그릴 때 작업 목록을 만들며 해석한다 — `2024-13-45` 는 구문 검사를 지나 화면에서만
+    // "Invalid date" 로 깨졌다 (cycle 1940, headless Chrome mermaid.render 와 대조). getTasks 가 같은 해석을 한다
+    if (diagram.type === "gantt") diagram.db.getTasks();
     return null;
   } catch (err) {
     const text = String(err?.message ?? err);
