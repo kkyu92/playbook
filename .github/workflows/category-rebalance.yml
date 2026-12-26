@@ -80,7 +80,7 @@ jobs:
           RESULT=$(cat /tmp/rebalance-result.json)
           N_TOTAL=${{ steps.scan.outputs.n_total }}
 
-          REPORT=$(node scripts/category-rebalance.mjs)
+          REPORT=$(node scripts/category-rebalance.mjs --date "$DATE")
 
           # 드리프트 요약
           DRIFT_MISSING=$(echo "$RESULT" | jq -r '.drift.declaredButMissing | join(", ") // ""')
@@ -108,10 +108,6 @@ jobs:
           EXISTING=$(gh issue list --label "category-rebalance" --state open --json number --jq '.[0].number // empty')
 
           BODY=$(cat <<EOF
-          ## 🗂️ Category Rebalance Report ($DATE)
-
-          **N_total** = ${N_TOTAL} entries (journal 제외)
-
           $REPORT
 
           ### 📋 대응 체크리스트
@@ -121,7 +117,7 @@ jobs:
 
           > 자동 스캔: 매월 2일 06:00 KST (UTC 1일 21:00)
           > Gate: N_total < 30 silent exit, N_cluster < 10 그 카테고리 분석만 skip
-          > 로컬 재현: \`pnpm embed-content && node scripts/category-rebalance.mjs\`
+          > 로컬 재현: \`gh run download -n embeddings-<최근 main SHA> -D public\` (embed-on-push artifact — 모델을 못 받는 장비에서도 됨) 또는 \`pnpm embed-content\` → \`node scripts/category-rebalance.mjs\`
           EOF
           )
 

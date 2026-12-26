@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1519,
+  "totalInvocations": 1520,
   "skipped": 33,
-  "searched": 1486,
+  "searched": 1487,
   "hit": 835,
-  "noMatch": 651,
-  "lastUpdated": "2026-12-26T18:33:09.935Z",
+  "noMatch": 652,
+  "lastUpdated": "2026-12-26T18:39:56.386Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -844,6 +844,12 @@
       "timestamp": "2026-12-26T18:24:41.098Z",
       "topScore": 0.5564,
       "mode": "keyword"
+    },
+    {
+      "query": "category-rebalance 이슈 본문 로컬 재현 embeddings artifact",
+      "timestamp": "2026-12-26T18:39:56.385Z",
+      "topScore": 0.5969,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -893,8 +899,9 @@
     "TTS 음성 합성 모델 silver-autopilot": 1,
     "frontmatter 목록 필드 문자열 배열 lint 크래시 TypeError": 1,
     "워커 lesson 유입 멈춤 moneyball": 1,
-    "frontmatter 타입 오류 lint TypeError 파일 이름 없음": 1
+    "frontmatter 타입 오류 lint TypeError 파일 이름 없음": 1,
+    "category-rebalance 이슈 본문 로컬 재현 embeddings artifact": 1
   },
-  "keywordSearched": 298,
-  "totalQueries": 1563
+  "keywordSearched": 299,
+  "totalQueries": 1564
 }

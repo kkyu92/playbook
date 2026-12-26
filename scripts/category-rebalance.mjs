@@ -9,6 +9,7 @@
  *   node scripts/category-rebalance.mjs              — markdown 리포트
  *   node scripts/category-rebalance.mjs --json       — JSON (CI 연동)
  *   node scripts/category-rebalance.mjs --verbose    — skip 이유까지 출력
+ *   node scripts/category-rebalance.mjs --date 2026-12-27 — 제목에 날짜 (월간 이슈 본문용)
  *
  * Gate:
  *   N_total < GATE_TOTAL (30)  → silent exit, JSON { skip: true }
@@ -48,6 +49,9 @@ const OUTLIER_MARGIN = argVal("--outlier-margin", 0);
 // 한 달에 한 번 사람이 훑을 분량만 싣고, 전체 건수는 따로 적는다.
 const OUTLIER_LIMIT = argVal("--outlier-limit", 20);
 const IMBALANCE_RATIO = argVal("--imbalance-ratio", 3.0);
+// 이슈 본문 제목에 붙일 날짜. 워크플로가 제목·N_total 을 따로 한 번 더 적어 본문에 두 번씩 나왔다 (cycle 1938).
+const dateIdx = args.indexOf("--date");
+const REPORT_DATE = dateIdx !== -1 && args[dateIdx + 1] && !args[dateIdx + 1].startsWith("--") ? args[dateIdx + 1] : null;
 
 function loadEntryVectors() {
   if (!fs.existsSync(EMBEDDINGS_PATH)) {
@@ -201,9 +205,9 @@ function toMarkdown(r) {
   }
 
   const out = [];
-  out.push("## 🗂️ Category Rebalance Report");
+  out.push(`## 🗂️ Category Rebalance Report${REPORT_DATE ? ` (${REPORT_DATE})` : ""}`);
   out.push("");
-  out.push(`**N_total** = ${r.n_total} entries`);
+  out.push(`**N_total** = ${r.n_total} entries (journal·보관 글 제외)`);
   if (r.embeddingsStaleness) { out.push(""); out.push(r.embeddingsStaleness); }
   if (r.imbalance.ratio !== null) {
     out.push(`**Imbalance ratio** = ${r.imbalance.ratio.toFixed(2)} (max=${r.imbalance.max}, min=${r.imbalance.min})${r.imbalance.flagged ? " ⚠️" : ""}`);
