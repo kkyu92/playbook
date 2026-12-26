@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1524,
+  "totalInvocations": 1525,
   "skipped": 33,
-  "searched": 1491,
-  "hit": 836,
+  "searched": 1492,
+  "hit": 837,
   "noMatch": 655,
-  "lastUpdated": "2026-12-26T18:51:05.914Z",
+  "lastUpdated": "2026-12-26T18:54:52.703Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -389,7 +389,7 @@
     "journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea": 3,
     "journal/playbook-journal-090-incident-followup-reminder-3-health-alert-heartbea": 1,
     "journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error-": 3,
-    "solutions/llm-generation/2026-12-10-collapsed-body-nested-heading": 2,
+    "solutions/llm-generation/2026-12-10-collapsed-body-nested-heading": 3,
     "harness-engineering/ai-agent-self-rationalization-prevention-git-worktree": 1,
     "agents/ai-agent-tool-use-architecture-design": 2,
     "agents/llm-agent-tool-utilization-optimization": 1,
@@ -923,6 +923,6 @@
     "frontmatter connections 교체 서식 보존 YAML": 1,
     "본문 앵커 링크 제목 id 검증 목차": 1
   },
-  "keywordSearched": 303,
-  "totalQueries": 1568
+  "keywordSearched": 304,
+  "totalQueries": 1569
 }
