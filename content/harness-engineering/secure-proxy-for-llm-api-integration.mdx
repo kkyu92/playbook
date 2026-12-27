@@ -10,7 +10,7 @@ tags:
   - DesignPatterns
   - AI
   - harness-engineering
-confidence: 1
+confidence: 2
 connections: [agents/ai-agent-safety-constraint-control-design-patterns, agents/ai-agent-security-audit-poc-vulnerability-lifecycle, agents/ai-agent-external-tool-integration-patterns, harness-engineering/ai-agent-authentication-authorization-hardening, agents/ai-agent-harness-security-sandboxing-external-control, harness-engineering/llm-production-safety-security-harness-patterns, infrastructure/ai-agent-tool-access-gateway-design, harness-engineering/multi-llm-api-standardization-harness-architecture]
 status: draft
 description: LLM 기반 애플리케이션의 외부 API 연동 시 보안, 안정성, 제어 강화를 위한 검증된 프록시 디자인 패턴을 제시합니다.
@@ -51,99 +51,92 @@ LLM이 짧은 시간 내에 과도하게 API를 호출하는 것을 방지하기
 
 ## 프록시 디자인 예시
 
-다음은 Python과 Flask를 이용한 간단한 LLM API 프록시의 예시입니다. 여기서는 특정 `external_api`만 허용하고, 필수 인자를 검증하며, 더 복잡한 로직을 위한 기본적인 구조를 보여줍니다.
+다음은 Python과 Flask를 이용한 간단한 LLM API 프록시의 예시입니다. 등록된 도구만 허용하고, 인자마다 타입·형식을 검사하며, 정의에 없는 인자와 키 미설정 상태를 거부합니다.
 
 ```python
-import json
-import os
+import hmac
 import logging
-from flask import Flask, request, jsonify, abort
-from functools import wraps
+import os
+import re
+from urllib.parse import quote
+
+from flask import Flask, abort, jsonify, request
 
 app = Flask(__name__)
 logging.basicConfig(level=logging.INFO)
 
-# Configuration
 EXTERNAL_API_BASE_URL = os.environ.get("EXTERNAL_API_BASE_URL", "https://api.example.com")
-INTERNAL_PROXY_API_KEY = os.environ.get("INTERNAL_PROXY_API_KEY", "YOUR_SECURE_LLM_PROXY_KEY")
+# 기본값을 두지 않는다: 키가 없으면 아무 요청이나 통과하는 대신 시작 자체를 막는다
+INTERNAL_PROXY_API_KEY = os.environ["INTERNAL_PROXY_API_KEY"]
 
-# Define allowed tools and their schemas
+# 도구마다 인자 이름 → 검사 함수. 목록에 없는 인자는 거부한다
+USER_ID = re.compile(r"[A-Za-z0-9_-]{1,64}")
 ALLOWED_TOOLS = {
     "get_user_info": {
-        "description": "Fetches information about a user by ID.",
-        "parameters": {
-            "type": "object",
-            "properties": {
-                "user_id": {"type": "string", "description": "The ID of the user.", "minLength": 1}
-            },
-            "required": ["user_id"]
-        }
-    }
-    # Add more tools here
+        "user_id": lambda v: isinstance(v, str) and USER_ID.fullmatch(v) is not None,
+    },
 }
 
-def validate_llm_request(func_name, args):
-    if func_name not in ALLOWED_TOOLS:
-        app.logger.warning(f"Attempted to call disallowed tool: {func_name}")
-        return False, f"Tool '{func_name}' is not allowed."
+def validate_llm_request(tool_name, args):
+    spec = ALLOWED_TOOLS.get(tool_name)
+    if spec is None:
+        return f"허용되지 않은 도구: {tool_name!r}"
+    if not isinstance(args, dict):
+        return "arguments 는 객체여야 함"
+    if extra := sorted(set(args) - set(spec)):
+        return f"정의에 없는 인자: {extra}"
+    for name, ok in spec.items():
+        if name not in args:
+            return f"필수 인자 없음: {name}"
+        if not ok(args[name]):
+            return f"인자 형식 오류: {name}"
+    return None
 
-    schema = ALLOWED_TOOLS[func_name]["parameters"]
-    # Basic schema validation (can use a library like jsonschema for full validation)
-    for prop in schema["required"]:
-        if prop not in args:
-            app.logger.warning(f"Missing required argument '{prop}' for tool '{func_name}'. Args: {args}")
-            return False, f"Missing required argument: {prop}"
-    
-    # Example: Check minLength for user_id
-    if func_name == "get_user_info" and "user_id" in args:
-        if len(args["user_id"]) < 1:
-            app.logger.warning(f"user_id cannot be empty for get_user_info. User ID: {args['user_id']}")
-            return False, "user_id cannot be empty."
+@app.before_request
+def require_api_key():
+    key = request.headers.get("X-Proxy-Api-Key", "")
+    # 일정 시간 비교: 앞자리부터 맞춰 보는 시간 측정 공격 차단
+    if not hmac.compare_digest(key.encode(), INTERNAL_PROXY_API_KEY.encode()):
+        app.logger.error("프록시 인증 실패")
+        abort(401)
 
-    return True, "Validation successful."
-
-def require_api_key(view_function):
-    @wraps(view_function)
-    def decorated_function(*args, **kwargs):
-        if request.headers.get('X-Proxy-Api-Key') == INTERNAL_PROXY_API_KEY:
-            return view_function(*args, **kwargs)
-        else:
-            app.logger.error("Unauthorized access attempt to proxy.")
-            abort(401, description="Unauthorized: Invalid API Key")
-    return decorated_function
-
-@app.route('/llm-tool-proxy', methods=['POST'])
-@require_api_key
+@app.post("/llm-tool-proxy")
 def llm_tool_proxy():
-    data = request.json
-    if not data or 'tool_name' not in data or 'arguments' not in data:
-        abort(400, description="Invalid request format. 'tool_name' and 'arguments' are required.")
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        abort(400, description="JSON 객체가 필요함")
+    error = validate_llm_request(data.get("tool_name"), data.get("arguments"))
+    if error:
+        app.logger.warning("도구 호출 거부: %s", error)  # 인자 원문은 로그에 남기지 않는다
+        return jsonify({"error": error}), 400
 
-    tool_name = data['tool_name']
-    arguments = data['arguments']
-
-    is_valid, message = validate_llm_request(tool_name, arguments)
-    if not is_valid:
-        return jsonify({"error": message}), 400
-
-    app.logger.info(f"Processing valid tool call: {tool_name} with args: {arguments}")
-
-    # Here, integrate with the actual external API
-    # For demonstration, we'll simulate a call
-    if tool_name == "get_user_info":
-        user_id = arguments.get("user_id")
-        # In a real scenario, this would be an actual HTTP call to EXTERNAL_API_BASE_URL/users/{user_id}
-        # Example: response = requests.get(f"{EXTERNAL_API_BASE_URL}/users/{user_id}")
-        # For now, simulate success
-        simulated_response = {"user_id": user_id, "name": f"User {user_id}", "status": "active"}
-        app.logger.info(f"Simulated API response for {tool_name}: {simulated_response}")
-        return jsonify(simulated_response), 200
-    
-    return jsonify({"error": "Tool implementation not found."}), 501
-
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000)
+    user_id = data["arguments"]["user_id"]
+    # 실제로는 여기서 호출한다. 검사를 통과한 값도 경로에 넣을 땐 인코딩
+    url = f"{EXTERNAL_API_BASE_URL}/users/{quote(user_id, safe='')}"
+    return jsonify({"user_id": user_id, "would_call": url}), 200
 ```
+
+아래는 Flask 테스트 클라이언트로 깨진 입력을 넣어 본 결과다. 경로 조작(`../`), 타입 오류, 정의에 없는 인자 모두 500 이나 통과가 아니라 400 으로 막힌다.
+
+```python
+os.environ["INTERNAL_PROXY_API_KEY"] = "test-key"  # 위 코드를 불러오기 전에 설정
+c = app.test_client()
+
+def call(arguments, key="test-key"):
+    r = c.post("/llm-tool-proxy", json={"tool_name": "get_user_info", "arguments": arguments},
+               headers={"X-Proxy-Api-Key": key})
+    body = r.get_json(silent=True) or {}
+    print(r.status_code, body.get("error") or body.get("would_call"))
+
+call({"user_id": "42"})               # 200 https://api.example.com/users/42
+call({"user_id": "../admin/delete"})  # 400 인자 형식 오류: user_id
+call({"user_id": 123})                # 400 인자 형식 오류: user_id
+call("user_id")                       # 400 arguments 는 객체여야 함
+call({"user_id": "1", "admin": True}) # 400 정의에 없는 인자: ['admin']
+call({"user_id": "1"}, key="wrong")   # 401 None
+```
+
+키 환경변수가 없으면 `KeyError: 'INTERNAL_PROXY_API_KEY'` 로 시작하지 않는다. 키에 기본값을 두면 설정을 빠뜨린 배포에서 문서에 적힌 그 값으로 누구나 통과한다.
 
 ## LLM API 프록시 흐름 다이어그램
 

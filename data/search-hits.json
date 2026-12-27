@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1540,
+  "totalInvocations": 1541,
   "skipped": 33,
-  "searched": 1507,
-  "hit": 844,
+  "searched": 1508,
+  "hit": 845,
   "noMatch": 663,
-  "lastUpdated": "2026-12-27T18:44:15.575Z",
+  "lastUpdated": "2026-12-27T18:49:05.752Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -316,7 +316,7 @@
     "infrastructure/claude-api-openclaw-keyword-guard-behavior-drift-detection": 1,
     "prompt-engineering/claude-api-guard-test-data-leakage-prompt-injection-defense": 2,
     "harness-engineering/claude-code-harness-session-cache-leakage-prevention": 1,
-    "prompt-engineering/llm-prompt-injection-defense-rules-implementation": 1,
+    "prompt-engineering/llm-prompt-injection-defense-rules-implementation": 2,
     "agents/distributed-ai-harness-design": 1,
     "harness-engineering/hub-worker-automation-loop-resilience-external-control": 1,
     "harness-engineering/monitoring-window-lag-false-positive-detection": 1,
@@ -565,8 +565,9 @@
     "journal/playbook-journal-017-agent-loop-cron-develop-cycle-skill-manual-trigger": 1,
     "solutions/llm-generation/2026-12-26-unverifiable-output-block": 2,
     "harness-engineering/backfill-bidirectional-curate-pass-pattern": 1,
-    "harness-engineering/llm-production-safety-security-harness-patterns": 2,
-    "infrastructure/cron-natural-fire-production-validation-pattern": 1
+    "harness-engineering/llm-production-safety-security-harness-patterns": 3,
+    "infrastructure/cron-natural-fire-production-validation-pattern": 1,
+    "prompt-engineering/llm-prompt-security-bias-guardrails-validation": 1
   },
   "noMatchQueries": [
     {
@@ -981,6 +982,6 @@
     "broken link wiki link check": 1,
     "커맨드 문서 스크립트 경로 존재하지 않음 참조 검사": 1
   },
-  "keywordSearched": 319,
-  "totalQueries": 1584
+  "keywordSearched": 320,
+  "totalQueries": 1585
 }
