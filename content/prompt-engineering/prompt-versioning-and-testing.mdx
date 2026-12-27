@@ -12,7 +12,7 @@ tags:
   - prompt-engineering
 confidence: 1
 last_verified: "2026-12-17"
-connections: [data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement, harness-engineering/efficient-large-scale-llm-deployment-mlops, project-ops/prompt-model-version-management-large-scale-ai, prompt-engineering/dynamic-prompt-management-large-scale-llm-workflows, android-ai/genkit-android-backend-genai-framework, prompt-engineering/llm-prompt-caching-cost-optimization-patterns]
+connections: [data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement, harness-engineering/efficient-large-scale-llm-deployment-mlops, prompt-engineering/dynamic-prompt-management-large-scale-llm-workflows, android-ai/genkit-android-backend-genai-framework, prompt-engineering/llm-prompt-caching-cost-optimization-patterns]
 status: draft
 description: 변화하는 LLM 동작에 대응하고 AI 애플리케이션의 안정성을 확보하기 위한 체계적인 프롬프트 관리 및 검증 방법론.
 type: entry
@@ -318,4 +318,5 @@ LLM 모델 업데이트, 파인튜닝, 또는 외부 데이터 소스의 변화�
 | **CI/CD 통합**   | 프롬프트 변경 시 자동 테스트, 배포 파이프라인 연동        | 잘못된 프롬프트 배포 방지, 개발 생산성 향상                                                       |
 | **A/B 테스트**   | 새 프롬프트 버전의 점진적 롤아웃 및 성능 검증             | 실제 사용자 피드백 기반 최적화, 위험 최소화                                                       |
 | **자동 평가**    | LLM-as-a-Judge, 합성 데이터 생성                          | 평가 효율성 증대, 광범위한 테스트 커버리지 확보, 대규모 데이터셋 구축 용이                       |
+| **모델 버전 고정**| 프롬프트 버전과 함께 모델 ID·학습 데이터 버전을 기록. 배포한 모델은 덮어쓰지 않고 새 버전으로 | 성능 변화가 프롬프트 때문인지 모델 때문인지 가려낼 수 있음 |
 | **드리프트 감지**| 모델/환경 변화에 따른 프롬프트 성능 저하 자동 모니터링    | 서비스 품질 지속 유지, 예측 불가능한 성능 저하 방지                                               |

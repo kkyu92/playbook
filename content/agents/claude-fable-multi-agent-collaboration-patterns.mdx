@@ -10,7 +10,7 @@ tags:
   - agentic-systems
   - lean-formalization
   - agents
-confidence: 1
+confidence: 2
 connections: [agents/multi-agent-task-orchestration-delegation-patterns, agents/ai-agent-harness-feature-extension-integration-strategy, agents/multi-stage-agent-task-planning-execution-patterns, context-engineering/agent-parallel-execution-isolation-git-worktree-patterns, harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications]
 status: draft
 description: Anthropic의 Claude Fable 5.2 연구를 통해 대규모 에이전트 협업을 위한 리드-헬퍼 구조, Git 기반 상태 관리 및 PostgreSQL 통신 패턴을 탐구합니다.
@@ -96,3 +96,23 @@ graph TD
     style PM fill:#fff,stroke:#ccc,stroke-width:1px
     style RA fill:#fff,stroke:#ccc,stroke-width:1px
 ```
+
+## 트레이드오프
+
+| 선택 | 얻는 것 | 치르는 것 |
+|---|---|---|
+| 리드 하나가 전부 분해·할당 | 작업 구조가 한곳에 모여 추적이 쉽다 | 헬퍼 수백 개의 보고가 리드 하나로 몰린다. 리드가 병목이 되면 하위 묶음별 중간 리드를 두는 계층형으로 나눈다 |
+| 공유 DB 를 통신 채널로 | 도구가 단순하고 상태가 남아서 중단 후 재개·감사가 된다 | 여러 헬퍼가 같은 행을 동시에 갱신하면 충돌한다. 할당은 행 잠금이나 조건부 갱신(`UPDATE ... WHERE status='open'`)으로 한 번만 성공하게 한다 |
+| 헬퍼마다 Git 브랜치 | 작업이 서로 덮어쓰지 않고, 결과를 diff 로 검토할 수 있다 | 브랜치가 수백 개면 통합 순서와 충돌 해소가 리드의 주된 일이 된다. 작게 자주 합치는 편이 낫다 |
+| 깊은 분해 (최대 10단계) | 어려운 정리도 헬퍼 하나가 감당할 크기로 쪼개진다 | 단계가 깊을수록 상위 목표와 하위 작업의 연결이 끊기기 쉽다. 각 작업에 부모 작업 ID 를 남겨야 결과를 거꾸로 올려 합칠 수 있다 |
+
+사례의 규모(헬퍼 약 750개, 작업 2,418건)는 결과가 형식 검증기(Lean)로 기계 확인되는 문제였기에 가능했다. 결과를 자동으로 판정할 수 없는 작업에서 헬퍼를 늘리면 리드의 검토 부담이 헬퍼 수에 비례해 늘어난다.
+
+## 실전 체크리스트
+
+- [ ] 헬퍼 결과를 사람 없이 판정할 검사(컴파일·테스트·형식 검증)가 있는가. 없으면 헬퍼 수를 늘리기 전에 그것부터 만든다
+- [ ] 협업 구조(공지·할당·메모·작업·완료 기록)를 작업 시작 전에 정했는가
+- [ ] 할당이 두 헬퍼에게 동시에 성공할 수 없게 막혀 있는가
+- [ ] 모든 작업에 부모 작업 ID 와 상태가 있어, 끊긴 작업을 찾아 다시 할당할 수 있는가
+- [ ] 완료 기록(`Landed`)에 들어가는 조건이 "검사 통과 + 브랜치 통합" 으로 정해져 있는가
+- [ ] 헬퍼 수·작업당 호출 수에 상한이 있고, 전체 비용을 중간에 볼 수 있는가

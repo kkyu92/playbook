@@ -9,7 +9,7 @@ tags:
   - Orchestration
   - agents
 confidence: 2
-connections: [harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications, agents/multi-stage-agent-task-planning-execution-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, agents/reliable-multi-agent-interaction-patterns, agents/robust-multi-agent-system-design-complex-workflows, agents/multi-llm-agent-workload-partitioning-patterns, agents/claude-fable-multi-agent-collaboration-patterns, agents/ai-agent-runaway-cost-prevention-control-systems, harness-engineering/agent-task-delegation-constraint-driven-workflows, harness-engineering/ai-agent-3-layer-orchestration-kit-adoption-strategy]
+connections: [harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications, agents/multi-stage-agent-task-planning-execution-patterns, agents/collaboration-conflict-resolution-multi-agent-systems, agents/robust-multi-agent-system-design-complex-workflows, agents/multi-llm-agent-workload-partitioning-patterns, agents/claude-fable-multi-agent-collaboration-patterns, agents/ai-agent-runaway-cost-prevention-control-systems, harness-engineering/agent-task-delegation-constraint-driven-workflows, harness-engineering/ai-agent-3-layer-orchestration-kit-adoption-strategy]
 status: draft
 description: 여러 에이전트에게 일을 나눌 때 정할 것 — 언제 에이전트 하나로 충분한지, 할당 기준(역량·실제 부하·입찰), 조정 구조(감독자·블랙보드·이벤트), 제한 시간 후 재할당, 결과 통합 전 누락 검사. 돌려서 확인한 예제 포함.
 type: entry
@@ -173,6 +173,7 @@ t5 사람에게 넘김 — 시도: 맡을 워커 없음
 - [ ] 할당 기준이 실행 중 부하를 보며, 고르는 즉시 갱신되는가
 - [ ] 위임마다 제한 시간이 있고, 재할당 횟수에 상한이 있는가
 - [ ] 맡을 워커가 없거나 재할당을 다 쓴 작업이 "실패" 로 기록되고 사람에게 가는가
+- [ ] 위임 메시지에 입력·출력 형식과 완료 조건이 적혀 있고, 돌아온 결과를 그 조건으로 검사하는가
 - [ ] 통합 전에 보낸 작업과 돌아온 결과의 ID 를 비교하는가
 - [ ] 작업당 호출 횟수·토큰 상한이 있는가
 - [ ] 누가 어떤 작업을 왜 맡았는지 로그로 남는가 (작업 ID 로 추적 가능)
