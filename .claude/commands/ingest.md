@@ -68,7 +68,7 @@ $ /ingest
 - 각 키워드로 `grep -l -r` 으로 `content/**/*.mdx` 스캔
 - 같은 카테고리 엔트리 전수 스캔
 - tags 교집합 있는 엔트리 수집
-- series 공유 엔트리 (예: 같은 harness-journal 시리즈)
+- series 공유 엔트리 (예: 같은 playbook-journal 시리즈)
 
 목표: **평균 10개 엔트리 목록 확보**. 너무 적으면 추상화 수준 올려 재검색, 너무 많으면 top-N 선택.
 

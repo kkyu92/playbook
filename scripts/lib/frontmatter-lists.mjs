@@ -118,3 +118,18 @@ export function confidenceFieldErrors(data) {
   if (Number.isInteger(v) && v >= 1 && v <= 5) return [];
   return [`confidence must be an integer 1..5, got: ${typeof v} ${JSON.stringify(v)}`];
 }
+
+// cycle 1956: series 는 사이드바가 subGroups[series] 객체 키로 묶고 SERIES_LABELS[series] 로 라벨을 찾는다.
+// 아무 검사도 없어서 series: constructor·toString·__proto__ 는 Object.prototype 값을 집어 .push 에서 사이드바
+// (모든 페이지 레이아웃)가 죽었고, 목록에 없는 이름(/curate-inbound 템플릿의 harness-journal 등)은
+// 저널 append-only 검사·/harness-journal 목록에서 조용히 빠졌다. 목록은 src/lib/schema.ts SERIES_LABELS 와
+// 같아야 한다 — tests/series-sync.test.ts 가 검증. 새 시리즈는 두 곳에 한 줄씩.
+export const SERIES_KEYS = ["playbook-journal"];
+
+/** series 오류 메시지. 값이 없으면 건너뛴다 (일반 글). */
+export function seriesFieldErrors(data) {
+  const v = data.series;
+  if (v === undefined || v === null) return [];
+  if (typeof v === "string" && SERIES_KEYS.includes(v)) return [];
+  return [`series must be one of ${SERIES_KEYS.join(", ")} (src/lib/schema.ts SERIES_LABELS), got: ${typeof v} ${JSON.stringify(v)}`];
+}

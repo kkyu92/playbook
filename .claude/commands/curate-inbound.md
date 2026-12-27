@@ -67,7 +67,7 @@ rtk gh pr list --head <branch> -R kkyu92/playbook --json number
   → solution (docs/solutions/<cat>/YYYY-MM-DD-<slug>.md)
   ↓
 1 사이클 서사 + 철학적 교훈 + 200~500줄 + 메타-패턴?
-  → journal (새 harness-journal-NNN.mdx, user review)
+  → journal (새 content/journal/playbook-journal-NNN-<slug>.mdx, user review)
   ↓
 재사용 가능한 추상 패턴 (cost tracking, Zod validation 같은)?
   → pattern-entry (새 <category>/<slug>.mdx, user review)
@@ -83,7 +83,7 @@ rtk gh pr list --head <branch> -R kkyu92/playbook --json number
 | **reject** | — | PR 닫기 + 이유 comment | — |
 | **tips** | ≤ 30줄 | `dev-setup-tips-log.mdx` append | ⭕ |
 | **solution** | 20~100줄 | `docs/solutions/<cat>/YYYY-MM-DD-<slug>.md` | ⭕ |
-| **journal** | 200~500줄 | 새 `harness-journal-NNN.mdx` | ❌ (user review) |
+| **journal** | 200~500줄 | 새 `content/journal/playbook-journal-NNN-<slug>.mdx` | ❌ (user review) |
 | **pattern-entry** | 100~400줄 | 새 `content/<category>/<slug>.mdx` | ❌ (user review) |
 | **needs-review** | — | 허브 세션 사용자에게 결정 요청 | — |
 
@@ -149,17 +149,19 @@ dev-setup-tips-log.mdx의 `# 로그` 섹션 *하단*에 append. **기존 섹션 
 - [링크]
 ```
 
-#### journal (→ harness-journal-NNN.mdx)
+#### journal (→ content/journal/playbook-journal-NNN-<slug>.mdx)
 
-1. 다음 번호 결정: `ls content/harness-engineering/harness-journal-*.mdx | sort | tail -1` + 1
+> cycle 1956: 이전 템플릿의 `content/harness-engineering/harness-journal-NNN` + `series: harness-journal` 은 실제 저널 시리즈가 아니다 — 그 경로는 journal append-only 검사(`journal/` 접두)와 `/harness-journal` 목록(`playbook-journal` 태그·slug)에서 빠지고, 지금은 lint 가 등록 안 된 series 로 실패시킨다.
+
+1. 다음 번호 결정: `ls content/journal/playbook-journal-*.mdx | sort | tail -1` 의 번호 + 1 (3자리)
 2. Frontmatter 생성 (schema.ts 준수):
    ```yaml
    ---
    title: "Harness Journal NNN — <한 줄 제목>"
    category: harness-engineering
-   series: harness-journal
+   series: playbook-journal
    date: "YYYY-MM-DD"
-   tags: [harness-journal, ...]
+   tags: [playbook-journal, ...]
    confidence: 4 or 5
    connections:
      - harness-engineering/<related-1>
@@ -291,7 +293,7 @@ rtk gh pr close <원본-num>
 사용자: *"moneyflow에서 Promise 타임아웃 래퍼 패턴을 하네스로 올려줘"*
 → `/curate-inbound moneyflow Promise 타임아웃 래퍼`
 → 분류: journal 후보 (자가 fix 사이클 서사, 200줄+)
-→ `content/harness-engineering/harness-journal-020-promise-timeout-wrapper.mdx` 생성
+→ `content/journal/playbook-journal-NNN-promise-timeout-wrapper.mdx` 생성
 
 사용자: *"#42 PR 커레이트해줘"*
 → `/curate-inbound #42`

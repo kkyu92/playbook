@@ -96,7 +96,7 @@ function SeriesSubGroup({
   const isOpen = open || hasActive;
 
   // SERIES_LABELS에 없는 series는 slug-cased fallback 라벨
-  const meta = SERIES_LABELS[seriesKey] ?? {
+  const meta = (Object.hasOwn(SERIES_LABELS, seriesKey) ? SERIES_LABELS[seriesKey] : undefined) ?? {
     label: seriesKey.replace(/-/g, " "),
     icon: "📑",
   };

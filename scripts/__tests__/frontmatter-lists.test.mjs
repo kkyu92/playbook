@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { confidenceFieldErrors, dateFieldErrors, listFieldErrors, quizFieldErrors, sanitizeListFields, textFieldErrors } from "../lib/frontmatter-lists.mjs";
+import { confidenceFieldErrors, dateFieldErrors, listFieldErrors, quizFieldErrors, sanitizeListFields, seriesFieldErrors, textFieldErrors } from "../lib/frontmatter-lists.mjs";
 
 // cycle 1933: 목록 필드 타입 검사가 manifest 생성기에만 있어서, CI 가 빌드보다 먼저 돌리는
 // `lint:wiki --strict` 는 connections: [42] 에서 파일 이름 없는 TypeError 로 죽었다.
@@ -168,6 +168,18 @@ describe("confidenceFieldErrors", () => {
   it("소수·문자열·범위 밖이면 실패", () => {
     for (const confidence of [2.5, "3", 0, 6, true]) {
       expect(confidenceFieldErrors({ confidence })[0]).toContain("confidence must be an integer 1..5");
+    }
+  });
+});
+
+// cycle 1956: series: constructor 는 사이드바 subGroups[series].push 에서 모든 페이지를 죽였고, 미등록 이름은 저널 검사에서 빠졌다.
+describe("seriesFieldErrors", () => {
+  it("등록된 시리즈·값 없음은 통과", () => {
+    for (const series of ["playbook-journal", undefined, null]) expect(seriesFieldErrors({ series })).toEqual([]);
+  });
+  it("prototype 이름·미등록 이름·문자열 아님은 실패", () => {
+    for (const series of ["constructor", "__proto__", "toString", "harness-journal", 2026, true, ["playbook-journal"]]) {
+      expect(seriesFieldErrors({ series })[0]).toContain("series must be one of playbook-journal");
     }
   });
 });

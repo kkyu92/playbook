@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1535,
+  "totalInvocations": 1536,
   "skipped": 33,
-  "searched": 1502,
-  "hit": 842,
+  "searched": 1503,
+  "hit": 843,
   "noMatch": 660,
-  "lastUpdated": "2026-12-27T18:25:00.408Z",
+  "lastUpdated": "2026-12-27T18:26:40.636Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -262,7 +262,7 @@
     "harness-engineering/github-actions-workflow-fix-end-to-end-checklist": 2,
     "solutions/react/2026-05-07-navlinks-setstate-in-useeffect-eslint": 6,
     "harness-engineering/agentic-batch-close-eligibility-decision-tree": 3,
-    "solutions/develop-cycle-hub/2026-05-20-connections-slug-orphan-category-prefix": 2,
+    "solutions/develop-cycle-hub/2026-05-20-connections-slug-orphan-category-prefix": 3,
     "infrastructure/pnpm-devdep-override-dual-source-lockfile-mismatch": 7,
     "harness-engineering/agentic-diagnosis-source-priority-open-issue-first": 1,
     "journal/playbook-journal-035-setstate-in-effect-lesson-pending-false-positive-1": 1,
@@ -368,7 +368,7 @@
     "infrastructure/llm-supply-chain-security-dependency-hardening": 1,
     "agents/autonomous-agent-error-recovery-resilient-design": 1,
     "harness-engineering/blocked-pr-content-rescue-cherry-pick-local-main": 2,
-    "prompt-engineering/best-of-k-sampling-llm-output-validation-pipeline": 1,
+    "prompt-engineering/best-of-k-sampling-llm-output-validation-pipeline": 2,
     "infrastructure/nextjs-turbopack-dev-production-build-migration": 1,
     "reports/week-2026-29": 2,
     "harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving": 1,
@@ -960,6 +960,6 @@
     "파일 이름 길이 제한 slug 255바이트": 1,
     "frontmatter confidence 정수 검사 누락": 1
   },
-  "keywordSearched": 314,
-  "totalQueries": 1579
+  "keywordSearched": 315,
+  "totalQueries": 1580
 }

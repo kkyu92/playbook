@@ -119,7 +119,8 @@ export function getSidebarData(): Record<string, SidebarCategory> {
 
     const series = entry.frontmatter.series;
     if (series) {
-      if (!grouped[cat].subGroups[series]) {
+      // hasOwn: series 가 "constructor" 같은 이름이면 {} 의 prototype 값을 집어 .push 에서 죽는다 (cycle 1956)
+      if (!Object.hasOwn(grouped[cat].subGroups, series)) {
         grouped[cat].subGroups[series] = [];
       }
       grouped[cat].subGroups[series].push(sidebarEntry);

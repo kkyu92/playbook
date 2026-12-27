@@ -117,7 +117,8 @@ export const frontmatterSchema = z.object({
   status: z.enum(["draft", "in-progress", "complete", "archived"]).default("draft"), // archived = 중복/통합 산물 — JIT 검색·프로덕션 그래프 제외
   description: z.string(),
   type: z.enum(["entry", "til"]).default("entry"),
-  series: z.string().optional(),
+  // SERIES_LABELS 에 있는 이름만 — 사이드바가 이 값으로 묶고 라벨을 찾는다 (cycle 1956)
+  series: z.string().refine((k) => Object.hasOwn(SERIES_LABELS, k), "series must be a key of SERIES_LABELS").optional(),
   quiz: z.array(quizQuestionSchema).optional(),
   workers: z.array(z.string()).default([]),
   raw_source: z.string().optional(), // auto-ingest 가 박은 raw 파일 경로 — weekly-triage 가 grep 기준으로 사용
