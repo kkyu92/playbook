@@ -32,9 +32,14 @@ export async function GET(
     return NextResponse.json({ frontmatter, content: body.trim(), sha });
   } catch (err) {
     console.error("[Admin] 엔트리 조회 실패:", (err as Error).message);
+    // 토큰 만료(401)·한도(403)·GitHub 장애·네트워크 오류까지 404 '찾을 수 없음' 으로 보이면 글이 지워진 줄 안다 (cycle 1972)
+    if (err instanceof GitHubFileError && err.status === 404) {
+      return NextResponse.json({ error: "엔트리를 찾을 수 없습니다." }, { status: 404 });
+    }
+    const why = err instanceof GitHubFileError ? `GitHub 응답 ${err.status}` : "GitHub 연결 실패";
     return NextResponse.json(
-      { error: "엔트리를 찾을 수 없습니다." },
-      { status: 404 }
+      { error: `GitHub 에서 글을 불러오지 못했습니다 (${why}). 토큰·한도를 확인한 뒤 다시 시도하세요.` },
+      { status: 502 }
     );
   }
 }

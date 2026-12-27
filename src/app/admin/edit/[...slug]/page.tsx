@@ -19,9 +19,11 @@ export default function AdminEditPage() {
 
   useEffect(() => {
     Promise.all([
-      fetch(`/api/admin/entries/${slug}`).then((r) => {
-        if (!r.ok) throw new Error("엔트리를 찾을 수 없습니다");
-        return r.json();
+      fetch(`/api/admin/entries/${slug}`).then(async (r) => {
+        const body = await r.json().catch(() => ({}));
+        // 서버가 '없음' 과 'GitHub 못 읽음' 을 나눠 주는데 여기서 전부 '찾을 수 없음' 으로 덮었다 (cycle 1972)
+        if (!r.ok) throw new Error(body.error || `엔트리 조회 실패 (${r.status})`);
+        return body;
       }),
       fetch("/api/admin/entries")
         .then((r) => r.json())

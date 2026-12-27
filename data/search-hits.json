@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1547,
+  "totalInvocations": 1548,
   "skipped": 33,
-  "searched": 1514,
-  "hit": 849,
+  "searched": 1515,
+  "hit": 850,
   "noMatch": 665,
-  "lastUpdated": "2026-12-27T19:14:08.461Z",
+  "lastUpdated": "2026-12-27T19:16:53.477Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -47,7 +47,7 @@
     "journal/playbook-journal-027-cycle-59-sfr-h2h-prod-30-bias-bootstrap-ci-systema": 1,
     "retros/2026-05-08-cycles-291-292": 4,
     "retros/2026-05-08-cycles-286-290": 9,
-    "solutions/ci-github-actions/_compiled-truth": 10,
+    "solutions/ci-github-actions/_compiled-truth": 11,
     "retros/2026-05-12-cycles-305-307": 8,
     "solutions/ci-github-actions/2026-05-07-billing-block-all-workflows-blocked": 12,
     "journal/playbook-journal-009-claude-cli-hang-paperclip-4-step": 8,
@@ -998,6 +998,6 @@
     "dead code 제거 후 쓰기만 남은 localStorage 저장 경로": 1,
     "GitHub API fetch 실패 시 빈 목록 표시 오류 숨김 projects 대시보드": 1
   },
-  "keywordSearched": 326,
-  "totalQueries": 1591
+  "keywordSearched": 327,
+  "totalQueries": 1592
 }
