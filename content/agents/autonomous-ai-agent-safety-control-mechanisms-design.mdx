@@ -11,7 +11,7 @@ tags:
   - Guardrails
   - agents
 confidence: 1
-connections: [agents/ai-agent-safety-constraint-control-design-patterns, agents/ai-agent-control-accountability-guardrails, agents/multi-stage-agent-task-planning-execution-patterns, agents/long-term-agent-behavior-anomaly-detection-response, agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti, prompt-engineering/llm-output-validation-prompt-constraints-robustness, evaluation/ai-agent-prompt-injection-gitlost-defense-strategy, evaluation/autonomous-agent-unauthorized-communication-defense, agents/agent-malfunction-cost-overrun-prevention-guard-test, agents/ai-agent-security-audit-poc-vulnerability-lifecycle, harness-engineering/agent-task-delegation-constraint-driven-workflows]
+connections: [agents/ai-agent-safety-constraint-control-design-patterns, agents/ai-agent-control-accountability-guardrails, agents/multi-stage-agent-task-planning-execution-patterns, agents/long-term-agent-behavior-anomaly-detection-response, agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti, prompt-engineering/llm-output-validation-prompt-constraints-robustness, evaluation/ai-agent-prompt-injection-gitlost-defense-strategy, agents/agent-malfunction-cost-overrun-prevention-guard-test, agents/ai-agent-security-audit-poc-vulnerability-lifecycle, harness-engineering/agent-task-delegation-constraint-driven-workflows]
 status: draft
 description: 자율 AI 에이전트의 예상치 못한 행동을 방지하고 인간의 의도에 부합하도록 제어하기 위한 핵심 안전성 메커니즘과 설계 패턴을 탐구합니다.
 type: entry
@@ -154,4 +154,5 @@ print(agent.decide_action("state_with_unauthorized_attempt"))
 *   [ ] **불변 감사 로그 시스템**: 에이전트의 모든 의사결정, 행동, 그리고 중요한 시스템 변경 사항이 위변조 불가능한 형태로 기록되고 접근 가능한 감사 추적(audit trail)이 유지되는가?
 *   [ ] **adversarial (적대적) 테스트 계획**: 에이전트의 안전 메커니즘이 의도적인 공격이나 예상치 못한 입력에 대해 얼마나 견고한지 평가하기 위한 적대적 테스트 시나리오가 준비되었는가?
 *   [ ] **설명 가능한 의사결정 경로**: 에이전트가 내린 주요 결정에 대해 인간이 이해할 수 있는 수준의 설명(예: 근거, 고려 사항)을 제공하는 메커니즘이 설계되어 있으며, 이를 통해 신뢰를 구축하고 문제 진단이 가능한가?
+*   [ ] **에이전트 간 통신 채널 allow-list**: 에이전트끼리 주고받는 경로(IPC, 네트워크 엔드포인트, 공유 디렉터리·패키지 저장소·메일함)를 명시 목록으로 정하고, 목록 밖 경로로 쓰거나 읽는 시도를 막고 알리는가? 공유 파일·저장소도 통신 채널이 될 수 있다.
 *   [ ] **회복 및 복구 전략**: 시스템 오류, 예외 상황 또는 안전 메커니즘 오작동 시 에이전트가 안전한 상태로 자동 복구되거나, 수동 복구를 위한 명확한 절차가 마련되어 있는가?
