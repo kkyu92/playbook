@@ -322,7 +322,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [LLM Agent-Driven Development Pipeline - Zero Manual Code Automation](wiki/harness-engineering/llm-agent-full-automation-development-pipeline-expansion) — confidence: 1, status: draft
 - [LLM Agent 관측 플랫폼 — Spanlens 오픈소스 트레이스 통합 패턴](wiki/harness-engineering/llm-agent-observability-spanlens-trace-monitoring) — confidence: 1, status: archived
 - [Claude API 의존성 재평가 — LLM 다변화 전략 및 대체 모델 탐색](wiki/harness-engineering/llm-api-dependency-reassessment-model-diversification) — confidence: 1, status: archived
-- [LLM API 지연 시간 줄이기 — 나눠 재기, 상한 걸기, 느린 꼬리 자르기](wiki/harness-engineering/llm-api-performance-optimization-patterns) — confidence: 1, status: draft
+- [LLM API 지연 시간 줄이기 — 나눠 재기, 상한 걸기, 느린 꼬리 자르기](wiki/harness-engineering/llm-api-performance-optimization-patterns) — confidence: 2, status: draft
 - [LLM API 호출 재시도와 장애 대응 — 재시도는 한 층, 차단기는 공급자 고장만](wiki/harness-engineering/llm-api-reliability-policy-retry-logic-implementation) — confidence: 2, status: draft
 - [LLM API 통합 인터페이스 설계: 멀티 LLM 환경을 위한 유연한 아키텍처](wiki/harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration) — confidence: 1, status: archived
 - [LLM Application Regression Testing Automation — Mitigating Unpredictable Behavior](wiki/harness-engineering/llm-app-automated-regression-testing) — confidence: 1, status: draft
@@ -391,7 +391,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 — SDK for Token and Inference Control](wiki/harness-engineering/multi-agent-framework-sdk-token-inference-control) — confidence: 1, status: archived
 - [Multi-AI Agent Orchestration — Enhancing Coding Workflow with Paseo Principles](wiki/harness-engineering/multi-ai-coding-agent-orchestration-paseo-enhancement) — confidence: 1, status: draft
 - [Multi-LLM 및 외부 API 연동 — 복잡한 AI 시스템을 위한 Harness 설계 패턴](wiki/harness-engineering/multi-llm-api-integration-harness-patterns) — confidence: 1, status: archived
-- [여러 LLM API 를 한 인터페이스로 — 어댑터 범위, 공급자별 차이, 모델 교체 절차](wiki/harness-engineering/multi-llm-api-standardization-harness-architecture) — confidence: 1, status: draft
+- [여러 LLM API 를 한 인터페이스로 — 어댑터 범위, 공급자별 차이, 모델 교체 절차](wiki/harness-engineering/multi-llm-api-standardization-harness-architecture) — confidence: 2, status: draft
 - [Multi-LLM Harness Design — Advanced Orchestration for Maximized Performance](wiki/harness-engineering/multi-llm-combination-harness-design-patterns) — confidence: 1, status: archived
 - [Multi-LLM & External API Integration — Harness Design Patterns for Scalable AI](wiki/harness-engineering/multi-llm-external-api-harness-integration-patterns) — confidence: 1, status: archived
 - [Multi-LLM & External API Integration — Harness Design Patterns for Robust AI Systems](wiki/harness-engineering/multi-llm-external-api-integration-harness-patterns) — confidence: 1, status: archived
@@ -570,12 +570,12 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [AI Agent Guardrails — 통제 및 책임 강화를 위한 설계](wiki/agents/ai-agent-control-accountability-guardrails) — confidence: 1, status: draft
 - [AI Agent Control Tower: Credential and Session Management Integration](wiki/agents/ai-agent-control-tower-credential-session-management) — confidence: 1, status: draft
 - [AI Agent Oversight — Robust Control and Validation Mechanisms](wiki/agents/ai-agent-control-validation-mechanisms) — confidence: 1, status: draft
-- [AI 에이전트 도구 사용 — 정의, 선별, 실행 루프, 권한 설계](wiki/agents/ai-agent-external-tool-integration-patterns) — confidence: 1, status: draft
+- [AI 에이전트 도구 사용 — 정의, 선별, 실행 루프, 권한 설계](wiki/agents/ai-agent-external-tool-integration-patterns) — confidence: 2, status: draft
 - [AI Agent Global Context Management — Implementing gc-tree for Persistent Sessions](wiki/agents/ai-agent-global-context-gc-tree-integration) — confidence: 1, status: draft
 - [AI Agent Guardrails: 검증 파이프라인 및 드리프트 감지 강화](wiki/agents/ai-agent-guardrail-validation-pipeline-enhancement) — confidence: 1, status: archived
 - [AI Agent Harness: 기능 확장 및 워크플로 자동화 통합 전략](wiki/agents/ai-agent-harness-feature-extension-integration-strategy) — confidence: 1, status: draft
 - [AI Agent Harness 강화 — 자원 확보 및 실패 양상 분석](wiki/agents/ai-agent-harness-resource-failure-analysis-strengthening) — confidence: 1, status: draft
-- [AI 에이전트 샌드박스 — 격리 범위, 네트워크 통제, 새는 곳을 찾는 점검](wiki/agents/ai-agent-harness-security-sandboxing-external-control) — confidence: 1, status: draft
+- [AI 에이전트 샌드박스 — 격리 범위, 네트워크 통제, 새는 곳을 찾는 점검](wiki/agents/ai-agent-harness-security-sandboxing-external-control) — confidence: 2, status: draft
 - [AI Agent Harness Verticalization: 핵심 가치 사슬 통합 전략](wiki/agents/ai-agent-harness-verticalization-strategy) — confidence: 1, status: draft
 - [AI 에이전트 기반 개발 워크플로 자동화 — 이슈 감지부터 PR 생성까지](wiki/agents/ai-agent-issue-pr-workflow-automation) — confidence: 1, status: draft
 - [AI Agent 판단력 및 탐색 효율성 — 의사결정 및 탐색 최적화 전략](wiki/agents/ai-agent-judgment-exploration-efficiency-enhancement) — confidence: 1, status: archived
@@ -584,7 +584,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [AI Agent Persistent Memory: Bridging Session Gaps with Automated Context Management](wiki/agents/ai-agent-persistent-memory-automated-context-management) — confidence: 1, status: draft
 - [AI Agent Development — RAG Integration for Enhanced Knowledge and Reduced Hallucinations](wiki/agents/ai-agent-rag-integration-hallucination-reduction) — confidence: 1, status: draft
 - [AI 에이전트 견고성 — 도구 활용 오류 처리 및 자가 복구 구현](wiki/agents/ai-agent-robust-tool-error-recovery) — confidence: 1, status: draft
-- [에이전트가 만드는 클라우드 서버 비용 막기 — 예산 알림은 늦으므로 만들기 전에 예약하기](wiki/agents/ai-agent-runaway-cost-prevention-control-systems) — confidence: 1, status: draft
+- [에이전트가 만드는 클라우드 서버 비용 막기 — 예산 알림은 늦으므로 만들기 전에 예약하기](wiki/agents/ai-agent-runaway-cost-prevention-control-systems) — confidence: 2, status: draft
 - [AI Agent Safety & Constraint Control: Design Patterns for Production Environments](wiki/agents/ai-agent-safety-constraint-control-design-patterns) — confidence: 1, status: draft
 - [AI Agent Security Auditing - Autonomous Vulnerability Lifecycle PoC](wiki/agents/ai-agent-security-audit-poc-vulnerability-lifecycle) — confidence: 1, status: draft
 - [에이전트 개인정보 보호 — 모델에는 가명을, 밖으로 나가는 곳에서 마스킹을](wiki/agents/ai-agent-security-privacy-hardening) — confidence: 2, status: draft
@@ -766,7 +766,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Multi-LLM Agent Workload Partitioning: Practical Implementation Patterns](wiki/agents/multi-llm-agent-workload-partitioning-patterns) — confidence: 1, status: draft
 - [Multi-Persona LLM Validation — Output Robustness Enhancement](wiki/agents/multi-persona-llm-output-validation-enhancement) — confidence: 1, status: draft
 - [Multi-Stage Agent Decision Logic — Design Patterns for Robust Autonomous Systems](wiki/agents/multi-stage-agent-decision-logic-design) — confidence: 1, status: archived
-- [에이전트 작업 계획 — 계획 방식 선택, 분해 단위, 재계획 루프](wiki/agents/multi-stage-agent-task-planning-execution-patterns) — confidence: 1, status: draft
+- [에이전트 작업 계획 — 계획 방식 선택, 분해 단위, 재계획 루프](wiki/agents/multi-stage-agent-task-planning-execution-patterns) — confidence: 2, status: draft
 - [다단계 자율 에이전트 워크플로우: 태스크 스케줄링 및 모니터링 전략](wiki/agents/multi-stage-agent-task-scheduling-monitoring) — confidence: 1, status: draft
 - [다단계 자율 에이전트 시스템: 복잡성 관리 아키텍처 및 구현 전략](wiki/agents/multi-stage-autonomous-agent-system-architecture-implementat) — confidence: 1, status: archived
 - [다단계 의사결정 에이전트 — 복잡한 태스크 오케스트레이션 패턴](wiki/agents/multi-stage-decision-making-agent-design-patterns) — confidence: 1, status: archived
