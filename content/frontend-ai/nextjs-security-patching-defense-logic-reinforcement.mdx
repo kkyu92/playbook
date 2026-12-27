@@ -10,7 +10,7 @@ tags:
   - Defense
   - WebSecurity
   - infrastructure
-confidence: 1
+confidence: 2
 connections: [infrastructure/nextjs-instrumentation-location, project-ops/production-db-ai-agent-guardrails, evaluation/llm-response-quality-automated-evaluation-metrics-design-str, project-ops/claude-code-harness-skillset-reinforcement-agent-playbook, frontend-ai/ai-powered-ux-frontend-design-patterns, evaluation/rag-application-evaluation-retrieval-generation-quality, project-ops/claude-api-key-security-audit-usage-pattern-validation, infrastructure/claude-interaction-security-guidelines-endpoint-protection, infrastructure/pnpm-transitive-cve-audit-gate-fix-pattern]
 status: draft
 description: Addressing critical Next.js security vulnerabilities through immediate patching, robust input validation, and advanced defense mechanisms like CSP and SSRF/XSS protection.
@@ -37,7 +37,7 @@ yarn upgrade next react react-dom
 업데이트 후에는 `next upgrade` 명령어를 실행하여 마이그레이션 도구를 활용하고, 프로젝트의 모든 의존성을 재설치하는 것이 좋다.
 
 ```bash
-npm run next upgrade
+npx @next/codemod@canary upgrade latest
 npm install # 또는 yarn install
 ```
 
@@ -47,7 +47,7 @@ npm install # 또는 yarn install
 
 ```bash
 npm audit
-npm audit fix --force # 필요한 경우
+npm audit fix # --force 는 메이저 버전까지 올려 앱을 깨뜨릴 수 있다 — 결과를 보고 따로 판단
 ```
 
 ## 방어 로직 강화: 심층 방어 (Defense-in-Depth)
@@ -61,30 +61,33 @@ XSS, SSRF, SQL Injection (데이터베이스와 연동 시) 등 많은 웹 취�
 ```typescript
 // pages/api/submit-data.ts
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { z } from 'zod'; // 예시: Zod를 이용한 스키마 유효성 검사
-import DOMPurify from 'dompurify'; // 예시: HTML Sanitization
+import { z } from 'zod';
+// 'dompurify' 를 그대로 import 하면 서버(Node)에는 window 가 없어 sanitize 가 undefined 다
+// (호출하는 순간 TypeError). 서버에서는 jsdom 을 같이 쓰는 isomorphic-dompurify 를 쓴다
+import DOMPurify from 'isomorphic-dompurify';
 
 const FormDataSchema = z.object({
-  name: z.string().min(1, 'Name is required').max(100),
+  name: z.string().trim().min(1, 'Name is required').max(100),
   email: z.string().email('Invalid email address'),
-  message: z.string().max(1000).transform(val => DOMPurify.sanitize(val))
+  message: z.string().max(1000).transform((val) => DOMPurify.sanitize(val)),
 });
 
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
-  if (req.method === 'POST') {
-    try {
-      const validatedData = FormDataSchema.parse(req.body);
-      // 유효성 검사 및 Sanitization 완료된 데이터로 로직 수행
-      res.status(200).json({ success: true, data: validatedData });
-    } catch (error) {
-      if (error instanceof z.ZodError) {
-        return res.status(400).json({ success: false, errors: error.errors });
-      }
-      res.status(500).json({ success: false, message: 'Internal Server Error' });
-    }
+  // POST 가 아닐 때 응답하지 않으면 요청이 타임아웃까지 매달린다
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
+    return res.status(405).json({ success: false, message: 'Method Not Allowed' });
   }
+  const parsed = FormDataSchema.safeParse(req.body);
+  if (!parsed.success) {
+    // zod 4 에는 error.errors 가 없다 (undefined) — issues 를 쓴다
+    return res.status(400).json({ success: false, errors: parsed.error.issues });
+  }
+  return res.status(200).json({ success: true, data: parsed.data });
 }
 ```
+
+실행 결과 (zod 4.6, isomorphic-dompurify): `GET` → 405, 빈 이름·잘못된 이메일 → 400 과 issues 2건, `message: '<img src=x onerror=alert(1)>hi<script>x</script>'` → 200 과 `'<img src="x">hi'`.
 
 클라이언트 측 유효성 검사는 사용자 경험을 위한 것이며, 보안 수단으로 간주해서는 안 된다.
 
@@ -94,16 +97,22 @@ CSP는 XSS 공격을 포함한 다양한 콘텐츠 주입 공격을 완화하는
 
 ```javascript
 // next.config.js
+// 주석은 템플릿 문자열 밖에 둔다. 안에 쓰면 헤더 값의 일부가 되고, 한글이 섞이면
+// Node 가 헤더를 설정하는 순간 ERR_INVALID_CHAR 로 응답 전체가 실패한다.
+// 'unsafe-eval' 은 개발 모드(next dev)에만 필요하므로 프로덕션 값에서는 뺀다.
+const isDev = process.env.NODE_ENV !== 'production';
 const ContentSecurityPolicy = `
   default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline'; // Next.js 개발 모드에 필요, 프로덕션에서는 제거하거나 최소화
+  script-src 'self' ${isDev ? "'unsafe-eval'" : ''} 'unsafe-inline';
   style-src 'self' 'unsafe-inline';
   img-src 'self' data: https:;
   font-src 'self';
   object-src 'none';
   media-src 'self';
   frame-src 'self';
-  connect-src 'self' https://*.vercel-insights.com; # 분석 도구 등 외부 연결 허용
+  base-uri 'self';
+  form-action 'self';
+  connect-src 'self' https://*.vercel-insights.com;
 `;
 
 const securityHeaders = [
@@ -116,8 +125,9 @@ const securityHeaders = [
     value: 'max-age=63072000; includeSubDomains; preload'
   },
   {
+    // 구형 브라우저의 XSS 필터는 오히려 정보 유출에 악용됐다 — 끄고 CSP 에 맡긴다
     key: 'X-XSS-Protection',
-    value: '1; mode=block'
+    value: '0'
   },
   {
     key: 'X-Frame-Options',
@@ -163,44 +173,46 @@ Next.js 애플리케이션이 외부 URL로 요청을 보내는 경우 (예: 이
 *   **Private IP 필터링:** 요청하려는 URL이 `127.0.0.1`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16` 등과 같은 사설 IP 주소로 해석될 경우 요청을 차단한다.
 
 ```typescript
-import { URL } from 'url';
-import { isIP } from 'net';
+import { BlockList, isIP } from 'node:net';
+import { lookup } from 'node:dns/promises';
 
-const allowedDomains = ['api.example.com', 'trusted-cdn.com'];
-const privateIpRanges = [
-  /^10\./,
-  /^172\.(1[6-9]|2[0-9]|3[0-1])\./,
-  /^192\.168\./,
-  /^127\./,
-];
+const allowedDomains = new Set(['api.example.com', 'trusted-cdn.com']);
 
-function isPrivateIP(ip: string): boolean {
-  if (!isIP(ip)) return false; // Not an IP, or invalid IP
-  return privateIpRanges.some(range => range.test(ip));
+// 사설·루프백·링크로컬(클라우드 메타데이터 169.254.169.254)·CGNAT·0.0.0.0 등 내부 주소
+const blocked = new BlockList();
+for (const [net, prefix] of [
+  ['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8],
+  ['169.254.0.0', 16], ['172.16.0.0', 12], ['192.168.0.0', 16], ['198.18.0.0', 15],
+  ['224.0.0.0', 4], ['240.0.0.0', 4],
+] as const) blocked.addSubnet(net, prefix, 'ipv4');
+for (const [net, prefix] of [['::', 128], ['::1', 128], ['fc00::', 7], ['fe80::', 10], ['ff00::', 8]] as const)
+  blocked.addSubnet(net, prefix, 'ipv6');
+
+// BlockList 는 ::ffff:7f00:1 같은 IPv4-mapped 주소를 IPv4 규칙으로도 검사한다
+const isBlockedIP = (ip: string) => blocked.check(ip, isIP(ip) === 6 ? 'ipv6' : 'ipv4');
+
+export async function assertSafeUrl(raw: string): Promise<URL> {
+  const url = new URL(raw);
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new Error(`blocked protocol: ${url.protocol}`);
+  const host = url.hostname.replace(/^\[|\]$/g, ''); // [::1] → ::1
+  if (allowedDomains.has(host)) return url;
+  // 이름 하나가 여러 주소로 풀릴 수 있다 — 전부 검사
+  const addrs = isIP(host) ? [{ address: host }] : await lookup(host, { all: true });
+  for (const { address } of addrs)
+    if (isBlockedIP(address)) throw new Error(`blocked address: ${host} -> ${address}`);
+  return url;
 }
 
-async function safeFetch(url: string, options?: RequestInit) {
-  const parsedUrl = new URL(url);
-  if (!allowedDomains.includes(parsedUrl.hostname)) {
-    // Hostname이 whitelisting에 없는 경우 DNS 조회를 통해 IP 확인
-    const dns = require('dns/promises');
-    try {
-      const addresses = await dns.lookup(parsedUrl.hostname);
-      if (isPrivateIP(addresses.address)) {
-        throw new Error('SSRF attempt: Private IP detected');
-      }
-    } catch (e) {
-      throw new Error(`Invalid hostname or DNS resolution failed: ${e.message}`);
-    }
-    // Whitelist에 없으면 차단 (선택적)
-    // throw new Error(`Untrusted domain: ${parsedUrl.hostname}`);
-  }
-  return fetch(url, options);
+export async function safeFetch(raw: string, options: RequestInit = {}) {
+  const url = await assertSafeUrl(raw);
+  // 리다이렉트를 따라가면 검사를 통과한 뒤 내부 주소로 갈 수 있다 — 따라가지 않는다
+  const res = await fetch(url, { ...options, redirect: 'manual' });
+  if (res.status >= 300 && res.status < 400) throw new Error(`redirect not followed: ${res.headers.get('location')}`);
+  return res;
 }
-
-// 사용 예시
-// await safeFetch('http://api.example.com/data');
 ```
+
+정규식 4개로 사설 대역만 보던 이전 예제는 `http://169.254.169.254/latest/meta-data/` (클라우드 자격 증명이 나오는 메타데이터 주소), `http://0.0.0.0:3000/`, `http://localhost:3000/` (Node 가 `::1` 로 풀어 IPv4 정규식에 안 걸림)을 통과시켰고, 리다이렉트도 그대로 따라갔다. 위 코드의 실행 결과: 이 셋과 `127.0.0.1`·`2130706433`·`0x7f.1`·`[::1]`·`[::ffff:127.0.0.1]`·`[fd00::1]`·`100.64.0.1`·`file:///etc/passwd` 는 모두 차단, `https://api.example.com/x`·`http://example.com/` 은 통과, 내부 주소로 302 를 돌려주는 서버는 따라가지 않고 오류. 남는 구멍: 검사한 뒤 fetch 가 DNS 를 다시 조회하므로 TTL 0 으로 주소를 바꾸는 DNS 리바인딩은 막지 못한다 — 확실히 막으려면 검사한 IP 로 직접 연결하는 에이전트(예: undici `Agent` 의 `connect.lookup`)를 쓰거나 이그레스 프록시를 둔다.
 
 ### 4. 캐시 포이즈닝 (Cache Poisoning) 방지
 

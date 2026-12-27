@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1543,
+  "totalInvocations": 1544,
   "skipped": 33,
-  "searched": 1510,
-  "hit": 847,
+  "searched": 1511,
+  "hit": 848,
   "noMatch": 663,
-  "lastUpdated": "2026-12-27T18:56:02.076Z",
+  "lastUpdated": "2026-12-27T18:56:53.353Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -85,7 +85,7 @@
     "context-engineering/debug-page-silent-drift-trap": 13,
     "journal/playbook-journal-029-lesson-pending-false-positive-batch-close": 4,
     "retros/2026-05-12-cycles-350-355": 11,
-    "frontend-ai/nextjs-security-patching-defense-logic-reinforcement": 9,
+    "frontend-ai/nextjs-security-patching-defense-logic-reinforcement": 10,
     "infrastructure/npm-pnpm-supply-chain-security-enhancement": 5,
     "infrastructure/llm-agent-artifact-first-diagnosis": 1,
     "harness-engineering/deepseek-v4-pro-llm-backend-integration": 1,
@@ -982,6 +982,6 @@
     "broken link wiki link check": 1,
     "커맨드 문서 스크립트 경로 존재하지 않음 참조 검사": 1
   },
-  "keywordSearched": 322,
-  "totalQueries": 1587
+  "keywordSearched": 323,
+  "totalQueries": 1588
 }
