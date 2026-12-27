@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1544,
+  "totalInvocations": 1545,
   "skipped": 33,
-  "searched": 1511,
-  "hit": 848,
+  "searched": 1512,
+  "hit": 849,
   "noMatch": 663,
-  "lastUpdated": "2026-12-27T18:56:53.353Z",
+  "lastUpdated": "2026-12-27T19:02:27.332Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -419,7 +419,7 @@
     "infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary": 3,
     "solutions/ci-github-actions/2026-11-09-unpushed-fix-recurs-on-origin-based-branches": 1,
     "harness-engineering/llm-application-error-exception-handling-patterns": 1,
-    "solutions/llm-generation/_compiled-truth": 7,
+    "solutions/llm-generation/_compiled-truth": 8,
     "journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami": 1,
     "solutions/ci-github-actions/2026-12-14-push-policy-dependent-workflow-silent-death": 5,
     "solutions/llm-generation/2026-12-14-truncated-body-unclosed-fence": 9,
@@ -567,7 +567,9 @@
     "harness-engineering/backfill-bidirectional-curate-pass-pattern": 1,
     "harness-engineering/llm-production-safety-security-harness-patterns": 3,
     "infrastructure/cron-natural-fire-production-validation-pattern": 1,
-    "prompt-engineering/llm-prompt-security-bias-guardrails-validation": 2
+    "prompt-engineering/llm-prompt-security-bias-guardrails-validation": 2,
+    "infrastructure/agent-shell-command-execution-guardrail-strengthening": 1,
+    "harness-engineering/llm-attack-code-guard-test-hardening-strategies": 1
   },
   "noMatchQueries": [
     {
@@ -982,6 +984,6 @@
     "broken link wiki link check": 1,
     "커맨드 문서 스크립트 경로 존재하지 않음 참조 검사": 1
   },
-  "keywordSearched": 323,
-  "totalQueries": 1588
+  "keywordSearched": 324,
+  "totalQueries": 1589
 }
