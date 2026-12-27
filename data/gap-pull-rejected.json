@@ -2,6 +2,26 @@
   "_comment": "gap-pull 이 본문 중복으로 버린 주제 — 다음 실행의 주제 추천 프롬프트에 넣어 같은 주제 재추천을 막는다 (generate-lesson.mjs auto, cycle 1919). 막은 글(duplicateOf)이 사라지면 자동 제거.",
   "rejected": [
     {
+      "date": "2026-12-27",
+      "topicText": "Web Audio API와 AudioWorklet을 활용한 클라이언트 사이드 음성 VAD(Voice Activity Detection) 필터링 방법",
+      "duplicateOf": "frontend-ai/realtime-voice-ai-assistant-web-audio-api"
+    },
+    {
+      "date": "2026-12-27",
+      "topicText": "Apache Iceberg 기반 RAG 지식 베이스 타임 트래블을 활용한 문서 버전별 임베딩 이력 관리 방법",
+      "duplicateOf": "data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync"
+    },
+    {
+      "date": "2026-12-27",
+      "topicText": "IndexedDB 기반 클라이언트 사이드 RAG 캐시 레이어 구현 방법",
+      "duplicateOf": "frontend-ai/offline-first-pwa-webassembly-small-llm"
+    },
+    {
+      "date": "2026-12-27",
+      "topicText": "Apache Kafka와 Debezium을 활용한 실시간 CDC 기반 RAG 문서 변경 스트리밍 파이프라인 구축 방법",
+      "duplicateOf": "data-engineering/realtime-rag-streaming-data-pipeline-sync-optimization"
+    },
+    {
       "date": "2026-12-25",
       "topicText": "Room DB FTS5와 온디바이스 Vector Search를 결합한 모바일 하이브리드 검색 구현 방법",
       "duplicateOf": "android-ai/android-room-db-on-device-vector-search-rag"
