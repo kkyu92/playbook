@@ -9,7 +9,7 @@ tags:
   - PIIScrubbing
   - SecurityGuardrails
   - context-engineering
-confidence: 1
+confidence: 2
 connections: [context-engineering/ephemeral-credentials-session-llm-harness, evaluation/ai-vulnerability-guard-test-enhancement, evaluation/llm-input-output-data-pipeline-design-patterns, infrastructure/sentry-pii-scrubbing-beforesend, infrastructure/guard-test-pattern, prompt-engineering/llm-prompt-injection-defense-rules-implementation, evaluation/claude-code-harness-security-guard-test-hardening, project-ops/ai-agent-secret-exposure-prevention-key-amnesia, agents/ai-agent-harness-security-sandboxing-external-control, prompt-engineering/llm-prompt-security-bias-guardrails-validation]
 status: draft
 description: LLM 에이전트의 입력 컨텍스트에서 민감 정보가 유출되는 것을 방지하기 위한 마스킹, 스크러빙 및 보안 가드 강화 전략을 제시합니다.
@@ -30,38 +30,55 @@ LLM 에이전트는 사용자의 요청을 처리하기 위해 다양한 정보�
 LLM으로 전달되는 모든 입력은 엄격한 검증 및 정제 과정을 거쳐야 합니다. 이는 특정 패턴의 민감 정보를 식별하고, 해당 부분을 제거하거나 비식별화하는 과정을 포함합니다.
 
 ```python
-import re
+import ipaddress
 import os
+import re
 
-def scrub_sensitive_data(text: str) -> str:
-    """
-    주어진 텍스트에서 민감 정보를 스크러빙합니다.
-    - API 키 (예: 'sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
-    - 이메일 주소
-    - IP 주소
-    - 특정 환경 변수 (예: AWS_SECRET_ACCESS_KEY)
-    """
-    # API 키 패턴
-    text = re.sub(r'(sk-[a-zA-Z0-9]{32,64})', 'API_KEY_MASKED', text)
-    # 이메일 주소
-    text = re.sub(r'\S+@\S+', 'EMAIL_MASKED', text)
-    # IP 주소
-    text = re.sub(r'\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}', 'IP_MASKED', text)
-    # 특정 환경 변수 값 마스킹 (예시)
-    for env_var in ["AWS_SECRET_ACCESS_KEY", "DB_PASSWORD"]:
-        if env_var in os.environ:
-            text = text.replace(os.environ[env_var], f'{env_var}_MASKED')
+# 키 이름 뒤 구분자부터 값 끝까지 통째로 가린다 (\w+ 로 잡으면 sk-proj-... 의 앞부분만 가려진다)
+_ASSIGN = re.compile(r"\b(\w*(?:api[_-]?key|secret|password|passwd|token)\w*)(\s*[:=]\s*|\s+is\s+)(\S+?)(?=[.,;]?(?:\s|$))", re.IGNORECASE)
+# 알려진 키 접두사는 길이 제한 없이 토큰 끝까지. {32,64} 같은 상한은 긴 키의 꼬리를 남긴다
+_KEY = re.compile(r"\b(?:sk-[A-Za-z0-9_-]{8,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[bpas]-[A-Za-z0-9-]{10,})")
+_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+_IP_CANDIDATE = re.compile(r"(?<![\w.:])[0-9A-Fa-f:.]*[.:][0-9A-Fa-f:.]*(?![\w.:])")
 
-    return text
+def _mask_ip(m: re.Match) -> str:
+    # 모양만 보고 가리면 1.2.3.4.5 같은 버전 번호·날짜까지 깨진다. 실제로 파싱되는 주소만 가린다
+    tok = m.group(0).rstrip(".")
+    try:
+        ipaddress.ip_address(tok)
+    except ValueError:
+        return m.group(0)
+    return "IP_MASKED" + m.group(0)[len(tok):]
 
-# 예시 사용
-sensitive_log = "User alice@example.com connected from 192.168.1.1 with API key sk-abc123def456. DB_PASSWORD is mysecret."
+def scrub_sensitive_data(text: str, env_vars=("AWS_SECRET_ACCESS_KEY", "DB_PASSWORD")) -> str:
+    # 1. 실제 비밀값을 먼저 — 패턴에 안 맞는 값(짧은 비밀번호)도 문자열 그대로 가린다. 긴 값부터
+    for name in sorted(env_vars, key=lambda n: -len(os.environ.get(n, ""))):
+        value = os.environ.get(name)
+        if value and len(value) >= 4:  # 너무 짧은 값은 일반 단어까지 지운다
+            text = text.replace(value, f"{name}_MASKED")
+    text = _ASSIGN.sub(lambda m: m.group(1) + m.group(2) + "SECRET_MASKED", text)
+    text = _KEY.sub("API_KEY_MASKED", text)
+    text = _EMAIL.sub("EMAIL_MASKED", text)
+    return _IP_CANDIDATE.sub(_mask_ip, text)
+
 os.environ["DB_PASSWORD"] = "mysecret"
-
-scrubbed_log = scrub_sensitive_data(sensitive_log)
-print(f"Original: {sensitive_log}")
-print(f"Scrubbed: {scrubbed_log}")
+for line in [
+    "User alice@example.com connected from 192.168.1.1 with API key sk-abc123def456. DB_PASSWORD is mysecret.",
+    "key sk-proj-" + "A" * 80 + " / AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG",
+    "v1.2.3.4.5 on 2026.12.28 from fe80::1 and 10.0.0.1, mail bob@corp.co.kr.",
+]:
+    print(scrub_sensitive_data(line))
 ```
+
+출력:
+
+```text
+User EMAIL_MASKED connected from IP_MASKED with API key API_KEY_MASKED. DB_PASSWORD is SECRET_MASKED.
+key API_KEY_MASKED / AWS_SECRET_ACCESS_KEY=SECRET_MASKED
+v1.2.3.4.5 on 2026.12.28 from IP_MASKED and IP_MASKED, mail EMAIL_MASKED.
+```
+
+정규식 마스킹은 "알려진 모양" 만 잡는다. 접두사 없는 사내 토큰이나 문장 속에 풀어 쓴 비밀번호는 빠지므로, 1번처럼 실제 비밀값을 문자열로 직접 가리는 단계를 먼저 두고, 2절의 접근 제어로 `.env` 자체가 컨텍스트에 들어가지 않게 하는 것이 우선이다.
 
 ### 2. 세부적인 컨텍스트 접근 제어
 

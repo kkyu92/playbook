@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1542,
+  "totalInvocations": 1543,
   "skipped": 33,
-  "searched": 1509,
-  "hit": 846,
+  "searched": 1510,
+  "hit": 847,
   "noMatch": 663,
-  "lastUpdated": "2026-12-27T18:52:26.255Z",
+  "lastUpdated": "2026-12-27T18:56:02.076Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -303,7 +303,7 @@
     "infrastructure/claude-code-security-compliance-risk-alternatives": 1,
     "infrastructure/claude-code-harness-cost-optimization-reassessment": 1,
     "infrastructure/guard-test-pattern": 2,
-    "prompt-engineering/llm-output-xpia-defense-pipeline-strengthening": 1,
+    "prompt-engineering/llm-output-xpia-defense-pipeline-strengthening": 2,
     "evaluation/llm-output-validation-automation-failure-prevention": 4,
     "evaluation/llm-output-validation-operational-discipline-enhancement": 1,
     "reports/ai-project-value-measurement-performance-reporting": 2,
@@ -316,7 +316,7 @@
     "infrastructure/claude-api-openclaw-keyword-guard-behavior-drift-detection": 1,
     "prompt-engineering/claude-api-guard-test-data-leakage-prompt-injection-defense": 2,
     "harness-engineering/claude-code-harness-session-cache-leakage-prevention": 1,
-    "prompt-engineering/llm-prompt-injection-defense-rules-implementation": 2,
+    "prompt-engineering/llm-prompt-injection-defense-rules-implementation": 3,
     "agents/distributed-ai-harness-design": 1,
     "harness-engineering/hub-worker-automation-loop-resilience-external-control": 1,
     "harness-engineering/monitoring-window-lag-false-positive-detection": 1,
@@ -567,7 +567,7 @@
     "harness-engineering/backfill-bidirectional-curate-pass-pattern": 1,
     "harness-engineering/llm-production-safety-security-harness-patterns": 3,
     "infrastructure/cron-natural-fire-production-validation-pattern": 1,
-    "prompt-engineering/llm-prompt-security-bias-guardrails-validation": 1
+    "prompt-engineering/llm-prompt-security-bias-guardrails-validation": 2
   },
   "noMatchQueries": [
     {
@@ -982,6 +982,6 @@
     "broken link wiki link check": 1,
     "커맨드 문서 스크립트 경로 존재하지 않음 참조 검사": 1
   },
-  "keywordSearched": 321,
-  "totalQueries": 1586
+  "keywordSearched": 322,
+  "totalQueries": 1587
 }
