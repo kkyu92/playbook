@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1536,
+  "totalInvocations": 1538,
   "skipped": 33,
-  "searched": 1503,
+  "searched": 1505,
   "hit": 843,
-  "noMatch": 660,
-  "lastUpdated": "2026-12-27T18:26:40.636Z",
+  "noMatch": 662,
+  "lastUpdated": "2026-12-27T18:32:04.708Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -900,6 +900,18 @@
       "timestamp": "2026-12-27T18:25:00.407Z",
       "topScore": 0.5326,
       "mode": "keyword"
+    },
+    {
+      "query": "커맨드 문서 죽은 위키 링크 검사",
+      "timestamp": "2026-12-27T18:32:02.416Z",
+      "topScore": 0.4868,
+      "mode": "keyword"
+    },
+    {
+      "query": "broken link wiki link check",
+      "timestamp": "2026-12-27T18:32:04.708Z",
+      "topScore": 0.5587,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -958,8 +970,10 @@
     "워크플로 setup-node 없이 러너 기본 node 버전 의존": 1,
     "파일 이름 길이 제한 slug ENAMETOOLONG": 1,
     "파일 이름 길이 제한 slug 255바이트": 1,
-    "frontmatter confidence 정수 검사 누락": 1
+    "frontmatter confidence 정수 검사 누락": 1,
+    "커맨드 문서 죽은 위키 링크 검사": 1,
+    "broken link wiki link check": 1
   },
-  "keywordSearched": 315,
-  "totalQueries": 1580
+  "keywordSearched": 317,
+  "totalQueries": 1582
 }

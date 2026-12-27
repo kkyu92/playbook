@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { extractInternalHrefs, resolveHref, findBrokenBodyLinks, applyBodyLinkFixes } from "../lib/body-links.mjs";
+import { extractInternalHrefs, resolveHref, findBrokenBodyLinks, applyBodyLinkFixes, findBrokenDocLinks } from "../lib/body-links.mjs";
 
 const entry = (slug, body) => ({ slug, body, frontmatter: {} });
 const wiki = [
@@ -98,5 +98,25 @@ describe("findBrokenBodyAnchors", () => {
     const src = entry("agents/a", "[x](/wiki/no/such#a) [y](https://x.com/#a) `[z](#q)`");
     const j = entry("journal/2026-01-01", "[없음](#없는-제목)");
     expect(findBrokenBodyAnchors([target, src, j])).toEqual([]);
+  });
+});
+
+describe("findBrokenDocLinks — 위키 밖 문서의 /wiki/ 링크 (cycle 1958)", () => {
+  const slugs = ["context-engineering/drift", "harness-engineering/saturation"];
+  it("없는 글을 가리키는 /wiki/ 링크를 잡는다 (커맨드 문서의 존재한 적 없는 저널)", () => {
+    const docs = [{ path: ".claude/commands/x.md", body: "[J 003](/wiki/harness-engineering/harness-journal-003-trap) 출처" }];
+    expect(findBrokenDocLinks(docs, slugs)).toEqual([
+      { path: ".claude/commands/x.md", href: "/wiki/harness-engineering/harness-journal-003-trap", fix: null },
+    ]);
+  });
+  it("있는 글·앵커·위키 목록은 통과, 카테고리만 틀린 링크는 고칠 경로를 낸다", () => {
+    const docs = [{ path: "docs/a.md", body: "[a](/wiki/context-engineering/drift#h) [b](/wiki) [c](/wiki/agents/saturation)" }];
+    expect(findBrokenDocLinks(docs, slugs)).toEqual([
+      { path: "docs/a.md", href: "/wiki/agents/saturation", fix: "/wiki/harness-engineering/saturation" },
+    ]);
+  });
+  it("상대 링크·코드 블록·인라인 코드 안 링크는 보지 않는다 (파일 기준 경로라 화면 경로가 아님)", () => {
+    const docs = [{ path: "docs/b.md", body: "[r](../solutions/x.md) `[i](/wiki/no/such)`\n```\n[f](/wiki/no/such)\n```" }];
+    expect(findBrokenDocLinks(docs, slugs)).toEqual([]);
   });
 });

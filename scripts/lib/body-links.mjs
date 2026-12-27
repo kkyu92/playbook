@@ -79,6 +79,36 @@ export function findBrokenBodyLinks(entries) {
   return out;
 }
 
+/**
+ * 위키 밖 문서(커맨드·solutions·공유 규칙 등)의 `/wiki/...` 링크 검사 (cycle 1958).
+ *
+ * 배경: `.claude/commands` 의 curate-inbound·cross-session-review·wt-branch 가 출처로 건
+ * `/wiki/harness-engineering/harness-journal-0NN-*` 5개는 이 저장소에 한 번도 없던 글이었다 (다른 저장소
+ * 기록을 옮겨 오며 링크만 남음). 에이전트가 커맨드를 따라 그 글을 찾으면 404 — findBrokenBodyLinks 는
+ * content/ 글만 봐서 잡지 못했다. 위키 밖 문서의 상대 링크는 파일 기준이라 여기선 `/wiki/` 절대 링크만 본다.
+ *
+ * docs: [{ path, body }] / slugs: 위키 글 slug 목록. 반환 [{ path, href, fix }]
+ */
+export function findBrokenDocLinks(docs, slugs) {
+  const slugSet = new Set(slugs);
+  const byBase = new Map();
+  for (const s of slugSet) {
+    const b = s.split("/").at(-1);
+    byBase.set(b, [...(byBase.get(b) ?? []), s]);
+  }
+  const out = [];
+  for (const d of docs) {
+    for (const href of extractInternalHrefs(d.body)) {
+      if (!href.startsWith("/wiki/")) continue;
+      if (targetOf(resolveHref("x/y", href), slugSet).ok) continue;
+      const target = guessTarget(href, slugSet, byBase);
+      const hash = href.includes("#") ? href.slice(href.indexOf("#")) : "";
+      out.push({ path: d.path, href, fix: target ? `/wiki/${target}${hash}` : null });
+    }
+  }
+  return out;
+}
+
 /** 본문의 `](href)` / `href="href"` 를 fix 로 교체한 새 본문 (코드 블록 안은 건드리지 않음) */
 export function applyBodyLinkFixes(raw, fixes) {
   const segments = splitFences(raw);

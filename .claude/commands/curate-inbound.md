@@ -2,7 +2,7 @@
 
 워커 프로젝트(moneyballscore / (미래 프로젝트))가 playbook에 `patterns:` prefix로 PR을 쏘면, 이 커맨드가 그 raw 콘텐츠를 **분류 + 커레이트 + 재포맷**해서 playbook wiki의 적절한 위치에 박제한다.
 
-[Journal 014의 tips/ 흐름](/wiki/harness-engineering/harness-journal-014-hub-auto-merge-inbound-tips)을 *하네스 박제 수준까지 확장*한 파이프라인.
+Journal 014의 tips/ 흐름(다른 저장소 기록 — 이 위키엔 없음)을 *하네스 박제 수준까지 확장*한 파이프라인.
 
 ---
 
@@ -307,8 +307,8 @@ rtk gh pr close <원본-num>
 
 ## 참고
 
-- [Harness Journal 014 — 허브에 자동 머지 이식 + 워커 → 허브 꿀팁 PR 흐름](/wiki/harness-engineering/harness-journal-014-hub-auto-merge-inbound-tips) — `tips/` 흐름의 출처
-- [Harness Journal 019 — 맥앱 Claude 세션 부산물 크로스 검증](/wiki/harness-engineering/harness-journal-019-mcapp-cross-session-cleanup) — 메타데이터 신뢰 금지 원칙
+- Harness Journal 014 — 허브에 자동 머지 이식 + 워커 → 허브 꿀팁 PR 흐름(다른 저장소 기록 — 이 위키엔 없음) — `tips/` 흐름의 출처
+- Harness Journal 019 — 맥앱 Claude 세션 부산물 크로스 검증(다른 저장소 기록 — 이 위키엔 없음) — 메타데이터 신뢰 금지 원칙
 - `dev-setup-tips-log.mdx` — `tips/` 카탈로그
 - `docs/solutions/` — 재발 가능 문제 해결 박제
 - `.claude/hooks/no-company-names.sh` — 회사명 익명화 자동 차단

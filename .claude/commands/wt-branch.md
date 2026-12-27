@@ -2,7 +2,7 @@
 
 새 작업을 시작할 때 항상 이 커맨드를 사용한다. **로컬 git 상태와 무관하게 origin/main에서 깨끗한 worktree를 만든다.**
 
-이 커맨드는 [Harness Journal 003](/wiki/harness-engineering/harness-journal-003-squash-merge-trap-pattern)에서 박제한 *AI 자동 squash merge 함정*을 시스템 차원에서 회피하기 위한 패턴이다. *행동 자체*를 안전하게 만들어 사람의 기억력 의존을 0으로 만든다.
+이 커맨드는 Harness Journal 003(다른 저장소 기록 — 이 위키엔 없음)에서 박제한 *AI 자동 squash merge 함정*을 시스템 차원에서 회피하기 위한 패턴이다. *행동 자체*를 안전하게 만들어 사람의 기억력 의존을 0으로 만든다.
 
 ## 호출 방식
 
@@ -15,7 +15,7 @@
 
 AI 자동 squash merge(예: `ai-review.yml`)는 origin 상태를 변경하지만 **로컬 git 상태는 그것을 모른다**. 새 작업을 옛 브랜치 위에 쌓으면 다음 push에서 100% rebase 충돌이 발생한다.
 
-같은 사고가 [Journal 002](/wiki/harness-engineering/harness-journal-002-inline-test-gate)와 [Journal 003](/wiki/harness-engineering/harness-journal-003-squash-merge-trap-pattern)에서 두 번 라이브 발생했다 — *다른 세션*에서도 동일하게. 이건 우연이 아닌 시스템 결함이다.
+같은 사고가 Journal 002 와 Journal 003(둘 다 다른 저장소 기록 — 이 위키엔 없음)에서 두 번 라이브 발생했다 — *다른 세션*에서도 동일하게. 이건 우연이 아닌 시스템 결함이다.
 
 회피 메커니즘 4가지 비교:
 | 후보 | 임팩트 | 사람 행동 의존 |

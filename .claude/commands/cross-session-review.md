@@ -1,6 +1,6 @@
 # /cross-session-review — 다른 Claude 세션 결과물 크로스 검증
 
-다른 세션(맥앱 / 웹 / 다른 터미널)이 작업한 PR/커밋을 이어받을 때 **메타데이터를 신뢰하지 말고 line-by-line 검증**한다. [Harness Journal 019](/wiki/harness-engineering/harness-journal-019-mcapp-cross-session-cleanup)에서 박제한 5단 프로토콜을 실행한다.
+다른 세션(맥앱 / 웹 / 다른 터미널)이 작업한 PR/커밋을 이어받을 때 **메타데이터를 신뢰하지 말고 line-by-line 검증**한다. Harness Journal 019(다른 저장소 기록 — 이 위키엔 없음)에서 박제한 5단 프로토콜을 실행한다.
 
 **핵심 원칙**: PR 설명/커밋 메시지가 깨끗해도 diff는 망가져 있을 수 있다. **검증 없이 신뢰 금지**.
 
@@ -230,5 +230,5 @@ npm run build    # tsc --noEmit + Next.js build (또는 프로젝트별 빌드)
 
 ## 참고
 
-- [Harness Journal 019 — 맥앱 Claude 세션 부산물 크로스 검증](/wiki/harness-engineering/harness-journal-019-mcapp-cross-session-cleanup) — 5단 프로토콜의 출처 + 6 함정의 실제 발견 사례
+- Harness Journal 019 — 맥앱 Claude 세션 부산물 크로스 검증(다른 저장소 기록 — 이 위키엔 없음) — 5단 프로토콜의 출처 + 6 함정의 실제 발견 사례
 - 메모리: `feedback_company_project_names.md` — 함정 4의 익명화 매핑
