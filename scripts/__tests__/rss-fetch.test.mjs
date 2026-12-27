@@ -1,5 +1,5 @@
-import { describe, it, expect } from "vitest";
-import { parseAtomFeed, feedCoverage } from "../lib/rss-fetch.mjs";
+import { describe, it, expect, vi } from "vitest";
+import { parseAtomFeed, feedCoverage, fetchGeekNews } from "../lib/rss-fetch.mjs";
 
 // 실 피드 (news.hada.io/rss/news, 2026-12-14) 는 속성을 작은따옴표로 씀.
 // 큰따옴표만 잡던 정규식 때문에 scout 이슈·entry 의 원문 링크가 전부 빈 값이었음 (cycle 1659).
@@ -86,5 +86,42 @@ describe("feedCoverage", () => {
   it("published 가 하나도 없으면 측정 불가 (null) — 0건으로 꾸미지 않는다", () => {
     const c = feedCoverage([{ title: "x", published: "" }], { now: Date.now(), intervalHours: 24 });
     expect(c).toBeNull();
+  });
+});
+
+// cycle 1973: 200 으로 HTML 을 주면 0건 파싱 → 스카우트가 "기사 없음" 성공으로 끝났고 대체 피드도 시도 안 했다.
+describe("fetchGeekNews", () => {
+  const atom = `<feed xmlns='http://www.w3.org/2005/Atom'><entry><title>a</title></entry></feed>`;
+  const html = `<!DOCTYPE html><html><body>Service Unavailable</body></html>`;
+  const resp = (status, body) => ({ ok: status >= 200 && status < 300, status, text: async () => body });
+  const quiet = () => vi.spyOn(console, "warn").mockImplementation(() => {});
+
+  it("정상 Atom 이면 기본 피드만 쓴다", async () => {
+    const f = vi.fn(async () => resp(200, atom));
+    expect(await fetchGeekNews(f)).toBe(atom);
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+  it("기본 피드가 200 HTML 이면 대체 피드로 간다", async () => {
+    quiet();
+    const f = vi.fn().mockResolvedValueOnce(resp(200, html)).mockResolvedValueOnce(resp(200, atom));
+    expect(await fetchGeekNews(f)).toBe(atom);
+    expect(f).toHaveBeenCalledTimes(2);
+  });
+  it("두 피드 모두 Atom 아니면 throw", async () => {
+    quiet();
+    const f = vi.fn(async () => resp(200, html));
+    await expect(fetchGeekNews(f)).rejects.toThrow(/Atom 아님/);
+  });
+  it("기본 네트워크 오류 + 대체 503 이면 throw", async () => {
+    quiet();
+    const f = vi.fn().mockRejectedValueOnce(new Error("ECONNRESET")).mockResolvedValueOnce(resp(503, ""));
+    await expect(fetchGeekNews(f)).rejects.toThrow(/ECONNRESET.*503/);
+  });
+});
+
+describe("parseAtomFeed entry 속성", () => {
+  it("<entry xml:lang> 도 잡는다", () => {
+    const xml = `<feed><entry xml:lang='ko'><title>t</title><link href='https://x'/></entry></feed>`;
+    expect(parseAtomFeed(xml)).toHaveLength(1);
   });
 });

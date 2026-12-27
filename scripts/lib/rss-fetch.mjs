@@ -6,25 +6,38 @@
 const FEED_URL = "https://news.hada.io/rss/news";
 const FALLBACK_FEED_URL = "http://feeds.feedburner.com/geeknews-feed";
 
-export async function fetchGeekNews() {
-  let res;
-  try {
-    res = await fetch(FEED_URL, {
-      redirect: "follow",
-      headers: { "User-Agent": "playbook-bot/1.0" },
-    });
-  } catch (err) {
-    console.warn(`⚠️ Primary feed network error: ${err.message}, trying fallback`);
-  }
+const HEADERS = { "User-Agent": "playbook-bot/1.0" };
 
-  if (!res || !res.ok) {
-    const fallbackRes = await fetch(FALLBACK_FEED_URL, {
-      headers: { "User-Agent": "playbook-bot/1.0" },
-    });
-    if (!fallbackRes.ok) throw new Error(`Feed fetch failed: ${fallbackRes.status}`);
-    return fallbackRes.text();
+// Atom 본문인지. 200 으로 점검·차단 HTML 을 주면 파싱 0건이 "기사 없음" 성공으로 끝났다 (cycle 1973).
+export function looksLikeAtom(text) {
+  return /<feed\b/.test(text) && /<entry\b/.test(text);
+}
+
+/**
+ * @param {typeof fetch} [fetchImpl] 테스트용
+ * @returns {Promise<string>} Atom XML. 두 피드 모두 실패하거나 Atom 이 아니면 throw
+ */
+export async function fetchGeekNews(fetchImpl = fetch) {
+  let primaryProblem;
+  try {
+    const res = await fetchImpl(FEED_URL, { redirect: "follow", headers: HEADERS });
+    if (res.ok) {
+      const text = await res.text();
+      if (looksLikeAtom(text)) return text;
+      primaryProblem = `HTTP ${res.status} 인데 Atom 아님 (${text.slice(0, 80).replace(/\s+/g, " ")})`;
+    } else {
+      primaryProblem = `HTTP ${res.status}`;
+    }
+  } catch (err) {
+    primaryProblem = `network error: ${err.message}`;
   }
-  return res.text();
+  console.warn(`⚠️ Primary feed ${primaryProblem}, trying fallback`);
+
+  const fallbackRes = await fetchImpl(FALLBACK_FEED_URL, { headers: HEADERS });
+  if (!fallbackRes.ok) throw new Error(`Feed fetch failed: primary ${primaryProblem} / fallback HTTP ${fallbackRes.status}`);
+  const text = await fallbackRes.text();
+  if (!looksLikeAtom(text)) throw new Error(`Feed fetch failed: primary ${primaryProblem} / fallback 응답이 Atom 아님`);
+  return text;
 }
 
 // 이름 있는 엔티티는 피드에 실제로 나오는 것만. &amp; 를 마지막에 풀어야 &amp;lt; 가 < 로 두 번 풀리지 않는다.
@@ -58,7 +71,8 @@ export function htmlToText(html) {
 
 export function parseAtomFeed(xml) {
   const entries = [];
-  const entryRegex = /<entry>([\s\S]*?)<\/entry>/g;
+  // <entry xml:lang=...> 처럼 속성이 붙어도 잡는다 — 정확히 <entry> 만 잡으면 0건이 된다
+  const entryRegex = /<entry\b[^>]*>([\s\S]*?)<\/entry>/g;
   let match;
 
   while ((match = entryRegex.exec(xml)) !== null) {

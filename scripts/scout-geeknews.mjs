@@ -301,9 +301,10 @@ async function main() {
   console.log(`   ${allArticles.length}개 기사 파싱 → ${articles.length}개 cap 적용\n`);
   reportFeedCoverage(allArticles);
 
+  // 피드는 늘 최신 20개를 준다 — 0건은 "새 기사 없음" 이 아니라 형식 변경·파싱 실패다 (cycle 1973).
+  // 예전엔 정상 종료해 scout 실패 알림이 한 번도 안 갔다.
   if (articles.length === 0) {
-    console.log("ℹ️ 기사 없음. 종료.");
-    return;
+    throw new Error("피드에서 기사를 하나도 파싱하지 못함 — 피드 형식 변경 또는 응답 이상");
   }
 
   const openIssues = fetchOpenScoutIssues();
