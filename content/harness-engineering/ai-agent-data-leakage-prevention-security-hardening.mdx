@@ -37,25 +37,39 @@ Data flowing into and out of the AI agent is a prime vector for attacks and leak
 
 *   **LLM 출력 검증 파이프라인**: All agent outputs, especially those intended for external systems or users, must pass through a rigorous validation pipeline. This pipeline should detect and redact sensitive information, verify structural integrity, and prevent malicious payloads (e.g., shell commands, SQL injection).
 ```python
+import ipaddress
 import re
 
-def sanitize_agent_output(output_text: str) -> str:
-    # Example: Redact common sensitive patterns (e.g., API keys, IP addresses)
-    output_text = re.sub(r'\\b(AKIA|A3DW|AGPA|AIDA)[0-9A-Z]{16}\\b', '[REDACTED_API_KEY]', output_text)
-    output_text = re.sub(r'\\b\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\b', '[REDACTED_IP]', output_text)
-    # Prevent file path disclosures
-    output_text = re.sub(r'(/home|/root|/var/log)/[a-zA-Z0-9_\\-\\./]+', '[REDACTED_PATH]', output_text)
-    # Additional checks for code injections or unexpected commands
-    # ...
+# 순서가 중요: 비밀값을 먼저 가려야 뒤의 규칙이 그 일부만 건드리지 않는다
+SECRET_PATTERNS = [
+    (re.compile(r"\b(?:AKIA|ASIA|AGPA|AIDA|AROA)[0-9A-Z]{16}\b"), "[REDACTED_AWS_KEY_ID]"),
+    (re.compile(r"(?i)(aws_secret_access_key|secret|password|token)(\s*[:=]\s*)(\S+)"), r"\1\2[REDACTED_SECRET]"),
+    (re.compile(r"\b(?:ghp|gho|ghs)_[A-Za-z0-9]{36,}\b"), "[REDACTED_GITHUB_TOKEN]"),
+]
+PATH_PATTERN = re.compile(r"(?:/home|/root|/var/log|/etc)(?:/[^\s'\"]*)?")
+IP_CANDIDATE = re.compile(r"(?<![\w.])\d{1,3}(?:\.\d{1,3}){3}(?!\w|\.\d)")
 
-    # Ensure output adheres to expected schema or content type
-    # For example, if expecting JSON, validate against a schema
+def _redact_ip(m: re.Match) -> str:
+    try:
+        ipaddress.IPv4Address(m.group(0))  # 999.1.1.1 같은 숫자열은 IP 가 아니다
+    except ValueError:
+        return m.group(0)
+    return "[REDACTED_IP]"
+
+def sanitize_agent_output(output_text: str) -> str:
+    for pattern, repl in SECRET_PATTERNS:
+        output_text = pattern.sub(repl, output_text)
+    output_text = PATH_PATTERN.sub("[REDACTED_PATH]", output_text)
+    output_text = IP_CANDIDATE.sub(_redact_ip, output_text)
+    # 정규식 가림은 형태가 알려진 값만 잡는다. 형태 없는 비밀(사내 문서 본문 등)은
+    # 출력 단계가 아니라 에이전트가 그 데이터에 접근하는 단계에서 막아야 한다.
     return output_text
 
-# Example usage
-raw_output = "Agent log: Accessing /root/secrets/key.txt and using AKIAxxxxxxxxxxxxxxxx. IP is 192.168.1.1."
-sanitized_output = sanitize_agent_output(raw_output)
-# print(sanitized_output) -> "Agent log: Accessing [REDACTED_PATH] and using [REDACTED_API_KEY]. IP is [REDACTED_IP]."
+raw_output = "Agent log: Accessing /root/secrets/key.txt and using AKIAIOSFODNN7EXAMPLE. build 1.2.3.999, IP is 192.168.1.1."
+print(sanitize_agent_output(raw_output))
+# Agent log: Accessing [REDACTED_PATH] and using [REDACTED_AWS_KEY_ID]. build 1.2.3.999, IP is [REDACTED_IP].
+print(sanitize_agent_output("aws_secret_access_key = wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"))
+# aws_secret_access_key = [REDACTED_SECRET]
 ```
 *   **Guard Test 및 필터링 로직 도입**: Implement proactive guard tests within the LLM output validation pipeline to specifically check for internal file system access attempts or patterns indicative of sensitive information disclosure.
 

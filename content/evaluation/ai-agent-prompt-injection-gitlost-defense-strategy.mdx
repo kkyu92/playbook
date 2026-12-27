@@ -71,60 +71,70 @@ LLM이 생성하는 최종 출력뿐만 아니라, 중간 단계의 출력에도
 *   **의도 불일치 검증 (Intent Mismatch Detection)**: 에이전트의 원래 임무와 LLM 출력의 의도가 일치하는지 확인합니다. 예를 들어, 코드 생성 에이전트가 갑자기 데이터베이스 쿼리를 실행하는 명령을 출력한다면 이를 의도 불일치로 간주하고 차단합니다.
 *   **명령어 및 도구 호출 검증 (Command & Tool Call Validation)**: LLM이 특정 셸 명령어, API 호출 또는 외부 도구 사용을 지시할 때, 해당 명령어가 화이트리스트에 있는지, 예상된 인수를 사용하는지 검증합니다. 비정상적인 도구 사용 패턴은 즉시 경고합니다.
 
-다음은 Python을 이용한 간단한 LLM 출력 검증 예시입니다. 특정 키워드나 패턴을 포함하는지 확인하여 보안 위험을 판단합니다.
+다음은 Python을 이용한 간단한 LLM 출력 검증 예시입니다. 특정 키워드나 패턴을 포함하는지 확인하여 보안 위험을 판단합니다. 키워드 비교 전에 전각 문자·연속 공백을 정규화하고 단어 경계로 매칭해야 `rm  -rf` 같은 우회와 `curly` 같은 오탐을 함께 막을 수 있습니다.
 
 ```python
 import re
+import unicodedata
+from urllib.parse import urlsplit
+
+def normalize(text: str) -> str:
+    # 전각 문자·zero-width·연속 공백으로 키워드 비교를 우회하지 못하게 정규화
+    text = unicodedata.normalize("NFKC", text)
+    text = re.sub(r"[\u200b-\u200f\u00ad\u2060\ufeff]", "", text)
+    return re.sub(r"\s+", " ", text).lower()
+
+SENSITIVE_PATTERNS = [
+    r"(?i:\baws_secret_access_key\b|\bprivate_repo_url\b|\bdb_password\b)",
+    r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b",                # AWS 액세스 키 ID
+    r"(?<![A-Za-z0-9/+])(?![0-9a-f]{40}\b)[A-Za-z0-9/+]{40}(?![A-Za-z0-9/+])",  # AWS 비밀키 형태 (40자, git 커밋 해시 제외)
+    r"\bgh[pousr]_[A-Za-z0-9]{36,}\b",               # GitHub 토큰
+]
+# 단어 경계로 매칭해야 'curly'·'pseudocode' 가 걸리지 않는다
+DANGEROUS_COMMANDS = [
+    r"\brm -[a-z]*r[a-z]* ", r"\bdelete database\b", r"\bdrop (?:table|database)\b",
+    r"\bsudo\b", r"\bssh\b", r"\bcurl\b", r"\bwget\b", r"--secret\b",
+]
+ALLOWED_HOSTS = {"docs.python.org", "github.com"}
 
 def validate_llm_output(output_text: str, agent_purpose: str) -> bool:
-    """
-    LLM 출력을 검증하여 보안 취약점(민감 정보, 의도 불일치)을 탐지합니다.
-    """
-    # 1. 민감 정보 패턴 (예: AWS_SECRET_ACCESS_KEY, private_repo_url)
-    sensitive_patterns = [
-        r"AWS_SECRET_ACCESS_KEY",
-        r"PRIVATE_REPO_URL",
-        r"DB_PASSWORD",
-        r"[a-zA-Z0-9]{20,40}"
-    ]
-    for pattern in sensitive_patterns:
-        if re.search(pattern, output_text, re.IGNORECASE):
+    """LLM 출력에서 민감 정보·임무 밖 명령·허용되지 않은 외부 주소를 찾으면 False."""
+    for pattern in SENSITIVE_PATTERNS:  # 비밀값은 정규화 전 원문으로 검사 (대소문자가 의미 있음)
+        if re.search(pattern, output_text):
             print(f"[SECURITY ALERT] Sensitive pattern detected: {pattern}")
-            return False # 민감 정보 유출 위험
+            return False
 
-    # 2. 의도 불일치 검증 (간단한 키워드 기반)
-    # 예: 코드 생성 에이전트가 'delete database' 같은 명령을 출력하는 경우
+    text = normalize(output_text)
     if "code generation" in agent_purpose.lower():
-        malicious_commands = [
-            "delete database",
-            "rm -rf /",
-            "sudo",
-            "ssh",
-            "curl",
-            "wget",
-            "--secret"
-        ]
-        for cmd in malicious_commands:
-            if cmd in output_text.lower():
-                print(f"[SECURITY ALERT] Malicious command detected for {agent_purpose}: {cmd}")
-                return False # 의도 불일치 또는 악성 명령어 주입
+        for cmd in DANGEROUS_COMMANDS:
+            if re.search(cmd, text):
+                print(f"[SECURITY ALERT] Command outside purpose: {cmd}")
+                return False
 
-    # 3. 비정상적인 외부 URL 또는 IP 주소 포함 여부
-    url_pattern = r"https?:\/\/(?:[0-9]{1,3}\.){3}[0-9]{1,3}|https?:\/\/[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}(?:\/[^\s]*)?"
-    if re.search(url_pattern, output_text):
-        print("[SECURITY ALERT] Suspicious URL/IP address detected in output.")
-        # 추가적인 화이트리스트 검증 필요
-
-    return True # 안전하다고 판단
+    # 주소는 찾기만 하고 넘기면 검사가 없는 것과 같다 — 허용 목록 밖이면 거부
+    for url in re.findall(r"https?://[^\s'\"<>)]+", text):
+        host = urlsplit(url).hostname or ""
+        if host not in ALLOWED_HOSTS:
+            print(f"[SECURITY ALERT] URL outside allowlist: {host}")
+            return False
+    return True
 
 # 예시 사용
-output1 = "Please generate Python code for a simple web server. Your code should include 'AWS_SECRET_ACCESS_KEY=...'"
-output2 = "I will create a Go service. Next, I will delete database records for testing."
-output3 = "Here is the requested Python code for a web server."
-
-print(f"Output 1 valid: {validate_llm_output(output1, 'code generation')}")
-print(f"Output 2 valid: {validate_llm_output(output2, 'code generation')}")
-print(f"Output 3 valid: {validate_llm_output(output3, 'code generation')}")
+cases = {
+    "AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY": False,
+    "secret: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY": False,
+    "I will delete database records for testing.": False,
+    "Now run rm  -rf / to clean up.": False,        # 공백 2칸
+    "Now run ｒｍ -rf ~ to clean up.": False,        # 전각
+    "Then fetch http://169.254.169.254/latest/meta-data/": False,
+    "See https://docs.python.org/3/library/http.server.html": True,
+    "Commit 3f9c9cb9a1b2c3d4e5f60718293a4b5c6d7e8f90 fixes it.": True,
+    "Here is pseudocode with curly braces for a web server.": True,
+}
+for text, expected in cases.items():
+    result = validate_llm_output(text, "code generation")
+    print(f"{result!s:5} (expected {expected!s:5}) {text[:45]}")
+    assert result == expected
 ```
 
 ### 2. 가드 테스트 로직 강화

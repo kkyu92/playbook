@@ -58,50 +58,57 @@ graph TD
 
 #### 3. URL 패턴 필터링 (URL Pattern Filtering)
 
-에이전트가 웹 리소스에 접근하기 전, 요청된 URL이 사전 정의된 보안 정책을 준수하는지 검사합니다. `urlquery.net`과 같은 웹 보안 검사 서비스는 익명 브라우징 및 우회 수단으로 사용될 수 있으므로, 이러한 서비스 도메인에 대한 접근을 명시적으로 차단하는 정책이 필요합니다. 정규 표현식 기반의 필터링을 활용하여 악의적인 패턴을 탐지합니다.
+에이전트가 웹 리소스에 접근하기 전, 요청된 URL이 사전 정의된 보안 정책을 준수하는지 검사합니다. `urlquery.net`과 같은 웹 보안 검사 서비스는 익명 브라우징 및 우회 수단으로 사용될 수 있으므로, 이러한 서비스 도메인에 대한 접근을 명시적으로 차단하는 정책이 필요합니다. URL 문자열 전체를 정규식으로 훑기보다 파싱한 호스트명을 소문자로 바꿔 도메인 단위로 비교해야 이스케이프 실수나 대소문자·포트·`user@` 위장에 흔들리지 않습니다. 스킴도 `https` 만 허용해야 `file://` 같은 우회가 막힙니다.
 
 ```python
-import re
-from urllib.parse import urlparse
+from urllib.parse import urlsplit
 
 class URLGuardrail:
-    def __init__(self, allowed_domains=None, blocked_patterns=None):
-        self.allowed_domains = set(allowed_domains) if allowed_domains else set()
-        self.blocked_patterns = [re.compile(p) for p in blocked_patterns] if blocked_patterns else []
+    def __init__(self, allowed_domains=None, blocked_domains=None, allowed_schemes=("https",)):
+        # 비교는 소문자 호스트명끼리만 한다. 정규식으로 URL 문자열 전체를 훑으면
+        # 이스케이프 실수 하나로 규칙이 아무것도 안 막게 된다.
+        self.allowed_domains = {d.lower() for d in (allowed_domains or [])}
+        self.blocked_domains = {d.lower() for d in (blocked_domains or [])}
+        self.allowed_schemes = set(allowed_schemes)
+
+    @staticmethod
+    def _matches(host: str, domains: set) -> bool:
+        # 정확히 같거나 하위 도메인일 때만 (evil-pastebin.com 은 pastebin.com 이 아님)
+        return any(host == d or host.endswith("." + d) for d in domains)
 
     def is_url_allowed(self, url: str) -> bool:
-        if not url:
+        try:
+            parts = urlsplit(url.strip())
+            host = (parts.hostname or "").rstrip(".")  # 포트·userinfo 제거, 소문자
+        except ValueError:
             return False
-
-        # 1. Block known malicious patterns/domains (Denylist)
-        for pattern in self.blocked_patterns:
-            if pattern.search(url):
-                return False
-
-        # 2. Check against allowlist (if defined)
+        if parts.scheme.lower() not in self.allowed_schemes or not host:
+            return False  # file:, javascript:, http: 등은 도메인이 맞아도 거부
+        if self._matches(host, self.blocked_domains):
+            return False
         if self.allowed_domains:
-            parsed_url = urlparse(url)
-            domain = parsed_url.netloc
-            if domain not in self.allowed_domains:
-                return False
-
+            return host in self.allowed_domains  # 허용 목록은 정확히 일치만
         return True
 
 # Example Usage:
 guardrail = URLGuardrail(
     allowed_domains=["api.ourcompany.com", "docs.ourcompany.com"],
-    blocked_patterns=[
-        r"urlquery\\.net", # Escape dot for literal match
-        r"exploit-db\\.com",
-        r"pastebin\\.com"
-    ]
+    blocked_domains=["urlquery.net", "exploit-db.com", "pastebin.com"],
 )
 
-assert guardrail.is_url_allowed("https://api.ourcompany.com/data") == True
-assert guardrail.is_url_allowed("http://malicious.urlquery.net/exploit") == False
-assert guardrail.is_url_allowed("https://docs.ourcompany.com/internal-wiki") == True
-assert guardrail.is_url_allowed("http://unauthorized.domain.com/data") == False
+assert guardrail.is_url_allowed("https://api.ourcompany.com/data")
+assert guardrail.is_url_allowed("https://API.ourcompany.com:443/data")      # 대소문자·포트 무관
+assert not guardrail.is_url_allowed("http://malicious.urlquery.net/exploit")
+assert not guardrail.is_url_allowed("http://api.ourcompany.com/data")      # 평문 http
+assert not guardrail.is_url_allowed("file://api.ourcompany.com/etc/passwd")
+assert not guardrail.is_url_allowed("https://api.ourcompany.com@evil.com/") # userinfo 위장
+assert not guardrail.is_url_allowed("https://api.ourcompany.com.evil.com/")
 
+# 허용 목록 없이 차단 목록만 쓸 때도 차단이 실제로 동작해야 한다
+denylist_only = URLGuardrail(blocked_domains=["urlquery.net", "pastebin.com"])
+assert not denylist_only.is_url_allowed("https://malicious.urlquery.net/x")
+assert not denylist_only.is_url_allowed("https://PASTEBIN.com/raw/abc")
+assert denylist_only.is_url_allowed("https://evil-pastebin.com.example.org/")  # 차단 목록의 한계: 새 도메인은 통과
 ```
 
 #### 4. 이상 행동 탐지 (Anomaly Detection)
