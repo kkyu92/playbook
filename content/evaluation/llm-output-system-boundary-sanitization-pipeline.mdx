@@ -111,7 +111,9 @@ print(title.replace('\n', ' ').strip())
 validate_github_output_value() {
   local key="$1"
   local value="$2"
-  if echo "$value" | grep -q $'\n'; then
+  # grep -q $'\n' 는 쓰지 않는다 — 패턴 속 개행은 빈 패턴 2개로 갈려 모든 줄에 일치하고,
+  # grep 은 줄 단위라 값 안의 개행을 볼 수도 없다 (깨끗한 값도 전부 ERROR)
+  if [[ "$value" == *$'\n'* || "$value" == *$'\r'* ]]; then
     echo "ERROR: $key contains newline after sanitization" >&2
     return 1
   fi

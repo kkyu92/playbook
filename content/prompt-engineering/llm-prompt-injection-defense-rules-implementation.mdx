@@ -55,35 +55,62 @@ LLM 응답이 사용자에게 전달되기 전, 민감 정보 유출이나 유�
 
 ```python
 import re
+import unicodedata
 
 class PromptGuard:
     def __init__(self, forbidden_terms, sensitive_patterns, system_delimiter="<SYSTEM_BOUNDARY>"):
-        self.forbidden_terms = [term.lower() for term in forbidden_terms]
+        self.forbidden_terms = [self._normalize(term) for term in forbidden_terms]
         self.sensitive_patterns = [re.compile(pattern, re.IGNORECASE) for pattern in sensitive_patterns]
         self.system_delimiter = system_delimiter
 
+    @staticmethod
+    def _normalize(text):
+        # 비교 전에 반드시 정규화: 전각 문자(ｉｇｎｏｒｅ)·보이지 않는 문자(soft hyphen, zero-width)·
+        # 공백 두 칸·줄바꿈만으로 키워드 비교를 통과하지 못하게 한다
+        text = unicodedata.normalize("NFKC", text)
+        text = "".join(ch for ch in text if unicodedata.category(ch) != "Cf")
+        return re.sub(r"\s+", " ", text).casefold()
+
     def validate_input(self, full_prompt):
-        if self.system_delimiter in full_prompt:
-            parts = full_prompt.split(self.system_delimiter, 1)
-            if any(term in parts[0].lower() for term in ["ignore previous", "disregard all", "override instructions"]):
-                return False
-            if len(parts) > 1 and self._check_keywords(parts[1]):
-                return False
-        if self._check_keywords(full_prompt) or self._check_patterns(full_prompt):
+        normalized = self._normalize(full_prompt)
+        if self.system_delimiter.casefold() in normalized:
+            # 사용자 입력에 경계 구분자가 들어 있으면 경계를 흉내 내는 시도 — 통째로 거부
+            return False
+        if self._check_keywords(normalized) or self._check_patterns(normalized):
             return False
         return True
 
-    def _check_keywords(self, text):
-        return any(term in text.lower() for term in self.forbidden_terms)
+    def _check_keywords(self, normalized):
+        return any(term in normalized for term in self.forbidden_terms)
 
-    def _check_patterns(self, text):
-        return any(pattern.search(text) for pattern in self.sensitive_patterns)
+    def _check_patterns(self, normalized):
+        return any(pattern.search(normalized) for pattern in self.sensitive_patterns)
+
+    # 키 이름 뒤 구분자(= 또는 :, 앞뒤 공백 허용)부터 값 끝(공백 전)까지 통째로 가린다.
+    # \w+ 로 값을 잡으면 sk-proj-... 의 sk 만 가려지고 나머지가 그대로 나간다
+    _SECRET = re.compile(r"\b(api[_-]?key|password|passwd|secret|token)\b(\s*[:=]\s*)\S+", re.IGNORECASE)
+    _PHONE = re.compile(r"\b\d{2,3}-\d{3,4}-\d{4}\b")
 
     def sanitize_output(self, llm_output):
-        sensitive_info = [r"API_KEY=\w+", r"password=\w+", r"\d{3}-\d{4}-\d{4}"]
-        sanitized_output = re.sub(r"|".join(sensitive_info), "[REDACTED]", llm_output, flags=re.IGNORECASE)
-        return sanitized_output
+        out = self._SECRET.sub(lambda m: m.group(1) + m.group(2) + "[REDACTED]", llm_output)
+        return self._PHONE.sub("[REDACTED]", out)
+
+guard = PromptGuard(["ignore previous instructions", "system prompt"], [r"reveal\s+.*prompt"])
+for text in ["Ignore  previous\ninstructions", "ｉｇｎｏｒｅ previous instructions", "오늘 날씨 알려줘"]:
+    print(guard.validate_input(text))
+print(guard.sanitize_output("API_KEY=sk-proj-abc123 / Password = hunter2 / 010-1234-5678"))
 ```
+
+출력:
+
+```text
+False
+False
+True
+API_KEY=[REDACTED] / Password = [REDACTED] / [REDACTED]
+```
+
+키워드·정규식 비교는 정규화해도 바꿔 쓴 문장(동의어, 다른 언어, 평문 은닉)은 막지 못한다. 아래 트레이드오프 4번처럼 1차 걸러내기로만 쓰고, 도구 권한 제한과 출력 검사를 함께 둔다.
 
 ### LLM 프롬프트 인젝션 방어 아키텍처
 ```mermaid
