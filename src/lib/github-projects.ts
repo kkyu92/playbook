@@ -25,13 +25,6 @@ interface WorkflowRun {
   createdAt: string;
 }
 
-interface Deployment {
-  environment: string;
-  state: string;
-  url: string;
-  createdAt: string;
-}
-
 export interface ProjectStatus {
   project: ProjectConfig;
   commits: Commit[];
@@ -39,7 +32,8 @@ export interface ProjectStatus {
   ciRuns: WorkflowRun[];
   // 최근 실행이 전부 취소·장기 대기인 워크플로 (러너 없음 등, cycle 1887)
   stalledWorkflows: StalledWorkflow[];
-  deployments: Deployment[];
+  // 저장소는 읽혔지만 실패한 목록 (예: "CI (403)") — 빈 목록과 조회 실패를 구분 (cycle 1971)
+  failedSections: string[];
   repoInfo: {
     defaultBranch: string;
     updatedAt: string;
@@ -51,9 +45,11 @@ export interface ProjectStatus {
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 
-async function githubFetch(endpoint: string) {
-  if (!GITHUB_TOKEN) return null;
+type FetchResult = { data: unknown; failure: string | null };
 
+// 실패를 null 로 뭉개면 관제탑 카드가 안내 없이 빈 칸이 된다 (토큰 만료 401·저장소 이름 오타 404·한도 403).
+// 실패 사유를 함께 돌려줘 화면이 "없음" 과 "못 읽음" 을 구분하게 한다 (cycle 1971)
+async function githubFetch(endpoint: string): Promise<FetchResult> {
   try {
     const res = await fetch(`https://api.github.com${endpoint}`, {
       headers: {
@@ -63,30 +59,64 @@ async function githubFetch(endpoint: string) {
       next: { revalidate: 300 }, // ISR 5분
     });
 
-    if (!res.ok) return null;
-    return res.json();
+    if (!res.ok) return { data: null, failure: String(res.status) };
+    return { data: await res.json(), failure: null };
   } catch (err) {
-    console.warn(
-      `[github-projects] fetch ${endpoint} failed:`,
-      err instanceof Error ? err.message : err
-    );
-    return null;
+    const message = err instanceof Error ? err.message : String(err);
+    console.warn(`[github-projects] fetch ${endpoint} failed:`, message);
+    return { data: null, failure: message };
   }
 }
+
+const EMPTY = {
+  commits: [],
+  pullRequests: [],
+  ciRuns: [],
+  stalledWorkflows: [],
+  failedSections: [],
+  repoInfo: null,
+};
 
 export async function getProjectStatus(
   project: ProjectConfig
 ): Promise<ProjectStatus> {
   const { repo } = project;
+  if (!GITHUB_TOKEN) return { project, ...EMPTY, error: "GITHUB_TOKEN 미설정" };
 
-  const [repoData, commitsData, prsData, runsData, deploymentsData] =
-    await Promise.all([
-      githubFetch(`/repos/${repo}`),
-      githubFetch(`/repos/${repo}/commits?per_page=5`),
-      githubFetch(`/repos/${repo}/pulls?state=all&per_page=5&sort=updated&direction=desc`),
-      githubFetch(`/repos/${repo}/actions/runs?per_page=30`),
-      githubFetch(`/repos/${repo}/deployments?per_page=3`),
-    ]);
+  const [repoRes, commitsRes, prsRes, runsRes] = await Promise.all([
+    githubFetch(`/repos/${repo}`),
+    githubFetch(`/repos/${repo}/commits?per_page=5`),
+    githubFetch(`/repos/${repo}/pulls?state=all&per_page=5&sort=updated&direction=desc`),
+    githubFetch(`/repos/${repo}/actions/runs?per_page=30`),
+  ]);
+
+  if (repoRes.failure) {
+    return {
+      project,
+      ...EMPTY,
+      error: `저장소 조회 실패 (${repoRes.failure}) — 저장소 이름과 GITHUB_TOKEN 권한·만료를 확인하세요`,
+    };
+  }
+
+  const failedSections = (
+    [
+      ["커밋", commitsRes],
+      ["PR", prsRes],
+      ["CI", runsRes],
+    ] as const
+  )
+    .filter(([, r]) => r.failure)
+    .map(([label, r]) => `${label} (${r.failure})`);
+
+  const repoData = repoRes.data as {
+    default_branch: string;
+    updated_at: string;
+    open_issues_count: number;
+    language: string | null;
+  };
+  const commitsData = commitsRes.data as Record<string, unknown>[] | null;
+  const prsData = prsRes.data as Record<string, unknown>[] | null;
+  const runsData = runsRes.data;
 
   const commits: Commit[] = (commitsData ?? []).map(
     (c: Record<string, unknown>) => ({
@@ -94,10 +124,11 @@ export async function getProjectStatus(
       message: ((c.commit as Record<string, unknown>)?.message as string)
         ?.split("\n")[0]
         ?.slice(0, 80),
-      author:
+      author: String(
         (c.author as Record<string, unknown>)?.login ??
-        ((c.commit as Record<string, unknown>)?.author as Record<string, unknown>)?.name ??
-        "unknown",
+          ((c.commit as Record<string, unknown>)?.author as Record<string, unknown>)?.name ??
+          "unknown"
+      ),
       date: ((c.commit as Record<string, unknown>)?.author as Record<string, unknown>)
         ?.date as string,
     })
@@ -128,23 +159,13 @@ export async function getProjectStatus(
   const ciRuns = allRuns.slice(0, 5);
   const stalledWorkflows = findStalledWorkflows(allRuns);
 
-  const deployments: Deployment[] = (deploymentsData ?? []).map(
-    (d: Record<string, unknown>) => ({
-      environment: d.environment as string,
-      state: (d.statuses_url ? "active" : "unknown") as string,
-      url: d.url as string,
-      createdAt: d.created_at as string,
-    })
-  );
-
-  const repoInfo = repoData
-    ? {
-        defaultBranch: repoData.default_branch,
-        updatedAt: repoData.updated_at,
-        openIssues: repoData.open_issues_count,
-        language: repoData.language ?? "Unknown",
-      }
-    : null;
+  const repoInfo = {
+    defaultBranch: repoData.default_branch,
+    updatedAt: repoData.updated_at,
+    // open_issues_count 는 열린 PR 도 포함한다
+    openIssues: repoData.open_issues_count,
+    language: repoData.language ?? "Unknown",
+  };
 
   return {
     project,
@@ -152,8 +173,8 @@ export async function getProjectStatus(
     pullRequests,
     ciRuns,
     stalledWorkflows,
-    deployments,
+    failedSections,
     repoInfo,
-    error: !GITHUB_TOKEN ? "GITHUB_TOKEN 미설정" : null,
+    error: null,
   };
 }

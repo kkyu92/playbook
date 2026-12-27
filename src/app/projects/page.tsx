@@ -32,7 +32,7 @@ function CIBadge({ status, conclusion }: { status: string; conclusion: string | 
 }
 
 function ProjectCard({ status }: { status: ProjectStatus }) {
-  const { project, commits, pullRequests, ciRuns, stalledWorkflows, repoInfo, error } = status;
+  const { project, commits, pullRequests, ciRuns, stalledWorkflows, failedSections, repoInfo, error } = status;
 
   if (error) {
     return (
@@ -75,9 +75,16 @@ function ProjectCard({ status }: { status: ProjectStatus }) {
       {repoInfo && (
         <div className="flex gap-4 text-sm text-[var(--muted)]">
           <span>{repoInfo.language}</span>
-          <span>이슈 {repoInfo.openIssues}개</span>
+          <span>열린 이슈·PR {repoInfo.openIssues}개</span>
           <span>업데이트 {timeAgo(repoInfo.updatedAt)}</span>
         </div>
+      )}
+
+      {/* 빈 목록과 조회 실패 구분 — 실패한 목록은 아래에서 통째로 빠지므로 여기서 알린다 */}
+      {failedSections.length > 0 && (
+        <p className="text-sm text-warning">
+          ⚠ 일부 조회 실패: {failedSections.join(", ")} — 잠시 뒤 다시 확인하세요.
+        </p>
       )}
 
       {/* 러너에 한 번도 잡히지 않은 워크플로 — dispatch 성공(204)만으로는 안 보이는 정지 */}
