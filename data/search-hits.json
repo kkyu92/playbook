@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1538,
+  "totalInvocations": 1539,
   "skipped": 33,
-  "searched": 1505,
+  "searched": 1506,
   "hit": 843,
-  "noMatch": 662,
-  "lastUpdated": "2026-12-27T18:32:04.708Z",
+  "noMatch": 663,
+  "lastUpdated": "2026-12-27T18:34:42.094Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -912,6 +912,12 @@
       "timestamp": "2026-12-27T18:32:04.708Z",
       "topScore": 0.5587,
       "mode": "keyword"
+    },
+    {
+      "query": "커맨드 문서 스크립트 경로 존재하지 않음 참조 검사",
+      "timestamp": "2026-12-27T18:34:42.094Z",
+      "topScore": 0.5317,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -972,8 +978,9 @@
     "파일 이름 길이 제한 slug 255바이트": 1,
     "frontmatter confidence 정수 검사 누락": 1,
     "커맨드 문서 죽은 위키 링크 검사": 1,
-    "broken link wiki link check": 1
+    "broken link wiki link check": 1,
+    "커맨드 문서 스크립트 경로 존재하지 않음 참조 검사": 1
   },
-  "keywordSearched": 317,
-  "totalQueries": 1582
+  "keywordSearched": 318,
+  "totalQueries": 1583
 }
