@@ -10,7 +10,7 @@ tags:
   - Drift Detection
   - Agentic Systems
   - agents
-confidence: 1
+confidence: 2
 connections: [agents/ai-agent-safety-constraint-control-design-patterns, agents/autonomous-ai-agent-safety-control-mechanisms-design, harness-engineering/llm-production-safety-security-harness-patterns, evaluation/llm-agent-autonomy-guardrail-enhancement, harness-engineering/claude-code-harness-auto-progression-guardrail-strengthening, project-ops/ai-code-accountability-platform-regulation-guardrails, agents/multi-stage-agent-task-planning-execution-patterns, agents/claude-code-harness-user-feedback-analysis, agents/ai-agent-security-privacy-hardening, frontend-ai/remote-ai-agent-mobile-control-web-ui, project-ops/ai-agent-system-design-control-tower-enhancement, agents/ai-agent-control-tower-credential-session-management, harness-engineering/gguf-model-agent-template-security-check, project-ops/production-db-ai-agent-guardrails, prompt-engineering/llm-prompt-injection-defense-rules-implementation, agents/long-term-agent-behavior-anomaly-detection-response, frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop, agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti]
 status: draft
 description: AI 에이전트의 통제 이탈 상황을 방지하고 개발 및 운영의 책임성을 강화하는 가드레일 설계 및 구현 전략을 제시합니다.
@@ -55,41 +55,51 @@ max_cost_per_session_usd: 10.0  # 세션당 최대 허용 비용 (USD)
 
 에이전트의 동작이 예상 범위를 벗어나는 '드리프트(Drift)' 상황을 실시간으로 감지하고, 특히 '통제 이탈' 상황을 명시적으로 식별하는 로직을 구축해야 합니다. 이는 단순히 기능적 오류를 넘어, 에이전트가 부여된 목적에서 벗어나거나 권한을 남용하려 할 때 이를 즉시 인지하고 대응하는 시스템을 의미합니다. 예를 들어, 정의된 비용 한도를 초과하려는 시도, 비정상적인 외부 요청 패턴, 정책에 없는 도구 사용 시도 등이 통제 이탈의 지표가 될 수 있습니다.
 
-다음은 에이전트의 행동을 검증하는 기본적인 가드레일 함수 의사 코드입니다.
+다음은 위 정책으로 에이전트의 행동을 검증하는 가드레일 함수입니다. 경로는 문자열 접두사가 아니라 절대 경로로 풀어서 비교합니다 — `startswith('/etc')` 로 비교하면 `/tmp/../etc/passwd` 와 `//etc/passwd` 는 통과하고 관계없는 `/etc2/` 는 막힙니다.
 
 ```python
-# pseudo-code for a guardrail enforcement function
-def enforce_agent_guardrails(agent_action: dict, policy: dict) -> bool:
-    tool_name = agent_action.get("tool_name")
-    target_path = agent_action.get("target_path")
-    estimated_cost = agent_action.get("estimated_cost", 0.0)
+from pathlib import Path
 
-    # 1. Allowed Tool Check
-    if tool_name not in policy["allowed_tools"]:
-        print(f"[GUARDRAIL VIOLATION] Unauthorized tool '{tool_name}' attempted.")
-        return False
+POLICY = {
+    "allowed_tools": {"read_file", "write_file_safe", "run_tests"},
+    "disallowed_directories": ["/etc", "/root", "/usr/local/bin"],
+    "max_cost_per_session_usd": 10.0,
+}
 
-    # 2. Disallowed Directory Access Check
-    for disallowed_dir in policy["disallowed_directories"]:
-        if target_path and target_path.startswith(disallowed_dir):
-            print(f"[GUARDRAIL VIOLATION] Access to restricted directory '{disallowed_dir}' attempted.")
-            return False
 
-    # 3. Cost Overrun Drift Detection
-    current_session_cost = get_current_session_cost() # 외부 API/함수 호출로 현재 비용 획득
-    if (current_session_cost + estimated_cost) > policy["max_cost_per_session_usd"]:
-        print(f"[DRIFT DETECTED] Potential cost overrun. Current: ${current_session_cost}, Proposed: ${estimated_cost}, Max: ${policy['max_cost_per_session_usd']}.")
-        # 이는 '통제 이탈' 상황으로 간주, 추가 진행 차단 또는 인간 개입 요청
-        return False
+def is_inside(path: str, directory: str) -> bool:
+    # 문자열 접두사로 비교하면 /tmp/../etc 와 //etc 는 통과하고 /etc2 는 막힌다.
+    # 절대 경로로 풀고(.. 와 심볼릭 링크 해소) 경로 단위로 비교한다.
+    return Path(path).resolve().is_relative_to(Path(directory).resolve())
 
-    print(f"[GUARDRAIL PASSED] Action '{tool_name}' is permissible.")
-    return True
 
-# 예시: 현재 세션 비용을 가져오는 더미 함수
-def get_current_session_cost():
-    # 실제 환경에서는 모니터링 시스템에서 가져옵니다.
-    return 5.50
+def enforce_agent_guardrails(action: dict, policy: dict, session_cost: float) -> tuple[bool, str]:
+    if action["tool_name"] not in policy["allowed_tools"]:
+        return False, f"허용되지 않은 도구: {action['tool_name']}"
+    target = action.get("target_path")
+    for denied in policy["disallowed_directories"]:
+        if target and is_inside(target, denied):
+            return False, f"금지된 경로: {denied}"
+    if session_cost + action.get("estimated_cost", 0.0) > policy["max_cost_per_session_usd"]:
+        return False, "세션 비용 한도 초과 예상 — 사람 확인 필요"  # 통제 이탈로 보고 멈춘다
+    return True, "허용"
+
+
+for path in ["/tmp/../etc/passwd", "//etc/passwd", "/etc2/notes.txt"]:
+    print(path, enforce_agent_guardrails({"tool_name": "write_file_safe", "target_path": path}, POLICY, 5.5))
+print(enforce_agent_guardrails({"tool_name": "run_tests", "estimated_cost": 6.0}, POLICY, 5.5))
 ```
+
+출력 (Python 3.9+):
+
+```text
+/tmp/../etc/passwd (False, '금지된 경로: /etc')
+//etc/passwd (False, '금지된 경로: /etc')
+/etc2/notes.txt (True, '허용')
+(False, '세션 비용 한도 초과 예상 — 사람 확인 필요')
+```
+
+이 검사는 실행 *전* 에 경로를 봅니다. 검사 뒤 실행 사이에 심볼릭 링크가 바뀌면(TOCTOU) 막지 못하므로, 실제 격리는 컨테이너·전용 사용자 권한처럼 운영체제 쪽에서 한 겹 더 둡니다.
 
 ### 4. 의도 정렬 검사 (Superpowers 패턴)
 

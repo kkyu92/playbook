@@ -60,7 +60,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 
 ### Context Engineering
 - [에이전트 멀티-주파수 지식 파이프라인 패턴](wiki/context-engineering/agent-multi-frequency-knowledge-pipeline) — confidence: 2, status: complete
-- [Agent Parallel Execution & Isolation — Git Worktree 활용 전략](wiki/context-engineering/agent-parallel-execution-isolation-git-worktree-patterns) — confidence: 1, status: draft
+- [Agent Parallel Execution & Isolation — Git Worktree 활용 전략](wiki/context-engineering/agent-parallel-execution-isolation-git-worktree-patterns) — confidence: 2, status: draft
 - [Agentic Auto-Update Contract Drift — frontmatter 선언과 SKILL 구현 불일치](wiki/context-engineering/agentic-auto-update-contract-drift-frontmatter-skill-mismatch) — confidence: 2, status: draft
 - [N 사이클 Batch Session 컨텍스트 예산 관리](wiki/context-engineering/agentic-batch-session-context-budget) — confidence: 2, status: draft
 - [자율 에이전트 루프 세션 설계 — 배치(1세션 N사이클) vs 캐스케이드(N세션 1사이클) 컨텍스트 격리 트레이드오프](wiki/context-engineering/agentic-batch-vs-cascade-session-context-isolation) — confidence: 3, status: complete
@@ -144,7 +144,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Local Meeting AI Integration — On-Premise Transcription & Decision Wiki Search](wiki/context-engineering/local-meeting-transcription-decision-wiki-ai-integration) — confidence: 1, status: archived
 - [On-Device Vector DB — JIT Semantic Search Optimization](wiki/context-engineering/on-device-vector-db-jit-semantic-search) — confidence: 1, status: draft
 - [Qwen 3.8 Omni Flash - Multimodal LLM Performance and Integration Strategies](wiki/context-engineering/qwen-3-8-omni-flash-performance-integration) — confidence: 1, status: draft
-- [RAG 지식 베이스 버전 관리 — 되돌리기, 동시 수정, 그때 답의 근거 찾기](wiki/context-engineering/rag-agent-memory-version-control-lambdadb) — confidence: 1, status: draft
+- [RAG 지식 베이스 버전 관리 — 되돌리기, 동시 수정, 그때 답의 근거 찾기](wiki/context-engineering/rag-agent-memory-version-control-lambdadb) — confidence: 2, status: draft
 - [Rust Turbovec — JIT 의미 검색 및 로컬 임베딩 성능 최적화](wiki/context-engineering/rust-turbovec-jit-semantic-search-embedding-optimization) — confidence: 1, status: draft
 - [Silent Drift Family Pattern — 13 fork + 차원 직교 fork 회귀 패턴 첫 evidence + 강한·약한 의도 보존 분류 동시 적용 + 약한 결론 N=1 메타 lens (entry 자체 dogfood)](wiki/context-engineering/silent-drift-family-pattern) — confidence: 4, status: complete
 - [Sovereign AI Strategy — Open-Weight 모델 활용 및 지능 계층 소유권 확보](wiki/context-engineering/sovereign-ai-open-weight-models-strategy) — confidence: 1, status: draft
@@ -554,7 +554,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [Agent Codebase Exploration Visualization – Enhancing Session Transparency](wiki/agents/agent-codebase-exploration-visualization-tool) — confidence: 1, status: draft
 - [Multi-Agent System Collaboration — 효율적인 상호작용 디자인 패턴](wiki/agents/agent-collaboration-pattern-design) — confidence: 1, status: archived
 - [LLM 에이전트 의사결정 모델 - 구조화된 출력을 활용한 자동화 패턴](wiki/agents/agent-decision-structured-output-llm) — confidence: 1, status: draft
-- [AI 에이전트 비용 한도 — 호출 전에 예약하고 실제 사용량으로 정산하기](wiki/agents/agent-malfunction-cost-overrun-prevention-guard-test) — confidence: 1, status: draft
+- [AI 에이전트 비용 한도 — 호출 전에 예약하고 실제 사용량으로 정산하기](wiki/agents/agent-malfunction-cost-overrun-prevention-guard-test) — confidence: 2, status: draft
 - [Agent-Native Frameworks — Unified Action Layer for AI & Applications](wiki/agents/agent-native-framework-unified-action-layer) — confidence: 1, status: draft
 - [Agent Plugin Architecture: Modular Design for Extensible AI Systems](wiki/agents/agent-plugin-architecture-design-modularity) — confidence: 1, status: draft
 - [Agent Rationale Storage: Decision Learning System for Enhanced Generalization](wiki/agents/agent-rationale-storage-decision-learning-system) — confidence: 1, status: archived
@@ -567,7 +567,7 @@ Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm
 - [AI 에이전트 코드 이해 - 지식 그래프 통합을 통한 효율 최적화](wiki/agents/ai-agent-code-knowledge-graph-integration-efficiency) — confidence: 1, status: draft
 - [AI Agent 코드 리팩토링 및 마이그레이션 — Bun 재작성 사례 워크플로 설계](wiki/agents/ai-agent-code-refactoring-migration-workflow-design) — confidence: 1, status: draft
 - [AI Agent Context Optimization — Enhancing Session Longevity and Efficiency](wiki/agents/ai-agent-context-window-optimization-session-longevity) — confidence: 1, status: draft
-- [AI Agent Guardrails — 통제 및 책임 강화를 위한 설계](wiki/agents/ai-agent-control-accountability-guardrails) — confidence: 1, status: draft
+- [AI Agent Guardrails — 통제 및 책임 강화를 위한 설계](wiki/agents/ai-agent-control-accountability-guardrails) — confidence: 2, status: draft
 - [AI Agent Control Tower: Credential and Session Management Integration](wiki/agents/ai-agent-control-tower-credential-session-management) — confidence: 1, status: draft
 - [AI Agent Oversight — Robust Control and Validation Mechanisms](wiki/agents/ai-agent-control-validation-mechanisms) — confidence: 1, status: draft
 - [AI 에이전트 도구 사용 — 정의, 선별, 실행 루프, 권한 설계](wiki/agents/ai-agent-external-tool-integration-patterns) — confidence: 2, status: draft
@@ -1100,7 +1100,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [시맨틱 데이터프레임(fenic): LLM과 결합된 지능형 데이터 처리](wiki/data-engineering/fenic-semantic-dataframes-llm-integration) — confidence: 1, status: draft
 - [LLM Fine-tuning: 고품질 학습 데이터셋 구축 전략](wiki/data-engineering/high-quality-dataset-construction-llm-fine-tuning) — confidence: 1, status: archived
 - [증분 계산(Incremental Computation) — 시계열 스포츠 분석 엔진 재계산 비용 절감](wiki/data-engineering/incremental-computation-time-series-sports-analytics-engine) — confidence: 1, status: archived
-- [LLM 데이터셋 구축: 고품질 학습 및 파인튜닝 전략](wiki/data-engineering/llm-data-acquisition-high-quality-datasets) — confidence: 1, status: draft
+- [LLM 데이터셋 구축: 고품질 학습 및 파인튜닝 전략](wiki/data-engineering/llm-data-acquisition-high-quality-datasets) — confidence: 2, status: draft
 - [LLM 데이터 엔지니어링: 대규모 데이터셋 구축 및 버전 관리 전략](wiki/data-engineering/llm-dataset-construction-versioning-strategies) — confidence: 1, status: archived
 - [LLM Fine-tuning 데이터셋 준비 – 고품질 데이터 구축 전략](wiki/data-engineering/llm-fine-tuning-dataset-preparation-strategies) — confidence: 1, status: archived
 - [LLM 파인튜닝 데이터셋 — 고품질 데이터 구축 및 관리 전략](wiki/data-engineering/llm-fine-tuning-high-quality-data-construction-management) — confidence: 1, status: archived

@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1539,
+  "totalInvocations": 1540,
   "skipped": 33,
-  "searched": 1506,
-  "hit": 843,
+  "searched": 1507,
+  "hit": 844,
   "noMatch": 663,
-  "lastUpdated": "2026-12-27T18:34:42.094Z",
+  "lastUpdated": "2026-12-27T18:44:15.575Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -375,7 +375,7 @@
     "harness-engineering/stable-ai-model-canary-deployment-harness": 1,
     "harness-engineering/ai-model-performance-monitoring-automated-rollback": 2,
     "agents/multi-agent-reliability-conflict-resolution-patterns": 2,
-    "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 13,
+    "solutions/llm-generation/2026-12-10-gap-pull-near-duplicate-topics": 14,
     "infrastructure/claude-code-commit-message-hermes-md-monitoring-remediation": 1,
     "journal/playbook-journal-010-title-outdated-title-b": 2,
     "evaluation/automated-ai-performance-reports": 2,
@@ -981,6 +981,6 @@
     "broken link wiki link check": 1,
     "커맨드 문서 스크립트 경로 존재하지 않음 참조 검사": 1
   },
-  "keywordSearched": 318,
-  "totalQueries": 1583
+  "keywordSearched": 319,
+  "totalQueries": 1584
 }
