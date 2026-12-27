@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1546,
+  "totalInvocations": 1547,
   "skipped": 33,
-  "searched": 1513,
+  "searched": 1514,
   "hit": 849,
-  "noMatch": 664,
-  "lastUpdated": "2026-12-27T19:05:44.489Z",
+  "noMatch": 665,
+  "lastUpdated": "2026-12-27T19:14:08.461Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -927,6 +927,12 @@
       "timestamp": "2026-12-27T19:05:44.489Z",
       "topScore": 0.415,
       "mode": "keyword"
+    },
+    {
+      "query": "GitHub API fetch 실패 시 빈 목록 표시 오류 숨김 projects 대시보드",
+      "timestamp": "2026-12-27T19:14:08.460Z",
+      "topScore": 0.4465,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -989,8 +995,9 @@
     "커맨드 문서 죽은 위키 링크 검사": 1,
     "broken link wiki link check": 1,
     "커맨드 문서 스크립트 경로 존재하지 않음 참조 검사": 1,
-    "dead code 제거 후 쓰기만 남은 localStorage 저장 경로": 1
+    "dead code 제거 후 쓰기만 남은 localStorage 저장 경로": 1,
+    "GitHub API fetch 실패 시 빈 목록 표시 오류 숨김 projects 대시보드": 1
   },
-  "keywordSearched": 325,
-  "totalQueries": 1590
+  "keywordSearched": 326,
+  "totalQueries": 1591
 }
