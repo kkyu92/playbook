@@ -107,3 +107,14 @@ export function quizFieldErrors(data) {
   });
   return errors;
 }
+
+// cycle 1955: confidence 는 화면이 CONFIDENCE_LABELS[confidence] (1~5 정수 색인) 로 라벨을 찾는다.
+// manifest 생성기의 검사는 "1~5 사이 숫자" 만 봐서 confidence: 2.5 가 통과했고 라벨이 빈칸으로 나왔다.
+// lint 는 confidence 를 아예 검사하지 않아 CI 가 빌드보다 먼저 돌리는 lint:wiki --strict 를 그대로 지나갔다.
+/** confidence 오류 메시지. 값이 없으면 건너뛴다 (기본값 1). */
+export function confidenceFieldErrors(data) {
+  const v = data.confidence;
+  if (v === undefined || v === null) return [];
+  if (Number.isInteger(v) && v >= 1 && v <= 5) return [];
+  return [`confidence must be an integer 1..5, got: ${typeof v} ${JSON.stringify(v)}`];
+}

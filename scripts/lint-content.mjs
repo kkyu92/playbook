@@ -3,7 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 import { findMdxFiles } from "./lib/fs-helpers.mjs";
 import { checkConnectionPrefix } from "./lib/develop-cycle-hub-check.mjs";
-import { dateFieldErrors, listFieldErrors, quizFieldErrors, sanitizeListFields, textFieldErrors } from "./lib/frontmatter-lists.mjs";
+import { confidenceFieldErrors, dateFieldErrors, listFieldErrors, quizFieldErrors, sanitizeListFields, textFieldErrors } from "./lib/frontmatter-lists.mjs";
 import { detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
 import { findNearDuplicatePairs, excludeReviewedPairs, NEAR_DUP_THRESHOLD } from "./lib/entry-dedup.mjs";
 import { findSemanticDuplicatePairs, countSemanticBacklog, rankByMergeLikelihood, groupPairsByTopic, findTopicClusters, TOPIC_MIN_MEMBERS, takeWholeGroups, describePair, SEMANTIC_MIN_SCORE } from "./lib/semantic-dup.mjs";
@@ -90,7 +90,7 @@ function loadEntries() {
     // cycle 1933: connections: [42] 같은 값이 checkConnectionPrefix 에서 파일 이름 없는 TypeError 로 lint 를 멈췄다
     // (CI 는 빌드보다 lint --strict 를 먼저 돌려 manifest 생성기의 친절한 오류까지 못 갔다). 오류는 따로 보고하고,
     // 다른 검사에는 문자열 배열로 맞춘 값을 넘긴다.
-    return { slug, frontmatter: sanitizeListFields(data), filePath, body: content, listErrors: [...listFieldErrors(data), ...textFieldErrors(data), ...dateFieldErrors(data), ...quizFieldErrors(data)] };
+    return { slug, frontmatter: sanitizeListFields(data), filePath, body: content, listErrors: [...listFieldErrors(data), ...textFieldErrors(data), ...dateFieldErrors(data), ...quizFieldErrors(data), ...confidenceFieldErrors(data)] };
   });
 }
 

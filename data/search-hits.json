@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1534,
+  "totalInvocations": 1535,
   "skipped": 33,
-  "searched": 1501,
+  "searched": 1502,
   "hit": 842,
-  "noMatch": 659,
-  "lastUpdated": "2026-12-26T19:34:36.569Z",
+  "noMatch": 660,
+  "lastUpdated": "2026-12-27T18:25:00.408Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -894,6 +894,12 @@
       "timestamp": "2026-12-26T19:34:36.568Z",
       "topScore": 0.478,
       "mode": "keyword"
+    },
+    {
+      "query": "frontmatter confidence 정수 검사 누락",
+      "timestamp": "2026-12-27T18:25:00.407Z",
+      "topScore": 0.5326,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -951,8 +957,9 @@
     "멈춘 워크플로 감지 self-hosted 러너 queued cancelled 최근 실행 창": 1,
     "워크플로 setup-node 없이 러너 기본 node 버전 의존": 1,
     "파일 이름 길이 제한 slug ENAMETOOLONG": 1,
-    "파일 이름 길이 제한 slug 255바이트": 1
+    "파일 이름 길이 제한 slug 255바이트": 1,
+    "frontmatter confidence 정수 검사 누락": 1
   },
-  "keywordSearched": 313,
-  "totalQueries": 1578
+  "keywordSearched": 314,
+  "totalQueries": 1579
 }

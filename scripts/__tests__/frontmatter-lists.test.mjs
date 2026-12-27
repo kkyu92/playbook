@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { dateFieldErrors, listFieldErrors, quizFieldErrors, sanitizeListFields, textFieldErrors } from "../lib/frontmatter-lists.mjs";
+import { confidenceFieldErrors, dateFieldErrors, listFieldErrors, quizFieldErrors, sanitizeListFields, textFieldErrors } from "../lib/frontmatter-lists.mjs";
 
 // cycle 1933: 목록 필드 타입 검사가 manifest 생성기에만 있어서, CI 가 빌드보다 먼저 돌리는
 // `lint:wiki --strict` 는 connections: [42] 에서 파일 이름 없는 TypeError 로 죽었다.
@@ -157,5 +157,17 @@ describe("quizFieldErrors", () => {
   it("보기 1개·빈 질문이면 실패", () => {
     expect(quizFieldErrors({ quiz: [{ ...ok, choices: ["a"], answer: 0 }] })[0]).toContain("choices");
     expect(quizFieldErrors({ quiz: [{ ...ok, question: "" }] })[0]).toContain("question");
+  });
+});
+
+// cycle 1955: 화면 라벨은 CONFIDENCE_LABELS[confidence] — 정수가 아니면 빈칸. manifest 는 "1~5 숫자" 만 봤고 lint 는 안 봤다.
+describe("confidenceFieldErrors", () => {
+  it("1~5 정수·값 없음은 통과", () => {
+    for (const confidence of [1, 3, 5, undefined]) expect(confidenceFieldErrors({ confidence })).toEqual([]);
+  });
+  it("소수·문자열·범위 밖이면 실패", () => {
+    for (const confidence of [2.5, "3", 0, 6, true]) {
+      expect(confidenceFieldErrors({ confidence })[0]).toContain("confidence must be an integer 1..5");
+    }
   });
 });

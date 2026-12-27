@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { CATEGORIES, CATEGORY_LABELS } from "./lib/categories.mjs";
 import { loadMdxEntries } from "./lib/fs-helpers.mjs";
-import { dateFieldErrors, listFieldErrors, quizFieldErrors, textFieldErrors } from "./lib/frontmatter-lists.mjs";
+import { confidenceFieldErrors, dateFieldErrors, listFieldErrors, quizFieldErrors, textFieldErrors } from "./lib/frontmatter-lists.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const OUTPUT_FILE = path.join(
@@ -86,12 +86,7 @@ function validateFrontmatter(data, filePath) {
     );
   }
 
-  if (
-    data.confidence !== undefined &&
-    (typeof data.confidence !== "number" || data.confidence < 1 || data.confidence > 5)
-  ) {
-    errors.push(`Confidence must be a number between 1 and 5, got: ${data.confidence}`);
-  }
+  errors.push(...confidenceFieldErrors(data));
 
   // workers 필드 검증: 등록 이름 또는 "all" 만 허용 (오타 방어).
   // REGISTERED_SOURCE 가 레포 파일이면 hard fail, 머신 로컬 fallback 이면도 동일 처리 (의도적 등록 가정).
