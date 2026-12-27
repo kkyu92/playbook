@@ -6,7 +6,7 @@
  * `http://localhost:3457wiki/x/y` 가 되어 원인 안내 없이 죽었다. 또 기본 대상 글이 통합으로
  * 보관되거나 Mermaid 가 빠지면 "Mermaid 가 그려진다" 가 화면 문제처럼 ❌ 로만 보였다.
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isArchivedStatus } from "./entry-status.mjs";
 
@@ -32,4 +32,22 @@ export function resolveEntry(input, contentDir) {
   if (isArchivedStatus(status)) return { error: `보관된 글입니다 (status: archived): ${file} — 다른 글을 --entry 로 지정하세요` };
   if (!/^```mermaid\s*$/m.test(src)) return { error: `Mermaid 블록이 없는 글입니다: ${file} — Mermaid 검사 대상으로 쓸 수 없습니다` };
   return { ...n, file };
+}
+
+/**
+ * 퀴즈가 달린, 보관되지 않은 글 하나 — "/wiki/<category>/<slug>" 또는 null (cycle 1970).
+ * 퀴즈 글은 4편뿐이라 고정 경로로 두면 보관·통합 때 검사가 조용히 빠진다.
+ */
+export function findQuizEntry(contentDir) {
+  for (const category of readdirSync(contentDir, { withFileTypes: true })) {
+    if (!category.isDirectory()) continue;
+    for (const name of readdirSync(join(contentDir, category.name)).sort()) {
+      if (!name.endsWith(".mdx")) continue;
+      const fm = readFileSync(join(contentDir, category.name, name), "utf8").match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+      if (!/^quiz:\s*$/m.test(fm)) continue;
+      if (isArchivedStatus(fm.match(/^status:\s*["']?([\w-]+)/m)?.[1])) continue;
+      return `/wiki/${category.name}/${name.slice(0, -4)}`;
+    }
+  }
+  return null;
 }

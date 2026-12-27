@@ -5,20 +5,18 @@ import type { QuizQuestion } from "@/lib/schema";
 import {
   loadQuizState,
   saveQuizState,
-  recordQuizAttempt,
   type QuizState,
 } from "@/lib/quiz-storage";
 import { trackEvent } from "@/lib/analytics";
 
 interface QuizProps {
   slug: string;
-  category: string;
   questions: QuizQuestion[];
 }
 
 type SelectionMap = Record<number, number | null>;
 
-export function Quiz({ slug, category, questions }: QuizProps) {
+export function Quiz({ slug, questions }: QuizProps) {
   const [selections, setSelections] = useState<SelectionMap>({});
   const [submitted, setSubmitted] = useState(false);
   const [showExplanations, setShowExplanations] = useState<Record<number, boolean>>({});
@@ -27,13 +25,16 @@ export function Quiz({ slug, category, questions }: QuizProps) {
   // Hydrate previous state from localStorage (browser API → effect 필수)
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    const state = loadQuizState(slug);
+    const state = loadQuizState(
+      slug,
+      questions.map((q) => q.choices.length)
+    );
     if (state) {
       setSelections(state.selections);
       setSubmitted(state.submitted);
     }
     setHydrated(true);
-  }, [slug]);
+  }, [slug, questions]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   const allAnswered = useMemo(
@@ -76,13 +77,6 @@ export function Quiz({ slug, category, questions }: QuizProps) {
       total: questions.length,
     };
     saveQuizState(slug, state);
-    recordQuizAttempt({
-      slug,
-      category,
-      score: correct,
-      total: questions.length,
-      at: state.lastAttemptAt,
-    });
   }
 
   function handleReset() {

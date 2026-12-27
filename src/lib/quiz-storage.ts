@@ -1,13 +1,12 @@
 // Quiz state persistence (client-side, localStorage)
-// Stores per-entry quiz attempts and a global attempt log used by dashboard.
+// 글마다 마지막 선택·제출 여부만 저장한다.
 
 const STATE_PREFIX = "quiz:state:";
-const LOG_KEY = "quiz:attempts";
-const REVIEW_KEY = "quiz:reviews";
 
-// Spaced repetition intervals (days). Index = current step.
-// Step advances on score >= 80%, holds on >= 50%, resets to 0 below.
-const SRS_INTERVALS = [1, 3, 7, 14, 30, 60];
+// cycle 255 가 읽는 쪽(getDueReviews·quiz-widget)을 지우고 쓰는 쪽만 남겨,
+// 제출할 때마다 아무도 읽지 않는 시도 로그(최대 500건)와 복습 일정이 쌓였다 (cycle 1970).
+// 쓰기를 없애고, 이미 쌓인 값은 저장 시점에 지운다.
+const LEGACY_KEYS = ["quiz:attempts", "quiz:reviews"];
 
 export interface QuizState {
   selections: Record<number, number | null>;
@@ -17,24 +16,42 @@ export interface QuizState {
   total: number;
 }
 
-export interface QuizAttempt {
-  slug: string;
-  category: string;
-  score: number;
-  total: number;
-  at: string; // ISO timestamp
-}
-
 function isBrowser() {
   return typeof window !== "undefined" && typeof localStorage !== "undefined";
 }
 
-export function loadQuizState(slug: string): QuizState | null {
+/**
+ * 저장값이 지금 문항과 맞는지 확인한다. `choiceCounts[i]` = i번 문항의 보기 수.
+ * 모양이 다르거나(직접 편집·이전 형식) 문항 수·보기 수가 바뀌었으면 false —
+ * 그대로 복원하면 렌더 중 TypeError 로 위키 페이지가 깨지거나 다른 문항의 답이 채점된다.
+ */
+export function isValidQuizState(value: unknown, choiceCounts: number[]): value is QuizState {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const v = value as Record<string, unknown>;
+  if (typeof v.submitted !== "boolean") return false;
+  if (v.total !== choiceCounts.length) return false;
+  const sel = v.selections;
+  if (typeof sel !== "object" || sel === null || Array.isArray(sel)) return false;
+  for (const [k, choice] of Object.entries(sel)) {
+    const qIdx = Number(k);
+    if (!Number.isInteger(qIdx) || qIdx < 0 || qIdx >= choiceCounts.length) return false;
+    if (choice === null) continue;
+    if (!Number.isInteger(choice) || (choice as number) < 0 || (choice as number) >= choiceCounts[qIdx]) {
+      return false;
+    }
+  }
+  return true;
+}
+
+export function loadQuizState(slug: string, choiceCounts: number[]): QuizState | null {
   if (!isBrowser()) return null;
   try {
     const raw = localStorage.getItem(STATE_PREFIX + slug);
     if (!raw) return null;
-    return JSON.parse(raw) as QuizState;
+    const parsed: unknown = JSON.parse(raw);
+    if (isValidQuizState(parsed, choiceCounts)) return parsed;
+    localStorage.removeItem(STATE_PREFIX + slug);
+    return null;
   } catch (err) {
     console.warn(
       `[quiz-storage] loadQuizState slug=${slug} failed:`,
@@ -47,6 +64,7 @@ export function loadQuizState(slug: string): QuizState | null {
 export function saveQuizState(slug: string, state: QuizState | null): void {
   if (!isBrowser()) return;
   try {
+    for (const key of LEGACY_KEYS) localStorage.removeItem(key);
     if (state === null) {
       localStorage.removeItem(STATE_PREFIX + slug);
     } else {
@@ -59,116 +77,3 @@ export function saveQuizState(slug: string, state: QuizState | null): void {
     );
   }
 }
-
-function loadAttempts(): QuizAttempt[] {
-  if (!isBrowser()) return [];
-  try {
-    const raw = localStorage.getItem(LOG_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed as QuizAttempt[];
-  } catch (err) {
-    console.warn(
-      `[quiz-storage] loadAttempts parse failed:`,
-      err instanceof Error ? err.message : err
-    );
-    return [];
-  }
-}
-
-export function recordQuizAttempt(attempt: QuizAttempt): void {
-  if (!isBrowser()) return;
-  try {
-    const log = loadAttempts();
-    log.push(attempt);
-    // Cap log size to keep localStorage usage bounded
-    const trimmed = log.slice(-500);
-    localStorage.setItem(LOG_KEY, JSON.stringify(trimmed));
-  } catch (err) {
-    console.warn(
-      `[quiz-storage] recordQuizAttempt slug=${attempt.slug} write failed (quota?):`,
-      err instanceof Error ? err.message : err
-    );
-  }
-  // Update SRS schedule based on this attempt
-  updateReviewSchedule(attempt);
-}
-
-// ── Spaced Repetition ───────────────────────────────────────────
-
-interface ReviewItem {
-  slug: string;
-  category: string;
-  step: number; // index into SRS_INTERVALS
-  lastReviewedAt: string; // ISO
-  nextReviewAt: string; // ISO
-  lastScore: number;
-  lastTotal: number;
-}
-
-type ReviewMap = Record<string, ReviewItem>;
-
-function loadReviews(): ReviewMap {
-  if (!isBrowser()) return {};
-  try {
-    const raw = localStorage.getItem(REVIEW_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw);
-    if (typeof parsed !== "object" || parsed === null) return {};
-    return parsed as ReviewMap;
-  } catch (err) {
-    console.warn(
-      `[quiz-storage] loadReviews parse failed:`,
-      err instanceof Error ? err.message : err
-    );
-    return {};
-  }
-}
-
-function saveReviews(map: ReviewMap): void {
-  if (!isBrowser()) return;
-  try {
-    localStorage.setItem(REVIEW_KEY, JSON.stringify(map));
-  } catch (err) {
-    console.warn(
-      `[quiz-storage] saveReviews write failed (quota?):`,
-      err instanceof Error ? err.message : err
-    );
-  }
-}
-
-function addDays(iso: string, days: number): string {
-  const d = new Date(iso);
-  d.setDate(d.getDate() + days);
-  return d.toISOString();
-}
-
-function updateReviewSchedule(attempt: QuizAttempt): void {
-  if (!isBrowser()) return;
-  const reviews = loadReviews();
-  const prev = reviews[attempt.slug];
-  const accuracy = attempt.total > 0 ? attempt.score / attempt.total : 0;
-
-  let step = prev?.step ?? 0;
-  if (accuracy >= 0.8) {
-    step = Math.min(step + 1, SRS_INTERVALS.length - 1);
-  } else if (accuracy >= 0.5) {
-    // hold step (review again at same interval)
-  } else {
-    step = 0;
-  }
-
-  const intervalDays = SRS_INTERVALS[step];
-  reviews[attempt.slug] = {
-    slug: attempt.slug,
-    category: attempt.category,
-    step,
-    lastReviewedAt: attempt.at,
-    nextReviewAt: addDays(attempt.at, intervalDays),
-    lastScore: attempt.score,
-    lastTotal: attempt.total,
-  };
-  saveReviews(reviews);
-}
-

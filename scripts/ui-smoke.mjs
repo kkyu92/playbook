@@ -19,7 +19,7 @@ import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
-import { resolveEntry } from "./lib/ui-smoke-entry.mjs";
+import { findQuizEntry, resolveEntry } from "./lib/ui-smoke-entry.mjs";
 import { isArchived } from "./lib/entry-status.mjs";
 
 const args = process.argv.slice(2);
@@ -299,6 +299,23 @@ try {
     wrapped: document.querySelectorAll('.prose-custom .table-scroll > table').length })`);
   check("엔트리: 코드 블록마다 복사 버튼이 붙는다", mdx.pre > 0 && mdx.copy === mdx.pre, `코드 ${mdx.pre} / 버튼 ${mdx.copy}`);
   check("엔트리: 표가 스크롤 래퍼 안에 있다", mdx.table === mdx.wrapped, `표 ${mdx.table} / 래퍼 ${mdx.wrapped}`);
+
+  // 3-1. 퀴즈 — 브라우저에 남은 저장값이 깨졌거나 문항 수가 바뀌어도 퀴즈가 뜨는가.
+  // 저장값을 검사 없이 복원해 렌더 중 TypeError 로 페이지가 깨졌다 (cycle 1970)
+  const QUIZ_ENTRY = findQuizEntry(join(import.meta.dirname, "..", "content"));
+  if (!QUIZ_ENTRY) {
+    check("퀴즈: 퀴즈가 달린 글이 있다", false, "content/ 에 보관되지 않은 퀴즈 글 없음");
+  } else {
+    const quizKey = `quiz:state:${QUIZ_ENTRY.replace(/^\/wiki\//, "")}`;
+    const QUIZ_READY = "[...document.querySelectorAll('section[aria-labelledby^=\"quiz-\"] button')].some((b) => b.textContent.includes('제출하고 채점'))";
+    for (const [name, raw] of [["모양이 깨진 값", '{"submitted":true}'], ["문항 수가 다른 값", '{"selections":{"0":0},"submitted":true,"total":99}']]) {
+      await ev(`localStorage.setItem(${JSON.stringify(quizKey)}, ${JSON.stringify(raw)})`);
+      const before = pageErrors.length;
+      const shown = await go(QUIZ_ENTRY, QUIZ_READY);
+      const left = await ev(`localStorage.getItem(${JSON.stringify(quizKey)})`);
+      check(`퀴즈: 저장값이 ${name}이어도 새 퀴즈로 뜬다`, shown && pageErrors.length === before && left === null, `${QUIZ_ENTRY}, 남은 값 ${left}`);
+    }
+  }
 
   // 4. 터치 기기 — hover 로만 나타나는 버튼은 휴대폰에서 투명한 채로 남는다
   await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });

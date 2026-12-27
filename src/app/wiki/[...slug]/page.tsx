@@ -220,7 +220,6 @@ export default async function WikiEntryPage({
       {entry.frontmatter.quiz && entry.frontmatter.quiz.length > 0 && (
         <Quiz
           slug={slug}
-          category={entry.frontmatter.category}
           questions={entry.frontmatter.quiz}
         />
       )}

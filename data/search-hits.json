@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1545,
+  "totalInvocations": 1546,
   "skipped": 33,
-  "searched": 1512,
+  "searched": 1513,
   "hit": 849,
-  "noMatch": 663,
-  "lastUpdated": "2026-12-27T19:02:27.332Z",
+  "noMatch": 664,
+  "lastUpdated": "2026-12-27T19:05:44.489Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -921,6 +921,12 @@
       "timestamp": "2026-12-27T18:34:42.094Z",
       "topScore": 0.5317,
       "mode": "keyword"
+    },
+    {
+      "query": "dead code 제거 후 쓰기만 남은 localStorage 저장 경로",
+      "timestamp": "2026-12-27T19:05:44.489Z",
+      "topScore": 0.415,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -982,8 +988,9 @@
     "frontmatter confidence 정수 검사 누락": 1,
     "커맨드 문서 죽은 위키 링크 검사": 1,
     "broken link wiki link check": 1,
-    "커맨드 문서 스크립트 경로 존재하지 않음 참조 검사": 1
+    "커맨드 문서 스크립트 경로 존재하지 않음 참조 검사": 1,
+    "dead code 제거 후 쓰기만 남은 localStorage 저장 경로": 1
   },
-  "keywordSearched": 324,
-  "totalQueries": 1589
+  "keywordSearched": 325,
+  "totalQueries": 1590
 }
