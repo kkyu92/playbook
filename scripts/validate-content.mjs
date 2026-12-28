@@ -13,7 +13,7 @@ import path from "path";
 import matter from "gray-matter";
 import { compile } from "@mdx-js/mdx";
 import remarkGfm from "remark-gfm";
-import { fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
+import { applyMermaidAutoFix, fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
 import { parseMermaid } from "./lib/mermaid-parse.mjs";
 import { detectJsxTraps } from "./lib/mdx-validate.mjs";
 import { findMdxFiles } from "./lib/fs-helpers.mjs";
@@ -99,20 +99,7 @@ async function main() {
 
     for (const block of blocks) {
       totalBlocks++;
-      const { fixed, autoFixed, errors } = fixAndValidateMermaid(block.code, rel);
-
-      // 자동 수정이 적용되면 파일 업데이트
-      // ⚠️ raw(frontmatter 포함) 기준으로 검색해야 슬라이싱 오프셋이 정확함.
-      //    content(frontmatter 제거 후) 기준으로 검색하면 오프셋이 frontmatter 길이만큼
-      //    어긋나서 파일이 손상됨 (apple-intelligence-api.mdx 손상 사례).
-      if (autoFixed) {
-        const oldBlockStart = raw.indexOf(`\`\`\`mermaid\n${block.code}`);
-        if (oldBlockStart !== -1) {
-          const oldBlockEnd = oldBlockStart + `\`\`\`mermaid\n${block.code}\`\`\``.length;
-          raw = raw.substring(0, oldBlockStart) + `\`\`\`mermaid\n${fixed}\`\`\`` + raw.substring(oldBlockEnd);
-          mermaidFixed = true;
-        }
-      }
+      const { fixed, errors } = fixAndValidateMermaid(block.code, rel);
 
       for (const err of errors) {
         fileErrors.push({
@@ -128,7 +115,17 @@ async function main() {
       }
     }
 
-    // 자동 수정된 경우 파일 저장
+    // 자동 수정된 경우 파일 저장. 위 parseMermaid 는 고친 코드로 판정하므로 되쓰기가 빠지면
+    // 화면엔 깨진 채로 "정상" 이 된다 — 블록 위치는 펜스 파서로 (cycle 1992: indexOf("```mermaid\n") 는
+    // ~~~·메타 표기·인용/목록 안 블록을 못 찾아 조용히 건너뜀). frontmatter 는 그대로 두고 본문만 바꾼다.
+    const fm = raw.slice(0, raw.length - content.length);
+    const rewritten = raw.endsWith(content) ? applyMermaidAutoFix(content) : null;
+    if (rewritten?.autoFixed) {
+      raw = fm + rewritten.body;
+      mermaidFixed = true;
+    } else if (!rewritten && blocks.some((b) => fixAndValidateMermaid(b.code, rel).autoFixed)) {
+      fileErrors.push({ line: 1, message: "Mermaid 자동 수정 대상이지만 본문 위치를 못 찾아 파일에 쓰지 못함" });
+    }
     if (mermaidFixed) {
       fs.writeFileSync(file, raw, "utf-8");
       console.log(`   🔧 ${rel}: Mermaid 자동 수정`);

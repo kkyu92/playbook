@@ -9,7 +9,7 @@
  *
  * 과거에 두 가지 버그가 있었음:
  *
- * 1) 슬라이싱 오프셋 어긋남 — 호출 측에서 `content`(frontmatter 제거본) 기준으로
+ * 1) 슬라이싱 오프셋 어긋남 (되쓰기는 이제 applyMermaidAutoFix — 펜스 파서 기준, cycle 1992) — 호출 측에서 `content`(frontmatter 제거본) 기준으로
  *    mermaid 블록 위치를 찾아 `raw`(frontmatter 포함)에 적용했던 버그. 이제 호출 측은
  *    반드시 `raw` 기준으로 indexOf 해야 함.
  *
@@ -17,6 +17,8 @@
  *    매치해서 매 실행마다 따옴표가 중첩되던 버그. negative lookahead `(?!")` +
  *    라벨 문자 클래스에서 `"` 제외로 수정됨.
  */
+
+import { mapFencedBlocks } from "./md-fences.mjs";
 
 const CYLINDER_SHAPE_RE = /^\(.*\)$/;
 
@@ -210,4 +212,32 @@ export function fixAndValidateMermaid(code, _filename) {
   });
 
   return { fixed: fixedContent, autoFixed: fixedContent !== code, errors };
+}
+
+/**
+ * 본문의 ```mermaid 블록마다 fixAndValidateMermaid 적용.
+ * 치환은 함수 replacer 로 — 문자열 replacement 는 `$'`·`$&`·`$$` 를 특수 패턴으로 해석해
+ * 블록 안에 그 문자가 있으면 뒤쪽 본문이 복제·오염된다 (cycle 1685).
+ * validate-content 도 이 함수로 되쓴다 (cycle 1992): 이전엔 raw.indexOf("```mermaid\n" + code) 로 찾아
+ * ~~~mermaid·```mermaid title=…·인용/목록 안 블록은 파일에 안 써졌는데, 검사는 고친 코드로 돌아 "정상" 판정했다.
+ */
+export function applyMermaidAutoFix(body) {
+  const issues = [];
+  let autoFixed = false;
+  // ``` 와 ~~~ 둘 다, ~~~ 안의 ```mermaid 예시는 건드리지 않는다 (cycle 1932)
+  const out = mapFencedBlocks(body, (block) => {
+    if (block.lang !== "mermaid") return null;
+    const result = fixAndValidateMermaid(block.code + "\n");
+    for (const e of result.errors) issues.push(`Mermaid line ~${e.line}: ${e.message}`);
+    if (!result.autoFixed) return null;
+    autoFixed = true;
+    // 목록 들여쓰기·인용 표시(`> `)를 코드 줄마다 되돌린다 — 빠지면 목록/인용이 끊겨 블록이 깨진다 (cycle 1939)
+    const fixed = result.fixed
+      .replace(/\n$/, "")
+      .split("\n")
+      .map((l) => block.prefix + l)
+      .join("\n") + "\n";
+    return block.openLine + "\n" + fixed + (block.closeLine == null ? "" : block.closeLine + "\n");
+  });
+  return { body: out, autoFixed, issues };
 }

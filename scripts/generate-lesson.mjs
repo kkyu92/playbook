@@ -20,8 +20,8 @@ import { validateConnections, MAX_CONNECTIONS, stringifyPreservingOrder } from "
 import { analyzeCoverage } from "./coverage-analyzer.mjs";
 import { KNOWLEDGE_CATEGORIES, CATEGORY_LABELS } from "./lib/categories.mjs";
 import { validateMdxContent, detectCollapsedBody, detectTruncatedBody, normalizeNestedHeadings } from "./lib/mdx-validate.mjs";
-import { fixAndValidateMermaid } from "./lib/mermaid-fix.mjs";
-import { extractFencedBlocks, mapFencedBlocks } from "./lib/md-fences.mjs";
+import { applyMermaidAutoFix } from "./lib/mermaid-fix.mjs";
+import { extractFencedBlocks } from "./lib/md-fences.mjs";
 import { parseMermaid } from "./lib/mermaid-parse.mjs";
 import { findCodeSyntaxErrors, restoreFStringPlaceholders } from "./lib/code-syntax.mjs";
 import { findAssumedImports, findMissingPackages } from "./lib/example-packages.mjs";
@@ -37,6 +37,9 @@ import { findUnsourcedIdentifiers, findUnsourcedClaims } from "./lib/unsourced-i
 import { stripYearAnchorCliche } from "./lib/year-anchor-cliche.mjs";
 import { buildMentionIndex, linkSlugMentions } from "./lib/slug-mentions.mjs";
 import { isMain } from "./lib/is-main.mjs";
+
+// 테스트·기존 호출 호환 — 본체는 lib/mermaid-fix.mjs (cycle 1992, validate-content 와 공용)
+export { applyMermaidAutoFix };
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 // 프롬프트의 "올해" 는 실행 시점에서 계산 — 상수로 박으면 1월 1일부터 생성 엔트리가 작년 기준으로 쓰인다
@@ -263,32 +266,6 @@ export function slugifyTitle(title) {
     .replace(/^-|-$/g, "")
     .slice(0, 60)
     .replace(/-$/, "") || "untitled";
-}
-
-/**
- * 본문의 ```mermaid 블록마다 fixAndValidateMermaid 적용.
- * 치환은 함수 replacer 로 — 문자열 replacement 는 `$'`·`$&`·`$$` 를 특수 패턴으로 해석해
- * 블록 안에 그 문자가 있으면 뒤쪽 본문이 복제·오염된다 (cycle 1685).
- */
-export function applyMermaidAutoFix(body) {
-  const issues = [];
-  let autoFixed = false;
-  // ``` 와 ~~~ 둘 다, ~~~ 안의 ```mermaid 예시는 건드리지 않는다 (cycle 1932)
-  const out = mapFencedBlocks(body, (block) => {
-    if (block.lang !== "mermaid") return null;
-    const result = fixAndValidateMermaid(block.code + "\n");
-    for (const e of result.errors) issues.push(`Mermaid line ~${e.line}: ${e.message}`);
-    if (!result.autoFixed) return null;
-    autoFixed = true;
-    // 목록 들여쓰기·인용 표시(`> `)를 코드 줄마다 되돌린다 — 빠지면 목록/인용이 끊겨 블록이 깨진다 (cycle 1939)
-    const fixed = result.fixed
-      .replace(/\n$/, "")
-      .split("\n")
-      .map((l) => block.prefix + l)
-      .join("\n") + "\n";
-    return block.openLine + "\n" + fixed + (block.closeLine == null ? "" : block.closeLine + "\n");
-  });
-  return { body: out, autoFixed, issues };
 }
 
 /**

@@ -358,3 +358,42 @@ describe("이미 손상된 파일 (Case 5 — 이전 세션의 자국)", () => {
     expect(current).toBe(damaged);
   });
 });
+
+// cycle 1992: 위 재현 함수는 ```mermaid 만 보는 옛 로직을 복제해 실제 CLI 와 어긋나도 통과했다.
+// 실제 validate-content.mjs 를 임시 폴더에서 돌려 ~~~·메타 표기·인용 블록도 파일에 써지는지 본다.
+describe("validate-content CLI — Mermaid 자동 수정 되쓰기 (펜스 형태 무관)", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const fs = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const script = path.resolve(__dirname, "../validate-content.mjs");
+  const fm = "---\ntitle: t\ncategory: test\nstatus: active\nconfidence: 2\n---\n\n";
+  const broken = "flowchart TD\n  A --&gt; B{계획 (LLM)}";
+  const cases = {
+    tilde: ["~~~mermaid\n", "\n~~~\n", ""],
+    meta: ['```mermaid title="x"\n', "\n```\n", ""],
+    quote: ["> ```mermaid\n", "\n> ```\n", "> "],
+    list: ["- 단계\n\n  ```mermaid\n", "\n  ```\n", "  "],
+  };
+  it("깨진 블록이 모든 형태에서 고쳐져 저장되고, 두 번째 실행은 그대로", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "vc-"));
+    try {
+      fs.mkdirSync(path.join(dir, "content/test"), { recursive: true });
+      for (const [name, [open, close, prefix]] of Object.entries(cases)) {
+        const code = broken.split("\n").map((l) => prefix + l).join("\n");
+        fs.writeFileSync(path.join(dir, `content/test/${name}.mdx`), fm + open + code + close);
+      }
+      execFileSync("node", [script], { cwd: dir, encoding: "utf-8" });
+      for (const name of Object.keys(cases)) {
+        const out = fs.readFileSync(path.join(dir, `content/test/${name}.mdx`), "utf-8");
+        expect(out, name).toContain('B{"계획 (LLM)"}');
+        expect(out, name).not.toContain("&gt;");
+        expect(out.startsWith(fm), name).toBe(true);
+      }
+      const second = execFileSync("node", [script], { cwd: dir, encoding: "utf-8" });
+      expect(second).not.toContain("자동 수정");
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }, 60000);
+});

@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1569,
+  "totalInvocations": 1570,
   "skipped": 33,
-  "searched": 1536,
-  "hit": 857,
+  "searched": 1537,
+  "hit": 858,
   "noMatch": 679,
-  "lastUpdated": "2026-12-28T19:28:55.047Z",
+  "lastUpdated": "2026-12-28T19:31:48.436Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -459,7 +459,7 @@
     "project-ops/ai-native-engineering-workflow-automation-quality": 1,
     "project-ops/ai-agent-workflow-automated-verification-streamlining": 1,
     "evaluation/eval-driven-development-llm-output-validation": 1,
-    "solutions/mdx/_compiled-truth": 5,
+    "solutions/mdx/_compiled-truth": 6,
     "android-ai/aicore": 1,
     "project-ops/llm-privacy-setting-drift-detection-monitoring": 2,
     "harness-engineering/claude-code-harness-responsiveness-prompt-tool-optimization": 1,
@@ -1100,6 +1100,6 @@
     "예제 코드 패키지 이름 검사 scoped extras": 1,
     "코드 블록 언어 태그 별칭 shell console 셸 블록 검사 누락": 1
   },
-  "keywordSearched": 348,
-  "totalQueries": 1613
+  "keywordSearched": 349,
+  "totalQueries": 1614
 }
