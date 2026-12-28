@@ -97,3 +97,48 @@ describe("raw-archive.mjs 실제 실행 (curate-routine 과 같은 호출)", () 
     }
   });
 });
+
+describe("raw-archive.mjs — _archive/ 와 이름이 같은 새 raw (cycle 1987)", () => {
+  const run = (setup) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "raw-archive-dup-"));
+    fs.mkdirSync(path.join(root, "raw-sources/_archive"), { recursive: true });
+    fs.mkdirSync(path.join(root, "content/journal"), { recursive: true });
+    setup(root);
+    execFileSync(process.execPath, [path.resolve(__dirname, "../raw-archive.mjs")], { cwd: root, stdio: "pipe" });
+    return root;
+  };
+  const mdx = (raw) => `---\ntitle: "t"\nraw_source: "${raw}"\n---\n\n본문\n`;
+
+  it("다른 글이 _archive/ 의 같은 이름을 가리켜도 처리 안 된 루트 raw 는 지우지 않는다", () => {
+    const root = run((r) => {
+      fs.writeFileSync(path.join(r, "raw-sources/_archive/dup.md"), "예전 raw");
+      fs.writeFileSync(path.join(r, "raw-sources/dup.md"), "새 raw");
+      fs.writeFileSync(path.join(r, "content/journal/b.mdx"), mdx("raw-sources/_archive/dup.md"));
+    });
+    try {
+      expect(fs.readFileSync(path.join(root, "raw-sources/dup.md"), "utf-8")).toBe("새 raw");
+      expect(fs.readFileSync(path.join(root, "raw-sources/_archive/dup.md"), "utf-8")).toBe("예전 raw");
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("루트를 가리키는 글이 있어도 _archive/ 의 같은 이름 파일과 내용이 다르면 둘 다 남긴다, 같으면 루트만 지운다", () => {
+    const root = run((r) => {
+      fs.writeFileSync(path.join(r, "raw-sources/_archive/diff.md"), "예전");
+      fs.writeFileSync(path.join(r, "raw-sources/diff.md"), "새것");
+      fs.writeFileSync(path.join(r, "raw-sources/_archive/same.md"), "같음");
+      fs.writeFileSync(path.join(r, "raw-sources/same.md"), "같음");
+      fs.writeFileSync(path.join(r, "content/journal/a.mdx"), mdx("raw-sources/diff.md"));
+      fs.writeFileSync(path.join(r, "content/journal/c.mdx"), mdx("raw-sources/same.md"));
+    });
+    try {
+      expect(fs.readFileSync(path.join(root, "raw-sources/diff.md"), "utf-8")).toBe("새것");
+      expect(fs.readFileSync(path.join(root, "raw-sources/_archive/diff.md"), "utf-8")).toBe("예전");
+      expect(fs.existsSync(path.join(root, "raw-sources/same.md"))).toBe(false);
+      expect(fs.readFileSync(path.join(root, "content/journal/c.mdx"), "utf-8")).toBe(mdx("raw-sources/_archive/same.md"));
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+});

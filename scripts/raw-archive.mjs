@@ -70,7 +70,14 @@ function isSelfPolicy(rawPath) {
 function main() {
   const rawFiles = listRawFiles();
   const entries = loadEntries();
-  const entryRefs = new Set(entries.map((e) => path.basename(e.frontmatter.raw_source)));
+  // 루트(raw-sources/<이름>)를 가리키는 글만 센다. 이름만 비교하면 _archive/ 의 같은 이름 raw 를 가리키는 글 때문에
+  // 아직 처리 안 된 새 raw 가 "변환 완료" 로 보여 지워졌다 (cycle 1987).
+  const entryRefs = new Set(
+    entries
+      .map((e) => path.posix.normalize(e.frontmatter.raw_source.trim().replace(/^\.\//, "")))
+      .filter((r) => path.posix.dirname(r) === "raw-sources")
+      .map((r) => path.posix.basename(r))
+  );
 
   const toArchive = [];
   for (const rawPath of rawFiles) {
@@ -107,7 +114,11 @@ function main() {
   for (const src of toArchive) {
     const dest = path.join(ARCHIVE_DIR, path.basename(src));
     if (fs.existsSync(dest)) {
-      // 이미 archive 에 있는 경우 = 중복. src 만 삭제 (idempotent)
+      // 내용까지 같을 때만 중복으로 보고 src 삭제 (idempotent). 다르면 raw 는 불변이라 어느 쪽도 지우지 않는다 (cycle 1987)
+      if (!fs.readFileSync(src).equals(fs.readFileSync(dest))) {
+        console.log(`::warning::raw-archive: ${path.basename(src)} 가 _archive/ 의 같은 이름 파일과 내용이 달라 옮기지 않음 — 이름을 바꿔 다시 저장`);
+        continue;
+      }
       fs.unlinkSync(src);
     } else {
       fs.renameSync(src, dest);

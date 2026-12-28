@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1563,
+  "totalInvocations": 1564,
   "skipped": 33,
-  "searched": 1530,
+  "searched": 1531,
   "hit": 856,
-  "noMatch": 674,
-  "lastUpdated": "2026-12-28T19:13:26.880Z",
+  "noMatch": 675,
+  "lastUpdated": "2026-12-28T19:17:37.693Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -991,6 +991,12 @@
       "timestamp": "2026-12-28T19:13:24.131Z",
       "topScore": 0.4068,
       "mode": "keyword"
+    },
+    {
+      "query": "raw-archive 같은 이름 raw 삭제 basename 충돌",
+      "timestamp": "2026-12-28T19:17:37.692Z",
+      "topScore": 0.4239,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1063,8 +1069,9 @@
     "gh api 요청 시간 제한 timeout-minutes 워크플로 job": 1,
     "Upstash rate-limit 요청 상한 무응답 로그인": 1,
     "Vercel Analytics 커스텀 이벤트 trackEvent Hobby Pro plan": 1,
-    "ingest 무인자 자동 스캔 미처리 raw 0건 archive": 1
+    "ingest 무인자 자동 스캔 미처리 raw 0건 archive": 1,
+    "raw-archive 같은 이름 raw 삭제 basename 충돌": 1
   },
-  "keywordSearched": 342,
-  "totalQueries": 1607
+  "keywordSearched": 343,
+  "totalQueries": 1608
 }

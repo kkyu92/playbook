@@ -18,8 +18,14 @@ describe("findUnreferencedRootRaws", () => {
   ];
 
   it("content 어디에도 이름이 없는 raw 만, test/debug·incident·_ 파일은 제외", () => {
-    const content = 'raw_source: "raw-sources/_archive/20261229-bar-def.md"';
+    const content = 'raw_source: "raw-sources/20261229-bar-def.md"';
     expect(findUnreferencedRootRaws(files, content)).toEqual(["20261229-foo-abc.md"]);
+  });
+
+  it("_archive/ 의 같은 이름 raw 를 가리키는 글은 루트 raw 의 참조가 아니다 (cycle 1987)", () => {
+    const content = 'raw_source: "raw-sources/_archive/20261229-foo-abc.md"\nraw_source: "raw-sources/_archive/20261229-bar-def.md"';
+    expect(findUnreferencedRootRaws(files, content)).toEqual(["20261229-foo-abc.md", "20261229-bar-def.md"]);
+    expect(findUnreferencedRootRaws(files, `${content}\nraw_source: "raw-sources/20261229-foo-abc.md"`)).toEqual(["20261229-bar-def.md"]);
   });
 
   it("모두 참조되면 빈 목록", () => {

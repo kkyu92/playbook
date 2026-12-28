@@ -22,7 +22,7 @@ function frontmatterValue(text, key) {
 
 /**
  * raw-sources/ 바로 아래(수동 /ingest 가 저장하는 곳)의 raw 중 content 어디에도 파일 이름(확장자 제외)이
- * 나오지 않는 것. intent=test/debug, payload_type=incident 는 제외 (weekly-triage 와 같은 기준).
+ * 나오지 않는 것 (`_archive/<이름>` 으로 나오는 것은 다른 파일이라 참조로 치지 않는다). intent=test/debug, payload_type=incident 는 제외 (weekly-triage 와 같은 기준).
  * contentText = content/ 전체 본문을 이어 붙인 문자열.
  */
 export function findUnreferencedRootRaws(rawFiles, contentText) {
@@ -30,7 +30,8 @@ export function findUnreferencedRootRaws(rawFiles, contentText) {
     .filter(({ name }) => name.endsWith(".md") && !name.startsWith("_"))
     .filter(({ text }) => !RAW_SKIP_VALUES.has(frontmatterValue(text, "intent")) && frontmatterValue(text, "payload_type") !== "incident")
     .map(({ name }) => name)
-    .filter((name) => !contentText.includes(name.slice(0, -3)));
+    // _archive/ 의 같은 이름 raw 를 가리키는 글은 이 파일의 참조가 아니다 (cycle 1987 — 이름만 같은 새 raw 가 처리된 것으로 숨음)
+    .filter((name) => !contentText.split(`_archive/${name.slice(0, -3)}`).join("").includes(name.slice(0, -3)));
 }
 
 /** 주어진 글 중 auto-ingest 초안 표시가 남은 것 (머지됐지만 분석·교훈이 비어 있는 저널) */
