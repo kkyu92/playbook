@@ -19,6 +19,7 @@ import { detectJsxTraps } from "./lib/mdx-validate.mjs";
 import { findMdxFiles } from "./lib/fs-helpers.mjs";
 import { extractFencedBlocks } from "./lib/md-fences.mjs";
 import { isArchivedStatus } from "./lib/entry-status.mjs";
+import { fixQuizOptionsKey } from "./lib/quiz-fix.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -44,9 +45,9 @@ async function main() {
     let raw = fs.readFileSync(file, "utf-8");
 
     // 0. Quiz 필드명 자동 교정: options → choices (다른 세션 AI 생성물 호환)
-    // cycle 1936: 블록 형식(`options:` 뒤 줄바꿈)만 고쳐 한 줄 형식 `options: [x, y]` 가 빠졌다 → 둘 다
-    if (/^    options:(?= |$)/m.test(raw) && raw.includes("quiz:")) {
-      const fixed = raw.replace(/^    options:(?= |$)/gm, "    choices:");
+    // cycle 1936: 한 줄 형식 `options: [x, y]` 도. cycle 1993: frontmatter quiz 항목 키만 (본문 yaml 예제 보존)
+    {
+      const fixed = fixQuizOptionsKey(raw);
       if (fixed !== raw) {
         fs.writeFileSync(file, fixed, "utf-8");
         raw = fixed;

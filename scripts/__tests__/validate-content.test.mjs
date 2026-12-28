@@ -397,3 +397,62 @@ describe("validate-content CLI — Mermaid 자동 수정 되쓰기 (펜스 형�
     }
   }, 60000);
 });
+
+// cycle 1993: quiz options→choices 교정이 파일 전체의 `^    options:` 를 바꿔 본문 yaml 예제를 고쳐 썼고,
+// 4칸이 아닌 들여쓰기 quiz 는 교정하지 못했다. 실제 CLI 를 임시 폴더에서 돌려 확인한다.
+describe("quiz options → choices 교정 (frontmatter quiz 항목 키만)", async () => {
+  const { fixQuizOptionsKey } = await import("../lib/quiz-fix.mjs");
+  const matter = (await import("gray-matter")).default;
+  const fm = (quiz) => `---\ntitle: t\ncategory: test\nquiz:\n${quiz}\n---\n`;
+  const choicesOf = (raw) => matter(raw).data.quiz.map((q) => q.choices);
+
+  it.each([
+    ["0칸 목록", "- question: q\n  options: [x, y]\n  answer: 0"],
+    ["2칸 목록", "  - question: q\n    options: [x, y]\n    answer: 0"],
+    ["4칸 목록 + 블록 형식", "    - question: q\n      options:\n        - x\n        - y\n      answer: 0"],
+    ["options 가 항목 첫 키", "  - options: [x, y]\n    question: q\n    answer: 0"],
+  ])("%s 를 교정한다", (_, quiz) => {
+    expect(choicesOf(fixQuizOptionsKey(fm(quiz)))).toEqual([["x", "y"]]);
+  });
+
+  it("CRLF 파일도 교정한다", () => {
+    const raw = fm("  - question: q\n    options:\n      - x\n      - y\n    answer: 0").replace(/\n/g, "\r\n");
+    expect(choicesOf(fixQuizOptionsKey(raw))).toEqual([["x", "y"]]);
+  });
+
+  it("본문 yaml·블록 스칼라 안의 options: 는 건드리지 않는다", () => {
+    const raw =
+      fm("  - question: q\n    choices: [x, y]\n    answer: 0\n    explanation: |\n      options: 는 옛 이름") +
+      "\n```yaml\nservices:\n  db:\n    options: --health-cmd pg_isready\n```\n";
+    expect(fixQuizOptionsKey(raw)).toBe(raw);
+  });
+
+  it("quiz 밖 frontmatter 키의 options: 는 건드리지 않는다", () => {
+    const raw = "---\ntitle: t\nquiz:\n  - question: q\n    choices: [x, y]\n    answer: 0\nmeta:\n    options: keep\n---\n";
+    expect(fixQuizOptionsKey(raw)).toBe(raw);
+  });
+
+  it("실제 CLI: 본문 예제 보존 + 다른 들여쓰기 quiz 교정 + 두 번째 실행 무변경", async () => {
+    const { execFileSync } = await import("node:child_process");
+    const fs = await import("node:fs");
+    const os = await import("node:os");
+    const path = await import("node:path");
+    const script = path.resolve(__dirname, "../validate-content.mjs");
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "vcq-"));
+    try {
+      fs.mkdirSync(path.join(dir, "content/test"), { recursive: true });
+      const body = "\n```yaml\nservices:\n  db:\n    options: --health-cmd pg_isready\n```\n";
+      const keep = fm("  - question: q\n    choices: [x, y]\n    answer: 0") + body;
+      const col0 = fm("- question: q\n  options: [x, y]\n  answer: 0") + "\n본문\n";
+      fs.writeFileSync(path.join(dir, "content/test/keep.mdx"), keep);
+      fs.writeFileSync(path.join(dir, "content/test/col0.mdx"), col0);
+      execFileSync("node", [script], { cwd: dir, encoding: "utf-8" });
+      expect(fs.readFileSync(path.join(dir, "content/test/keep.mdx"), "utf-8")).toBe(keep);
+      expect(choicesOf(fs.readFileSync(path.join(dir, "content/test/col0.mdx"), "utf-8"))).toEqual([["x", "y"]]);
+      const second = execFileSync("node", [script], { cwd: dir, encoding: "utf-8" });
+      expect(second).not.toContain("자동 교정");
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }, 60000);
+});
