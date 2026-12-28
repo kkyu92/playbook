@@ -2,6 +2,16 @@
   "_comment": "gap-pull 이 본문 중복으로 버린 주제 — 다음 실행의 주제 추천 프롬프트에 넣어 같은 주제 재추천을 막는다 (generate-lesson.mjs auto, cycle 1919). 막은 글(duplicateOf)이 사라지면 자동 제거.",
   "rejected": [
     {
+      "date": "2026-12-28",
+      "topicText": "Tailwind CSS v4 스타일 토큰과 실시간 LLM 감정 분석 결과를 결합한 동적 테마 전환 인터페이스 구현 방법",
+      "duplicateOf": "frontend-ai/tailwind-v4-ai-generated-ui-dynamic-theme-injection"
+    },
+    {
+      "date": "2026-12-28",
+      "topicText": "WebGPU 기반 클라이언트 사이드 딥러닝 텐서 연산 가속화 방법",
+      "duplicateOf": "frontend-ai/offline-first-pwa-webassembly-small-llm"
+    },
+    {
       "date": "2026-12-27",
       "topicText": "Web Audio API와 AudioWorklet을 활용한 클라이언트 사이드 음성 VAD(Voice Activity Detection) 필터링 방법",
       "duplicateOf": "frontend-ai/realtime-voice-ai-assistant-web-audio-api"

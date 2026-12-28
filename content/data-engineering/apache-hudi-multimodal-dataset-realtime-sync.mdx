@@ -1,0 +1,95 @@
+---
+title: Apache Hudi 기반 LLM 멀티모달 데이터셋 실시간 변경 추적 및 동기화
+category: data-engineering
+date: "2026-12-28"
+tags:
+  - apache-hudi
+  - multimodal
+  - data-engineering
+  - incremental-sync
+  - llm-datasets
+confidence: 1
+connections: [data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync, data-engineering/rag-embedding-update-pipeline-realtime-strategies, data-engineering/rag-unstructured-data-preprocessing-optimization, data-engineering/realtime-rag-streaming-data-pipeline-sync-optimization, data-engineering/vector-db-embedding-data-optimization-patterns]
+status: draft
+description: Apache Hudi를 활용하여 대규모 비정형 멀티모달 데이터셋의 레코드 변경 사항을 실시간으로 추적하고 증분 동기화하는 파이프라인 구축 방법
+type: entry
+source: gap-pull
+---
+
+대규모 언어 모델(LLM) 및 멀티모달 AI 모델 학습과 검색 증강 생성(RAG) 시스템 고도화에는 텍스트뿐만 아니라 이미지, 오디오, 비디오 등의 방대한 비정형 멀티모달 데이터셋의 최신성과 정합성 유지가 필수적이다. 전통적인 데이터 적재 방식은 전체 데이터셋을 주기적으로 스캔하여 변경 사항을 반영하므로 지연 시간이 길고 컴퓨팅 자원이 낭비된다. Apache Hudi는 레코드 레벨의 삽입, 업데이트, 삭제(Upsert/Delete)를 지원하는 오픈소스 데이터 레이크 스토리지 프레임워크로, Copy-on-Write(CoW) 및 Merge-on-Read(MoR) 테이블 타입을 제공하여 대규모 비정형 멀티모달 데이터셋의 변경 사항을 실시간으로 추적하고 증분 동기화(Incremental Synchronization) 파이프라인을 구축하는 핵심 기반이 된다.
+
+## 아키텍처 개요
+
+멀티모달 데이터셋 파이프라인은 원본 비정형 파일(이미지, 오디오 등)의 메타데이터 및 임베딩 벡터를 Hudi 테이블에 저장하고, 스트리밍 소스에서 발생하는 변경분을 증분 쿼리(Incremental Query)로 추출하여 downstream 학습 및 벡터 데이터베이스에 동기화한다.
+
+```mermaid
+graph TD
+    A[Multimodal Source Streams] -->|Kafka / Object Store| B[Apache Spark Ingestion Job]
+    B -->|Upsert / Record-level Change| C[(Apache Hudi Table)]
+    C -->|Incremental Query / Time Travel| D[Spark Streaming Consumer]
+    D -->|Realtime Delta Sync| E[Vector Database & LLM Pipeline]
+    
+    subgraph "Storage Layer"
+        C
+    end
+```
+
+## 구현 예제
+
+Apache Hudi를 활용해 파이썬 기반 데이터 파이프라인에서 멀티모달 레코드의 변경 사항을 처리하고 증분로드를 수행하는 예제이다. Spark 환경에서 Hudi 옵션을 설정하여 upsert 작업을 수행하는 구조를 나타낸다.
+
+```python
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder \
+    .appName("HudiMultimodalSync") \
+    .config("spark.serializer", "org.apache.spark.serializer.KryoSerializer") \
+    .config("spark.sql.extensions", "org.apache.spark.sql.hudi.SparkHoodieSparkExtension") \
+    .getOrCreate()
+
+def upsert_multimodal_dataset(df, table_path, table_name):
+    hudi_options = {
+        'hoodie.table.name': table_name,
+        'hoodie.datasource.write.recordkey.field': 'record_id',
+        'hoodie.datasource.write.partitionpath.field': 'modality_type',
+        'hoodie.datasource.write.precombine.field': 'updated_at',
+        'hoodie.datasource.write.operation': 'upsert',
+        'hoodie.datasource.write.table.type': 'COPY_ON_WRITE',
+        'hoodie.parquet.max.file.size': '524288000'
+    }
+    
+    df.write.format("hudi") \
+        .options(**hudi_options) \
+        .mode("append") \
+        .save(table_path)
+
+def read_incremental_changes(spark, table_path, begin_instant_time):
+    incremental_options = {
+        'hoodie.datasource.query.type': 'incremental',
+        'hoodie.datasource.read.begin.instanttime': begin_instant_time
+    }
+    
+    return spark.read.format("hudi") \
+        .options(**incremental_options) \
+        .load(table_path)
+```
+
+## 트레이드오프
+
+- Copy-on-Write (CoW) 테이블 타입
+  - 장점: 읽기 성능이 매우 우수하여 LLM 추론 및 벡터 인덱싱 파이프라인의 레이턴시를 최소화할 수 있다. 언제 좋고: 읽기 작업의 빈도가 쓰기 작업보다 압도적으로 높을 때 유리하다.
+  - 단점: 쓰기 시점에 전체 파일을 재작성하므로 대용량 멀티모달 파일 메타데이터 갱신 시 쓰기 비용이 증가한다. 언제 나쁜지: 빈번한 마이크로 업데이트가 발생하는 실시간 스트리밍 환경에서는 부적합하다.
+- Merge-on-Read (MoR) 테이블 타입
+  - 장점: 로그 기반의 빠른 쓰기(Delta Write)를 지원하여 변경 추적 오버헤드를 대폭 낮춘다. 언제 좋고: 멀티모달 데이터의 메타데이터 변경 및 삽입이 실시간으로 빈번하게 발생할 때 유용하다.
+  - 단점: 읽기 시점에 병합(Compaction) 과정이 수반되므로 쿼리 Latency가 상대적으로 높아질 수 있다. 언제 나쁜지: 실시간 서빙 레이어에서 지연 없는 빠른 조회가 절대적으로 요구될 때 불리하다.
+
+## 실전 체크리스트
+
+프로젝트에 Hudi 기반 멀티모달 데이터 증분 동기화 파이프라인을 적용할 때 검증할 항목이다.
+
+- [ ] 레코드 키(Record Key)와 파티션 경로(Partition Path)가 데이터 분포와 쿼리 패턴에 맞춰 올바르게 정의되었는가?
+- [ ] precombine 필드가 타임스탬프 또는 버전 관리 필드로 정확히 지정되어 낙관적 동시성 제어가 보장되는가?
+- [ ] 증분 쿼리(Incremental Query)를 위한 기준 인스턴트 타임(Begin Instant Time)이 유실 없이 안전하게 관리되는가?
+- [ ] 멀티모달 바이너리 데이터 자체를 직접 저장하는 대신 객체 스토리지 경로와 임베딩 벡터 메타데이터 중심으로 스키마가 최적화되었는가?
+- [ ] Compaction 및 Cleaning 작업이 주기적으로 스케줄링되어 스토리지 공간 팽창과 파일 수 폭증이 방지되는가?
+- [ ] 업스트림 소스의 레코드 삭제(Delete) 이벤트가 Hudi 테이블에 소프트 또는 하드 딜리트로 정상 전파되는가?
