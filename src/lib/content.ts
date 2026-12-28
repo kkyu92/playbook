@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import type { ContentManifest, Frontmatter, WikiEntry } from "./schema";
+import { getMergedInto as getMergedIntoShared } from "../../scripts/lib/archived-links.mjs";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const MANIFEST_PATH = path.join(
@@ -47,10 +48,9 @@ export function getManifest(): ContentManifest {
   return _publicManifestCache!;
 }
 
-/** archived description 의 "(중복 — <slug> 로 통합" 표기에서 통합 대상 slug 추출. 없으면 null. */
+/** archived description 의 "(중복 — <slug> 로 통합" 표기에서 통합 대상 slug 추출. 없으면 null. 규칙은 scripts 와 한 벌. */
 export function getMergedInto(description: string | undefined): string | null {
-  const m = description?.match(/중복\s*—\s*([a-z0-9-]+\/[a-z0-9-]+)\s*로 통합/);
-  return m ? m[1] : null;
+  return getMergedIntoShared(description);
 }
 
 /**

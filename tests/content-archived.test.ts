@@ -83,4 +83,11 @@ describe("getMergedInto", () => {
     expect(getMergedInto("그냥 설명")).toBeNull();
     expect(getMergedInto(undefined)).toBeNull();
   });
+  it("실제 archived 중 '중복 —' 표기가 있는 글은 전부 통합 대상을 읽는다 (cycle 1985 — '으로 통합'·'Phase 4 로 통합' 2편이 못 읽혀 안내 없이 끝남)", () => {
+    const unreadable = getFullManifest()
+      .entries.filter((e) => e.frontmatter.status === "archived" && /중복\s*—/.test(e.frontmatter.description ?? ""))
+      .filter((e) => !getMergedInto(e.frontmatter.description))
+      .map((e) => e.slug);
+    expect(unreadable).toEqual([]);
+  });
 });

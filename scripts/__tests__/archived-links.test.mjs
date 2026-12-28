@@ -21,6 +21,19 @@ describe("archived-links", () => {
     expect(getMergedInto(undefined)).toBeNull();
   });
 
+  it("getMergedInto 는 받침 뒤 '으로 통합' 과 slug 뒤 덧붙임도 읽는다 (cycle 1985)", () => {
+    expect(getMergedInto("x (중복 — harness-engineering/ai-agent-external-version-confidence-calibration 으로 통합, cycle 1691 curate)")).toBe(
+      "harness-engineering/ai-agent-external-version-confidence-calibration",
+    );
+    expect(getMergedInto("x (중복 — context-engineering/wiki-category-migration-execution-runbook Phase 4 로 통합, cycle 1689 curate)")).toBe(
+      "context-engineering/wiki-category-migration-execution-runbook",
+    );
+    expect(getMergedInto("x (중복 — agents/foo-bar로 통합)")).toBe("agents/foo-bar");
+    // 통합 표기가 괄호 밖으로 이어지지 않는다 — 다른 괄호의 '로 통합' 을 끌어오지 않음
+    expect(getMergedInto("x (중복 — agents/foo-bar 검토) 나중에 (b 로 통합)")).toBeNull();
+    expect(getMergedInto("x (중복 — agents/foo-bar 는 별개, 통합 안 함)")).toBeNull();
+  });
+
   it("resolveMergeTarget 은 연쇄 통합을 끝까지 따라가고 순환이면 null", () => {
     const entries = [
       e("a/x", merged("a/y")),

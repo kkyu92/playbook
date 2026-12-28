@@ -6,16 +6,24 @@
  *  1. archive 처리 시 inbound 연결을 통합 대상으로 옮기지 않음 (curate 배치들)
  *  2. generate-lesson 의 연결 후보 풀이 archived 를 포함 → 신규 entry 가 계속 archived 에 연결
  * 규칙: 통합 표기("중복 — <slug> 로 통합")가 있으면 최종 공개 대상으로 교체, 없으면 제거.
- * 통합 대상 해석은 src/lib/content.ts getMergedInto / resolveMergeTarget 과 같은 규칙.
+ * 통합 대상 해석은 src/lib/content.ts resolveMergeTarget 과 같은 규칙 (getMergedInto 는 content.ts 가 이 파일 것을 그대로 쓴다).
  */
 
 import { isArchived } from "./entry-status.mjs";
 
 export { isArchived };
 
-/** archived description 의 "(중복 — <slug> 로 통합" 표기에서 통합 대상 slug. 없으면 null. */
+/**
+ * archived description 의 "(중복 — <slug> 로 통합" 표기에서 통합 대상 slug. 없으면 null.
+ * src/lib/content.ts 도 이 함수를 그대로 쓴다 (정규식 2벌이던 것을 cycle 1985 에 하나로).
+ *
+ * 손으로 쓰는 표기라 조사·덧붙임이 섞인다 (cycle 1985 실측 — 391편 중 2편이 못 읽혀 통합 안내·연결 재배선에서 빠짐):
+ *  - 받침 뒤 "으로 통합" (…-calibration 으로 통합)
+ *  - slug 뒤 설명 (…-runbook Phase 4 로 통합)
+ * slug 는 바로 뒤가 slug 문자가 아니어야 끝난 것으로 본다 (앞부분만 잘라 잡는 것 방지).
+ */
 export function getMergedInto(description) {
-  const m = description?.match(/중복\s*—\s*([a-z0-9-]+\/[a-z0-9-]+)\s*로 통합/);
+  const m = description?.match(/중복\s*—\s*([a-z0-9-]+\/[a-z0-9-]+)(?![a-z0-9/-])[^()]*?\s*으?로\s*통합/);
   return m ? m[1] : null;
 }
 
