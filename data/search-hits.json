@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1561,
+  "totalInvocations": 1563,
   "skipped": 33,
-  "searched": 1528,
-  "hit": 855,
-  "noMatch": 673,
-  "lastUpdated": "2026-12-28T19:06:00.791Z",
+  "searched": 1530,
+  "hit": 856,
+  "noMatch": 674,
+  "lastUpdated": "2026-12-28T19:13:26.880Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -38,7 +38,7 @@
     "journal/playbook-journal-019-develop-cycle-tier-2-n-3-2-candidate-5": 4,
     "harness-engineering/agentic-chain-saturation-detection": 7,
     "context-engineering/stale-temporal-comment-cleanup-policy": 8,
-    "context-engineering/silent-drift-family-pattern": 1,
+    "context-engineering/silent-drift-family-pattern": 2,
     "retros/2026-05-12-cycles-293-298": 4,
     "evaluation/prediction-model-calibration-inversion-detection": 5,
     "solutions/ci-github-actions/2026-05-08-moneyball-silent-drift-mockresult-type": 17,
@@ -985,6 +985,12 @@
       "timestamp": "2026-12-28T19:03:19.805Z",
       "topScore": 0.2931,
       "mode": "keyword"
+    },
+    {
+      "query": "ingest 무인자 자동 스캔 미처리 raw 0건 archive",
+      "timestamp": "2026-12-28T19:13:24.131Z",
+      "topScore": 0.4068,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1056,8 +1062,9 @@
     "워크플로 curl max-time 무응답 단계 제한": 1,
     "gh api 요청 시간 제한 timeout-minutes 워크플로 job": 1,
     "Upstash rate-limit 요청 상한 무응답 로그인": 1,
-    "Vercel Analytics 커스텀 이벤트 trackEvent Hobby Pro plan": 1
+    "Vercel Analytics 커스텀 이벤트 trackEvent Hobby Pro plan": 1,
+    "ingest 무인자 자동 스캔 미처리 raw 0건 archive": 1
   },
-  "keywordSearched": 340,
-  "totalQueries": 1605
+  "keywordSearched": 342,
+  "totalQueries": 1607
 }

@@ -15,17 +15,23 @@
 
 ## 자동 스캔 모드 (인자 생략 시)
 
-`/ingest` 를 인자 없이 호출하면 **`raw-sources/` 미처리 raw 자동 감지** 후 처리한다. 워커 dispatch 빈도(주 5~10회)를 고려하면 인자 타이핑이 큰 마찰이라 도입.
+`/ingest` 를 인자 없이 호출하면 **처리할 거리를 자동 감지** 후 처리한다. 워커 dispatch 빈도(주 5~10회)를 고려하면 인자 타이핑이 큰 마찰이라 도입.
 
 ### 스캔 절차
 
-1. `raw-sources/*.md` 전체 나열
-2. 각 파일에서 slug 추출 (파일명 `YYYYMMDD-<slug>.md` → `<slug>`)
-3. `content/**/*.mdx` 에서 해당 slug 참조 grep
-4. 참조 0건인 raw 만 **미처리 후보** 로 분류
-5. 분기:
-   - **0건**: "✅ 미처리 raw 0건. 모든 dispatch 가 cross-update 완료 상태" 알림 후 종료
-   - **1건**: 사용자 확인 없이 즉시 Step 1-6 실행 (가장 흔한 케이스 — 머지 직후)
+```bash
+node scripts/unprocessed-raws.mjs --since ORIG_HEAD   # git pull 직후 (머지 신호). 그 외엔 --since 없이
+```
+
+두 가지를 찾는다:
+- **방금 들어온 저널 초안** — `--since <ref>` 이후 새로 추가된 글 중 `_TODO: 수동으로 분석 추가` 가 남은 것. 워커 lesson 은 auto-ingest 가 raw 를 저장하자마자 `raw-sources/_archive/` 로 옮기고 저널 초안이 `raw_source` 로 그 raw 를 가리키므로, raw 쪽에서는 미처리로 보이지 않는다. 이 초안이 머지 뒤 보강할 대상이다 (Step 2 부터, raw 는 `raw_source` 경로)
+- **`raw-sources/` 바로 아래의 미참조 raw** — 수동으로 저장했지만 글로 안 옮긴 것
+
+> 옛 절차("`raw-sources/*.md` 중 content 참조 0건")는 2026-05-12 부터 늘 0건이었다 — 머지 후 `/ingest` 가 한 번도 초안을 잡지 못함 (cycle 1986).
+
+분기 (`unprocessed=<n>`):
+   - **0건**: "✅ 처리할 거리 0건" 알림 후 종료
+   - **1건**: 사용자 확인 없이 즉시 실행 (가장 흔한 케이스 — 머지 직후)
    - **N건 (≥2)**: 후보 리스트 제시 후 사용자 선택 대기:
      - `all` — 전부 순차 처리
      - `1` 또는 `1,3` — 번호 선택
@@ -35,10 +41,10 @@
 
 ```
 $ /ingest
-미처리 raw 3건 발견:
-  1. 20260419-moneyballscore-playbook-e2e.md (E2E 테스트 연동)
-  2. 20260420-cron-failure.md (daily-pipeline 실패)
-  3. 20260421-pnpm-audit-fix.md (lesson: pnpm audit 마이그레이션)
+처리할 거리 3건 발견:
+  1. content/journal/playbook-journal-092-....mdx (저널 초안 — 분석·교훈 비어 있음)
+  2. content/journal/playbook-journal-093-....mdx (저널 초안)
+  3. raw-sources/20260421-pnpm-audit-fix.md (수동 raw, 글 없음)
 
 선택: all / 1 / 1,3 / skip
 ```
