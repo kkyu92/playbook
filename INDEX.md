@@ -1,7 +1,7 @@
 # Playbook Wiki Index
-Latest entry date: 2026-12-27
+Latest entry date: 2026-12-28
 
-## 엔트리 (1171개)
+## 엔트리 (1172개)
 
 ### Prompt Engineering
 - [Agent Autonomy Enhancement - Moving Beyond Plan Mode with Goal-Based Directives](wiki/prompt-engineering/agent-goal-based-directives-autonomy) — confidence: 1, status: draft
@@ -1091,6 +1091,7 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - [Unleash 기반 Feature Flag 시스템 도입 — 동적 기능 제어 및 A/B 테스트 전략](wiki/project-ops/unleash-feature-flag-system-adoption-review) — confidence: 1, status: archived
 
 ### Data Engineering
+- [Apache Hudi 기반 LLM 멀티모달 데이터셋 실시간 변경 추적 및 동기화](wiki/data-engineering/apache-hudi-multimodal-dataset-realtime-sync) — confidence: 1, status: draft
 - [Apache Iceberg 기반 RAG 지식 베이스 증분 마이그레이션 및 메타데이터 동기화 패턴](wiki/data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync) — confidence: 1, status: draft
 - [Apache Spark 기반 LLM 로그 분산 파이프라인 익명화 및 민감 정보 마스킹 패턴 — 대규모 데이터 정제 갭 해소](wiki/data-engineering/apache-spark-llm-log-anonymization-masking-pipeline) — confidence: 1, status: draft
 - [bigset: Knowledge Hub Data Automation with Natural Language Web Scraping](wiki/data-engineering/bigset-structured-data-collection-knowledge-hubs) — confidence: 1, status: draft
@@ -3456,6 +3457,11 @@ Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-s
 - context-engineering/wiki-jit-search-blind-spot-diagnosis ↔ infrastructure/wiki-journal-append-only-lint-false-positive-status
 - context-engineering/zerostack-rust-agent-harness-extension ↔ agents/ai-agent-external-tool-integration-patterns
 - context-engineering/zerostack-rust-agent-harness-extension ↔ project-ops/production-db-ai-agent-guardrails
+- data-engineering/apache-hudi-multimodal-dataset-realtime-sync ↔ data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync
+- data-engineering/apache-hudi-multimodal-dataset-realtime-sync ↔ data-engineering/rag-embedding-update-pipeline-realtime-strategies
+- data-engineering/apache-hudi-multimodal-dataset-realtime-sync ↔ data-engineering/rag-unstructured-data-preprocessing-optimization
+- data-engineering/apache-hudi-multimodal-dataset-realtime-sync ↔ data-engineering/realtime-rag-streaming-data-pipeline-sync-optimization
+- data-engineering/apache-hudi-multimodal-dataset-realtime-sync ↔ data-engineering/vector-db-embedding-data-optimization-patterns
 - data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync ↔ data-engineering/rag-embedding-update-pipeline-realtime-strategies
 - data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync ↔ data-engineering/delta-lake-llm-dataset-time-travel-versioning
 - data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync ↔ data-engineering/vector-database-optimization-llm-rag-performance
