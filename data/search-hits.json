@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1551,
+  "totalInvocations": 1553,
   "skipped": 33,
-  "searched": 1518,
-  "hit": 850,
-  "noMatch": 668,
-  "lastUpdated": "2026-12-28T18:27:51.367Z",
+  "searched": 1520,
+  "hit": 851,
+  "noMatch": 669,
+  "lastUpdated": "2026-12-28T18:32:58.446Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -461,7 +461,7 @@
     "evaluation/eval-driven-development-llm-output-validation": 1,
     "solutions/mdx/_compiled-truth": 4,
     "android-ai/aicore": 1,
-    "project-ops/llm-privacy-setting-drift-detection-monitoring": 1,
+    "project-ops/llm-privacy-setting-drift-detection-monitoring": 2,
     "harness-engineering/claude-code-harness-responsiveness-prompt-tool-optimization": 1,
     "agents/multi-agent-system-error-minimization-patterns": 1,
     "evaluation/llm-output-validation-pipeline-enhancement": 1,
@@ -569,7 +569,9 @@
     "infrastructure/cron-natural-fire-production-validation-pattern": 1,
     "prompt-engineering/llm-prompt-security-bias-guardrails-validation": 2,
     "infrastructure/agent-shell-command-execution-guardrail-strengthening": 1,
-    "harness-engineering/llm-attack-code-guard-test-hardening-strategies": 1
+    "harness-engineering/llm-attack-code-guard-test-hardening-strategies": 1,
+    "harness-engineering/llm-api-performance-optimization-patterns": 1,
+    "harness-engineering/llm-tooling-harness-complex-api-integration": 1
   },
   "noMatchQueries": [
     {
@@ -951,6 +953,12 @@
       "timestamp": "2026-12-28T18:27:51.367Z",
       "topScore": 0.431,
       "mode": "keyword"
+    },
+    {
+      "query": "fetch timeout AbortSignal 외부 호출 hang",
+      "timestamp": "2026-12-28T18:32:55.588Z",
+      "topScore": 0.439,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1017,8 +1025,9 @@
     "GitHub API fetch 실패 시 빈 목록 표시 오류 숨김 projects 대시보드": 1,
     "HTTP 실패를 빈 결과 0건 성공으로 처리 rss fetch gemini": 1,
     "Gemini 응답 candidates 비어 있음 finishReason SAFETY MAX_TOKENS 빈 문자열": 1,
-    "continue-on-error job timeout-minutes 재시도 대기 합계 초과": 1
+    "continue-on-error job timeout-minutes 재시도 대기 합계 초과": 1,
+    "fetch timeout AbortSignal 외부 호출 hang": 1
   },
-  "keywordSearched": 330,
-  "totalQueries": 1595
+  "keywordSearched": 332,
+  "totalQueries": 1597
 }

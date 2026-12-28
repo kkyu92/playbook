@@ -19,6 +19,7 @@ let mod;
 let queue;
 let calls;
 let slept;
+let signals;
 const realSetTimeout = globalThis.setTimeout;
 
 beforeAll(async () => {
@@ -32,15 +33,21 @@ beforeAll(async () => {
 beforeEach(() => {
   calls = 0;
   slept = 0;
+  signals = [];
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.spyOn(console, "log").mockImplementation(() => {});
   vi.spyOn(globalThis, "setTimeout").mockImplementation((fn, ms) => {
     slept += ms;
     return realSetTimeout(fn, 0);
   });
-  vi.stubGlobal("fetch", async () => {
+  vi.stubGlobal("fetch", async (_url, opts = {}) => {
     calls++;
+    signals.push(opts.signal);
     const key = queue.length > 1 ? queue.shift() : queue[0];
+    if (key === "hang") {
+      // 응답 없는 연결: signal 이 끊어 줄 때까지 대기 (signal 없으면 영원히)
+      return new Promise((_, reject) => opts.signal?.addEventListener("abort", () => reject(opts.signal.reason)));
+    }
     return RESPONSES[key]();
   });
 });
@@ -102,5 +109,45 @@ describe("generateStructured — 5xx 는 키를 바꾸지 않는다 (cycle 1975)
     queue = ["429", "429", "429", "429", "429", "ok"];
     await expect(run()).resolves.toEqual([1]);
     expect(calls).toBe(6);
+  });
+});
+
+describe("generateStructured — 요청 1회 상한 (cycle 1976)", () => {
+  beforeEach(() => {
+    process.env.GEMINI_REQUEST_TIMEOUT_MS = "30";
+  });
+  afterEach(() => {
+    delete process.env.GEMINI_REQUEST_TIMEOUT_MS;
+  });
+
+  it("모든 요청에 중단 signal 을 붙인다 (이전: signal 없음 → 무응답이면 300s × 5회)", async () => {
+    queue = ["ok"];
+    await run();
+    expect(signals[0]).toBeInstanceOf(AbortSignal);
+  });
+
+  it("무응답이 2번 이어지면 키 전환 없이 포기한다", async () => {
+    queue = ["hang"];
+    await expect(run()).rejects.toThrow(/요청 상한 0.03s 를 2회 넘김/);
+    expect(calls).toBe(2);
+    expect(slept).toBe(10_000);
+  });
+
+  it("무응답 1번 뒤 응답이 오면 성공한다", async () => {
+    queue = ["hang", "ok"];
+    await expect(run()).resolves.toEqual([1]);
+    expect(calls).toBe(2);
+  });
+
+  it("기본 상한은 120s, 잘못된 값이면 기본값", () => {
+    delete process.env.GEMINI_REQUEST_TIMEOUT_MS;
+    expect(mod.requestTimeoutMs()).toBe(120_000);
+    process.env.GEMINI_REQUEST_TIMEOUT_MS = "abc";
+    expect(mod.requestTimeoutMs()).toBe(120_000);
+  });
+
+  it("상한 초과는 server 로 분류된다", () => {
+    const e = new Error("Error fetching from https://x: The operation was aborted due to timeout");
+    expect(mod.classifyGeminiError(e)).toBe("server");
   });
 });
