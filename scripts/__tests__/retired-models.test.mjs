@@ -19,6 +19,10 @@ describe("findRetiredModelUsage", () => {
     "gemini-pro", "gemini-1.5-pro-002", "gemini-1.5-pro-latest", "gemini-1.5-flash", "gemini-2.0-flash",
     "gpt-4", "gpt-4-turbo", "gpt-4-0613", "gpt-4-1106-preview", "gpt-3.5-turbo", "gpt-3.5-turbo-instruct", "gpt-4o-2024-05-13",
     "gpt-4.1-nano", "o1", "o3-mini", "o3", "o4-mini-2025-04-16",
+    // 클라우드 표기·변형 (cycle 1988) — 같은 모델인데 접미사 때문에 빠졌다
+    "anthropic.claude-3-5-sonnet-20240620-v1:0", "us.anthropic.claude-3-haiku-20240307-v1:0", "claude-3-5-sonnet-v2@20241022",
+    "anthropic.claude-v2:1", "claude-v2", "gemini-2.0-flash-exp", "gemini-1.5-pro-exp-0827", "gemini-2.0-flash-thinking-exp-01-21",
+    "gemini-2.0-flash-lite-preview-02-05", "gemini-pro-vision", "gpt-4-vision-preview",
   ])("%s 는 잡는다", (id) => {
     expect(hits(`model = "${id}"`)).toHaveLength(1);
   });
@@ -26,6 +30,7 @@ describe("findRetiredModelUsage", () => {
   it.each([
     "claude-opus-5-5", "claude-opus-4-8", "claude-sonnet-4-6", "claude-haiku-4-5", "claude-opus-4-5",
     "gemini-pro-latest", "gemini-flash-latest", "gemini-2.5-flash", "gemini-3.8-flash", "gpt-4.1", "gpt-4o", "gpt-4o-mini", "gpt-5.6-sol", "gpt-6-luna", "gpt-6.2-sol", "foo-o3",
+    "anthropic.claude-sonnet-4-6-v1:0", "us.anthropic.claude-haiku-4-5-20251001-v1:0", "claude-opus-5-5@20261101", "gemini-2.5-flash-preview-05-20",
   ])("%s 는 통과한다", (id) => {
     expect(hits(`model = "${id}"`)).toEqual([]);
   });

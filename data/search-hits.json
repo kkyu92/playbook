@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1564,
+  "totalInvocations": 1566,
   "skipped": 33,
-  "searched": 1531,
+  "searched": 1533,
   "hit": 856,
-  "noMatch": 675,
-  "lastUpdated": "2026-12-28T19:17:37.693Z",
+  "noMatch": 677,
+  "lastUpdated": "2026-12-28T19:21:00.375Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -997,6 +997,18 @@
       "timestamp": "2026-12-28T19:17:37.692Z",
       "topScore": 0.4239,
       "mode": "keyword"
+    },
+    {
+      "query": "raw_source basename 비교 같은 이름 다른 파일",
+      "timestamp": "2026-12-28T19:19:06.180Z",
+      "topScore": 0.455,
+      "mode": "keyword"
+    },
+    {
+      "query": "종료된 모델 ID 검사 Bedrock 접미사",
+      "timestamp": "2026-12-28T19:21:00.375Z",
+      "topScore": 0.4662,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1070,8 +1082,10 @@
     "Upstash rate-limit 요청 상한 무응답 로그인": 1,
     "Vercel Analytics 커스텀 이벤트 trackEvent Hobby Pro plan": 1,
     "ingest 무인자 자동 스캔 미처리 raw 0건 archive": 1,
-    "raw-archive 같은 이름 raw 삭제 basename 충돌": 1
+    "raw-archive 같은 이름 raw 삭제 basename 충돌": 1,
+    "raw_source basename 비교 같은 이름 다른 파일": 1,
+    "종료된 모델 ID 검사 Bedrock 접미사": 1
   },
-  "keywordSearched": 343,
-  "totalQueries": 1608
+  "keywordSearched": 345,
+  "totalQueries": 1610
 }

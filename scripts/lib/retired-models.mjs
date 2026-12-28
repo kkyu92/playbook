@@ -15,20 +15,23 @@ import { extractCodeBlocks } from "./code-syntax.mjs";
 // ID 뒤에 -·.·글자가 이어지면 다른 모델이다 (gemini-pro vs gemini-pro-latest, gpt-4 vs gpt-4.1)
 const END = "(?![\\w-]|\\.\\d)";
 const START = "(?<![\\w-])";
-const rule = (body, replacement, shutdown) => ({ re: new RegExp(START + body + END, "g"), replacement, shutdown });
+// 클라우드 표기 (cycle 1988): Bedrock 은 끝에 -v1:0, Vertex 는 -v2@날짜 를 붙인다 — 모델은 같고 종료도 같다.
+// 이 접미사를 몰라 END 에서 막혀 anthropic.claude-3-5-sonnet-20240620-v1:0 같은 ID 가 통과했다.
+const PROVIDER_SUFFIX = "(?:-v\\d+(?::\\d+)?)?";
+const rule = (body, replacement, shutdown) => ({ re: new RegExp(START + body + PROVIDER_SUFFIX + END, "g"), replacement, shutdown });
 
 export const RETIRED_MODELS = [
-  rule("claude-(?:3-opus|opus-4(?:-[01])?|2(?:\\.[01])?)(?:-\\d{8}|-latest)?", "claude-opus-5-5"),
+  rule("claude-(?:3-opus|opus-4(?:-[01])?|2(?:\\.[01])?|v[12])(?:-\\d{8}|-latest)?", "claude-opus-5-5"),
   rule("claude-(?:3(?:[-.][57])?-sonnet|sonnet-4(?:-[05])?)(?:-\\d{8}|-latest)?", "claude-sonnet-5-5"),
   rule("claude-(?:3(?:[-.]5)?-haiku|instant[\\w.-]*)(?:-\\d{8}|-latest)?", "claude-haiku-5-5"),
   // 지어낸 순서 (claude-5-fable, claude-3-fable-5-1-...) — 실제 ID 는 claude-fable-5-2 처럼 이름이 버전 앞에 온다
   rule("claude-\\d[\\d.-]*-(?:fable|mythos)[\\w.-]*", "claude-fable-5-2"),
   rule("claude-[4-9](?:[.-]\\d)?-(?:opus|sonnet|haiku)(?:-\\d{8})?", "claude-<이름>-<버전> 순서의 실제 ID"),
-  rule("gemini-(?:1\\.0-pro|1\\.5-pro|pro)(?:-\\d{3}|-vision)?", "gemini-pro-latest"),
-  rule("gemini-1\\.5-pro-latest", "gemini-pro-latest"),
-  rule("gemini-(?:1\\.5|2\\.0)-flash(?:-8b|-lite)?(?:-\\d{3}|-latest)?", "gemini-flash-latest"),
+  // 1.0·1.5·2.0 세대는 -exp·-preview·-thinking 같은 변형도 전부 종료됐다 (cycle 1988) — 세대 뒤 조각을 모두 받는다
+  rule("gemini-(?:1\\.[05]-pro(?:-[a-z0-9]+)*|pro(?:-\\d{3}|-vision)?)", "gemini-pro-latest"),
+  rule("gemini-(?:1\\.5|2\\.0)-flash(?:-[a-z0-9]+)*", "gemini-flash-latest"),
   rule("gpt-3\\.5-turbo(?:-instruct|-16k)?(?:-\\d{4})?", "gpt-5.6-terra"),
-  rule("gpt-4(?:-turbo(?:-preview)?|-32k)?(?:-\\d{4}(?:-\\d{2}-\\d{2})?)?(?:-preview)?", "gpt-5.6-sol"),
+  rule("gpt-4(?:-turbo(?:-preview)?|-32k|-vision-preview)?(?:-\\d{4}(?:-\\d{2}-\\d{2})?)?(?:-preview)?", "gpt-5.6-sol"),
   rule("gpt-4o-2024-05-13", "gpt-5.6-sol"),
   rule("gpt-4\\.1-nano(?:-\\d{4}-\\d{2}-\\d{2})?", "gpt-6-luna"),
   // 따옴표 안만 본다 — o1·o3 는 변수명으로도 쓰인다
