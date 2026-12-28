@@ -26,8 +26,19 @@ const ELLIPSIS = /\.\.\.(?![\w$([{'"`])/;
  * ~~~ 안의 ```python 예시는 검사 대상이었다 (cycle 1932).
  */
 export function extractCodeBlocks(body) {
-  return extractFencedBlocks(body).map((b) => ({ lang: b.lang.match(/^[\w+#-]*/)[0].toLowerCase(), line: b.line, code: b.code }));
+  return extractFencedBlocks(body).map((b) => {
+    const lang = b.lang.match(/^[\w+#-]*/)[0].toLowerCase();
+    return { lang: LANG_ALIASES[lang] ?? lang, line: b.line, code: b.code };
+  });
 }
+
+/**
+ * 같은 언어의 다른 표기 → 검사가 아는 이름 (cycle 1990). 화면(Shiki)은 cjs 를 JS, mts·cts 를 TS 로 그리는데
+ * 검사는 이 표기를 몰라 깨진 예제가 통과했다. python3·py3 는 Shiki 가 평문으로 그리지만 Python 코드임이 분명하다.
+ * 소비자(문법·예제 실행·패키지 검사)가 모두 이 함수를 거치므로 여기서 한 번에 바꾼다.
+ * ipython·pycon(`>>>` 프롬프트)·json5 는 문법이 달라 바꾸지 않는다.
+ */
+const LANG_ALIASES = { python3: "python", py3: "python", cjs: "js", mts: "ts", cts: "ts" };
 
 const PY_CHECK = `
 import ast, importlib, json, re, symtable, sys, warnings

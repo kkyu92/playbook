@@ -82,6 +82,24 @@ describe("extractCodeBlocks", () => {
     const blocks = extractCodeBlocks('````python\nx = """\n```js\n1\n```\n"""\n````\n\n```json\n{}\n```');
     expect(blocks.map((b) => [b.lang, b.line])).toEqual([["python", 1], ["json", 9]]);
   });
+
+  it("같은 언어의 다른 표기(python3·py3·cjs·mts·cts)도 검사하고, 문법이 다른 표기는 건너뛴다 (cycle 1990)", async () => {
+    const broken = { python3: "print((1)", py3: "print((1)", cjs: "const a = (1;", mts: "const a = (1;", cts: "const a = (1;" };
+    for (const [tag, code] of Object.entries(broken)) {
+      const [errs] = await findCodeSyntaxErrors(["```" + tag + "\n" + code + "\n```\n"]);
+      expect(errs, tag).toHaveLength(1);
+    }
+    for (const tag of ["pycon", "ipython", "json5"]) {
+      const [errs] = await findCodeSyntaxErrors(["```" + tag + "\n>>> print((1)\n{a: 1,}\n```\n"]);
+      expect(errs, tag).toEqual([]);
+    }
+  });
+
+  it("python3 표기의 f-string 자리표시자도 되돌린다", () => {
+    const { fixed, count } = restoreFStringPlaceholders('```python3\nname = "a"\nprint(f"hi (name)")\n```\n');
+    expect(count).toBe(1);
+    expect(fixed).toContain('f"hi {name}"');
+  });
 });
 
 describe("content/ 활성 글", () => {
