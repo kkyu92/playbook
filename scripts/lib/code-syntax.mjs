@@ -37,8 +37,13 @@ export function extractCodeBlocks(body) {
  * 검사는 이 표기를 몰라 깨진 예제가 통과했다. python3·py3 는 Shiki 가 평문으로 그리지만 Python 코드임이 분명하다.
  * 소비자(문법·예제 실행·패키지 검사)가 모두 이 함수를 거치므로 여기서 한 번에 바꾼다.
  * ipython·pycon(`>>>` 프롬프트)·json5 는 문법이 달라 바꾸지 않는다.
+ * 셸·평문도 Shiki 4.0.2 의 이름으로 (cycle 1991): shellscript 는 bash, shellsession 은 console(`$ ` 프롬프트),
+ * txt·plain·ansi 는 text. 모르던 때는 ```shellscript 의 지어낸 설치 패키지가 패키지 검사를, ```txt 출력 블록이 예제 실행 대조를 빠져나갔다.
  */
-const LANG_ALIASES = { python3: "python", py3: "python", cjs: "js", mts: "ts", cts: "ts" };
+const LANG_ALIASES = {
+  python3: "python", py3: "python", cjs: "js", mts: "ts", cts: "ts",
+  shellscript: "bash", shellsession: "console", txt: "text", plain: "text", ansi: "text",
+};
 
 const PY_CHECK = `
 import ast, importlib, json, re, symtable, sys, warnings

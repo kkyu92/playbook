@@ -15,6 +15,14 @@ for t in ["t1", "t2"]:
     BUMP
     print(t, w)`;
 
+describe("findExamplePairs 출력 블록 표기 (cycle 1991)", () => {
+  it("Shiki 가 평문으로 그리는 txt·plain·ansi 와 shellsession 출력 블록도 짝으로 본다", () => {
+    for (const lang of ["txt", "plain", "ansi", "shellsession", "text"]) {
+      expect(findExamplePairs("```python\nprint(1)\n```\n\n```" + lang + "\n2\n```\n")).toHaveLength(1);
+    }
+  });
+});
+
 describe("findOutputMismatches", () => {
   it("코드가 출력 블록대로 동작하면 통과, 동작이 사라지면 첫 차이 줄을 보고한다", () => {
     const ok = doc(ROUND_ROBIN.replace("BUMP", "workers[w] += 1"), "t1 a\nt2 b");

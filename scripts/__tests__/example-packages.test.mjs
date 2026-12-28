@@ -87,6 +87,12 @@ describe("extractExamplePackages", () => {
     expect(names("`pip install CTX` 로 설치한다. npm install 은 생략.")).toEqual(["pypi:ctx"]);
     expect(names(block("text", "npm install nope"))).toEqual([]);
   });
+
+  it("Shiki 가 셸로 그리는 다른 표기와 bash 아닌 셸의 설치 명령도 읽는다 (cycle 1991)", () => {
+    for (const lang of ["shellscript", "shellsession", "fish", "powershell", "ps1", "nu"]) {
+      expect(extractExamplePackages("```" + lang + "\nnpm install fakepkg-zzz\n```\n")).toEqual([{ registry: "npm", name: "fakepkg-zzz" }]);
+    }
+  });
 });
 
 describe("findMissingPackages", () => {

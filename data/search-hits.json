@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1568,
+  "totalInvocations": 1569,
   "skipped": 33,
-  "searched": 1535,
+  "searched": 1536,
   "hit": 857,
-  "noMatch": 678,
-  "lastUpdated": "2026-12-28T19:26:08.439Z",
+  "noMatch": 679,
+  "lastUpdated": "2026-12-28T19:28:55.047Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -1015,6 +1015,12 @@
       "timestamp": "2026-12-28T19:23:15.981Z",
       "topScore": 0.4631,
       "mode": "keyword"
+    },
+    {
+      "query": "코드 블록 언어 태그 별칭 shell console 셸 블록 검사 누락",
+      "timestamp": "2026-12-28T19:28:55.046Z",
+      "topScore": 0.3982,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1091,8 +1097,9 @@
     "raw-archive 같은 이름 raw 삭제 basename 충돌": 1,
     "raw_source basename 비교 같은 이름 다른 파일": 1,
     "종료된 모델 ID 검사 Bedrock 접미사": 1,
-    "예제 코드 패키지 이름 검사 scoped extras": 1
+    "예제 코드 패키지 이름 검사 scoped extras": 1,
+    "코드 블록 언어 태그 별칭 shell console 셸 블록 검사 누락": 1
   },
-  "keywordSearched": 347,
-  "totalQueries": 1612
+  "keywordSearched": 348,
+  "totalQueries": 1613
 }

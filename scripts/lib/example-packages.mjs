@@ -12,7 +12,8 @@ import { builtinModules } from "node:module";
 import { extractCodeBlocks } from "./code-syntax.mjs";
 
 const JS_LANGS = new Set(["js", "jsx", "mjs", "cjs", "javascript", "ts", "tsx", "typescript"]);
-const SHELL_LANGS = new Set(["bash", "sh", "shell", "zsh", "console"]);
+// 설치 명령은 셸 문법과 무관하게 같은 꼴이라 bash 가 아닌 셸도 본다 (cycle 1991: ```fish·```powershell 의 npm install 을 건너뜀)
+const SHELL_LANGS = new Set(["bash", "sh", "shell", "zsh", "console", "fish", "powershell", "ps", "ps1", "pwsh", "nushell", "nu"]);
 const IMPORT_RE = /(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\s*\(\s*)(["'])([^"'\n]+)\1/g;
 // 그룹: 1 npm 설치 / 2 npm 일회 실행 / 3 npm create / 4 PyPI 설치 / 5 PyPI 일회 실행 / 6 인자.
 // 일회 실행(npx·dlx·exec·bun x)은 첫 단어만 패키지다 — 뒤는 그 명령의 인자 (cycle 1989: pnpm dlx 를 설치로
