@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1560,
+  "totalInvocations": 1561,
   "skipped": 33,
-  "searched": 1527,
-  "hit": 854,
+  "searched": 1528,
+  "hit": 855,
   "noMatch": 673,
-  "lastUpdated": "2026-12-28T19:03:19.806Z",
+  "lastUpdated": "2026-12-28T19:06:00.791Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -58,7 +58,7 @@
     "retros/2026-05-13-cycles-482-485": 4,
     "retros/2026-05-13-cycles-410-411": 2,
     "retros/2026-05-12-cycles-302-303": 4,
-    "context-engineering/drift-detection-methodology": 6,
+    "context-engineering/drift-detection-methodology": 7,
     "journal/playbook-journal-008-github-repo-rename-self-hosted-runner": 8,
     "infrastructure/fail-loud-partial-adoption-escape-hatch-trap": 3,
     "prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation": 3,
@@ -1058,6 +1058,6 @@
     "Upstash rate-limit 요청 상한 무응답 로그인": 1,
     "Vercel Analytics 커스텀 이벤트 trackEvent Hobby Pro plan": 1
   },
-  "keywordSearched": 339,
-  "totalQueries": 1604
+  "keywordSearched": 340,
+  "totalQueries": 1605
 }

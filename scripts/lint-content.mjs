@@ -97,7 +97,7 @@ function loadEntries() {
     // cycle 1933: connections: [42] 같은 값이 checkConnectionPrefix 에서 파일 이름 없는 TypeError 로 lint 를 멈췄다
     // (CI 는 빌드보다 lint --strict 를 먼저 돌려 manifest 생성기의 친절한 오류까지 못 갔다). 오류는 따로 보고하고,
     // 다른 검사에는 문자열 배열로 맞춘 값을 넘긴다.
-    return { slug, frontmatter: sanitizeListFields(data), filePath, body: content, listErrors: [...listFieldErrors(data), ...textFieldErrors(data), ...dateFieldErrors(data), ...quizFieldErrors(data), ...confidenceFieldErrors(data), ...seriesFieldErrors(data)] };
+    return { slug, frontmatter: sanitizeListFields(data), filePath, body: content, listErrors: [...listFieldErrors(data), ...textFieldErrors(data), ...dateFieldErrors(data), ...quizFieldErrors(data), ...confidenceFieldErrors(data), ...seriesFieldErrors(data, slug)] };
   });
 }
 

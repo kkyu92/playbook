@@ -126,10 +126,29 @@ export function confidenceFieldErrors(data) {
 // 같아야 한다 — tests/series-sync.test.ts 가 검증. 새 시리즈는 두 곳에 한 줄씩.
 export const SERIES_KEYS = ["playbook-journal"];
 
-/** series 오류 메시지. 값이 없으면 건너뛴다 (일반 글). */
-export function seriesFieldErrors(data) {
+// cycle 1984: 저널 폴더와 series 는 짝이다. journal/ 96편 중 011 하나만 series 가 빠져 사이드바에서
+// Playbook Journal 묶음이 아니라 Harness Engineering 일반 글 사이에 섞여 있었고, lint 의 저널 태그 집계에서도 빠졌다.
+// 값 검사만 있어 "없음" 은 일반 글로 통과했다. 폴더 ↔ series 를 양쪽으로 묶는다.
+const JOURNAL_DIR = "journal/";
+const JOURNAL_SERIES = "playbook-journal";
+
+/**
+ * series 오류 메시지. 값이 없으면 일반 글로 보고 건너뛴다.
+ * slug(content/ 기준, 확장자 없음 또는 있음)를 주면 저널 폴더 ↔ series 짝도 검사한다.
+ */
+export function seriesFieldErrors(data, slug) {
   const v = data.series;
-  if (v === undefined || v === null) return [];
-  if (typeof v === "string" && SERIES_KEYS.includes(v)) return [];
-  return [`series must be one of ${SERIES_KEYS.join(", ")} (src/lib/schema.ts SERIES_LABELS), got: ${typeof v} ${JSON.stringify(v)}`];
+  const errors = [];
+  if (v !== undefined && v !== null && !(typeof v === "string" && SERIES_KEYS.includes(v))) {
+    errors.push(`series must be one of ${SERIES_KEYS.join(", ")} (src/lib/schema.ts SERIES_LABELS), got: ${typeof v} ${JSON.stringify(v)}`);
+  }
+  if (typeof slug === "string") {
+    const inJournal = slug.replace(/\\/g, "/").startsWith(JOURNAL_DIR);
+    if (inJournal && v !== JOURNAL_SERIES) {
+      errors.push(`content/journal/ 글은 series: ${JOURNAL_SERIES} 가 필요하다 (사이드바 저널 묶음·저널 검사 기준), got: ${JSON.stringify(v ?? null)}`);
+    } else if (!inJournal && v === JOURNAL_SERIES) {
+      errors.push(`series: ${JOURNAL_SERIES} 는 content/journal/ 글에만 쓴다`);
+    }
+  }
+  return errors;
 }

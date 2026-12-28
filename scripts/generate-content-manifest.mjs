@@ -87,7 +87,7 @@ function validateFrontmatter(data, filePath) {
   }
 
   errors.push(...confidenceFieldErrors(data));
-  errors.push(...seriesFieldErrors(data));
+  errors.push(...seriesFieldErrors(data, filePath));
 
   // workers 필드 검증: 등록 이름 또는 "all" 만 허용 (오타 방어).
   // REGISTERED_SOURCE 가 레포 파일이면 hard fail, 머신 로컬 fallback 이면도 동일 처리 (의도적 등록 가정).

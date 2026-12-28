@@ -181,5 +181,13 @@ describe("seriesFieldErrors", () => {
     for (const series of ["constructor", "__proto__", "toString", "harness-journal", 2026, true, ["playbook-journal"]]) {
       expect(seriesFieldErrors({ series })[0]).toContain("series must be one of playbook-journal");
     }
+  });  // cycle 1984: journal 011 만 series 가 빠져 사이드바 저널 묶음 밖에 있었다
+  it("slug 를 주면 저널 폴더 ↔ series 짝을 검사", () => {
+    expect(seriesFieldErrors({ series: "playbook-journal" }, "journal/playbook-journal-011-x")).toEqual([]);
+    expect(seriesFieldErrors({}, "agents/foo")).toEqual([]);
+    expect(seriesFieldErrors({}, "journal/playbook-journal-011-x")[0]).toContain("content/journal/ 글은 series");
+    expect(seriesFieldErrors({ series: "playbook-journal" }, "agents/foo")[0]).toContain("content/journal/ 글에만");
+    expect(seriesFieldErrors({}, "journal\\playbook-journal-011-x.mdx")[0]).toContain("content/journal/ 글은 series");
+    expect(seriesFieldErrors({})).toEqual([]);
   });
 });

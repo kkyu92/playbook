@@ -47,7 +47,8 @@ describe("lint-content — category 와 폴더 대조", () => {
     const r = lint(dir, {
       "reports/week-2026-52": entry("week-2026-52", "reports", "agents/a"),
       "agents/a": entry("a", "agents", "reports/week-2026-52"),
-      "journal/001": entry("001", "harness-engineering", "agents/a"),
+      // 실제 저널처럼 series 포함 — 없으면 cycle 1984 의 저널 폴더 ↔ series 검사에 걸린다
+      "journal/001": entry("001", "harness-engineering", "agents/a").replace("status: complete", "status: complete\nseries: playbook-journal"),
     });
     expect(r.stdout).toContain("Category≠Folder:     0건");
     expect(r.status).toBe(0);
