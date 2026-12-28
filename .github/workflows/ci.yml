@@ -9,6 +9,8 @@ on:
 jobs:
   test-and-build:
     runs-on: ubuntu-latest
+    # 기본 360분 대신 — 멈추면 runner·concurrency 대기열을 6시간 붙잡는다 (cycle 1978, scripts/__tests__/job-timeout.test.mjs)
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - name: Setup pnpm

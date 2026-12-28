@@ -35,7 +35,8 @@ permissions:
 jobs:
   notify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # run 단계 제한 합(15분) 보다 커야 job 제한이 먼저 닿아 실패 알림이 잘리는 일이 없다 (cycle 1978)
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:
@@ -44,6 +45,7 @@ jobs:
           fetch-depth: 0
 
       - name: Self-loop guard
+        timeout-minutes: 1
         id: guard
         run: |
           set -euo pipefail
@@ -64,6 +66,7 @@ jobs:
           echo "skip=false" >> "$GITHUB_OUTPUT"
 
       - name: Detect changed entries
+        timeout-minutes: 1
         if: steps.guard.outputs.skip != 'true'
         id: detect
         run: |
@@ -101,12 +104,13 @@ jobs:
 
       - if: steps.guard.outputs.skip != 'true' && steps.detect.outputs.skip != 'true'
         run: pnpm install --frozen-lockfile
+        timeout-minutes: 3
 
       - name: Auto-tag workers for new entries
         if: steps.guard.outputs.skip != 'true' && steps.detect.outputs.skip != 'true'
         # 태깅 실패(Gemini quota 등)가 알림 채널 전체를 막지 않도록 — 기존 태그로 계속 진행
         continue-on-error: true
-        # continue-on-error 는 job timeout(5분) 을 못 막는다 — Gemini 재시도 대기가 길어지면 step 에서 먼저 끊는다 (cycle 1974)
+        # continue-on-error 는 job timeout 을 못 막는다 — Gemini 재시도 대기가 길어지면 step 에서 먼저 끊는다 (cycle 1974)
         timeout-minutes: 2
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -139,6 +143,7 @@ jobs:
           echo "::warning::태깅 커밋 push 실패 — 이번 알림은 로컬 태깅 결과로 진행, 다음 push 때 재태깅"
 
       - name: Build worker buckets
+        timeout-minutes: 1
         if: steps.guard.outputs.skip != 'true' && steps.detect.outputs.skip != 'true'
         id: buckets
         run: |
@@ -155,6 +160,7 @@ jobs:
           fi
 
       - name: Notify worker repos
+        timeout-minutes: 5
         if: steps.guard.outputs.skip != 'true' && steps.detect.outputs.skip != 'true' && steps.buckets.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
@@ -312,6 +318,7 @@ jobs:
           fi
 
       - name: Self-report on failure
+        timeout-minutes: 2
         if: failure()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

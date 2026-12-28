@@ -24,6 +24,8 @@ concurrency:
 jobs:
   curate:
     runs-on: ubuntu-latest
+    # 기본 360분 대신 — 멈추면 runner·concurrency 대기열을 6시간 붙잡는다 (cycle 1978, scripts/__tests__/job-timeout.test.mjs)
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -40,14 +42,17 @@ jobs:
           cache: "pnpm"
 
       - name: Install dependencies
+        timeout-minutes: 5
         run: pnpm install --frozen-lockfile
 
       - name: Configure git
+        timeout-minutes: 1
         run: |
           git config user.name "kkyu92"
           git config user.email "kyusikkyu@gmail.com"
 
       - name: Step 1 — raw-sources auto-archive
+        timeout-minutes: 5
         id: raw_archive
         run: |
           set -euo pipefail
@@ -67,6 +72,7 @@ jobs:
       #   run: node scripts/connection-inference.mjs
 
       - name: Commit + push (race retry)
+        timeout-minutes: 3
         if: steps.raw_archive.outputs.changed == 'true'
         run: |
           set -euo pipefail
@@ -94,6 +100,7 @@ jobs:
           exit 1
 
       - name: Self-report on failure
+        timeout-minutes: 3
         if: failure()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

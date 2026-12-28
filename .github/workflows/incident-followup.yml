@@ -21,6 +21,8 @@ permissions:
 jobs:
   followup:
     runs-on: ubuntu-latest
+    # 기본 360분 대신 — 멈추면 runner·concurrency 대기열을 6시간 붙잡는다 (cycle 1978, scripts/__tests__/job-timeout.test.mjs)
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -37,9 +39,11 @@ jobs:
           cache: "pnpm"
 
       - name: Install dependencies
+        timeout-minutes: 5
         run: pnpm install --frozen-lockfile
 
       - name: Collect incidents + lessons (last 7 days)
+        timeout-minutes: 5
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # 워커 repo 커밋 읽기 — GITHUB_TOKEN 은 본 repo 만 접근 가능
@@ -85,6 +89,7 @@ jobs:
           echo "lessons:   $(jq 'length' /tmp/lessons.json)"
 
       - name: Close reminders whose hub incident is closed
+        timeout-minutes: 5
         # 새 reminder 를 만들기 전에 — 남은 reminder 가 같은 fp 의 새 reminder 를 dedup 으로 막지 않게 (cycle 1849).
         # 저장소별 실패는 경고만 남기고 다음 단계로 간다 (silver-autopilot 은 GH_PAT 쓰기 권한 없음, #6218).
         env:
@@ -92,6 +97,7 @@ jobs:
         run: node scripts/close-stale-reminders.mjs
 
       - name: Find unacknowledged incidents (correlation)
+        timeout-minutes: 5
         id: correlate
         run: |
           set -euo pipefail
@@ -106,6 +112,7 @@ jobs:
           echo "unack_count=$UNACK_COUNT" >> "$GITHUB_OUTPUT"
 
       - name: Create reminder Issues in worker repos
+        timeout-minutes: 5
         if: steps.correlate.outputs.unack_count != '0'
         env:
           # PAT 필수 — 워커 repo 에 Issue 생성. GITHUB_TOKEN 은 본 repo 만 접근 가능
@@ -217,6 +224,7 @@ jobs:
           done
 
       - name: Self-report on failure
+        timeout-minutes: 3
         if: failure()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

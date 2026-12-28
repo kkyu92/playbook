@@ -28,6 +28,8 @@ jobs:
   re-trigger:
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
+    # 기본 360분 대신 — 멈추면 runner·concurrency 대기열을 6시간 붙잡는다 (cycle 1978, scripts/__tests__/job-timeout.test.mjs)
+    timeout-minutes: 5
     steps:
       - name: Find target bot PR head
         id: target

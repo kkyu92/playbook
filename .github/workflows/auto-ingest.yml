@@ -57,6 +57,8 @@ concurrency:
 jobs:
   auto-ingest:
     runs-on: ubuntu-latest
+    # 기본 360분 대신 — 멈추면 runner·concurrency 대기열을 6시간 붙잡는다 (cycle 1978, scripts/__tests__/job-timeout.test.mjs)
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -75,9 +77,11 @@ jobs:
           cache: "pnpm"
 
       - name: Install dependencies
+        timeout-minutes: 5
         run: pnpm install --frozen-lockfile
 
       - name: Auto-ingest — route by event type
+        timeout-minutes: 10
         env:
           EVENT_NAME: ${{ github.event_name }}
           DISPATCH_EVENT: ${{ github.event.action }}
@@ -641,6 +645,7 @@ jobs:
       # Critical Gap 1 방어 — auto-ingest 자체 실패 가시화 (silent drop 방지)
       # 실패 시 open hub-self-report Issue 가 있으면 코멘트, 없으면 신규 Issue 생성.
       - name: Self-report on failure
+        timeout-minutes: 3
         if: failure()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
