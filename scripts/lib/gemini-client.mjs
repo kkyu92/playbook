@@ -63,6 +63,25 @@ export function isDailyQuotaError(err) {
 }
 
 /**
+ * 재시도해도 결과가 같은 오류 분류 (cycle 1974).
+ * 모든 오류를 5회 × 키 수만큼 backoff 하면 키 2개만으로 대기 440s — notify-workers 작업 제한 5분을 넘겨
+ * 태깅 실패가 알림 채널 전체를 끊었다 (continue-on-error 는 job timeout 을 못 막음).
+ *
+ *   "fatal" — 다른 키로도 같다: 400 (키 오류 제외), 404 (모델 없음), 프롬프트 자체 차단 → 즉시 throw
+ *   "key"   — 이 키만의 문제: 401, 403, 400 API key invalid → backoff 없이 다음 키
+ *   "retry" — 그 외 (429 분당 한도, 5xx, 네트워크, 파싱·검증 실패, finishReason 중단)
+ */
+export function classifyGeminiError(err) {
+  const status = typeof err?.status === "number" ? err.status : undefined;
+  const msg = String(err?.message || err);
+  if (status === 401 || status === 403) return "key";
+  if (status === 400) return /API[ _]?key/i.test(msg) ? "key" : "fatal";
+  if (status === 404) return "fatal";
+  if (err?.response?.promptFeedback?.blockReason) return "fatal";
+  return "retry";
+}
+
+/**
  * Gemini 호출 + retry + JSON parse. Key/Model fallback 내장.
  *
  * 전환 우선순위:
@@ -121,6 +140,18 @@ export async function generateStructured({ prompt, responseSchema, parse, valida
       } catch (err) {
         lastErr = err;
         console.warn(`⚠️  [${label}] Attempt ${attempt + 1} (${MODEL}) failed: ${(err.message || "").slice(0, 300)}`);
+
+        const kind = classifyGeminiError(err);
+        if (kind === "fatal") {
+          throw new Error(`재시도 무의미한 오류 (status=${err?.status ?? "-"}) — ${err.message}`);
+        }
+        if (kind === "key") {
+          if (hasMoreKeys) {
+            console.log(`   🔑 [${label}] 키 거부 (status=${err?.status}) → fallback key 로 전환`);
+            break;
+          }
+          throw new Error(`All ${clients.length} keys rejected (model: ${MODEL}) — ${err.message}`);
+        }
 
         // Daily quota 감지 → 즉시 다음 key 전환 (backoff 무의미)
         if (hasMoreKeys && isDailyQuotaError(err)) {
