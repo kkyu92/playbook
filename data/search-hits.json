@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1557,
+  "totalInvocations": 1558,
   "skipped": 33,
-  "searched": 1524,
+  "searched": 1525,
   "hit": 853,
-  "noMatch": 671,
-  "lastUpdated": "2026-12-28T18:50:24.218Z",
+  "noMatch": 672,
+  "lastUpdated": "2026-12-28T18:54:44.275Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -972,6 +972,12 @@
       "timestamp": "2026-12-28T18:39:57.452Z",
       "topScore": 0.5285,
       "mode": "keyword"
+    },
+    {
+      "query": "Upstash rate-limit 요청 상한 무응답 로그인",
+      "timestamp": "2026-12-28T18:54:44.274Z",
+      "topScore": 0.4695,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1041,8 +1047,9 @@
     "continue-on-error job timeout-minutes 재시도 대기 합계 초과": 1,
     "fetch timeout AbortSignal 외부 호출 hang": 1,
     "워크플로 curl max-time 무응답 단계 제한": 1,
-    "gh api 요청 시간 제한 timeout-minutes 워크플로 job": 1
+    "gh api 요청 시간 제한 timeout-minutes 워크플로 job": 1,
+    "Upstash rate-limit 요청 상한 무응답 로그인": 1
   },
-  "keywordSearched": 336,
-  "totalQueries": 1601
+  "keywordSearched": 337,
+  "totalQueries": 1602
 }

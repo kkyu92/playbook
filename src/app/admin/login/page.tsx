@@ -23,8 +23,12 @@ export default function AdminLoginPage() {
 
       if (res.ok) {
         router.push("/admin");
-      } else {
+      } else if (res.status === 401) {
         setError("비밀번호가 틀렸습니다");
+      } else if (res.status === 429) {
+        setError("시도가 너무 많습니다. 잠시 후 다시 시도해주세요");
+      } else {
+        setError(`서버 오류 (${res.status}) — 잠시 후 다시 시도해주세요`);
       }
     } catch {
       setError("네트워크 오류가 발생했습니다");
