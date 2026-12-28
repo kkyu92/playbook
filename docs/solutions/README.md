@@ -106,6 +106,7 @@ docs/solutions/
 3. **`_compiled-truth.md` 는 최소 3건 부터** — 2건 까진 개별 entry 만. 3건 시 compiled-truth 작성 + 승격 검토.
 4. **Wiki entry 와 중복 금지** — Solution 은 "재발 시 응급 처치", Wiki 는 "일반화된 방법론". 내용 겹치면 하나로 합쳐 cross-link.
 5. **승격 후 archive 금지** — command/lib 로 올라가도 원본 solution 은 남겨둠 (pattern 추적 용).
+6. **새 solution 은 `_compiled-truth.md` 의 개별 목록에 링크로** — `scan-promotions`·`lint:wiki` 의 미반영 검사는 `](파일.md)` 링크만 반영으로 친다. 표나 본문에 이름만 적으면 미반영 (cycle 1979).
 
 ## 관련
 

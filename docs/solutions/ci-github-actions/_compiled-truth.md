@@ -2,12 +2,12 @@
 
 코드 게이트 승격: ✅ 완료 — `.claude/commands/ci-github-actions-guard.md` (2026-05-07, cycle 141)
 
-## 종합 (20건, 최종 갱신 2026-12-23)
+## 종합 (23건, 최종 갱신 2026-12-29)
 
 - **재발 횟수**: 28건+ (notify-workers 계열 4건 + billing-block 3 레포 + MockResult<T> type 재발 6건 + PR branch old-base audit 1건 + push race BRANCHED block 5건 + compareModels-shadow test sync gap 1건 + knip cleanup lockfile drift 1건 + worker unconditional inject test mismatch 5건 + issue body control chars jq parse 2건 + heredoc column-0 회귀 20+ 연속 + moneyball combo-check timeout 2건 + unpushed fix 재발 4건+)
 - **현재 최선 해결책**: `docs/solutions/ci-github-actions/` 개별 solution 참조
 - **코드 게이트 승격**: ✅ 완료 — `.claude/commands/ci-github-actions-guard.md` (2026-05-07)
-- **마지막 발생**: 2026-12-21 (봇이 병합한 Daily Ingest 글이 워커 태깅·알림에서 빠짐 — GITHUB_TOKEN 재귀 방지 3회째, cycle 1826)
+- **마지막 발생**: 2026-12-28 (요청·단계·job 상한 부재 4층 연속 — cycle 1975~1978, #23)
 - **승격 후 재발 추적 (2026-12-14, cycle 1680)**: 승격(2026-05-07) 이후 #11~#13 이 이 문서에 반영 안 된 채 쌓여 있었음 — 승격 스캔은 "승격 완료" 카테고리를 다시 안 보기 때문. `scripts/lib/solution-scan.mjs` 의 compiled-truth 미반영 검사가 `pnpm run lint:wiki` (Compiled Truth Drift) 와 `scan-promotions` 에 노출.
 
 ### 주요 교훈 요약
@@ -35,6 +35,8 @@
 | 19 | 봇 PR 재발화 chain(`ai-review-chain`)에 멈춤 조건이 없어, Test Gate 실패한 Journal PR 에 auto-ingest 가 끝날 때마다 같은 내용의 빈 커밋 + 실패 코멘트가 쌓임 (#5485: 커밋 100·코멘트 377). chain 은 매번 success | 대상 PR HEAD 가 이미 재발화 커밋이면 skip (입력이 바뀔 때만 재시도). 막힌 PR 은 stale PR 경보가 알림. 게이트: `ai-review-chain-step.test.mjs` | 4회 (PR #5456/#5461/#5485/#5951, 2026-11-02~12-10, cycle 1805) — `2026-12-20-ai-review-chain-refired-failing-bot-pr` |
 | 20 | 봇(`ai-review.yml`, GITHUB_TOKEN)이 squash 병합한 Daily Ingest 글 17건이 notify-workers push 트리거를 못 깨워 태깅·알림에서 통째로 빠짐. 다음 사람 push 의 before 는 이미 병합 뒤라 범위 밖 | 병합 step 이 SHA 를 출력하고 바로 뒤에서 `gh workflow run notify-workers.yml -f base_sha=<sha>~1` (dispatch 는 GITHUB_TOKEN 으로도 실행됨). 게이트: `notify-workers-trigger.test.mjs` | GITHUB_TOKEN 재귀 방지 3회째 (Vercel 배포 · ai-review · notify-workers), cycle 1826 — `2026-12-21-bot-merge-skips-notify-workers` |
 | 21 | `workers.config.json` 의 `registered`(알림 대상)와 `workers` 맵(저장소)이 어긋나면 notify-workers 는 warning 후 skip 으로 success, PAT 안내는 그 저장소를 조용히 뺌. 검사 없음 (잠복) | repo 못 찾은 워커를 실패로 모아 self-report, PAT 안내 맨 앞에 경고. 게이트: `pat-required-access.test.mjs` 등록부 대조 (두 목록 키 일치) | 등록부 복제 목록 누락 계열 4회째 (12-14 하드코딩 표 · 1876 scout · 1877 관제탑), cycle 1880 — `2026-12-24-worker-registry-two-lists-silent-skip` |
+| 22 | 로컬 `gh` 2.67 이 새 run 로그 압축 형식(잡당 파일 1개)을 못 읽어 `gh run view --log`/`--log-failed` 가 오류 없이 0 바이트. self-report 이슈가 안내하는 명령 그대로라 "로그 없음" 으로 보임 | `brew upgrade gh` (2.108 은 정상). 못 올리면 잡 로그 API (`actions/jobs/<id>/logs`). 자동 게이트 없음 — 소비자가 사람·사이클 세션뿐 (러너 gh 는 최신) | 3회 (cycle 1795·1944 우회만, 1947 원인 확인) — `2026-12-27-gh-run-view-log-empty-old-gh` |
+| 23 | 외부 호출·단계·job 에 상한이 없어 무응답 하나가 바깥 제한을 통째로 먹음 — SDK 요청(키당 약 29분), curl(360분), continue-on-error 단계(뒤 PR·알림 단계 잘림), job 12개(360분, auto-ingest 대기열까지 6시간). job 제한 초과 = 취소라 `failure()` 알림도 안 돎 | 층마다 안쪽 상한 + 상한 초과를 실패 경로로 처리(`\|\| true` + `000`). 게이트 4개: `job-timeout` · `continue-on-error-timeout` · `gemini-key-workflows` · `gemini-client` 테스트 | 4회 연속 (cycle 1975→1976→1977→1978, 전부 실물 대조로 발견) — `2026-12-29-missing-upper-bound-request-step-job` |
 
 ### 메타 패턴
 
@@ -49,6 +51,8 @@
 5. **외부 API JSON 신뢰 금지**: GitHub API (`gh issue list --json`) 등 외부 source JSON 은 spec 위반 (제어문자 미escape) 가능. `jq` 직접 파싱 전 sanitization 레이어 필수. Python `json.loads(strict=False)` + regex strip 이 실용적 패턴.
 
 6. **운영 정책 전환이 의존 장치를 조용히 고사시킴**: 정책(Push 정책 2026-05-12)이 바뀌면 그 정책의 산출물(PR 이벤트, 작은 push 단위)을 전제로 한 워크플로·지표가 실패가 아니라 *0회 실행* 또는 *빈 결과 success* 로 멈춘다 — run 이 없으니 경보도 없다. 정책 전환 시 `grep -l pull_request .github/workflows/` + `fetch-depth` + `|| true` 점검. #14 이후 PR 전용 트리거는 vitest 게이트가 자동 차단.
+
+7. **기본 상한이 "무한" 이면 바깥 제한이 실제 상한이 되고, 바깥 제한은 알림을 지운다**: curl·job(360분)·Node fetch(300s)·SDK 재시도는 안쪽에 상한을 안 두면 무응답 하나로 단계·job 제한까지 간다. job 제한 초과는 취소라 `failure()` 알림이 안 돌고, 단계 제한 초과는 뒤 단계를 자른다 — "느림" 이 아니라 조용한 누락. 상한을 넣을 땐 상한 초과가 만드는 새 실패 경로(`bash -e`)도 같이 처리. #23 이 네 층(SDK·curl·단계·job)에서 연속 발견, 전부 실패 신호 없이 실물 대조로만 나왔다.
 
 ## 개별 솔루션 목록
 
@@ -72,6 +76,9 @@
 18. [2026-12-17 — monthly workflow failed unnoticed, issue body limit](2026-12-17-monthly-workflow-failed-unnoticed-issue-body-limit.md) — 월 1회 작업 실패를 45일간 모름. 게이트: `find-failing-workflows.mjs` (cycle 1755)
 19. [2026-12-20 — ai-review-chain refired failing bot PR](2026-12-20-ai-review-chain-refired-failing-bot-pr.md) — 멈춤 조건 없는 재발화 chain 이 막힌 봇 PR 에 커밋 100·코멘트 377 (cycle 1805)
 20. [2026-12-21 — bot merge skips notify-workers](2026-12-21-bot-merge-skips-notify-workers.md) — GITHUB_TOKEN 병합이 push 트리거를 못 깨워 Daily Ingest 글 17건 태깅·알림 누락 (cycle 1826)
+21. [2026-12-24 — worker registry two lists silent skip](2026-12-24-worker-registry-two-lists-silent-skip.md) — 등록부 두 목록 불일치로 워커가 경고만 남기고 빠짐. 등록부 대조 게이트 (cycle 1880)
+22. [2026-12-27 — gh run view log empty (old gh)](2026-12-27-gh-run-view-log-empty-old-gh.md) — 로컬 gh 2.67 이 새 로그 압축 형식을 못 읽어 빈 출력 (cycle 1947)
+23. [2026-12-29 — missing upper bound (request/step/job)](2026-12-29-missing-upper-bound-request-step-job.md) — 상한 부재 4층 연속, 게이트 4개 (cycle 1975~1978, 기록 1979)
 
 ## 승격 후보 분석
 
@@ -97,3 +104,5 @@
 > 2026-12-23 게이트 판단 (cycle 1863) — #20 의 게이트는 `pulls.merge(` 로 병합하는 job 만 봤다. GITHUB_TOKEN 으로 main 에 직접 `git push` 하는 job 이 4개 더 있는데 (auto-ingest · curate-routine · weekly-report · notify-workers) 검사 밖이었다. 실측: weekly-report 52주차(`6628c7df`)는 run #70 의 base 보다 앞이라 실제로 범위 밖이었고, 1826 이 수동으로 `workers: []` 태깅. 4개 모두 지금은 알림이 필요 없다 (main 직접 push 는 raw-sources/ 만이거나, 워커 대상이 아닌 reports/). 그래서 dispatch 를 넣지 않고 `notify-workers-trigger.test.mjs` 에 "main 에 push 하는 job 은 dispatch 하거나 `MAIN_PUSH_EXEMPT` 에 이유를 적는다" 검사를 추가했다 — 새 워크플로가 content/ 를 main 에 push 하면 이유 없이는 통과 못 한다. 가짜 워크플로로 실패 확인.
 >
 > 같은 날 발견: 이 문서의 표에 #15~#17 행이, 목록에 #19 가 빠져 있었다. 미반영 검사(`findUnreflected`)는 파일명이 본문 어디든 한 번 나오면 통과라서, 목록에만 있고 표에 없는 경우를 못 잡는다. 표와 목록을 둘 다 강제할지는 아직 정하지 않음 (지금은 손으로 맞춤).
+>
+> 2026-12-29 (cycle 1979) — 같은 누락 2회째: #21 이 표 행 끝에 이름만 있고 목록에서 빠졌는데 통과. 목록 쪽은 강제로 바꿨다 — `findUnreflected` 가 `](파일.md)` 링크만 반영으로 친다 (모든 카테고리가 이미 목록에 링크를 걸고 있어 기존 문서는 그대로 통과, 옛 문서에 돌리면 #21·#22 를 잡음). 표 행은 파일명을 안 쓰는 카테고리가 대부분이라 (5개 중 ci 만 일부) 강제하지 않는다.

@@ -31,15 +31,15 @@ function escapeRegExp(s) {
 }
 
 /**
- * compiled-truth 본문에 파일명(확장자 제외)이 안 나오는 솔루션 목록. compiled-truth 없으면 [] (작성 전 단계는 승격 스캔 몫).
- * 이름 뒤에 글자·숫자·하이픈이 이어지면 다른 파일 이름의 앞부분일 뿐이라 언급으로 치지 않는다
- * (cycle 1942: `2026-12-01-hydration` 이 `2026-12-01-hydration-mismatch` 안에 들어 있어 반영된 것으로 판정됐다).
+ * compiled-truth 에 `](파일.md)` 링크가 없는 솔루션 목록. compiled-truth 없으면 [] (작성 전 단계는 승격 스캔 몫).
+ * 이름만 언급한 것은 반영으로 치지 않는다 — cycle 1979 에 #21 이 표 행에 이름만 있고 개별 목록에서 빠졌는데 통과했다.
+ * 링크는 괄호까지 맞춰 보므로 다른 파일 이름의 앞부분(cycle 1942 `hydration` ⊂ `hydration-mismatch`)도 걸리지 않는다.
  */
 export function findUnreflected(solutionFiles, compiledTruth) {
   if (typeof compiledTruth !== "string") return [];
   return solutionFiles.filter((f) => {
-    const name = escapeRegExp(f.replace(/\.md$/, ""));
-    return !new RegExp(`(?<![\\w-])${name}(?![\\w-])`).test(compiledTruth);
+    // 링크 `](파일.md)` / `](./파일.md)` 만 반영으로 친다 (cycle 1979 — 이름 언급만으로는 목록 누락을 못 잡음)
+    return !new RegExp(`\\]\\((?:\\./)?${escapeRegExp(f)}\\)`).test(compiledTruth);
   });
 }
 
