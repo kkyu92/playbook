@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getFullManifest } from "@/lib/content";
 import { frontmatterSchema } from "@/lib/schema";
-import { createFile, GitHubFileError } from "@/lib/github";
+import { createFile, GitHubFileError, writeTimedOut } from "@/lib/github";
 import { slugFromTitle } from "@/lib/entry-slug";
 import matter from "gray-matter";
 import { readJsonObject } from "@/lib/request-body";
@@ -59,6 +59,13 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     // manifest 는 빌드 시점 기준이라 그 뒤 발행한 글은 GitHub 422 로만 드러난다
     if (err instanceof GitHubFileError && err.status === 422) return exists();
+    // 시간 초과면 GitHub 에 이미 만들어졌을 수 있다 — 재시도하면 422 '같은 이름' 이 나오므로 확인부터 안내 (cycle 1980)
+    if (writeTimedOut(err)) {
+      return NextResponse.json(
+        { error: `GitHub 응답이 늦어 생성됐는지 확인하지 못했습니다. GitHub 의 ${filePath} 를 확인한 뒤 다시 시도하세요.` },
+        { status: 504 }
+      );
+    }
     console.error("[Admin] 엔트리 생성 실패:", (err as Error).message);
     return NextResponse.json(
       { error: "서버 오류가 발생했습니다." },

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { frontmatterSchema } from "@/lib/schema";
-import { getFileFromGitHub, updateFile, deleteFile, GitHubFileError } from "@/lib/github";
+import { getFileFromGitHub, updateFile, deleteFile, GitHubFileError, writeTimedOut } from "@/lib/github";
 import matter from "gray-matter";
 import { readJsonObject } from "@/lib/request-body";
 import { slugFromParams } from "@/lib/slug-params";
@@ -9,13 +9,19 @@ const badSlug = () => NextResponse.json({ error: "잘못된 글 경로입니다.
 
 // 화면을 연 뒤 다른 곳(자동 커밋·다른 탭)에서 파일이 바뀌면 GitHub 가 sha 불일치로 409 를 준다.
 // 이전에는 500 '서버 오류' 로 보여 무엇을 해야 할지 알 수 없었다 (cycle 1907).
+// GitHub 가 30초 안에 답하지 않으면 반영 여부를 모른다. '서버 오류' 로 보이면 바로 재시도해 409 를 받는다 (cycle 1980).
 const conflict = (err: unknown) =>
   err instanceof GitHubFileError && err.status === 409
     ? NextResponse.json(
         { error: "다른 곳에서 이 글이 먼저 바뀌었습니다. 새로고침해 최신 내용을 불러온 뒤 다시 시도하세요." },
         { status: 409 }
       )
-    : null;
+    : writeTimedOut(err)
+      ? NextResponse.json(
+          { error: "GitHub 응답이 늦어 반영됐는지 확인하지 못했습니다. 새로고침해 최신 상태를 확인한 뒤 다시 시도하세요." },
+          { status: 504 }
+        )
+      : null;
 
 // GET: 단일 엔트리 (GitHub에서 최신 + SHA)
 export async function GET(

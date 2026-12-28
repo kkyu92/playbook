@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1556,
+  "totalInvocations": 1557,
   "skipped": 33,
-  "searched": 1523,
-  "hit": 852,
+  "searched": 1524,
+  "hit": 853,
   "noMatch": 671,
-  "lastUpdated": "2026-12-28T18:46:33.304Z",
+  "lastUpdated": "2026-12-28T18:50:24.218Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -571,7 +571,8 @@
     "infrastructure/agent-shell-command-execution-guardrail-strengthening": 1,
     "harness-engineering/llm-attack-code-guard-test-hardening-strategies": 1,
     "harness-engineering/llm-api-performance-optimization-patterns": 2,
-    "harness-engineering/llm-tooling-harness-complex-api-integration": 1
+    "harness-engineering/llm-tooling-harness-complex-api-integration": 1,
+    "solutions/ci-github-actions/2026-12-29-missing-upper-bound-request-step-job": 1
   },
   "noMatchQueries": [
     {
@@ -1042,6 +1043,6 @@
     "워크플로 curl max-time 무응답 단계 제한": 1,
     "gh api 요청 시간 제한 timeout-minutes 워크플로 job": 1
   },
-  "keywordSearched": 335,
-  "totalQueries": 1600
+  "keywordSearched": 336,
+  "totalQueries": 1601
 }

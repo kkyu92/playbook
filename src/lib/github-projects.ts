@@ -45,6 +45,9 @@ export interface ProjectStatus {
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 
+/** 카드 1장 조회 상한. 실패는 카드에 '못 읽음' 으로 표시되므로 길게 기다릴 이유가 없다. */
+export const PROJECTS_FETCH_TIMEOUT_MS = 10_000;
+
 type FetchResult = { data: unknown; failure: string | null };
 
 // 실패를 null 로 뭉개면 관제탑 카드가 안내 없이 빈 칸이 된다 (토큰 만료 401·저장소 이름 오타 404·한도 403).
@@ -57,6 +60,8 @@ async function githubFetch(endpoint: string): Promise<FetchResult> {
         Accept: "application/vnd.github+json",
       },
       next: { revalidate: 300 }, // ISR 5분
+      // 상한이 없으면 무응답 1건이 관제탑 페이지 렌더를 Vercel 함수 제한(300s)까지 붙잡는다 (cycle 1980, lib/github.ts 와 같은 결함)
+      signal: AbortSignal.timeout(PROJECTS_FETCH_TIMEOUT_MS),
     });
 
     if (!res.ok) return { data: null, failure: String(res.status) };

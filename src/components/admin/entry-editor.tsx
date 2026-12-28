@@ -198,8 +198,9 @@ export function EntryEditor({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ frontmatter: fm, content }),
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "생성 실패");
+        // 함수 시간 초과(504)·게이트웨이 오류는 JSON 이 아닌 텍스트라 res.json() 이 SyntaxError 를 낸다 (cycle 1980)
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `생성 실패 (${res.status})`);
         setDirty(false);
         router.push("/admin");
       } else {
@@ -208,8 +209,8 @@ export function EntryEditor({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ frontmatter: fm, content, sha }),
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "수정 실패");
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `수정 실패 (${res.status})`);
         setSha(data.sha);
         setDirty(false);
       }

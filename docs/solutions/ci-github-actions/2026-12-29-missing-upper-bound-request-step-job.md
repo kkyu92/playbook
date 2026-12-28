@@ -45,7 +45,7 @@
 
 게이트 밖 (2026-12-29 grep):
 - curl `--max-time` 검사는 Gemini 두 워크플로만 본다. 지금 다른 워크플로에 curl 은 없다 — 새로 생기면 검사가 안 본다
-- `src/lib/github.ts` 등 서버 코드 `fetch` 에 signal 이 없다. Vercel 함수 제한(기본 300s)이 바깥 상한이라 6시간 형태는 아니지만, 관리자 화면 저장이 최대 300s 매달릴 수 있는지는 대조하지 않았다
+- 서버 코드 `fetch`: `src/lib/github.ts` (관리자 저장, 30s) 와 `src/lib/github-projects.ts` (관제탑, 10s) 는 cycle 1980 에 상한 추가 — 응답 없는 서버에서 20s 넘게 대기, 저장 화면은 Vercel 300s 뒤 504 텍스트를 `res.json()` 이 못 읽어 `Unexpected token` 을 보여 주던 구조. 게이트 `tests/github-timeout.test.ts` (accept 만 하는 실제 서버). 쓰기 시간 초과는 반영됐을 수도 있어 500 이 아니라 504 "새로고침 후 확인" 안내. 다른 서버 `fetch` 가 새로 생기면 이 검사는 안 본다
 
 손으로 재현하는 법: 응답하지 않는 로컬 서버(`nc -l` 또는 accept 만 하는 node 서버)로 대상 주소를 바꿔 실제 코드를 돌리고, 끝나는 시간과 뒤 단계(결과 출력·알림)가 실행되는지 본다.
 
