@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1558,
+  "totalInvocations": 1559,
   "skipped": 33,
-  "searched": 1525,
-  "hit": 853,
+  "searched": 1526,
+  "hit": 854,
   "noMatch": 672,
-  "lastUpdated": "2026-12-28T18:54:44.275Z",
+  "lastUpdated": "2026-12-28T18:58:37.836Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -572,7 +572,8 @@
     "harness-engineering/llm-attack-code-guard-test-hardening-strategies": 1,
     "harness-engineering/llm-api-performance-optimization-patterns": 2,
     "harness-engineering/llm-tooling-harness-complex-api-integration": 1,
-    "solutions/ci-github-actions/2026-12-29-missing-upper-bound-request-step-job": 1
+    "solutions/ci-github-actions/2026-12-29-missing-upper-bound-request-step-job": 1,
+    "infrastructure/nextjs-og-imagereponse-edge-dynamic-social-card": 1
   },
   "noMatchQueries": [
     {
@@ -1050,6 +1051,6 @@
     "gh api 요청 시간 제한 timeout-minutes 워크플로 job": 1,
     "Upstash rate-limit 요청 상한 무응답 로그인": 1
   },
-  "keywordSearched": 337,
-  "totalQueries": 1602
+  "keywordSearched": 338,
+  "totalQueries": 1603
 }

@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 import { CATEGORY_COLORS, CATEGORY_LABELS } from "@/lib/schema";
+import { loadOgFont } from "@/lib/og-font";
 
 export const runtime = "edge";
 
@@ -11,27 +12,11 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const title = searchParams.get("title") || "Playbook Hub";
   const category = searchParams.get("category") || "";
-  const accentColor = CATEGORY_COLORS[category] || PALETTE.accent;
-  const categoryLabel = CATEGORY_LABELS[category] || "";
+  // 쿼리값으로 객체를 바로 읽으면 constructor·toString 같은 프로토타입 키가 함수를 돌려줘 렌더가 500 으로 끊긴다 (cycle 1982).
+  const accentColor = Object.hasOwn(CATEGORY_COLORS, category) ? CATEGORY_COLORS[category] : PALETTE.accent;
+  const categoryLabel = Object.hasOwn(CATEGORY_LABELS, category) ? CATEGORY_LABELS[category] : "";
 
-  let font: ArrayBuffer | undefined;
-  try {
-    const fontRes = await fetch(
-      "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@700&display=swap"
-    );
-    const css = await fontRes.text();
-    const fontUrlMatch = css.match(/url\(([^)]+)\)/);
-    if (fontUrlMatch) {
-      const fontDataRes = await fetch(fontUrlMatch[1]);
-      if (!fontDataRes.ok) throw new Error(`Font CDN ${fontDataRes.status}`);
-      font = await fontDataRes.arrayBuffer();
-    }
-  } catch (err) {
-    console.warn(
-      "[og] Google Fonts fetch failed (system font fallback):",
-      err,
-    );
-  }
+  const font = await loadOgFont();
 
   return new ImageResponse(
     (
