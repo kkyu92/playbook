@@ -49,6 +49,40 @@ describe("extractExamplePackages", () => {
     expect(names(block("sh", code))).toEqual(["pypi:torch", "npm:left-pad"]);
   });
 
+  it("일회 실행 명령(dlx·exec·bun x)은 첫 패키지만 — 뒤는 그 명령의 인자다 (cycle 1989)", () => {
+    // shadcn 블록 이름(sidebar-07)은 npm 에 없어 정상 예제가 "없는 패키지" 로 거부됐다
+    const code = [
+      "pnpm dlx shadcn@latest add sidebar-07",
+      "yarn dlx create-hono my-app",
+      "npm exec -- prisma-kysely generate",
+      "bun x cowsay hello",
+      "uv tool run ruff check .",
+    ].join("\n");
+    expect(names(block("bash", code))).toEqual([
+      "npm:shadcn", "npm:create-hono", "npm:prisma-kysely", "npm:cowsay", "pypi:ruff",
+    ]);
+  });
+
+  it("create 명령은 create-<이름> 패키지를 실행한다, 전역 설치·도구 설치도 본다 (cycle 1989)", () => {
+    const code = [
+      "npm create vite@latest my-app -- --template react",
+      "pnpm create @vitejs/app demo",
+      "yarn create @scope",
+      "npm init -y",
+      "yarn global add flats-cli",
+      "uv tool install ruff",
+    ].join("\n");
+    expect(names(block("bash", code))).toEqual([
+      "npm:create-vite", "npm:@vitejs/create-app", "npm:@scope/create", "npm:flats-cli", "pypi:ruff",
+    ]);
+  });
+
+  it("npm 의 --workspace/-w 값은 패키지가 아니다 (cycle 1989)", () => {
+    expect(names(block("bash", "npm install --workspace web lodash\nnpm i -w packages/api zod"))).toEqual([
+      "npm:lodash", "npm:zod",
+    ]);
+  });
+
   it("본문 인라인 코드의 설치 명령도 본다, 글 설명과 text 블록은 보지 않는다", () => {
     expect(names("`pip install CTX` 로 설치한다. npm install 은 생략.")).toEqual(["pypi:ctx"]);
     expect(names(block("text", "npm install nope"))).toEqual([]);

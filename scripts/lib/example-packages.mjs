@@ -14,10 +14,13 @@ import { extractCodeBlocks } from "./code-syntax.mjs";
 const JS_LANGS = new Set(["js", "jsx", "mjs", "cjs", "javascript", "ts", "tsx", "typescript"]);
 const SHELL_LANGS = new Set(["bash", "sh", "shell", "zsh", "console"]);
 const IMPORT_RE = /(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\s*\(\s*)(["'])([^"'\n]+)\1/g;
+// 그룹: 1 npm 설치 / 2 npm 일회 실행 / 3 npm create / 4 PyPI 설치 / 5 PyPI 일회 실행 / 6 인자.
+// 일회 실행(npx·dlx·exec·bun x)은 첫 단어만 패키지다 — 뒤는 그 명령의 인자 (cycle 1989: pnpm dlx 를 설치로
+// 읽어 `shadcn add sidebar-07` 의 블록 이름을 npm 패키지로 조회, 404 로 정상 예제를 거부했다).
 const INSTALL_RE =
-  /(?:^|[\s$`(])(?:(npm\s+(?:install|i|add)|pnpm\s+(?:add|install|i|dlx)|yarn\s+add|bun\s+add)|(npx|bunx)|(pip3?\s+install|uv\s+add|uv\s+pip\s+install|pipx\s+install)|(uvx|pipx\s+run))(?=\s)([^\n`&|;#)]*)/g;
+  /(?:^|[\s$`(])(?:(npm\s+(?:install|i|add)|pnpm\s+(?:add|install|i)|yarn\s+(?:global\s+)?add|bun\s+add)|(npx|bunx|bun\s+x|pnpm\s+dlx|yarn\s+dlx|npm\s+exec)|((?:npm|pnpm|yarn|bun)\s+(?:create|init))|(pip3?\s+install|uv\s+add|uv\s+pip\s+install|uv\s+tool\s+install|pipx\s+install)|(uvx|pipx\s+run|uv\s+tool\s+run))(?=\s)([^\n`&|;#)]*)/g;
 const VALUE_OPTIONS = new Set([
-  "--registry", "--prefix", "--index-url", "-i", "--extra-index-url", "--find-links", "-f",
+  "--workspace", "--registry", "--prefix", "--index-url", "-i", "--extra-index-url", "--find-links", "-f",
   "-t", "--target", "-r", "--requirement", "-c", "--constraint", "-e", "--editable", "--python", "--filter",
 ]);
 const NPM_NAME = /^(@[a-z0-9][\w.-]*\/[a-z0-9][\w.-]*|[a-z0-9][\w.-]*)(@[^\s/]+)?$/;
@@ -31,17 +34,17 @@ function fromSpecifier(spec) {
   return NPM_NAME.test(name) ? name : null;
 }
 
-function fromInstallArgs(args, { registry, single }) {
+function fromInstallArgs(args, { registry, single, create = false }) {
   const out = [];
   const words = args.trim().split(/\s+/).filter(Boolean).map((w) => w.replace(/^["']|["']$/g, ""));
   for (let i = 0; i < words.length; i++) {
     const w = words[i];
     if (w.startsWith("-")) {
-      // npm 의 -i 는 값이 없다
-      if (VALUE_OPTIONS.has(w) && !(registry === "npm" && /^-[a-z]$/.test(w))) i++;
+      // npm 의 -i 는 값이 없다, -w 는 워크스페이스 이름을 받는다
+      if (registry === "npm" ? w === "-w" || (VALUE_OPTIONS.has(w) && !/^-[a-z]$/.test(w)) : VALUE_OPTIONS.has(w)) i++;
       continue;
     }
-    const m = (registry === "npm" ? NPM_NAME : PYPI_NAME).exec(w);
+    const m = (registry === "npm" ? NPM_NAME : PYPI_NAME).exec(w) ?? (create ? /^(@[a-z0-9][\w.-]*)(@[^\s/]+)?$/.exec(w) : null);
     if (m && !/\.(txt|tgz|whl|toml|gz)$/.test(w)) {
       out.push(registry === "npm" ? m[1] : m[1].toLowerCase().replace(/[-_.]+/g, "-"));
     }
@@ -50,14 +53,23 @@ function fromInstallArgs(args, { registry, single }) {
   return out;
 }
 
+/** `npm create x` 는 create-x, `@scope` 는 @scope/create, `@scope/x` 는 @scope/create-x 를 실행한다 */
+function createPackage(name) {
+  if (!name.startsWith("@")) return `create-${name}`;
+  const [scope, rest] = name.split("/");
+  return rest ? `${scope}/create-${rest}` : `${scope}/create`;
+}
+
 /** @returns {{registry: "npm"|"pypi", name: string}[]} 등장 순, 중복 제거 */
 export function extractExamplePackages(body) {
   const found = new Map();
   const add = (registry, name) => name && found.set(`${registry}:${name}`, { registry, name });
   const scanInstall = (text) => {
-    for (const [, npm, npx, _pip, uvx, args] of text.matchAll(INSTALL_RE)) {
-      const registry = npm || npx ? "npm" : "pypi";
-      for (const n of fromInstallArgs(args, { registry, single: Boolean(npx || uvx) })) add(registry, n);
+    for (const [, npm, npx, create, _pip, uvx, args] of text.matchAll(INSTALL_RE)) {
+      const registry = npm || npx || create ? "npm" : "pypi";
+      for (const n of fromInstallArgs(args, { registry, single: Boolean(npx || create || uvx), create: Boolean(create) })) {
+        add(registry, create ? createPackage(n) : n);
+      }
     }
   };
   for (const { lang, code } of extractCodeBlocks(body)) {

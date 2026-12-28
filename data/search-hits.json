@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1566,
+  "totalInvocations": 1567,
   "skipped": 33,
-  "searched": 1533,
+  "searched": 1534,
   "hit": 856,
-  "noMatch": 677,
-  "lastUpdated": "2026-12-28T19:21:00.375Z",
+  "noMatch": 678,
+  "lastUpdated": "2026-12-28T19:23:15.982Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -1009,6 +1009,12 @@
       "timestamp": "2026-12-28T19:21:00.375Z",
       "topScore": 0.4662,
       "mode": "keyword"
+    },
+    {
+      "query": "예제 코드 패키지 이름 검사 scoped extras",
+      "timestamp": "2026-12-28T19:23:15.981Z",
+      "topScore": 0.4631,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1084,8 +1090,9 @@
     "ingest 무인자 자동 스캔 미처리 raw 0건 archive": 1,
     "raw-archive 같은 이름 raw 삭제 basename 충돌": 1,
     "raw_source basename 비교 같은 이름 다른 파일": 1,
-    "종료된 모델 ID 검사 Bedrock 접미사": 1
+    "종료된 모델 ID 검사 Bedrock 접미사": 1,
+    "예제 코드 패키지 이름 검사 scoped extras": 1
   },
-  "keywordSearched": 345,
-  "totalQueries": 1610
+  "keywordSearched": 346,
+  "totalQueries": 1611
 }
