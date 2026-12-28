@@ -46,8 +46,10 @@ while [ $# -gt 0 ]; do
 done
 if [[ "$url" == *":generateContent"* ]]; then
   echo "$url" >> "$FAKE_LOG"
+  if [ -n "$FAKE_GEN_NETFAIL" ]; then printf '000'; exit 28; fi
   printf '%s' "$FAKE_GEN_BODY" > "$out"; printf '%s' "$FAKE_GEN_CODE"
 else
+  if [ -n "$FAKE_LIST_NETFAIL" ]; then printf '000'; exit 28; fi
   printf '%s' '{"models":[{},{}]}' > "$out"; printf '%s' "\${FAKE_LIST_CODE:-200}"
 fi
 `,
@@ -79,6 +81,19 @@ function run(script, env) {
   const urls = fs.existsSync(log) ? fs.readFileSync(log, "utf-8").trim().split("\n") : [];
   return { code: r.status, stdout: r.stdout, urls, output: fs.readFileSync(out, "utf-8") };
 }
+
+// cycle 1977: curl 은 기본 제한 시간이 없다. 워크플로의 모든 curl 은 --max-time 을 갖고, job 에는 timeout-minutes 가 있어야 한다
+describe("Gemini 점검 워크플로의 제한 시간", () => {
+  const runs = (doc) => Object.values(doc.jobs).flatMap((j) => j.steps.map((s) => s.run || ""));
+  it.each([["smoke", smoke], ["health", health]])("%s — curl 마다 --max-time", (_, doc) => {
+    const calls = runs(doc).join("\n").split(/\bcurl\s+(?=-)/).slice(1);
+    expect(calls.length).toBeGreaterThan(0);
+    for (const c of calls) expect(c.split(/\)|\n\s*\n/)[0]).toContain("--max-time");
+  });
+  it.each([["smoke", smoke], ["health", health]])("%s — job 마다 timeout-minutes", (_, doc) => {
+    for (const [id, j] of Object.entries(doc.jobs)) expect(typeof j["timeout-minutes"], id).toBe("number");
+  });
+});
 
 describe("주 모델 ID 동기화", () => {
   it("두 워크플로의 GEMINI_MODEL 이 gemini-client.mjs 의 MODEL 과 같다", () => {
@@ -117,6 +132,17 @@ describe("smoke-test-gemini-keys — 주 모델 호출", () => {
     expect(run(script, { FAKE_GEN_CODE: "503" }).code).toBe(0);
   });
 
+  // cycle 1977: 요청 상한이 없어 무응답이면 job 기본 6시간까지 대기, 접속 실패(curl exit≠0)는
+  // bash -e 로 단계가 첫 키에서 끊겨 나머지 키를 못 봤다
+  it("접속 실패·시간 초과는 키 문제가 아니고 나머지 키도 본다", () => {
+    const gen = run(script, { FAKE_GEN_CODE: "200", FAKE_GEN_NETFAIL: "1" });
+    expect(gen.code).toBe(0);
+    expect(gen.urls).toHaveLength(2);
+    const list = run(script, { FAKE_GEN_CODE: "200", FAKE_LIST_NETFAIL: "1" });
+    expect(list.code).toBe(0);
+    expect(list.stdout).toContain("=== FALLBACK ===");
+  });
+
   it("listModels 가 실패해도 나머지 키를 계속 보고 마지막에 실패한다", () => {
     const r = run(script, { FAKE_GEN_CODE: "200", FAKE_LIST_CODE: "403" });
     expect(r.code).not.toBe(0);
@@ -140,6 +166,14 @@ describe("gemini-key-health — 주 모델 호출", () => {
     const daily = run(script, { FAKE_GEN_CODE: "429", FAKE_GEN_BODY: quota429(250) });
     expect(daily.output).toMatch(/^unhealthy=$/m);
     expect(daily.output).toContain("QUOTA_EXCEEDED");
+  });
+
+  it("접속 실패·시간 초과는 unhealthy 가 아니고 나머지 키도 보고 결과를 남긴다", () => {
+    const r = run(script, { FAKE_GEN_CODE: "200", FAKE_GEN_NETFAIL: "1" });
+    expect(r.code).toBe(0);
+    expect(r.urls).toHaveLength(2);
+    expect(r.output).toMatch(/^unhealthy=$/m);
+    expect(r.output).toContain("FALLBACK: ⏳");
   });
 
   it("주 모델 404 면 unhealthy 로 보고한다", () => {

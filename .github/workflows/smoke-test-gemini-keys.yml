@@ -21,6 +21,7 @@ env:
 jobs:
   smoke:
     runs-on: ubuntu-latest
+    timeout-minutes: 15  # 키 4개 × (listModels 60s + 주 모델 60s)
     steps:
       - name: 키 sanity — non-empty + 서로 distinct
         env:
@@ -75,11 +76,17 @@ jobs:
           test_model() {
             local name=$1 key=$2
             local CODE
-            CODE=$(curl -s -o /tmp/r.json -w "%{http_code}" \
+            # 상한 필수 + 접속 실패 시 bash -e 로 단계가 끊기지 않게 || true (cycle 1977)
+            rm -f /tmp/r.json
+            CODE=$(curl -s -o /tmp/r.json -w "%{http_code}" --connect-timeout 10 --max-time 60 \
               -X POST -H "Content-Type: application/json" \
               "https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=$key" \
-              -d '{"contents":[{"parts":[{"text":"Reply OK."}]}]}')
+              -d '{"contents":[{"parts":[{"text":"Reply OK."}]}]}') || true
+            CODE=${CODE:-000}
             case "$CODE" in
+              000)
+                echo "  ⏳ $GEMINI_MODEL: 접속 실패·시간 초과 — 네트워크 문제, 키 판단 불가 (재실행)"
+                ;;
               200)
                 echo "  ✅ $GEMINI_MODEL: HTTP 200"
                 ;;
@@ -115,8 +122,14 @@ jobs:
             echo "=== $name ==="
 
             local CODE
-            CODE=$(curl -s -o /tmp/m.json -w "%{http_code}" \
-              "https://generativelanguage.googleapis.com/v1beta/models?key=$key")
+            rm -f /tmp/m.json
+            CODE=$(curl -s -o /tmp/m.json -w "%{http_code}" --connect-timeout 10 --max-time 60 \
+              "https://generativelanguage.googleapis.com/v1beta/models?key=$key") || true
+            CODE=${CODE:-000}
+            if [ "$CODE" = "000" ]; then
+              echo "  ⏳ listModels: 접속 실패·시간 초과 — 네트워크 문제, 키 판단 불가 (재실행)"
+              return 0
+            fi
             if [ "$CODE" != "200" ]; then
               echo "::error::[$name] listModels 실패 (HTTP $CODE) — auth / API disabled 의심"
               head -c 500 /tmp/m.json; echo
@@ -148,6 +161,7 @@ jobs:
           - ✅ 주 모델 200 — 키 정상 작동
           - ⚠️  주 모델 429 quota 소진 — 오늘 이미 많이 씀, 내일 reset (정상)
           - ⏳ 500/503 — 서버 일시 과부하, 재실행
+          - ⏳ 접속 실패·시간 초과 — 네트워크 문제, 재실행
           - ❌ 주 모델 limit:0 — quota 0 할당 (billing/region 문제 or tier 박탈) → 실패
           - ❌ 404 — 주 모델 종료 → gemini-client.mjs MODEL 과 두 워크플로 GEMINI_MODEL 교체
           - ❌ 400/401/403 — 키 문제 → 실패

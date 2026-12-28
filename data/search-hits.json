@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1553,
+  "totalInvocations": 1554,
   "skipped": 33,
-  "searched": 1520,
+  "searched": 1521,
   "hit": 851,
-  "noMatch": 669,
-  "lastUpdated": "2026-12-28T18:32:58.446Z",
+  "noMatch": 670,
+  "lastUpdated": "2026-12-28T18:37:05.676Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -959,6 +959,12 @@
       "timestamp": "2026-12-28T18:32:55.588Z",
       "topScore": 0.439,
       "mode": "keyword"
+    },
+    {
+      "query": "워크플로 curl max-time 무응답 단계 제한",
+      "timestamp": "2026-12-28T18:37:05.675Z",
+      "topScore": 0.5542,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1026,8 +1032,9 @@
     "HTTP 실패를 빈 결과 0건 성공으로 처리 rss fetch gemini": 1,
     "Gemini 응답 candidates 비어 있음 finishReason SAFETY MAX_TOKENS 빈 문자열": 1,
     "continue-on-error job timeout-minutes 재시도 대기 합계 초과": 1,
-    "fetch timeout AbortSignal 외부 호출 hang": 1
+    "fetch timeout AbortSignal 외부 호출 hang": 1,
+    "워크플로 curl max-time 무응답 단계 제한": 1
   },
-  "keywordSearched": 332,
-  "totalQueries": 1597
+  "keywordSearched": 333,
+  "totalQueries": 1598
 }

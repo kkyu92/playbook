@@ -25,6 +25,7 @@ permissions:
 jobs:
   health:
     runs-on: ubuntu-latest
+    timeout-minutes: 10  # 키 4개 × curl 60s + 이슈 처리
     steps:
       - name: 각 키 × 주 모델 1회 smoke
         id: smoke
@@ -42,10 +43,20 @@ jobs:
             [ -z "$key" ] && { REPORT="${REPORT}- ${name}: SKIP (unset)"$'\n'; return 0; }
 
             local CODE
-            CODE=$(curl -s -o /tmp/r.json -w "%{http_code}" \
+            # 상한 필수: curl 은 기본 제한 시간이 없어 무응답이면 job 제한까지 붙잡는다.
+            # 접속 실패·시간 초과는 curl 이 0 이 아닌 값으로 끝나 bash -e 가 단계를 끊는다 → || true,
+            # -w 가 000 을 찍는다 (cycle 1977)
+            rm -f /tmp/r.json
+            CODE=$(curl -s -o /tmp/r.json -w "%{http_code}" --connect-timeout 10 --max-time 60 \
               -X POST -H "Content-Type: application/json" \
               "https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=$key" \
-              -d '{"contents":[{"parts":[{"text":"Reply OK."}]}]}')
+              -d '{"contents":[{"parts":[{"text":"Reply OK."}]}]}') || true
+            CODE=${CODE:-000}
+
+            if [ "$CODE" = "000" ]; then
+              REPORT="${REPORT}- ${name}: ⏳ 접속 실패·시간 초과 (네트워크, key 판단 불가)"$'\n'
+              return 0
+            fi
 
             if [ "$CODE" = "200" ]; then
               REPORT="${REPORT}- ${name}: ✅ HEALTHY"$'\n'
@@ -137,6 +148,7 @@ jobs:
 
   hub-prod:
     runs-on: ubuntu-latest
+    timeout-minutes: 5  # curl 20s × 2 + sleep 15
     env:
       # 인증 없이 열리는 페이지. 점검·이슈 안내·회복 코멘트가 모두 이 값 하나를 쓴다
       # (cycle 1741 이 점검 경로만 바꾸고 이슈 안내는 /login 으로 남겨 둠 → cycle 1869)
