@@ -1,23 +1,28 @@
 /**
  * Vercel Analytics 커스텀 이벤트 wrapper.
- * Pro plan에서 커스텀 이벤트가 250K/월까지 추적됨.
  *
- * 사용법: 각 컴포넌트에서 import { trackEvent } from '@/lib/analytics'; trackEvent('xxx', { key: value });
+ * 이벤트 이름과 속성은 아래 `AnalyticsEvents` 타입이 원본이다. 새 이벤트는 여기에 한 줄 추가하면
+ * 호출부의 오타·속성 누락을 tsc 가 잡는다.
+ * 이전에는 주석 목록이 원본이었는데, 호출하는 곳이 없는 이벤트 2개(entry_view, category_expand)와
+ * 실제와 다른 속성(quiz_answer 의 questionIndex·correct)이 적혀 있었다 (cycle 1983).
  *
- * 이벤트 목록 (추가 시 이 주석 + CLAUDE.md 동기화):
- * - search_select: 검색 결과 클릭 (query, slug, category)
- * - quiz_answer: 퀴즈 답변 제출 (slug, questionIndex, correct)
- * - graph_node_click: 지식 그래프 노드 클릭 (nodeId, category)
- * - category_expand: 사이드바 카테고리 펼침 (category, group)
- * - entry_view: 위키 엔트리 페이지뷰 (slug, category, confidence)
- * - theme_toggle: 다크/라이트 테마 전환 (theme)
+ * 커스텀 이벤트는 Vercel 요금제에 따라 기록되지 않을 수 있다 — 대시보드에 안 보이면 요금제부터 확인.
+ * (cycle 1983 에 문서로 확인하려 했으나 회사망에서 vercel.com 이 막혀 확인 못 함)
  */
 
 import { track } from "@vercel/analytics";
 
-export function trackEvent(
-  name: string,
-  properties?: Record<string, string | number | boolean>,
-) {
+export interface AnalyticsEvents {
+  /** 검색 결과 클릭 */
+  search_select: { query: string; slug: string; category: string };
+  /** 퀴즈 제출 */
+  quiz_answer: { slug: string; score: number; total: number; percent: number };
+  /** 지식 그래프 노드 클릭 */
+  graph_node_click: { nodeId: string; category: string };
+  /** 다크/라이트 테마 전환 */
+  theme_toggle: { theme: string };
+}
+
+export function trackEvent<K extends keyof AnalyticsEvents>(name: K, properties: AnalyticsEvents[K]) {
   track(name, properties);
 }
