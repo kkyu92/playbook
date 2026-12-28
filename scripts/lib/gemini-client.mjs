@@ -69,7 +69,11 @@ export function isDailyQuotaError(err) {
  *
  *   "fatal" — 다른 키로도 같다: 400 (키 오류 제외), 404 (모델 없음), 프롬프트 자체 차단 → 즉시 throw
  *   "key"   — 이 키만의 문제: 401, 403, 400 API key invalid → backoff 없이 다음 키
- *   "retry" — 그 외 (429 분당 한도, 5xx, 네트워크, 파싱·검증 실패, finishReason 중단)
+ *   "server"— 5xx: 모델 쪽 과부하라 키를 바꿔도 같다 → 이 키에서 backoff 재시도만, 소진되면 throw (cycle 1975)
+ *   "retry" — 그 외 (429 분당 한도, 네트워크, 파싱·검증 실패, finishReason 중단)
+ *
+ * cycle 1975: 503 이 계속되면 키 3개 × 5회 = 15회 시도·대기 660s 가 호출 1번 몫이었다. daily-ingest 는 호출이
+ * 6번 넘게 이어져 작업 제한 45분을 넘길 수 있고, 그러면 PR 생성·실패 알림 단계까지 잘린다. 키당 220s 로 줄인다.
  */
 export function classifyGeminiError(err) {
   const status = typeof err?.status === "number" ? err.status : undefined;
@@ -77,6 +81,7 @@ export function classifyGeminiError(err) {
   if (status === 401 || status === 403) return "key";
   if (status === 400) return /API[ _]?key/i.test(msg) ? "key" : "fatal";
   if (status === 404) return "fatal";
+  if (status >= 500) return "server";
   if (err?.response?.promptFeedback?.blockReason) return "fatal";
   return "retry";
 }
@@ -161,9 +166,12 @@ export async function generateStructured({ prompt, responseSchema, parse, valida
 
         // 마지막 attempt 처리
         if (attempt === 4) {
-          if (hasMoreKeys) {
+          if (hasMoreKeys && kind !== "server") {
             console.log(`   🔑 [${label}] 5 attempts 소진 → fallback key 로 전환`);
             break;
+          }
+          if (kind === "server") {
+            throw new Error(`서버 오류가 5회 이어짐 (status=${err.status}, 키 전환 무의미) — ${err.message}`);
           }
           throw new Error(`All ${clients.length} keys exhausted (model: ${MODEL}) — ${err.message}`);
         }

@@ -49,6 +49,9 @@ jobs:
       - name: Scout — GeekNews
         id: scout
         continue-on-error: true
+        # continue-on-error 는 job timeout(45분) 을 못 막는다 — 넘기면 뒤의 PR 생성·실패 알림까지 잘린다 (cycle 1975).
+        # Gemini 호출 1번 최악 대기 220s (503 키당 5회) × 호출 3~4번 → 15분. 정상 소요 최대 5분 (최근 30회)
+        timeout-minutes: 15
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_FALLBACK: ${{ secrets.GEMINI_API_KEY_FALLBACK }}
@@ -63,6 +66,8 @@ jobs:
         id: gappull
         if: always()
         continue-on-error: true
+        # 추천 1 + 생성 2 + 대체 추천 1 + 대체 생성 2 = 호출 최대 6번 → 20분. scout 15 + 20 + 준비·PR 단계 < 45
+        timeout-minutes: 20
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_FALLBACK: ${{ secrets.GEMINI_API_KEY_FALLBACK }}

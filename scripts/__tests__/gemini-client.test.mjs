@@ -88,3 +88,19 @@ describe("generateStructured — 재시도 무의미한 오류", () => {
     expect(slept).toBe(10_000);
   });
 });
+
+describe("generateStructured — 5xx 는 키를 바꾸지 않는다 (cycle 1975)", () => {
+  it("503 이 계속되면 첫 키에서 5회·대기 220s 후 실패한다 (이전: 키마다 반복)", async () => {
+    queue = ["503"];
+    await expect(run()).rejects.toThrow(/서버 오류가 5회/);
+    expect(calls).toBe(5);
+    expect(slept).toBe(220_000);
+  });
+
+  it("429 분당 한도는 5회 소진 뒤 다음 키로 넘어간다", async () => {
+    RESPONSES[429] = () => J(429, { error: { code: 429, message: "Resource exhausted", status: "RESOURCE_EXHAUSTED" } });
+    queue = ["429", "429", "429", "429", "429", "ok"];
+    await expect(run()).resolves.toEqual([1]);
+    expect(calls).toBe(6);
+  });
+});
