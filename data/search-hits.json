@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1579,
+  "totalInvocations": 1580,
   "skipped": 33,
-  "searched": 1546,
+  "searched": 1547,
   "hit": 860,
-  "noMatch": 686,
-  "lastUpdated": "2026-12-29T18:40:27.465Z",
+  "noMatch": 687,
+  "lastUpdated": "2026-12-29T18:48:26.069Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -1064,6 +1064,12 @@
       "timestamp": "2026-12-29T18:38:26.889Z",
       "topScore": 0.4392,
       "mode": "keyword"
+    },
+    {
+      "query": "new-entry slug 규칙 관리자 발행 불일치",
+      "timestamp": "2026-12-29T18:48:26.068Z",
+      "topScore": 0.4627,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1148,8 +1154,9 @@
     "upcast 유튜브 업로드 CLI silver-autopilot": 1,
     "CRLF 줄바꿈 frontmatter 파싱 실패": 1,
     "CRLF 줄 끝 정규식 manifest validate": 1,
-    "워커 등록부 direction 낡음 휴면 워커 notify-workers": 1
+    "워커 등록부 direction 낡음 휴면 워커 notify-workers": 1,
+    "new-entry slug 규칙 관리자 발행 불일치": 1
   },
-  "keywordSearched": 358,
-  "totalQueries": 1623
+  "keywordSearched": 359,
+  "totalQueries": 1624
 }
