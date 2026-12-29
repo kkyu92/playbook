@@ -7,7 +7,20 @@
  * 같은 기사 20개로 0건 비율 이전 0/12 → 이후 5/12, 운영 2일 연속 0건).
  */
 
-export function buildScoutPrompt({ projects, wrappedArticles, backlogText, rejectionsText, categories }) {
+/**
+ * 카테고리 목록 한 줄. coverage (analyzeCoverage 결과) 가 있으면 활성 글 수와 갭 표시를 붙인다 — 프롬프트가
+ * "갭 있는 카테고리 우선" 을 지시하는데 숫자가 없으면 모델이 판단할 근거가 없다 (cycle 1998 실측: 최근 두 달
+ * scout 글 87편 중 harness-engineering 30편, android-ai 0편). coverage 가 없으면 이름만 (예전과 같음).
+ */
+export function formatCategoryList(categories, coverage) {
+  const stats = new Map((coverage?.categories ?? []).map((c) => [c.name, c.count]));
+  const gaps = new Set((coverage?.gaps ?? []).map((g) => g.name));
+  return categories
+    .map((c) => (stats.has(c) ? `${c} (${stats.get(c)}편${gaps.has(c) ? ", 갭" : ""})` : c))
+    .join(", ");
+}
+
+export function buildScoutPrompt({ projects, wrappedArticles, backlogText, rejectionsText, categories, coverage }) {
   const projectDescriptions = projects
     .map((p) => `### ${p.name} (${p.repo})\n${p.direction}`)
     .join("\n\n");
@@ -58,6 +71,6 @@ playbook 매칭은 코드 이식이 아니라 **위키 엔트리로 정리할 �
 - **duplicate_of** (워커 매칭만): 위 "열린 워커 백로그" 에 같은 워커 + 같은 테마 이슈가 이미 있으면 그 번호(#없이 정수), 완전히 새 테마면 0.
   표현만 다른 변주 (예: "셀프 호스팅 러너 보안 강화" vs "Self-hosted runner 권한 최소화") 는 중복으로 본다. 애매하면 중복 쪽으로.
 - **project_id=playbook** 매칭 시 \`category\` 필드에 아래 ${categories.length}개 중 하나 명시:
-  ${categories.join(", ")}
-  (기사 내용이 어느 카테고리에 가장 적합한지 판단. 반복 매칭 시 한 카테고리에 쏠리지 않도록 주의 — 갭 있는 카테고리를 우선 고려)`;
+  ${formatCategoryList(categories, coverage)}
+  (기사 내용이 어느 카테고리에 가장 적합한지 판단. 괄호 안은 지금 위키의 활성 글 수 — 적합한 카테고리가 둘 이상이면 글이 적은 쪽, 특히 "갭" 표시된 쪽을 고른다. 기사와 맞지 않는 카테고리를 글 수만 보고 고르지는 않는다)`;
 }

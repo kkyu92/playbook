@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildScoutPrompt } from "../lib/scout-prompt.mjs";
+import { buildScoutPrompt, formatCategoryList } from "../lib/scout-prompt.mjs";
 
 const prompt = buildScoutPrompt({
   projects: [
@@ -35,5 +35,20 @@ describe("buildScoutPrompt", () => {
 
   it("기각 사례는 워커 매칭에만 적용된다고 밝힌다", () => {
     expect(prompt).toMatch(/## 최근 기각된 워커 매칭 .*playbook 매칭과는 무관/);
+  });
+});
+
+// cycle 1998: "갭 있는 카테고리 우선" 지시에 글 수가 없어 따를 수 없었다
+describe("formatCategoryList", () => {
+  const coverage = { categories: [{ name: "c1", count: 30 }, { name: "c2", count: 3 }], gaps: [{ name: "c2" }] };
+  it("활성 글 수와 갭 표시를 붙인다", () => {
+    expect(formatCategoryList(["c1", "c2"], coverage)).toBe("c1 (30편), c2 (3편, 갭)");
+  });
+  it("coverage 가 없으면 이름만", () => {
+    expect(formatCategoryList(["c1", "c2"])).toBe("c1, c2");
+  });
+  it("프롬프트에 글 수가 들어간다", () => {
+    const p = buildScoutPrompt({ projects: [{ id: "playbook", name: "playbook", repo: "o/p", direction: "d" }], wrappedArticles: "", backlogText: "", rejectionsText: "", categories: ["c1", "c2"], coverage });
+    expect(p).toContain("c2 (3편, 갭)");
   });
 });

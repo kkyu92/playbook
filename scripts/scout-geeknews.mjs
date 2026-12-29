@@ -22,7 +22,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fetchGeekNews, parseAtomFeed, feedCoverage } from "./lib/rss-fetch.mjs";
 import { generateStructured, wrapExternalContent } from "./lib/gemini-client.mjs";
-import { generateCustomEntry, appendGithubOutput } from "./generate-lesson.mjs";
+import { generateCustomEntry, appendGithubOutput, loadCoverage } from "./generate-lesson.mjs";
 import { KNOWLEDGE_CATEGORIES } from "./lib/categories.mjs";
 import { normalizeOpenIssues, formatBacklogForPrompt } from "./lib/scout-dedup.mjs";
 import { normalizeRejectedIssues, formatRejectionsForPrompt } from "./lib/scout-rejections.mjs";
@@ -43,6 +43,16 @@ const dryRun = args.includes("--dry-run");
 // article_index (31+) 환각 시 실 articles 배열 안에서 valid 조회되어 silent dispatch.
 // articles 자체를 cap 으로 잘라 prompt 와 dispatch 영역을 1:1 일치시킴.
 const ARTICLES_CAP = 30;
+
+// 커버리지 계산이 실패해도 스카우트는 돈다 (카테고리 이름만 넘어감)
+function safeCoverage() {
+  try {
+    return loadCoverage();
+  } catch (err) {
+    console.warn(`⚠️ 카테고리 커버리지 계산 실패 — 글 수 없이 진행: ${err.message}`);
+    return undefined;
+  }
+}
 
 async function scoutArticles(articles, openIssues = [], rejected = []) {
   const articleList = articles
@@ -86,6 +96,7 @@ async function scoutArticles(articles, openIssues = [], rejected = []) {
     backlogText: formatBacklogForPrompt(openIssues),
     rejectionsText: formatRejectionsForPrompt(rejected),
     categories: KNOWLEDGE_CATEGORIES,
+    coverage: safeCoverage(),
   });
 
   return await generateStructured({

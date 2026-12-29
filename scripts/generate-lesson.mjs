@@ -87,6 +87,15 @@ function loadManifest() {
   }
 }
 
+/**
+ * 지금 위키의 카테고리 커버리지 (manifest 재생성 후 analyzeCoverage). gap-pull 과 scout 가 같은 숫자를 본다.
+ * scout 프롬프트는 "갭 있는 카테고리 우선" 을 지시하면서 글 수를 안 넘겨 지시를 따를 수 없었다 (cycle 1998).
+ */
+export function loadCoverage() {
+  regenerateManifest();
+  return analyzeCoverage(loadManifest(), { hitSlugs: loadHitSlugs() });
+}
+
 // ─── 양방향 파일 write ──────────────────────────────────────────
 
 /**

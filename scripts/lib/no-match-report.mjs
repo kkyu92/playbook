@@ -10,7 +10,7 @@
  * 내려간 뒤로는 noMatch 가 정의상 0.85 미만이라 그 구간이 비어 한 번도 출력되지 않았다.
  * 비율(기준의 90%)로 두지 않는 이유: 코사인은 무관한 질문도 0.82 안팎에 몰려 0.765 경계면 전부 "거의".
  *   - semantic 0.80: 원래 "완전 부재" 경계 (cycle 1044) 그대로
- *   - keyword 0.4: 질문 단어 idf 가중 40% 이상이 한 청크에 있음 — 기준 0.5 까지 단어 하나 차이
+ *   - keyword 0.4: 질문 단어 idf 가중 40% 이상이 한 청크에 있음 — 기준 (DEFAULT_MIN_COVERAGE 0.6) 까지 단어 한두 개 차이
  */
 import { DEFAULT_MIN_COVERAGE } from "./keyword-search.mjs";
 

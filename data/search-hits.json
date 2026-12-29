@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1575,
+  "totalInvocations": 1576,
   "skipped": 33,
-  "searched": 1542,
+  "searched": 1543,
   "hit": 858,
-  "noMatch": 684,
-  "lastUpdated": "2026-12-29T18:31:14.635Z",
+  "noMatch": 685,
+  "lastUpdated": "2026-12-29T18:34:13.010Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -1051,6 +1051,12 @@
       "timestamp": "2026-12-29T18:31:14.634Z",
       "topScore": 0.3851,
       "mode": "keyword"
+    },
+    {
+      "query": "CRLF 줄 끝 정규식 manifest validate",
+      "timestamp": "2026-12-29T18:34:13.009Z",
+      "topScore": 0.5307,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1133,8 +1139,9 @@
     "restoreFStringPlaceholders 코드 블록 되쓰기 줄 교체 인용 ~~~": 1,
     "git pull ff-only Cannot fast-forward to multiple branches SessionStart 훅": 1,
     "upcast 유튜브 업로드 CLI silver-autopilot": 1,
-    "CRLF 줄바꿈 frontmatter 파싱 실패": 1
+    "CRLF 줄바꿈 frontmatter 파싱 실패": 1,
+    "CRLF 줄 끝 정규식 manifest validate": 1
   },
-  "keywordSearched": 354,
-  "totalQueries": 1619
+  "keywordSearched": 355,
+  "totalQueries": 1620
 }
