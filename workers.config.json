@@ -9,11 +9,13 @@
     },
     "blog-autopilot": {
       "repo": "kkyu92/blog-autopilot",
-      "about": "블로그 자동 작성·멀티 플랫폼 발행. self-hosted runner + claude-code-action, LLM 글 생성 품질 관리"
+      "about": "블로그 자동 발행. 주력은 네이버 블로그 (2026-12~: 정책브리핑 정책뉴스 소재 → 생활 경제·부동산 원고 → 카드 이미지 → Playwright 로 스마트에디터 발행), 구글 블로거 3곳은 유지만. Claude 원고 생성 + AI 말투 제거 문장 규칙, 집 맥북 self-hosted runner·LaunchAgent"
     },
     "silver-autopilot": {
       "repo": "kkyu92/silver-autopilot",
-      "about": "시니어 대상 이야기 YouTube 자동 제작 워커 (Silver story YouTube autopilot). LLM 대본 생성 → 영상 제작 → 업로드 자동화 파이프라인"
+      "about": "시니어 대상 이야기 YouTube 자동 제작 워커 (Silver story YouTube autopilot). LLM 대본 생성 → 영상 제작 → 업로드 자동화 파이프라인",
+      "status": "dormant",
+      "status_note": "마지막 커밋 2026-05-13. 재개하면 이 두 줄을 지운다 — 휴면 동안은 개별 entry 자동 태깅에서 빠진다 (workers: [all] 전파는 계속)"
     }
   }
 }

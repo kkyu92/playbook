@@ -54,8 +54,19 @@ export function summarizeEntry(path, raw, bodyChars = 600) {
   };
 }
 
+/**
+ * 자동 태깅이 고를 수 있는 워커 이름. 휴면(status: "dormant") 워커는 뺀다 — 적용할 작업이 없는데
+ * 설명만 보고 골라 hub-update 이슈가 쌓였다 (cycle 1999: 2026-05 부터 휴면인 silver-autopilot 에 12-23 글 태깅).
+ * "all" 전파는 notify-workers 가 registered 전체로 펼치므로 그대로 간다.
+ */
+export function taggableWorkers(cfg) {
+  const details = cfg.workers || {};
+  return [...(cfg.registered || []), ...(cfg.special || [])].filter((w) => details[w]?.status !== "dormant");
+}
+
 export function buildPrompt(entries, workerDetails) {
   const workerLines = Object.entries(workerDetails)
+    .filter(([, d]) => d.status !== "dormant")
     .map(([name, d]) => `- ${name}: ${d.about}`)
     .join("\n");
   return `너는 개인 지식 위키(허브)의 워커 전파 분류기다. 각 entry 가 어느 워커 프로젝트에 실제로 쓸모 있는지 고른다.

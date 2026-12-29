@@ -24,6 +24,15 @@ describe("scout PROJECTS", () => {
     expect(PROJECTS.map((p) => p.repo).filter((r) => !known.has(r))).toEqual([]);
   });
 
+  // 스카우트 direction 과 등록부의 휴면 표시가 어긋나면 한쪽 경로만 휴면 워커를 거른다 (cycle 1996 은 direction 만, 1999 에 등록부)
+  it("direction 의 '상태: 휴면' 과 등록부 status: dormant 가 같은 워커를 가리킨다", () => {
+    const byRepo = new Map(Object.values(cfg.workers).map((w) => [w.repo, w]));
+    const mismatch = PROJECTS.filter((p) => byRepo.has(p.repo))
+      .filter((p) => /상태: 휴면/.test(p.direction) !== (byRepo.get(p.repo).status === "dormant"))
+      .map((p) => p.id);
+    expect(mismatch).toEqual([]);
+  });
+
   it("id 가 겹치지 않고 direction 이 비어 있지 않다", () => {
     expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(PROJECTS.length);
     for (const p of PROJECTS) expect(p.direction.trim().length).toBeGreaterThan(50);

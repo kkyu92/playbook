@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import matter from "gray-matter";
-import { needsWorkersTag, sanitizeWorkers, insertWorkersLine, buildPrompt } from "../lib/workers-tag.mjs";
+import { needsWorkersTag, sanitizeWorkers, insertWorkersLine, buildPrompt, taggableWorkers } from "../lib/workers-tag.mjs";
 
 const ALLOWED = ["playbook", "moneyball", "blog-autopilot", "silver-autopilot", "all"];
 const BASE = `---
@@ -47,5 +47,22 @@ describe("buildPrompt", () => {
     const p = buildPrompt([{ path: "x.mdx", title: "T" }], { moneyball: { about: "야구" } });
     expect(p).toContain("- moneyball: 야구");
     expect(p).toContain('"path": "x.mdx"');
+  });
+});
+
+describe("휴면 워커 (cycle 1999)", () => {
+  const cfg = {
+    registered: ["playbook", "moneyball", "silver"],
+    special: ["all"],
+    workers: { moneyball: { about: "야구" }, silver: { about: "영상", status: "dormant" } },
+  };
+  it("프롬프트 워커 목록에서 빠진다", () => {
+    const p = buildPrompt([{ path: "x.mdx" }], cfg.workers);
+    expect(p).toContain("- moneyball: 야구");
+    expect(p).not.toContain("- silver");
+  });
+  it("LLM 이 골라도 정제에서 빠지고 all 은 남는다", () => {
+    expect(sanitizeWorkers(["moneyball", "silver"], taggableWorkers(cfg))).toEqual(["moneyball"]);
+    expect(sanitizeWorkers(["all"], taggableWorkers(cfg))).toEqual(["all"]);
   });
 });

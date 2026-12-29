@@ -13,6 +13,7 @@ import {
   insertWorkersLine,
   summarizeEntry,
   buildPrompt,
+  taggableWorkers,
   RESPONSE_SCHEMA,
 } from "./lib/workers-tag.mjs";
 import { checkArgs } from "./lib/cli-args.mjs";
@@ -30,7 +31,7 @@ const files = (fileArgs.length ? fileArgs : fs.readFileSync(0, "utf-8").split("\
   .filter((f) => f && f.endsWith(".mdx") && fs.existsSync(f));
 
 const cfg = JSON.parse(fs.readFileSync(path.join(process.cwd(), "workers.config.json"), "utf-8"));
-const allowed = [...(cfg.registered || []), ...(cfg.special || [])];
+const allowed = taggableWorkers(cfg);
 const details = cfg.workers || {};
 
 const targets = files.filter((f) => needsWorkersTag(fs.readFileSync(f, "utf-8")));
