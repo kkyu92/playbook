@@ -9,12 +9,19 @@ export const LIST_FIELDS = ["tags", "connections", "workers"];
 
 const isStringList = (v) => Array.isArray(v) && v.every((x) => typeof x === "string");
 
-/** 목록 필드 타입 오류 메시지. 없으면 빈 배열. 값이 없는(undefined/null) 필드는 기본값 [] 로 처리되므로 오류 아님. */
+/** 목록 필드 타입·중복 항목 오류 메시지. 없으면 빈 배열. 값이 없는(undefined/null) 필드는 기본값 [] 로 처리되므로 오류 아님. */
 export function listFieldErrors(data) {
   const errors = [];
   for (const field of LIST_FIELDS) {
     const v = data[field];
-    if (v === undefined || v === null || isStringList(v)) continue;
+    if (v === undefined || v === null) continue;
+    if (isStringList(v)) {
+      // cycle 2012: summary-card·harness-journal 이 tag 값 자체를 React key 로 쓴다. 같은 태그가 두 번 든 글
+      // (prompt-versioning-and-testing) 은 key 가 겹쳐 태그 칩이 두 번 나오고 React 경고가 났다. 타입 검사만 있어 통과.
+      const dups = [...new Set(v.filter((x, i) => v.indexOf(x) !== i))];
+      if (dups.length) errors.push(`${field} has duplicate items: ${JSON.stringify(dups)}`);
+      continue;
+    }
     const shown = Array.isArray(v) ? JSON.stringify(v) : `${typeof v} ${JSON.stringify(v)}`;
     errors.push(`${field} must be a list of strings like [a, b], got: ${shown}`);
   }

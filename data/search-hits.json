@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1589,
+  "totalInvocations": 1590,
   "skipped": 33,
-  "searched": 1556,
+  "searched": 1557,
   "hit": 865,
-  "noMatch": 691,
-  "lastUpdated": "2026-12-29T19:38:44.765Z",
+  "noMatch": 692,
+  "lastUpdated": "2026-12-29T19:43:32.876Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -1095,6 +1095,12 @@
       "timestamp": "2026-12-29T19:19:55.901Z",
       "topScore": 0.5996,
       "mode": "keyword"
+    },
+    {
+      "query": "frontmatter tags 중복 React key 경고",
+      "timestamp": "2026-12-29T19:43:32.875Z",
+      "topScore": 0.5534,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1184,8 +1190,9 @@
     "키워드 검색 영어 복수형 활용형 stemming 재현율": 1,
     "fs.watch 예외 TDZ ReferenceError Promise executor 정리 순서": 1,
     "Promise executor TDZ const 선언 전 참조 ReferenceError": 1,
-    "mktemp trap 임시 폴더 정리 셸 스크립트": 1
+    "mktemp trap 임시 폴더 정리 셸 스크립트": 1,
+    "frontmatter tags 중복 React key 경고": 1
   },
-  "keywordSearched": 368,
-  "totalQueries": 1633
+  "keywordSearched": 369,
+  "totalQueries": 1634
 }

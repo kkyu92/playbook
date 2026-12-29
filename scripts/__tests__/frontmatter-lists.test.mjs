@@ -23,6 +23,12 @@ describe("listFieldErrors / sanitizeListFields", () => {
     expect(listFieldErrors({ tags: "a, b" })).toEqual([expect.stringContaining('string "a, b"')]);
   });
 
+  it("같은 항목이 두 번 든 목록을 잡는다 (cycle 2012 — 화면 key 중복)", () => {
+    expect(listFieldErrors({ tags: ["llm", "testing", "llm"] })).toEqual([expect.stringContaining('tags has duplicate items: ["llm"]')]);
+    expect(listFieldErrors({ connections: ["a/b", "a/b"] })).toHaveLength(1);
+    expect(listFieldErrors({ tags: ["LLM", "llm"] })).toEqual([]);
+  });
+
   it("다른 검사용 값은 문자열만 남기고, 배열이 아니면 [] — 원본은 그대로", () => {
     const data = { connections: ["a/b", 42], tags: "a, b", workers: ["w"] };
     expect(sanitizeListFields(data)).toEqual({ connections: ["a/b"], tags: [], workers: ["w"] });

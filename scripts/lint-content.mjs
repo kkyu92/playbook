@@ -499,7 +499,7 @@ function main() {
   console.log("═".repeat(50));
   console.log(`Total entries: ${entries.length}`);
   console.log("");
-  console.log(`${sym(badLists.length)} Bad List Field:      ${badLists.length}건 (tags/connections/workers 가 문자열 배열이 아님, title/description 이 빈 값·문자열 아님, date/last_verified 가 "YYYY-MM-DD" 아님 — 빌드 실패)`);
+  console.log(`${sym(badLists.length)} Bad List Field:      ${badLists.length}건 (tags/connections/workers 가 문자열 배열이 아니거나 같은 항목 중복, title/description 이 빈 값·문자열 아님, date/last_verified 가 "YYYY-MM-DD" 아님 — 빌드 실패)`);
   console.log(`${sym(orphans.length)} Orphan Links:        ${orphans.length}건`);
   console.log(`${sym(connPrefixWarnings.length)} Conn Prefix Missing: ${connPrefixWarnings.length}건 (category/ 접두사 없는 connections)`);
   console.log(`${sym(isolated.length)} Isolated Nodes:      ${isolated.length}건`);
@@ -528,7 +528,7 @@ function main() {
   console.log(`${newPatterns.length === 0 ? "  " : "💡"} Pattern Candidates:  ${newPatterns.length}건 신규 / ${patterns.length}건 전체 (Journal 태그 ${PATTERN_MIN_COUNT}회+)`);
   console.log("");
 
-  printSection("Bad List Field (문자열 배열이 아닌 목록 필드 · 문자열 아닌 title/description · 형식 틀린 date/last_verified)", badLists, (b) => `${b.slug}: ${b.error}`, "💡 [a, b] 형식으로 — 숫자·빈 항목은 따옴표 문자열로 바꾸거나 지운다");
+  printSection("Bad List Field (문자열 배열이 아니거나 항목이 중복된 목록 필드 · 문자열 아닌 title/description · 형식 틀린 date/last_verified)", badLists, (b) => `${b.slug}: ${b.error}`, "💡 [a, b] 형식으로 — 숫자·빈 항목은 따옴표 문자열로 바꾸거나 지운다");
   printSection("Orphans (참조하지만 엔트리 없음)", orphans, (o) => `${o.from} → ${o.to}`);
   printSection("Conn Prefix Missing (category/ 접두사 없는 connections — orphan 원인)", connPrefixWarnings, (w) => `${w.entry}: connections 에 '${w.connection}' — <category>/${w.connection} 형식 필요`);
   printSection("Isolated (connections 없음)", isolated, (s) => s);
