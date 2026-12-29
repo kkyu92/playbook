@@ -1,5 +1,5 @@
-import { describe, it, expect } from "vitest";
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { afterAll, describe, it, expect } from "vitest";
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { normalizeEntryPath, resolveEntry } from "../lib/ui-smoke-entry.mjs";
@@ -15,6 +15,7 @@ describe("normalizeEntryPath", () => {
 
 describe("resolveEntry", () => {
   const dir = mkdtempSync(join(tmpdir(), "ui-smoke-entry-"));
+  afterAll(() => rmSync(dir, { recursive: true, force: true }));
   mkdirSync(join(dir, "c"));
   const fm = (status, body) => `---\ntitle: t\nstatus: ${status}\n---\n\n${body}\n`;
   writeFileSync(join(dir, "c", "ok.mdx"), fm("draft", "```mermaid\ngraph TD\nA-->B\n```"));

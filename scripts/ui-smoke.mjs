@@ -85,11 +85,27 @@ let ws;
 let seq = 0;
 const pending = new Map();
 const pageErrors = [];
+// Chrome 이나 DevTools 연결이 도중에 끊기면 대기 중인 요청은 응답이 영영 안 온다. 그대로 두면 이벤트 루프가
+// 비어 Node 가 "unsettled top-level await" (exit 13) 로 끝나 결과 줄도 finally 정리(프로필 폴더 삭제)도 없다 (cycle 2006).
+let gone = null;
+const failAll = (err) => {
+  gone ??= err;
+  for (const p of pending.values()) p.reject(gone);
+  pending.clear();
+};
+chrome.on("exit", (code, sig) => failAll(new Error(`Chrome 이 도중에 종료됐습니다 (${sig ?? `code ${code}`})`)));
+const SEND_TIMEOUT_MS = 30000; // until() 한 번의 최대 대기(60회 × 500ms)와 같은 상한 — 이보다 오래 걸리는 CDP 호출은 없다
 
 const send = (method, params = {}) =>
   new Promise((resolve, reject) => {
+    if (gone) return reject(gone);
     const n = ++seq;
-    pending.set(n, { resolve, reject });
+    const timer = setTimeout(() => {
+      pending.delete(n);
+      reject(new Error(`${method} 응답이 ${SEND_TIMEOUT_MS / 1000}초 안에 오지 않았습니다`));
+    }, SEND_TIMEOUT_MS);
+    const settle = (fn) => (v) => { clearTimeout(timer); fn(v); };
+    pending.set(n, { resolve: settle(resolve), reject: settle(reject) });
     ws.send(JSON.stringify({ id: n, method, params }));
   });
 const ev = async (expression) => {
@@ -112,6 +128,7 @@ const key = async (k, code, vk, modifiers = 0) => {
 const until = async (expression, tries = 60) => {
   for (let i = 0; i < tries; i++) {
     if (await ev(expression).catch(() => false)) return true;
+    if (gone) throw gone; // 연결이 끊겼으면 남은 시도는 전부 실패 — 바로 중단해 원인을 보고한다
     await sleep(500);
   }
   return false;
@@ -162,7 +179,11 @@ try {
   const port = new URL(wsUrl).port;
   const page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page");
   ws = new WebSocket(page.webSocketDebuggerUrl);
-  await new Promise((r) => (ws.onopen = r));
+  await new Promise((resolve, reject) => {
+    ws.onopen = resolve;
+    ws.onerror = () => reject(new Error("DevTools WebSocket 연결 실패"));
+  });
+  ws.onclose = () => failAll(new Error("DevTools 연결이 도중에 끊겼습니다"));
   ws.onmessage = (m) => {
     const d = JSON.parse(m.data);
     if (d.id && pending.has(d.id)) {

@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1582,
+  "totalInvocations": 1583,
   "skipped": 33,
-  "searched": 1549,
+  "searched": 1550,
   "hit": 860,
-  "noMatch": 689,
-  "lastUpdated": "2026-12-29T19:10:52.725Z",
+  "noMatch": 690,
+  "lastUpdated": "2026-12-29T19:12:22.025Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -1082,6 +1082,12 @@
       "timestamp": "2026-12-29T19:10:52.725Z",
       "topScore": 0.2158,
       "mode": "keyword"
+    },
+    {
+      "query": "Promise executor TDZ const 선언 전 참조 ReferenceError",
+      "timestamp": "2026-12-29T19:12:22.024Z",
+      "topScore": 0.3394,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1169,8 +1175,9 @@
     "워커 등록부 direction 낡음 휴면 워커 notify-workers": 1,
     "new-entry slug 규칙 관리자 발행 불일치": 1,
     "키워드 검색 영어 복수형 활용형 stemming 재현율": 1,
-    "fs.watch 예외 TDZ ReferenceError Promise executor 정리 순서": 1
+    "fs.watch 예외 TDZ ReferenceError Promise executor 정리 순서": 1,
+    "Promise executor TDZ const 선언 전 참조 ReferenceError": 1
   },
-  "keywordSearched": 361,
-  "totalQueries": 1626
+  "keywordSearched": 362,
+  "totalQueries": 1627
 }

@@ -1,15 +1,21 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, onTestFinished } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { loadRejections, pruneRejections, mergeRejections, saveRejections } from "../lib/gap-pull-rejections.mjs";
 import { formatRejectedTopics } from "../lib/entry-dedup.mjs";
 
+/** 테스트가 끝나면 지워지는 임시 폴더 (cycle 2006 — 안 지워 vitest 실행마다 쌓였다) */
+const tmpDir = () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gpr-"));
+  onTestFinished(() => fs.rmSync(dir, { recursive: true, force: true }));
+  return dir;
+};
 const r = (topicText, duplicateOf = "frontend-ai/offline-first-pwa", date = "2026-12-20") => ({ date, topicText, duplicateOf });
 
 describe("gap-pull 버려진 주제 실행 간 기억 (cycle 1919)", () => {
   it("파일이 없거나 깨졌으면 빈 목록", () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gpr-"));
+    const dir = tmpDir();
     expect(loadRejections(path.join(dir, "none.json"))).toEqual([]);
     fs.writeFileSync(path.join(dir, "bad.json"), "{not json");
     expect(loadRejections(path.join(dir, "bad.json"))).toEqual([]);
@@ -18,7 +24,7 @@ describe("gap-pull 버려진 주제 실행 간 기억 (cycle 1919)", () => {
   });
 
   it("저장 후 다시 읽으면 같은 목록", () => {
-    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "gpr-")), "x.json");
+    const file = path.join(tmpDir(), "x.json");
     saveRejections(file, [r("a"), r("b")]);
     expect(loadRejections(file)).toEqual([r("a"), r("b")]);
   });

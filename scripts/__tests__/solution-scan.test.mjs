@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, onTestFinished } from "vitest";
 import fs from "fs";
 import os from "os";
 import path from "path";
@@ -45,6 +45,7 @@ describe("solution-scan", () => {
 
   it("디렉토리 스캔 — README/_compiled-truth 제외, 카테고리별 미반영", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sol-"));
+    onTestFinished(() => fs.rmSync(dir, { recursive: true, force: true }));
     fs.mkdirSync(path.join(dir, "ci"));
     fs.mkdirSync(path.join(dir, "react"));
     fs.writeFileSync(path.join(dir, "README.md"), "");
