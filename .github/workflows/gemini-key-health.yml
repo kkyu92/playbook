@@ -135,6 +135,9 @@ jobs:
           BODY_EOF
           )
 
+          # 라벨부터 만든다. 저장소에 gemini-health 가 없어 이슈가 라벨 없이 생기면 아래 중복 확인이
+          # 못 찾아 매일 새 이슈가 쌓인다 (cycle 2008 — 이전엔 라벨 없이 재시도하는 fallback 이 있었음)
+          gh label create gemini-health --color D93F0B --description "Gemini 키 상태 점검 실패" 2>/dev/null || true
           # 기존 open Issue 있으면 코멘트만 추가, 없으면 신규 생성
           EXISTING=$(gh issue list --label gemini-health --state open --json number --jq '.[0].number' 2>/dev/null || echo "")
           if [ -n "$EXISTING" ]; then
@@ -142,8 +145,7 @@ jobs:
             gh issue comment "$EXISTING" --body "$BODY"
           else
             echo "신규 Issue 생성"
-            gh issue create --title "$TITLE" --body "$BODY" --label gemini-health || \
-              gh issue create --title "$TITLE" --body "$BODY"
+            gh issue create --title "$TITLE" --body "$BODY" --label gemini-health
           fi
 
   hub-prod:
