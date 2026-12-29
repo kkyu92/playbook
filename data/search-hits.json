@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1583,
+  "totalInvocations": 1584,
   "skipped": 33,
-  "searched": 1550,
+  "searched": 1551,
   "hit": 860,
-  "noMatch": 690,
-  "lastUpdated": "2026-12-29T19:12:22.025Z",
+  "noMatch": 691,
+  "lastUpdated": "2026-12-29T19:19:55.901Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -1088,6 +1088,12 @@
       "timestamp": "2026-12-29T19:12:22.024Z",
       "topScore": 0.3394,
       "mode": "keyword"
+    },
+    {
+      "query": "mktemp trap 임시 폴더 정리 셸 스크립트",
+      "timestamp": "2026-12-29T19:19:55.901Z",
+      "topScore": 0.5996,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1176,8 +1182,9 @@
     "new-entry slug 규칙 관리자 발행 불일치": 1,
     "키워드 검색 영어 복수형 활용형 stemming 재현율": 1,
     "fs.watch 예외 TDZ ReferenceError Promise executor 정리 순서": 1,
-    "Promise executor TDZ const 선언 전 참조 ReferenceError": 1
+    "Promise executor TDZ const 선언 전 참조 ReferenceError": 1,
+    "mktemp trap 임시 폴더 정리 셸 스크립트": 1
   },
-  "keywordSearched": 362,
-  "totalQueries": 1627
+  "keywordSearched": 363,
+  "totalQueries": 1628
 }
