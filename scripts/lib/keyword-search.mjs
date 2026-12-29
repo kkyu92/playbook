@@ -7,7 +7,7 @@
  * (~7k 청크 기준 수백 ms).
  *
  * 토크나이저:
- *  - 영문/숫자: 단어 단위 (소문자, 2자 이상)
+ *  - 영문/숫자: 단어 단위 (소문자, 2자 이상. `_`·`-`·`.` 는 구분자)
  *  - 한글: 음절 bigram — 형태소 분석기 없이 조사 붙은 어형 ("드리프트를" ↔ "드리프트") 매치
  *
  * 매치 판정: score > 0 이고 단어 단위 coverage ≥ minCoverage. BM25 절대 점수는 코퍼스·쿼리 길이에
@@ -22,7 +22,10 @@
  */
 
 const HANGUL_RE = /[가-힣]/;
-const WORD_RE = /[\p{L}\p{N}_]+/gu;
+// 밑줄은 하이픈처럼 단어 구분자 (cycle 2004) — 예전엔 `_` 를 글자로 쳐서 "skill_evolution"·"plan_n_processed"·
+// "raw_source" 쿼리가 term 1개가 됐고, 문서 대부분은 skill-evolution (56편 vs 1편) 처럼 하이픈·공백이라 0건이었다.
+// 반대로 문서의 MAX_TOKENS 는 "max tokens" 쿼리로 못 찾았다. 벤치 (재현 20/23·오탐 2/30) 는 그대로.
+const WORD_RE = /[\p{L}\p{N}]+/gu;
 
 // 영문 불용어 — 쿼리 coverage 를 희석하는 기능어만
 const STOPWORDS = new Set([

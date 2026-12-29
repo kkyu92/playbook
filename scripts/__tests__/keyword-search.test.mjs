@@ -172,3 +172,24 @@ describe("keywordSearch — 영문 어형이 달라도 맞는다 (cycle 2003)", 
     expect(keywordSearch("wine", c, { minCoverage: 0 }).results).toEqual([]);
   });
 });
+
+describe("keywordSearch — 밑줄 표기도 단어 구분 (cycle 2004)", () => {
+  const chunks = [
+    chunk("entries/x/se", "skill-evolution 자동 발화", "섹션", "plan n processed 기록"),
+    chunk("entries/x/other", "무관한 글", "섹션", "파스타 레시피"),
+  ];
+
+  it("밑줄 쿼리 ↔ 하이픈·공백 문서", () => {
+    expect(keywordSearch("skill_evolution", chunks).results[0]?.slug).toBe("entries/x/se");
+    expect(keywordSearch("plan_n_processed", chunks).results[0]?.slug).toBe("entries/x/se");
+  });
+
+  it("밑줄 문서 ↔ 하이픈 쿼리", () => {
+    const c = [chunk("entries/x/cfg", "설정", "섹션", "MAX_TOKENS 를 넘으면 잘림"), chunks[1]];
+    expect(keywordSearch("max-tokens", c).results[0]?.slug).toBe("entries/x/cfg");
+  });
+
+  it("tokenize 가 밑줄에서 끊는다", () => {
+    expect(tokenize("raw_source")).toEqual(["raw", "sourc"]);
+  });
+});
