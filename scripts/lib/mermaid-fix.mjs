@@ -236,8 +236,9 @@ export function applyMermaidAutoFix(body) {
       .replace(/\n$/, "")
       .split("\n")
       .map((l) => block.prefix + l)
-      .join("\n") + "\n";
-    return block.openLine + "\n" + fixed + (block.closeLine == null ? "" : block.closeLine + "\n");
+      .join(block.eol) + block.eol;
+    // eol: CRLF 파일은 CRLF 로 되쓴다 (cycle 1994)
+    return block.openLine + block.eol + fixed + (block.closeLine == null ? "" : block.closeLine + block.eol);
   });
   return { body: out, autoFixed, issues };
 }

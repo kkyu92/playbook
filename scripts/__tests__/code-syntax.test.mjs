@@ -152,3 +152,16 @@ describe("restoreFStringPlaceholders", () => {
     }
   });
 });
+
+describe("CRLF 본문 (cycle 1994)", () => {
+  it("restoreFStringPlaceholders 가 CRLF 를 지키며 되쓴다", () => {
+    const md = (s) => `본문\n\n> \`\`\`python\n> name = "a"\n> print(f"hi ${s}")\n> \`\`\`\n`.replace(/\n/g, "\r\n");
+    const { fixed, count } = restoreFStringPlaceholders(md("(name)"));
+    expect(count).toBe(1);
+    expect(fixed).toBe(md("{name}"));
+  });
+  it("문법 검사가 CRLF 본문에서 죽지 않는다", async () => {
+    const [errs] = await findCodeSyntaxErrors(["```json\r\n{\"a\": 1}\r\n```\r\n"]);
+    expect(errs).toEqual([]);
+  });
+});

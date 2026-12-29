@@ -84,7 +84,7 @@ export function mapProse(body, fn) {
  * 펜스 코드 블록 목록 (cycle 1932). 화면(remark → language-<lang>) 과 같은 규칙:
  * lang = 정보 문자열 첫 단어 (대소문자 그대로), ``` 와 ~~~ 둘 다, 안 닫히면 끝까지.
  * code 는 인용 표시(`> `)와 여는 펜스의 들여쓰기만큼 각 줄 앞 공백을 걷어내고 닫는 펜스는 뺀다.
- * line 은 여는 펜스의 1-based 행. 이전엔 validate-content·generate-lesson 의 Mermaid 검사와
+ * line 은 여는 펜스의 1-based 행. code·openLine·closeLine 엔 줄 끝 \r 이 없다 — 되쓸 땐 eol 로 잇는다. 이전엔 validate-content·generate-lesson 의 Mermaid 검사와
  * code-syntax 가 ``` 만 봐서 ~~~ 블록은 검사 밖, ~~~ 안의 ``` 예시는 진짜 블록으로 취급했다.
  */
 export function extractFencedBlocks(body) {
@@ -92,7 +92,10 @@ export function extractFencedBlocks(body) {
   let line = 1;
   splitFences(body).forEach((seg, i) => {
     if (i % 2 === 1) {
-      const lines = seg.replace(/\n$/, "").split("\n");
+      // CRLF 파일 (cycle 1994): 여는 펜스 정규식 `(.*)$` 의 `.` 이 \r 을 못 넘어 match 가 null → 검사 전체가 죽었다.
+      // 줄 끝 \r 은 떼어 코드·펜스 줄을 LF 기준으로 주고, 되쓰는 쪽은 eol 로 원래 줄바꿈을 복원한다
+      const eol = /\r\n/.test(seg) ? "\r\n" : "\n";
+      const lines = seg.replace(/\n$/, "").split("\n").map((l) => l.replace(/\r$/, ""));
       const q = quotePrefix(lines[0]);
       const [, indent, fence, info] = q.rest.match(/^([ \t]*)(`{3,}|~{3,})(.*)$/);
       const strip = (l) => {
@@ -114,6 +117,7 @@ export function extractFencedBlocks(body) {
         prefix: q.prefix + indent,
         openLine: lines[0],
         closeLine: closed ? lines[lines.length - 1] : null,
+        eol,
       });
     }
     line += (seg.match(/\n/g) || []).length;

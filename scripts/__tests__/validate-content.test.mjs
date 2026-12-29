@@ -456,3 +456,27 @@ describe("quiz options → choices 교정 (frontmatter quiz 항목 키만)", asy
     }
   }, 60000);
 });
+
+describe("validate-content CLI — CRLF 파일 (cycle 1994)", () => {
+  it("코드 블록이 있는 CRLF 파일에서 죽지 않고, Mermaid 자동 수정은 CRLF 로 되쓴다", async () => {
+    const { execFileSync } = await import("node:child_process");
+    const fs = await import("node:fs");
+    const os = await import("node:os");
+    const path = await import("node:path");
+    const script = path.resolve(__dirname, "../validate-content.mjs");
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "vcr-"));
+    try {
+      fs.mkdirSync(path.join(dir, "content/test"), { recursive: true });
+      const crlf = (s) => s.replace(/\n/g, "\r\n");
+      const raw = crlf("---\ntitle: t\n---\n\n```mermaid\ngraph TD\n  A[label (x)] --> B\n```\n\n```python\nx = 1\n```\n");
+      const file = path.join(dir, "content/test/a.mdx");
+      fs.writeFileSync(file, raw);
+      execFileSync("node", [script], { cwd: dir, encoding: "utf-8" });
+      const after = fs.readFileSync(file, "utf-8");
+      expect(after).toBe(raw.replace("A[label (x)]", 'A["label (x)"]'));
+      expect(after.replace(/\r\n/g, "")).not.toContain("\n");
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }, 60000);
+});

@@ -267,7 +267,11 @@ export function restoreFStringPlaceholders(body) {
     // 줄 수는 그대로다. 바뀐 줄만 교체하고 펜스 들여쓰기는 원래 줄에서 가져온다
     results[k][0].split("\n").forEach((line, i) => {
       const at = b.line + i;
-      if (line !== before[i]) lines[at] = lines[at].slice(0, lines[at].length - before[i].length) + line;
+      if (line === before[i]) return;
+      // CRLF 파일 (cycle 1994): 코드 줄엔 \r 이 없으므로 떼고 잘라 다시 붙인다
+      const cr = lines[at].endsWith("\r") ? "\r" : "";
+      const raw = cr ? lines[at].slice(0, -1) : lines[at];
+      lines[at] = raw.slice(0, raw.length - before[i].length) + line + cr;
     });
   });
   return { fixed: lines.join("\n"), count };

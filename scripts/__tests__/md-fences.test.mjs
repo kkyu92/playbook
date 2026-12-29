@@ -75,3 +75,16 @@ describe("인용문 안 코드 블록", () => {
     expect(extractFencedBlocks(">> ~~~\n>> y\n>> ~~~\n")).toMatchObject([{ code: "y", prefix: ">> " }]);
   });
 });
+
+describe("CRLF 본문 (cycle 1994)", () => {
+  it("여는 펜스 정규식이 \\r 에서 끊겨 죽지 않고, 코드에서 \\r 을 뗀다", () => {
+    const body = "앞\r\n\r\n```python title=\"a\"\r\nx = 1\r\ny = 2\r\n```\r\n\r\n> ~~~mermaid\r\n> graph TD\r\n> ~~~\r\n";
+    expect(extractFencedBlocks(body)).toMatchObject([
+      { lang: "python", code: "x = 1\ny = 2", eol: "\r\n", openLine: '```python title="a"', closeLine: "```" },
+      { lang: "mermaid", code: "graph TD", eol: "\r\n", prefix: "> " },
+    ]);
+  });
+  it("LF 본문의 eol 은 \\n", () => {
+    expect(extractFencedBlocks("```js\na\n```\n")).toMatchObject([{ code: "a", eol: "\n" }]);
+  });
+});
