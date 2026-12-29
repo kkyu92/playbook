@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1574,
+  "totalInvocations": 1575,
   "skipped": 33,
-  "searched": 1541,
+  "searched": 1542,
   "hit": 858,
-  "noMatch": 683,
-  "lastUpdated": "2026-12-29T18:28:54.291Z",
+  "noMatch": 684,
+  "lastUpdated": "2026-12-29T18:31:14.635Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -1045,6 +1045,12 @@
       "timestamp": "2026-12-29T18:28:54.291Z",
       "topScore": 0.2799,
       "mode": "keyword"
+    },
+    {
+      "query": "CRLF 줄바꿈 frontmatter 파싱 실패",
+      "timestamp": "2026-12-29T18:31:14.634Z",
+      "topScore": 0.3851,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1126,8 +1132,9 @@
     "quiz options choices 자동 교정 frontmatter 본문 코드 블록 덮어씀": 1,
     "restoreFStringPlaceholders 코드 블록 되쓰기 줄 교체 인용 ~~~": 1,
     "git pull ff-only Cannot fast-forward to multiple branches SessionStart 훅": 1,
-    "upcast 유튜브 업로드 CLI silver-autopilot": 1
+    "upcast 유튜브 업로드 CLI silver-autopilot": 1,
+    "CRLF 줄바꿈 frontmatter 파싱 실패": 1
   },
-  "keywordSearched": 353,
-  "totalQueries": 1618
+  "keywordSearched": 354,
+  "totalQueries": 1619
 }

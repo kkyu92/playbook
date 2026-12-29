@@ -113,7 +113,9 @@ export function detectCollapsedBody(body) {
  */
 export function detectTruncatedBody(body) {
   let open = null; // { ch, len, line }
-  const lines = body.split("\n");
+  // cycle 1997: split("\n") 이면 CRLF 줄 끝 \r 이 남아 아래 펜스 정규식 `(.*)$` 가 실패 → 펜스를 하나도 못 봐
+  // 안 닫힌 펜스가 lint Malformed Body 를 그대로 통과했다 (md-fences 1994 와 같은 형태).
+  const lines = body.split(/\r?\n/);
   for (let i = 0; i < lines.length; i++) {
     const m = lines[i].match(/^\s*(`{3,}|~{3,})(.*)$/);
     if (!m) continue;
@@ -160,12 +162,15 @@ const DANGLING_END = /([,，(\[{=]|하고|이며|하며|그리고|또는|및|을
  */
 export function normalizeNestedHeadings(body) {
   let count = 0;
-  const fixLine = (line) => {
+  // cycle 1997: CRLF 줄은 끝의 \r 때문에 두 정규식이 모두 실패했다 — \r 을 떼고 판정한 뒤 되붙인다.
+  const fixLine = (rawLine) => {
+    const cr = rawLine.endsWith("\r") ? "\r" : "";
+    const line = cr ? rawLine.slice(0, -1) : rawLine;
     const nested = line.match(/^#{1,4} (#{2,4} .+)$/);
-    if (nested) { count++; return nested[1]; }
+    if (nested) { count++; return nested[1] + cr; }
     const bold = line.match(/^\*\*(#{2,4} [^*]+)\*\*$/);
-    if (bold) { count++; return bold[1]; }
-    return line;
+    if (bold) { count++; return bold[1] + cr; }
+    return rawLine;
   };
   const fixed = mapProse(body, (seg) => seg.split("\n").map(fixLine).join("\n"));
   return { fixed, count };

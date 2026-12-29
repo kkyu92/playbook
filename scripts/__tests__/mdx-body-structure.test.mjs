@@ -135,3 +135,27 @@ describe("~~~ 와 4백틱 펜스 안은 본문 아님 (cycle 1931)", () => {
     expect(detectCollapsedBody("```bash\n도입.## 개념 설명.## 다음")).not.toBeNull();
   });
 });
+
+describe("CRLF 본문 (cycle 1997)", () => {
+  const crlf = (s) => s.replace(/\n/g, "\r\n");
+
+  it("detectTruncatedBody 가 CRLF 에서도 안 닫힌 펜스를 잡음", () => {
+    expect(detectTruncatedBody(crlf("## A\n\n본문.\n\n```bash\necho hi\n"))).toMatch(/5행 코드 펜스가 닫히지 않은/);
+  });
+
+  it("detectTruncatedBody 가 CRLF 에서 닫힌 펜스·4백틱 중첩을 정상으로 봄", () => {
+    expect(detectTruncatedBody(crlf("## A\n\n```py\nx\n```\n\n끝.\n"))).toBeNull();
+    expect(detectTruncatedBody(crlf("````md\n```\n안쪽\n```\n````\n\n끝.\n"))).toBeNull();
+  });
+
+  it("detectTruncatedBody 가 CRLF 에서 헤딩·문장 중간 끝을 잡음", () => {
+    expect(detectTruncatedBody(crlf("## A\n\n본문.\n\n## 빈 소절\n"))).toMatch(/헤딩으로 끝남/);
+    expect(detectTruncatedBody(crlf("## A\n\n이것은 설정을\n"))).toMatch(/문장 중간/);
+  });
+
+  it("normalizeNestedHeadings 가 CRLF 줄을 고치고 \\r 을 보존", () => {
+    const { fixed, count } = normalizeNestedHeadings(crlf("### ## 트레이드오프\n내용\n**## 체크**\n"));
+    expect(count).toBe(2);
+    expect(fixed).toBe(crlf("## 트레이드오프\n내용\n## 체크\n"));
+  });
+});
