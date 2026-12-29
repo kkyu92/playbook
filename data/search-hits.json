@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1573,
+  "totalInvocations": 1574,
   "skipped": 33,
-  "searched": 1540,
+  "searched": 1541,
   "hit": 858,
-  "noMatch": 682,
-  "lastUpdated": "2026-12-29T18:27:27.805Z",
+  "noMatch": 683,
+  "lastUpdated": "2026-12-29T18:28:54.291Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -1039,6 +1039,12 @@
       "timestamp": "2026-12-29T18:27:27.804Z",
       "topScore": 0.2752,
       "mode": "keyword"
+    },
+    {
+      "query": "upcast 유튜브 업로드 CLI silver-autopilot",
+      "timestamp": "2026-12-29T18:28:54.291Z",
+      "topScore": 0.2799,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1119,8 +1125,9 @@
     "코드 블록 언어 태그 별칭 shell console 셸 블록 검사 누락": 1,
     "quiz options choices 자동 교정 frontmatter 본문 코드 블록 덮어씀": 1,
     "restoreFStringPlaceholders 코드 블록 되쓰기 줄 교체 인용 ~~~": 1,
-    "git pull ff-only Cannot fast-forward to multiple branches SessionStart 훅": 1
+    "git pull ff-only Cannot fast-forward to multiple branches SessionStart 훅": 1,
+    "upcast 유튜브 업로드 CLI silver-autopilot": 1
   },
-  "keywordSearched": 352,
-  "totalQueries": 1617
+  "keywordSearched": 353,
+  "totalQueries": 1618
 }
