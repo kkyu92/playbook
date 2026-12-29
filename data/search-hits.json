@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1578,
+  "totalInvocations": 1579,
   "skipped": 33,
-  "searched": 1545,
-  "hit": 859,
+  "searched": 1546,
+  "hit": 860,
   "noMatch": 686,
-  "lastUpdated": "2026-12-29T18:38:26.890Z",
+  "lastUpdated": "2026-12-29T18:40:27.465Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -573,7 +573,8 @@
     "harness-engineering/llm-api-performance-optimization-patterns": 2,
     "harness-engineering/llm-tooling-harness-complex-api-integration": 1,
     "solutions/ci-github-actions/2026-12-29-missing-upper-bound-request-step-job": 1,
-    "infrastructure/nextjs-og-imagereponse-edge-dynamic-social-card": 1
+    "infrastructure/nextjs-og-imagereponse-edge-dynamic-social-card": 1,
+    "solutions/ci-github-actions/2026-12-24-worker-registry-two-lists-silent-skip": 1
   },
   "noMatchQueries": [
     {
@@ -1149,6 +1150,6 @@
     "CRLF 줄 끝 정규식 manifest validate": 1,
     "워커 등록부 direction 낡음 휴면 워커 notify-workers": 1
   },
-  "keywordSearched": 357,
-  "totalQueries": 1622
+  "keywordSearched": 358,
+  "totalQueries": 1623
 }

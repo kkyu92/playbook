@@ -1,5 +1,5 @@
 import { Header } from "@/components/header";
-import { PROJECTS } from "@/config/projects";
+import { PROJECTS, registryStatus } from "@/config/projects";
 import { getProjectStatus, type ProjectStatus } from "@/lib/github-projects";
 import { runBadge } from "@/lib/stalled-workflows";
 import type { Metadata } from "next";
@@ -33,6 +33,7 @@ function CIBadge({ status, conclusion }: { status: string; conclusion: string | 
 
 function ProjectCard({ status }: { status: ProjectStatus }) {
   const { project, commits, pullRequests, ciRuns, stalledWorkflows, failedSections, repoInfo, error } = status;
+  const dormant = registryStatus(project.repo).status === "dormant";
 
   if (error) {
     return (
@@ -48,7 +49,17 @@ function ProjectCard({ status }: { status: ProjectStatus }) {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold text-[var(--text)]">{project.name}</h2>
+          <h2 className="text-xl font-bold text-[var(--text)]">
+            {project.name}
+            {dormant && (
+              <span
+                title={registryStatus(project.repo).note}
+                className="ml-2 rounded border border-[var(--border)] px-1.5 py-0.5 align-middle text-xs font-normal text-[var(--muted)]"
+              >
+                휴면
+              </span>
+            )}
+          </h2>
           <p className="text-sm text-[var(--muted)]">{project.description}</p>
         </div>
         <div className="flex shrink-0 gap-2">

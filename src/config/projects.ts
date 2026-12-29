@@ -1,8 +1,19 @@
+import registry from "../../workers.config.json";
+
 export interface ProjectConfig {
   name: string;
   repo: string; // owner/repo
   url: string; // production URL
   description: string;
+}
+
+type RegistryWorker = { repo: string; status?: string; status_note?: string };
+
+// 휴면 여부는 등록부(workers.config.json) 한 곳에서만 정한다 — 여기 따로 적으면 또 어긋난다 (cycle 2000:
+// silver 휴면이 등록부에만 있고 관제탑엔 활성처럼 보였다).
+export function registryStatus(repo: string): { status?: string; note?: string } {
+  const w = (Object.values(registry.workers) as RegistryWorker[]).find((x) => x.repo === repo);
+  return { status: w?.status, note: w?.status_note };
 }
 
 // 관제탑(/projects) 목록. 워커 등록부는 workers.config.json 이고 이 목록은 화면용 표시값만 더한다.
@@ -19,7 +30,7 @@ export const PROJECTS: ProjectConfig[] = [
     name: "Blog Autopilot",
     repo: "kkyu92/blog-autopilot",
     url: "https://github.com/kkyu92/blog-autopilot",
-    description: "키워드 트렌드 기반 블로그 자동화 (6 niches, Claude API + Blogger v3)",
+    description: "네이버 블로그 자동 발행 (정책뉴스 → 생활 경제·부동산 원고 → 카드 이미지 → 스마트에디터), 구글 블로거 3곳은 유지만",
   },
   {
     name: "Silver Autopilot",
