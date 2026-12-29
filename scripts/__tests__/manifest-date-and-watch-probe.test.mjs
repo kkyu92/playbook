@@ -42,6 +42,21 @@ describe("generate-content-manifest — date 형식 (cycle 1883)", () => {
 });
 
 describe("probeNativeWatch (cycle 1883)", () => {
+  it("fs.watch 가 바로 예외를 던지면 reject 없이 false + 임시 폴더 정리 (cycle 2005)", async () => {
+    const base = fs.mkdtempSync(path.join(os.tmpdir(), "probe-base-"));
+    const orig = fs.watch;
+    fs.watch = () => {
+      throw Object.assign(new Error("EMFILE: too many open files, watch"), { code: "EMFILE" });
+    };
+    try {
+      await expect(probeNativeWatch({ timeoutMs: 500, baseDir: base })).resolves.toBe(false);
+      expect(fs.readdirSync(base)).toEqual([]);
+    } finally {
+      fs.watch = orig;
+      fs.rmSync(base, { recursive: true, force: true });
+    }
+  });
+
   it("boolean 을 돌려주고 임시 폴더를 남기지 않는다", async () => {
     const base = fs.mkdtempSync(path.join(os.tmpdir(), "probe-base-"));
     try {

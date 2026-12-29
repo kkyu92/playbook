@@ -21,6 +21,10 @@ export function probeNativeWatch({ timeoutMs = 2000, baseDir = os.tmpdir() } = {
     }
     let watcher = null;
     let done = false;
+    // finish 가 fs.watch 동기 예외 경로에서 writer 가 만들어지기 전에 불린다 — const 로 아래에서 선언하면
+    // TDZ ReferenceError 로 Promise 가 reject 되고 임시 폴더가 남는다 (cycle 2005).
+    let timer = null;
+    let writer = null;
     const finish = (ok) => {
       if (done) return;
       done = true;
@@ -30,7 +34,7 @@ export function probeNativeWatch({ timeoutMs = 2000, baseDir = os.tmpdir() } = {
       fs.rmSync(dir, { recursive: true, force: true });
       resolve(ok);
     };
-    const timer = setTimeout(() => finish(false), timeoutMs);
+    timer = setTimeout(() => finish(false), timeoutMs);
     try {
       watcher = fs.watch(dir, () => finish(true));
       watcher.on("error", () => finish(false));
@@ -40,7 +44,7 @@ export function probeNativeWatch({ timeoutMs = 2000, baseDir = os.tmpdir() } = {
     }
     // 감시 등록 직후 쓴 이벤트를 놓치는 구현이 있어 주기적으로 다시 쓴다.
     let i = 0;
-    const writer = setInterval(() => {
+    writer = setInterval(() => {
       try { fs.writeFileSync(path.join(dir, `p${i++}.txt`), "x"); } catch {}
     }, 100);
   });
