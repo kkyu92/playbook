@@ -3,7 +3,7 @@
  *
  * 문법은 맞아서 code-syntax 검사를 통과한다. 생성 모델이 학습 시점의 옛 ID 를 쓰는 것이 원인이라 생성기에서도 거부한다.
  *
- * 출처 (2026-12-17 확인, Claude 현행·임베딩은 2026-12-30 cycle 2009 재확인 — 손 목록이라 새 세대가 나오면 같이 고친다):
+ * 출처 (2026-12-17 확인, Claude 현행·임베딩은 2026-12-30 cycle 2009, OpenAI 는 2026-12-30 cycle 2010 재확인 — 손 목록이라 새 세대가 나오면 같이 고친다):
  * - Claude: https://platform.claude.com/docs/en/about-claude/model-deprecations
  * - Gemini: models.list 에 없음 + generateContent 404 실측
  * - OpenAI: https://developers.openai.com/api/docs/deprecations
@@ -18,7 +18,8 @@ const START = "(?<![\\w-])";
 // 클라우드 표기 (cycle 1988): Bedrock 은 끝에 -v1:0, Vertex 는 -v2@날짜 를 붙인다 — 모델은 같고 종료도 같다.
 // 이 접미사를 몰라 END 에서 막혀 anthropic.claude-3-5-sonnet-20240620-v1:0 같은 ID 가 통과했다.
 const PROVIDER_SUFFIX = "(?:-v\\d+(?::\\d+)?)?";
-const rule = (body, replacement, shutdown) => ({ re: new RegExp(START + body + PROVIDER_SUFFIX + END, "g"), replacement, shutdown });
+// body 를 묶는다 — 최상위 | 가 있으면 START·END 가 첫·끝 대안에만 붙는다 (cycle 2010)
+const rule = (body, replacement, shutdown) => ({ re: new RegExp(START + "(?:" + body + ")" + PROVIDER_SUFFIX + END, "g"), replacement, shutdown });
 
 export const RETIRED_MODELS = [
   rule("claude-(?:3-opus|opus-4(?:-[01])?|2(?:\\.[01])?|v[12])(?:-\\d{8}|-latest)?", "claude-opus-5-6"),
@@ -38,7 +39,18 @@ export const RETIRED_MODELS = [
   rule("gpt-4o-2024-05-13", "gpt-5.6-sol"),
   rule("gpt-4\\.1-nano(?:-\\d{4}-\\d{2}-\\d{2})?", "gpt-6-luna"),
   // 따옴표 안만 본다 — o1·o3 는 변수명으로도 쓰인다
-  rule("(?<=[\"'`/])o(?:1(?:-pro|-mini|-preview)?|3(?:-mini|-pro)?|4-mini)(?:-\\d{4}-\\d{2}-\\d{2})?", "gpt-6.2-sol"),
+  rule("(?<=[\"'`/])o(?:1(?:-pro|-mini|-preview)?|3(?:-mini|-pro|-deep-research)?|4-mini)(?:-\\d{4}-\\d{2}-\\d{2})?", "gpt-6.2-sol"),
+  // OpenAI 2026-07~12 종료분 (cycle 2010 — deprecations 표 대조, 목록이 2026-10 이전 종료분에서 멈춰 있었다).
+  // gpt-5 뒤에 .숫자가 오면 다른 모델이다 (gpt-5.6-sol 은 현행) — END 가 막는다
+  rule("gpt-5(?:-(?:pro|chat-latest|codex))?(?:-\\d{4}-\\d{2}-\\d{2})?", "gpt-6.2-sol"),
+  rule("gpt-5-mini(?:-\\d{4}-\\d{2}-\\d{2})?", "gpt-6.1-terra"),
+  rule("gpt-5-nano(?:-\\d{4}-\\d{2}-\\d{2})?", "gpt-6-luna"),
+  rule("gpt-5\\.(?:[123]-chat-latest|1-codex(?:-max|-mini)?|2-codex)", "gpt-5.6-sol"),
+  rule("(?:computer-use-preview|gpt-4o(?:-mini)?-search-preview)(?:-\\d{4}-\\d{2}-\\d{2})?", "gpt-5.6-terra"),
+  rule("gpt-4o(?:-mini)?-(?:realtime|audio)-preview(?:-\\d{4}-\\d{2}-\\d{2})?|gpt-(?:realtime|audio)-mini-2025-10-06", "gpt-realtime-2.1 / gpt-audio-1.5"),
+  rule("dall-e-[23]|gpt-image-1(?:-mini|\\.5(?:-\\d{4}-\\d{2}-\\d{2})?)?|chatgpt-image-latest", "gpt-image-2.6-flare"),
+  rule("text-moderation-(?:\\d{3}|stable|latest)", "omni-moderation-latest"),
+  rule("(?:babbage|davinci)-002", "gpt-5.6-terra"),
 ];
 
 /**
@@ -49,6 +61,13 @@ export const RETIRING_MODELS = [
   rule("gpt-4o(?:-mini)?(?:-2024-\\d{2}-\\d{2})?", "gpt-6-luna", "2027-01-14"),
   rule("gpt-4\\.1(?:-mini)?(?:-\\d{4}-\\d{2}-\\d{2})?", "gpt-6-luna", "2027-01-14"),
   rule("claude-opus-4-5(?:-\\d{8})?", "claude-opus-5-6", "2027-01-22"),
+  // OpenAI 음성·이미지·구형 5.x (cycle 2010 — 활성 글 사용 0건 확인 후 추가)
+  rule("tts-1(?:-hd)?|gpt-4o-mini-tts(?:-\\d{4}-\\d{2}-\\d{2})?", "gpt-realtime-2.1-mini (/v1/audio/speech 로는 못 부름)", "2027-01-06"),
+  rule("gpt-(?:realtime|audio)(?:-mini)?(?:-\\d{4}-\\d{2}-\\d{2})?|gpt-4o(?:-mini)?-(?:realtime|audio)", "gpt-realtime-2.1 / gpt-audio-1.5", "2027-01-20"),
+  rule("gpt-image-2(?:-\\d{4}-\\d{2}-\\d{2})?", "gpt-image-2.6-flare", "2027-02-10"),
+  rule("whisper-1|gpt-4o(?:-mini)?-transcribe(?:-diarize|-\\d{4}-\\d{2}-\\d{2})?", "gpt-transcribe", "2027-02-26"),
+  rule("gpt-5\\.1(?:-\\d{4}-\\d{2}-\\d{2})?|gpt-5\\.3-codex", "gpt-6.2-sol", "2027-04-01"),
+  rule("gpt-5\\.4-nano(?:-\\d{4}-\\d{2}-\\d{2})?", "gpt-6-luna", "2027-04-01"),
 ];
 
 /**

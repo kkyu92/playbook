@@ -39,6 +39,7 @@ related_commits: []
 - **차단**: `scripts/lib/retired-models.mjs` — 생성기(종료 예정 모델 포함)와 vitest(이미 종료된 모델만)에서 검사. 날짜로 자동 실패하게 하지 않은 이유는 코드 변경 없이 CI 가 깨지는 날을 만들지 않기 위해서다.
 - **목록은 손으로 갱신한다**: 공급자 종료 공지를 자동으로 읽지 않는다. `gpt-4o`·`gpt-4.1` 계열(2027-01-14)은 cycle 1759 에 교체했고, 종료 예고 목록도 활성 글 검사에 포함된다.
   - **손 목록은 두 방향으로 낡는다** (cycle 2009): 종료 목록만이 아니라 '현행' 목록(`CURRENT_MODEL_IDS`, 대체 ID)도 낡는다. 12-17 에 적은 현행 Claude 가 9일 뒤 한 세대 전(opus·sonnet 5-6 출시)이 됐고, 임베딩은 처음부터 목록에 없어 종료된 `text-embedding-004` 를 쓴 글이 '현행 모델 사용' 주석을 달고 통과했다. 대조 방법: Claude 는 model-deprecations 표, Gemini 는 `models.list` + `embedContent` 실호출. 같은 예제의 `response.embedding.values` 도 SDK 에 없는 속성이었다 (`embeddings[0].values`) — ID 검사로는 못 잡으니 고칠 때 실행한다.
+  - **종료 목록도 공지 주기를 못 따라간다** (cycle 2010): OpenAI deprecations 표와 대조하니 2026-07~12 종료분(`gpt-5`·`gpt-5-mini/nano/pro`·`dall-e-*`·`gpt-image-1*`·`text-moderation-*`·실시간/오디오 preview 등)과 2027-01~04 종료 예정분(`tts-1` 1/6, `gpt-realtime`·`gpt-audio` 1/20, `whisper-1` 2/26)이 빠져 있었다 (활성 글 영향 0, 생성기 방어). 대안이 여럿인 규칙은 `rule()` 이 body 를 `(?:…)` 로 묶어야 앞뒤 경계가 모든 대안에 붙는다.
 - **확인 방법**: 공식 SDK + 요청 형식을 검사하는 로컬 서버로 예제를 실행. 파서와 ID 검사로는 안 잡히는 잘못된 `role`·누락된 `tool_result` 는 호출부를 읽으면서 고쳤다.
 
 ## 후속 (cycle 1753) — 파싱은 되지만 실행하면 죽거나 결과가 틀린 예제

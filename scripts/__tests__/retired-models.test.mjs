@@ -25,6 +25,11 @@ describe("findRetiredModelUsage", () => {
     "gemini-2.0-flash-lite-preview-02-05", "gemini-pro-vision", "gpt-4-vision-preview",
     // Gemini 임베딩 (cycle 2009) — embedContent 404 실측
     "text-embedding-004", "models/text-embedding-004", "embedding-001", "models/embedding-001",
+    // OpenAI 2026-07~12 종료분 (cycle 2010 — deprecations 표 대조)
+    "gpt-5", "gpt-5-2025-08-07", "gpt-5-mini", "gpt-5-nano-2025-08-07", "gpt-5-pro", "gpt-5-chat-latest", "gpt-5-codex",
+    "gpt-5.1-codex-max", "gpt-5.2-chat-latest", "gpt-5.2-codex", "o3-pro", "o3-deep-research", "computer-use-preview",
+    "gpt-4o-search-preview-2025-03-11", "gpt-4o-realtime-preview", "gpt-4o-mini-audio-preview", "dall-e-3", "dall-e-2",
+    "gpt-image-1", "gpt-image-1.5", "gpt-image-1-mini", "text-moderation-latest", "davinci-002",
   ])("%s 는 잡는다", (id) => {
     expect(hits(`model = "${id}"`)).toHaveLength(1);
   });
@@ -34,6 +39,8 @@ describe("findRetiredModelUsage", () => {
     "gemini-pro-latest", "gemini-flash-latest", "gemini-2.5-flash", "gemini-3.8-flash", "gpt-4.1", "gpt-4o", "gpt-4o-mini", "gpt-5.6-sol", "gpt-6-luna", "gpt-6.2-sol", "foo-o3",
     "anthropic.claude-sonnet-4-6-v1:0", "us.anthropic.claude-haiku-4-5-20251001-v1:0", "claude-opus-5-5@20261101", "gemini-2.5-flash-preview-05-20",
     "claude-opus-5-6", "claude-sonnet-5-6", "gemini-embedding-001", "models/gemini-embedding-001", "gemini-embedding-2", "text-embedding-005", "text-embedding-3-small",
+    "gpt-5.6-terra", "gpt-5.6-luna", "gpt-5.5", "gpt-6.1-terra", "gpt-image-2.6-flare", "gpt-realtime-2.1", "gpt-realtime-2.1-mini",
+    "gpt-audio-1.5", "omni-moderation-latest", "text-embedding-ada-002", "gpt-transcribe",
   ])("%s 는 통과한다", (id) => {
     expect(hits(`model = "${id}"`)).toEqual([]);
   });
@@ -49,6 +56,24 @@ describe("findRetiredModelUsage", () => {
     expect(hits('model = "gpt-4o-mini"', { includeRetiring: true })[0].message).toContain("2027-01-14");
     expect(hits('model = "gpt-4.1-mini"', { includeRetiring: true })).toHaveLength(1);
     expect(hits('model = "gpt-6-luna"', { includeRetiring: true })).toEqual([]);
+  });
+
+  it.each([
+    ["tts-1-hd", "2027-01-06"], ["gpt-4o-mini-tts", "2027-01-06"], ["gpt-realtime", "2027-01-20"], ["gpt-audio-mini-2025-12-15", "2027-01-20"],
+    ["gpt-image-2", "2027-02-10"], ["whisper-1", "2027-02-26"], ["gpt-4o-transcribe-diarize", "2027-02-26"],
+    ["gpt-5.1", "2027-04-01"], ["gpt-5.3-codex", "2027-04-01"], ["gpt-5.4-nano", "2027-04-01"],
+  ])("OpenAI 종료 예정 %s 는 includeRetiring 일 때만 잡는다 (cycle 2010)", (id, date) => {
+    expect(hits(`model = "${id}"`)).toEqual([]);
+    const r = hits(`model = "${id}"`, { includeRetiring: true });
+    expect(r).toHaveLength(1);
+    expect(r[0].message).toContain(date);
+  });
+
+  it("대안이 여럿인 규칙도 앞뒤 경계를 지킨다 (cycle 2010 — body 를 묶지 않으면 첫·끝 대안에만 경계가 붙는다)", () => {
+    expect(hits('model = "my-dall-e-3"')).toEqual([]);
+    expect(hits('model = "chatgpt-image-latest-x"')).toEqual([]);
+    expect(hits('model = "xwhisper-1"', { includeRetiring: true })).toEqual([]);
+    expect(hits('model = "tts-1-hdx"', { includeRetiring: true })).toEqual([]);
   });
 
   it.each([
