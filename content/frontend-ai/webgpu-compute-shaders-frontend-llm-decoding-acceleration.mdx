@@ -1,0 +1,102 @@
+---
+title: WebGPU Compute Shaders를 활용한 프런트엔드 실시간 LLM 토큰 디코딩 가속화
+category: frontend-ai
+date: "2026-12-29"
+tags:
+  - webgpu
+  - compute-shaders
+  - llm
+  - frontend-ai
+  - performance
+confidence: 1
+connections: [frontend-ai/offline-first-pwa-webassembly-small-llm, frontend-ai/client-side-small-llm-optimization-web-utilization, infrastructure/apple-silicon-moe-memory-optimization-mxfp4, prompt-engineering/on-device-llm-inference-efficiency-patterns, harness-engineering/llm-cost-optimization-token-streaming-caching-systems]
+status: draft
+description: 기존 WebAssembly 기반 구조의 한계를 극복하고 WebGPU Compute Shaders를 통해 브라우저 내 LLM 토큰 디코딩 지연을 줄이는 병렬 연산 가속화 방법
+type: entry
+source: gap-pull
+---
+
+웹 브라우저 내부에서 대형 언어 모델(Large Language Models, LLMs)을 직접 구동하는 온디바이스(On-device) AI 환경에서는 텍스트 생성 중 토큰(Token) 디코딩 지연(Latency)을 최소화하는 것이 핵심 과제이다. 기존 웹 어셈블리(WebAssembly, Wasm) 중심의 인프라는 CPU 기반 스레드 제약과 벡터 연산의 한계로 인해 토큰 당 생성 속도가 크게 저하되는 병목 현상을 겪어왔다. 이를 해결하기 위해 GPU의 병렬 연산 능력을 브라우저에서 직접 활용하는 WebGPU Compute Shaders 기반의 텍스트 디코딩 가속화 아키텍처가 도입되고 있다.
+
+## 핵심 아키텍처 및 동작 원리
+
+WebGPU는 브라우저 샌드박스 환경 내에서 저수준의 그래픽 및 컴퓨팅 파이프라인 접근을 제공한다. LLM 토큰 디코딩 과정에서 발생하는 행렬 곱셈(Matrix Multiplication), 어텐션 메커니즘(Attention Mechanism), 그리고 활성화 함수(Activation Function) 연산은 대규모 병렬 처리에 최적화되어 있다. WebAssembly 단독 구조와 비교했을 때, WebGPU Compute Shaders는 GPU 셰이더 코어(Shader Cores)에 직접 작업 단위(Workgroups)를 분배하여 메모리 대역폭을 극대화한다.
+
+```mermaid
+graph TD
+    A["토큰 입력 (Input Token ID)"] --> B["CPU / WebAssembly 전처리"]
+    B --> C["WebGPU 버퍼 업로드 (GPU Buffer Upload)"]
+    C --> D["WebGPU Compute Pipeline (Matrix Mul & Attention)"]
+    D --> E["셰이더 연산 결과 동기화 (Buffer Mapping)"]
+    E --> F["JavaScript 텍스트 스트리밍 출력"]
+```
+
+아래는 WebGPU를 사용하여 브라우저 환경에서 텐서 연산을 수행하는 기본적인 컴퓨팅 파이프라인 초기화 및 디스패치 구조를 구현한 TypeScript 예제이다.
+
+```typescript
+async function initializeWebGPUEngine() {
+  if (!navigator.gpu) {
+    throw new Error("WebGPU is not supported on this browser.");
+  }
+
+  const adapter = await navigator.gpu.requestAdapter();
+  if (!adapter) {
+    throw new Error("No appropriate GPUAdapter found.");
+  }
+
+  const device = await adapter.requestDevice();
+
+  // WGSL Compute Shader 소스 정의
+  const shaderCode = `
+    @group(0) @binding(0) var<storage, read> inputMatrix : array<f32>;
+    @group(0) @binding(1) var<storage, read_write> outputMatrix : array<f32>;
+
+    @compute @workgroup_size(64)
+    fn main(@builtin(global_invocation_id) global_id : vec3<u32>) {
+      let index = global_id.x;
+      if (index < arrayLength(&inputMatrix)) {
+        // 간단한 가중치 적용 또는 토큰 디코딩 전처리 병렬 연산
+        outputMatrix[index] = inputMatrix[index] * 1.05;
+      }
+    }
+  `;
+
+  const shaderModule = device.createShaderModule({
+    code: shaderCode,
+  });
+
+  const pipeline = device.createComputePipeline({
+    layout: 'auto',
+    compute: {
+      module: shaderModule,
+      entryPoint: 'main',
+    },
+  });
+
+  return { device, pipeline };
+}
+```
+
+## 트레이드오프
+
+WebGPU Compute Shaders를 브라우저 내 LLM 디코딩에 도입할 때 고려해야 할 장단점은 다음과 같다.
+
+- 장점 (언제 좋은가):
+  - CPU 및 WebAssembly 대비 대규모 병렬 행렬 연산 속도가 압도적으로 향상되어 토큰 생성 지연이 감소한다.
+  - 클라이언트 단말기의 GPU 자원을 활용하므로 서버 인프라 비용과 네트워크 왕복 지연을 절감할 수 있다.
+  - 프런트엔드 환경에서 민감한 데이터의 외부 유출 없이 완전한 오프라인 AI 처리가 가능하다.
+- 단점 (언제 나쁜가):
+  - 구형 하드웨어, 모바일 디바이스 또는 WebGPU를 지원하지 않는 브라우저 환경에서는 호환성 문제가 발생한다.
+  - 대형 가중치(Weights) 모델 파일을 클라이언트 메모리로 로드하고 GPU 버퍼로 매핑하는 과정에서 초기 로딩 시간이 길어질 수 있다.
+  - 셰이더 컴파일 및 메모리 동기화 오버헤드가 작은 규모의 연산에서는 오히려 성능 저하를 유발할 수 있다.
+
+## 실전 체크리스트
+
+프로젝트에 WebGPU 기반 실시간 LLM 토큰 디코딩 가속화를 적용할 때 검증해야 할 항목이다.
+
+- [ ] 브라우저 환경의 `navigator.gpu` 지원 여부 및 어댑터 가용성 검증 로직이 구현되어 있는가?
+- [ ] WebAssembly 기반 폴백(Fallback) 구조가 WebGPU 미지원 환경을 위해 정상적으로 동작하는가?
+- [ ] WGSL 셰이더 코드 내 workgroup_size 설정이 타겟 디바이스의 GPU 코어 특성에 맞게 최적화되어 있는가?
+- [ ] LLM 가중치 및 KV 캐시(KV Cache) 버퍼 할당 시 GPU 메모리 한계(Memory Limits) 초과 예외 처리가 포함되어 있는가?
+- [ ] 버퍼 매핑(Buffer Mapping)과 비동기 데이터 읽기 과정에서 메인 UI 스레드 블로킹이 발생하지 않는가?
+- [ ] 토큰 디코딩 스트리밍 출력 시 메모리 누수(Memory Leak) 방지를 위해 GPU 리소스 해제(unmap, destroy)가 명시적으로 이루어지는가?

@@ -1,7 +1,7 @@
 # Playbook Wiki Index
-Latest entry date: 2026-12-28
+Latest entry date: 2026-12-29
 
-## 엔트리 (1172개)
+## 엔트리 (1173개)
 
 ### Prompt Engineering
 - [Agent Autonomy Enhancement - Moving Beyond Plan Mode with Goal-Based Directives](content/prompt-engineering/agent-goal-based-directives-autonomy.mdx) — confidence: 1, status: draft
@@ -1021,6 +1021,7 @@ Latest entry date: 2026-12-28
 - [Tailwind CSS v4 기반 AI 생성 UI 동적 테마 주입 방법 — 실시간 스타일 커스텀](content/frontend-ai/tailwind-v4-ai-generated-ui-dynamic-theme-injection.mdx) — confidence: 1, status: draft
 - [TypeScript satisfies 연산자 — 타입 확인 + 타입 확장 방지](content/frontend-ai/typescript-satisfies-operator-type-narrowing-without-widening.mdx) — confidence: 2, status: complete
 - [사용자 행동 예측을 위한 프론트엔드 AI 모델 통합 — 실시간 개인화 UX 구현 전략](content/frontend-ai/user-behavior-prediction-ai-model-integration.mdx) — confidence: 1, status: archived
+- [WebGPU Compute Shaders를 활용한 프런트엔드 실시간 LLM 토큰 디코딩 가속화](content/frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration.mdx) — confidence: 1, status: draft
 - [Zod v4 런타임 스키마 검증 — Next.js API/Server Actions 경계 방어](content/frontend-ai/zod-v4-runtime-schema-validation-nextjs-api.mdx) — confidence: 2, status: complete
 
 ### Project Ops
@@ -4225,6 +4226,7 @@ Latest entry date: 2026-12-28
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ data-engineering/rag-embedding-update-pipeline-realtime-strategies
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ frontend-ai/offline-first-pwa-webassembly-small-llm
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ frontend-ai/realtime-voice-ai-assistant-web-audio-api
+- frontend-ai/client-side-small-llm-optimization-web-utilization ↔ frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/nextjs-parallel-intercepting-routes-modal-pattern
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/nextjs-og-imagereponse-edge-dynamic-social-card
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization
@@ -4277,6 +4279,7 @@ Latest entry date: 2026-12-28
 - frontend-ai/offline-first-pwa-webassembly-small-llm ↔ infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization
 - frontend-ai/offline-first-pwa-webassembly-small-llm ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - frontend-ai/offline-first-pwa-webassembly-small-llm ↔ frontend-ai/realtime-voice-ai-assistant-web-audio-api
+- frontend-ai/offline-first-pwa-webassembly-small-llm ↔ frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ frontend-ai/ai-powered-personalized-ux-implementation
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ frontend-ai/realtime-ai-response-streaming-frontend-implementation
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ data-engineering/mcp-korean-public-api-data-interpretation-ai-agent
@@ -4351,6 +4354,9 @@ Latest entry date: 2026-12-28
 - frontend-ai/user-behavior-prediction-ai-model-integration ↔ android-ai/genkit-android-backend-genai-framework
 - frontend-ai/user-behavior-prediction-ai-model-integration ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/user-behavior-prediction-ai-model-integration ↔ frontend-ai/ai-powered-personalized-ux-implementation
+- frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration ↔ infrastructure/apple-silicon-moe-memory-optimization-mxfp4
+- frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
+- frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration ↔ harness-engineering/llm-cost-optimization-token-streaming-caching-systems
 - frontend-ai/zod-v4-runtime-schema-validation-nextjs-api ↔ infrastructure/nextjs-parallel-intercepting-routes-modal-pattern
 - frontend-ai/zod-v4-runtime-schema-validation-nextjs-api ↔ infrastructure/nextjs-server-actions-form-mutation-api-route-alternative
 - frontend-ai/zod-v4-runtime-schema-validation-nextjs-api ↔ harness-engineering/tla-plus-formal-verification-llm-output-agent-harness
@@ -6757,7 +6763,6 @@ Latest entry date: 2026-12-28
 - prompt-engineering/multimodal-harness-design-complex-llm-workflows ↔ agents/multimodal-ai-orchestration-design-patterns
 - prompt-engineering/multimodal-prompt-engineering-complex-problem-solving ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
 - prompt-engineering/multimodal-prompt-engineering-complex-problem-solving ↔ agents/multimodal-ai-agent-tool-usage-design
-- prompt-engineering/on-device-llm-inference-efficiency-patterns ↔ android-ai/android-ai-edge-vs-cloud-decision-framework
 - prompt-engineering/prompt-injection-defense-hidden-command-hardening ↔ evaluation/ai-agent-prompt-injection-gitlost-defense-strategy
 - prompt-engineering/prompt-injection-defense-hidden-command-hardening ↔ prompt-engineering/llm-prompt-injection-defense-enhancement
 - prompt-engineering/prompt-injection-defense-hidden-command-hardening ↔ prompt-engineering/llm-prompt-injection-defense-rules-implementation

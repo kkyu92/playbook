@@ -2,6 +2,21 @@
   "_comment": "gap-pull 이 본문 중복으로 버린 주제 — 다음 실행의 주제 추천 프롬프트에 넣어 같은 주제 재추천을 막는다 (generate-lesson.mjs auto, cycle 1919). 막은 글(duplicateOf)이 사라지면 자동 제거.",
   "rejected": [
     {
+      "date": "2026-12-29",
+      "topicText": "IndexedDB 기반 클라이언트 사이드 RAG 캐시 레이어 구현 방법",
+      "duplicateOf": "frontend-ai/offline-first-pwa-webassembly-small-llm"
+    },
+    {
+      "date": "2026-12-29",
+      "topicText": "Apache Iceberg 기반 RAG 지식 베이스 타임 트래블을 활용한 문서 버전별 임베딩 이력 관리 방법",
+      "duplicateOf": "data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync"
+    },
+    {
+      "date": "2026-12-29",
+      "topicText": "Android WorkManager와 Foreground Service를 결합한 백그라운드 온디바이스 모델 동기화 방법",
+      "duplicateOf": "android-ai/android-background-ai-workflow-workmanager"
+    },
+    {
       "date": "2026-12-28",
       "topicText": "Tailwind CSS v4 스타일 토큰과 실시간 LLM 감정 분석 결과를 결합한 동적 테마 전환 인터페이스 구현 방법",
       "duplicateOf": "frontend-ai/tailwind-v4-ai-generated-ui-dynamic-theme-injection"
@@ -15,16 +30,6 @@
       "date": "2026-12-27",
       "topicText": "Web Audio API와 AudioWorklet을 활용한 클라이언트 사이드 음성 VAD(Voice Activity Detection) 필터링 방법",
       "duplicateOf": "frontend-ai/realtime-voice-ai-assistant-web-audio-api"
-    },
-    {
-      "date": "2026-12-27",
-      "topicText": "Apache Iceberg 기반 RAG 지식 베이스 타임 트래블을 활용한 문서 버전별 임베딩 이력 관리 방법",
-      "duplicateOf": "data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync"
-    },
-    {
-      "date": "2026-12-27",
-      "topicText": "IndexedDB 기반 클라이언트 사이드 RAG 캐시 레이어 구현 방법",
-      "duplicateOf": "frontend-ai/offline-first-pwa-webassembly-small-llm"
     },
     {
       "date": "2026-12-27",
