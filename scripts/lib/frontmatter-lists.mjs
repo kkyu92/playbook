@@ -164,3 +164,18 @@ export function seriesFieldErrors(data, slug) {
   }
   return errors;
 }
+
+// cycle 2013: 관리자 편집 API(src/app/api/admin/entries)는 zod frontmatterSchema 만 봤다. zod 는 빈 제목·줄바꿈 제목·
+// "2026.12.30" 날짜·중복 태그·보기 수를 넘는 quiz answer·series 빠진 저널 글을 통과시켜, 저장 즉시 main 커밋이
+// CI 의 lint:wiki --strict 에서 막혔다 (8종 재현). 검사 목록을 한 곳에 모아 lint 와 관리자 저장이 같은 기준을 쓴다.
+/** lint 와 관리자 저장 경로가 같이 쓰는 frontmatter 필드 검사 전부. slug 는 content/ 기준 경로(저널 폴더 짝 검사용). */
+export function frontmatterFieldErrors(data, slug) {
+  return [
+    ...listFieldErrors(data),
+    ...textFieldErrors(data),
+    ...dateFieldErrors(data),
+    ...quizFieldErrors(data),
+    ...confidenceFieldErrors(data),
+    ...seriesFieldErrors(data, slug),
+  ];
+}

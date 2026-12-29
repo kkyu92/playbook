@@ -4,6 +4,7 @@ import { getFileFromGitHub, updateFile, deleteFile, GitHubFileError, writeTimedO
 import matter from "gray-matter";
 import { readJsonObject } from "@/lib/request-body";
 import { slugFromParams } from "@/lib/slug-params";
+import { fieldErrorResponse } from "@/lib/frontmatter-check";
 
 const badSlug = () => NextResponse.json({ error: "잘못된 글 경로입니다." }, { status: 400 });
 
@@ -79,6 +80,9 @@ export async function PUT(
       { status: 400 }
     );
   }
+
+  const invalid = fieldErrorResponse(result.data, slug);
+  if (invalid) return invalid;
 
   const filePath = `content/${slug}.mdx`;
   const mdxContent = matter.stringify(typeof content === "string" ? content : "", result.data);

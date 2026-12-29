@@ -5,6 +5,7 @@ import { createFile, GitHubFileError, writeTimedOut } from "@/lib/github";
 import { slugFromTitle } from "@/lib/entry-slug";
 import matter from "gray-matter";
 import { readJsonObject } from "@/lib/request-body";
+import { fieldErrorResponse } from "@/lib/frontmatter-check";
 
 // GET: 전체 엔트리 목록
 export async function GET() {
@@ -43,6 +44,9 @@ export async function POST(req: NextRequest) {
       { status: 400 }
     );
   }
+  const invalid = fieldErrorResponse(fm, `${fm.category}/${slug}`);
+  if (invalid) return invalid;
+
   const exists = () =>
     NextResponse.json(
       { error: `같은 이름의 글이 이미 있습니다 (${fm.category}/${slug}). 제목을 바꿔 주세요.` },
