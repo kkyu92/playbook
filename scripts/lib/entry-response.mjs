@@ -58,7 +58,11 @@ export function parseEntryResponse(text, { finalSection } = {}) {
   for (const key of ["tags", "connections"]) {
     if (!isTextList(meta[key])) throw new Error(`응답 형식 오류: ${key} 가 문자열 배열이 아님`);
   }
-  const { title, description, tags, slug, connections } = meta;
+  // 모델이 제목·설명 안에 줄바꿈을 넣는 일이 있다 (cycle 2011: 보존 글 9편). 한 줄 필드라 공백 하나로 합친다.
+  const oneLine = (v) => v.replace(/\s*[\r\n]+\s*/g, " ").trim();
+  const { tags, slug, connections } = meta;
+  const title = oneLine(meta.title);
+  const description = oneLine(meta.description);
   return { title, description, tags, slug, connections, body: lines.slice(bodyAt + 1, endAt).join("\n").trim() };
 }
 

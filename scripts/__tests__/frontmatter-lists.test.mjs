@@ -31,6 +31,11 @@ describe("listFieldErrors / sanitizeListFields", () => {
 });
 
 describe("textFieldErrors — title·description (cycle 1935)", () => {
+  it("줄바꿈이 든 제목·설명은 거부한다 — YAML |- 블록으로 저장된 생성 글 9편 (cycle 2011)", () => {
+    expect(textFieldErrors({ title: "LLM Token Optimization \nDetecting X" })).toEqual([expect.stringContaining("title must be a single line")]);
+    expect(textFieldErrors({ description: "a\r\nb" })).toEqual([expect.stringContaining("description must be a single line")]);
+    expect(textFieldErrors({ title: "A — B" })).toEqual([]);
+  });
   it("비어 있지 않은 문자열·값 없음은 통과 (없음은 manifest 필수 필드 검사 담당)", () => {
     expect(textFieldErrors({ title: "t", description: "d" })).toEqual([]);
     expect(textFieldErrors({})).toEqual([]);

@@ -90,3 +90,13 @@ describe("parseEntryResponse — 본문을 JSON 문자열 밖에서 받는다", 
     expect(parseEntryResponse(example).slug).toBeTruthy();
   });
 });
+
+// cycle 2011: 모델이 제목에 줄바꿈을 넣은 응답이 그대로 저장돼 보존 글 9편의 제목이 여러 줄이 됐다.
+describe("parseEntryResponse — 제목·설명은 한 줄로 합친다 (cycle 2011)", () => {
+  it("줄바꿈과 앞뒤 공백을 공백 하나로 바꾼다", () => {
+    const meta = { ...META, title: "LLM Token Optimization \n\n  — Detecting X", description: "첫 줄\r\n둘째 줄" };
+    const r = parseEntryResponse(response(meta));
+    expect(r.title).toBe("LLM Token Optimization — Detecting X");
+    expect(r.description).toBe("첫 줄 둘째 줄");
+  });
+});

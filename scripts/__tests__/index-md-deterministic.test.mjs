@@ -50,3 +50,25 @@ describe("INDEX.md — 같은 글이면 같은 내용 (cycle 1886)", () => {
     }
   });
 });
+
+// cycle 2011: 링크가 `wiki/<slug>` (사이트 URL 꼴) 여서 저장소 안에서 열리는 파일이 하나도 없었다.
+// INDEX.md 의 소비자는 저장소를 보는 쪽(GitHub 화면·/ingest 에이전트)이므로 링크는 실제 파일이어야 한다.
+describe("INDEX.md — 엔트리 링크가 저장소의 실제 파일 (cycle 2011)", () => {
+  it("모든 링크가 INDEX.md 기준으로 존재하는 .mdx 파일을 가리킨다", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "index-link-"));
+    try {
+      fs.mkdirSync(path.join(dir, "content", "project-ops"), { recursive: true });
+      writeEntry(dir, "alpha", "2026-12-01");
+      writeEntry(dir, "beta", "2026-12-02");
+      const index = generate(dir);
+      const links = [...index.matchAll(/^- \[[^\]]*\]\(([^)]+)\)/gm)].map((m) => m[1]);
+      expect(links).toHaveLength(2);
+      for (const link of links) {
+        expect(link).not.toMatch(/^wiki\//);
+        expect(fs.existsSync(path.join(dir, link)), link).toBe(true);
+      }
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});

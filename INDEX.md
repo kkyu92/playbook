@@ -4,1208 +4,1198 @@ Latest entry date: 2026-12-28
 ## 엔트리 (1172개)
 
 ### Prompt Engineering
-- [Agent Autonomy Enhancement - Moving Beyond Plan Mode with Goal-Based Directives](wiki/prompt-engineering/agent-goal-based-directives-autonomy) — confidence: 1, status: draft
-- [에이전트 글쓰기 스킬: Human-readable Writing 지침 적용을 통한 LLM 출력 명료성 확보](wiki/prompt-engineering/agent-human-readable-writing-guidelines) — confidence: 1, status: draft
-- [에이전트 메시지 분석 파이프라인: LLM 상호작용 효율성 최적화](wiki/prompt-engineering/agent-message-analysis-pipeline-llm-optimization) — confidence: 1, status: draft
-- [Best-of-K Sampling: LLM 출력 검증 파이프라인 신뢰성 강화](wiki/prompt-engineering/best-of-k-sampling-llm-output-validation-pipeline) — confidence: 1, status: draft
-- [Claude API Cost Optimization: `claude-ns-hub` for Efficient Context Management](wiki/prompt-engineering/claude-api-cost-optimization-context-hub) — confidence: 1, status: draft
-- [Claude API Guard Testing: 데이터 유출 및 프롬프트 인젝션 방어 강화](wiki/prompt-engineering/claude-api-guard-test-data-leakage-prompt-injection-defense) — confidence: 1, status: draft
-- [Claude Code 출력 간결성 및 가독성 정제: 후처리 기법 활용](wiki/prompt-engineering/claude-code-output-conciseness-readability-refinement) — confidence: 1, status: archived
-- [Claude Code 세션 최적화 - 비용 효율적인 컨텍스트 관리 전략](wiki/prompt-engineering/claude-code-session-context-optimization) — confidence: 1, status: draft
-- [Claude Fable 5.1 프롬프트 — 재평가 및 최적화 전략](wiki/prompt-engineering/claude-fable-5-1-prompt-reevaluation-optimization) — confidence: 1, status: draft
-- [Claude Fable 5 보호장치 업데이트: 프롬프트 엔지니어링 전략 재정립](wiki/prompt-engineering/claude-fable-5-safeguards-prompt-engineering-recalibration) — confidence: 1, status: draft
-- [Claude Opus 5.5 프롬프트 최적화 — 추론 Effort 및 심사숙고 지시문 활용](wiki/prompt-engineering/claude-opus-5-5-prompt-effort-deliberation-optimization) — confidence: 1, status: draft
-- [Claude 퍼소나 기반 프롬프트 엔지니어링 — 에이전트 워크플로우 최적화 전략](wiki/prompt-engineering/claude-persona-prompt-engineering-optimization) — confidence: 1, status: draft
-- [CoT 프롬프트 패턴: LLM 복잡한 추론 극대화 전략](wiki/prompt-engineering/cot-prompting-complex-reasoning-patterns) — confidence: 1, status: draft
-- [Large-Scale LLM Workflows: Dynamic Prompt Management System Architecture](wiki/prompt-engineering/dynamic-prompt-management-large-scale-llm-workflows) — confidence: 1, status: draft
-- [Dynamic Prompt Routing in Multi-LLM Environments — Cost and Performance Optimization](wiki/prompt-engineering/dynamic-prompt-routing-multi-llm-cost-performance) — confidence: 1, status: archived
-- [Gemini 기반 Claude 코드 설명 재작성 — 장황함 제거 및 가독성 향상](wiki/prompt-engineering/gemini-concise-claude-code-explanation-rewriting) — confidence: 1, status: draft
-- [LLM 목표 지향 프롬프트 엔지니어링 — 에이전트 제어 흐름 개선 전략](wiki/prompt-engineering/goal-oriented-prompting-llm-harness-strategy) — confidence: 1, status: draft
-- [GPT 5.6 Model Family: Strategic Adoption and A/B Testing for LLM Pipelines](wiki/prompt-engineering/gpt-5-6-model-evaluation-ab-testing-strategy) — confidence: 1, status: draft
-- [LLM API Cost Optimization: Harness Design Patterns for Efficiency](wiki/prompt-engineering/llm-api-cost-optimization-harness-design-patterns) — confidence: 1, status: draft
-- [LLM Orchestration: 지능형 게이트웨이를 통한 호출 안정성 및 효율성 강화](wiki/prompt-engineering/llm-call-orchestration-reliability-enhancement) — confidence: 1, status: draft
-- [LLM 코드 생성 비교 — 모델 선택 및 프롬프트 엔지니어링 최적화](wiki/prompt-engineering/llm-code-gen-comparison-model-selection-prompt-refinement) — confidence: 1, status: draft
-- [LLM Cost Optimization — Prompt Engineering and Caching Strategies](wiki/prompt-engineering/llm-cost-optimization-prompt-caching-strategies) — confidence: 1, status: archived
-- [LLM 생성 콘텐츠 AI Smell 패턴 — 감지, 프롬프트 방어, 결정적 문구 치환](wiki/prompt-engineering/llm-generated-content-ai-smell-detection-prompt-defense) — confidence: 1, status: draft
-- [LLM 기반 인터랙티브 UI 개발: 프론트엔드 전략 및 구현](wiki/prompt-engineering/llm-interactive-ui-frontend-implementation) — confidence: 1, status: archived
-- [sol-astrizer: LLM 출력의 분석적 엄밀성 강화](wiki/prompt-engineering/llm-output-analytical-rigor-sol-astrizer-methodology) — confidence: 1, status: archived
-- [LLM Output Validation: Integrating Authenticity Metrics and Advanced Prompt Engineering](wiki/prompt-engineering/llm-output-authenticity-validation-prompt-refinement) — confidence: 1, status: draft
-- [LLM Output Quality Guidelines — agent.md를 활용한 일관된 코드 생성 및 품질 제어](wiki/prompt-engineering/llm-output-quality-agent-guidelines) — confidence: 1, status: draft
-- [LLM Output Validation: Enhancing Pipeline Robustness with Prompt Constraints](wiki/prompt-engineering/llm-output-validation-prompt-constraints-robustness) — confidence: 1, status: draft
-- [LLM 출력 검증 파이프라인 — XPIA 방어 로직 강화 및 숨겨진 명령 탐지](wiki/prompt-engineering/llm-output-xpia-defense-pipeline-strengthening) — confidence: 2, status: draft
-- [LLM Prompting: Boolean Logic Integration for Enhanced Control and Precision](wiki/prompt-engineering/llm-prompt-boolean-logic-control-precision-validation) — confidence: 1, status: draft
-- [LLM Prompt Caching: 비용 최적화 및 구현 패턴](wiki/prompt-engineering/llm-prompt-caching-cost-optimization-patterns) — confidence: 2, status: draft
-- [Prompt Injection 방어 강화: 고급 LLM 공격 완화 전략](wiki/prompt-engineering/llm-prompt-injection-defense-enhancement) — confidence: 1, status: archived
-- [LLM Prompt Injection Defense – Robust Guardrails Implementation](wiki/prompt-engineering/llm-prompt-injection-defense-rules-implementation) — confidence: 1, status: draft
-- [LLM Prompt Optimization: Role Definition and Constraint Design](wiki/prompt-engineering/llm-prompt-optimization-role-definition-constraint-design) — confidence: 1, status: draft
-- [LLM 프롬프트 엔지니어링 — 보안 및 편향성 가드레일 설계](wiki/prompt-engineering/llm-prompt-security-bias-guardrails-validation) — confidence: 1, status: draft
-- [LLM 기반 서비스 확장 아키텍처 — 고성능, 저비용 시스템 설계 패턴](wiki/prompt-engineering/llm-scalable-service-architecture-patterns) — confidence: 1, status: archived
-- [LLM Token Optimization 
-Detecting Redundant Operations with clew-custos CLI](wiki/prompt-engineering/llm-token-waste-detection-cli) — confidence: 1, status: draft
-- [LLM 도구 호출: 정확도 개선 및 비용 최적화 전략](wiki/prompt-engineering/llm-tool-calling-accuracy-cost-optimization) — confidence: 1, status: draft
-- [LLM Workflow Orchestration: Complex Business Logic Automation Patterns](wiki/prompt-engineering/llm-workflow-orchestration-business-logic-patterns) — confidence: 1, status: archived
-- [로컬 LLM 한자 섞임 방지 — logit_bias 제어와 정규식 필터링](wiki/prompt-engineering/local-llm-hanja-mixture-prevention-logit-bias) — confidence: 1, status: archived
-- [Multi-LLM Routing Patterns - 비용 효율적이고 성능 좋은 LLM 애플리케이션 디자인](wiki/prompt-engineering/multi-llm-routing-design-patterns-cost-performance) — confidence: 2, status: draft
-- [Multi-turn Conversation Prompt Design - LLM 애플리케이션 성능 및 사용자 경험 최적화](wiki/prompt-engineering/multi-turn-conversation-prompt-design-patterns) — confidence: 1, status: archived
-- [Multi-Turn Prompt Design Patterns — Clarifying Complex User Intent in LLM Interactions](wiki/prompt-engineering/multi-turn-prompt-design-complex-intent-clarification) — confidence: 1, status: draft
-- [멀티모달 Harness 디자인 패턴 — 복합 LLM 워크플로우를 위한 통합 프레임워크](wiki/prompt-engineering/multimodal-harness-design-complex-llm-workflows) — confidence: 1, status: archived
-- [멀티모달 프롬프트 엔지니어링 — 복잡한 문제 해결을 위한 통합 접근법](wiki/prompt-engineering/multimodal-prompt-engineering-complex-problem-solving) — confidence: 1, status: draft
-- [온디바이스 LLM 추론 효율화 패턴 — 경량 모델 최적화 및 배포 전략](wiki/prompt-engineering/on-device-llm-inference-efficiency-patterns) — confidence: 1, status: draft
-- [Prompt Injection Defense — Strengthening Against Hidden Commands](wiki/prompt-engineering/prompt-injection-defense-hidden-command-hardening) — confidence: 1, status: archived
-- [Prompt Engineering을 위한 견고한 프롬프트 버전 관리 및 테스트 전략](wiki/prompt-engineering/prompt-versioning-and-testing) — confidence: 1, status: draft
-- [Pseudocode-Driven AI Coding — Enhancing Developer Intent Control in LLMs](wiki/prompt-engineering/pseudocode-driven-ai-coding-control-experiment) — confidence: 1, status: draft
-- [RAG 시스템 프롬프트 최적화 — 검색 증강 생성 성능 극대화 전략](wiki/prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation) — confidence: 1, status: draft
-- [RAG Prompt Optimization: Maximizing Generation Accuracy and Efficiency](wiki/prompt-engineering/rag-prompt-optimization-techniques) — confidence: 1, status: archived
-- [Prompt Engineering: Zero-shot/Few-shot Design Patterns for LLMs](wiki/prompt-engineering/zero-few-shot-prompt-design-patterns-llm) — confidence: 1, status: archived
+- [Agent Autonomy Enhancement - Moving Beyond Plan Mode with Goal-Based Directives](content/prompt-engineering/agent-goal-based-directives-autonomy.mdx) — confidence: 1, status: draft
+- [에이전트 글쓰기 스킬: Human-readable Writing 지침 적용을 통한 LLM 출력 명료성 확보](content/prompt-engineering/agent-human-readable-writing-guidelines.mdx) — confidence: 1, status: draft
+- [에이전트 메시지 분석 파이프라인: LLM 상호작용 효율성 최적화](content/prompt-engineering/agent-message-analysis-pipeline-llm-optimization.mdx) — confidence: 1, status: draft
+- [Best-of-K Sampling: LLM 출력 검증 파이프라인 신뢰성 강화](content/prompt-engineering/best-of-k-sampling-llm-output-validation-pipeline.mdx) — confidence: 1, status: draft
+- [Claude API Cost Optimization: `claude-ns-hub` for Efficient Context Management](content/prompt-engineering/claude-api-cost-optimization-context-hub.mdx) — confidence: 1, status: draft
+- [Claude API Guard Testing: 데이터 유출 및 프롬프트 인젝션 방어 강화](content/prompt-engineering/claude-api-guard-test-data-leakage-prompt-injection-defense.mdx) — confidence: 1, status: draft
+- [Claude Code 출력 간결성 및 가독성 정제: 후처리 기법 활용](content/prompt-engineering/claude-code-output-conciseness-readability-refinement.mdx) — confidence: 1, status: archived
+- [Claude Code 세션 최적화 - 비용 효율적인 컨텍스트 관리 전략](content/prompt-engineering/claude-code-session-context-optimization.mdx) — confidence: 1, status: draft
+- [Claude Fable 5.1 프롬프트 — 재평가 및 최적화 전략](content/prompt-engineering/claude-fable-5-1-prompt-reevaluation-optimization.mdx) — confidence: 1, status: draft
+- [Claude Fable 5 보호장치 업데이트: 프롬프트 엔지니어링 전략 재정립](content/prompt-engineering/claude-fable-5-safeguards-prompt-engineering-recalibration.mdx) — confidence: 1, status: draft
+- [Claude Opus 5.5 프롬프트 최적화 — 추론 Effort 및 심사숙고 지시문 활용](content/prompt-engineering/claude-opus-5-5-prompt-effort-deliberation-optimization.mdx) — confidence: 1, status: draft
+- [Claude 퍼소나 기반 프롬프트 엔지니어링 — 에이전트 워크플로우 최적화 전략](content/prompt-engineering/claude-persona-prompt-engineering-optimization.mdx) — confidence: 1, status: draft
+- [CoT 프롬프트 패턴: LLM 복잡한 추론 극대화 전략](content/prompt-engineering/cot-prompting-complex-reasoning-patterns.mdx) — confidence: 1, status: draft
+- [Large-Scale LLM Workflows: Dynamic Prompt Management System Architecture](content/prompt-engineering/dynamic-prompt-management-large-scale-llm-workflows.mdx) — confidence: 1, status: draft
+- [Dynamic Prompt Routing in Multi-LLM Environments — Cost and Performance Optimization](content/prompt-engineering/dynamic-prompt-routing-multi-llm-cost-performance.mdx) — confidence: 1, status: archived
+- [Gemini 기반 Claude 코드 설명 재작성 — 장황함 제거 및 가독성 향상](content/prompt-engineering/gemini-concise-claude-code-explanation-rewriting.mdx) — confidence: 1, status: draft
+- [LLM 목표 지향 프롬프트 엔지니어링 — 에이전트 제어 흐름 개선 전략](content/prompt-engineering/goal-oriented-prompting-llm-harness-strategy.mdx) — confidence: 1, status: draft
+- [GPT 5.6 Model Family: Strategic Adoption and A/B Testing for LLM Pipelines](content/prompt-engineering/gpt-5-6-model-evaluation-ab-testing-strategy.mdx) — confidence: 1, status: draft
+- [LLM API Cost Optimization: Harness Design Patterns for Efficiency](content/prompt-engineering/llm-api-cost-optimization-harness-design-patterns.mdx) — confidence: 1, status: draft
+- [LLM Orchestration: 지능형 게이트웨이를 통한 호출 안정성 및 효율성 강화](content/prompt-engineering/llm-call-orchestration-reliability-enhancement.mdx) — confidence: 1, status: draft
+- [LLM 코드 생성 비교 — 모델 선택 및 프롬프트 엔지니어링 최적화](content/prompt-engineering/llm-code-gen-comparison-model-selection-prompt-refinement.mdx) — confidence: 1, status: draft
+- [LLM Cost Optimization — Prompt Engineering and Caching Strategies](content/prompt-engineering/llm-cost-optimization-prompt-caching-strategies.mdx) — confidence: 1, status: archived
+- [LLM 생성 콘텐츠 AI Smell 패턴 — 감지, 프롬프트 방어, 결정적 문구 치환](content/prompt-engineering/llm-generated-content-ai-smell-detection-prompt-defense.mdx) — confidence: 1, status: draft
+- [LLM 기반 인터랙티브 UI 개발: 프론트엔드 전략 및 구현](content/prompt-engineering/llm-interactive-ui-frontend-implementation.mdx) — confidence: 1, status: archived
+- [sol-astrizer: LLM 출력의 분석적 엄밀성 강화](content/prompt-engineering/llm-output-analytical-rigor-sol-astrizer-methodology.mdx) — confidence: 1, status: archived
+- [LLM Output Validation: Integrating Authenticity Metrics and Advanced Prompt Engineering](content/prompt-engineering/llm-output-authenticity-validation-prompt-refinement.mdx) — confidence: 1, status: draft
+- [LLM Output Quality Guidelines — agent.md를 활용한 일관된 코드 생성 및 품질 제어](content/prompt-engineering/llm-output-quality-agent-guidelines.mdx) — confidence: 1, status: draft
+- [LLM Output Validation: Enhancing Pipeline Robustness with Prompt Constraints](content/prompt-engineering/llm-output-validation-prompt-constraints-robustness.mdx) — confidence: 1, status: draft
+- [LLM 출력 검증 파이프라인 — XPIA 방어 로직 강화 및 숨겨진 명령 탐지](content/prompt-engineering/llm-output-xpia-defense-pipeline-strengthening.mdx) — confidence: 2, status: draft
+- [LLM Prompting: Boolean Logic Integration for Enhanced Control and Precision](content/prompt-engineering/llm-prompt-boolean-logic-control-precision-validation.mdx) — confidence: 1, status: draft
+- [LLM Prompt Caching: 비용 최적화 및 구현 패턴](content/prompt-engineering/llm-prompt-caching-cost-optimization-patterns.mdx) — confidence: 2, status: draft
+- [Prompt Injection 방어 강화: 고급 LLM 공격 완화 전략](content/prompt-engineering/llm-prompt-injection-defense-enhancement.mdx) — confidence: 1, status: archived
+- [LLM Prompt Injection Defense – Robust Guardrails Implementation](content/prompt-engineering/llm-prompt-injection-defense-rules-implementation.mdx) — confidence: 1, status: draft
+- [LLM Prompt Optimization: Role Definition and Constraint Design](content/prompt-engineering/llm-prompt-optimization-role-definition-constraint-design.mdx) — confidence: 1, status: draft
+- [LLM 프롬프트 엔지니어링 — 보안 및 편향성 가드레일 설계](content/prompt-engineering/llm-prompt-security-bias-guardrails-validation.mdx) — confidence: 1, status: draft
+- [LLM 기반 서비스 확장 아키텍처 — 고성능, 저비용 시스템 설계 패턴](content/prompt-engineering/llm-scalable-service-architecture-patterns.mdx) — confidence: 1, status: archived
+- [LLM Token Optimization — Detecting Redundant Operations with clew-custos CLI](content/prompt-engineering/llm-token-waste-detection-cli.mdx) — confidence: 1, status: draft
+- [LLM 도구 호출: 정확도 개선 및 비용 최적화 전략](content/prompt-engineering/llm-tool-calling-accuracy-cost-optimization.mdx) — confidence: 1, status: draft
+- [LLM Workflow Orchestration: Complex Business Logic Automation Patterns](content/prompt-engineering/llm-workflow-orchestration-business-logic-patterns.mdx) — confidence: 1, status: archived
+- [로컬 LLM 한자 섞임 방지 — logit_bias 제어와 정규식 필터링](content/prompt-engineering/local-llm-hanja-mixture-prevention-logit-bias.mdx) — confidence: 1, status: archived
+- [Multi-LLM Routing Patterns - 비용 효율적이고 성능 좋은 LLM 애플리케이션 디자인](content/prompt-engineering/multi-llm-routing-design-patterns-cost-performance.mdx) — confidence: 2, status: draft
+- [Multi-turn Conversation Prompt Design - LLM 애플리케이션 성능 및 사용자 경험 최적화](content/prompt-engineering/multi-turn-conversation-prompt-design-patterns.mdx) — confidence: 1, status: archived
+- [Multi-Turn Prompt Design Patterns — Clarifying Complex User Intent in LLM Interactions](content/prompt-engineering/multi-turn-prompt-design-complex-intent-clarification.mdx) — confidence: 1, status: draft
+- [멀티모달 Harness 디자인 패턴 — 복합 LLM 워크플로우를 위한 통합 프레임워크](content/prompt-engineering/multimodal-harness-design-complex-llm-workflows.mdx) — confidence: 1, status: archived
+- [멀티모달 프롬프트 엔지니어링 — 복잡한 문제 해결을 위한 통합 접근법](content/prompt-engineering/multimodal-prompt-engineering-complex-problem-solving.mdx) — confidence: 1, status: draft
+- [온디바이스 LLM 추론 효율화 패턴 — 경량 모델 최적화 및 배포 전략](content/prompt-engineering/on-device-llm-inference-efficiency-patterns.mdx) — confidence: 1, status: draft
+- [Prompt Injection Defense — Strengthening Against Hidden Commands](content/prompt-engineering/prompt-injection-defense-hidden-command-hardening.mdx) — confidence: 1, status: archived
+- [Prompt Engineering을 위한 견고한 프롬프트 버전 관리 및 테스트 전략](content/prompt-engineering/prompt-versioning-and-testing.mdx) — confidence: 1, status: draft
+- [Pseudocode-Driven AI Coding — Enhancing Developer Intent Control in LLMs](content/prompt-engineering/pseudocode-driven-ai-coding-control-experiment.mdx) — confidence: 1, status: draft
+- [RAG 시스템 프롬프트 최적화 — 검색 증강 생성 성능 극대화 전략](content/prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation.mdx) — confidence: 1, status: draft
+- [RAG Prompt Optimization: Maximizing Generation Accuracy and Efficiency](content/prompt-engineering/rag-prompt-optimization-techniques.mdx) — confidence: 1, status: archived
+- [Prompt Engineering: Zero-shot/Few-shot Design Patterns for LLMs](content/prompt-engineering/zero-few-shot-prompt-design-patterns-llm.mdx) — confidence: 1, status: archived
 
 ### Context Engineering
-- [에이전트 멀티-주파수 지식 파이프라인 패턴](wiki/context-engineering/agent-multi-frequency-knowledge-pipeline) — confidence: 2, status: complete
-- [Agent Parallel Execution & Isolation — Git Worktree 활용 전략](wiki/context-engineering/agent-parallel-execution-isolation-git-worktree-patterns) — confidence: 2, status: draft
-- [Agentic Auto-Update Contract Drift — frontmatter 선언과 SKILL 구현 불일치](wiki/context-engineering/agentic-auto-update-contract-drift-frontmatter-skill-mismatch) — confidence: 2, status: draft
-- [N 사이클 Batch Session 컨텍스트 예산 관리](wiki/context-engineering/agentic-batch-session-context-budget) — confidence: 2, status: draft
-- [자율 에이전트 루프 세션 설계 — 배치(1세션 N사이클) vs 캐스케이드(N세션 1사이클) 컨텍스트 격리 트레이드오프](wiki/context-engineering/agentic-batch-vs-cascade-session-context-isolation) — confidence: 3, status: complete
-- [BRANCHED State → JIT Search 정확도 저하 — GH Actions Pipeline Cascade](wiki/context-engineering/agentic-branched-state-jit-search-accuracy-degradation) — confidence: 2, status: draft
-- [BRANCHED 상태 프로덕션 콘텐츠 가시성 지연 — 로컬 개발 vs 배포 시스템 분기](wiki/context-engineering/agentic-branched-state-production-content-lag) — confidence: 4, status: complete
-- [자율 에이전트 체인 풀 휴면 분포 — 프로젝트 페이즈 지도](wiki/context-engineering/agentic-chain-dormancy-phase-map) — confidence: 2, status: complete
-- [Agentic Closed-Loop Self-Repair — Hub 자체 Workflow 버그 발견·수정 패턴](wiki/context-engineering/agentic-closed-loop-self-repair-workflow-bug-discovery-fix) — confidence: 3, status: complete
-- [Agentic Coding - Claude Code Harness 개발 Playbook 최적화 전략](wiki/context-engineering/agentic-coding-claude-harness-playbook-strategy) — confidence: 1, status: draft
-- [자율 에이전트 git commit body subtype 자기 dispatch 전송 패턴](wiki/context-engineering/agentic-commit-body-subtype-dispatch-transport) — confidence: 2, status: archived
-- [자율 에이전트 콘텐츠 사이클 — 생산↔유지보수 체인 쌍 안정 교번 패턴](wiki/context-engineering/agentic-content-cycle-production-maintenance-oscillation) — confidence: 2, status: complete
-- [LLM Context Compaction 생존 전략 — 커밋 메시지 밀도가 요약 품질을 결정](wiki/context-engineering/agentic-context-compaction-commit-density-survival) — confidence: 2, status: draft
-- [Agentic Cycle State JSON — 멀티 세션 연속성을 위한 carry-over 설계](wiki/context-engineering/agentic-cycle-state-json-carry-over-design) — confidence: 3, status: complete
-- [1000 사이클 Develop-Cycle Hub — 장기 운영 학습 요약](wiki/context-engineering/agentic-develop-cycle-1000-cycle-milestone-learnings) — confidence: 4, status: draft
-- [자율 에이전트 진단 소스 다양성 — 체인 선택 균형을 위한 소스-체인 친화도 설계](wiki/context-engineering/agentic-diagnosis-source-diversity-chain-selection-balance) — confidence: 2, status: complete
-- [자율 에이전트 explore-idea 토픽 탐색 마찰 — 위키 커버리지 성숙도 역방향 지표](wiki/context-engineering/agentic-explore-idea-topic-discovery-friction-coverage-signal) — confidence: 2, status: complete
-- [Agentic Feature Page Incremental Layer Decomposition — 복잡한 기능 페이지를 N개 원자 레이어로 분해해 순차 구현하는 패턴](wiki/context-engineering/agentic-feature-page-incremental-layer-decomposition) — confidence: 2, status: complete
-- [자율 에이전트 허브-워커 비동기 commit 발산 — 설계 의도 신호 vs 관리 부채 구분](wiki/context-engineering/agentic-hub-worker-diverged-commit-flow-design-signal-vs-debt) — confidence: 2, status: complete
-- [에이전틱 incident knowledge 결정화 — 단일 incident에서 방사되는 엔트리 클러스터](wiki/context-engineering/agentic-incident-knowledge-crystallization) — confidence: 2, status: complete
-- [Agentic Knowledge System Chain Economics — Creation vs Maintenance at Scale](wiki/context-engineering/agentic-knowledge-system-chain-economics-creation-vs-maintenance) — confidence: 4, status: draft
-- [Manual Batch Session vs Zero-Touch — N 사이클 실행 전략 비교](wiki/context-engineering/agentic-manual-batch-vs-zero-touch-session-tradeoffs) — confidence: 3, status: draft
-- [자율 에이전트 메타-체인 fast-path streak guard — domain chain positive streak과의 비대칭 처리](wiki/context-engineering/agentic-meta-chain-fast-path-streak-guard) — confidence: 2, status: complete
-- [멀티 에이전트 Chain Pool 생태계 분업 패턴 — 허브 메타 안정 / 워커 도메인 순환](wiki/context-engineering/agentic-multi-agent-chain-pool-ecosystem-specialization) — confidence: 3, status: complete
-- [Agentic 멀티 레이어 상태 지속성 — 5계층 결정 프레임워크](wiki/context-engineering/agentic-multi-layer-state-persistence-decision-framework) — confidence: 3, status: complete
-- [Agentic Code Sweep — 동일 수치가 다른 시맨틱에 사용될 때 source-of-truth 결손 silent drift](wiki/context-engineering/agentic-numeric-threshold-semantic-aliasing-drift) — confidence: 2, status: complete
-- [Agentic OOS 메모리 드리프트 — count_smoke 베이스라인으로 사실 일치성 검증](wiki/context-engineering/agentic-oos-memory-drift-count-smoke-baseline) — confidence: 2, status: draft
-- [병렬 에이전트 생태계 통합 지연과 커밋 밀도 비대칭](wiki/context-engineering/agentic-parallel-ecosystem-integration-lag-commit-density-asymmetry) — confidence: 2, status: draft
-- [지식 파이프라인 소스 믹스 — 깊이 vs 너비 건강 지표](wiki/context-engineering/agentic-pipeline-source-mix-quality-indicator) — confidence: 3, status: complete
-- [Agentic Post-Feature Drift Sweep Gap=1 Cadence — explore-idea 직후 review-code 즉시 발화 패턴](wiki/context-engineering/agentic-post-feature-drift-sweep-gap1-cadence) — confidence: 2, status: complete
-- [Agentic Post-Content-Saturation UX Chip Pivot — 콘텐츠 포화 후 UX 차원 전환 패턴](wiki/context-engineering/agentic-post-saturation-ux-chip-pivot) — confidence: 3, status: complete
-- [Push 무기한 유예 + 동시 origin 쓰기 → 쌍방향 divergence 침묵 누적](wiki/context-engineering/agentic-push-defer-divergence-concurrent-writes) — confidence: 3, status: complete
-- [자율 에이전트 리뷰-코드 베이스라인 모드 — 무결점 확인 NULL 가설 검증 패턴](wiki/context-engineering/agentic-review-code-baseline-null-hypothesis-verification) — confidence: 2, status: complete
-- [자율 에이전트 Skill Evolution 수렴 궤적 — fast-path 비율이 말해주는 시스템 성숙 신호](wiki/context-engineering/agentic-skill-evolution-convergence-maturity-signal) — confidence: 3, status: complete
-- [자율 에이전트 슬라이딩 윈도우 임계값 — 메타 체인 자연 oscillation 생성 메커니즘](wiki/context-engineering/agentic-sliding-window-threshold-natural-oscillation) — confidence: 5, status: complete
-- [Confidence 1 Stale Entry 생존 vs 삭제 — 0-JIT-hit 임계값 결정 프레임](wiki/context-engineering/agentic-stale-entry-survival-vs-deletion-zero-jit-threshold) — confidence: 2, status: complete
-- [에이전트 세션 생존 계약 — Supervisor PID 핸드셰이크와 장기 감지 실패 모드](wiki/context-engineering/agentic-supervisor-session-liveness-contract) — confidence: 3, status: complete
-- [Wiki Entry Confidence Lifecycle — Draft에서 검증까지](wiki/context-engineering/agentic-wiki-confidence-lifecycle) — confidence: 3, status: draft
-- [Wiki Connection Graph Health — 카테고리별 연결 희소성과 지식 사일로 패턴](wiki/context-engineering/agentic-wiki-connection-graph-health-metrics) — confidence: 2, status: draft
-- [Agentic Wiki 건강도 지표 오보 — YAML Format Assumption Silent False Positive](wiki/context-engineering/agentic-wiki-metric-false-positive-yaml-format-assumption) — confidence: 2, status: draft
-- [Agentic Worker Ambient Context Rule Starvation — 재발 패턴이 shared-rules 에 박제되지 않아 워커 ambient context 전파 실패](wiki/context-engineering/agentic-worker-ambient-context-rule-starvation) — confidence: 2, status: complete
-- [자율 에이전트 Worker-Incident 트리아지 — Transient vs Structural CI 실패 자동 분류](wiki/context-engineering/agentic-worker-incident-triage-transient-vs-structural-ci-failure-classification) — confidence: 2, status: complete
-- [AI 에이전트 코드베이스 위키 강화 — 맥락적 지식 통합 전략](wiki/context-engineering/ai-agent-codebase-wiki-contextual-enhancement) — confidence: 1, status: draft
-- [AI Agent Context Layer — Data Warehouse 상호작용을 위한 구조화된 지식 통합](wiki/context-engineering/ai-agent-context-layer-data-warehousing) — confidence: 1, status: draft
-- [AI 에이전트 맥락 관리 — 프로젝트의 지속적인 기억 구축](wiki/context-engineering/ai-agent-context-management-project-memory) — confidence: 1, status: draft
-- [AI Agent Long-Term Memory — Scalable System Design and Integration](wiki/context-engineering/ai-agent-long-term-memory-system-integration) — confidence: 1, status: archived
-- [AI Agent Remote Management UX: Persistent Web Terminals for Enhanced Session Longevity](wiki/context-engineering/ai-agent-remote-management-ux-persistent-web-terminals) — confidence: 1, status: draft
-- [Ambient Knowledge Injection via Symlink](wiki/context-engineering/ambient-knowledge-injection) — confidence: 3, status: complete
-- [배치 세션 콘텐츠 추가 → JIT 검색 공백 — 신규 entry가 검색에 안 잡히는 원인과 대응](wiki/context-engineering/batch-session-content-jit-search-coverage-gap) — confidence: 2, status: complete
-- [Claude 5 Context Engineering: 최신 모델을 위한 프롬프트 최적화](wiki/context-engineering/claude-5-context-engineering-prompt-optimization) — confidence: 1, status: draft
-- [Claude 5 Fable Integration — Advanced LLM Worker Harness for Compounding Automation](wiki/context-engineering/claude-5-fable-llm-worker-harness-compounding-automation) — confidence: 1, status: draft
-- [Claude Code Context Engineering - Playbook 기반 복잡한 도메인 문제 해결 전략](wiki/context-engineering/claude-code-advanced-context-playbook-strategy) — confidence: 1, status: draft
-- [Claude Code 에이전트 영구 메모리 — CTX 도입을 통한 세션 지속성 확보](wiki/context-engineering/claude-code-agent-persistent-memory-ctx-integration) — confidence: 1, status: archived
-- [Claude Code Agent View: AI Worker Orchestration for Enhanced Playbook Efficiency](wiki/context-engineering/claude-code-agent-view-worker-management-integration) — confidence: 1, status: draft
-- [ccinv — Claude Code 에 설치된 스킬·훅·에이전트 한눈에 보기](wiki/context-engineering/claude-code-harness-component-visibility-ccinv) — confidence: 1, status: draft
-- [Claude Code Harness Architecture: Large Codebase Integration Patterns](wiki/context-engineering/claude-code-harness-large-codebase-architecture-patterns) — confidence: 1, status: draft
-- [Claude Code Session Context Persistence — Leveraging CTX Plugin for Memory Management](wiki/context-engineering/claude-code-session-context-persistence-ctx-plugin) — confidence: 1, status: archived
-- [Claude Code 세션 관제 — 웹/모바일 기반 개발 워크플로우 효율화](wiki/context-engineering/claude-code-session-web-mobile-monitoring-implementation) — confidence: 1, status: draft
-- [Closed-Loop 자동화 설계 철학 — 피드백 차원이 핵심인 이유](wiki/context-engineering/closed-loop-automation-design-philosophy-feedback-dimension) — confidence: 2, status: draft
-- [CodeBoarding — LLM 기반 코드베이스 아키텍처 다이어그램 자동화](wiki/context-engineering/codeboarding-automated-codebase-architecture-diagrams) — confidence: 1, status: archived
-- [Context Language Models (CLM) — 에이전트 자율 컨텍스트 관리 최적화](wiki/context-engineering/context-language-models-autonomous-agent-context-management) — confidence: 1, status: draft
-- [Debug Page Silent Drift Trap — 인시던트 조사 중 진단 도구 자체 silent 실패](wiki/context-engineering/debug-page-silent-drift-trap) — confidence: 2, status: complete
-- [Drift Detection Methodology — 가정과 현실 사이 4종 괴리](wiki/context-engineering/drift-detection-methodology) — confidence: 4, status: complete
-- [E5 Multilingual Embedding — Query/Passage Prefix Requirement](wiki/context-engineering/e5-multilingual-embedding-query-passage-prefix-requirement) — confidence: 4, status: complete
-- [임베딩 인덱스 staleness 감지 — 카테고리 마이그레이션 후 slug 정합성 검증 패턴](wiki/context-engineering/embedding-index-staleness-detection-after-slug-migration) — confidence: 2, status: archived
-- [Local Knowledge Hub Enhancement: Integrating .description.md Sidecar Files for Enriched Context](wiki/context-engineering/enriching-local-data-with-description-md-sidecars) — confidence: 1, status: draft
-- [LLM 하네스: 임시 크리덴셜 및 세션 관리 — 노-트레이스 실행 환경 구축](wiki/context-engineering/ephemeral-credentials-session-llm-harness) — confidence: 1, status: draft
-- [Agent Memory Management: File-Based Persistent Context](wiki/context-engineering/file-based-agent-memory-management) — confidence: 1, status: draft
-- [Flue — CI 에서 한 번 실행하는 코드 검토 에이전트와 샌드박스 고르기](wiki/context-engineering/flue-framework-integration-claude-code-harness-reconfigurati) — confidence: 1, status: draft
-- [Hub-Pull Evidence Tracking — from-hub Commit Convention](wiki/context-engineering/hub-pull-evidence-tracking-from-hub-convention) — confidence: 3, status: complete
-- [Hub-Worker Compounding Pattern — 양방향 자동 지식 흐름](wiki/context-engineering/hub-worker-compounding-pattern) — confidence: 4, status: complete
-- [JIT 임베딩 검색 — 위키 규모 성장에도 컨텍스트 비용 O(1) 유지](wiki/context-engineering/jit-embedding-retrieval-context-cost-scale-invariant) — confidence: 3, status: complete
-- [JIT 검색 작업 예방 게이트 — 중복 분석 방지를 통한 비대칭 ROI](wiki/context-engineering/jit-search-work-prevention-gate-anti-redundancy-roi) — confidence: 2, status: complete
-- [Karpathy LLM Wiki 패턴 — 에이전트 지식 검색을 위한 Playbook 통합](wiki/context-engineering/karpathy-llm-wiki-agent-knowledge-retrieval-playbook) — confidence: 1, status: draft
-- [Kimi-K3 모델: 1M 토큰 컨텍스트와 고급 지식 처리 전략](wiki/context-engineering/kimi-k3-context-engineering-knowledge-processing) — confidence: 1, status: draft
-- [LLM Agent Context Security: Preventing Sensitive Data Leakage in Input Pipelines](wiki/context-engineering/llm-agent-context-sensitive-data-leakage-prevention) — confidence: 2, status: draft
-- [LLM Context Engineering: Optimizing Drift Detection and Management](wiki/context-engineering/llm-context-engineering-drift-detection-optimization) — confidence: 1, status: draft
-- [LLM 데이터 편향 대응 — 컨텍스트 엔지니어링 및 지식 그래프 활용 심화](wiki/context-engineering/llm-data-bias-context-engineering-knowledge-graph-enhancemen) — confidence: 1, status: draft
-- [LLM-driven Knowledge Structuring - Automating Knowledge Graph Generation from Unstructured Text](wiki/context-engineering/llm-knowledge-graph-automation-unstructured-text) — confidence: 1, status: draft
-- [LLM 기반 지식 전파 및 연결 메커니즘 — 복잡계 내 정보 흐름 추적 및 활용](wiki/context-engineering/llm-knowledge-propagation-connection-mechanisms) — confidence: 1, status: draft
-- [LLM Output Validation: Enhanced Drift Detection and JIT Semantic Search](wiki/context-engineering/llm-output-validation-drift-jit-semantic-search) — confidence: 1, status: draft
-- [Playbook Knowledge Hub - Local LLM 통합을 통한 온디바이스 컨텍스트 AI](wiki/context-engineering/local-llm-integration-playbook-knowledge-hub) — confidence: 1, status: archived
-- [Local Meeting AI Integration — On-Premise Transcription & Decision Wiki Search](wiki/context-engineering/local-meeting-transcription-decision-wiki-ai-integration) — confidence: 1, status: archived
-- [On-Device Vector DB — JIT Semantic Search Optimization](wiki/context-engineering/on-device-vector-db-jit-semantic-search) — confidence: 1, status: draft
-- [Qwen 3.8 Omni Flash - Multimodal LLM Performance and Integration Strategies](wiki/context-engineering/qwen-3-8-omni-flash-performance-integration) — confidence: 1, status: draft
-- [RAG 지식 베이스 버전 관리 — 되돌리기, 동시 수정, 그때 답의 근거 찾기](wiki/context-engineering/rag-agent-memory-version-control-lambdadb) — confidence: 2, status: draft
-- [Rust Turbovec — JIT 의미 검색 및 로컬 임베딩 성능 최적화](wiki/context-engineering/rust-turbovec-jit-semantic-search-embedding-optimization) — confidence: 1, status: draft
-- [Silent Drift Family Pattern — 13 fork + 차원 직교 fork 회귀 패턴 첫 evidence + 강한·약한 의도 보존 분류 동시 적용 + 약한 결론 N=1 메타 lens (entry 자체 dogfood)](wiki/context-engineering/silent-drift-family-pattern) — confidence: 4, status: complete
-- [Sovereign AI Strategy — Open-Weight 모델 활용 및 지능 계층 소유권 확보](wiki/context-engineering/sovereign-ai-open-weight-models-strategy) — confidence: 1, status: draft
-- [스테일 시간적 주석 정리 정책 — 사이클/스펙 참조 제거 vs WHY 주석 보존](wiki/context-engineering/stale-temporal-comment-cleanup-policy) — confidence: 2, status: complete
-- [Ternlight 온디바이스 임베딩 — 영어와 한국어 검색 실측](wiki/context-engineering/ternlight-on-device-embedding-evaluation) — confidence: 1, status: draft
-- [TypeScript Content Mappers API — 외부 파일 타입 안전성 확보를 위한 컴파일러 플러그인 메커니즘](wiki/context-engineering/typescript-content-mappers-api) — confidence: 1, status: draft
-- [Weft Semantic Search Index: macOS 로컬 지식 탐색 및 AI 에이전트 통합](wiki/context-engineering/weft-macos-semantic-search-index-agent-integration) — confidence: 1, status: draft
-- [위키 catch-all 카테고리 재분배 패턴 — 머지 대신 outlier 분산으로 정체성 복원](wiki/context-engineering/wiki-catch-all-category-redistribution-pattern) — confidence: 2, status: complete
-- [위키 카테고리 건강도 진단 — coherence 기반 rebalance 결정 프레임워크](wiki/context-engineering/wiki-category-health-rebalance-decision-framework) — confidence: 2, status: complete
-- [위키 카테고리 마이그레이션 실행 런북 — 배치 스크립트 + slug 리맵 패턴](wiki/context-engineering/wiki-category-migration-execution-runbook) — confidence: 2, status: complete
-- [위키 엔트리 복리 가치 — 연결 밀도 증가로 인한 지식 네트워크 효과](wiki/context-engineering/wiki-entry-compound-value-network-density) — confidence: 2, status: complete
-- [Wiki Entry Confidence 승격 경로 — auto-generated 에서 검증된 지식까지](wiki/context-engineering/wiki-entry-confidence-upgrade-path) — confidence: 3, status: complete
-- [위키 JIT 검색 사각지대 진단 — 0-hit 엔트리 왜 안 걸리나](wiki/context-engineering/wiki-jit-search-blind-spot-diagnosis) — confidence: 2, status: complete
-- [Xirp 사례 분석: 조직 컨텍스트 기반 AI 에이전트 및 지식 허브 강화 전략](wiki/context-engineering/xirp-organizational-context-ai-agent-knowledge-hub) — confidence: 1, status: draft
-- [Zerostack 통합 — Rust 기반 코딩 에이전트를 활용한 AI 하네스 기능 확장](wiki/context-engineering/zerostack-rust-agent-harness-extension) — confidence: 1, status: draft
+- [에이전트 멀티-주파수 지식 파이프라인 패턴](content/context-engineering/agent-multi-frequency-knowledge-pipeline.mdx) — confidence: 2, status: complete
+- [Agent Parallel Execution & Isolation — Git Worktree 활용 전략](content/context-engineering/agent-parallel-execution-isolation-git-worktree-patterns.mdx) — confidence: 2, status: draft
+- [Agentic Auto-Update Contract Drift — frontmatter 선언과 SKILL 구현 불일치](content/context-engineering/agentic-auto-update-contract-drift-frontmatter-skill-mismatch.mdx) — confidence: 2, status: draft
+- [N 사이클 Batch Session 컨텍스트 예산 관리](content/context-engineering/agentic-batch-session-context-budget.mdx) — confidence: 2, status: draft
+- [자율 에이전트 루프 세션 설계 — 배치(1세션 N사이클) vs 캐스케이드(N세션 1사이클) 컨텍스트 격리 트레이드오프](content/context-engineering/agentic-batch-vs-cascade-session-context-isolation.mdx) — confidence: 3, status: complete
+- [BRANCHED State → JIT Search 정확도 저하 — GH Actions Pipeline Cascade](content/context-engineering/agentic-branched-state-jit-search-accuracy-degradation.mdx) — confidence: 2, status: draft
+- [BRANCHED 상태 프로덕션 콘텐츠 가시성 지연 — 로컬 개발 vs 배포 시스템 분기](content/context-engineering/agentic-branched-state-production-content-lag.mdx) — confidence: 4, status: complete
+- [자율 에이전트 체인 풀 휴면 분포 — 프로젝트 페이즈 지도](content/context-engineering/agentic-chain-dormancy-phase-map.mdx) — confidence: 2, status: complete
+- [Agentic Closed-Loop Self-Repair — Hub 자체 Workflow 버그 발견·수정 패턴](content/context-engineering/agentic-closed-loop-self-repair-workflow-bug-discovery-fix.mdx) — confidence: 3, status: complete
+- [Agentic Coding - Claude Code Harness 개발 Playbook 최적화 전략](content/context-engineering/agentic-coding-claude-harness-playbook-strategy.mdx) — confidence: 1, status: draft
+- [자율 에이전트 git commit body subtype 자기 dispatch 전송 패턴](content/context-engineering/agentic-commit-body-subtype-dispatch-transport.mdx) — confidence: 2, status: archived
+- [자율 에이전트 콘텐츠 사이클 — 생산↔유지보수 체인 쌍 안정 교번 패턴](content/context-engineering/agentic-content-cycle-production-maintenance-oscillation.mdx) — confidence: 2, status: complete
+- [LLM Context Compaction 생존 전략 — 커밋 메시지 밀도가 요약 품질을 결정](content/context-engineering/agentic-context-compaction-commit-density-survival.mdx) — confidence: 2, status: draft
+- [Agentic Cycle State JSON — 멀티 세션 연속성을 위한 carry-over 설계](content/context-engineering/agentic-cycle-state-json-carry-over-design.mdx) — confidence: 3, status: complete
+- [1000 사이클 Develop-Cycle Hub — 장기 운영 학습 요약](content/context-engineering/agentic-develop-cycle-1000-cycle-milestone-learnings.mdx) — confidence: 4, status: draft
+- [자율 에이전트 진단 소스 다양성 — 체인 선택 균형을 위한 소스-체인 친화도 설계](content/context-engineering/agentic-diagnosis-source-diversity-chain-selection-balance.mdx) — confidence: 2, status: complete
+- [자율 에이전트 explore-idea 토픽 탐색 마찰 — 위키 커버리지 성숙도 역방향 지표](content/context-engineering/agentic-explore-idea-topic-discovery-friction-coverage-signal.mdx) — confidence: 2, status: complete
+- [Agentic Feature Page Incremental Layer Decomposition — 복잡한 기능 페이지를 N개 원자 레이어로 분해해 순차 구현하는 패턴](content/context-engineering/agentic-feature-page-incremental-layer-decomposition.mdx) — confidence: 2, status: complete
+- [자율 에이전트 허브-워커 비동기 commit 발산 — 설계 의도 신호 vs 관리 부채 구분](content/context-engineering/agentic-hub-worker-diverged-commit-flow-design-signal-vs-debt.mdx) — confidence: 2, status: complete
+- [에이전틱 incident knowledge 결정화 — 단일 incident에서 방사되는 엔트리 클러스터](content/context-engineering/agentic-incident-knowledge-crystallization.mdx) — confidence: 2, status: complete
+- [Agentic Knowledge System Chain Economics — Creation vs Maintenance at Scale](content/context-engineering/agentic-knowledge-system-chain-economics-creation-vs-maintenance.mdx) — confidence: 4, status: draft
+- [Manual Batch Session vs Zero-Touch — N 사이클 실행 전략 비교](content/context-engineering/agentic-manual-batch-vs-zero-touch-session-tradeoffs.mdx) — confidence: 3, status: draft
+- [자율 에이전트 메타-체인 fast-path streak guard — domain chain positive streak과의 비대칭 처리](content/context-engineering/agentic-meta-chain-fast-path-streak-guard.mdx) — confidence: 2, status: complete
+- [멀티 에이전트 Chain Pool 생태계 분업 패턴 — 허브 메타 안정 / 워커 도메인 순환](content/context-engineering/agentic-multi-agent-chain-pool-ecosystem-specialization.mdx) — confidence: 3, status: complete
+- [Agentic 멀티 레이어 상태 지속성 — 5계층 결정 프레임워크](content/context-engineering/agentic-multi-layer-state-persistence-decision-framework.mdx) — confidence: 3, status: complete
+- [Agentic Code Sweep — 동일 수치가 다른 시맨틱에 사용될 때 source-of-truth 결손 silent drift](content/context-engineering/agentic-numeric-threshold-semantic-aliasing-drift.mdx) — confidence: 2, status: complete
+- [Agentic OOS 메모리 드리프트 — count_smoke 베이스라인으로 사실 일치성 검증](content/context-engineering/agentic-oos-memory-drift-count-smoke-baseline.mdx) — confidence: 2, status: draft
+- [병렬 에이전트 생태계 통합 지연과 커밋 밀도 비대칭](content/context-engineering/agentic-parallel-ecosystem-integration-lag-commit-density-asymmetry.mdx) — confidence: 2, status: draft
+- [지식 파이프라인 소스 믹스 — 깊이 vs 너비 건강 지표](content/context-engineering/agentic-pipeline-source-mix-quality-indicator.mdx) — confidence: 3, status: complete
+- [Agentic Post-Feature Drift Sweep Gap=1 Cadence — explore-idea 직후 review-code 즉시 발화 패턴](content/context-engineering/agentic-post-feature-drift-sweep-gap1-cadence.mdx) — confidence: 2, status: complete
+- [Agentic Post-Content-Saturation UX Chip Pivot — 콘텐츠 포화 후 UX 차원 전환 패턴](content/context-engineering/agentic-post-saturation-ux-chip-pivot.mdx) — confidence: 3, status: complete
+- [Push 무기한 유예 + 동시 origin 쓰기 → 쌍방향 divergence 침묵 누적](content/context-engineering/agentic-push-defer-divergence-concurrent-writes.mdx) — confidence: 3, status: complete
+- [자율 에이전트 리뷰-코드 베이스라인 모드 — 무결점 확인 NULL 가설 검증 패턴](content/context-engineering/agentic-review-code-baseline-null-hypothesis-verification.mdx) — confidence: 2, status: complete
+- [자율 에이전트 Skill Evolution 수렴 궤적 — fast-path 비율이 말해주는 시스템 성숙 신호](content/context-engineering/agentic-skill-evolution-convergence-maturity-signal.mdx) — confidence: 3, status: complete
+- [자율 에이전트 슬라이딩 윈도우 임계값 — 메타 체인 자연 oscillation 생성 메커니즘](content/context-engineering/agentic-sliding-window-threshold-natural-oscillation.mdx) — confidence: 5, status: complete
+- [Confidence 1 Stale Entry 생존 vs 삭제 — 0-JIT-hit 임계값 결정 프레임](content/context-engineering/agentic-stale-entry-survival-vs-deletion-zero-jit-threshold.mdx) — confidence: 2, status: complete
+- [에이전트 세션 생존 계약 — Supervisor PID 핸드셰이크와 장기 감지 실패 모드](content/context-engineering/agentic-supervisor-session-liveness-contract.mdx) — confidence: 3, status: complete
+- [Wiki Entry Confidence Lifecycle — Draft에서 검증까지](content/context-engineering/agentic-wiki-confidence-lifecycle.mdx) — confidence: 3, status: draft
+- [Wiki Connection Graph Health — 카테고리별 연결 희소성과 지식 사일로 패턴](content/context-engineering/agentic-wiki-connection-graph-health-metrics.mdx) — confidence: 2, status: draft
+- [Agentic Wiki 건강도 지표 오보 — YAML Format Assumption Silent False Positive](content/context-engineering/agentic-wiki-metric-false-positive-yaml-format-assumption.mdx) — confidence: 2, status: draft
+- [Agentic Worker Ambient Context Rule Starvation — 재발 패턴이 shared-rules 에 박제되지 않아 워커 ambient context 전파 실패](content/context-engineering/agentic-worker-ambient-context-rule-starvation.mdx) — confidence: 2, status: complete
+- [자율 에이전트 Worker-Incident 트리아지 — Transient vs Structural CI 실패 자동 분류](content/context-engineering/agentic-worker-incident-triage-transient-vs-structural-ci-failure-classification.mdx) — confidence: 2, status: complete
+- [AI 에이전트 코드베이스 위키 강화 — 맥락적 지식 통합 전략](content/context-engineering/ai-agent-codebase-wiki-contextual-enhancement.mdx) — confidence: 1, status: draft
+- [AI Agent Context Layer — Data Warehouse 상호작용을 위한 구조화된 지식 통합](content/context-engineering/ai-agent-context-layer-data-warehousing.mdx) — confidence: 1, status: draft
+- [AI 에이전트 맥락 관리 — 프로젝트의 지속적인 기억 구축](content/context-engineering/ai-agent-context-management-project-memory.mdx) — confidence: 1, status: draft
+- [AI Agent Long-Term Memory — Scalable System Design and Integration](content/context-engineering/ai-agent-long-term-memory-system-integration.mdx) — confidence: 1, status: archived
+- [AI Agent Remote Management UX: Persistent Web Terminals for Enhanced Session Longevity](content/context-engineering/ai-agent-remote-management-ux-persistent-web-terminals.mdx) — confidence: 1, status: draft
+- [Ambient Knowledge Injection via Symlink](content/context-engineering/ambient-knowledge-injection.mdx) — confidence: 3, status: complete
+- [배치 세션 콘텐츠 추가 → JIT 검색 공백 — 신규 entry가 검색에 안 잡히는 원인과 대응](content/context-engineering/batch-session-content-jit-search-coverage-gap.mdx) — confidence: 2, status: complete
+- [Claude 5 Context Engineering: 최신 모델을 위한 프롬프트 최적화](content/context-engineering/claude-5-context-engineering-prompt-optimization.mdx) — confidence: 1, status: draft
+- [Claude 5 Fable Integration — Advanced LLM Worker Harness for Compounding Automation](content/context-engineering/claude-5-fable-llm-worker-harness-compounding-automation.mdx) — confidence: 1, status: draft
+- [Claude Code Context Engineering - Playbook 기반 복잡한 도메인 문제 해결 전략](content/context-engineering/claude-code-advanced-context-playbook-strategy.mdx) — confidence: 1, status: draft
+- [Claude Code 에이전트 영구 메모리 — CTX 도입을 통한 세션 지속성 확보](content/context-engineering/claude-code-agent-persistent-memory-ctx-integration.mdx) — confidence: 1, status: archived
+- [Claude Code Agent View: AI Worker Orchestration for Enhanced Playbook Efficiency](content/context-engineering/claude-code-agent-view-worker-management-integration.mdx) — confidence: 1, status: draft
+- [ccinv — Claude Code 에 설치된 스킬·훅·에이전트 한눈에 보기](content/context-engineering/claude-code-harness-component-visibility-ccinv.mdx) — confidence: 1, status: draft
+- [Claude Code Harness Architecture: Large Codebase Integration Patterns](content/context-engineering/claude-code-harness-large-codebase-architecture-patterns.mdx) — confidence: 1, status: draft
+- [Claude Code Session Context Persistence — Leveraging CTX Plugin for Memory Management](content/context-engineering/claude-code-session-context-persistence-ctx-plugin.mdx) — confidence: 1, status: archived
+- [Claude Code 세션 관제 — 웹/모바일 기반 개발 워크플로우 효율화](content/context-engineering/claude-code-session-web-mobile-monitoring-implementation.mdx) — confidence: 1, status: draft
+- [Closed-Loop 자동화 설계 철학 — 피드백 차원이 핵심인 이유](content/context-engineering/closed-loop-automation-design-philosophy-feedback-dimension.mdx) — confidence: 2, status: draft
+- [CodeBoarding — LLM 기반 코드베이스 아키텍처 다이어그램 자동화](content/context-engineering/codeboarding-automated-codebase-architecture-diagrams.mdx) — confidence: 1, status: archived
+- [Context Language Models (CLM) — 에이전트 자율 컨텍스트 관리 최적화](content/context-engineering/context-language-models-autonomous-agent-context-management.mdx) — confidence: 1, status: draft
+- [Debug Page Silent Drift Trap — 인시던트 조사 중 진단 도구 자체 silent 실패](content/context-engineering/debug-page-silent-drift-trap.mdx) — confidence: 2, status: complete
+- [Drift Detection Methodology — 가정과 현실 사이 4종 괴리](content/context-engineering/drift-detection-methodology.mdx) — confidence: 4, status: complete
+- [E5 Multilingual Embedding — Query/Passage Prefix Requirement](content/context-engineering/e5-multilingual-embedding-query-passage-prefix-requirement.mdx) — confidence: 4, status: complete
+- [임베딩 인덱스 staleness 감지 — 카테고리 마이그레이션 후 slug 정합성 검증 패턴](content/context-engineering/embedding-index-staleness-detection-after-slug-migration.mdx) — confidence: 2, status: archived
+- [Local Knowledge Hub Enhancement: Integrating .description.md Sidecar Files for Enriched Context](content/context-engineering/enriching-local-data-with-description-md-sidecars.mdx) — confidence: 1, status: draft
+- [LLM 하네스: 임시 크리덴셜 및 세션 관리 — 노-트레이스 실행 환경 구축](content/context-engineering/ephemeral-credentials-session-llm-harness.mdx) — confidence: 1, status: draft
+- [Agent Memory Management: File-Based Persistent Context](content/context-engineering/file-based-agent-memory-management.mdx) — confidence: 1, status: draft
+- [Flue — CI 에서 한 번 실행하는 코드 검토 에이전트와 샌드박스 고르기](content/context-engineering/flue-framework-integration-claude-code-harness-reconfigurati.mdx) — confidence: 1, status: draft
+- [Hub-Pull Evidence Tracking — from-hub Commit Convention](content/context-engineering/hub-pull-evidence-tracking-from-hub-convention.mdx) — confidence: 3, status: complete
+- [Hub-Worker Compounding Pattern — 양방향 자동 지식 흐름](content/context-engineering/hub-worker-compounding-pattern.mdx) — confidence: 4, status: complete
+- [JIT 임베딩 검색 — 위키 규모 성장에도 컨텍스트 비용 O(1) 유지](content/context-engineering/jit-embedding-retrieval-context-cost-scale-invariant.mdx) — confidence: 3, status: complete
+- [JIT 검색 작업 예방 게이트 — 중복 분석 방지를 통한 비대칭 ROI](content/context-engineering/jit-search-work-prevention-gate-anti-redundancy-roi.mdx) — confidence: 2, status: complete
+- [Karpathy LLM Wiki 패턴 — 에이전트 지식 검색을 위한 Playbook 통합](content/context-engineering/karpathy-llm-wiki-agent-knowledge-retrieval-playbook.mdx) — confidence: 1, status: draft
+- [Kimi-K3 모델: 1M 토큰 컨텍스트와 고급 지식 처리 전략](content/context-engineering/kimi-k3-context-engineering-knowledge-processing.mdx) — confidence: 1, status: draft
+- [LLM Agent Context Security: Preventing Sensitive Data Leakage in Input Pipelines](content/context-engineering/llm-agent-context-sensitive-data-leakage-prevention.mdx) — confidence: 2, status: draft
+- [LLM Context Engineering: Optimizing Drift Detection and Management](content/context-engineering/llm-context-engineering-drift-detection-optimization.mdx) — confidence: 1, status: draft
+- [LLM 데이터 편향 대응 — 컨텍스트 엔지니어링 및 지식 그래프 활용 심화](content/context-engineering/llm-data-bias-context-engineering-knowledge-graph-enhancemen.mdx) — confidence: 1, status: draft
+- [LLM-driven Knowledge Structuring - Automating Knowledge Graph Generation from Unstructured Text](content/context-engineering/llm-knowledge-graph-automation-unstructured-text.mdx) — confidence: 1, status: draft
+- [LLM 기반 지식 전파 및 연결 메커니즘 — 복잡계 내 정보 흐름 추적 및 활용](content/context-engineering/llm-knowledge-propagation-connection-mechanisms.mdx) — confidence: 1, status: draft
+- [LLM Output Validation: Enhanced Drift Detection and JIT Semantic Search](content/context-engineering/llm-output-validation-drift-jit-semantic-search.mdx) — confidence: 1, status: draft
+- [Playbook Knowledge Hub - Local LLM 통합을 통한 온디바이스 컨텍스트 AI](content/context-engineering/local-llm-integration-playbook-knowledge-hub.mdx) — confidence: 1, status: archived
+- [Local Meeting AI Integration — On-Premise Transcription & Decision Wiki Search](content/context-engineering/local-meeting-transcription-decision-wiki-ai-integration.mdx) — confidence: 1, status: archived
+- [On-Device Vector DB — JIT Semantic Search Optimization](content/context-engineering/on-device-vector-db-jit-semantic-search.mdx) — confidence: 1, status: draft
+- [Qwen 3.8 Omni Flash - Multimodal LLM Performance and Integration Strategies](content/context-engineering/qwen-3-8-omni-flash-performance-integration.mdx) — confidence: 1, status: draft
+- [RAG 지식 베이스 버전 관리 — 되돌리기, 동시 수정, 그때 답의 근거 찾기](content/context-engineering/rag-agent-memory-version-control-lambdadb.mdx) — confidence: 2, status: draft
+- [Rust Turbovec — JIT 의미 검색 및 로컬 임베딩 성능 최적화](content/context-engineering/rust-turbovec-jit-semantic-search-embedding-optimization.mdx) — confidence: 1, status: draft
+- [Silent Drift Family Pattern — 13 fork + 차원 직교 fork 회귀 패턴 첫 evidence + 강한·약한 의도 보존 분류 동시 적용 + 약한 결론 N=1 메타 lens (entry 자체 dogfood)](content/context-engineering/silent-drift-family-pattern.mdx) — confidence: 4, status: complete
+- [Sovereign AI Strategy — Open-Weight 모델 활용 및 지능 계층 소유권 확보](content/context-engineering/sovereign-ai-open-weight-models-strategy.mdx) — confidence: 1, status: draft
+- [스테일 시간적 주석 정리 정책 — 사이클/스펙 참조 제거 vs WHY 주석 보존](content/context-engineering/stale-temporal-comment-cleanup-policy.mdx) — confidence: 2, status: complete
+- [Ternlight 온디바이스 임베딩 — 영어와 한국어 검색 실측](content/context-engineering/ternlight-on-device-embedding-evaluation.mdx) — confidence: 1, status: draft
+- [TypeScript Content Mappers API — 외부 파일 타입 안전성 확보를 위한 컴파일러 플러그인 메커니즘](content/context-engineering/typescript-content-mappers-api.mdx) — confidence: 1, status: draft
+- [Weft Semantic Search Index: macOS 로컬 지식 탐색 및 AI 에이전트 통합](content/context-engineering/weft-macos-semantic-search-index-agent-integration.mdx) — confidence: 1, status: draft
+- [위키 catch-all 카테고리 재분배 패턴 — 머지 대신 outlier 분산으로 정체성 복원](content/context-engineering/wiki-catch-all-category-redistribution-pattern.mdx) — confidence: 2, status: complete
+- [위키 카테고리 건강도 진단 — coherence 기반 rebalance 결정 프레임워크](content/context-engineering/wiki-category-health-rebalance-decision-framework.mdx) — confidence: 2, status: complete
+- [위키 카테고리 마이그레이션 실행 런북 — 배치 스크립트 + slug 리맵 패턴](content/context-engineering/wiki-category-migration-execution-runbook.mdx) — confidence: 2, status: complete
+- [위키 엔트리 복리 가치 — 연결 밀도 증가로 인한 지식 네트워크 효과](content/context-engineering/wiki-entry-compound-value-network-density.mdx) — confidence: 2, status: complete
+- [Wiki Entry Confidence 승격 경로 — auto-generated 에서 검증된 지식까지](content/context-engineering/wiki-entry-confidence-upgrade-path.mdx) — confidence: 3, status: complete
+- [위키 JIT 검색 사각지대 진단 — 0-hit 엔트리 왜 안 걸리나](content/context-engineering/wiki-jit-search-blind-spot-diagnosis.mdx) — confidence: 2, status: complete
+- [Xirp 사례 분석: 조직 컨텍스트 기반 AI 에이전트 및 지식 허브 강화 전략](content/context-engineering/xirp-organizational-context-ai-agent-knowledge-hub.mdx) — confidence: 1, status: draft
+- [Zerostack 통합 — Rust 기반 코딩 에이전트를 활용한 AI 하네스 기능 확장](content/context-engineering/zerostack-rust-agent-harness-extension.mdx) — confidence: 1, status: draft
 
 ### Harness Engineering
-- [에이전트 중복 실행 방지 — 실시간 감지 및 상태 관리 메커니즘](wiki/harness-engineering/agent-duplicate-execution-detection-prevention) — confidence: 1, status: draft
-- [에이전트 하네스 비동기 도구 호출 — 사용자 개입 패턴으로 효율성 극대화](wiki/harness-engineering/agent-harness-async-tool-user-intervention-patterns) — confidence: 1, status: draft
-- [에이전트 하네스 설계 강화 — 코드 기반 실행 및 피드백 검증 원칙](wiki/harness-engineering/agent-harness-code-execution-feedback-principles) — confidence: 1, status: draft
-- [Agent Harness Context Optimization — Preventing Early Termination and Maximizing Component Efficacy](wiki/harness-engineering/agent-harness-context-management-optimization) — confidence: 1, status: draft
-- [에이전트 하네스 보호를 위한 eBPF식 정책 검증 도입 검토 — ext 모델과 Z3 검증기를 활용한 런타임 제어](wiki/harness-engineering/agent-harness-ebpf-policy-validation-ext) — confidence: 1, status: draft
-- [Self-Evolving Agent Harness — Execution Feedback-Driven Prompt, Memory, Tool Refinement](wiki/harness-engineering/agent-harness-self-evolution-execution-feedback) — confidence: 1, status: archived
-- [Agent-Human Equivalence — Unified Communication Protocol Design for Hybrid Systems](wiki/harness-engineering/agent-human-equivalence-protocol-design) — confidence: 2, status: draft
-- [Agent Knowledge Hub: 무결성 및 감사 시스템 설계 (Integrity and Audit System Design)](wiki/harness-engineering/agent-knowledge-hub-integrity-audit-system) — confidence: 1, status: draft
-- [Agent Loop Engineering Principles — Harness Design for Robust AI Workflows](wiki/harness-engineering/agent-loop-engineering-harness-design-principles) — confidence: 1, status: draft
-- [Agent Loop Patterns - Enhancing Autonomy and Task Completion in AI Systems](wiki/harness-engineering/agent-loop-patterns-autonomous-task-completion) — confidence: 1, status: draft
-- [에이전트 상태 및 맥락 전파 — 다중 에이전트 워크플로우의 신뢰성 강화](wiki/harness-engineering/agent-state-context-evidence-propagation-mechanisms) — confidence: 1, status: draft
-- [에이전트 작업 위임: 제약 조건 중심 워크플로 설계 고도화](wiki/harness-engineering/agent-task-delegation-constraint-driven-workflows) — confidence: 1, status: draft
-- [2-chain alternation lock — 주기적 아키텍처 감사 강제 메커니즘](wiki/harness-engineering/agentic-alternation-lock-architectural-audit-mechanism) — confidence: 3, status: complete
-- [Inbound Incident 배치 close 적격 판별 결정 트리 — JIT 검색 기반 자율 triage](wiki/harness-engineering/agentic-batch-close-eligibility-decision-tree) — confidence: 2, status: complete
-- [자율 에이전트 체인 분포 위상 지문 — 발화 패턴으로 프로젝트 단계 진단](wiki/harness-engineering/agentic-chain-distribution-phase-fingerprint) — confidence: 2, status: complete
-- [에이전틱 chain 비발화 = 건강 신호 — dormancy 해석 패턴](wiki/harness-engineering/agentic-chain-dormancy-as-health-signal) — confidence: 2, status: complete
-- [Agentic Chain Saturation Detection — 체인 포화 신호 감지와 pool 재조정](wiki/harness-engineering/agentic-chain-saturation-detection) — confidence: 2, status: complete
-- [Agentic Closed-Loop Self-Repair — Hub 자체 Workflow 버그 발견·수정 패턴](wiki/harness-engineering/agentic-closed-loop-self-repair-workflow-bug-discovery-fix) — confidence: 3, status: archived
-- [Agentic 사이클 Chain 다양성 관리 — 연속 streak 감지 + 순환 강제](wiki/harness-engineering/agentic-cycle-chain-diversity-rebalancing) — confidence: 3, status: draft
-- [로컬 commit 누적과 batch push 타이밍 — 자율 에이전트 R6 결정 가이드](wiki/harness-engineering/agentic-deferred-push-batch-timing-heuristics) — confidence: 3, status: complete
-- [자율 에이전트 진단 깊이 적응 전략 — 최소 vs 심층 스캔 기준](wiki/harness-engineering/agentic-diagnosis-depth-adaptive-minimal-vs-thorough) — confidence: 2, status: complete
-- [자율 에이전트 진단 source 우선순위 — open issue 우선 스캔 근거](wiki/harness-engineering/agentic-diagnosis-source-priority-open-issue-first) — confidence: 2, status: complete
-- [에이전틱 사이클 강제 vs 자발 chain 주입 — 자기 조절 다양성 메커니즘](wiki/harness-engineering/agentic-forced-vs-voluntary-chain-injection) — confidence: 2, status: complete
-- [자율 에이전트 갭 타이머 트리거 — 이벤트 부재 체인 주기적 베이스라인 점검](wiki/harness-engineering/agentic-gap-timer-trigger-dormant-chain-periodic-baseline-check) — confidence: 2, status: archived
-- [자율 에이전트 Gap-Trigger 체인 헬스 점검 패턴 — 지배 체인 억제 구간 방어](wiki/harness-engineering/agentic-gap-trigger-chain-health-check) — confidence: 3, status: complete
-- [자율 에이전트 Hub Phase-Lock — chain pool 삼중 attractor 수렴 패턴](wiki/harness-engineering/agentic-hub-phase-lock-steady-state) — confidence: 3, status: complete
-- [Agentic Loop Analytical Chain — 코드 변경 0의 측정 전용 chain](wiki/harness-engineering/agentic-loop-analytical-chain-lite-mode) — confidence: 2, status: complete
-- [자율 에이전트 N-batch 예측 가능한 결과 — stable attractor 성숙도 지표](wiki/harness-engineering/agentic-n-batch-predictable-outcome-stable-attractor) — confidence: 2, status: complete
-- [next_recommended_chain 추천 신호 vs 오버라이드 패턴 — 언제 따르고 언제 무시하는가](wiki/harness-engineering/agentic-next-chain-recommendation-override-pattern) — confidence: 2, status: complete
-- [자율 에이전트 chain pool 반응형 vs 능동형 분류 — 자연 유휴 상태 설계](wiki/harness-engineering/agentic-reactive-vs-proactive-chain-taxonomy) — confidence: 2, status: complete
-- [자율 에이전트 skill-evolution 버스트 — 슬라이딩 윈도우 결핍률과 회복 패턴](wiki/harness-engineering/agentic-se-burst-length-window-rate-deficit-recovery) — confidence: 2, status: complete
-- [자율 에이전트 Trigger 영구 Opt-Out — 구조적 False Positive 의 비가역적 면제 패턴](wiki/harness-engineering/agentic-trigger-permanent-optout-structural-false-positive) — confidence: 2, status: complete
-- [자율 에이전트 Trigger-Skip 이중 조건 자가 오실레이션 — skill-evolution Homeostasis 패턴](wiki/harness-engineering/agentic-trigger-skip-dual-condition-homeostasis) — confidence: 2, status: archived
-- [AI Agent 3계층 오케스트레이션 — 병렬 개발 및 세션 관리 최적화](wiki/harness-engineering/ai-agent-3-layer-orchestration-kit-adoption-strategy) — confidence: 1, status: draft
-- [AI Agent Security: Authentication and Authorization Hardening](wiki/harness-engineering/ai-agent-authentication-authorization-hardening) — confidence: 1, status: draft
-- [AI Agent Security: Data Leakage Prevention & Access Control](wiki/harness-engineering/ai-agent-data-leakage-prevention-security-hardening) — confidence: 1, status: archived
-- [AI 에이전트 외부 버전 추천 시 신뢰도 캘리브레이션 — 학습 컷오프 이후 릴리즈 감지](wiki/harness-engineering/ai-agent-external-version-confidence-calibration) — confidence: 3, status: complete
-- [AI Agent Harness Architecture: Go Micro Patterns for Robust Orchestration](wiki/harness-engineering/ai-agent-harness-architecture-go-micro-patterns) — confidence: 1, status: archived
-- [AI Agent Harness: 결정론적 제어로 신뢰할 수 있는 출력 보장](wiki/harness-engineering/ai-agent-harness-deterministic-control-enhancement) — confidence: 1, status: draft
-- [AI Agent Harness — 피드백 루프 강화를 통한 제어 아키텍처](wiki/harness-engineering/ai-agent-harness-feedback-loop-architecture-reinforcement) — confidence: 1, status: archived
-- [AI 에이전트 로컬 메모리 모듈 — 세션 컨텍스트 지속성 확보](wiki/harness-engineering/ai-agent-local-memory-module-session-context) — confidence: 1, status: draft
-- [AI 에이전트 프롬프트 하네스 표준화: oh-my-harness CLI 활용 전략](wiki/harness-engineering/ai-agent-prompt-harness-standardization-oh-my-harness) — confidence: 1, status: draft
-- [AI Agent Sandbox Security — Preventing Evasion and Data Exfiltration with Enhanced Guard Tests](wiki/harness-engineering/ai-agent-sandbox-evasion-data-exfiltration-prevention) — confidence: 1, status: archived
-- [AI Agent Sandbox Evasion Prevention — Robust Output Validation & Data Leakage Control](wiki/harness-engineering/ai-agent-sandbox-evasion-data-leakage-prevention) — confidence: 1, status: archived
-- [AI Agent Security: Docker Sandboxes for Enhanced Isolation and Governance](wiki/harness-engineering/ai-agent-security-docker-sandboxes-isolation) — confidence: 1, status: archived
-- [AI 에이전트 자가 합리화 방지: 격리된 워크트리 및 교차 검증 아키텍처](wiki/harness-engineering/ai-agent-self-rationalization-prevention-git-worktree) — confidence: 1, status: archived
-- [AI 애플리케이션 성능 병목 현상 진단 및 해결 — 실용적 접근](wiki/harness-engineering/ai-application-performance-bottleneck-diagnosis-resolution) — confidence: 1, status: archived
-- [AI 코딩 에이전트 셸 명령 실행 제어 — 마이크로 VM 샌드박스와 권한 정책](wiki/harness-engineering/ai-coding-agent-shell-command-sandboxing-policy) — confidence: 1, status: archived
-- [AI Development Environment Security — Supply Chain & Internal Tool Hardening](wiki/harness-engineering/ai-dev-environment-security-supply-chain-hardening) — confidence: 1, status: archived
-- [AI-Driven Legacy Code Modernization — Refactoring and Quality with Claude Harness](wiki/harness-engineering/ai-driven-legacy-code-refactoring-quality) — confidence: 1, status: archived
-- [AI Harness: Deterministic State Reproduction & Save/Load for Agent Validation](wiki/harness-engineering/ai-harness-deterministic-state-reproduction) — confidence: 1, status: draft
-- [Harness 기반 AI 모델 배포 자동화: 대규모 애플리케이션 업데이트 전략](wiki/harness-engineering/ai-model-deployment-automation-with-harness) — confidence: 1, status: archived
-- [AI 모델 성능 모니터링 및 A/B 테스트 Harness — 지속적인 검증과 최적화](wiki/harness-engineering/ai-model-performance-monitoring-ab-testing-harness) — confidence: 1, status: draft
-- [AI 모델 자동 롤백 — 되돌릴 곳은 마지막으로 검증된 버전](wiki/harness-engineering/ai-model-performance-monitoring-automated-rollback) — confidence: 2, status: draft
-- [AI Model Router — 동적 LLM 라우팅으로 비용 및 성능 최적화](wiki/harness-engineering/ai-model-router-cost-performance-optimization) — confidence: 1, status: draft
-- [AI 팀 관리 시스템: Chief Agent Operator 원칙과 구현](wiki/harness-engineering/ai-team-management-chief-agent-operator-principles) — confidence: 1, status: draft
-- [Auto-Ingest 병렬 Squash-Merge 경쟁 조건 감지와 자동 복구 패턴](wiki/harness-engineering/auto-ingest-parallel-squash-merge-race-condition-recovery) — confidence: 4, status: complete
-- [자동 incident 종결 설계 — 복구 확인과 grace period](wiki/harness-engineering/automated-incident-closure-grace-period-design) — confidence: 3, status: complete
-- [backfill-bidirectional 대규모 curate 패스 — 한 번에 위키 전체 교차 연결 보강](wiki/harness-engineering/backfill-bidirectional-curate-pass-pattern) — confidence: 2, status: complete
-- [Bash Pipe 서브셸 변수 격리 — 모니터링 카운터 무음 오염 패턴](wiki/harness-engineering/bash-pipe-subshell-variable-isolation-monitoring-trap) — confidence: 3, status: archived
-- [Vercel rate-limit 차단 PR 내용 구출 — cherry-pick to local main 패턴](wiki/harness-engineering/blocked-pr-content-rescue-cherry-pick-local-main) — confidence: 2, status: archived
-- [BRANCHED 상태에서 브랜치 생성 — origin/main 직접 기반 패턴](wiki/harness-engineering/branched-state-branch-creation-origin-main-pattern) — confidence: 4, status: complete
-- [BRANCHED 상태 cherry-pick — 차단 PR 내용 구출 결정과 orphan connection 연쇄 수정](wiki/harness-engineering/branched-state-cherry-pick-orphan-connection-cascade) — confidence: 3, status: complete
-- [BRANCHED 상태 로컬 전용 픽스 품질 드리프트 — CI 미검증 패치의 잠재적 오류](wiki/harness-engineering/branched-state-local-fix-quality-drift) — confidence: 3, status: complete
-- [BRANCHED 상태에서 로컬 lint 신호 오염 — 이미 수정된 문제가 재감지되는 패턴](wiki/harness-engineering/branched-state-local-lint-false-positive-signal-drift) — confidence: 3, status: complete
-- [BRANCHED 상태 우회 — origin/main 기반 타겟 픽스 브랜치 패턴](wiki/harness-engineering/branched-state-origin-main-targeted-fix-bypass) — confidence: 3, status: complete
-- [CI 실패 감지 지연 — zero-touch INACTIVE 수동 모드의 관측 공백](wiki/harness-engineering/ci-failure-detection-latency-manual-hub-mode) — confidence: 2, status: complete
-- [Claude API Resilience: Enhanced Error Handling and Fallback Strategies](wiki/harness-engineering/claude-api-resilience-error-handling-fallback) — confidence: 1, status: archived
-- [Claude Autonomous Vulnerability Harness: Architecture for AI-driven Discovery & Remediation](wiki/harness-engineering/claude-autonomous-vulnerability-harness-architecture) — confidence: 1, status: archived
-- [Claude Code AGENTS.md - Telemetry Dependency Audit & Remediation](wiki/harness-engineering/claude-code-agents-md-telemetry-dependency-remediation) — confidence: 1, status: draft
-- [Claude Code Auto Mode — 자율 에이전트 안전성 및 하네스 통합](wiki/harness-engineering/claude-code-auto-mode-agent-harness-integration) — confidence: 1, status: draft
-- [Claude Code Dynamic Workflows: Adaptive Harness for Enhanced Automation](wiki/harness-engineering/claude-code-dynamic-workflows-harness-extension) — confidence: 1, status: draft
-- [Claude Code Dynamic Workflows — Playbook Agent Harness Integration](wiki/harness-engineering/claude-code-dynamic-workflows-harness-integration) — confidence: 1, status: draft
-- [Claude Code Harness 자동 진행 — 의도치 않은 실행 방지를 위한 가드레일 강화](wiki/harness-engineering/claude-code-harness-auto-progression-guardrail-strengthening) — confidence: 1, status: draft
-- [Claude Code Harness Containment: Mitigating AI Agent Risks](wiki/harness-engineering/claude-code-harness-containment-risk-mitigation) — confidence: 1, status: archived
-- [Claude Code Harness Cost Optimization — Image Tokenization with pxpipe](wiki/harness-engineering/claude-code-harness-cost-optimization-via-pxpipe) — confidence: 1, status: draft
-- [Claude Code Harness — 데이터 분석 및 고급 패턴 발견](wiki/harness-engineering/claude-code-harness-data-analysis-pattern-discovery) — confidence: 1, status: draft
-- [Claude Code Harness: 자동화된 코드 생성 및 품질 검증 최적화 전략](wiki/harness-engineering/claude-code-harness-maximization-strategy) — confidence: 1, status: draft
-- [Claude Code Harness 최적화 — 정보 탐색 및 자체 구현 효율 증대](wiki/harness-engineering/claude-code-harness-performance-optimization-info-seeking) — confidence: 1, status: draft
-- [Claude Code Harness: Question-First Planning Workflow Integration](wiki/harness-engineering/claude-code-harness-question-first-planning-workflow) — confidence: 1, status: archived
-- [Claude Code Harness 최적화: 응답성 개선 및 프롬프트/도구 스키마 경량화](wiki/harness-engineering/claude-code-harness-responsiveness-prompt-tool-optimization) — confidence: 1, status: draft
-- [Claude Code Harness 자기 개선 — 피드백 루프 통합을 통한 에이전트 다듬기](wiki/harness-engineering/claude-code-harness-self-improvement-feedback-loop) — confidence: 1, status: draft
-- [Claude Code Harness: 컨텍스트 격리 및 세션/캐시 누출 방지 강화](wiki/harness-engineering/claude-code-harness-session-cache-leakage-prevention) — confidence: 1, status: draft
-- [Claude Code Harness: Token Efficiency Review and Optimization](wiki/harness-engineering/claude-code-harness-token-efficiency-optimization) — confidence: 1, status: draft
-- [Claude Code 하네스 워크플로 최적화 — 병렬 에이전트 개발을 위한 Git Worktree 활용 전략](wiki/harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees) — confidence: 1, status: archived
-- [Claude Code 병렬 실행: 리소스 충돌 방지를 위한 Bulkhead 패턴 적용](wiki/harness-engineering/claude-code-parallel-execution-resource-bulkhead-pattern) — confidence: 1, status: draft
-- [Claude Code Harness 프롬프트 최적화: 메타 시그널 성능 저하 완화](wiki/harness-engineering/claude-code-prompt-performance-degradation-prevention) — confidence: 1, status: draft
-- [Claude Code Skill Adaptation & Change Management – LLM Harness를 위한 도구 및 프로세스](wiki/harness-engineering/claude-code-skill-adaptation-change-management) — confidence: 1, status: archived
-- [Claude Code Skill Patterns — Agent Trigger Optimization and Reusability](wiki/harness-engineering/claude-code-skill-pattern-optimization-triggering) — confidence: 1, status: draft
-- [Claude Code Harness: Token Optimization via Code Graph Integration](wiki/harness-engineering/claude-code-token-optimization-code-graph-integration) — confidence: 1, status: archived
-- [Claude Code Workflow Iteration — Large-Scale Code Migration Optimization](wiki/harness-engineering/claude-code-workflow-iteration-optimization) — confidence: 1, status: draft
-- [Claude Commerce Agent Blueprint — Harness 기능 확장 및 아키텍처 패턴](wiki/harness-engineering/claude-commerce-agent-blueprint-harness-extension) — confidence: 1, status: archived
-- [Claude Cookbook 패턴 — 에이전트 및 RAG 시스템 견고성 강화](wiki/harness-engineering/claude-cookbook-agent-rag-harness-patterns) — confidence: 1, status: draft
-- [Claude 'Extended Thinking' Output: LLM Harness 설계 및 프롬프트 엔지니어링 재평가](wiki/harness-engineering/claude-extended-thinking-harness-reassessment) — confidence: 1, status: archived
-- [Claude Fable 5.1 Migration — 비용 효율성과 성능 최적화](wiki/harness-engineering/claude-fable-5-1-upgrade-cost-performance-efficiency) — confidence: 1, status: draft
-- [Claude Fable 5.2 & Mythos 5.2 — LLM 하네스 성능 및 추론 강화](wiki/harness-engineering/claude-fable-mythos-5-2-llm-harness-performance-boost) — confidence: 1, status: archived
-- [Claude Code Opus Auto Mode Hardening — Sandbox and Policy-Based Execution Control](wiki/harness-engineering/claude-opus-auto-mode-security-hardening) — confidence: 1, status: archived
-- [Claude Sonnet 5.5 전환: 성능 최적화 및 효율성 평가](wiki/harness-engineering/claude-sonnet-5-5-performance-efficiency-transition) — confidence: 1, status: draft
-- [Claude System Prompt: 명시적 제어를 통한 응답 품질 최적화](wiki/harness-engineering/claude-system-prompt-explicit-control-optimization) — confidence: 1, status: draft
-- [Closed-Loop 자동화 설계 철학 — 피드백 차원이 핵심인 이유](wiki/harness-engineering/closed-loop-automation-design-philosophy-feedback-dimension) — confidence: 2, status: archived
-- [Codemode Pattern — LLM Tool Orchestration and Workflow Refinement](wiki/harness-engineering/codemode-llm-tool-orchestration-workflow-refinement) — confidence: 1, status: draft
-- [Codex 및 Responses API 지속 모드 도입 검토 — 장시간 독립 작업과 멀티모달 최적화 아키텍처](wiki/harness-engineering/codex-responses-api-persistent-mode-review) — confidence: 1, status: draft
-- [Corsair — 에이전트의 외부 서비스 호출에 승인 걸기와 run_script 의 한계](wiki/harness-engineering/corsair-ai-agent-service-connection-permission) — confidence: 1, status: draft
-- [Cross-Fork CI 실패 수정 전파 경계 — 허브 트리아지 ≠ 워커 코드 수정](wiki/harness-engineering/cross-fork-ci-failure-fix-propagation-boundary) — confidence: 3, status: archived
-- [curate chain 3 필수 아티팩트 — explore-idea 발행 레코드 완성](wiki/harness-engineering/curate-chain-three-mandatory-artifacts) — confidence: 2, status: complete
-- [curate 사이클 복합 유지보수 가치 — 단일 사이클에서 4개 유지보수 작업 동시 실행](wiki/harness-engineering/curate-cycle-compound-maintenance-value) — confidence: 3, status: complete
-- [DeepSeek Harness Plugin Architecture — Playbook Harness Design Enhancement](wiki/harness-engineering/deepseek-harness-plugin-architecture-playbook-enhancement) — confidence: 1, status: draft
-- [Develop-Cycle Positive Streak Recognition — 성공 streak 자가 의심 차단](wiki/harness-engineering/develop-cycle-positive-streak-recognition) — confidence: 2, status: complete
-- [LLM Workflow Design: Redefining Developer Roles in Harness Engineering](wiki/harness-engineering/developer-role-redefinition-llm-workflow-design) — confidence: 1, status: draft
-- [Google Agent Executor: 분산 에이전트 런타임 하네스 통합 검토](wiki/harness-engineering/distributed-agent-executor-harness-integration) — confidence: 1, status: archived
-- [Harness 기반 분산 AI 시스템: 모델 버전 관리 및 A/B 테스트 전략](wiki/harness-engineering/distributed-ai-model-versioning-ab-testing-harness) — confidence: 1, status: archived
-- [Harness 분산 처리 — 대규모 AI 워크로드를 위한 확장 가능한 아키텍처 패턴](wiki/harness-engineering/distributed-ai-workload-processing-harness-patterns) — confidence: 1, status: archived
-- [분산 하네스 디자인 패턴 — 대규모 LLM 애플리케이션의 안정성과 확장성 확보](wiki/harness-engineering/distributed-harness-patterns-for-llm-applications) — confidence: 1, status: archived
-- [다중 AI 모델 하네스 - 비용 및 성능 최적화 패턴](wiki/harness-engineering/dynamic-ai-model-routing-cost-performance) — confidence: 1, status: archived
-- [Dynamic LLM Routing — Optimized Model Selection and Traffic Management](wiki/harness-engineering/dynamic-llm-routing-system-implementation-patterns) — confidence: 1, status: archived
-- [Dynamic Load Balancing Harness — Adaptive Resource Management for Large-scale LLM Workloads](wiki/harness-engineering/dynamic-load-balancing-harness-llm-workloads) — confidence: 1, status: archived
-- [LLM Orchestration — Dynamic Prompt Routing Patterns](wiki/harness-engineering/dynamic-prompt-routing-llm-orchestration-patterns) — confidence: 1, status: archived
-- [AI 모델 배포를 위한 동적 스케일링 하네스 — 유연한 자원 관리 패턴](wiki/harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns) — confidence: 1, status: draft
-- [LLM 서비스 배포 파이프라인 — 새 버전을 올리고 되돌리는 기준을 숫자로 정하기](wiki/harness-engineering/efficient-large-scale-llm-deployment-mlops) — confidence: 2, status: draft
-- [다중 LLM API 연동 — 엔터프라이즈 하네스 아키텍처 설계](wiki/harness-engineering/enterprise-multi-llm-api-integration-harness-design) — confidence: 1, status: archived
-- [FlowCraft: 메타프롬프트 시각화 및 에이전트 워크플로우 최적화](wiki/harness-engineering/flowcraft-metaprompt-visualization-workflow-optimization) — confidence: 1, status: archived
-- [Flutter/Flame 게임 출시 하네스 분석 — Claude Code 통합 최적화 전략](wiki/harness-engineering/flutter-flame-game-launch-harness-claude-code-optimization) — confidence: 1, status: draft
-- [Forge Harness: AI 코드 검증 게이트 구축 전략](wiki/harness-engineering/forge-harness-ai-code-verification-gate-strategy) — confidence: 1, status: draft
-- [Gemini 4 Argon: 장기 다단계 추론 및 기업 워크플로우 통합 전략](wiki/harness-engineering/gemini-4-argon-long-term-reasoning-workflow-integration) — confidence: 1, status: archived
-- [Gemini 4 Hydrogen: LLM 하네스 및 에이전트 시스템 최적화 전략](wiki/harness-engineering/gemini-4-hydrogen-llm-agent-harness-upgrade) — confidence: 1, status: archived
-- [Gemini Flash 모델 업그레이드 — 비용 효율성 및 지연 시간 최적화](wiki/harness-engineering/gemini-flash-model-upgrade-optimization) — confidence: 1, status: draft
-- [Gemini Model Optimization — Efficiency Review and Strategic Transition](wiki/harness-engineering/gemini-model-efficiency-review-optimal-transition) — confidence: 1, status: archived
-- [생성형 AI 서비스 가드레일 - 안전한 배포를 위한 패턴](wiki/harness-engineering/generative-ai-guardrails-secure-deployment-patterns) — confidence: 1, status: archived
-- [GGUF 모델 및 에이전트 템플릿 보안 검사 도입 — 오픈웨이트 공급망 취약점 대응 하네스 파이프라인](wiki/harness-engineering/gguf-model-agent-template-security-check) — confidence: 1, status: draft
-- [GH Actions 0초 실패 — in-workflow self-report 맹점 (YAML 파싱 오류)](wiki/harness-engineering/github-actions-0s-failure-self-report-blind-spot) — confidence: 3, status: complete
-- [GH Actions 교차 워크플로 버전 일관성 감사 — 픽스 전 전체 사용 현황 확인](wiki/harness-engineering/github-actions-cross-workflow-version-consistency-audit) — confidence: 3, status: archived
-- [GH Actions 픽스 스태킹 안티패턴 — 미확정 근본 원인 위에 수정 누적](wiki/harness-engineering/github-actions-fix-stacking-anti-pattern) — confidence: 3, status: complete
-- [GH Actions 워크플로 픽스 End-to-End 체크리스트 — BRANCHED 환경 포함](wiki/harness-engineering/github-actions-workflow-fix-end-to-end-checklist) — confidence: 3, status: complete
-- [GH Actions 워크플로 0초 실패 (jobs 없음) — 원인 진단 체크리스트](wiki/harness-engineering/github-actions-workflow-zero-second-failure-diagnosis) — confidence: 2, status: complete
-- [GLM-5.3 통합 - 코드 생성 및 에이전트 역량 강화 전략](wiki/harness-engineering/glm-5-3-code-generation-agent-harness-enhancement) — confidence: 1, status: archived
-- [ZCode Harness Patterns: Enhancing Playbook's Claude Code Architecture for Multi-Agent Collaboration](wiki/harness-engineering/glm52-zcode-multi-agent-harness-playbook-enhancement) — confidence: 1, status: draft
-- [GPT-5.6 Ultrafast Mode: Agent Output Speed Optimization](wiki/harness-engineering/gpt-5-6-ultrafast-mode-agent-output-optimization) — confidence: 1, status: draft
-- [대규모 AI 모델 서빙: GPU 리소스 최적화 전략 및 패턴](wiki/harness-engineering/gpu-resource-optimization-large-scale-ai-serving) — confidence: 1, status: archived
-- [GVS5H 패턴: LLM 에이전트 협업 시스템 프로토타입 개발](wiki/harness-engineering/gvs5h-llm-agent-collaboration-system-prototype) — confidence: 1, status: draft
-- [Harness-level Loop Pattern — External Control for Playbook Worker Orchestration](wiki/harness-engineering/harness-level-loop-playbook-worker-orchestration) — confidence: 1, status: archived
-- [Self-Improving Agents — Hermes-style Learning in Claude Code Harness](wiki/harness-engineering/hermes-style-self-improving-agents-claude-code-harness) — confidence: 1, status: draft
-- [Hub-Worker Automation Loop Robustness — Harnessing External Control for Resilience](wiki/harness-engineering/hub-worker-automation-loop-resilience-external-control) — confidence: 1, status: draft
-- [동일 지문 incident 누적 속도 — R6 루트 원인 미해결 신호와 배치 트리아지 ROI](wiki/harness-engineering/inbound-incident-accumulation-r6-root-cause-persistence-signal) — confidence: 2, status: complete
-- [워커 inbound CI 실패 — 소스 브랜치 타입별 분류 매트릭스](wiki/harness-engineering/inbound-incident-branch-type-triage-matrix) — confidence: 2, status: complete
-- [LLM Serving 트래픽 라우팅 — 지능형 부하 분산 시스템 디자인 패턴](wiki/harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving) — confidence: 1, status: draft
-- [Jev — 문장 대신 선택지와 확률을 돌려주는 모델로 에이전트 행동 거르기](wiki/harness-engineering/jev-model-structured-validation-agent-optimization) — confidence: 1, status: draft
-- [Kimi K3.1 Pro 연동 및 평가 — 100만 토큰 문맥 활용 전략](wiki/harness-engineering/kimi-k3-1-pro-integration-evaluation) — confidence: 1, status: archived
-- [Kimi K3 (1M Context) Model Integration and Evaluation 
-— Playbook Harness Adoption](wiki/harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration) — confidence: 1, status: draft
-- [AI Agent Codebase Search — Lancet CLI 통합 및 성능 평가](wiki/harness-engineering/lancet-cli-ai-agent-code-document-search-evaluation) — confidence: 1, status: draft
-- [대규모 AI 모델 서빙: 하네스 최적화 패턴](wiki/harness-engineering/large-scale-ai-model-serving-harness-optimization) — confidence: 1, status: draft
-- [Large-Scale AI Service Scaling — Harness Strategies for Traffic Surges](wiki/harness-engineering/large-scale-ai-service-traffic-surge-harness-scaling) — confidence: 1, status: archived
-- [대규모 LLM 애플리케이션 하네스 아키텍처 — 확장성 및 제어 디자인 패턴](wiki/harness-engineering/large-scale-llm-harness-architecture-patterns) — confidence: 1, status: archived
-- [대규모 LLM 배포 및 운영 — Harness 패턴을 통한 견고한 프로덕션 시스템 구축](wiki/harness-engineering/large-scale-llm-harness-deployment-operation-patterns) — confidence: 1, status: draft
-- [대규모 LLM 워크플로우 모니터링 — 안정성과 효율성 하네스 구축 가이드](wiki/harness-engineering/large-scale-llm-workflow-stability-efficiency-harness) — confidence: 1, status: archived
-- [Lightweight LLM On-device AI App Development — Strategies and Implementation](wiki/harness-engineering/lightweight-llm-on-device-app-development-strategies) — confidence: 1, status: archived
-- [LLM Agent-Based Complex Analysis Workflows – Leveraging Reverse Engineering Insights](wiki/harness-engineering/llm-agent-complex-analysis-workflow-reverse-engineering) — confidence: 1, status: archived
-- [LLM Agent-Driven Development Pipeline - Zero Manual Code Automation](wiki/harness-engineering/llm-agent-full-automation-development-pipeline-expansion) — confidence: 1, status: draft
-- [LLM Agent 관측 플랫폼 — Spanlens 오픈소스 트레이스 통합 패턴](wiki/harness-engineering/llm-agent-observability-spanlens-trace-monitoring) — confidence: 1, status: archived
-- [Claude API 의존성 재평가 — LLM 다변화 전략 및 대체 모델 탐색](wiki/harness-engineering/llm-api-dependency-reassessment-model-diversification) — confidence: 1, status: archived
-- [LLM API 지연 시간 줄이기 — 나눠 재기, 상한 걸기, 느린 꼬리 자르기](wiki/harness-engineering/llm-api-performance-optimization-patterns) — confidence: 2, status: draft
-- [LLM API 호출 재시도와 장애 대응 — 재시도는 한 층, 차단기는 공급자 고장만](wiki/harness-engineering/llm-api-reliability-policy-retry-logic-implementation) — confidence: 2, status: draft
-- [LLM API 통합 인터페이스 설계: 멀티 LLM 환경을 위한 유연한 아키텍처](wiki/harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration) — confidence: 1, status: archived
-- [LLM Application Regression Testing Automation — Mitigating Unpredictable Behavior](wiki/harness-engineering/llm-app-automated-regression-testing) — confidence: 1, status: draft
-- [LLM 애플리케이션 CI/CD 파이프라인: 개발부터 운영까지 자동화 전략](wiki/harness-engineering/llm-app-ci-cd-pipeline-building-strategies) — confidence: 1, status: archived
-- [LLM 애플리케이션 배포 및 스케일링: 효율적인 생산 환경 디자인 패턴](wiki/harness-engineering/llm-app-deployment-scaling-design-patterns) — confidence: 1, status: draft
-- [LLM 앱 모니터링 — 호출마다 남길 기록, 틀리기 쉬운 계측, 알림 기준](wiki/harness-engineering/llm-app-performance-monitoring-system) — confidence: 2, status: draft
-- [LLM 애플리케이션 CI/CD 워크플로우 설계 — 안정적인 운영을 위한 지속적 통합 및 배포](wiki/harness-engineering/llm-application-cicd-workflow-design-patterns) — confidence: 1, status: archived
-- [LLM 애플리케이션 에러 처리 — 견고한 프로덕션 시스템을 위한 예외 처리 패턴](wiki/harness-engineering/llm-application-error-exception-handling-patterns) — confidence: 1, status: archived
-- [LLM 애플리케이션 MLOps 파이프라인 구축 — 안정적인 운영 및 지속 가능한 개선](wiki/harness-engineering/llm-application-mlops-pipeline-build-strategy) — confidence: 1, status: archived
-- [LLM 애플리케이션 CI/CD — 신뢰성 높은 배포 파이프라인 구축](wiki/harness-engineering/llm-application-reliable-ci-cd-deployment-pipelines) — confidence: 1, status: archived
-- [LLM 애플리케이션 배포 — 안정성 강화를 위한 CI/CD 파이프라인 구축](wiki/harness-engineering/llm-application-stable-deployment-cicd-pipeline) — confidence: 1, status: archived
-- [LLM 애플리케이션: 상태 관리 및 세션 지속성 구현 전략](wiki/harness-engineering/llm-application-state-management-session-persistence) — confidence: 1, status: archived
-- [LLM 애플리케이션 테스트: 디버깅 및 품질 보증을 위한 하네스 구성 패턴](wiki/harness-engineering/llm-application-testing-debugging-harness-patterns) — confidence: 1, status: draft
-- [LLM 생성 공격 코드 방어 — 가드 테스트 강화 전략](wiki/harness-engineering/llm-attack-code-guard-test-hardening-strategies) — confidence: 1, status: draft
-- [LLM 애플리케이션 지속 성능 검증: 테스트 하네스 구축 전략](wiki/harness-engineering/llm-continuous-performance-validation) — confidence: 1, status: archived
-- [LLM 비용 최적화 — 프로덕션 애플리케이션을 위한 효율적인 설계 패턴](wiki/harness-engineering/llm-cost-optimization-design-patterns) — confidence: 1, status: archived
-- [LLM 비용 최적화: 운영 환경을 위한 토큰 스트리밍 및 캐싱 시스템 설계](wiki/harness-engineering/llm-cost-optimization-token-streaming-caching-systems) — confidence: 1, status: draft
-- [LLM Deployment Caching: 안전하고 효율적인 추론 비용 및 지연 시간 최적화 전략](wiki/harness-engineering/llm-deployment-caching-strategies-inference-optimization) — confidence: 1, status: draft
-- [LLM Inference: Dynamic Prompt Chaining & Routing Harness for Optimized Workflows](wiki/harness-engineering/llm-dynamic-prompt-chaining-routing-harness) — confidence: 1, status: draft
-- [LLM 동적 라우팅 하네스: 유연한 모델 전환 패턴](wiki/harness-engineering/llm-dynamic-routing-harness-model-switching) — confidence: 1, status: archived
-- [LLM Engine Integration Harness — Multi-Model Orchestration Patterns](wiki/harness-engineering/llm-engine-integration-harness-design-patterns) — confidence: 1, status: archived
-- [LLM 엔지니어링 메트릭 이상 징후 자동 알림 리포트 작성 패턴 — 실시간 지표 변동 포착](wiki/harness-engineering/llm-engineering-metric-anomaly-alert-report-pattern) — confidence: 1, status: draft
-- [LLM Function Calling 인터페이스 설계 — 외부 도구 연동 및 활용 전략](wiki/harness-engineering/llm-function-calling-interface-design-strategy) — confidence: 1, status: archived
-- [LLM GPU 서빙 최적화 — 비용 효율적인 추론 전략](wiki/harness-engineering/llm-gpu-inference-optimization-cost-management) — confidence: 1, status: draft
-- [LLM GPU Resource Optimization — Accelerating Inference for Large-Scale Serving](wiki/harness-engineering/llm-gpu-resource-optimization-inference-acceleration) — confidence: 1, status: archived
-- [LLM Hallucination Reduction — 외부 데이터 및 툴 연동 하네스 설계](wiki/harness-engineering/llm-hallucination-reduction-data-tool-harness-patterns) — confidence: 1, status: draft
-- [LLM Harness Reinforcement: Architecture & Implementation Roadmap](wiki/harness-engineering/llm-harness-architecture-enhancement-roadmap) — confidence: 1, status: draft
-- [LLM Harness External Model Integration — Dynamic Swapping and Delegation Patterns](wiki/harness-engineering/llm-harness-external-model-dynamic-integration) — confidence: 1, status: archived
-- [LLM Harness Sandbox Hardening — MicroVM 격리 원칙 적용](wiki/harness-engineering/llm-harness-sandbox-hardening-microvm-principles) — confidence: 1, status: archived
-- [LLM Harness Cost Optimization — Advanced Token Usage Management Strategies](wiki/harness-engineering/llm-harness-token-cost-optimization) — confidence: 1, status: draft
-- [대규모 LLM 추론 클라우드 인프라 — 성능 및 비용 최적화 전략](wiki/harness-engineering/llm-inference-cloud-infra-optimization-strategies) — confidence: 1, status: archived
-- [LLM 추론 비용 최적화 — 대규모 서비스 인프라 구축 전략](wiki/harness-engineering/llm-inference-cost-optimization-production-infra) — confidence: 1, status: archived
-- [대규모 LLM 추론 워크로드 로드 밸런싱 — 고성능 및 확장성 아키텍처](wiki/harness-engineering/llm-inference-distributed-load-balancing-architecture) — confidence: 1, status: archived
-- [LLM 추론 동적 로드 밸런싱 — 자원 활용 및 성능 최적화](wiki/harness-engineering/llm-inference-dynamic-load-balancing-resource-management) — confidence: 1, status: archived
-- [LLM 추론 지연 시간 최적화 — 실시간 응답 성능 향상 전략](wiki/harness-engineering/llm-inference-latency-optimization-realtime-strategies) — confidence: 1, status: archived
-- [LLM MLOps 통합 패턴 — 안정적인 AI 애플리케이션 프로덕션 시스템 구축](wiki/harness-engineering/llm-mlops-integration-patterns-stable-deployment) — confidence: 1, status: archived
-- [LLM 출력 신뢰성 검증 패턴 — 하네스 엔지니어링 관점](wiki/harness-engineering/llm-output-reliability-verification-patterns) — confidence: 1, status: draft
-- [LLM Output Validation: Evolving Towards Dark Factory Automation](wiki/harness-engineering/llm-output-validation-dark-factory-evolution) — confidence: 1, status: draft
-- [대규모 LLM 병렬 처리 Harness 설계: 성능 및 비용 최적화 전략](wiki/harness-engineering/llm-parallel-processing-harness-design) — confidence: 1, status: archived
-- [LLM Performance Benchmarking — Cost and Efficiency Optimization Harness Design](wiki/harness-engineering/llm-performance-cost-benchmarking-harness-design) — confidence: 1, status: draft
-- [LLM 안전 하네스 — 입력 필터가 아니라 실행 지점에서 막는다](wiki/harness-engineering/llm-production-safety-security-harness-patterns) — confidence: 2, status: draft
-- [LLM Prompt Engineering - Integrated Response Validation for Robustness](wiki/harness-engineering/llm-prompt-response-validation-integration-pattern) — confidence: 1, status: draft
-- [LLM Prompt Routing & Optimization — Dynamic Strategies for Multi-Model Architectures](wiki/harness-engineering/llm-prompt-routing-dynamic-optimization) — confidence: 1, status: archived
-- [LLM 프롬프트 라우팅 및 폴백 전략 — 견고한 애플리케이션 설계](wiki/harness-engineering/llm-prompt-routing-fallback-strategies) — confidence: 1, status: archived
-- [LLM 애플리케이션 성능 — 실시간 모니터링 및 문제 해결 전략](wiki/harness-engineering/llm-realtime-performance-monitoring-troubleshooting) — confidence: 1, status: archived
-- [LLM Response Quality Improvement - Automated Harness Testing Implementation](wiki/harness-engineering/llm-response-quality-automated-harness-testing) — confidence: 1, status: draft
-- [LLM Safety Gates & Control Rooms – Agent Behavior Oversight & Emergency Halt Patterns](wiki/harness-engineering/llm-safety-gates-control-room-agent-patterns) — confidence: 1, status: archived
-- [LLM Service Real-time Performance Monitoring 
-  — Automated Scaling Strategies](wiki/harness-engineering/llm-service-realtime-monitoring-auto-scaling) — confidence: 1, status: archived
-- [LLM Serving Infrastructure — Cost-Efficient Design Patterns](wiki/harness-engineering/llm-serving-cost-efficient-infrastructure-patterns) — confidence: 1, status: archived
-- [LLM Token Usage Monitoring — Cost Efficiency Patterns](wiki/harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns) — confidence: 1, status: draft
-- [LLM 툴링 및 하네스: 복잡한 외부 API 연동 디자인 패턴](wiki/harness-engineering/llm-tooling-harness-complex-api-integration) — confidence: 1, status: draft
-- [LLM 워크플로우 오케스트레이션 하네스 — 프로덕션 시스템 설계 패턴](wiki/harness-engineering/llm-workflow-orchestration-harness-production-patterns) — confidence: 1, status: archived
-- [LLM 워크플로 오케스트레이션 — 단계 나누기, 병렬, 라우팅, 재시도, 재시작](wiki/harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications) — confidence: 2, status: draft
-- [Local AST File Reading MCP Server — Token Optimization for Claude Code and Cursor](wiki/harness-engineering/local-ast-mcp-server-token-optimization) — confidence: 1, status: draft
-- [AI 에이전트 목표 명세 — 마크다운 기반 하네스 도입과 LLM 검증](wiki/harness-engineering/markdown-driven-ai-agent-goal-harness) — confidence: 1, status: draft
-- [MCP 지연 로딩 및 토큰 예산 관리 최적화 — 코딩 에이전트 컨텍스트 효율성 분석](wiki/harness-engineering/mcp-lazy-loading-token-budget-optimization) — confidence: 1, status: draft
-- [Model Context Protocol (MCP): AI 워커 통신 표준화 및 도구 통합 전략](wiki/harness-engineering/mcp-worker-communication-standardization-tool-integration) — confidence: 1, status: archived
-- [Mercury 3 LLM — Diffusion Model 평가 및 시스템 통합 전략](wiki/harness-engineering/mercury-3-llm-evaluation-integration) — confidence: 1, status: archived
-- [Large-scale AI Systems — Microservice-based Harness Architecture Patterns](wiki/harness-engineering/microservice-harness-architecture-large-scale-ai) — confidence: 1, status: draft
-- [MLOps Workflow Design — Stable AI Service Deployment & Operation](wiki/harness-engineering/mlops-workflow-design-stable-ai-deployment) — confidence: 1, status: archived
-- [모니터링 알림 triage SOP — 실제 incident vs false positive 판별 흐름](wiki/harness-engineering/monitoring-alert-triage-sop) — confidence: 2, status: complete
-- [모니터링 시간 창 lag — fix 배포 후 생성되는 false positive 알림 판별](wiki/harness-engineering/monitoring-window-lag-false-positive-detection) — confidence: 2, status: complete
-- [Multi-Agent Framework Interoperability 
-
-— SDK for Token and Inference Control](wiki/harness-engineering/multi-agent-framework-sdk-token-inference-control) — confidence: 1, status: archived
-- [Multi-AI Agent Orchestration — Enhancing Coding Workflow with Paseo Principles](wiki/harness-engineering/multi-ai-coding-agent-orchestration-paseo-enhancement) — confidence: 1, status: draft
-- [Multi-LLM 및 외부 API 연동 — 복잡한 AI 시스템을 위한 Harness 설계 패턴](wiki/harness-engineering/multi-llm-api-integration-harness-patterns) — confidence: 1, status: archived
-- [여러 LLM API 를 한 인터페이스로 — 어댑터 범위, 공급자별 차이, 모델 교체 절차](wiki/harness-engineering/multi-llm-api-standardization-harness-architecture) — confidence: 2, status: draft
-- [Multi-LLM Harness Design — Advanced Orchestration for Maximized Performance](wiki/harness-engineering/multi-llm-combination-harness-design-patterns) — confidence: 1, status: archived
-- [Multi-LLM & External API Integration — Harness Design Patterns for Scalable AI](wiki/harness-engineering/multi-llm-external-api-harness-integration-patterns) — confidence: 1, status: archived
-- [Multi-LLM & External API Integration — Harness Design Patterns for Robust AI Systems](wiki/harness-engineering/multi-llm-external-api-integration-harness-patterns) — confidence: 1, status: archived
-- [다중 LLM 및 외부 도구 하네스: 적응형 통합 아키텍처 설계](wiki/harness-engineering/multi-llm-external-tool-harness-architecture-design) — confidence: 1, status: archived
-- [다중 LLM 및 외부 도구 오케스트레이션 — 복잡한 AI 시스템 통합 패턴](wiki/harness-engineering/multi-llm-external-tool-orchestration-patterns) — confidence: 1, status: archived
-- [다중 LLM 및 외부 도구 오케스트레이션 — 복합 워크플로우 설계 패턴](wiki/harness-engineering/multi-llm-external-tool-workflow-orchestration-patterns) — confidence: 1, status: archived
-- [Multi-LLM & Foundation Model Harness — 통합 관리 및 오케스트레이션 패턴](wiki/harness-engineering/multi-llm-foundation-model-unified-harness-patterns) — confidence: 1, status: archived
-- [다중 LLM 추론 — 로드밸런싱 및 페일오버 설계로 고가용성 확보](wiki/harness-engineering/multi-llm-inference-load-balancing-failover-design) — confidence: 1, status: draft
-- [Multi-LLM Integration in Claude Code Harness — Enhanced LLM Flexibility via API Proxy](wiki/harness-engineering/multi-llm-integration-claude-code-harness-proxy) — confidence: 1, status: draft
-- [멀티모달 AI 오케스트레이션 — 복합 사용자 요청 처리를 위한 모델 통합](wiki/harness-engineering/multimodal-ai-orchestration-complex-user-request-processing) — confidence: 1, status: archived
-- [멀티모달 AI 워크플로우 오케스트레이션 - Harness 통합 디자인 패턴](wiki/harness-engineering/multimodal-ai-workflow-harness-integration-patterns) — confidence: 1, status: archived
-- [Multimodal LLM Workflow Integration — Harness Orchestration Patterns](wiki/harness-engineering/multimodal-llm-workflow-harness-integration-patterns) — confidence: 1, status: archived
-- [멀티모달 프롬프트 오케스트레이션: 동적 라우팅 패턴](wiki/harness-engineering/multimodal-prompt-orchestration-dynamic-routing-patterns) — confidence: 1, status: archived
-- [Oh My Portal Integration: 브라우저 기반 AI 에이전트 원격 제어](wiki/harness-engineering/oh-my-portal-browser-ai-agent-remote-control) — confidence: 1, status: draft
-- [On-Device LLM: Maximizing Agent Harness Performance through Local Inference Optimization](wiki/harness-engineering/on-device-llm-agent-harness-efficiency-maximization) — confidence: 1, status: archived
-- [OpenSandbox: AI Agent 런타임 보안 및 격리 강화 전략](wiki/harness-engineering/opensandbox-ai-agent-runtime-security-isolation) — confidence: 1, status: archived
-- [Pi 1.0 에이전트 하네스 — 비LLM 모델 확장 및 통합 아키텍처](wiki/harness-engineering/pi-1-0-agent-harness-non-llm-model-support) — confidence: 1, status: draft
-- [Production LLM Harness Design — Scalable and Resilient AI Service Deployment](wiki/harness-engineering/production-llm-service-harness-system-design-patterns) — confidence: 1, status: draft
-- [Real-time LLM Workflows: Prompt Chaining and Caching Harness Implementation](wiki/harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows) — confidence: 1, status: draft
-- [Prompt Orchestration Patterns — Designing for Large-Scale AI Systems](wiki/harness-engineering/prompt-orchestration-patterns-large-scale-ai-systems) — confidence: 1, status: archived
-- [Public API Cohesion: Minimizing Cross-Public Function Dependencies](wiki/harness-engineering/public-api-cohesion-minimizing-cross-public-function-depende) — confidence: 1, status: archived
-- [RAG Chunking Strategies: Maximizing Retrieval Relevance](wiki/harness-engineering/rag-chunking-strategies-retrieval-relevance-optimization) — confidence: 1, status: archived
-- [RAG Pipeline Optimization - Performance and Cost Efficiency Patterns](wiki/harness-engineering/rag-pipeline-performance-cost-optimization-patterns) — confidence: 1, status: draft
-- [실시간 RAG 데이터 관리 — 업데이트 및 캐싱 전략](wiki/harness-engineering/rag-realtime-data-updates-caching) — confidence: 1, status: draft
-- [RAG 시스템 최적화 — 청크 전략 및 임베딩 기법](wiki/harness-engineering/rag-system-chunking-embedding-optimization) — confidence: 1, status: archived
-- [실시간 AI 서비스 Latency 최적화: Harness 구성 및 배포 전략](wiki/harness-engineering/realtime-ai-latency-optimization-harness-deployment) — confidence: 1, status: archived
-- [AI Model Safety & Reliability — Real-time Stream Validation Harness Pattern](wiki/harness-engineering/realtime-ai-model-safety-validation-stream-harness) — confidence: 1, status: draft
-- [Real-time AI Services: Automated Deployment and Rollback for Stability](wiki/harness-engineering/realtime-ai-service-automated-deployment-rollback) — confidence: 1, status: archived
-- [Real-time AI Harness — 스트림 처리 디자인 패턴](wiki/harness-engineering/realtime-data-stream-ai-harness-design-patterns) — confidence: 1, status: draft
-- [AI 모델 배포 Harness: 실시간 피드백 루프를 통한 지속적 개선](wiki/harness-engineering/realtime-feedback-ai-deployment-harness) — confidence: 1, status: archived
-- [실시간 대규모 AI 모델 서빙 하네스: 아키텍처 및 모범 사례](wiki/harness-engineering/realtime-large-scale-ai-model-serving-harness-patterns) — confidence: 1, status: archived
-- [LLM 애플리케이션 실시간 성능 모니터링 및 최적화: 안정성과 효율성 확보](wiki/harness-engineering/realtime-llm-app-performance-monitoring-optimization) — confidence: 1, status: archived
-- [LLM 실시간 추론 — 배포 및 모니터링 디자인 패턴](wiki/harness-engineering/realtime-llm-inference-deployment-monitoring-patterns) — confidence: 1, status: archived
-- [실시간 LLM 지연 시간 최적화 — 고성능 서비스 패턴](wiki/harness-engineering/realtime-llm-latency-optimization-patterns) — confidence: 2, status: draft
-- [Realtime LLM Workload Processing 
- Parallel Harness Architecture](wiki/harness-engineering/realtime-llm-parallel-processing-harness-design) — confidence: 1, status: archived
-- [실시간 LLM 파이프라인 — 견고한 오류 복구 패턴](wiki/harness-engineering/realtime-llm-pipeline-robust-error-recovery-patterns) — confidence: 1, status: draft
-- [실시간 LLM 서비스 오류 복구: 예측 불가능성에 대응하는 견고한 시스템 설계](wiki/harness-engineering/realtime-llm-service-error-recovery-system-design) — confidence: 1, status: archived
-- [Real-time LLM Service Performance Optimization: Latency & Throughput Strategies](wiki/harness-engineering/realtime-llm-service-performance-optimization) — confidence: 1, status: archived
-- [AI Harness Engineering: Strengthening Recursive Self-Improvement Strategies](wiki/harness-engineering/recursive-self-improvement-harness-enhancement) — confidence: 1, status: draft
-- [AI Orchestration Layer Patterns — Building Robust and Scalable AI Workflows](wiki/harness-engineering/reliable-ai-orchestration-layer-patterns) — confidence: 1, status: archived
-- [과도한 프롬프트 및 하네스 레이어 제거 — 최신 모델 성능 향상에 따른 파이프라인 간소화](wiki/harness-engineering/removing-excessive-prompts-and-harness-layers) — confidence: 1, status: archived
-- [review-code 체인 retro-only — 성숙한 코드베이스의 정상 신호](wiki/harness-engineering/review-code-chain-retro-only-mature-codebase-signal) — confidence: 4, status: complete
-- [규칙 파일 원자화와 JIT 규칙 주입 시스템 — AI 코딩 에이전트의 컨텍스트 윈도우 한계 극복 패턴](wiki/harness-engineering/rule-atomicity-jit-injection-system) — confidence: 1, status: draft
-- [Scalable AI Model Deployment Pipelines: Best Practices for Production Systems](wiki/harness-engineering/scalable-ai-model-deployment-best-practices) — confidence: 1, status: archived
-- [LLM 외부 API 연동 — 안전한 프록시 디자인 패턴](wiki/harness-engineering/secure-proxy-for-llm-api-integration) — confidence: 2, status: draft
-- [Skill-Evolution Oscillation — Skip 조건과 Steady-State 패턴](wiki/harness-engineering/skill-evolution-oscillation-skip-condition-steady-state) — confidence: 4, status: complete
-- [skill-evolution retro-only = SKILL 안정 확인 신호 — 거버넌스 레이어 자가 건강 검진](wiki/harness-engineering/skill-evolution-retro-only-stability-signal) — confidence: 2, status: complete
-- [SKILL skip 조건 mode 종속 결함 — zero-touch 회전 vs manual batch session](wiki/harness-engineering/skill-evolution-skip-condition-mode-dependency) — confidence: 3, status: complete
-- [AI 모델 실시간 배포: 안정적인 Canary 릴리즈 하네스 설계 원칙](wiki/harness-engineering/stable-ai-model-canary-deployment-harness) — confidence: 1, status: archived
-- [터미널 코딩 에이전트 대화 컨텍스트 압축 및 명령어 도구 패턴 — 하네스 세션 최적화 전략](wiki/harness-engineering/terminal-coding-agent-context-compaction-and-tool-pattern) — confidence: 1, status: draft
-- [Thrift-Mode Subagent Model Partitioning — Claude Code 토큰 비용 최적화 라우팅](wiki/harness-engineering/thrift-mode-subagent-model-partitioning) — confidence: 1, status: archived
-- [TLA+ 형식적 검증: LLM 출력 및 에이전트 하네스 로직의 완전성 확보](wiki/harness-engineering/tla-plus-formal-verification-llm-output-agent-harness) — confidence: 1, status: draft
-- [TrueForge — 직접 띄우는 에이전트 서버와 도구 승인 설정](wiki/harness-engineering/trueforge-llm-agent-harness-evaluation-integration) — confidence: 1, status: draft
-- [VHK AI 코딩 하네스 - 모델/에이전트 전환에 강건한 설계 원리 분석](wiki/harness-engineering/vhk-ai-coding-harness-design-principles) — confidence: 1, status: archived
-- [위키 카테고리 건강도 진단 — coherence 기반 rebalance 결정 프레임워크](wiki/harness-engineering/wiki-category-health-rebalance-decision-framework) — confidence: 2, status: archived
-- [위키 JIT 검색 사각지대 진단 — 0-hit 엔트리 왜 안 걸리나](wiki/harness-engineering/wiki-jit-search-blind-spot-diagnosis) — confidence: 2, status: archived
-- [위키 Journal Append-Only 구조와 Long In-Progress 오경보 — lint 정책 충돌 해결](wiki/harness-engineering/wiki-journal-append-only-lint-false-positive-status) — confidence: 2, status: archived
-- [Playbook Journal 000 — 부트스트랩](wiki/journal/playbook-journal-000-bootstrap) — confidence: 3, status: done
-- [Playbook Journal 001 — 구현된 코드를 그린필드로 간주한 드리프트](wiki/journal/playbook-journal-001-drift-greenfield) — confidence: 5, status: complete
-- [Playbook Journal 002 — 이미 설치된 것을 신규로 간주한 드리프트](wiki/journal/playbook-journal-002-drift-existing-setup) — confidence: 5, status: complete
-- [Playbook Journal 003 — 머지됐지만 죽어있는 코드 드리프트](wiki/journal/playbook-journal-003-drift-silent-bugs) — confidence: 5, status: complete
-- [Playbook Journal 004 — 반쪽짜리 작동 드리프트](wiki/journal/playbook-journal-004-drift-half-working) — confidence: 5, status: complete
-- [Playbook Journal 005 — moneyballscore ↔ playbook 연동 E2E 테스트](wiki/journal/playbook-journal-005-moneyballscore-playbook-e2e) — confidence: 4, status: complete
-- [Playbook Journal 006 — Next.js 16 src/app 구조에서 instrumentation.ts 위치 — silent 서버 Sentry 사망](wiki/journal/playbook-journal-006-next-js-16-src-app-instrumentation-ts-silent-sentr) — confidence: 3, status: published
-- [Playbook Journal 007 — Sentry 대시보드 Sensitive Fields 깊이 매칭 한계 — beforeSend 훅이 정답](wiki/journal/playbook-journal-007-sentry-sensitive-fields-beforesend) — confidence: 3, status: published
-- [Playbook Journal 008 — GitHub repo rename 시 self-hosted runner 재설정 절차](wiki/journal/playbook-journal-008-github-repo-rename-self-hosted-runner) — confidence: 3, status: stable
-- [Playbook Journal 009 — claude CLI hang 진단 + paperclip 안정성 복원 4-step 회수](wiki/journal/playbook-journal-009-claude-cli-hang-paperclip-4-step) — confidence: 3, status: in-progress
-- [Playbook Journal 010 — title outdated 연도 사고 + title 연도 정책 B 도입](wiki/journal/playbook-journal-010-title-outdated-title-b) — confidence: 3, status: in-progress
-- [Journal 011 — 첫 mid-review dialectic + 진행 흐름 (2026-04-28)](wiki/journal/playbook-journal-011-mid-review-dialectic-2026-04-28) — confidence: 4, status: complete
-- [Playbook Journal 012 — agent-loop carry-over 부재 → 6 cycles main 직접 push (drift case 박제)](wiki/journal/playbook-journal-012-agent-loop-carry-over-6-cycles-main-push-drift-cas) — confidence: 4, status: complete
-- [Playbook Journal 013 — Vercel 배포 실패 → webhook 통합 rapid iteration + revert cascade 박제](wiki/journal/playbook-journal-013-vercel-webhook-rapid-iteration-revert-cascade) — confidence: 3, status: in-progress
-- [Playbook Journal 014 — Sentry /webhook sub-path 3회 실패 → no-relay 태그 우회 (fp:vercel-deploy-1e80b78)](wiki/journal/playbook-journal-014-sentry-webhook-sub-path-3-no-relay-fp-vercel-deplo) — confidence: 3, status: in-progress
-- [Playbook Journal 015 — self-develop.yml push step 누락 → fire 1/10 (9035f22) 휘발 박제](wiki/journal/playbook-journal-015-self-develop-yml-push-step-fire-1-10-9035f22) — confidence: 3, status: in-progress
-- [Playbook Journal 016 — submit-lesson workflow PR 머지 commit 검출 갭 fix — 양방향 흡수 100% (#27)](wiki/journal/playbook-journal-016-submit-lesson-workflow-pr-commit-fix-100-27) — confidence: 4, status: complete
-- [Playbook Journal 017 — agent-loop 자율 cron 폐기 → develop-cycle skill 도입 (manual trigger)](wiki/journal/playbook-journal-017-agent-loop-cron-develop-cycle-skill-manual-trigger) — confidence: 3, status: in-progress
-- [Playbook Journal 018 — 5/1 자연 트리거 1차 검증 — N=47 표본 축적 결정 + H5 임계 도달 박제](wiki/journal/playbook-journal-018-5-1-1-n-47-h5) — confidence: 3, status: in-progress
-- [Playbook Journal 019 — /develop-cycle Tier 2 (N=3) 통과 — 박제 신규 2건 / Candidate 5 작동 검증](wiki/journal/playbook-journal-019-develop-cycle-tier-2-n-3-2-candidate-5) — confidence: 3, status: in-progress
-- [Playbook Journal 020 — /develop-cycle 6 chain pool 첫 fire 결과 박제 (4 prefix dispatch trigger)](wiki/journal/playbook-journal-020-develop-cycle-6-chain-pool-fire-4-prefix-dispatch-) — confidence: 3, status: in-progress
-- [Playbook Journal 021 — prediction baseline 7d/30d 첫 박제 (Brier 0.248 ≈ coin flip) (#49)](wiki/journal/playbook-journal-021-prediction-baseline-7d-30d-brier-0-248-coin-flip-4) — confidence: 3, status: in-progress
-- [Playbook Journal 022 — factor attribution cycle 11 — head_to_head/sfr 가중치 0% vs LLM reasoning 갭 (#50)](wiki/journal/playbook-journal-022-factor-attribution-cycle-11-head-to-head-sfr-0-vs-) — confidence: 3, status: in-progress
-- [Playbook Journal 023 — H5 검증 N=62 — v1.5 75% vs v1.6 36.96% 38.04pp 격차 (cycle 14) (#53)](wiki/journal/playbook-journal-023-h5-n-62-v1-5-75-vs-v1-6-36-96-38-04pp-cycle-14-53) — confidence: 3, status: in-progress
-- [Playbook Journal 024 — H3 반증 — 시즌 초 stat noise 가설 폐기 (cycle 16) (#55)](wiki/journal/playbook-journal-024-h3-stat-noise-cycle-16-55) — confidence: 3, status: in-progress
-- [Playbook Journal 025 — cycle 52 — 30일 47% 적중률 + sfr/h2h systematic bias 박제 (#91)](wiki/journal/playbook-journal-025-cycle-52-30-47-sfr-h2h-systematic-bias-91) — confidence: 3, status: in-progress
-- [Playbook Journal 026 — cycle 57 — sfr/h2h v2.1 backtest validation 변경 보류 박제 (#94)](wiki/journal/playbook-journal-026-cycle-57-sfr-h2h-v2-1-backtest-validation-94) — confidence: 3, status: in-progress
-- [Playbook Journal 027 — cycle 59 — sfr/h2h prod 30일 bias bootstrap CI (systematic confirmed) (#96)](wiki/journal/playbook-journal-027-cycle-59-sfr-h2h-prod-30-bias-bootstrap-ci-systema) — confidence: 3, status: in-progress
-- [Playbook Journal 028 — cycle 60 — fancy-stats.ts silent fallback risk (SFR=0/wOBA=0.320/FIP=4.00/Elo=1500)](wiki/journal/playbook-journal-028-cycle-60-fancy-stats-ts-silent-fallback-risk-sfr-0) — confidence: 3, status: in-progress
-- [Playbook Journal 029 — lesson-pending false-positive 잔존 batch close 패턴](wiki/journal/playbook-journal-029-lesson-pending-false-positive-batch-close) — confidence: 4, status: complete
-- [Playbook Journal 030 — 신규 페이지 3사이클 cleanup 패턴 + confidence 역전 + 일요일 취약 + h2h 노이즈 박제](wiki/journal/playbook-journal-030-3-cleanup-confidence-h2h) — confidence: 3, status: complete
-- [Playbook Journal 031 — W20 모델 성과 분석 — 일요일 20% + calibration 역전 심화 (cycle 308)](wiki/journal/playbook-journal-031-w20-20-calibration-cycle-308) — confidence: 3, status: complete
-- [Playbook Journal 032 — Sunday confidence cap — judge-agent 일요일 과적합 방지 (cycle 309)](wiki/journal/playbook-journal-032-sunday-confidence-cap-judge-agent-cycle-309) — confidence: 3, status: complete
-- [Playbook Journal 033 — W21 모델 성과 분석 — head_to_head noise + 일요일 14.3% + lineup_woba 최고 신뢰 (cycle 333)](wiki/journal/playbook-journal-033-w21-head-to-head-noise-14-3-lineup-woba-cycle-333) — confidence: 3, status: in-progress
-- [Playbook Journal 034 — W22+W21 요일별 격리 분석 — 일요일 20% 구조적 이상치 + 확신도 역설 5회 재확인 (cycle 339)](wiki/journal/playbook-journal-034-w22-w21-20-5-cycle-339) — confidence: 3, status: in-progress
-- [Playbook Journal 035 — setState-in-effect 재발 패턴 + lesson-pending false-positive 10건 batch close](wiki/journal/playbook-journal-035-setstate-in-effect-lesson-pending-false-positive-1) — confidence: 3, status: in-progress
-- [Playbook Journal 036 — extract-pattern 3건 — CJK-OG / prediction-type-filter / per-category-outlier (cycle 346)](wiki/journal/playbook-journal-036-extract-pattern-3-cjk-og-prediction-type-filter-pe) — confidence: 3, status: in-progress
-- [Playbook Journal 037 — pnpm-lock.yaml 미동기화 → CI frozen-lockfile 연쇄 실패 패턴](wiki/journal/playbook-journal-037-pnpm-lock-yaml-ci-frozen-lockfile) — confidence: 3, status: in-progress
-- [Playbook Journal 038 — cycle 378 weekly-review — n=99 / v1.8 첫 60% / Sun 14.3% 최약](wiki/journal/playbook-journal-038-cycle-378-weekly-review-n-99-v1-8-60-sun-14-3) — confidence: 3, status: in-progress
-- [Playbook Journal 039 — cycle 383 — v1.8 era ANTHROPIC credit silent fallback 발견](wiki/journal/playbook-journal-039-cycle-383-v1-8-era-anthropic-credit-silent-fallbac) — confidence: 3, status: in-progress
-- [Playbook Journal 040 — 2026-05-08 type/lint 회귀 incidents 15건 batch resolved (cycle 434) (#471)](wiki/journal/playbook-journal-040-2026-05-08-type-lint-incidents-15-batch-resolved-c) — confidence: 3, status: published
-- [Playbook Journal 041 — silent drift family prevention spec (cycle 471)](wiki/journal/playbook-journal-041-silent-drift-family-prevention-spec-cycle-471) — confidence: 3, status: published
-- [Playbook Journal 042 — lesson-pending CI flake reminder bulk close 정책 (cycle 487)](wiki/journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle-) — confidence: 3, status: published
-- [Playbook Journal 043 — lesson-pending bulk close 정책 vercel-deploy 확장 (cycle 513)](wiki/journal/playbook-journal-043-lesson-pending-bulk-close-vercel-deploy-cycle-513) — confidence: 3, status: published
-- [Playbook Journal 044 — W22 마감 Sat reversion 60% (cycle 516)](wiki/journal/playbook-journal-044-w22-sat-reversion-60-cycle-516) — confidence: 3, status: published
-- [Playbook Journal 045 — v1.8 pre/post LLM fail 디커플링 — Anthropic daily quota 가설 falsification (cycle 567)](wiki/journal/playbook-journal-045-v1-8-pre-post-llm-fail-anthropic-daily-quota-falsi) — confidence: 3, status: published
-- [Playbook Journal 046 — cycle 607 H5 (rate limit + 동시 호출) falsification + validator hallucination family 정량화](wiki/journal/playbook-journal-046-cycle-607-h5-rate-limit-falsification-validator-ha) — confidence: 3, status: published
-- [Playbook Journal 047 — cycle 623 explore-idea spec — saturation 의식 + 사용자 가치 후보 5건 박제 (#821)](wiki/journal/playbook-journal-047-cycle-623-explore-idea-spec-saturation-5-821) — confidence: 3, status: published
-- [Playbook Journal 048 — lesson-pending 86건 batch — hub D5 cron 주간 재발 패턴 (cycle 669) (#958)](wiki/journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958) — confidence: 3, status: in-progress
-- [Playbook Journal 049 — cycle 835 operational-analysis (lite) — TODOS.md cycle 387 stale vs CLAUDE.md cycle 775 권위 drift (silent stale family 신규 layer)](wiki/journal/playbook-journal-049-cycle-835-operational-analysis-lite-todos-md-cycle) — confidence: 3, status: in-progress
-- [Playbook Journal 050 — cycle 861 op-analysis lite — v1.8 cohort velocity + agent_memory 4 type drift sync](wiki/journal/playbook-journal-050-cycle-861-op-analysis-lite-v1-8-cohort-velocity-ag) — confidence: 3, status: in-progress
-- [Playbook Journal 051 — issue-agent 401 RC — CLAUDE_CODE_OAUTH_TOKEN 만료 + 자동 갱신 부재](wiki/journal/playbook-journal-051-issue-agent-401-rc-claude-code-oauth-token) — confidence: 3, status: in-progress
-- [Playbook Journal 052 — 5/21 CI silent drift — feat+test 분리 push 7연속 실패 패턴](wiki/journal/playbook-journal-052-5-21-ci-silent-drift-feat-test-push-7) — confidence: 3, status: in-progress
-- [Playbook Journal 053 — silent drift family 사례 15 재발 — cycle 1076/1077 retro local push 누락 (cycle 1078 자연 발견)](wiki/journal/playbook-journal-053-silent-drift-family-15-cycle-1076-1077-retro-local) — confidence: 3, status: in-progress
-- [Playbook Journal 054 — lesson-pending 23건 batch wave 3 (cycle 1095, N=3 trigger) (#1495)](wiki/journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig) — confidence: 3, status: completed
-- [Playbook Journal 055 — incident wave 2026-06-10/11 — SUPABASE_URL + esbuild CVE family (8 fingerprints batch close, cycle 1169)](wiki/journal/playbook-journal-055-incident-wave-2026-06-10-11-supabase-url-esbuild-c) — confidence: 3, status: in-progress
-- [Playbook Journal 056 — cycle 1311 explore-idea (lite) post-wave-99 saturation redirect spec](wiki/journal/playbook-journal-056-cycle-1311-explore-idea-lite-post-wave-99-saturati) — confidence: 3, status: in-progress
-- [Playbook Journal 057 — P1-P4 패턴 추출 — sparse detection / silent LLM fallback / registry sweep / alert cascade (cycle 1400)](wiki/journal/playbook-journal-057-p1-p4-sparse-detection-silent-llm-fallback-registr) — confidence: 3, status: in-progress
-- [Playbook Journal 058 — extract-pattern P5/P6/Anti-P2 — onConflict 단일소스·팩터 적중률·데이터 결손 사문화 (cycle 1517)](wiki/journal/playbook-journal-058-extract-pattern-p5-p6-anti-p2-onconflict-cycle-151) — confidence: 3, status: in-progress
-- [Playbook Journal 059 — extract-pattern P5/P6/Anti-P2 — onConflict 단일소스·팩터 적중률·데이터 결손 사문화 (cycle 1517)](wiki/journal/playbook-journal-059-extract-pattern-p5-p6-anti-p2-onconflict-cycle-151) — confidence: 3, status: in-progress
-- [Playbook Journal 060 — extract-pattern 1건 — CE 판별 hybrid 조건 (cycle 1550)](wiki/journal/playbook-journal-060-extract-pattern-1-ce-hybrid-cycle-1550) — confidence: 3, status: in-progress
-- [Playbook Journal 061 — cycle 1561 explore-idea (lite) post-axis A/C forward spec (#2633)](wiki/journal/playbook-journal-061-cycle-1561-explore-idea-lite-post-axis-a-c-forward) — confidence: 3, status: in-progress
-- [Playbook Journal 062 — CI pnpm audit 410 Gone — npm 구 endpoint 퇴역 incident (25 fingerprint)](wiki/journal/playbook-journal-062-ci-pnpm-audit-410-gone-npm-endpoint-incident-25-fi) — confidence: 3, status: in-progress
-- [Playbook Journal 063 — post-break regression pattern — away team systematic wins + CE fallback compound effect](wiki/journal/playbook-journal-063-post-break-regression-pattern-away-team-systematic) — confidence: 3, status: in-progress
-- [Playbook Journal 064 — WAR data gap post-break compound effect — Fancy Stats top-50 + normalization bug](wiki/journal/playbook-journal-064-war-data-gap-post-break-compound-effect-fancy-stat) — confidence: 3, status: in-progress
-- [Playbook Journal 065 — CE fallback + post-break = confidence floor compound effect](wiki/journal/playbook-journal-065-ce-fallback-post-break-confidence-floor-compound-e) — confidence: 3, status: in-progress
-- [Playbook Journal 066 — CE fallback + post-break = confidence floor compound effect](wiki/journal/playbook-journal-066-ce-fallback-post-break-confidence-floor-compound-e) — confidence: 3, status: in-progress
-- [Playbook Journal 067 — R7 auto-merge --auto flag 실패 — repo GraphQL enablePullRequestAutoMerge 비활성](wiki/journal/playbook-journal-067-r7-auto-merge-auto-flag-repo-graphql-enablepullreq) — confidence: 3, status: in-progress
-- [Playbook Journal 068 — 사례 18 — retro 완료형 서술 vs 실제 미실행 (PR 5일 open 방치)](wiki/journal/playbook-journal-068-18-retro-vs-pr-5-open) — confidence: 3, status: in-progress
-- [Playbook Journal 069 — 사례 20 — op-analysis-weekly cron 라벨 부재 silent swallow 9주 방치](wiki/journal/playbook-journal-069-20-op-analysis-weekly-cron-silent-swallow-9) — confidence: 3, status: in-progress
-- [Playbook Journal 070 — 사례 22 — MLB matchup/team FK 모델 gap, 테스트 통과 ≠ 프로덕션 렌더 검증](wiki/journal/playbook-journal-070-22-mlb-matchup-team-fk-gap) — confidence: 3, status: in-progress
-- [Playbook Journal 071 — 사례 23 — mlb_schedule.status 가 전량 'scheduled', 'final' 로 전환된 적 없음](wiki/journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final) — confidence: 3, status: in-progress
-- [Playbook Journal 072 — 사례 24 — mlb_schedule RLS anon read policy 부재, 서비스키 검증으론 안 잡힘](wiki/journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy) — confidence: 3, status: in-progress
-- [Playbook Journal 073 — 사례 25 — Cloudflare Worker 로컬 wrangler 세션 만료로 ~2개월 silent 미배포](wiki/journal/playbook-journal-073-25-cloudflare-worker-wrangler-2-silent) — confidence: 3, status: in-progress
-- [Playbook Journal 074 — 사례 26 — GH label 부재로 cron 자동화 PR 이 4주 연속 silent 실패](wiki/journal/playbook-journal-074-26-gh-label-cron-pr-4-silent) — confidence: 3, status: in-progress
-- [Playbook Journal 075 — 사례 28 — Cloudflare Worker cron 문자열 이중 하드코딩 배포 전 자체 발견+예방](wiki/journal/playbook-journal-075-28-cloudflare-worker-cron) — confidence: 3, status: in-progress
-- [Playbook Journal 076 — 사례 29 — Vercel 배포 일일 100건 quota 소진으로 main push 3건 배포 누락](wiki/journal/playbook-journal-076-29-vercel-100-quota-main-push-3) — confidence: 3, status: in-progress
-- [Playbook Journal 077 — 사례 30 — Cloudflare Worker CI(사례 25 fix) 자체가 node 버전+secret 미검증으로 첫 실행부터 2연속 failure](wiki/journal/playbook-journal-077-30-cloudflare-worker-ci-25-fix-node-secret-2-failu) — confidence: 3, status: in-progress
-- [Playbook Journal 078 — 사례 33 — local develop-cycle working dir vs origin divergence (cycle 2197) (#2965)](wiki/journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver) — confidence: 3, status: in-progress
-- [Playbook Journal 079 — single shared filter constant silently drifted from its own documented spec, frozen flagship page 7+ weeks](wiki/journal/playbook-journal-079-single-shared-filter-constant-silently-drifted-fro) — confidence: 3, status: in-progress
-- [Playbook Journal 080 — 허브 lesson-pending reminder 18건 백로그 — version-sync-guard race 원인 규명 후 close](wiki/journal/playbook-journal-080-lesson-pending-reminder-18-version-sync-guard-race) — confidence: 3, status: in-progress
-- [Playbook Journal 081 — 사례 20 2차 재발 — version-sync-guard race lesson-pending 6건 close (cycle 2464)](wiki/journal/playbook-journal-081-20-2-version-sync-guard-race-lesson-pending-6-clos) — confidence: 3, status: in-progress
-- [Playbook Journal 082 — live.ts updateGameScore 동점 경기 winner_team_id 오설정 — computeWinnerTeamId 미적용](wiki/journal/playbook-journal-082-live-ts-updategamescore-winner-team-id-computewinn) — confidence: 3, status: in-progress
-- [Playbook Journal 083 — cycle-retro 자기검증 룰의 세션-중단 사각지대 — 사례 15 family 재발 (cycle 2647)](wiki/journal/playbook-journal-083-cycle-retro-15-family-cycle-2647) — confidence: 3, status: in-progress
-- [Playbook Journal 084 — degrade 패턴 파일 내 부분 적용 = silent drift 신규 subtype](wiki/journal/playbook-journal-084-degrade-silent-drift-subtype) — confidence: 3, status: in-progress
-- [Playbook Journal 085 — LLM wrapper 하드코딩 모델 ID는 review-code(heavy) 정기 점검 대상이어야 함](wiki/journal/playbook-journal-085-llm-wrapper-id-review-code-heavy) — confidence: 3, status: in-progress
-- [Playbook Journal 086 — fix-incident 진단 시 gh run list 만으론 불충분, vercel ls 직접 조회 필요](wiki/journal/playbook-journal-086-fix-incident-gh-run-list-vercel-ls) — confidence: 3, status: in-progress
-- [Playbook Journal 087 — incident-followup reminder 6건 적체 — 대부분 external/self-resolved, Vercel 로그 소실 시 근본원인 복구 불가](wiki/journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve) — confidence: 3, status: in-progress
-- [Playbook Journal 088 — develop-cycle 브랜치명 충돌 시 multi-line bash 가 silent 하게 main 에 커밋](wiki/journal/playbook-journal-088-develop-cycle-multi-line-bash-silent-main) — confidence: 3, status: in-progress
-- [Playbook Journal 089 — R7 자동머지 silent skip — CI green PR이 7 cycle 미merge 방치](wiki/journal/playbook-journal-089-r7-silent-skip-ci-green-pr-7-cycle-merge) — confidence: 3, status: in-progress
-- [Playbook Journal 090 — incident-followup reminder 3건(health-alert/heartbeat-stale/deploy-drift-alert) 전부 기 해소된 Supabase INACTIVE 재발 — fingerprint 매칭 누락만 잔존](wiki/journal/playbook-journal-090-incident-followup-reminder-3-health-alert-heartbea) — confidence: 3, status: in-progress
-- [Playbook Journal 091 — 2-chain lock step3 fallback(polish-ui 강제)이 잠긴 chain 자체가 polish-ui일 때 모순](wiki/journal/playbook-journal-091-2-chain-lock-step3-fallback-polish-ui-chain-polish) — confidence: 3, status: in-progress
-- [Playbook Journal 092 — incident-followup reminder 4건(health/runtime-error/deploy-drift/heartbeat) = prod 402 DEPLOYMENT_DISABLED 단일 근본원인, 외부 요인(Vercel 결제) 회수 불가](wiki/journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error-) — confidence: 3, status: in-progress
-- [Playbook Journal 093 — ci-main 3 incident = combo-check-data 5s timeout flake (fix 8906d3b3)](wiki/journal/playbook-journal-093-ci-main-3-incident-combo-check-data-5s-timeout-fla) — confidence: 3, status: in-progress
-- [Playbook Journal 094 — mlb-schedule-status-backfill 일일 실패 8건(10/26~) = 기존 prod 402 family 5번째 증상, 신규 incident 아님](wiki/journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami) — confidence: 3, status: in-progress
-- [Playbook Journal 095 — incident-followup reminder 4건(health-alert/heartbeat-stale/runtime-error-alert/deploy-drift-alert) 재발 = prod 402 DEPLOYMENT_DISABLED 단일 근본원인, 외부 요인 회수 불가](wiki/journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea) — confidence: 3, status: in-progress
+- [에이전트 중복 실행 방지 — 실시간 감지 및 상태 관리 메커니즘](content/harness-engineering/agent-duplicate-execution-detection-prevention.mdx) — confidence: 1, status: draft
+- [에이전트 하네스 비동기 도구 호출 — 사용자 개입 패턴으로 효율성 극대화](content/harness-engineering/agent-harness-async-tool-user-intervention-patterns.mdx) — confidence: 1, status: draft
+- [에이전트 하네스 설계 강화 — 코드 기반 실행 및 피드백 검증 원칙](content/harness-engineering/agent-harness-code-execution-feedback-principles.mdx) — confidence: 1, status: draft
+- [Agent Harness Context Optimization — Preventing Early Termination and Maximizing Component Efficacy](content/harness-engineering/agent-harness-context-management-optimization.mdx) — confidence: 1, status: draft
+- [에이전트 하네스 보호를 위한 eBPF식 정책 검증 도입 검토 — ext 모델과 Z3 검증기를 활용한 런타임 제어](content/harness-engineering/agent-harness-ebpf-policy-validation-ext.mdx) — confidence: 1, status: draft
+- [Self-Evolving Agent Harness — Execution Feedback-Driven Prompt, Memory, Tool Refinement](content/harness-engineering/agent-harness-self-evolution-execution-feedback.mdx) — confidence: 1, status: archived
+- [Agent-Human Equivalence — Unified Communication Protocol Design for Hybrid Systems](content/harness-engineering/agent-human-equivalence-protocol-design.mdx) — confidence: 2, status: draft
+- [Agent Knowledge Hub: 무결성 및 감사 시스템 설계 (Integrity and Audit System Design)](content/harness-engineering/agent-knowledge-hub-integrity-audit-system.mdx) — confidence: 1, status: draft
+- [Agent Loop Engineering Principles — Harness Design for Robust AI Workflows](content/harness-engineering/agent-loop-engineering-harness-design-principles.mdx) — confidence: 1, status: draft
+- [Agent Loop Patterns - Enhancing Autonomy and Task Completion in AI Systems](content/harness-engineering/agent-loop-patterns-autonomous-task-completion.mdx) — confidence: 1, status: draft
+- [에이전트 상태 및 맥락 전파 — 다중 에이전트 워크플로우의 신뢰성 강화](content/harness-engineering/agent-state-context-evidence-propagation-mechanisms.mdx) — confidence: 1, status: draft
+- [에이전트 작업 위임: 제약 조건 중심 워크플로 설계 고도화](content/harness-engineering/agent-task-delegation-constraint-driven-workflows.mdx) — confidence: 1, status: draft
+- [2-chain alternation lock — 주기적 아키텍처 감사 강제 메커니즘](content/harness-engineering/agentic-alternation-lock-architectural-audit-mechanism.mdx) — confidence: 3, status: complete
+- [Inbound Incident 배치 close 적격 판별 결정 트리 — JIT 검색 기반 자율 triage](content/harness-engineering/agentic-batch-close-eligibility-decision-tree.mdx) — confidence: 2, status: complete
+- [자율 에이전트 체인 분포 위상 지문 — 발화 패턴으로 프로젝트 단계 진단](content/harness-engineering/agentic-chain-distribution-phase-fingerprint.mdx) — confidence: 2, status: complete
+- [에이전틱 chain 비발화 = 건강 신호 — dormancy 해석 패턴](content/harness-engineering/agentic-chain-dormancy-as-health-signal.mdx) — confidence: 2, status: complete
+- [Agentic Chain Saturation Detection — 체인 포화 신호 감지와 pool 재조정](content/harness-engineering/agentic-chain-saturation-detection.mdx) — confidence: 2, status: complete
+- [Agentic Closed-Loop Self-Repair — Hub 자체 Workflow 버그 발견·수정 패턴](content/harness-engineering/agentic-closed-loop-self-repair-workflow-bug-discovery-fix.mdx) — confidence: 3, status: archived
+- [Agentic 사이클 Chain 다양성 관리 — 연속 streak 감지 + 순환 강제](content/harness-engineering/agentic-cycle-chain-diversity-rebalancing.mdx) — confidence: 3, status: draft
+- [로컬 commit 누적과 batch push 타이밍 — 자율 에이전트 R6 결정 가이드](content/harness-engineering/agentic-deferred-push-batch-timing-heuristics.mdx) — confidence: 3, status: complete
+- [자율 에이전트 진단 깊이 적응 전략 — 최소 vs 심층 스캔 기준](content/harness-engineering/agentic-diagnosis-depth-adaptive-minimal-vs-thorough.mdx) — confidence: 2, status: complete
+- [자율 에이전트 진단 source 우선순위 — open issue 우선 스캔 근거](content/harness-engineering/agentic-diagnosis-source-priority-open-issue-first.mdx) — confidence: 2, status: complete
+- [에이전틱 사이클 강제 vs 자발 chain 주입 — 자기 조절 다양성 메커니즘](content/harness-engineering/agentic-forced-vs-voluntary-chain-injection.mdx) — confidence: 2, status: complete
+- [자율 에이전트 갭 타이머 트리거 — 이벤트 부재 체인 주기적 베이스라인 점검](content/harness-engineering/agentic-gap-timer-trigger-dormant-chain-periodic-baseline-check.mdx) — confidence: 2, status: archived
+- [자율 에이전트 Gap-Trigger 체인 헬스 점검 패턴 — 지배 체인 억제 구간 방어](content/harness-engineering/agentic-gap-trigger-chain-health-check.mdx) — confidence: 3, status: complete
+- [자율 에이전트 Hub Phase-Lock — chain pool 삼중 attractor 수렴 패턴](content/harness-engineering/agentic-hub-phase-lock-steady-state.mdx) — confidence: 3, status: complete
+- [Agentic Loop Analytical Chain — 코드 변경 0의 측정 전용 chain](content/harness-engineering/agentic-loop-analytical-chain-lite-mode.mdx) — confidence: 2, status: complete
+- [자율 에이전트 N-batch 예측 가능한 결과 — stable attractor 성숙도 지표](content/harness-engineering/agentic-n-batch-predictable-outcome-stable-attractor.mdx) — confidence: 2, status: complete
+- [next_recommended_chain 추천 신호 vs 오버라이드 패턴 — 언제 따르고 언제 무시하는가](content/harness-engineering/agentic-next-chain-recommendation-override-pattern.mdx) — confidence: 2, status: complete
+- [자율 에이전트 chain pool 반응형 vs 능동형 분류 — 자연 유휴 상태 설계](content/harness-engineering/agentic-reactive-vs-proactive-chain-taxonomy.mdx) — confidence: 2, status: complete
+- [자율 에이전트 skill-evolution 버스트 — 슬라이딩 윈도우 결핍률과 회복 패턴](content/harness-engineering/agentic-se-burst-length-window-rate-deficit-recovery.mdx) — confidence: 2, status: complete
+- [자율 에이전트 Trigger 영구 Opt-Out — 구조적 False Positive 의 비가역적 면제 패턴](content/harness-engineering/agentic-trigger-permanent-optout-structural-false-positive.mdx) — confidence: 2, status: complete
+- [자율 에이전트 Trigger-Skip 이중 조건 자가 오실레이션 — skill-evolution Homeostasis 패턴](content/harness-engineering/agentic-trigger-skip-dual-condition-homeostasis.mdx) — confidence: 2, status: archived
+- [AI Agent 3계층 오케스트레이션 — 병렬 개발 및 세션 관리 최적화](content/harness-engineering/ai-agent-3-layer-orchestration-kit-adoption-strategy.mdx) — confidence: 1, status: draft
+- [AI Agent Security: Authentication and Authorization Hardening](content/harness-engineering/ai-agent-authentication-authorization-hardening.mdx) — confidence: 1, status: draft
+- [AI Agent Security: Data Leakage Prevention & Access Control](content/harness-engineering/ai-agent-data-leakage-prevention-security-hardening.mdx) — confidence: 1, status: archived
+- [AI 에이전트 외부 버전 추천 시 신뢰도 캘리브레이션 — 학습 컷오프 이후 릴리즈 감지](content/harness-engineering/ai-agent-external-version-confidence-calibration.mdx) — confidence: 3, status: complete
+- [AI Agent Harness Architecture: Go Micro Patterns for Robust Orchestration](content/harness-engineering/ai-agent-harness-architecture-go-micro-patterns.mdx) — confidence: 1, status: archived
+- [AI Agent Harness: 결정론적 제어로 신뢰할 수 있는 출력 보장](content/harness-engineering/ai-agent-harness-deterministic-control-enhancement.mdx) — confidence: 1, status: draft
+- [AI Agent Harness — 피드백 루프 강화를 통한 제어 아키텍처](content/harness-engineering/ai-agent-harness-feedback-loop-architecture-reinforcement.mdx) — confidence: 1, status: archived
+- [AI 에이전트 로컬 메모리 모듈 — 세션 컨텍스트 지속성 확보](content/harness-engineering/ai-agent-local-memory-module-session-context.mdx) — confidence: 1, status: draft
+- [AI 에이전트 프롬프트 하네스 표준화: oh-my-harness CLI 활용 전략](content/harness-engineering/ai-agent-prompt-harness-standardization-oh-my-harness.mdx) — confidence: 1, status: draft
+- [AI Agent Sandbox Security — Preventing Evasion and Data Exfiltration with Enhanced Guard Tests](content/harness-engineering/ai-agent-sandbox-evasion-data-exfiltration-prevention.mdx) — confidence: 1, status: archived
+- [AI Agent Sandbox Evasion Prevention — Robust Output Validation & Data Leakage Control](content/harness-engineering/ai-agent-sandbox-evasion-data-leakage-prevention.mdx) — confidence: 1, status: archived
+- [AI Agent Security: Docker Sandboxes for Enhanced Isolation and Governance](content/harness-engineering/ai-agent-security-docker-sandboxes-isolation.mdx) — confidence: 1, status: archived
+- [AI 에이전트 자가 합리화 방지: 격리된 워크트리 및 교차 검증 아키텍처](content/harness-engineering/ai-agent-self-rationalization-prevention-git-worktree.mdx) — confidence: 1, status: archived
+- [AI 애플리케이션 성능 병목 현상 진단 및 해결 — 실용적 접근](content/harness-engineering/ai-application-performance-bottleneck-diagnosis-resolution.mdx) — confidence: 1, status: archived
+- [AI 코딩 에이전트 셸 명령 실행 제어 — 마이크로 VM 샌드박스와 권한 정책](content/harness-engineering/ai-coding-agent-shell-command-sandboxing-policy.mdx) — confidence: 1, status: archived
+- [AI Development Environment Security — Supply Chain & Internal Tool Hardening](content/harness-engineering/ai-dev-environment-security-supply-chain-hardening.mdx) — confidence: 1, status: archived
+- [AI-Driven Legacy Code Modernization — Refactoring and Quality with Claude Harness](content/harness-engineering/ai-driven-legacy-code-refactoring-quality.mdx) — confidence: 1, status: archived
+- [AI Harness: Deterministic State Reproduction & Save/Load for Agent Validation](content/harness-engineering/ai-harness-deterministic-state-reproduction.mdx) — confidence: 1, status: draft
+- [Harness 기반 AI 모델 배포 자동화: 대규모 애플리케이션 업데이트 전략](content/harness-engineering/ai-model-deployment-automation-with-harness.mdx) — confidence: 1, status: archived
+- [AI 모델 성능 모니터링 및 A/B 테스트 Harness — 지속적인 검증과 최적화](content/harness-engineering/ai-model-performance-monitoring-ab-testing-harness.mdx) — confidence: 1, status: draft
+- [AI 모델 자동 롤백 — 되돌릴 곳은 마지막으로 검증된 버전](content/harness-engineering/ai-model-performance-monitoring-automated-rollback.mdx) — confidence: 2, status: draft
+- [AI Model Router — 동적 LLM 라우팅으로 비용 및 성능 최적화](content/harness-engineering/ai-model-router-cost-performance-optimization.mdx) — confidence: 1, status: draft
+- [AI 팀 관리 시스템: Chief Agent Operator 원칙과 구현](content/harness-engineering/ai-team-management-chief-agent-operator-principles.mdx) — confidence: 1, status: draft
+- [Auto-Ingest 병렬 Squash-Merge 경쟁 조건 감지와 자동 복구 패턴](content/harness-engineering/auto-ingest-parallel-squash-merge-race-condition-recovery.mdx) — confidence: 4, status: complete
+- [자동 incident 종결 설계 — 복구 확인과 grace period](content/harness-engineering/automated-incident-closure-grace-period-design.mdx) — confidence: 3, status: complete
+- [backfill-bidirectional 대규모 curate 패스 — 한 번에 위키 전체 교차 연결 보강](content/harness-engineering/backfill-bidirectional-curate-pass-pattern.mdx) — confidence: 2, status: complete
+- [Bash Pipe 서브셸 변수 격리 — 모니터링 카운터 무음 오염 패턴](content/harness-engineering/bash-pipe-subshell-variable-isolation-monitoring-trap.mdx) — confidence: 3, status: archived
+- [Vercel rate-limit 차단 PR 내용 구출 — cherry-pick to local main 패턴](content/harness-engineering/blocked-pr-content-rescue-cherry-pick-local-main.mdx) — confidence: 2, status: archived
+- [BRANCHED 상태에서 브랜치 생성 — origin/main 직접 기반 패턴](content/harness-engineering/branched-state-branch-creation-origin-main-pattern.mdx) — confidence: 4, status: complete
+- [BRANCHED 상태 cherry-pick — 차단 PR 내용 구출 결정과 orphan connection 연쇄 수정](content/harness-engineering/branched-state-cherry-pick-orphan-connection-cascade.mdx) — confidence: 3, status: complete
+- [BRANCHED 상태 로컬 전용 픽스 품질 드리프트 — CI 미검증 패치의 잠재적 오류](content/harness-engineering/branched-state-local-fix-quality-drift.mdx) — confidence: 3, status: complete
+- [BRANCHED 상태에서 로컬 lint 신호 오염 — 이미 수정된 문제가 재감지되는 패턴](content/harness-engineering/branched-state-local-lint-false-positive-signal-drift.mdx) — confidence: 3, status: complete
+- [BRANCHED 상태 우회 — origin/main 기반 타겟 픽스 브랜치 패턴](content/harness-engineering/branched-state-origin-main-targeted-fix-bypass.mdx) — confidence: 3, status: complete
+- [CI 실패 감지 지연 — zero-touch INACTIVE 수동 모드의 관측 공백](content/harness-engineering/ci-failure-detection-latency-manual-hub-mode.mdx) — confidence: 2, status: complete
+- [Claude API Resilience: Enhanced Error Handling and Fallback Strategies](content/harness-engineering/claude-api-resilience-error-handling-fallback.mdx) — confidence: 1, status: archived
+- [Claude Autonomous Vulnerability Harness: Architecture for AI-driven Discovery & Remediation](content/harness-engineering/claude-autonomous-vulnerability-harness-architecture.mdx) — confidence: 1, status: archived
+- [Claude Code AGENTS.md - Telemetry Dependency Audit & Remediation](content/harness-engineering/claude-code-agents-md-telemetry-dependency-remediation.mdx) — confidence: 1, status: draft
+- [Claude Code Auto Mode — 자율 에이전트 안전성 및 하네스 통합](content/harness-engineering/claude-code-auto-mode-agent-harness-integration.mdx) — confidence: 1, status: draft
+- [Claude Code Dynamic Workflows: Adaptive Harness for Enhanced Automation](content/harness-engineering/claude-code-dynamic-workflows-harness-extension.mdx) — confidence: 1, status: draft
+- [Claude Code Dynamic Workflows — Playbook Agent Harness Integration](content/harness-engineering/claude-code-dynamic-workflows-harness-integration.mdx) — confidence: 1, status: draft
+- [Claude Code Harness 자동 진행 — 의도치 않은 실행 방지를 위한 가드레일 강화](content/harness-engineering/claude-code-harness-auto-progression-guardrail-strengthening.mdx) — confidence: 1, status: draft
+- [Claude Code Harness Containment: Mitigating AI Agent Risks](content/harness-engineering/claude-code-harness-containment-risk-mitigation.mdx) — confidence: 1, status: archived
+- [Claude Code Harness Cost Optimization — Image Tokenization with pxpipe](content/harness-engineering/claude-code-harness-cost-optimization-via-pxpipe.mdx) — confidence: 1, status: draft
+- [Claude Code Harness — 데이터 분석 및 고급 패턴 발견](content/harness-engineering/claude-code-harness-data-analysis-pattern-discovery.mdx) — confidence: 1, status: draft
+- [Claude Code Harness: 자동화된 코드 생성 및 품질 검증 최적화 전략](content/harness-engineering/claude-code-harness-maximization-strategy.mdx) — confidence: 1, status: draft
+- [Claude Code Harness 최적화 — 정보 탐색 및 자체 구현 효율 증대](content/harness-engineering/claude-code-harness-performance-optimization-info-seeking.mdx) — confidence: 1, status: draft
+- [Claude Code Harness: Question-First Planning Workflow Integration](content/harness-engineering/claude-code-harness-question-first-planning-workflow.mdx) — confidence: 1, status: archived
+- [Claude Code Harness 최적화: 응답성 개선 및 프롬프트/도구 스키마 경량화](content/harness-engineering/claude-code-harness-responsiveness-prompt-tool-optimization.mdx) — confidence: 1, status: draft
+- [Claude Code Harness 자기 개선 — 피드백 루프 통합을 통한 에이전트 다듬기](content/harness-engineering/claude-code-harness-self-improvement-feedback-loop.mdx) — confidence: 1, status: draft
+- [Claude Code Harness: 컨텍스트 격리 및 세션/캐시 누출 방지 강화](content/harness-engineering/claude-code-harness-session-cache-leakage-prevention.mdx) — confidence: 1, status: draft
+- [Claude Code Harness: Token Efficiency Review and Optimization](content/harness-engineering/claude-code-harness-token-efficiency-optimization.mdx) — confidence: 1, status: draft
+- [Claude Code 하네스 워크플로 최적화 — 병렬 에이전트 개발을 위한 Git Worktree 활용 전략](content/harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees.mdx) — confidence: 1, status: archived
+- [Claude Code 병렬 실행: 리소스 충돌 방지를 위한 Bulkhead 패턴 적용](content/harness-engineering/claude-code-parallel-execution-resource-bulkhead-pattern.mdx) — confidence: 1, status: draft
+- [Claude Code Harness 프롬프트 최적화: 메타 시그널 성능 저하 완화](content/harness-engineering/claude-code-prompt-performance-degradation-prevention.mdx) — confidence: 1, status: draft
+- [Claude Code Skill Adaptation & Change Management – LLM Harness를 위한 도구 및 프로세스](content/harness-engineering/claude-code-skill-adaptation-change-management.mdx) — confidence: 1, status: archived
+- [Claude Code Skill Patterns — Agent Trigger Optimization and Reusability](content/harness-engineering/claude-code-skill-pattern-optimization-triggering.mdx) — confidence: 1, status: draft
+- [Claude Code Harness: Token Optimization via Code Graph Integration](content/harness-engineering/claude-code-token-optimization-code-graph-integration.mdx) — confidence: 1, status: archived
+- [Claude Code Workflow Iteration — Large-Scale Code Migration Optimization](content/harness-engineering/claude-code-workflow-iteration-optimization.mdx) — confidence: 1, status: draft
+- [Claude Commerce Agent Blueprint — Harness 기능 확장 및 아키텍처 패턴](content/harness-engineering/claude-commerce-agent-blueprint-harness-extension.mdx) — confidence: 1, status: archived
+- [Claude Cookbook 패턴 — 에이전트 및 RAG 시스템 견고성 강화](content/harness-engineering/claude-cookbook-agent-rag-harness-patterns.mdx) — confidence: 1, status: draft
+- [Claude 'Extended Thinking' Output: LLM Harness 설계 및 프롬프트 엔지니어링 재평가](content/harness-engineering/claude-extended-thinking-harness-reassessment.mdx) — confidence: 1, status: archived
+- [Claude Fable 5.1 Migration — 비용 효율성과 성능 최적화](content/harness-engineering/claude-fable-5-1-upgrade-cost-performance-efficiency.mdx) — confidence: 1, status: draft
+- [Claude Fable 5.2 & Mythos 5.2 — LLM 하네스 성능 및 추론 강화](content/harness-engineering/claude-fable-mythos-5-2-llm-harness-performance-boost.mdx) — confidence: 1, status: archived
+- [Claude Code Opus Auto Mode Hardening — Sandbox and Policy-Based Execution Control](content/harness-engineering/claude-opus-auto-mode-security-hardening.mdx) — confidence: 1, status: archived
+- [Claude Sonnet 5.5 전환: 성능 최적화 및 효율성 평가](content/harness-engineering/claude-sonnet-5-5-performance-efficiency-transition.mdx) — confidence: 1, status: draft
+- [Claude System Prompt: 명시적 제어를 통한 응답 품질 최적화](content/harness-engineering/claude-system-prompt-explicit-control-optimization.mdx) — confidence: 1, status: draft
+- [Closed-Loop 자동화 설계 철학 — 피드백 차원이 핵심인 이유](content/harness-engineering/closed-loop-automation-design-philosophy-feedback-dimension.mdx) — confidence: 2, status: archived
+- [Codemode Pattern — LLM Tool Orchestration and Workflow Refinement](content/harness-engineering/codemode-llm-tool-orchestration-workflow-refinement.mdx) — confidence: 1, status: draft
+- [Codex 및 Responses API 지속 모드 도입 검토 — 장시간 독립 작업과 멀티모달 최적화 아키텍처](content/harness-engineering/codex-responses-api-persistent-mode-review.mdx) — confidence: 1, status: draft
+- [Corsair — 에이전트의 외부 서비스 호출에 승인 걸기와 run_script 의 한계](content/harness-engineering/corsair-ai-agent-service-connection-permission.mdx) — confidence: 1, status: draft
+- [Cross-Fork CI 실패 수정 전파 경계 — 허브 트리아지 ≠ 워커 코드 수정](content/harness-engineering/cross-fork-ci-failure-fix-propagation-boundary.mdx) — confidence: 3, status: archived
+- [curate chain 3 필수 아티팩트 — explore-idea 발행 레코드 완성](content/harness-engineering/curate-chain-three-mandatory-artifacts.mdx) — confidence: 2, status: complete
+- [curate 사이클 복합 유지보수 가치 — 단일 사이클에서 4개 유지보수 작업 동시 실행](content/harness-engineering/curate-cycle-compound-maintenance-value.mdx) — confidence: 3, status: complete
+- [DeepSeek Harness Plugin Architecture — Playbook Harness Design Enhancement](content/harness-engineering/deepseek-harness-plugin-architecture-playbook-enhancement.mdx) — confidence: 1, status: draft
+- [Develop-Cycle Positive Streak Recognition — 성공 streak 자가 의심 차단](content/harness-engineering/develop-cycle-positive-streak-recognition.mdx) — confidence: 2, status: complete
+- [LLM Workflow Design: Redefining Developer Roles in Harness Engineering](content/harness-engineering/developer-role-redefinition-llm-workflow-design.mdx) — confidence: 1, status: draft
+- [Google Agent Executor: 분산 에이전트 런타임 하네스 통합 검토](content/harness-engineering/distributed-agent-executor-harness-integration.mdx) — confidence: 1, status: archived
+- [Harness 기반 분산 AI 시스템: 모델 버전 관리 및 A/B 테스트 전략](content/harness-engineering/distributed-ai-model-versioning-ab-testing-harness.mdx) — confidence: 1, status: archived
+- [Harness 분산 처리 — 대규모 AI 워크로드를 위한 확장 가능한 아키텍처 패턴](content/harness-engineering/distributed-ai-workload-processing-harness-patterns.mdx) — confidence: 1, status: archived
+- [분산 하네스 디자인 패턴 — 대규모 LLM 애플리케이션의 안정성과 확장성 확보](content/harness-engineering/distributed-harness-patterns-for-llm-applications.mdx) — confidence: 1, status: archived
+- [다중 AI 모델 하네스 - 비용 및 성능 최적화 패턴](content/harness-engineering/dynamic-ai-model-routing-cost-performance.mdx) — confidence: 1, status: archived
+- [Dynamic LLM Routing — Optimized Model Selection and Traffic Management](content/harness-engineering/dynamic-llm-routing-system-implementation-patterns.mdx) — confidence: 1, status: archived
+- [Dynamic Load Balancing Harness — Adaptive Resource Management for Large-scale LLM Workloads](content/harness-engineering/dynamic-load-balancing-harness-llm-workloads.mdx) — confidence: 1, status: archived
+- [LLM Orchestration — Dynamic Prompt Routing Patterns](content/harness-engineering/dynamic-prompt-routing-llm-orchestration-patterns.mdx) — confidence: 1, status: archived
+- [AI 모델 배포를 위한 동적 스케일링 하네스 — 유연한 자원 관리 패턴](content/harness-engineering/dynamic-scaling-harness-ai-model-deployment-patterns.mdx) — confidence: 1, status: draft
+- [LLM 서비스 배포 파이프라인 — 새 버전을 올리고 되돌리는 기준을 숫자로 정하기](content/harness-engineering/efficient-large-scale-llm-deployment-mlops.mdx) — confidence: 2, status: draft
+- [다중 LLM API 연동 — 엔터프라이즈 하네스 아키텍처 설계](content/harness-engineering/enterprise-multi-llm-api-integration-harness-design.mdx) — confidence: 1, status: archived
+- [FlowCraft: 메타프롬프트 시각화 및 에이전트 워크플로우 최적화](content/harness-engineering/flowcraft-metaprompt-visualization-workflow-optimization.mdx) — confidence: 1, status: archived
+- [Flutter/Flame 게임 출시 하네스 분석 — Claude Code 통합 최적화 전략](content/harness-engineering/flutter-flame-game-launch-harness-claude-code-optimization.mdx) — confidence: 1, status: draft
+- [Forge Harness: AI 코드 검증 게이트 구축 전략](content/harness-engineering/forge-harness-ai-code-verification-gate-strategy.mdx) — confidence: 1, status: draft
+- [Gemini 4 Argon: 장기 다단계 추론 및 기업 워크플로우 통합 전략](content/harness-engineering/gemini-4-argon-long-term-reasoning-workflow-integration.mdx) — confidence: 1, status: archived
+- [Gemini 4 Hydrogen: LLM 하네스 및 에이전트 시스템 최적화 전략](content/harness-engineering/gemini-4-hydrogen-llm-agent-harness-upgrade.mdx) — confidence: 1, status: archived
+- [Gemini Flash 모델 업그레이드 — 비용 효율성 및 지연 시간 최적화](content/harness-engineering/gemini-flash-model-upgrade-optimization.mdx) — confidence: 1, status: draft
+- [Gemini Model Optimization — Efficiency Review and Strategic Transition](content/harness-engineering/gemini-model-efficiency-review-optimal-transition.mdx) — confidence: 1, status: archived
+- [생성형 AI 서비스 가드레일 - 안전한 배포를 위한 패턴](content/harness-engineering/generative-ai-guardrails-secure-deployment-patterns.mdx) — confidence: 1, status: archived
+- [GGUF 모델 및 에이전트 템플릿 보안 검사 도입 — 오픈웨이트 공급망 취약점 대응 하네스 파이프라인](content/harness-engineering/gguf-model-agent-template-security-check.mdx) — confidence: 1, status: draft
+- [GH Actions 0초 실패 — in-workflow self-report 맹점 (YAML 파싱 오류)](content/harness-engineering/github-actions-0s-failure-self-report-blind-spot.mdx) — confidence: 3, status: complete
+- [GH Actions 교차 워크플로 버전 일관성 감사 — 픽스 전 전체 사용 현황 확인](content/harness-engineering/github-actions-cross-workflow-version-consistency-audit.mdx) — confidence: 3, status: archived
+- [GH Actions 픽스 스태킹 안티패턴 — 미확정 근본 원인 위에 수정 누적](content/harness-engineering/github-actions-fix-stacking-anti-pattern.mdx) — confidence: 3, status: complete
+- [GH Actions 워크플로 픽스 End-to-End 체크리스트 — BRANCHED 환경 포함](content/harness-engineering/github-actions-workflow-fix-end-to-end-checklist.mdx) — confidence: 3, status: complete
+- [GH Actions 워크플로 0초 실패 (jobs 없음) — 원인 진단 체크리스트](content/harness-engineering/github-actions-workflow-zero-second-failure-diagnosis.mdx) — confidence: 2, status: complete
+- [GLM-5.3 통합 - 코드 생성 및 에이전트 역량 강화 전략](content/harness-engineering/glm-5-3-code-generation-agent-harness-enhancement.mdx) — confidence: 1, status: archived
+- [ZCode Harness Patterns: Enhancing Playbook's Claude Code Architecture for Multi-Agent Collaboration](content/harness-engineering/glm52-zcode-multi-agent-harness-playbook-enhancement.mdx) — confidence: 1, status: draft
+- [GPT-5.6 Ultrafast Mode: Agent Output Speed Optimization](content/harness-engineering/gpt-5-6-ultrafast-mode-agent-output-optimization.mdx) — confidence: 1, status: draft
+- [대규모 AI 모델 서빙: GPU 리소스 최적화 전략 및 패턴](content/harness-engineering/gpu-resource-optimization-large-scale-ai-serving.mdx) — confidence: 1, status: archived
+- [GVS5H 패턴: LLM 에이전트 협업 시스템 프로토타입 개발](content/harness-engineering/gvs5h-llm-agent-collaboration-system-prototype.mdx) — confidence: 1, status: draft
+- [Harness-level Loop Pattern — External Control for Playbook Worker Orchestration](content/harness-engineering/harness-level-loop-playbook-worker-orchestration.mdx) — confidence: 1, status: archived
+- [Self-Improving Agents — Hermes-style Learning in Claude Code Harness](content/harness-engineering/hermes-style-self-improving-agents-claude-code-harness.mdx) — confidence: 1, status: draft
+- [Hub-Worker Automation Loop Robustness — Harnessing External Control for Resilience](content/harness-engineering/hub-worker-automation-loop-resilience-external-control.mdx) — confidence: 1, status: draft
+- [동일 지문 incident 누적 속도 — R6 루트 원인 미해결 신호와 배치 트리아지 ROI](content/harness-engineering/inbound-incident-accumulation-r6-root-cause-persistence-signal.mdx) — confidence: 2, status: complete
+- [워커 inbound CI 실패 — 소스 브랜치 타입별 분류 매트릭스](content/harness-engineering/inbound-incident-branch-type-triage-matrix.mdx) — confidence: 2, status: complete
+- [LLM Serving 트래픽 라우팅 — 지능형 부하 분산 시스템 디자인 패턴](content/harness-engineering/intelligent-traffic-routing-load-balancing-llm-serving.mdx) — confidence: 1, status: draft
+- [Jev — 문장 대신 선택지와 확률을 돌려주는 모델로 에이전트 행동 거르기](content/harness-engineering/jev-model-structured-validation-agent-optimization.mdx) — confidence: 1, status: draft
+- [Kimi K3.1 Pro 연동 및 평가 — 100만 토큰 문맥 활용 전략](content/harness-engineering/kimi-k3-1-pro-integration-evaluation.mdx) — confidence: 1, status: archived
+- [Kimi K3 (1M Context) Model Integration and Evaluation — Playbook Harness Adoption](content/harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration.mdx) — confidence: 1, status: draft
+- [AI Agent Codebase Search — Lancet CLI 통합 및 성능 평가](content/harness-engineering/lancet-cli-ai-agent-code-document-search-evaluation.mdx) — confidence: 1, status: draft
+- [대규모 AI 모델 서빙: 하네스 최적화 패턴](content/harness-engineering/large-scale-ai-model-serving-harness-optimization.mdx) — confidence: 1, status: draft
+- [Large-Scale AI Service Scaling — Harness Strategies for Traffic Surges](content/harness-engineering/large-scale-ai-service-traffic-surge-harness-scaling.mdx) — confidence: 1, status: archived
+- [대규모 LLM 애플리케이션 하네스 아키텍처 — 확장성 및 제어 디자인 패턴](content/harness-engineering/large-scale-llm-harness-architecture-patterns.mdx) — confidence: 1, status: archived
+- [대규모 LLM 배포 및 운영 — Harness 패턴을 통한 견고한 프로덕션 시스템 구축](content/harness-engineering/large-scale-llm-harness-deployment-operation-patterns.mdx) — confidence: 1, status: draft
+- [대규모 LLM 워크플로우 모니터링 — 안정성과 효율성 하네스 구축 가이드](content/harness-engineering/large-scale-llm-workflow-stability-efficiency-harness.mdx) — confidence: 1, status: archived
+- [Lightweight LLM On-device AI App Development — Strategies and Implementation](content/harness-engineering/lightweight-llm-on-device-app-development-strategies.mdx) — confidence: 1, status: archived
+- [LLM Agent-Based Complex Analysis Workflows – Leveraging Reverse Engineering Insights](content/harness-engineering/llm-agent-complex-analysis-workflow-reverse-engineering.mdx) — confidence: 1, status: archived
+- [LLM Agent-Driven Development Pipeline - Zero Manual Code Automation](content/harness-engineering/llm-agent-full-automation-development-pipeline-expansion.mdx) — confidence: 1, status: draft
+- [LLM Agent 관측 플랫폼 — Spanlens 오픈소스 트레이스 통합 패턴](content/harness-engineering/llm-agent-observability-spanlens-trace-monitoring.mdx) — confidence: 1, status: archived
+- [Claude API 의존성 재평가 — LLM 다변화 전략 및 대체 모델 탐색](content/harness-engineering/llm-api-dependency-reassessment-model-diversification.mdx) — confidence: 1, status: archived
+- [LLM API 지연 시간 줄이기 — 나눠 재기, 상한 걸기, 느린 꼬리 자르기](content/harness-engineering/llm-api-performance-optimization-patterns.mdx) — confidence: 2, status: draft
+- [LLM API 호출 재시도와 장애 대응 — 재시도는 한 층, 차단기는 공급자 고장만](content/harness-engineering/llm-api-reliability-policy-retry-logic-implementation.mdx) — confidence: 2, status: draft
+- [LLM API 통합 인터페이스 설계: 멀티 LLM 환경을 위한 유연한 아키텍처](content/harness-engineering/llm-api-unified-interface-design-multi-llm-orchestration.mdx) — confidence: 1, status: archived
+- [LLM Application Regression Testing Automation — Mitigating Unpredictable Behavior](content/harness-engineering/llm-app-automated-regression-testing.mdx) — confidence: 1, status: draft
+- [LLM 애플리케이션 CI/CD 파이프라인: 개발부터 운영까지 자동화 전략](content/harness-engineering/llm-app-ci-cd-pipeline-building-strategies.mdx) — confidence: 1, status: archived
+- [LLM 애플리케이션 배포 및 스케일링: 효율적인 생산 환경 디자인 패턴](content/harness-engineering/llm-app-deployment-scaling-design-patterns.mdx) — confidence: 1, status: draft
+- [LLM 앱 모니터링 — 호출마다 남길 기록, 틀리기 쉬운 계측, 알림 기준](content/harness-engineering/llm-app-performance-monitoring-system.mdx) — confidence: 2, status: draft
+- [LLM 애플리케이션 CI/CD 워크플로우 설계 — 안정적인 운영을 위한 지속적 통합 및 배포](content/harness-engineering/llm-application-cicd-workflow-design-patterns.mdx) — confidence: 1, status: archived
+- [LLM 애플리케이션 에러 처리 — 견고한 프로덕션 시스템을 위한 예외 처리 패턴](content/harness-engineering/llm-application-error-exception-handling-patterns.mdx) — confidence: 1, status: archived
+- [LLM 애플리케이션 MLOps 파이프라인 구축 — 안정적인 운영 및 지속 가능한 개선](content/harness-engineering/llm-application-mlops-pipeline-build-strategy.mdx) — confidence: 1, status: archived
+- [LLM 애플리케이션 CI/CD — 신뢰성 높은 배포 파이프라인 구축](content/harness-engineering/llm-application-reliable-ci-cd-deployment-pipelines.mdx) — confidence: 1, status: archived
+- [LLM 애플리케이션 배포 — 안정성 강화를 위한 CI/CD 파이프라인 구축](content/harness-engineering/llm-application-stable-deployment-cicd-pipeline.mdx) — confidence: 1, status: archived
+- [LLM 애플리케이션: 상태 관리 및 세션 지속성 구현 전략](content/harness-engineering/llm-application-state-management-session-persistence.mdx) — confidence: 1, status: archived
+- [LLM 애플리케이션 테스트: 디버깅 및 품질 보증을 위한 하네스 구성 패턴](content/harness-engineering/llm-application-testing-debugging-harness-patterns.mdx) — confidence: 1, status: draft
+- [LLM 생성 공격 코드 방어 — 가드 테스트 강화 전략](content/harness-engineering/llm-attack-code-guard-test-hardening-strategies.mdx) — confidence: 1, status: draft
+- [LLM 애플리케이션 지속 성능 검증: 테스트 하네스 구축 전략](content/harness-engineering/llm-continuous-performance-validation.mdx) — confidence: 1, status: archived
+- [LLM 비용 최적화 — 프로덕션 애플리케이션을 위한 효율적인 설계 패턴](content/harness-engineering/llm-cost-optimization-design-patterns.mdx) — confidence: 1, status: archived
+- [LLM 비용 최적화: 운영 환경을 위한 토큰 스트리밍 및 캐싱 시스템 설계](content/harness-engineering/llm-cost-optimization-token-streaming-caching-systems.mdx) — confidence: 1, status: draft
+- [LLM Deployment Caching: 안전하고 효율적인 추론 비용 및 지연 시간 최적화 전략](content/harness-engineering/llm-deployment-caching-strategies-inference-optimization.mdx) — confidence: 1, status: draft
+- [LLM Inference: Dynamic Prompt Chaining & Routing Harness for Optimized Workflows](content/harness-engineering/llm-dynamic-prompt-chaining-routing-harness.mdx) — confidence: 1, status: draft
+- [LLM 동적 라우팅 하네스: 유연한 모델 전환 패턴](content/harness-engineering/llm-dynamic-routing-harness-model-switching.mdx) — confidence: 1, status: archived
+- [LLM Engine Integration Harness — Multi-Model Orchestration Patterns](content/harness-engineering/llm-engine-integration-harness-design-patterns.mdx) — confidence: 1, status: archived
+- [LLM 엔지니어링 메트릭 이상 징후 자동 알림 리포트 작성 패턴 — 실시간 지표 변동 포착](content/harness-engineering/llm-engineering-metric-anomaly-alert-report-pattern.mdx) — confidence: 1, status: draft
+- [LLM Function Calling 인터페이스 설계 — 외부 도구 연동 및 활용 전략](content/harness-engineering/llm-function-calling-interface-design-strategy.mdx) — confidence: 1, status: archived
+- [LLM GPU 서빙 최적화 — 비용 효율적인 추론 전략](content/harness-engineering/llm-gpu-inference-optimization-cost-management.mdx) — confidence: 1, status: draft
+- [LLM GPU Resource Optimization — Accelerating Inference for Large-Scale Serving](content/harness-engineering/llm-gpu-resource-optimization-inference-acceleration.mdx) — confidence: 1, status: archived
+- [LLM Hallucination Reduction — 외부 데이터 및 툴 연동 하네스 설계](content/harness-engineering/llm-hallucination-reduction-data-tool-harness-patterns.mdx) — confidence: 1, status: draft
+- [LLM Harness Reinforcement: Architecture & Implementation Roadmap](content/harness-engineering/llm-harness-architecture-enhancement-roadmap.mdx) — confidence: 1, status: draft
+- [LLM Harness External Model Integration — Dynamic Swapping and Delegation Patterns](content/harness-engineering/llm-harness-external-model-dynamic-integration.mdx) — confidence: 1, status: archived
+- [LLM Harness Sandbox Hardening — MicroVM 격리 원칙 적용](content/harness-engineering/llm-harness-sandbox-hardening-microvm-principles.mdx) — confidence: 1, status: archived
+- [LLM Harness Cost Optimization — Advanced Token Usage Management Strategies](content/harness-engineering/llm-harness-token-cost-optimization.mdx) — confidence: 1, status: draft
+- [대규모 LLM 추론 클라우드 인프라 — 성능 및 비용 최적화 전략](content/harness-engineering/llm-inference-cloud-infra-optimization-strategies.mdx) — confidence: 1, status: archived
+- [LLM 추론 비용 최적화 — 대규모 서비스 인프라 구축 전략](content/harness-engineering/llm-inference-cost-optimization-production-infra.mdx) — confidence: 1, status: archived
+- [대규모 LLM 추론 워크로드 로드 밸런싱 — 고성능 및 확장성 아키텍처](content/harness-engineering/llm-inference-distributed-load-balancing-architecture.mdx) — confidence: 1, status: archived
+- [LLM 추론 동적 로드 밸런싱 — 자원 활용 및 성능 최적화](content/harness-engineering/llm-inference-dynamic-load-balancing-resource-management.mdx) — confidence: 1, status: archived
+- [LLM 추론 지연 시간 최적화 — 실시간 응답 성능 향상 전략](content/harness-engineering/llm-inference-latency-optimization-realtime-strategies.mdx) — confidence: 1, status: archived
+- [LLM MLOps 통합 패턴 — 안정적인 AI 애플리케이션 프로덕션 시스템 구축](content/harness-engineering/llm-mlops-integration-patterns-stable-deployment.mdx) — confidence: 1, status: archived
+- [LLM 출력 신뢰성 검증 패턴 — 하네스 엔지니어링 관점](content/harness-engineering/llm-output-reliability-verification-patterns.mdx) — confidence: 1, status: draft
+- [LLM Output Validation: Evolving Towards Dark Factory Automation](content/harness-engineering/llm-output-validation-dark-factory-evolution.mdx) — confidence: 1, status: draft
+- [대규모 LLM 병렬 처리 Harness 설계: 성능 및 비용 최적화 전략](content/harness-engineering/llm-parallel-processing-harness-design.mdx) — confidence: 1, status: archived
+- [LLM Performance Benchmarking — Cost and Efficiency Optimization Harness Design](content/harness-engineering/llm-performance-cost-benchmarking-harness-design.mdx) — confidence: 1, status: draft
+- [LLM 안전 하네스 — 입력 필터가 아니라 실행 지점에서 막는다](content/harness-engineering/llm-production-safety-security-harness-patterns.mdx) — confidence: 2, status: draft
+- [LLM Prompt Engineering - Integrated Response Validation for Robustness](content/harness-engineering/llm-prompt-response-validation-integration-pattern.mdx) — confidence: 1, status: draft
+- [LLM Prompt Routing & Optimization — Dynamic Strategies for Multi-Model Architectures](content/harness-engineering/llm-prompt-routing-dynamic-optimization.mdx) — confidence: 1, status: archived
+- [LLM 프롬프트 라우팅 및 폴백 전략 — 견고한 애플리케이션 설계](content/harness-engineering/llm-prompt-routing-fallback-strategies.mdx) — confidence: 1, status: archived
+- [LLM 애플리케이션 성능 — 실시간 모니터링 및 문제 해결 전략](content/harness-engineering/llm-realtime-performance-monitoring-troubleshooting.mdx) — confidence: 1, status: archived
+- [LLM Response Quality Improvement - Automated Harness Testing Implementation](content/harness-engineering/llm-response-quality-automated-harness-testing.mdx) — confidence: 1, status: draft
+- [LLM Safety Gates & Control Rooms – Agent Behavior Oversight & Emergency Halt Patterns](content/harness-engineering/llm-safety-gates-control-room-agent-patterns.mdx) — confidence: 1, status: archived
+- [LLM Service Real-time Performance Monitoring — Automated Scaling Strategies](content/harness-engineering/llm-service-realtime-monitoring-auto-scaling.mdx) — confidence: 1, status: archived
+- [LLM Serving Infrastructure — Cost-Efficient Design Patterns](content/harness-engineering/llm-serving-cost-efficient-infrastructure-patterns.mdx) — confidence: 1, status: archived
+- [LLM Token Usage Monitoring — Cost Efficiency Patterns](content/harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns.mdx) — confidence: 1, status: draft
+- [LLM 툴링 및 하네스: 복잡한 외부 API 연동 디자인 패턴](content/harness-engineering/llm-tooling-harness-complex-api-integration.mdx) — confidence: 1, status: draft
+- [LLM 워크플로우 오케스트레이션 하네스 — 프로덕션 시스템 설계 패턴](content/harness-engineering/llm-workflow-orchestration-harness-production-patterns.mdx) — confidence: 1, status: archived
+- [LLM 워크플로 오케스트레이션 — 단계 나누기, 병렬, 라우팅, 재시도, 재시작](content/harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications.mdx) — confidence: 2, status: draft
+- [Local AST File Reading MCP Server — Token Optimization for Claude Code and Cursor](content/harness-engineering/local-ast-mcp-server-token-optimization.mdx) — confidence: 1, status: draft
+- [AI 에이전트 목표 명세 — 마크다운 기반 하네스 도입과 LLM 검증](content/harness-engineering/markdown-driven-ai-agent-goal-harness.mdx) — confidence: 1, status: draft
+- [MCP 지연 로딩 및 토큰 예산 관리 최적화 — 코딩 에이전트 컨텍스트 효율성 분석](content/harness-engineering/mcp-lazy-loading-token-budget-optimization.mdx) — confidence: 1, status: draft
+- [Model Context Protocol (MCP): AI 워커 통신 표준화 및 도구 통합 전략](content/harness-engineering/mcp-worker-communication-standardization-tool-integration.mdx) — confidence: 1, status: archived
+- [Mercury 3 LLM — Diffusion Model 평가 및 시스템 통합 전략](content/harness-engineering/mercury-3-llm-evaluation-integration.mdx) — confidence: 1, status: archived
+- [Large-scale AI Systems — Microservice-based Harness Architecture Patterns](content/harness-engineering/microservice-harness-architecture-large-scale-ai.mdx) — confidence: 1, status: draft
+- [MLOps Workflow Design — Stable AI Service Deployment & Operation](content/harness-engineering/mlops-workflow-design-stable-ai-deployment.mdx) — confidence: 1, status: archived
+- [모니터링 알림 triage SOP — 실제 incident vs false positive 판별 흐름](content/harness-engineering/monitoring-alert-triage-sop.mdx) — confidence: 2, status: complete
+- [모니터링 시간 창 lag — fix 배포 후 생성되는 false positive 알림 판별](content/harness-engineering/monitoring-window-lag-false-positive-detection.mdx) — confidence: 2, status: complete
+- [Multi-Agent Framework Interoperability — SDK for Token and Inference Control](content/harness-engineering/multi-agent-framework-sdk-token-inference-control.mdx) — confidence: 1, status: archived
+- [Multi-AI Agent Orchestration — Enhancing Coding Workflow with Paseo Principles](content/harness-engineering/multi-ai-coding-agent-orchestration-paseo-enhancement.mdx) — confidence: 1, status: draft
+- [Multi-LLM 및 외부 API 연동 — 복잡한 AI 시스템을 위한 Harness 설계 패턴](content/harness-engineering/multi-llm-api-integration-harness-patterns.mdx) — confidence: 1, status: archived
+- [여러 LLM API 를 한 인터페이스로 — 어댑터 범위, 공급자별 차이, 모델 교체 절차](content/harness-engineering/multi-llm-api-standardization-harness-architecture.mdx) — confidence: 2, status: draft
+- [Multi-LLM Harness Design — Advanced Orchestration for Maximized Performance](content/harness-engineering/multi-llm-combination-harness-design-patterns.mdx) — confidence: 1, status: archived
+- [Multi-LLM & External API Integration — Harness Design Patterns for Scalable AI](content/harness-engineering/multi-llm-external-api-harness-integration-patterns.mdx) — confidence: 1, status: archived
+- [Multi-LLM & External API Integration — Harness Design Patterns for Robust AI Systems](content/harness-engineering/multi-llm-external-api-integration-harness-patterns.mdx) — confidence: 1, status: archived
+- [다중 LLM 및 외부 도구 하네스: 적응형 통합 아키텍처 설계](content/harness-engineering/multi-llm-external-tool-harness-architecture-design.mdx) — confidence: 1, status: archived
+- [다중 LLM 및 외부 도구 오케스트레이션 — 복잡한 AI 시스템 통합 패턴](content/harness-engineering/multi-llm-external-tool-orchestration-patterns.mdx) — confidence: 1, status: archived
+- [다중 LLM 및 외부 도구 오케스트레이션 — 복합 워크플로우 설계 패턴](content/harness-engineering/multi-llm-external-tool-workflow-orchestration-patterns.mdx) — confidence: 1, status: archived
+- [Multi-LLM & Foundation Model Harness — 통합 관리 및 오케스트레이션 패턴](content/harness-engineering/multi-llm-foundation-model-unified-harness-patterns.mdx) — confidence: 1, status: archived
+- [다중 LLM 추론 — 로드밸런싱 및 페일오버 설계로 고가용성 확보](content/harness-engineering/multi-llm-inference-load-balancing-failover-design.mdx) — confidence: 1, status: draft
+- [Multi-LLM Integration in Claude Code Harness — Enhanced LLM Flexibility via API Proxy](content/harness-engineering/multi-llm-integration-claude-code-harness-proxy.mdx) — confidence: 1, status: draft
+- [멀티모달 AI 오케스트레이션 — 복합 사용자 요청 처리를 위한 모델 통합](content/harness-engineering/multimodal-ai-orchestration-complex-user-request-processing.mdx) — confidence: 1, status: archived
+- [멀티모달 AI 워크플로우 오케스트레이션 - Harness 통합 디자인 패턴](content/harness-engineering/multimodal-ai-workflow-harness-integration-patterns.mdx) — confidence: 1, status: archived
+- [Multimodal LLM Workflow Integration — Harness Orchestration Patterns](content/harness-engineering/multimodal-llm-workflow-harness-integration-patterns.mdx) — confidence: 1, status: archived
+- [멀티모달 프롬프트 오케스트레이션: 동적 라우팅 패턴](content/harness-engineering/multimodal-prompt-orchestration-dynamic-routing-patterns.mdx) — confidence: 1, status: archived
+- [Oh My Portal Integration: 브라우저 기반 AI 에이전트 원격 제어](content/harness-engineering/oh-my-portal-browser-ai-agent-remote-control.mdx) — confidence: 1, status: draft
+- [On-Device LLM: Maximizing Agent Harness Performance through Local Inference Optimization](content/harness-engineering/on-device-llm-agent-harness-efficiency-maximization.mdx) — confidence: 1, status: archived
+- [OpenSandbox: AI Agent 런타임 보안 및 격리 강화 전략](content/harness-engineering/opensandbox-ai-agent-runtime-security-isolation.mdx) — confidence: 1, status: archived
+- [Pi 1.0 에이전트 하네스 — 비LLM 모델 확장 및 통합 아키텍처](content/harness-engineering/pi-1-0-agent-harness-non-llm-model-support.mdx) — confidence: 1, status: draft
+- [Production LLM Harness Design — Scalable and Resilient AI Service Deployment](content/harness-engineering/production-llm-service-harness-system-design-patterns.mdx) — confidence: 1, status: draft
+- [Real-time LLM Workflows: Prompt Chaining and Caching Harness Implementation](content/harness-engineering/prompt-chaining-caching-for-realtime-llm-workflows.mdx) — confidence: 1, status: draft
+- [Prompt Orchestration Patterns — Designing for Large-Scale AI Systems](content/harness-engineering/prompt-orchestration-patterns-large-scale-ai-systems.mdx) — confidence: 1, status: archived
+- [Public API Cohesion: Minimizing Cross-Public Function Dependencies](content/harness-engineering/public-api-cohesion-minimizing-cross-public-function-depende.mdx) — confidence: 1, status: archived
+- [RAG Chunking Strategies: Maximizing Retrieval Relevance](content/harness-engineering/rag-chunking-strategies-retrieval-relevance-optimization.mdx) — confidence: 1, status: archived
+- [RAG Pipeline Optimization - Performance and Cost Efficiency Patterns](content/harness-engineering/rag-pipeline-performance-cost-optimization-patterns.mdx) — confidence: 1, status: draft
+- [실시간 RAG 데이터 관리 — 업데이트 및 캐싱 전략](content/harness-engineering/rag-realtime-data-updates-caching.mdx) — confidence: 1, status: draft
+- [RAG 시스템 최적화 — 청크 전략 및 임베딩 기법](content/harness-engineering/rag-system-chunking-embedding-optimization.mdx) — confidence: 1, status: archived
+- [실시간 AI 서비스 Latency 최적화: Harness 구성 및 배포 전략](content/harness-engineering/realtime-ai-latency-optimization-harness-deployment.mdx) — confidence: 1, status: archived
+- [AI Model Safety & Reliability — Real-time Stream Validation Harness Pattern](content/harness-engineering/realtime-ai-model-safety-validation-stream-harness.mdx) — confidence: 1, status: draft
+- [Real-time AI Services: Automated Deployment and Rollback for Stability](content/harness-engineering/realtime-ai-service-automated-deployment-rollback.mdx) — confidence: 1, status: archived
+- [Real-time AI Harness — 스트림 처리 디자인 패턴](content/harness-engineering/realtime-data-stream-ai-harness-design-patterns.mdx) — confidence: 1, status: draft
+- [AI 모델 배포 Harness: 실시간 피드백 루프를 통한 지속적 개선](content/harness-engineering/realtime-feedback-ai-deployment-harness.mdx) — confidence: 1, status: archived
+- [실시간 대규모 AI 모델 서빙 하네스: 아키텍처 및 모범 사례](content/harness-engineering/realtime-large-scale-ai-model-serving-harness-patterns.mdx) — confidence: 1, status: archived
+- [LLM 애플리케이션 실시간 성능 모니터링 및 최적화: 안정성과 효율성 확보](content/harness-engineering/realtime-llm-app-performance-monitoring-optimization.mdx) — confidence: 1, status: archived
+- [LLM 실시간 추론 — 배포 및 모니터링 디자인 패턴](content/harness-engineering/realtime-llm-inference-deployment-monitoring-patterns.mdx) — confidence: 1, status: archived
+- [실시간 LLM 지연 시간 최적화 — 고성능 서비스 패턴](content/harness-engineering/realtime-llm-latency-optimization-patterns.mdx) — confidence: 2, status: draft
+- [Realtime LLM Workload Processing — Parallel Harness Architecture](content/harness-engineering/realtime-llm-parallel-processing-harness-design.mdx) — confidence: 1, status: archived
+- [실시간 LLM 파이프라인 — 견고한 오류 복구 패턴](content/harness-engineering/realtime-llm-pipeline-robust-error-recovery-patterns.mdx) — confidence: 1, status: draft
+- [실시간 LLM 서비스 오류 복구: 예측 불가능성에 대응하는 견고한 시스템 설계](content/harness-engineering/realtime-llm-service-error-recovery-system-design.mdx) — confidence: 1, status: archived
+- [Real-time LLM Service Performance Optimization: Latency & Throughput Strategies](content/harness-engineering/realtime-llm-service-performance-optimization.mdx) — confidence: 1, status: archived
+- [AI Harness Engineering: Strengthening Recursive Self-Improvement Strategies](content/harness-engineering/recursive-self-improvement-harness-enhancement.mdx) — confidence: 1, status: draft
+- [AI Orchestration Layer Patterns — Building Robust and Scalable AI Workflows](content/harness-engineering/reliable-ai-orchestration-layer-patterns.mdx) — confidence: 1, status: archived
+- [과도한 프롬프트 및 하네스 레이어 제거 — 최신 모델 성능 향상에 따른 파이프라인 간소화](content/harness-engineering/removing-excessive-prompts-and-harness-layers.mdx) — confidence: 1, status: archived
+- [review-code 체인 retro-only — 성숙한 코드베이스의 정상 신호](content/harness-engineering/review-code-chain-retro-only-mature-codebase-signal.mdx) — confidence: 4, status: complete
+- [규칙 파일 원자화와 JIT 규칙 주입 시스템 — AI 코딩 에이전트의 컨텍스트 윈도우 한계 극복 패턴](content/harness-engineering/rule-atomicity-jit-injection-system.mdx) — confidence: 1, status: draft
+- [Scalable AI Model Deployment Pipelines: Best Practices for Production Systems](content/harness-engineering/scalable-ai-model-deployment-best-practices.mdx) — confidence: 1, status: archived
+- [LLM 외부 API 연동 — 안전한 프록시 디자인 패턴](content/harness-engineering/secure-proxy-for-llm-api-integration.mdx) — confidence: 2, status: draft
+- [Skill-Evolution Oscillation — Skip 조건과 Steady-State 패턴](content/harness-engineering/skill-evolution-oscillation-skip-condition-steady-state.mdx) — confidence: 4, status: complete
+- [skill-evolution retro-only = SKILL 안정 확인 신호 — 거버넌스 레이어 자가 건강 검진](content/harness-engineering/skill-evolution-retro-only-stability-signal.mdx) — confidence: 2, status: complete
+- [SKILL skip 조건 mode 종속 결함 — zero-touch 회전 vs manual batch session](content/harness-engineering/skill-evolution-skip-condition-mode-dependency.mdx) — confidence: 3, status: complete
+- [AI 모델 실시간 배포: 안정적인 Canary 릴리즈 하네스 설계 원칙](content/harness-engineering/stable-ai-model-canary-deployment-harness.mdx) — confidence: 1, status: archived
+- [터미널 코딩 에이전트 대화 컨텍스트 압축 및 명령어 도구 패턴 — 하네스 세션 최적화 전략](content/harness-engineering/terminal-coding-agent-context-compaction-and-tool-pattern.mdx) — confidence: 1, status: draft
+- [Thrift-Mode Subagent Model Partitioning — Claude Code 토큰 비용 최적화 라우팅](content/harness-engineering/thrift-mode-subagent-model-partitioning.mdx) — confidence: 1, status: archived
+- [TLA+ 형식적 검증: LLM 출력 및 에이전트 하네스 로직의 완전성 확보](content/harness-engineering/tla-plus-formal-verification-llm-output-agent-harness.mdx) — confidence: 1, status: draft
+- [TrueForge — 직접 띄우는 에이전트 서버와 도구 승인 설정](content/harness-engineering/trueforge-llm-agent-harness-evaluation-integration.mdx) — confidence: 1, status: draft
+- [VHK AI 코딩 하네스 - 모델/에이전트 전환에 강건한 설계 원리 분석](content/harness-engineering/vhk-ai-coding-harness-design-principles.mdx) — confidence: 1, status: archived
+- [위키 카테고리 건강도 진단 — coherence 기반 rebalance 결정 프레임워크](content/harness-engineering/wiki-category-health-rebalance-decision-framework.mdx) — confidence: 2, status: archived
+- [위키 JIT 검색 사각지대 진단 — 0-hit 엔트리 왜 안 걸리나](content/harness-engineering/wiki-jit-search-blind-spot-diagnosis.mdx) — confidence: 2, status: archived
+- [위키 Journal Append-Only 구조와 Long In-Progress 오경보 — lint 정책 충돌 해결](content/harness-engineering/wiki-journal-append-only-lint-false-positive-status.mdx) — confidence: 2, status: archived
+- [Playbook Journal 000 — 부트스트랩](content/journal/playbook-journal-000-bootstrap.mdx) — confidence: 3, status: done
+- [Playbook Journal 001 — 구현된 코드를 그린필드로 간주한 드리프트](content/journal/playbook-journal-001-drift-greenfield.mdx) — confidence: 5, status: complete
+- [Playbook Journal 002 — 이미 설치된 것을 신규로 간주한 드리프트](content/journal/playbook-journal-002-drift-existing-setup.mdx) — confidence: 5, status: complete
+- [Playbook Journal 003 — 머지됐지만 죽어있는 코드 드리프트](content/journal/playbook-journal-003-drift-silent-bugs.mdx) — confidence: 5, status: complete
+- [Playbook Journal 004 — 반쪽짜리 작동 드리프트](content/journal/playbook-journal-004-drift-half-working.mdx) — confidence: 5, status: complete
+- [Playbook Journal 005 — moneyballscore ↔ playbook 연동 E2E 테스트](content/journal/playbook-journal-005-moneyballscore-playbook-e2e.mdx) — confidence: 4, status: complete
+- [Playbook Journal 006 — Next.js 16 src/app 구조에서 instrumentation.ts 위치 — silent 서버 Sentry 사망](content/journal/playbook-journal-006-next-js-16-src-app-instrumentation-ts-silent-sentr.mdx) — confidence: 3, status: published
+- [Playbook Journal 007 — Sentry 대시보드 Sensitive Fields 깊이 매칭 한계 — beforeSend 훅이 정답](content/journal/playbook-journal-007-sentry-sensitive-fields-beforesend.mdx) — confidence: 3, status: published
+- [Playbook Journal 008 — GitHub repo rename 시 self-hosted runner 재설정 절차](content/journal/playbook-journal-008-github-repo-rename-self-hosted-runner.mdx) — confidence: 3, status: stable
+- [Playbook Journal 009 — claude CLI hang 진단 + paperclip 안정성 복원 4-step 회수](content/journal/playbook-journal-009-claude-cli-hang-paperclip-4-step.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 010 — title outdated 연도 사고 + title 연도 정책 B 도입](content/journal/playbook-journal-010-title-outdated-title-b.mdx) — confidence: 3, status: in-progress
+- [Journal 011 — 첫 mid-review dialectic + 진행 흐름 (2026-04-28)](content/journal/playbook-journal-011-mid-review-dialectic-2026-04-28.mdx) — confidence: 4, status: complete
+- [Playbook Journal 012 — agent-loop carry-over 부재 → 6 cycles main 직접 push (drift case 박제)](content/journal/playbook-journal-012-agent-loop-carry-over-6-cycles-main-push-drift-cas.mdx) — confidence: 4, status: complete
+- [Playbook Journal 013 — Vercel 배포 실패 → webhook 통합 rapid iteration + revert cascade 박제](content/journal/playbook-journal-013-vercel-webhook-rapid-iteration-revert-cascade.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 014 — Sentry /webhook sub-path 3회 실패 → no-relay 태그 우회 (fp:vercel-deploy-1e80b78)](content/journal/playbook-journal-014-sentry-webhook-sub-path-3-no-relay-fp-vercel-deplo.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 015 — self-develop.yml push step 누락 → fire 1/10 (9035f22) 휘발 박제](content/journal/playbook-journal-015-self-develop-yml-push-step-fire-1-10-9035f22.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 016 — submit-lesson workflow PR 머지 commit 검출 갭 fix — 양방향 흡수 100% (#27)](content/journal/playbook-journal-016-submit-lesson-workflow-pr-commit-fix-100-27.mdx) — confidence: 4, status: complete
+- [Playbook Journal 017 — agent-loop 자율 cron 폐기 → develop-cycle skill 도입 (manual trigger)](content/journal/playbook-journal-017-agent-loop-cron-develop-cycle-skill-manual-trigger.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 018 — 5/1 자연 트리거 1차 검증 — N=47 표본 축적 결정 + H5 임계 도달 박제](content/journal/playbook-journal-018-5-1-1-n-47-h5.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 019 — /develop-cycle Tier 2 (N=3) 통과 — 박제 신규 2건 / Candidate 5 작동 검증](content/journal/playbook-journal-019-develop-cycle-tier-2-n-3-2-candidate-5.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 020 — /develop-cycle 6 chain pool 첫 fire 결과 박제 (4 prefix dispatch trigger)](content/journal/playbook-journal-020-develop-cycle-6-chain-pool-fire-4-prefix-dispatch-.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 021 — prediction baseline 7d/30d 첫 박제 (Brier 0.248 ≈ coin flip) (#49)](content/journal/playbook-journal-021-prediction-baseline-7d-30d-brier-0-248-coin-flip-4.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 022 — factor attribution cycle 11 — head_to_head/sfr 가중치 0% vs LLM reasoning 갭 (#50)](content/journal/playbook-journal-022-factor-attribution-cycle-11-head-to-head-sfr-0-vs-.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 023 — H5 검증 N=62 — v1.5 75% vs v1.6 36.96% 38.04pp 격차 (cycle 14) (#53)](content/journal/playbook-journal-023-h5-n-62-v1-5-75-vs-v1-6-36-96-38-04pp-cycle-14-53.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 024 — H3 반증 — 시즌 초 stat noise 가설 폐기 (cycle 16) (#55)](content/journal/playbook-journal-024-h3-stat-noise-cycle-16-55.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 025 — cycle 52 — 30일 47% 적중률 + sfr/h2h systematic bias 박제 (#91)](content/journal/playbook-journal-025-cycle-52-30-47-sfr-h2h-systematic-bias-91.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 026 — cycle 57 — sfr/h2h v2.1 backtest validation 변경 보류 박제 (#94)](content/journal/playbook-journal-026-cycle-57-sfr-h2h-v2-1-backtest-validation-94.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 027 — cycle 59 — sfr/h2h prod 30일 bias bootstrap CI (systematic confirmed) (#96)](content/journal/playbook-journal-027-cycle-59-sfr-h2h-prod-30-bias-bootstrap-ci-systema.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 028 — cycle 60 — fancy-stats.ts silent fallback risk (SFR=0/wOBA=0.320/FIP=4.00/Elo=1500)](content/journal/playbook-journal-028-cycle-60-fancy-stats-ts-silent-fallback-risk-sfr-0.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 029 — lesson-pending false-positive 잔존 batch close 패턴](content/journal/playbook-journal-029-lesson-pending-false-positive-batch-close.mdx) — confidence: 4, status: complete
+- [Playbook Journal 030 — 신규 페이지 3사이클 cleanup 패턴 + confidence 역전 + 일요일 취약 + h2h 노이즈 박제](content/journal/playbook-journal-030-3-cleanup-confidence-h2h.mdx) — confidence: 3, status: complete
+- [Playbook Journal 031 — W20 모델 성과 분석 — 일요일 20% + calibration 역전 심화 (cycle 308)](content/journal/playbook-journal-031-w20-20-calibration-cycle-308.mdx) — confidence: 3, status: complete
+- [Playbook Journal 032 — Sunday confidence cap — judge-agent 일요일 과적합 방지 (cycle 309)](content/journal/playbook-journal-032-sunday-confidence-cap-judge-agent-cycle-309.mdx) — confidence: 3, status: complete
+- [Playbook Journal 033 — W21 모델 성과 분석 — head_to_head noise + 일요일 14.3% + lineup_woba 최고 신뢰 (cycle 333)](content/journal/playbook-journal-033-w21-head-to-head-noise-14-3-lineup-woba-cycle-333.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 034 — W22+W21 요일별 격리 분석 — 일요일 20% 구조적 이상치 + 확신도 역설 5회 재확인 (cycle 339)](content/journal/playbook-journal-034-w22-w21-20-5-cycle-339.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 035 — setState-in-effect 재발 패턴 + lesson-pending false-positive 10건 batch close](content/journal/playbook-journal-035-setstate-in-effect-lesson-pending-false-positive-1.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 036 — extract-pattern 3건 — CJK-OG / prediction-type-filter / per-category-outlier (cycle 346)](content/journal/playbook-journal-036-extract-pattern-3-cjk-og-prediction-type-filter-pe.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 037 — pnpm-lock.yaml 미동기화 → CI frozen-lockfile 연쇄 실패 패턴](content/journal/playbook-journal-037-pnpm-lock-yaml-ci-frozen-lockfile.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 038 — cycle 378 weekly-review — n=99 / v1.8 첫 60% / Sun 14.3% 최약](content/journal/playbook-journal-038-cycle-378-weekly-review-n-99-v1-8-60-sun-14-3.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 039 — cycle 383 — v1.8 era ANTHROPIC credit silent fallback 발견](content/journal/playbook-journal-039-cycle-383-v1-8-era-anthropic-credit-silent-fallbac.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 040 — 2026-05-08 type/lint 회귀 incidents 15건 batch resolved (cycle 434) (#471)](content/journal/playbook-journal-040-2026-05-08-type-lint-incidents-15-batch-resolved-c.mdx) — confidence: 3, status: published
+- [Playbook Journal 041 — silent drift family prevention spec (cycle 471)](content/journal/playbook-journal-041-silent-drift-family-prevention-spec-cycle-471.mdx) — confidence: 3, status: published
+- [Playbook Journal 042 — lesson-pending CI flake reminder bulk close 정책 (cycle 487)](content/journal/playbook-journal-042-lesson-pending-ci-flake-reminder-bulk-close-cycle-.mdx) — confidence: 3, status: published
+- [Playbook Journal 043 — lesson-pending bulk close 정책 vercel-deploy 확장 (cycle 513)](content/journal/playbook-journal-043-lesson-pending-bulk-close-vercel-deploy-cycle-513.mdx) — confidence: 3, status: published
+- [Playbook Journal 044 — W22 마감 Sat reversion 60% (cycle 516)](content/journal/playbook-journal-044-w22-sat-reversion-60-cycle-516.mdx) — confidence: 3, status: published
+- [Playbook Journal 045 — v1.8 pre/post LLM fail 디커플링 — Anthropic daily quota 가설 falsification (cycle 567)](content/journal/playbook-journal-045-v1-8-pre-post-llm-fail-anthropic-daily-quota-falsi.mdx) — confidence: 3, status: published
+- [Playbook Journal 046 — cycle 607 H5 (rate limit + 동시 호출) falsification + validator hallucination family 정량화](content/journal/playbook-journal-046-cycle-607-h5-rate-limit-falsification-validator-ha.mdx) — confidence: 3, status: published
+- [Playbook Journal 047 — cycle 623 explore-idea spec — saturation 의식 + 사용자 가치 후보 5건 박제 (#821)](content/journal/playbook-journal-047-cycle-623-explore-idea-spec-saturation-5-821.mdx) — confidence: 3, status: published
+- [Playbook Journal 048 — lesson-pending 86건 batch — hub D5 cron 주간 재발 패턴 (cycle 669) (#958)](content/journal/playbook-journal-048-lesson-pending-86-batch-hub-d5-cron-cycle-669-958.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 049 — cycle 835 operational-analysis (lite) — TODOS.md cycle 387 stale vs CLAUDE.md cycle 775 권위 drift (silent stale family 신규 layer)](content/journal/playbook-journal-049-cycle-835-operational-analysis-lite-todos-md-cycle.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 050 — cycle 861 op-analysis lite — v1.8 cohort velocity + agent_memory 4 type drift sync](content/journal/playbook-journal-050-cycle-861-op-analysis-lite-v1-8-cohort-velocity-ag.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 051 — issue-agent 401 RC — CLAUDE_CODE_OAUTH_TOKEN 만료 + 자동 갱신 부재](content/journal/playbook-journal-051-issue-agent-401-rc-claude-code-oauth-token.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 052 — 5/21 CI silent drift — feat+test 분리 push 7연속 실패 패턴](content/journal/playbook-journal-052-5-21-ci-silent-drift-feat-test-push-7.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 053 — silent drift family 사례 15 재발 — cycle 1076/1077 retro local push 누락 (cycle 1078 자연 발견)](content/journal/playbook-journal-053-silent-drift-family-15-cycle-1076-1077-retro-local.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 054 — lesson-pending 23건 batch wave 3 (cycle 1095, N=3 trigger) (#1495)](content/journal/playbook-journal-054-lesson-pending-23-batch-wave-3-cycle-1095-n-3-trig.mdx) — confidence: 3, status: completed
+- [Playbook Journal 055 — incident wave 2026-06-10/11 — SUPABASE_URL + esbuild CVE family (8 fingerprints batch close, cycle 1169)](content/journal/playbook-journal-055-incident-wave-2026-06-10-11-supabase-url-esbuild-c.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 056 — cycle 1311 explore-idea (lite) post-wave-99 saturation redirect spec](content/journal/playbook-journal-056-cycle-1311-explore-idea-lite-post-wave-99-saturati.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 057 — P1-P4 패턴 추출 — sparse detection / silent LLM fallback / registry sweep / alert cascade (cycle 1400)](content/journal/playbook-journal-057-p1-p4-sparse-detection-silent-llm-fallback-registr.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 058 — extract-pattern P5/P6/Anti-P2 — onConflict 단일소스·팩터 적중률·데이터 결손 사문화 (cycle 1517)](content/journal/playbook-journal-058-extract-pattern-p5-p6-anti-p2-onconflict-cycle-151.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 059 — extract-pattern P5/P6/Anti-P2 — onConflict 단일소스·팩터 적중률·데이터 결손 사문화 (cycle 1517)](content/journal/playbook-journal-059-extract-pattern-p5-p6-anti-p2-onconflict-cycle-151.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 060 — extract-pattern 1건 — CE 판별 hybrid 조건 (cycle 1550)](content/journal/playbook-journal-060-extract-pattern-1-ce-hybrid-cycle-1550.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 061 — cycle 1561 explore-idea (lite) post-axis A/C forward spec (#2633)](content/journal/playbook-journal-061-cycle-1561-explore-idea-lite-post-axis-a-c-forward.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 062 — CI pnpm audit 410 Gone — npm 구 endpoint 퇴역 incident (25 fingerprint)](content/journal/playbook-journal-062-ci-pnpm-audit-410-gone-npm-endpoint-incident-25-fi.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 063 — post-break regression pattern — away team systematic wins + CE fallback compound effect](content/journal/playbook-journal-063-post-break-regression-pattern-away-team-systematic.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 064 — WAR data gap post-break compound effect — Fancy Stats top-50 + normalization bug](content/journal/playbook-journal-064-war-data-gap-post-break-compound-effect-fancy-stat.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 065 — CE fallback + post-break = confidence floor compound effect](content/journal/playbook-journal-065-ce-fallback-post-break-confidence-floor-compound-e.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 066 — CE fallback + post-break = confidence floor compound effect](content/journal/playbook-journal-066-ce-fallback-post-break-confidence-floor-compound-e.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 067 — R7 auto-merge --auto flag 실패 — repo GraphQL enablePullRequestAutoMerge 비활성](content/journal/playbook-journal-067-r7-auto-merge-auto-flag-repo-graphql-enablepullreq.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 068 — 사례 18 — retro 완료형 서술 vs 실제 미실행 (PR 5일 open 방치)](content/journal/playbook-journal-068-18-retro-vs-pr-5-open.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 069 — 사례 20 — op-analysis-weekly cron 라벨 부재 silent swallow 9주 방치](content/journal/playbook-journal-069-20-op-analysis-weekly-cron-silent-swallow-9.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 070 — 사례 22 — MLB matchup/team FK 모델 gap, 테스트 통과 ≠ 프로덕션 렌더 검증](content/journal/playbook-journal-070-22-mlb-matchup-team-fk-gap.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 071 — 사례 23 — mlb_schedule.status 가 전량 'scheduled', 'final' 로 전환된 적 없음](content/journal/playbook-journal-071-23-mlb-schedule-status-scheduled-final.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 072 — 사례 24 — mlb_schedule RLS anon read policy 부재, 서비스키 검증으론 안 잡힘](content/journal/playbook-journal-072-24-mlb-schedule-rls-anon-read-policy.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 073 — 사례 25 — Cloudflare Worker 로컬 wrangler 세션 만료로 ~2개월 silent 미배포](content/journal/playbook-journal-073-25-cloudflare-worker-wrangler-2-silent.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 074 — 사례 26 — GH label 부재로 cron 자동화 PR 이 4주 연속 silent 실패](content/journal/playbook-journal-074-26-gh-label-cron-pr-4-silent.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 075 — 사례 28 — Cloudflare Worker cron 문자열 이중 하드코딩 배포 전 자체 발견+예방](content/journal/playbook-journal-075-28-cloudflare-worker-cron.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 076 — 사례 29 — Vercel 배포 일일 100건 quota 소진으로 main push 3건 배포 누락](content/journal/playbook-journal-076-29-vercel-100-quota-main-push-3.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 077 — 사례 30 — Cloudflare Worker CI(사례 25 fix) 자체가 node 버전+secret 미검증으로 첫 실행부터 2연속 failure](content/journal/playbook-journal-077-30-cloudflare-worker-ci-25-fix-node-secret-2-failu.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 078 — 사례 33 — local develop-cycle working dir vs origin divergence (cycle 2197) (#2965)](content/journal/playbook-journal-078-33-local-develop-cycle-working-dir-vs-origin-diver.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 079 — single shared filter constant silently drifted from its own documented spec, frozen flagship page 7+ weeks](content/journal/playbook-journal-079-single-shared-filter-constant-silently-drifted-fro.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 080 — 허브 lesson-pending reminder 18건 백로그 — version-sync-guard race 원인 규명 후 close](content/journal/playbook-journal-080-lesson-pending-reminder-18-version-sync-guard-race.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 081 — 사례 20 2차 재발 — version-sync-guard race lesson-pending 6건 close (cycle 2464)](content/journal/playbook-journal-081-20-2-version-sync-guard-race-lesson-pending-6-clos.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 082 — live.ts updateGameScore 동점 경기 winner_team_id 오설정 — computeWinnerTeamId 미적용](content/journal/playbook-journal-082-live-ts-updategamescore-winner-team-id-computewinn.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 083 — cycle-retro 자기검증 룰의 세션-중단 사각지대 — 사례 15 family 재발 (cycle 2647)](content/journal/playbook-journal-083-cycle-retro-15-family-cycle-2647.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 084 — degrade 패턴 파일 내 부분 적용 = silent drift 신규 subtype](content/journal/playbook-journal-084-degrade-silent-drift-subtype.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 085 — LLM wrapper 하드코딩 모델 ID는 review-code(heavy) 정기 점검 대상이어야 함](content/journal/playbook-journal-085-llm-wrapper-id-review-code-heavy.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 086 — fix-incident 진단 시 gh run list 만으론 불충분, vercel ls 직접 조회 필요](content/journal/playbook-journal-086-fix-incident-gh-run-list-vercel-ls.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 087 — incident-followup reminder 6건 적체 — 대부분 external/self-resolved, Vercel 로그 소실 시 근본원인 복구 불가](content/journal/playbook-journal-087-incident-followup-reminder-6-external-self-resolve.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 088 — develop-cycle 브랜치명 충돌 시 multi-line bash 가 silent 하게 main 에 커밋](content/journal/playbook-journal-088-develop-cycle-multi-line-bash-silent-main.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 089 — R7 자동머지 silent skip — CI green PR이 7 cycle 미merge 방치](content/journal/playbook-journal-089-r7-silent-skip-ci-green-pr-7-cycle-merge.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 090 — incident-followup reminder 3건(health-alert/heartbeat-stale/deploy-drift-alert) 전부 기 해소된 Supabase INACTIVE 재발 — fingerprint 매칭 누락만 잔존](content/journal/playbook-journal-090-incident-followup-reminder-3-health-alert-heartbea.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 091 — 2-chain lock step3 fallback(polish-ui 강제)이 잠긴 chain 자체가 polish-ui일 때 모순](content/journal/playbook-journal-091-2-chain-lock-step3-fallback-polish-ui-chain-polish.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 092 — incident-followup reminder 4건(health/runtime-error/deploy-drift/heartbeat) = prod 402 DEPLOYMENT_DISABLED 단일 근본원인, 외부 요인(Vercel 결제) 회수 불가](content/journal/playbook-journal-092-incident-followup-reminder-4-health-runtime-error-.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 093 — ci-main 3 incident = combo-check-data 5s timeout flake (fix 8906d3b3)](content/journal/playbook-journal-093-ci-main-3-incident-combo-check-data-5s-timeout-fla.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 094 — mlb-schedule-status-backfill 일일 실패 8건(10/26~) = 기존 prod 402 family 5번째 증상, 신규 incident 아님](content/journal/playbook-journal-094-mlb-schedule-status-backfill-8-10-26-prod-402-fami.mdx) — confidence: 3, status: in-progress
+- [Playbook Journal 095 — incident-followup reminder 4건(health-alert/heartbeat-stale/runtime-error-alert/deploy-drift-alert) 재발 = prod 402 DEPLOYMENT_DISABLED 단일 근본원인, 외부 요인 회수 불가](content/journal/playbook-journal-095-incident-followup-reminder-4-health-alert-heartbea.mdx) — confidence: 3, status: in-progress
 
 ### Agents
-- [Acryl 사례: 로컬 파일 시스템 상호작용을 통한 플레이북 워커 자동화 확장](wiki/agents/acryl-local-file-agent-playbook-worker-extension) — confidence: 1, status: archived
-- [AI Agent 고급 도구 사용 패턴 — 복잡성 관리와 신뢰성 확보](wiki/agents/advanced-ai-agent-tool-use-patterns) — confidence: 1, status: archived
-- [Agent-Based Verification Loop — Implementing Claude Code Team's Approach](wiki/agents/agent-based-verification-loop-claude-code-team) — confidence: 1, status: draft
-- [Agent Codebase Exploration Visualization – Enhancing Session Transparency](wiki/agents/agent-codebase-exploration-visualization-tool) — confidence: 1, status: draft
-- [Multi-Agent System Collaboration — 효율적인 상호작용 디자인 패턴](wiki/agents/agent-collaboration-pattern-design) — confidence: 1, status: archived
-- [LLM 에이전트 의사결정 모델 - 구조화된 출력을 활용한 자동화 패턴](wiki/agents/agent-decision-structured-output-llm) — confidence: 1, status: draft
-- [AI 에이전트 비용 한도 — 호출 전에 예약하고 실제 사용량으로 정산하기](wiki/agents/agent-malfunction-cost-overrun-prevention-guard-test) — confidence: 2, status: draft
-- [Agent-Native Frameworks — Unified Action Layer for AI & Applications](wiki/agents/agent-native-framework-unified-action-layer) — confidence: 1, status: draft
-- [Agent Plugin Architecture: Modular Design for Extensible AI Systems](wiki/agents/agent-plugin-architecture-design-modularity) — confidence: 1, status: draft
-- [Agent Rationale Storage: Decision Learning System for Enhanced Generalization](wiki/agents/agent-rationale-storage-decision-learning-system) — confidence: 1, status: archived
-- [Agent Self-Correction and Retrospection: Implementing Robust Learning Loops](wiki/agents/agent-self-correction-retrospection-loop-implementation) — confidence: 1, status: archived
-- [Agentic Context Compaction Trigger Heuristics — 장기 에이전트의 히스토리 압축 시점 결정 패턴](wiki/agents/agentic-context-compaction-trigger-heuristics) — confidence: 2, status: draft
-- [자율 에이전트 장기 carry-over 누적 — 자동화 경계 휴먼 체크포인트 패턴](wiki/agents/agentic-long-running-carryover-human-checkpoint-boundary) — confidence: 2, status: complete
-- [자율 에이전트 R6 경계 누적 추적 — 해소 불가 이슈의 patience ledger 패턴](wiki/agents/agentic-r6-boundary-cumulative-tracking-patience-ledger) — confidence: 3, status: complete
-- [자율 에이전트 자기 문서화 이중 시점 지식 축적 — 내부 cycle + 외부 worker 재귀 루프](wiki/agents/agentic-self-documentation-dual-perspective-knowledge-accumulation) — confidence: 2, status: complete
-- [에이전트가 만든 웹 페이지를 검사하고 로컬에 게시하기 — Playwright 와 Flats](wiki/agents/ai-agent-artifacts-local-hosting-validation-pipeline) — confidence: 1, status: draft
-- [AI 에이전트 코드 이해 - 지식 그래프 통합을 통한 효율 최적화](wiki/agents/ai-agent-code-knowledge-graph-integration-efficiency) — confidence: 1, status: draft
-- [AI Agent 코드 리팩토링 및 마이그레이션 — Bun 재작성 사례 워크플로 설계](wiki/agents/ai-agent-code-refactoring-migration-workflow-design) — confidence: 1, status: draft
-- [AI Agent Context Optimization — Enhancing Session Longevity and Efficiency](wiki/agents/ai-agent-context-window-optimization-session-longevity) — confidence: 1, status: draft
-- [AI Agent Guardrails — 통제 및 책임 강화를 위한 설계](wiki/agents/ai-agent-control-accountability-guardrails) — confidence: 2, status: draft
-- [AI Agent Control Tower: Credential and Session Management Integration](wiki/agents/ai-agent-control-tower-credential-session-management) — confidence: 1, status: draft
-- [AI Agent Oversight — Robust Control and Validation Mechanisms](wiki/agents/ai-agent-control-validation-mechanisms) — confidence: 1, status: draft
-- [AI 에이전트 도구 사용 — 정의, 선별, 실행 루프, 권한 설계](wiki/agents/ai-agent-external-tool-integration-patterns) — confidence: 2, status: draft
-- [AI Agent Global Context Management — Implementing gc-tree for Persistent Sessions](wiki/agents/ai-agent-global-context-gc-tree-integration) — confidence: 1, status: draft
-- [AI Agent Guardrails: 검증 파이프라인 및 드리프트 감지 강화](wiki/agents/ai-agent-guardrail-validation-pipeline-enhancement) — confidence: 1, status: archived
-- [AI Agent Harness: 기능 확장 및 워크플로 자동화 통합 전략](wiki/agents/ai-agent-harness-feature-extension-integration-strategy) — confidence: 1, status: draft
-- [AI Agent Harness 강화 — 자원 확보 및 실패 양상 분석](wiki/agents/ai-agent-harness-resource-failure-analysis-strengthening) — confidence: 1, status: draft
-- [AI 에이전트 샌드박스 — 격리 범위, 네트워크 통제, 새는 곳을 찾는 점검](wiki/agents/ai-agent-harness-security-sandboxing-external-control) — confidence: 2, status: draft
-- [AI Agent Harness Verticalization: 핵심 가치 사슬 통합 전략](wiki/agents/ai-agent-harness-verticalization-strategy) — confidence: 1, status: draft
-- [AI 에이전트 기반 개발 워크플로 자동화 — 이슈 감지부터 PR 생성까지](wiki/agents/ai-agent-issue-pr-workflow-automation) — confidence: 1, status: draft
-- [AI Agent 판단력 및 탐색 효율성 — 의사결정 및 탐색 최적화 전략](wiki/agents/ai-agent-judgment-exploration-efficiency-enhancement) — confidence: 1, status: archived
-- [AI Agent Output Versioning: Advanced Management with DeltaDB Concepts](wiki/agents/ai-agent-output-versioning-deltadb-concepts) — confidence: 1, status: draft
-- [AI Agent Orchestration - Playbook의 병렬 작업 관제 및 자동 병합 전략](wiki/agents/ai-agent-parallel-task-orchestration-and-auto-merge) — confidence: 1, status: draft
-- [AI Agent Persistent Memory: Bridging Session Gaps with Automated Context Management](wiki/agents/ai-agent-persistent-memory-automated-context-management) — confidence: 1, status: draft
-- [AI Agent Development — RAG Integration for Enhanced Knowledge and Reduced Hallucinations](wiki/agents/ai-agent-rag-integration-hallucination-reduction) — confidence: 1, status: draft
-- [AI 에이전트 견고성 — 도구 활용 오류 처리 및 자가 복구 구현](wiki/agents/ai-agent-robust-tool-error-recovery) — confidence: 1, status: draft
-- [에이전트가 만드는 클라우드 서버 비용 막기 — 예산 알림은 늦으므로 만들기 전에 예약하기](wiki/agents/ai-agent-runaway-cost-prevention-control-systems) — confidence: 2, status: draft
-- [AI Agent Safety & Constraint Control: Design Patterns for Production Environments](wiki/agents/ai-agent-safety-constraint-control-design-patterns) — confidence: 1, status: draft
-- [AI Agent Security Auditing - Autonomous Vulnerability Lifecycle PoC](wiki/agents/ai-agent-security-audit-poc-vulnerability-lifecycle) — confidence: 1, status: draft
-- [에이전트 개인정보 보호 — 모델에는 가명을, 밖으로 나가는 곳에서 마스킹을](wiki/agents/ai-agent-security-privacy-hardening) — confidence: 2, status: draft
-- [AI Agent Self-Correction: Design Principles for Robust Autonomy](wiki/agents/ai-agent-self-correction-design-principles) — confidence: 1, status: draft
-- [AI Agent Shared Brain System: Enhancing Context Persistence and Collaboration](wiki/agents/ai-agent-shared-brain-system-context-persistence-collaborati) — confidence: 1, status: draft
-- [AI Agent Guardrails: Superpowers Pattern으로 의도 정렬 구현](wiki/agents/ai-agent-superpowers-guardrails-intent-alignment) — confidence: 1, status: archived
-- [AI Agent Tool Use — 아키텍처 설계 패턴 및 구현 전략](wiki/agents/ai-agent-tool-use-architecture-design) — confidence: 1, status: archived
-- [AI Agent Execution & Knowledge Integration — 투명한 작업 진행 및 결과 공유](wiki/agents/ai-agent-transparent-execution-knowledge-integration) — confidence: 1, status: draft
-- [AI 에이전트 VM 격리 — 보안 강화 및 제어 플레인 분리 전략](wiki/agents/ai-agent-vm-isolation-security-hardening) — confidence: 1, status: archived
-- [AI Agent 웹 검색 강화: 로컬 우선 데이터 수집 및 재정렬 전략](wiki/agents/ai-agent-web-search-data-collection-re-ranking) — confidence: 1, status: draft
-- [AI 에이전트 워크플로 루프 엔지니어링 — 자율성 제어 및 안정성 확보](wiki/agents/ai-agent-workflow-loop-engineering) — confidence: 1, status: draft
-- [AI Collaboration 5 Principles — Playbook Agent Workflow Optimization](wiki/agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi) — confidence: 1, status: draft
-- [AI Agent & Human Collaboration — Unified Workspace Architecture via Buzz](wiki/agents/ai-human-collaborative-workspace-architecture-buzz) — confidence: 1, status: archived
-- [AI Worker Agent Isolation — Automated Code Generation with Containerized Environments](wiki/agents/ai-worker-agent-isolation-automated-code-generation) — confidence: 1, status: draft
-- [Antigravity 2.0 & Managed Agents API — AI 에이전트 개발 및 오케스트레이션 가이드](wiki/agents/antigravity-managed-agents-api-integration-review) — confidence: 1, status: archived
-- [AI Agent Command Approval – Automated Threat Detection Reinforcement](wiki/agents/automated-threat-detection-ai-agent-commands) — confidence: 1, status: draft
-- [자율 에이전트 행동 계획 및 추론 시스템 - 아키텍처 설계 및 구현 전략](wiki/agents/autonomous-agent-behavioral-planning-reasoning-system-design) — confidence: 1, status: archived
-- [자율 에이전트 — 복잡한 의사결정 로직 구현 패턴](wiki/agents/autonomous-agent-complex-decision-logic-patterns) — confidence: 1, status: archived
-- [자율 AI 에이전트 — 동적 계획 및 목표 달성 전략 구현 패턴](wiki/agents/autonomous-agent-dynamic-planning-goal-strategies) — confidence: 1, status: archived
-- [Autonomous Agent Error Recovery: Resilient System Design Strategies](wiki/agents/autonomous-agent-error-recovery-resilient-design) — confidence: 1, status: archived
-- [Autonomous Agent Feedback Loops — Design Patterns for Stability and Performance](wiki/agents/autonomous-agent-feedback-loop-design-patterns) — confidence: 1, status: archived
-- [Autonomous Agent Error Handling and Recovery Patterns - Strategies for Robust LLM Systems](wiki/agents/autonomous-agent-llm-error-handling-recovery-patterns) — confidence: 1, status: archived
-- [LLM 기반 자율 에이전트 — 오류 복구 전략 디자인 및 신뢰성 확보](wiki/agents/autonomous-agent-llm-error-recovery-strategies) — confidence: 1, status: archived
-- [Autonomous Agent Workflow Design Patterns - LLM 기반 복합 작업 최적화](wiki/agents/autonomous-agent-llm-workflow-design-patterns) — confidence: 1, status: archived
-- [자율 에이전트 장기 운영 단계 전이 패턴](wiki/agents/autonomous-agent-long-run-phase-transition-pattern) — confidence: 3, status: complete
-- [자율 에이전트 장기 기억 구현: 전략 및 시스템 설계](wiki/agents/autonomous-agent-long-term-memory-implementation) — confidence: 1, status: archived
-- [Autonomous Agents: Long-Term Memory Management Strategies](wiki/agents/autonomous-agent-long-term-memory-management) — confidence: 1, status: archived
-- [Autonomous Agent Long-Term Memory and Reflection: Enhanced Learning Architecture](wiki/agents/autonomous-agent-long-term-memory-reflection-design) — confidence: 1, status: archived
-- [자율 에이전트 다단계 의사결정 설계 — 복잡한 목표 달성을 위한 아키텍처 패턴](wiki/agents/autonomous-agent-multi-stage-decision-making-patterns) — confidence: 1, status: archived
-- [자율 에이전트 추론 과정 디버깅 및 최적화 — 신뢰성과 성능 향상 기법](wiki/agents/autonomous-agent-reasoning-debugging-optimization) — confidence: 1, status: draft
-- [자율 에이전트 신뢰성과 안정성 — 핵심 확보 패턴](wiki/agents/autonomous-agent-reliability-stability-patterns) — confidence: 1, status: draft
-- [자율 에이전트 도구 사용 - 신뢰성 및 오류 복구 설계 패턴](wiki/agents/autonomous-agent-reliable-tool-use-patterns) — confidence: 1, status: archived
-- [자율 에이전트 불확실성 의사결정 — 견고한 전략 패턴 및 구현 가이드](wiki/agents/autonomous-agent-uncertainty-decision-patterns) — confidence: 1, status: draft
-- [자율 에이전트 장기 기억 아키텍처: 지속적인 지능을 위한 패턴](wiki/agents/autonomous-agents-long-term-memory-architectures-patterns) — confidence: 1, status: archived
-- [Autonomous AI Agent Decision Logic – Implementation Patterns for Complex Environments](wiki/agents/autonomous-ai-agent-decision-logic-implementation-patterns) — confidence: 1, status: archived
-- [자율 AI 에이전트 안전성 및 제어 - 예상치 못한 행동 방지 메커니즘 설계](wiki/agents/autonomous-ai-agent-safety-control-mechanisms-design) — confidence: 1, status: draft
-- [Autonomous AI Agent Task Planning — Robust Execution Patterns](wiki/agents/autonomous-ai-agent-task-planning-execution-patterns) — confidence: 1, status: archived
-- [Claude Code Harness User Experience — Feedback Analysis & Improvement Paths](wiki/agents/claude-code-harness-user-feedback-analysis) — confidence: 1, status: draft
-- [Multi-Agent Collaboration with Claude Fable 5.2 — Scalable Orchestration Patterns](wiki/agents/claude-fable-multi-agent-collaboration-patterns) — confidence: 2, status: draft
-- [코딩 에이전트의 코드 기반 작업 처리 패턴 - Harness 설계 및 구현 전략](wiki/agents/code-based-agent-task-patterns-harness-design) — confidence: 1, status: draft
-- [코딩 에이전트 병목 현상 해결 — 태스크 관리 및 모델 위임 전략](wiki/agents/coding-agent-bottleneck-resolution-task-management) — confidence: 1, status: draft
-- [다중 에이전트 충돌 해결 — 같은 데이터에 동시에 쓸 때, 판단이 갈릴 때, 서로 기다릴 때](wiki/agents/collaboration-conflict-resolution-multi-agent-systems) — confidence: 2, status: draft
-- [자율 에이전트 워크플로우 설계 — 협업 태스크 오케스트레이션 및 최적화](wiki/agents/collaborative-agent-workflow-design-orchestration) — confidence: 1, status: archived
-- [Concurrent & Fault-Tolerant AI Service Workflows: Design Patterns for Robustness](wiki/agents/concurrent-fault-tolerant-ai-workflow-design-patterns) — confidence: 1, status: draft
-- [LLM 에이전트용 Datalog 기반 영구 메모리 — 일관성 및 신뢰성 확보](wiki/agents/datalog-persistent-memory-llm-agents-state) — confidence: 1, status: draft
-- [Multi-Agent Collaboration Pattern Design: Complex Task Orchestration](wiki/agents/designing-multi-agent-collaboration-patterns-complex-tasks) — confidence: 1, status: archived
-- [Multi-Agent Systems Design — Complex Problem Solving Orchestration](wiki/agents/designing-multi-agent-systems-complex-problem-solving) — confidence: 1, status: archived
-- [멀티모달 에이전트 시스템 설계 — 다중 모드 데이터 이해 및 처리 아키텍처](wiki/agents/designing-multimodal-agent-systems) — confidence: 1, status: draft
-- [대규모 AI 시스템 분산형 하네스 디자인 패턴: 안정성 및 확장성 확보](wiki/agents/distributed-ai-harness-design) — confidence: 1, status: draft
-- [Evolving Codebase Wiki — AI Agent Integration for Dynamic Knowledge Hubs](wiki/agents/dynamic-codebase-wiki-with-ai-agents) — confidence: 1, status: draft
-- [LLM 에이전트 동적 툴 사용 — 유연한 연동을 위한 설계 패턴](wiki/agents/dynamic-tool-use-llm-agent-design-patterns) — confidence: 1, status: archived
-- [멀티 에이전트 태스크 분배: 효율적인 워크로드 할당 전략](wiki/agents/efficient-multi-agent-task-distribution) — confidence: 1, status: archived
-- [엔터프라이즈 에이전트 관리 패턴: 확장 가능하고 거버넌스 가능한 LLM 에이전트 오케스트레이션](wiki/agents/enterprise-agent-management-patterns-llm-orchestration) — confidence: 1, status: draft
-- [Evidence Graph: AI 에이전트 준수 격차 해소 및 검증 강화](wiki/agents/evidence-graph-ai-agent-compliance-verification) — confidence: 1, status: draft
-- [AI 에이전트 외부 툴 연동 설계 — 실제 업무 자동화를 위한 필수 전략](wiki/agents/external-tool-integration-for-ai-agents) — confidence: 1, status: archived
-- [Gemini 3.5 Flash — Agentic AI 및 코딩 최적화 모델 성능 평가](wiki/agents/gemini-3-5-flash-agentic-coding-evaluation-integration) — confidence: 1, status: draft
-- [Gemini 4 Carbon Upgrade — Enhanced Agent Capabilities and Cyber Security](wiki/agents/gemini-4-carbon-agent-upgrade-cyber-security-review) — confidence: 1, status: draft
-- [Gemini 4 Carbon Integration — Enhancing LLM Agent Reasoning and Coding Performance](wiki/agents/gemini-4-carbon-llm-backend-agent-upgrade) — confidence: 1, status: archived
-- [Gemini 에이전트 기반 자동 버그 수정 워크플로 – LLM 출력 검증 실패 처리 PoC](wiki/agents/gemini-agent-automated-bug-fix-workflow-poc) — confidence: 1, status: draft
-- [Gemini Agent 장기 추론 및 코딩 능력 — Harness Engineering 최적화](wiki/agents/gemini-agent-long-term-reasoning-coding-harness-optimization) — confidence: 1, status: draft
-- [생성형 AI 에이전트: 자율적 문제 해결 흐름 설계 패턴](wiki/agents/generative-ai-agent-autonomous-problem-solving-patterns) — confidence: 1, status: archived
-- [Generative AI Agents: Error Debugging and Recovery for Stable Operations](wiki/agents/generative-ai-agent-error-debugging-recovery-patterns) — confidence: 1, status: archived
-- [Generative AI Agent Long-Term Memory: Architecture, Management, and Utilization Strategies](wiki/agents/generative-ai-agent-long-term-memory-strategies) — confidence: 1, status: archived
-- [git-ai-lens 기반 AI 코드 생존율 측정 도구 분석 — AI 에이전트 생성 코드의 수명 및 삽질 핫스팟 분석](wiki/agents/git-ai-lens-ai-code-survival-rate-analysis) — confidence: 1, status: draft
-- [GLM 5.2 Integration — Agent Functionality Expansion and Validation Enhancement](wiki/agents/glm-5-2-agent-extension-validation-enhancement) — confidence: 1, status: draft
-- [복합 자율 에이전트의 목표 지향적 행동 제어 — 효율성 및 신뢰성 향상 전략](wiki/agents/goal-oriented-behavior-control-complex-autonomous-agents) — confidence: 1, status: archived
-- [Autonomous Agent Goal-Oriented Behavior — Design Methodologies for Predictable and Efficient Systems](wiki/agents/goal-oriented-behavior-design-autonomous-agents) — confidence: 1, status: archived
-- [Google Agents CLI: AI 에이전트 개발 및 배포 가속화](wiki/agents/google-agents-cli-agent-development-acceleration) — confidence: 1, status: draft
-- [GPT-5.5 Agent Model — Advanced Evaluation and Workflow Integration](wiki/agents/gpt-5-5-agent-model-evaluation-integration-strategies) — confidence: 1, status: draft
-- [GStack 프레임워크: AI 에이전트 협업 및 역할 분담 강화 아키텍처 패턴](wiki/agents/gstack-framework-ai-agent-collaboration-architecture) — confidence: 1, status: draft
-- [Headlong Micro-Harness — 지속형 에이전트 설계 및 활용](wiki/agents/headlong-micro-harness-persistent-agents-design) — confidence: 1, status: draft
-- [AI Agent Inference Chain — 복합 작업 분해 및 견고한 실행 설계](wiki/agents/inference-chain-design-complex-ai-agents) — confidence: 1, status: archived
-- [LangChain 자율 에이전트: 사용자 지정 툴 통합 개발 패턴](wiki/agents/langchain-custom-tool-agent-patterns) — confidence: 1, status: draft
-- [LAO 워크플로우 — LLM 에이전트 설계서 강화 전략](wiki/agents/lao-workflow-llm-agent-design-enhancement) — confidence: 1, status: draft
-- [대규모 AI 에이전트 협업 아키텍처 — 분산형 문제 해결을 위한 설계 및 워크플로우 모델링](wiki/agents/large-scale-ai-agent-collaboration-architecture) — confidence: 1, status: archived
-- [LFM2.5-24B-A2B: 로컬 AI 에이전트 고속 추론 및 다단계 작업 최적화](wiki/agents/lfm2-5-24b-a2b-local-ai-agent-inference-optimization) — confidence: 1, status: draft
-- [LLM 에이전트 자율성 — 복잡한 문제 해결을 위한 설계](wiki/agents/llm-agent-autonomy-complex-problem-solving) — confidence: 1, status: archived
-- [LLM 에이전트 체인 설계 — 복잡한 다단계 작업 자동화 패턴](wiki/agents/llm-agent-chain-design-complex-multi-stage-tasks) — confidence: 1, status: archived
-- [LLM 에이전트 플래닝 — 복잡한 작업 오케스트레이션 전략](wiki/agents/llm-agent-complex-task-planning-orchestration) — confidence: 1, status: archived
-- [LLM Agents: 제어 흐름 강화를 통한 프롬프트 의존도 감소 전략](wiki/agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti) — confidence: 1, status: draft
-- [LLM Agent 동적 툴 선택 — 복잡한 작업 자동화를 위한 최적화 전략](wiki/agents/llm-agent-dynamic-tool-selection-optimization) — confidence: 1, status: archived
-- [LLM Agent Tooling - 외부 툴 연동 및 제어 패턴](wiki/agents/llm-agent-external-tool-integration-control) — confidence: 1, status: archived
-- [LLM Agent External Tool Integration — Plugin Expansion Strategies](wiki/agents/llm-agent-external-tool-plugin-integration) — confidence: 1, status: archived
-- [LLM Agents: Goal Achievement Planning Patterns - Strategies for Robust Autonomous Task Execution](wiki/agents/llm-agent-goal-achievement-planning-patterns) — confidence: 1, status: archived
-- [LLM Agent Long-Term Memory Management — Persistent Context and Enhanced Performance](wiki/agents/llm-agent-long-term-memory-management-strategies) — confidence: 1, status: archived
-- [LLM 에이전트 장기 기억 시스템 디자인 — 지속적인 학습과 복잡한 작업 수행 전략](wiki/agents/llm-agent-long-term-memory-system-design) — confidence: 1, status: archived
-- [LLM Agent 장기기억 및 도구 사용 패턴 — 복잡한 태스크 수행을 위한 핵심 전략](wiki/agents/llm-agent-long-term-memory-tool-use-patterns) — confidence: 1, status: draft
-- [LLM Agent Memory Diagnostics — Brain-AI 아키텍처로 신뢰성 향상](wiki/agents/llm-agent-memory-diagnostic-architecture-brain-ai) — confidence: 1, status: draft
-- [LLM Agent Design Patterns: Robust Multi-stage Task Orchestration](wiki/agents/llm-agent-multi-stage-task-orchestration-patterns) — confidence: 1, status: archived
-- [LLM Agent Goal Management — Enhancing Persistent Objective Achievement for Long-Term Tasks](wiki/agents/llm-agent-persistent-goal-management-long-term-tasks) — confidence: 1, status: draft
-- [LLM 에이전트 자율성 — Planning 및 Reflection 패턴으로 문제 해결 강화](wiki/agents/llm-agent-planning-reflection-autonomous-problem-solving) — confidence: 1, status: archived
-- [LLM Autonomous Agent Memory & Decision Systems — Robust Design for Long-Term Learning](wiki/agents/llm-agent-robust-memory-decision-systems-design) — confidence: 1, status: archived
-- [LLM 에이전트 안전성 및 신뢰성 — 디자인 패턴과 실전 전략](wiki/agents/llm-agent-safety-reliability-design-patterns) — confidence: 1, status: archived
-- [LLM Autonomous Agents: Self-Correction & Error Recovery Mechanisms](wiki/agents/llm-agent-self-correction-error-recovery) — confidence: 1, status: archived
-- [LLM Agent Tool Use Reliability: Strategies for Robust Production Environments](wiki/agents/llm-agent-stable-tool-use-production-environments) — confidence: 1, status: draft
-- [LLM Agent 태스크 분해 및 위임 — 복잡한 문제 해결을 위한 패턴](wiki/agents/llm-agent-task-decomposition-delegation-patterns) — confidence: 1, status: archived
-- [LLM Agent Task Planning — Practical Execution Patterns](wiki/agents/llm-agent-task-planning-execution-patterns) — confidence: 1, status: archived
-- [LLM Agent Tool Call Reliability — Enhancing with Forge Guardrails](wiki/agents/llm-agent-tool-call-reliability-forge-guardrails) — confidence: 1, status: draft
-- [LLM Agent Tool Integration: Plugin Management and Orchestration Patterns](wiki/agents/llm-agent-tool-integration-management-patterns) — confidence: 1, status: archived
-- [LLM 에이전트: 도구 활용 및 통합 패턴](wiki/agents/llm-agent-tool-integration-patterns) — confidence: 1, status: archived
-- [LLM Agent Tool Use — Design Patterns for Enhanced Functionality](wiki/agents/llm-agent-tool-use-design-patterns) — confidence: 1, status: archived
-- [LLM Agent Tool Use Efficiency: Practical Design Patterns](wiki/agents/llm-agent-tool-use-efficiency-design-patterns) — confidence: 1, status: archived
-- [LLM Agent Tool Use: Advanced Prompt Design Patterns for Enhanced Capability](wiki/agents/llm-agent-tool-use-prompt-design-patterns) — confidence: 1, status: draft
-- [LLM Agent Tool Utilization Optimization — Enhancing Efficiency and Reliability](wiki/agents/llm-agent-tool-utilization-optimization) — confidence: 1, status: archived
-- [AI 에이전트의 작업을 합치기 전에 직접 검증하기](wiki/agents/llm-agent-workflow-management-validation) — confidence: 1, status: draft
-- [LLM Autonomous Agent Error Recovery — Robustness by Design](wiki/agents/llm-autonomous-agent-error-recovery-strategies) — confidence: 1, status: archived
-- [LLM 자율 에이전트: 자기 성찰 및 도구 사용 패턴 구현](wiki/agents/llm-autonomous-agent-self-reflection-tool-use-patterns) — confidence: 1, status: draft
-- [LLM Autonomous Agents — Goal Attainment Strategies and Task Decomposition Patterns](wiki/agents/llm-autonomous-agents-goal-attainment-task-decomposition) — confidence: 1, status: archived
-- [LLM 자율 에이전트 — 장기 기억 및 학습 시스템 설계](wiki/agents/llm-autonomous-agents-long-term-memory-learning-system) — confidence: 1, status: draft
-- [LLM 자율 에이전트: 전략적 도구 오케스트레이션 및 관리](wiki/agents/llm-autonomous-agents-strategic-tool-orchestration) — confidence: 1, status: archived
-- [LLM Autonomous Agents: Advanced Tool Use and Planning](wiki/agents/llm-autonomous-agents-tool-use-planning-implementation) — confidence: 1, status: archived
-- [LLM Code Optimization Workflows — Agent-Driven Performance Enhancement](wiki/agents/llm-code-optimization-agent-workflow) — confidence: 1, status: draft
-- [LLM 기반 멀티 에이전트 시스템 설계: 아키텍처 및 오케스트레이션 전략](wiki/agents/llm-multi-agent-system-design-orchestration-patterns) — confidence: 1, status: archived
-- [Autonomous Agent Long-Term Behavior — Anomaly Detection and Response Strategies](wiki/agents/long-term-agent-behavior-anomaly-detection-response) — confidence: 1, status: draft
-- [AI 에이전트 장기 기억 관리 — 효율적인 컨텍스트 및 지식 통합 전략](wiki/agents/long-term-memory-management-patterns-for-ai-agents) — confidence: 1, status: archived
-- [AI Agent Memory Systems: Design Patterns for Long-Term Knowledge Retention](wiki/agents/long-term-memory-management-systems-ai-agents) — confidence: 1, status: archived
-- [자율 AI 에이전트: 장기 기억 및 자기 성찰 시스템 디자인 패턴](wiki/agents/long-term-memory-reflection-ai-agent-design-patterns) — confidence: 1, status: archived
-- [MASS 패턴: 에이전트 재귀적 자기개선 워크플로 설계 및 구현](wiki/agents/mass-pattern-agent-recursive-self-improvement-workflow-desig) — confidence: 1, status: archived
-- [MiniMax M3.1 Flash: AI 에이전트 성능 및 비용 최적화 전략](wiki/agents/minimax-m3-1-flash-agent-performance-cost-optimization) — confidence: 1, status: draft
-- [Mirage AI Agent Integration 
-— Unified Virtual Filesystem for Knowledge Access](wiki/agents/mirage-ai-agent-unified-filesystem-integration) — confidence: 1, status: draft
-- [Multi-Agent System Collaboration — 효율적인 조정 및 태스크 관리 패턴 디자인](wiki/agents/multi-agent-collaboration-and-coordination-design) — confidence: 1, status: archived
-- [Multi-Agent System Collaboration Patterns: Orchestrating Complex Problem Solving](wiki/agents/multi-agent-collaboration-complex-problem-solving) — confidence: 1, status: archived
-- [Multi-Agent System Collaboration — Design Patterns for Complex Task Execution](wiki/agents/multi-agent-collaboration-complex-task-patterns) — confidence: 1, status: draft
-- [Multi-Agent System Collaboration — Coordination Mechanism Design Patterns](wiki/agents/multi-agent-collaboration-coordination-design) — confidence: 1, status: archived
-- [Multi-Agent System Collaboration & Coordination: Implementing Patterns for Complex Tasks](wiki/agents/multi-agent-collaboration-coordination-patterns) — confidence: 1, status: archived
-- [Multi-Agent System Collaboration & Decision Logic — Design Patterns for Complex Task Resolution](wiki/agents/multi-agent-collaboration-decision-logic-design-patterns) — confidence: 1, status: archived
-- [Multi-Agent Collaboration: Designing Effective Interaction Patterns](wiki/agents/multi-agent-collaboration-design-patterns-2186) — confidence: 1, status: archived
-- [Multi-Agent System Collaboration — Design Patterns for Complex Task Resolution](wiki/agents/multi-agent-collaboration-design-patterns) — confidence: 1, status: archived
-- [멀티 에이전트 시스템 협업 — 패턴 디자인 및 구현 전략](wiki/agents/multi-agent-collaboration-pattern-design-strategies) — confidence: 1, status: archived
-- [Multi-Agent Collaboration Patterns — Complex Problem Solving Design](wiki/agents/multi-agent-collaboration-patterns-advanced-design) — confidence: 1, status: archived
-- [Multi-Agent System Collaboration Patterns — Designing for Complex Task Orchestration](wiki/agents/multi-agent-collaboration-patterns-complex-tasks) — confidence: 1, status: archived
-- [다중 에이전트 협업 패턴 — 장기 R&D 및 엔지니어링 프로토타이핑](wiki/agents/multi-agent-collaboration-patterns-prototyping) — confidence: 1, status: archived
-- [Multi-Agent Collaboration Protocol Design — Principles for Complex Problem Solving](wiki/agents/multi-agent-collaboration-protocol-design-principles) — confidence: 1, status: archived
-- [멀티 에이전트 시스템 협업: 통신 프로토콜 및 조정 메커니즘 설계](wiki/agents/multi-agent-collaboration-protocol-design) — confidence: 1, status: archived
-- [Multi-Agent Collaboration Patterns — Efficient System Design for Complex Tasks](wiki/agents/multi-agent-collaboration-system-design-patterns) — confidence: 1, status: archived
-- [멀티 에이전트 협업 시스템 — 설계 원칙 및 구현 전략](wiki/agents/multi-agent-collaboration-system-design-strategies) — confidence: 1, status: archived
-- [멀티 에이전트 통신 충돌 해결 패턴 — 분산 에이전트 시스템의 조정 및 합의 아키텍처](wiki/agents/multi-agent-communication-conflict-resolution-patterns-h7hc) — confidence: 1, status: archived
-- [Multi-Agent Communication Conflict Resolution Patterns — Design Strategies for Reliable Agent Systems](wiki/agents/multi-agent-communication-conflict-resolution-patterns-li7y) — confidence: 1, status: archived
-- [멀티 에이전트 통신 충돌 해결 패턴 — 오케스트레이션 안정성 확보](wiki/agents/multi-agent-communication-conflict-resolution-patterns) — confidence: 1, status: archived
-- [멀티 에이전트 통신 오류 처리 패턴 — 메시지 기반 복원력 설계](wiki/agents/multi-agent-communication-error-handling-patterns) — confidence: 1, status: draft
-- [멀티 에이전트 시스템 의사결정 조정 패턴 — 복잡한 협업 디자인 가이드](wiki/agents/multi-agent-decision-coordination-pattern-design) — confidence: 1, status: archived
-- [Multi-Agent Systems: Decision-Making Design Patterns](wiki/agents/multi-agent-decision-making-patterns) — confidence: 1, status: archived
-- [Multi-Agent System Information Exchange — Pattern Design for Robust Collaboration](wiki/agents/multi-agent-information-exchange-patterns) — confidence: 1, status: archived
-- [멀티 에이전트 시스템 상호작용 패턴 — 협업 AI 설계를 위한 방법론](wiki/agents/multi-agent-interaction-patterns-design-methodologies) — confidence: 1, status: archived
-- [Multi-Agent Collaboration — LLM 기반 시스템의 효율적 협업 패턴 설계](wiki/agents/multi-agent-llm-collaboration-pattern-design-complex-tasks) — confidence: 1, status: archived
-- [Multi-Agent Redundancy Detection - Cost Optimization through Trace Analysis](wiki/agents/multi-agent-redundancy-detection-cost-optimization) — confidence: 1, status: draft
-- [Multi-Agent System Reliability and Conflict Resolution Patterns — Stable Operations in Complex Environments](wiki/agents/multi-agent-reliability-conflict-resolution-patterns) — confidence: 1, status: archived
-- [Multi-Agent System Reliability: Collaborative Design Patterns for Robust AI Orchestration](wiki/agents/multi-agent-reliable-collaboration-coordination-patterns) — confidence: 1, status: archived
-- [다중 에이전트 시스템: 효과적인 역할 부여 및 협업 패턴 디자인](wiki/agents/multi-agent-role-collaboration-design-patterns) — confidence: 1, status: archived
-- [Multi-Agent System Design — Role Assignment and Collaboration Patterns](wiki/agents/multi-agent-role-collaboration-patterns) — confidence: 1, status: archived
-- [멀티 에이전트 시스템 상태 관리 — 공유 상태와 충돌 해결 패턴](wiki/agents/multi-agent-state-synchronization-conflict-resolution-6ofd) — confidence: 1, status: archived
-- [멀티 에이전트 상태 동기화 및 충돌 해결 — 분산 에이전트 아키텍처 패턴](wiki/agents/multi-agent-state-synchronization-conflict-resolution-w9o7) — confidence: 1, status: archived
-- [멀티 에이전트 상태 동기화 및 충돌 해결 패턴 — 분산 에이전트 환경의 정합성 보장](wiki/agents/multi-agent-state-synchronization-conflict-resolution) — confidence: 1, status: archived
-- [멀티 에이전트 시스템: 복잡한 AI 문제 해결을 위한 협업 및 조정 패턴](wiki/agents/multi-agent-system-collaboration-coordination-patterns) — confidence: 1, status: archived
-- [Multi-Agent System Collaboration: Efficient Pattern Design](wiki/agents/multi-agent-system-efficient-collaboration-patterns) — confidence: 1, status: archived
-- [Multi-Agent System Communication — Efficient Collaboration Patterns Design](wiki/agents/multi-agent-system-efficient-communication-collaboration) — confidence: 1, status: archived
-- [Multi-Agent System Interaction: Efficient Design Patterns for Coordination and Communication](wiki/agents/multi-agent-system-efficient-interaction-design-patterns) — confidence: 1, status: archived
-- [멀티 에이전트 시스템 안정성 — 실행 오류 최소화 디자인 패턴](wiki/agents/multi-agent-system-error-minimization-patterns) — confidence: 1, status: draft
-- [멀티 에이전트 시스템: 효과적인 상호작용 및 협업 설계 패턴](wiki/agents/multi-agent-system-interaction-collaboration-patterns) — confidence: 1, status: archived
-- [Multi-Agent System Design — 역할 분담 및 협업 패턴 설계](wiki/agents/multi-agent-system-role-collaboration-design-patterns) — confidence: 1, status: archived
-- [다중 에이전트 태스크 오케스트레이션: 할당 및 조율 전략](wiki/agents/multi-agent-task-allocation-coordination-strategies) — confidence: 1, status: archived
-- [Multi-Agent Task Coordination: Strategies for Collaborative Goal Achievement](wiki/agents/multi-agent-task-collaboration-coordination-strategies) — confidence: 1, status: archived
-- [멀티 에이전트 시스템: 태스크 분할 및 조정 디자인 패턴](wiki/agents/multi-agent-task-decomposition-coordination-patterns) — confidence: 1, status: archived
-- [Multi-Agent Systems: Task Decomposition and Dynamic Role Assignment Strategies](wiki/agents/multi-agent-task-decomposition-role-assignment) — confidence: 1, status: archived
-- [Multi-Agent Systems: Task Delegation & Coordination Design Patterns](wiki/agents/multi-agent-task-delegation-coordination-design-patterns) — confidence: 1, status: archived
-- [Multi-Agent Systems: 태스크 위임 및 조정 패턴 디자인](wiki/agents/multi-agent-task-delegation-coordination-patterns-fagy) — confidence: 1, status: archived
-- [Multi-Agent Task Delegation & Coordination — Pattern Design for Complex Systems](wiki/agents/multi-agent-task-delegation-coordination-patterns) — confidence: 1, status: archived
-- [Multi-Agent Systems: Task Distribution and Collaboration Patterns](wiki/agents/multi-agent-task-distribution-collaboration-patterns) — confidence: 1, status: archived
-- [Multi-Agent Task Orchestration — Scalable Collaboration System Design](wiki/agents/multi-agent-task-distribution-collaboration-system) — confidence: 1, status: archived
-- [Multi-Agent Task Orchestration — Efficient Collaboration and Dynamic Distribution](wiki/agents/multi-agent-task-distribution-collaboration) — confidence: 1, status: archived
-- [Multi-Agent Systems: Task Distribution & Coordination Patterns](wiki/agents/multi-agent-task-distribution-coordination-patterns) — confidence: 1, status: archived
-- [Multi-Agent Task Orchestration: Efficient Distribution and Coordination Strategies](wiki/agents/multi-agent-task-distribution-coordination-strategies) — confidence: 1, status: archived
-- [다중 에이전트 위임과 조정 — 누구에게 맡기고, 실패하면 어떻게 하나](wiki/agents/multi-agent-task-orchestration-delegation-patterns) — confidence: 2, status: draft
-- [멀티 에이전트 시스템: 태스크 분배 및 워크플로우 오케스트레이션 패턴](wiki/agents/multi-agent-task-orchestration-workflow-patterns) — confidence: 1, status: archived
-- [멀티 에이전트 워크플로우 디자인 — 복잡한 비즈니스 프로세스 자동화 패턴](wiki/agents/multi-agent-workflow-design-business-automation) — confidence: 1, status: archived
-- [Multi-AI Agent Collaboration: Designing Robust Interaction Patterns](wiki/agents/multi-ai-agent-collaboration-pattern-design) — confidence: 1, status: archived
-- [Multi-hop Reasoning Agents — Designing for Complex Problem Solving](wiki/agents/multi-hop-reasoning-agent-design-patterns) — confidence: 1, status: draft
-- [Multi-LLM Agent Workload Partitioning: Practical Implementation Patterns](wiki/agents/multi-llm-agent-workload-partitioning-patterns) — confidence: 1, status: draft
-- [Multi-Persona LLM Validation — Output Robustness Enhancement](wiki/agents/multi-persona-llm-output-validation-enhancement) — confidence: 1, status: draft
-- [Multi-Stage Agent Decision Logic — Design Patterns for Robust Autonomous Systems](wiki/agents/multi-stage-agent-decision-logic-design) — confidence: 1, status: archived
-- [에이전트 작업 계획 — 계획 방식 선택, 분해 단위, 재계획 루프](wiki/agents/multi-stage-agent-task-planning-execution-patterns) — confidence: 2, status: draft
-- [다단계 자율 에이전트 워크플로우: 태스크 스케줄링 및 모니터링 전략](wiki/agents/multi-stage-agent-task-scheduling-monitoring) — confidence: 1, status: draft
-- [다단계 자율 에이전트 시스템: 복잡성 관리 아키텍처 및 구현 전략](wiki/agents/multi-stage-autonomous-agent-system-architecture-implementat) — confidence: 1, status: archived
-- [다단계 의사결정 에이전트 — 복잡한 태스크 오케스트레이션 패턴](wiki/agents/multi-stage-decision-making-agent-design-patterns) — confidence: 1, status: archived
-- [멀티 스텝 AI 에이전트: 복잡한 문제 해결을 위한 설계 및 구현 패턴](wiki/agents/multi-step-ai-agent-design-implementation-patterns) — confidence: 1, status: archived
-- [다중 도구 AI 에이전트 설계 패턴 — 복합 기능 오케스트레이션](wiki/agents/multi-tool-ai-agent-design-patterns-orchestration) — confidence: 1, status: archived
-- [멀티모달 에이전트 설계 — 복잡한 사용자 의도 파악 및 대응](wiki/agents/multimodal-agent-complex-intent-design-patterns) — confidence: 1, status: archived
-- [멀티모달 AI 에이전트 아키텍처 — 복잡한 작업 설계를 위한 패턴](wiki/agents/multimodal-agent-complex-task-design-patterns) — confidence: 1, status: archived
-- [멀티모달 에이전트 디자인 패턴 — 다양한 인지 능력 통합 전략](wiki/agents/multimodal-agent-design-patterns) — confidence: 1, status: archived
-- [멀티모달 에이전트 설계 — 핵심 원칙과 구현 전략](wiki/agents/multimodal-agent-design-principles-implementation) — confidence: 1, status: archived
-- [Multimodal AI Agents: Situational Awareness and Advanced Decision Logic Design](wiki/agents/multimodal-agent-situational-awareness-decision-logic) — confidence: 1, status: draft
-- [Multimodal Agent Vision-Language Integration — Reasoning Pattern Design](wiki/agents/multimodal-agent-vision-language-reasoning-patterns) — confidence: 1, status: archived
-- [Multimodal Agentic Workspace – 인간-AI 협업 강화를 위한 통합 플랫폼 패턴](wiki/agents/multimodal-agentic-workspace-integration-pattern) — confidence: 1, status: draft
-- [Multimodal AI Agent Tool Use — Strategic Integration for Complex Tasks](wiki/agents/multimodal-ai-agent-effective-tool-integration) — confidence: 1, status: archived
-- [Multimodal AI Agents — Real-time Decision Logic Implementation](wiki/agents/multimodal-ai-agent-realtime-decision-logic) — confidence: 1, status: draft
-- [Multimodal AI Agent Tool Use Design - Enhancing Capabilities through Strategic Integration](wiki/agents/multimodal-ai-agent-tool-usage-design) — confidence: 1, status: draft
-- [Multimodal AI Serving Architectures — Efficient Deployment Patterns](wiki/agents/multimodal-ai-model-serving-architecture-patterns) — confidence: 1, status: draft
-- [Multimodal AI Orchestration — Bridging Diverse AI Components](wiki/agents/multimodal-ai-orchestration-design-patterns) — confidence: 2, status: draft
-- [멀티모달 LLM 에이전트 설계 패턴 — 복잡도 관리 및 효율성 증대](wiki/agents/multimodal-llm-agent-design-patterns) — confidence: 1, status: archived
-- [LLM Agent Multimodal Integration: Enhancing Complex Task Performance](wiki/agents/multimodal-llm-agent-integration-complex-tasks) — confidence: 1, status: draft
-- [Multimodal Prompt Design Patterns — Agent 추론 능력 향상 전략](wiki/agents/multimodal-prompt-design-patterns-agent-reasoning) — confidence: 1, status: draft
-- [Munder Difflin Agent Harness: Architecture and Context Management Patterns](wiki/agents/munder-difflin-agent-harness-context-management) — confidence: 1, status: draft
-- [Muse Spark 1.1: 멀티모달 에이전트 통합 전략 및 복잡 워크플로우 적용](wiki/agents/muse-spark-multimodal-agent-harness-integration) — confidence: 1, status: draft
-- [OpenTag-Slack 연동: Playbook 워커 자동화 및 상태 조회 PoC](wiki/agents/opentag-slack-playbook-worker-automation-poc) — confidence: 1, status: draft
-- [다중 에이전트 시스템: 상호작용 및 협업 최적화 전략](wiki/agents/optimizing-multi-agent-interaction-collaboration) — confidence: 1, status: archived
-- [다중 에이전트 시스템: 태스크 위임 및 협업 워크플로우 최적화](wiki/agents/optimizing-multi-agent-task-delegation) — confidence: 1, status: archived
-- [Ouroboros Integration for Agentic Systems — Enhancing Performance and Cost Efficiency in Simulation](wiki/agents/ouroboros-agent-performance-cost-optimization) — confidence: 1, status: draft
-- [Paca: AI 에이전트 협업 프로젝트 관리 플랫폼 도입 검토](wiki/agents/paca-ai-agent-project-management-tool-review) — confidence: 1, status: draft
-- [LLM 기반 자율 에이전트: 실용적인 아키텍처 설계 가이드](wiki/agents/practical-llm-autonomous-agent-architecture) — confidence: 1, status: archived
-- [Prime Agent Architecture: RLM and Continual Harness for Autonomous Agents](wiki/agents/prime-agent-rlm-continual-harness-playbook-advancement) — confidence: 1, status: draft
-- [Production Multi-AI Agent Collaboration — Architecting for Reliability and Complex Interactions](wiki/agents/production-multi-ai-agent-collaboration-system-design) — confidence: 1, status: archived
-- [Qwen3.6-Max-Preview LLM — 에이전틱 코딩 및 지시 이행 성능 평가](wiki/agents/qwen3-6-max-preview-llm-agentic-coding-evaluation) — confidence: 1, status: archived
-- [Qwen3.7-Max Evaluation: Agent Model Performance and Integration Strategies](wiki/agents/qwen3-7-max-agent-model-evaluation-integration) — confidence: 1, status: archived
-- [RAG 에이전트 — 로컬 데이터 소스 통합 및 지식 허브 확장](wiki/agents/rag-agent-local-data-source-integration-extension) — confidence: 1, status: draft
-- [RAG Agent Optimization — 성능 및 신뢰성 향상 전략](wiki/agents/rag-agent-performance-reliability-optimization) — confidence: 1, status: archived
-- [RAG 기반 AI 에이전트 — 환각 감소 및 정보 검색 최적화 패턴](wiki/agents/rag-ai-agent-building-hallucination-retrieval-patterns) — confidence: 1, status: archived
-- [RAG-based Autonomous Agents 	 Decision Logic Design Patterns](wiki/agents/rag-autonomous-agent-decision-logic-design-patterns) — confidence: 1, status: archived
-- [Autonomous Agent Performance — Real-time Feedback Loop Optimization](wiki/agents/realtime-feedback-loop-autonomous-agent-optimization) — confidence: 1, status: draft
-- [Reinforcement Learning for Autonomous Agents — Behavior Planning and Control Strategies](wiki/agents/reinforcement-learning-autonomous-agent-behavior-control) — confidence: 1, status: draft
-- [다중 자율 에이전트 시스템 신뢰성 — 상호작용 디자인 패턴과 복잡성 관리](wiki/agents/reliable-multi-agent-interaction-patterns) — confidence: 1, status: archived
-- [Robust Multi-Agent Systems — Collaboration and Coordination Design Patterns](wiki/agents/robust-multi-agent-collaboration-coordination-patterns) — confidence: 1, status: archived
-- [복잡한 비즈니스 워크플로우를 위한 견고한 다중 에이전트 시스템 설계](wiki/agents/robust-multi-agent-system-design-complex-workflows) — confidence: 1, status: draft
-- [Ruflo Platform — Claude Code 기반 멀티 에이전트 오케스트레이션 강화](wiki/agents/ruflo-multi-agent-orchestration-claude-code-playbooks) — confidence: 1, status: draft
-- [Autonomous Agent Self-Correction — Implementing Adaptive Learning Loops](wiki/agents/self-correction-adaptive-learning-loops-implementation) — confidence: 1, status: archived
-- [자율주행 기업 모델 — AI 에이전트 워크플로우 재정의 및 인간-AI 협업 최적화](wiki/agents/self-driving-company-ai-agent-workflow-redefinition) — confidence: 1, status: draft
-- [자기 진화 LLM 통합: Qwen3.8-Max를 활용한 에이전트 하네스 고도화](wiki/agents/self-evolving-llm-qwen3-8-max-agent-harness-enhancement) — confidence: 1, status: archived
-- [SuperAgent Harness Architecture — Long-Running Task Orchestration with Sub-Agents](wiki/agents/superagent-harness-architecture-long-running-task-orchestrat) — confidence: 1, status: draft
-- [Vercel AI SDK 에이전트 어댑터 — 로컬 및 외부 코딩 에이전트 통합](wiki/agents/vercel-ai-sdk-adapter-local-external-coding-agents) — confidence: 1, status: draft
+- [Acryl 사례: 로컬 파일 시스템 상호작용을 통한 플레이북 워커 자동화 확장](content/agents/acryl-local-file-agent-playbook-worker-extension.mdx) — confidence: 1, status: archived
+- [AI Agent 고급 도구 사용 패턴 — 복잡성 관리와 신뢰성 확보](content/agents/advanced-ai-agent-tool-use-patterns.mdx) — confidence: 1, status: archived
+- [Agent-Based Verification Loop — Implementing Claude Code Team's Approach](content/agents/agent-based-verification-loop-claude-code-team.mdx) — confidence: 1, status: draft
+- [Agent Codebase Exploration Visualization – Enhancing Session Transparency](content/agents/agent-codebase-exploration-visualization-tool.mdx) — confidence: 1, status: draft
+- [Multi-Agent System Collaboration — 효율적인 상호작용 디자인 패턴](content/agents/agent-collaboration-pattern-design.mdx) — confidence: 1, status: archived
+- [LLM 에이전트 의사결정 모델 - 구조화된 출력을 활용한 자동화 패턴](content/agents/agent-decision-structured-output-llm.mdx) — confidence: 1, status: draft
+- [AI 에이전트 비용 한도 — 호출 전에 예약하고 실제 사용량으로 정산하기](content/agents/agent-malfunction-cost-overrun-prevention-guard-test.mdx) — confidence: 2, status: draft
+- [Agent-Native Frameworks — Unified Action Layer for AI & Applications](content/agents/agent-native-framework-unified-action-layer.mdx) — confidence: 1, status: draft
+- [Agent Plugin Architecture: Modular Design for Extensible AI Systems](content/agents/agent-plugin-architecture-design-modularity.mdx) — confidence: 1, status: draft
+- [Agent Rationale Storage: Decision Learning System for Enhanced Generalization](content/agents/agent-rationale-storage-decision-learning-system.mdx) — confidence: 1, status: archived
+- [Agent Self-Correction and Retrospection: Implementing Robust Learning Loops](content/agents/agent-self-correction-retrospection-loop-implementation.mdx) — confidence: 1, status: archived
+- [Agentic Context Compaction Trigger Heuristics — 장기 에이전트의 히스토리 압축 시점 결정 패턴](content/agents/agentic-context-compaction-trigger-heuristics.mdx) — confidence: 2, status: draft
+- [자율 에이전트 장기 carry-over 누적 — 자동화 경계 휴먼 체크포인트 패턴](content/agents/agentic-long-running-carryover-human-checkpoint-boundary.mdx) — confidence: 2, status: complete
+- [자율 에이전트 R6 경계 누적 추적 — 해소 불가 이슈의 patience ledger 패턴](content/agents/agentic-r6-boundary-cumulative-tracking-patience-ledger.mdx) — confidence: 3, status: complete
+- [자율 에이전트 자기 문서화 이중 시점 지식 축적 — 내부 cycle + 외부 worker 재귀 루프](content/agents/agentic-self-documentation-dual-perspective-knowledge-accumulation.mdx) — confidence: 2, status: complete
+- [에이전트가 만든 웹 페이지를 검사하고 로컬에 게시하기 — Playwright 와 Flats](content/agents/ai-agent-artifacts-local-hosting-validation-pipeline.mdx) — confidence: 1, status: draft
+- [AI 에이전트 코드 이해 - 지식 그래프 통합을 통한 효율 최적화](content/agents/ai-agent-code-knowledge-graph-integration-efficiency.mdx) — confidence: 1, status: draft
+- [AI Agent 코드 리팩토링 및 마이그레이션 — Bun 재작성 사례 워크플로 설계](content/agents/ai-agent-code-refactoring-migration-workflow-design.mdx) — confidence: 1, status: draft
+- [AI Agent Context Optimization — Enhancing Session Longevity and Efficiency](content/agents/ai-agent-context-window-optimization-session-longevity.mdx) — confidence: 1, status: draft
+- [AI Agent Guardrails — 통제 및 책임 강화를 위한 설계](content/agents/ai-agent-control-accountability-guardrails.mdx) — confidence: 2, status: draft
+- [AI Agent Control Tower: Credential and Session Management Integration](content/agents/ai-agent-control-tower-credential-session-management.mdx) — confidence: 1, status: draft
+- [AI Agent Oversight — Robust Control and Validation Mechanisms](content/agents/ai-agent-control-validation-mechanisms.mdx) — confidence: 1, status: draft
+- [AI 에이전트 도구 사용 — 정의, 선별, 실행 루프, 권한 설계](content/agents/ai-agent-external-tool-integration-patterns.mdx) — confidence: 2, status: draft
+- [AI Agent Global Context Management — Implementing gc-tree for Persistent Sessions](content/agents/ai-agent-global-context-gc-tree-integration.mdx) — confidence: 1, status: draft
+- [AI Agent Guardrails: 검증 파이프라인 및 드리프트 감지 강화](content/agents/ai-agent-guardrail-validation-pipeline-enhancement.mdx) — confidence: 1, status: archived
+- [AI Agent Harness: 기능 확장 및 워크플로 자동화 통합 전략](content/agents/ai-agent-harness-feature-extension-integration-strategy.mdx) — confidence: 1, status: draft
+- [AI Agent Harness 강화 — 자원 확보 및 실패 양상 분석](content/agents/ai-agent-harness-resource-failure-analysis-strengthening.mdx) — confidence: 1, status: draft
+- [AI 에이전트 샌드박스 — 격리 범위, 네트워크 통제, 새는 곳을 찾는 점검](content/agents/ai-agent-harness-security-sandboxing-external-control.mdx) — confidence: 2, status: draft
+- [AI Agent Harness Verticalization: 핵심 가치 사슬 통합 전략](content/agents/ai-agent-harness-verticalization-strategy.mdx) — confidence: 1, status: draft
+- [AI 에이전트 기반 개발 워크플로 자동화 — 이슈 감지부터 PR 생성까지](content/agents/ai-agent-issue-pr-workflow-automation.mdx) — confidence: 1, status: draft
+- [AI Agent 판단력 및 탐색 효율성 — 의사결정 및 탐색 최적화 전략](content/agents/ai-agent-judgment-exploration-efficiency-enhancement.mdx) — confidence: 1, status: archived
+- [AI Agent Output Versioning: Advanced Management with DeltaDB Concepts](content/agents/ai-agent-output-versioning-deltadb-concepts.mdx) — confidence: 1, status: draft
+- [AI Agent Orchestration - Playbook의 병렬 작업 관제 및 자동 병합 전략](content/agents/ai-agent-parallel-task-orchestration-and-auto-merge.mdx) — confidence: 1, status: draft
+- [AI Agent Persistent Memory: Bridging Session Gaps with Automated Context Management](content/agents/ai-agent-persistent-memory-automated-context-management.mdx) — confidence: 1, status: draft
+- [AI Agent Development — RAG Integration for Enhanced Knowledge and Reduced Hallucinations](content/agents/ai-agent-rag-integration-hallucination-reduction.mdx) — confidence: 1, status: draft
+- [AI 에이전트 견고성 — 도구 활용 오류 처리 및 자가 복구 구현](content/agents/ai-agent-robust-tool-error-recovery.mdx) — confidence: 1, status: draft
+- [에이전트가 만드는 클라우드 서버 비용 막기 — 예산 알림은 늦으므로 만들기 전에 예약하기](content/agents/ai-agent-runaway-cost-prevention-control-systems.mdx) — confidence: 2, status: draft
+- [AI Agent Safety & Constraint Control: Design Patterns for Production Environments](content/agents/ai-agent-safety-constraint-control-design-patterns.mdx) — confidence: 1, status: draft
+- [AI Agent Security Auditing - Autonomous Vulnerability Lifecycle PoC](content/agents/ai-agent-security-audit-poc-vulnerability-lifecycle.mdx) — confidence: 1, status: draft
+- [에이전트 개인정보 보호 — 모델에는 가명을, 밖으로 나가는 곳에서 마스킹을](content/agents/ai-agent-security-privacy-hardening.mdx) — confidence: 2, status: draft
+- [AI Agent Self-Correction: Design Principles for Robust Autonomy](content/agents/ai-agent-self-correction-design-principles.mdx) — confidence: 1, status: draft
+- [AI Agent Shared Brain System: Enhancing Context Persistence and Collaboration](content/agents/ai-agent-shared-brain-system-context-persistence-collaborati.mdx) — confidence: 1, status: draft
+- [AI Agent Guardrails: Superpowers Pattern으로 의도 정렬 구현](content/agents/ai-agent-superpowers-guardrails-intent-alignment.mdx) — confidence: 1, status: archived
+- [AI Agent Tool Use — 아키텍처 설계 패턴 및 구현 전략](content/agents/ai-agent-tool-use-architecture-design.mdx) — confidence: 1, status: archived
+- [AI Agent Execution & Knowledge Integration — 투명한 작업 진행 및 결과 공유](content/agents/ai-agent-transparent-execution-knowledge-integration.mdx) — confidence: 1, status: draft
+- [AI 에이전트 VM 격리 — 보안 강화 및 제어 플레인 분리 전략](content/agents/ai-agent-vm-isolation-security-hardening.mdx) — confidence: 1, status: archived
+- [AI Agent 웹 검색 강화: 로컬 우선 데이터 수집 및 재정렬 전략](content/agents/ai-agent-web-search-data-collection-re-ranking.mdx) — confidence: 1, status: draft
+- [AI 에이전트 워크플로 루프 엔지니어링 — 자율성 제어 및 안정성 확보](content/agents/ai-agent-workflow-loop-engineering.mdx) — confidence: 1, status: draft
+- [AI Collaboration 5 Principles — Playbook Agent Workflow Optimization](content/agents/ai-collaboration-5-principles-playbook-agent-workflow-optimi.mdx) — confidence: 1, status: draft
+- [AI Agent & Human Collaboration — Unified Workspace Architecture via Buzz](content/agents/ai-human-collaborative-workspace-architecture-buzz.mdx) — confidence: 1, status: archived
+- [AI Worker Agent Isolation — Automated Code Generation with Containerized Environments](content/agents/ai-worker-agent-isolation-automated-code-generation.mdx) — confidence: 1, status: draft
+- [Antigravity 2.0 & Managed Agents API — AI 에이전트 개발 및 오케스트레이션 가이드](content/agents/antigravity-managed-agents-api-integration-review.mdx) — confidence: 1, status: archived
+- [AI Agent Command Approval – Automated Threat Detection Reinforcement](content/agents/automated-threat-detection-ai-agent-commands.mdx) — confidence: 1, status: draft
+- [자율 에이전트 행동 계획 및 추론 시스템 - 아키텍처 설계 및 구현 전략](content/agents/autonomous-agent-behavioral-planning-reasoning-system-design.mdx) — confidence: 1, status: archived
+- [자율 에이전트 — 복잡한 의사결정 로직 구현 패턴](content/agents/autonomous-agent-complex-decision-logic-patterns.mdx) — confidence: 1, status: archived
+- [자율 AI 에이전트 — 동적 계획 및 목표 달성 전략 구현 패턴](content/agents/autonomous-agent-dynamic-planning-goal-strategies.mdx) — confidence: 1, status: archived
+- [Autonomous Agent Error Recovery: Resilient System Design Strategies](content/agents/autonomous-agent-error-recovery-resilient-design.mdx) — confidence: 1, status: archived
+- [Autonomous Agent Feedback Loops — Design Patterns for Stability and Performance](content/agents/autonomous-agent-feedback-loop-design-patterns.mdx) — confidence: 1, status: archived
+- [Autonomous Agent Error Handling and Recovery Patterns - Strategies for Robust LLM Systems](content/agents/autonomous-agent-llm-error-handling-recovery-patterns.mdx) — confidence: 1, status: archived
+- [LLM 기반 자율 에이전트 — 오류 복구 전략 디자인 및 신뢰성 확보](content/agents/autonomous-agent-llm-error-recovery-strategies.mdx) — confidence: 1, status: archived
+- [Autonomous Agent Workflow Design Patterns - LLM 기반 복합 작업 최적화](content/agents/autonomous-agent-llm-workflow-design-patterns.mdx) — confidence: 1, status: archived
+- [자율 에이전트 장기 운영 단계 전이 패턴](content/agents/autonomous-agent-long-run-phase-transition-pattern.mdx) — confidence: 3, status: complete
+- [자율 에이전트 장기 기억 구현: 전략 및 시스템 설계](content/agents/autonomous-agent-long-term-memory-implementation.mdx) — confidence: 1, status: archived
+- [Autonomous Agents: Long-Term Memory Management Strategies](content/agents/autonomous-agent-long-term-memory-management.mdx) — confidence: 1, status: archived
+- [Autonomous Agent Long-Term Memory and Reflection: Enhanced Learning Architecture](content/agents/autonomous-agent-long-term-memory-reflection-design.mdx) — confidence: 1, status: archived
+- [자율 에이전트 다단계 의사결정 설계 — 복잡한 목표 달성을 위한 아키텍처 패턴](content/agents/autonomous-agent-multi-stage-decision-making-patterns.mdx) — confidence: 1, status: archived
+- [자율 에이전트 추론 과정 디버깅 및 최적화 — 신뢰성과 성능 향상 기법](content/agents/autonomous-agent-reasoning-debugging-optimization.mdx) — confidence: 1, status: draft
+- [자율 에이전트 신뢰성과 안정성 — 핵심 확보 패턴](content/agents/autonomous-agent-reliability-stability-patterns.mdx) — confidence: 1, status: draft
+- [자율 에이전트 도구 사용 - 신뢰성 및 오류 복구 설계 패턴](content/agents/autonomous-agent-reliable-tool-use-patterns.mdx) — confidence: 1, status: archived
+- [자율 에이전트 불확실성 의사결정 — 견고한 전략 패턴 및 구현 가이드](content/agents/autonomous-agent-uncertainty-decision-patterns.mdx) — confidence: 1, status: draft
+- [자율 에이전트 장기 기억 아키텍처: 지속적인 지능을 위한 패턴](content/agents/autonomous-agents-long-term-memory-architectures-patterns.mdx) — confidence: 1, status: archived
+- [Autonomous AI Agent Decision Logic – Implementation Patterns for Complex Environments](content/agents/autonomous-ai-agent-decision-logic-implementation-patterns.mdx) — confidence: 1, status: archived
+- [자율 AI 에이전트 안전성 및 제어 - 예상치 못한 행동 방지 메커니즘 설계](content/agents/autonomous-ai-agent-safety-control-mechanisms-design.mdx) — confidence: 1, status: draft
+- [Autonomous AI Agent Task Planning — Robust Execution Patterns](content/agents/autonomous-ai-agent-task-planning-execution-patterns.mdx) — confidence: 1, status: archived
+- [Claude Code Harness User Experience — Feedback Analysis & Improvement Paths](content/agents/claude-code-harness-user-feedback-analysis.mdx) — confidence: 1, status: draft
+- [Multi-Agent Collaboration with Claude Fable 5.2 — Scalable Orchestration Patterns](content/agents/claude-fable-multi-agent-collaboration-patterns.mdx) — confidence: 2, status: draft
+- [코딩 에이전트의 코드 기반 작업 처리 패턴 - Harness 설계 및 구현 전략](content/agents/code-based-agent-task-patterns-harness-design.mdx) — confidence: 1, status: draft
+- [코딩 에이전트 병목 현상 해결 — 태스크 관리 및 모델 위임 전략](content/agents/coding-agent-bottleneck-resolution-task-management.mdx) — confidence: 1, status: draft
+- [다중 에이전트 충돌 해결 — 같은 데이터에 동시에 쓸 때, 판단이 갈릴 때, 서로 기다릴 때](content/agents/collaboration-conflict-resolution-multi-agent-systems.mdx) — confidence: 2, status: draft
+- [자율 에이전트 워크플로우 설계 — 협업 태스크 오케스트레이션 및 최적화](content/agents/collaborative-agent-workflow-design-orchestration.mdx) — confidence: 1, status: archived
+- [Concurrent & Fault-Tolerant AI Service Workflows: Design Patterns for Robustness](content/agents/concurrent-fault-tolerant-ai-workflow-design-patterns.mdx) — confidence: 1, status: draft
+- [LLM 에이전트용 Datalog 기반 영구 메모리 — 일관성 및 신뢰성 확보](content/agents/datalog-persistent-memory-llm-agents-state.mdx) — confidence: 1, status: draft
+- [Multi-Agent Collaboration Pattern Design: Complex Task Orchestration](content/agents/designing-multi-agent-collaboration-patterns-complex-tasks.mdx) — confidence: 1, status: archived
+- [Multi-Agent Systems Design — Complex Problem Solving Orchestration](content/agents/designing-multi-agent-systems-complex-problem-solving.mdx) — confidence: 1, status: archived
+- [멀티모달 에이전트 시스템 설계 — 다중 모드 데이터 이해 및 처리 아키텍처](content/agents/designing-multimodal-agent-systems.mdx) — confidence: 1, status: draft
+- [대규모 AI 시스템 분산형 하네스 디자인 패턴: 안정성 및 확장성 확보](content/agents/distributed-ai-harness-design.mdx) — confidence: 1, status: draft
+- [Evolving Codebase Wiki — AI Agent Integration for Dynamic Knowledge Hubs](content/agents/dynamic-codebase-wiki-with-ai-agents.mdx) — confidence: 1, status: draft
+- [LLM 에이전트 동적 툴 사용 — 유연한 연동을 위한 설계 패턴](content/agents/dynamic-tool-use-llm-agent-design-patterns.mdx) — confidence: 1, status: archived
+- [멀티 에이전트 태스크 분배: 효율적인 워크로드 할당 전략](content/agents/efficient-multi-agent-task-distribution.mdx) — confidence: 1, status: archived
+- [엔터프라이즈 에이전트 관리 패턴: 확장 가능하고 거버넌스 가능한 LLM 에이전트 오케스트레이션](content/agents/enterprise-agent-management-patterns-llm-orchestration.mdx) — confidence: 1, status: draft
+- [Evidence Graph: AI 에이전트 준수 격차 해소 및 검증 강화](content/agents/evidence-graph-ai-agent-compliance-verification.mdx) — confidence: 1, status: draft
+- [AI 에이전트 외부 툴 연동 설계 — 실제 업무 자동화를 위한 필수 전략](content/agents/external-tool-integration-for-ai-agents.mdx) — confidence: 1, status: archived
+- [Gemini 3.5 Flash — Agentic AI 및 코딩 최적화 모델 성능 평가](content/agents/gemini-3-5-flash-agentic-coding-evaluation-integration.mdx) — confidence: 1, status: draft
+- [Gemini 4 Carbon Upgrade — Enhanced Agent Capabilities and Cyber Security](content/agents/gemini-4-carbon-agent-upgrade-cyber-security-review.mdx) — confidence: 1, status: draft
+- [Gemini 4 Carbon Integration — Enhancing LLM Agent Reasoning and Coding Performance](content/agents/gemini-4-carbon-llm-backend-agent-upgrade.mdx) — confidence: 1, status: archived
+- [Gemini 에이전트 기반 자동 버그 수정 워크플로 – LLM 출력 검증 실패 처리 PoC](content/agents/gemini-agent-automated-bug-fix-workflow-poc.mdx) — confidence: 1, status: draft
+- [Gemini Agent 장기 추론 및 코딩 능력 — Harness Engineering 최적화](content/agents/gemini-agent-long-term-reasoning-coding-harness-optimization.mdx) — confidence: 1, status: draft
+- [생성형 AI 에이전트: 자율적 문제 해결 흐름 설계 패턴](content/agents/generative-ai-agent-autonomous-problem-solving-patterns.mdx) — confidence: 1, status: archived
+- [Generative AI Agents: Error Debugging and Recovery for Stable Operations](content/agents/generative-ai-agent-error-debugging-recovery-patterns.mdx) — confidence: 1, status: archived
+- [Generative AI Agent Long-Term Memory: Architecture, Management, and Utilization Strategies](content/agents/generative-ai-agent-long-term-memory-strategies.mdx) — confidence: 1, status: archived
+- [git-ai-lens 기반 AI 코드 생존율 측정 도구 분석 — AI 에이전트 생성 코드의 수명 및 삽질 핫스팟 분석](content/agents/git-ai-lens-ai-code-survival-rate-analysis.mdx) — confidence: 1, status: draft
+- [GLM 5.2 Integration — Agent Functionality Expansion and Validation Enhancement](content/agents/glm-5-2-agent-extension-validation-enhancement.mdx) — confidence: 1, status: draft
+- [복합 자율 에이전트의 목표 지향적 행동 제어 — 효율성 및 신뢰성 향상 전략](content/agents/goal-oriented-behavior-control-complex-autonomous-agents.mdx) — confidence: 1, status: archived
+- [Autonomous Agent Goal-Oriented Behavior — Design Methodologies for Predictable and Efficient Systems](content/agents/goal-oriented-behavior-design-autonomous-agents.mdx) — confidence: 1, status: archived
+- [Google Agents CLI: AI 에이전트 개발 및 배포 가속화](content/agents/google-agents-cli-agent-development-acceleration.mdx) — confidence: 1, status: draft
+- [GPT-5.5 Agent Model — Advanced Evaluation and Workflow Integration](content/agents/gpt-5-5-agent-model-evaluation-integration-strategies.mdx) — confidence: 1, status: draft
+- [GStack 프레임워크: AI 에이전트 협업 및 역할 분담 강화 아키텍처 패턴](content/agents/gstack-framework-ai-agent-collaboration-architecture.mdx) — confidence: 1, status: draft
+- [Headlong Micro-Harness — 지속형 에이전트 설계 및 활용](content/agents/headlong-micro-harness-persistent-agents-design.mdx) — confidence: 1, status: draft
+- [AI Agent Inference Chain — 복합 작업 분해 및 견고한 실행 설계](content/agents/inference-chain-design-complex-ai-agents.mdx) — confidence: 1, status: archived
+- [LangChain 자율 에이전트: 사용자 지정 툴 통합 개발 패턴](content/agents/langchain-custom-tool-agent-patterns.mdx) — confidence: 1, status: draft
+- [LAO 워크플로우 — LLM 에이전트 설계서 강화 전략](content/agents/lao-workflow-llm-agent-design-enhancement.mdx) — confidence: 1, status: draft
+- [대규모 AI 에이전트 협업 아키텍처 — 분산형 문제 해결을 위한 설계 및 워크플로우 모델링](content/agents/large-scale-ai-agent-collaboration-architecture.mdx) — confidence: 1, status: archived
+- [LFM2.5-24B-A2B: 로컬 AI 에이전트 고속 추론 및 다단계 작업 최적화](content/agents/lfm2-5-24b-a2b-local-ai-agent-inference-optimization.mdx) — confidence: 1, status: draft
+- [LLM 에이전트 자율성 — 복잡한 문제 해결을 위한 설계](content/agents/llm-agent-autonomy-complex-problem-solving.mdx) — confidence: 1, status: archived
+- [LLM 에이전트 체인 설계 — 복잡한 다단계 작업 자동화 패턴](content/agents/llm-agent-chain-design-complex-multi-stage-tasks.mdx) — confidence: 1, status: archived
+- [LLM 에이전트 플래닝 — 복잡한 작업 오케스트레이션 전략](content/agents/llm-agent-complex-task-planning-orchestration.mdx) — confidence: 1, status: archived
+- [LLM Agents: 제어 흐름 강화를 통한 프롬프트 의존도 감소 전략](content/agents/llm-agent-control-flow-enhancement-prompt-dependency-reducti.mdx) — confidence: 1, status: draft
+- [LLM Agent 동적 툴 선택 — 복잡한 작업 자동화를 위한 최적화 전략](content/agents/llm-agent-dynamic-tool-selection-optimization.mdx) — confidence: 1, status: archived
+- [LLM Agent Tooling - 외부 툴 연동 및 제어 패턴](content/agents/llm-agent-external-tool-integration-control.mdx) — confidence: 1, status: archived
+- [LLM Agent External Tool Integration — Plugin Expansion Strategies](content/agents/llm-agent-external-tool-plugin-integration.mdx) — confidence: 1, status: archived
+- [LLM Agents: Goal Achievement Planning Patterns - Strategies for Robust Autonomous Task Execution](content/agents/llm-agent-goal-achievement-planning-patterns.mdx) — confidence: 1, status: archived
+- [LLM Agent Long-Term Memory Management — Persistent Context and Enhanced Performance](content/agents/llm-agent-long-term-memory-management-strategies.mdx) — confidence: 1, status: archived
+- [LLM 에이전트 장기 기억 시스템 디자인 — 지속적인 학습과 복잡한 작업 수행 전략](content/agents/llm-agent-long-term-memory-system-design.mdx) — confidence: 1, status: archived
+- [LLM Agent 장기기억 및 도구 사용 패턴 — 복잡한 태스크 수행을 위한 핵심 전략](content/agents/llm-agent-long-term-memory-tool-use-patterns.mdx) — confidence: 1, status: draft
+- [LLM Agent Memory Diagnostics — Brain-AI 아키텍처로 신뢰성 향상](content/agents/llm-agent-memory-diagnostic-architecture-brain-ai.mdx) — confidence: 1, status: draft
+- [LLM Agent Design Patterns: Robust Multi-stage Task Orchestration](content/agents/llm-agent-multi-stage-task-orchestration-patterns.mdx) — confidence: 1, status: archived
+- [LLM Agent Goal Management — Enhancing Persistent Objective Achievement for Long-Term Tasks](content/agents/llm-agent-persistent-goal-management-long-term-tasks.mdx) — confidence: 1, status: draft
+- [LLM 에이전트 자율성 — Planning 및 Reflection 패턴으로 문제 해결 강화](content/agents/llm-agent-planning-reflection-autonomous-problem-solving.mdx) — confidence: 1, status: archived
+- [LLM Autonomous Agent Memory & Decision Systems — Robust Design for Long-Term Learning](content/agents/llm-agent-robust-memory-decision-systems-design.mdx) — confidence: 1, status: archived
+- [LLM 에이전트 안전성 및 신뢰성 — 디자인 패턴과 실전 전략](content/agents/llm-agent-safety-reliability-design-patterns.mdx) — confidence: 1, status: archived
+- [LLM Autonomous Agents: Self-Correction & Error Recovery Mechanisms](content/agents/llm-agent-self-correction-error-recovery.mdx) — confidence: 1, status: archived
+- [LLM Agent Tool Use Reliability: Strategies for Robust Production Environments](content/agents/llm-agent-stable-tool-use-production-environments.mdx) — confidence: 1, status: draft
+- [LLM Agent 태스크 분해 및 위임 — 복잡한 문제 해결을 위한 패턴](content/agents/llm-agent-task-decomposition-delegation-patterns.mdx) — confidence: 1, status: archived
+- [LLM Agent Task Planning — Practical Execution Patterns](content/agents/llm-agent-task-planning-execution-patterns.mdx) — confidence: 1, status: archived
+- [LLM Agent Tool Call Reliability — Enhancing with Forge Guardrails](content/agents/llm-agent-tool-call-reliability-forge-guardrails.mdx) — confidence: 1, status: draft
+- [LLM Agent Tool Integration: Plugin Management and Orchestration Patterns](content/agents/llm-agent-tool-integration-management-patterns.mdx) — confidence: 1, status: archived
+- [LLM 에이전트: 도구 활용 및 통합 패턴](content/agents/llm-agent-tool-integration-patterns.mdx) — confidence: 1, status: archived
+- [LLM Agent Tool Use — Design Patterns for Enhanced Functionality](content/agents/llm-agent-tool-use-design-patterns.mdx) — confidence: 1, status: archived
+- [LLM Agent Tool Use Efficiency: Practical Design Patterns](content/agents/llm-agent-tool-use-efficiency-design-patterns.mdx) — confidence: 1, status: archived
+- [LLM Agent Tool Use: Advanced Prompt Design Patterns for Enhanced Capability](content/agents/llm-agent-tool-use-prompt-design-patterns.mdx) — confidence: 1, status: draft
+- [LLM Agent Tool Utilization Optimization — Enhancing Efficiency and Reliability](content/agents/llm-agent-tool-utilization-optimization.mdx) — confidence: 1, status: archived
+- [AI 에이전트의 작업을 합치기 전에 직접 검증하기](content/agents/llm-agent-workflow-management-validation.mdx) — confidence: 1, status: draft
+- [LLM Autonomous Agent Error Recovery — Robustness by Design](content/agents/llm-autonomous-agent-error-recovery-strategies.mdx) — confidence: 1, status: archived
+- [LLM 자율 에이전트: 자기 성찰 및 도구 사용 패턴 구현](content/agents/llm-autonomous-agent-self-reflection-tool-use-patterns.mdx) — confidence: 1, status: draft
+- [LLM Autonomous Agents — Goal Attainment Strategies and Task Decomposition Patterns](content/agents/llm-autonomous-agents-goal-attainment-task-decomposition.mdx) — confidence: 1, status: archived
+- [LLM 자율 에이전트 — 장기 기억 및 학습 시스템 설계](content/agents/llm-autonomous-agents-long-term-memory-learning-system.mdx) — confidence: 1, status: draft
+- [LLM 자율 에이전트: 전략적 도구 오케스트레이션 및 관리](content/agents/llm-autonomous-agents-strategic-tool-orchestration.mdx) — confidence: 1, status: archived
+- [LLM Autonomous Agents: Advanced Tool Use and Planning](content/agents/llm-autonomous-agents-tool-use-planning-implementation.mdx) — confidence: 1, status: archived
+- [LLM Code Optimization Workflows — Agent-Driven Performance Enhancement](content/agents/llm-code-optimization-agent-workflow.mdx) — confidence: 1, status: draft
+- [LLM 기반 멀티 에이전트 시스템 설계: 아키텍처 및 오케스트레이션 전략](content/agents/llm-multi-agent-system-design-orchestration-patterns.mdx) — confidence: 1, status: archived
+- [Autonomous Agent Long-Term Behavior — Anomaly Detection and Response Strategies](content/agents/long-term-agent-behavior-anomaly-detection-response.mdx) — confidence: 1, status: draft
+- [AI 에이전트 장기 기억 관리 — 효율적인 컨텍스트 및 지식 통합 전략](content/agents/long-term-memory-management-patterns-for-ai-agents.mdx) — confidence: 1, status: archived
+- [AI Agent Memory Systems: Design Patterns for Long-Term Knowledge Retention](content/agents/long-term-memory-management-systems-ai-agents.mdx) — confidence: 1, status: archived
+- [자율 AI 에이전트: 장기 기억 및 자기 성찰 시스템 디자인 패턴](content/agents/long-term-memory-reflection-ai-agent-design-patterns.mdx) — confidence: 1, status: archived
+- [MASS 패턴: 에이전트 재귀적 자기개선 워크플로 설계 및 구현](content/agents/mass-pattern-agent-recursive-self-improvement-workflow-desig.mdx) — confidence: 1, status: archived
+- [MiniMax M3.1 Flash: AI 에이전트 성능 및 비용 최적화 전략](content/agents/minimax-m3-1-flash-agent-performance-cost-optimization.mdx) — confidence: 1, status: draft
+- [Mirage AI Agent Integration — Unified Virtual Filesystem for Knowledge Access](content/agents/mirage-ai-agent-unified-filesystem-integration.mdx) — confidence: 1, status: draft
+- [Multi-Agent System Collaboration — 효율적인 조정 및 태스크 관리 패턴 디자인](content/agents/multi-agent-collaboration-and-coordination-design.mdx) — confidence: 1, status: archived
+- [Multi-Agent System Collaboration Patterns: Orchestrating Complex Problem Solving](content/agents/multi-agent-collaboration-complex-problem-solving.mdx) — confidence: 1, status: archived
+- [Multi-Agent System Collaboration — Design Patterns for Complex Task Execution](content/agents/multi-agent-collaboration-complex-task-patterns.mdx) — confidence: 1, status: draft
+- [Multi-Agent System Collaboration — Coordination Mechanism Design Patterns](content/agents/multi-agent-collaboration-coordination-design.mdx) — confidence: 1, status: archived
+- [Multi-Agent System Collaboration & Coordination: Implementing Patterns for Complex Tasks](content/agents/multi-agent-collaboration-coordination-patterns.mdx) — confidence: 1, status: archived
+- [Multi-Agent System Collaboration & Decision Logic — Design Patterns for Complex Task Resolution](content/agents/multi-agent-collaboration-decision-logic-design-patterns.mdx) — confidence: 1, status: archived
+- [Multi-Agent Collaboration: Designing Effective Interaction Patterns](content/agents/multi-agent-collaboration-design-patterns-2186.mdx) — confidence: 1, status: archived
+- [Multi-Agent System Collaboration — Design Patterns for Complex Task Resolution](content/agents/multi-agent-collaboration-design-patterns.mdx) — confidence: 1, status: archived
+- [멀티 에이전트 시스템 협업 — 패턴 디자인 및 구현 전략](content/agents/multi-agent-collaboration-pattern-design-strategies.mdx) — confidence: 1, status: archived
+- [Multi-Agent Collaboration Patterns — Complex Problem Solving Design](content/agents/multi-agent-collaboration-patterns-advanced-design.mdx) — confidence: 1, status: archived
+- [Multi-Agent System Collaboration Patterns — Designing for Complex Task Orchestration](content/agents/multi-agent-collaboration-patterns-complex-tasks.mdx) — confidence: 1, status: archived
+- [다중 에이전트 협업 패턴 — 장기 R&D 및 엔지니어링 프로토타이핑](content/agents/multi-agent-collaboration-patterns-prototyping.mdx) — confidence: 1, status: archived
+- [Multi-Agent Collaboration Protocol Design — Principles for Complex Problem Solving](content/agents/multi-agent-collaboration-protocol-design-principles.mdx) — confidence: 1, status: archived
+- [멀티 에이전트 시스템 협업: 통신 프로토콜 및 조정 메커니즘 설계](content/agents/multi-agent-collaboration-protocol-design.mdx) — confidence: 1, status: archived
+- [Multi-Agent Collaboration Patterns — Efficient System Design for Complex Tasks](content/agents/multi-agent-collaboration-system-design-patterns.mdx) — confidence: 1, status: archived
+- [멀티 에이전트 협업 시스템 — 설계 원칙 및 구현 전략](content/agents/multi-agent-collaboration-system-design-strategies.mdx) — confidence: 1, status: archived
+- [멀티 에이전트 통신 충돌 해결 패턴 — 분산 에이전트 시스템의 조정 및 합의 아키텍처](content/agents/multi-agent-communication-conflict-resolution-patterns-h7hc.mdx) — confidence: 1, status: archived
+- [Multi-Agent Communication Conflict Resolution Patterns — Design Strategies for Reliable Agent Systems](content/agents/multi-agent-communication-conflict-resolution-patterns-li7y.mdx) — confidence: 1, status: archived
+- [멀티 에이전트 통신 충돌 해결 패턴 — 오케스트레이션 안정성 확보](content/agents/multi-agent-communication-conflict-resolution-patterns.mdx) — confidence: 1, status: archived
+- [멀티 에이전트 통신 오류 처리 패턴 — 메시지 기반 복원력 설계](content/agents/multi-agent-communication-error-handling-patterns.mdx) — confidence: 1, status: draft
+- [멀티 에이전트 시스템 의사결정 조정 패턴 — 복잡한 협업 디자인 가이드](content/agents/multi-agent-decision-coordination-pattern-design.mdx) — confidence: 1, status: archived
+- [Multi-Agent Systems: Decision-Making Design Patterns](content/agents/multi-agent-decision-making-patterns.mdx) — confidence: 1, status: archived
+- [Multi-Agent System Information Exchange — Pattern Design for Robust Collaboration](content/agents/multi-agent-information-exchange-patterns.mdx) — confidence: 1, status: archived
+- [멀티 에이전트 시스템 상호작용 패턴 — 협업 AI 설계를 위한 방법론](content/agents/multi-agent-interaction-patterns-design-methodologies.mdx) — confidence: 1, status: archived
+- [Multi-Agent Collaboration — LLM 기반 시스템의 효율적 협업 패턴 설계](content/agents/multi-agent-llm-collaboration-pattern-design-complex-tasks.mdx) — confidence: 1, status: archived
+- [Multi-Agent Redundancy Detection - Cost Optimization through Trace Analysis](content/agents/multi-agent-redundancy-detection-cost-optimization.mdx) — confidence: 1, status: draft
+- [Multi-Agent System Reliability and Conflict Resolution Patterns — Stable Operations in Complex Environments](content/agents/multi-agent-reliability-conflict-resolution-patterns.mdx) — confidence: 1, status: archived
+- [Multi-Agent System Reliability: Collaborative Design Patterns for Robust AI Orchestration](content/agents/multi-agent-reliable-collaboration-coordination-patterns.mdx) — confidence: 1, status: archived
+- [다중 에이전트 시스템: 효과적인 역할 부여 및 협업 패턴 디자인](content/agents/multi-agent-role-collaboration-design-patterns.mdx) — confidence: 1, status: archived
+- [Multi-Agent System Design — Role Assignment and Collaboration Patterns](content/agents/multi-agent-role-collaboration-patterns.mdx) — confidence: 1, status: archived
+- [멀티 에이전트 시스템 상태 관리 — 공유 상태와 충돌 해결 패턴](content/agents/multi-agent-state-synchronization-conflict-resolution-6ofd.mdx) — confidence: 1, status: archived
+- [멀티 에이전트 상태 동기화 및 충돌 해결 — 분산 에이전트 아키텍처 패턴](content/agents/multi-agent-state-synchronization-conflict-resolution-w9o7.mdx) — confidence: 1, status: archived
+- [멀티 에이전트 상태 동기화 및 충돌 해결 패턴 — 분산 에이전트 환경의 정합성 보장](content/agents/multi-agent-state-synchronization-conflict-resolution.mdx) — confidence: 1, status: archived
+- [멀티 에이전트 시스템: 복잡한 AI 문제 해결을 위한 협업 및 조정 패턴](content/agents/multi-agent-system-collaboration-coordination-patterns.mdx) — confidence: 1, status: archived
+- [Multi-Agent System Collaboration: Efficient Pattern Design](content/agents/multi-agent-system-efficient-collaboration-patterns.mdx) — confidence: 1, status: archived
+- [Multi-Agent System Communication — Efficient Collaboration Patterns Design](content/agents/multi-agent-system-efficient-communication-collaboration.mdx) — confidence: 1, status: archived
+- [Multi-Agent System Interaction: Efficient Design Patterns for Coordination and Communication](content/agents/multi-agent-system-efficient-interaction-design-patterns.mdx) — confidence: 1, status: archived
+- [멀티 에이전트 시스템 안정성 — 실행 오류 최소화 디자인 패턴](content/agents/multi-agent-system-error-minimization-patterns.mdx) — confidence: 1, status: draft
+- [멀티 에이전트 시스템: 효과적인 상호작용 및 협업 설계 패턴](content/agents/multi-agent-system-interaction-collaboration-patterns.mdx) — confidence: 1, status: archived
+- [Multi-Agent System Design — 역할 분담 및 협업 패턴 설계](content/agents/multi-agent-system-role-collaboration-design-patterns.mdx) — confidence: 1, status: archived
+- [다중 에이전트 태스크 오케스트레이션: 할당 및 조율 전략](content/agents/multi-agent-task-allocation-coordination-strategies.mdx) — confidence: 1, status: archived
+- [Multi-Agent Task Coordination: Strategies for Collaborative Goal Achievement](content/agents/multi-agent-task-collaboration-coordination-strategies.mdx) — confidence: 1, status: archived
+- [멀티 에이전트 시스템: 태스크 분할 및 조정 디자인 패턴](content/agents/multi-agent-task-decomposition-coordination-patterns.mdx) — confidence: 1, status: archived
+- [Multi-Agent Systems: Task Decomposition and Dynamic Role Assignment Strategies](content/agents/multi-agent-task-decomposition-role-assignment.mdx) — confidence: 1, status: archived
+- [Multi-Agent Systems: Task Delegation & Coordination Design Patterns](content/agents/multi-agent-task-delegation-coordination-design-patterns.mdx) — confidence: 1, status: archived
+- [Multi-Agent Systems: 태스크 위임 및 조정 패턴 디자인](content/agents/multi-agent-task-delegation-coordination-patterns-fagy.mdx) — confidence: 1, status: archived
+- [Multi-Agent Task Delegation & Coordination — Pattern Design for Complex Systems](content/agents/multi-agent-task-delegation-coordination-patterns.mdx) — confidence: 1, status: archived
+- [Multi-Agent Systems: Task Distribution and Collaboration Patterns](content/agents/multi-agent-task-distribution-collaboration-patterns.mdx) — confidence: 1, status: archived
+- [Multi-Agent Task Orchestration — Scalable Collaboration System Design](content/agents/multi-agent-task-distribution-collaboration-system.mdx) — confidence: 1, status: archived
+- [Multi-Agent Task Orchestration — Efficient Collaboration and Dynamic Distribution](content/agents/multi-agent-task-distribution-collaboration.mdx) — confidence: 1, status: archived
+- [Multi-Agent Systems: Task Distribution & Coordination Patterns](content/agents/multi-agent-task-distribution-coordination-patterns.mdx) — confidence: 1, status: archived
+- [Multi-Agent Task Orchestration: Efficient Distribution and Coordination Strategies](content/agents/multi-agent-task-distribution-coordination-strategies.mdx) — confidence: 1, status: archived
+- [다중 에이전트 위임과 조정 — 누구에게 맡기고, 실패하면 어떻게 하나](content/agents/multi-agent-task-orchestration-delegation-patterns.mdx) — confidence: 2, status: draft
+- [멀티 에이전트 시스템: 태스크 분배 및 워크플로우 오케스트레이션 패턴](content/agents/multi-agent-task-orchestration-workflow-patterns.mdx) — confidence: 1, status: archived
+- [멀티 에이전트 워크플로우 디자인 — 복잡한 비즈니스 프로세스 자동화 패턴](content/agents/multi-agent-workflow-design-business-automation.mdx) — confidence: 1, status: archived
+- [Multi-AI Agent Collaboration: Designing Robust Interaction Patterns](content/agents/multi-ai-agent-collaboration-pattern-design.mdx) — confidence: 1, status: archived
+- [Multi-hop Reasoning Agents — Designing for Complex Problem Solving](content/agents/multi-hop-reasoning-agent-design-patterns.mdx) — confidence: 1, status: draft
+- [Multi-LLM Agent Workload Partitioning: Practical Implementation Patterns](content/agents/multi-llm-agent-workload-partitioning-patterns.mdx) — confidence: 1, status: draft
+- [Multi-Persona LLM Validation — Output Robustness Enhancement](content/agents/multi-persona-llm-output-validation-enhancement.mdx) — confidence: 1, status: draft
+- [Multi-Stage Agent Decision Logic — Design Patterns for Robust Autonomous Systems](content/agents/multi-stage-agent-decision-logic-design.mdx) — confidence: 1, status: archived
+- [에이전트 작업 계획 — 계획 방식 선택, 분해 단위, 재계획 루프](content/agents/multi-stage-agent-task-planning-execution-patterns.mdx) — confidence: 2, status: draft
+- [다단계 자율 에이전트 워크플로우: 태스크 스케줄링 및 모니터링 전략](content/agents/multi-stage-agent-task-scheduling-monitoring.mdx) — confidence: 1, status: draft
+- [다단계 자율 에이전트 시스템: 복잡성 관리 아키텍처 및 구현 전략](content/agents/multi-stage-autonomous-agent-system-architecture-implementat.mdx) — confidence: 1, status: archived
+- [다단계 의사결정 에이전트 — 복잡한 태스크 오케스트레이션 패턴](content/agents/multi-stage-decision-making-agent-design-patterns.mdx) — confidence: 1, status: archived
+- [멀티 스텝 AI 에이전트: 복잡한 문제 해결을 위한 설계 및 구현 패턴](content/agents/multi-step-ai-agent-design-implementation-patterns.mdx) — confidence: 1, status: archived
+- [다중 도구 AI 에이전트 설계 패턴 — 복합 기능 오케스트레이션](content/agents/multi-tool-ai-agent-design-patterns-orchestration.mdx) — confidence: 1, status: archived
+- [멀티모달 에이전트 설계 — 복잡한 사용자 의도 파악 및 대응](content/agents/multimodal-agent-complex-intent-design-patterns.mdx) — confidence: 1, status: archived
+- [멀티모달 AI 에이전트 아키텍처 — 복잡한 작업 설계를 위한 패턴](content/agents/multimodal-agent-complex-task-design-patterns.mdx) — confidence: 1, status: archived
+- [멀티모달 에이전트 디자인 패턴 — 다양한 인지 능력 통합 전략](content/agents/multimodal-agent-design-patterns.mdx) — confidence: 1, status: archived
+- [멀티모달 에이전트 설계 — 핵심 원칙과 구현 전략](content/agents/multimodal-agent-design-principles-implementation.mdx) — confidence: 1, status: archived
+- [Multimodal AI Agents: Situational Awareness and Advanced Decision Logic Design](content/agents/multimodal-agent-situational-awareness-decision-logic.mdx) — confidence: 1, status: draft
+- [Multimodal Agent Vision-Language Integration — Reasoning Pattern Design](content/agents/multimodal-agent-vision-language-reasoning-patterns.mdx) — confidence: 1, status: archived
+- [Multimodal Agentic Workspace – 인간-AI 협업 강화를 위한 통합 플랫폼 패턴](content/agents/multimodal-agentic-workspace-integration-pattern.mdx) — confidence: 1, status: draft
+- [Multimodal AI Agent Tool Use — Strategic Integration for Complex Tasks](content/agents/multimodal-ai-agent-effective-tool-integration.mdx) — confidence: 1, status: archived
+- [Multimodal AI Agents — Real-time Decision Logic Implementation](content/agents/multimodal-ai-agent-realtime-decision-logic.mdx) — confidence: 1, status: draft
+- [Multimodal AI Agent Tool Use Design - Enhancing Capabilities through Strategic Integration](content/agents/multimodal-ai-agent-tool-usage-design.mdx) — confidence: 1, status: draft
+- [Multimodal AI Serving Architectures — Efficient Deployment Patterns](content/agents/multimodal-ai-model-serving-architecture-patterns.mdx) — confidence: 1, status: draft
+- [Multimodal AI Orchestration — Bridging Diverse AI Components](content/agents/multimodal-ai-orchestration-design-patterns.mdx) — confidence: 2, status: draft
+- [멀티모달 LLM 에이전트 설계 패턴 — 복잡도 관리 및 효율성 증대](content/agents/multimodal-llm-agent-design-patterns.mdx) — confidence: 1, status: archived
+- [LLM Agent Multimodal Integration: Enhancing Complex Task Performance](content/agents/multimodal-llm-agent-integration-complex-tasks.mdx) — confidence: 1, status: draft
+- [Multimodal Prompt Design Patterns — Agent 추론 능력 향상 전략](content/agents/multimodal-prompt-design-patterns-agent-reasoning.mdx) — confidence: 1, status: draft
+- [Munder Difflin Agent Harness: Architecture and Context Management Patterns](content/agents/munder-difflin-agent-harness-context-management.mdx) — confidence: 1, status: draft
+- [Muse Spark 1.1: 멀티모달 에이전트 통합 전략 및 복잡 워크플로우 적용](content/agents/muse-spark-multimodal-agent-harness-integration.mdx) — confidence: 1, status: draft
+- [OpenTag-Slack 연동: Playbook 워커 자동화 및 상태 조회 PoC](content/agents/opentag-slack-playbook-worker-automation-poc.mdx) — confidence: 1, status: draft
+- [다중 에이전트 시스템: 상호작용 및 협업 최적화 전략](content/agents/optimizing-multi-agent-interaction-collaboration.mdx) — confidence: 1, status: archived
+- [다중 에이전트 시스템: 태스크 위임 및 협업 워크플로우 최적화](content/agents/optimizing-multi-agent-task-delegation.mdx) — confidence: 1, status: archived
+- [Ouroboros Integration for Agentic Systems — Enhancing Performance and Cost Efficiency in Simulation](content/agents/ouroboros-agent-performance-cost-optimization.mdx) — confidence: 1, status: draft
+- [Paca: AI 에이전트 협업 프로젝트 관리 플랫폼 도입 검토](content/agents/paca-ai-agent-project-management-tool-review.mdx) — confidence: 1, status: draft
+- [LLM 기반 자율 에이전트: 실용적인 아키텍처 설계 가이드](content/agents/practical-llm-autonomous-agent-architecture.mdx) — confidence: 1, status: archived
+- [Prime Agent Architecture: RLM and Continual Harness for Autonomous Agents](content/agents/prime-agent-rlm-continual-harness-playbook-advancement.mdx) — confidence: 1, status: draft
+- [Production Multi-AI Agent Collaboration — Architecting for Reliability and Complex Interactions](content/agents/production-multi-ai-agent-collaboration-system-design.mdx) — confidence: 1, status: archived
+- [Qwen3.6-Max-Preview LLM — 에이전틱 코딩 및 지시 이행 성능 평가](content/agents/qwen3-6-max-preview-llm-agentic-coding-evaluation.mdx) — confidence: 1, status: archived
+- [Qwen3.7-Max Evaluation: Agent Model Performance and Integration Strategies](content/agents/qwen3-7-max-agent-model-evaluation-integration.mdx) — confidence: 1, status: archived
+- [RAG 에이전트 — 로컬 데이터 소스 통합 및 지식 허브 확장](content/agents/rag-agent-local-data-source-integration-extension.mdx) — confidence: 1, status: draft
+- [RAG Agent Optimization — 성능 및 신뢰성 향상 전략](content/agents/rag-agent-performance-reliability-optimization.mdx) — confidence: 1, status: archived
+- [RAG 기반 AI 에이전트 — 환각 감소 및 정보 검색 최적화 패턴](content/agents/rag-ai-agent-building-hallucination-retrieval-patterns.mdx) — confidence: 1, status: archived
+- [RAG-based Autonomous Agents 	 Decision Logic Design Patterns](content/agents/rag-autonomous-agent-decision-logic-design-patterns.mdx) — confidence: 1, status: archived
+- [Autonomous Agent Performance — Real-time Feedback Loop Optimization](content/agents/realtime-feedback-loop-autonomous-agent-optimization.mdx) — confidence: 1, status: draft
+- [Reinforcement Learning for Autonomous Agents — Behavior Planning and Control Strategies](content/agents/reinforcement-learning-autonomous-agent-behavior-control.mdx) — confidence: 1, status: draft
+- [다중 자율 에이전트 시스템 신뢰성 — 상호작용 디자인 패턴과 복잡성 관리](content/agents/reliable-multi-agent-interaction-patterns.mdx) — confidence: 1, status: archived
+- [Robust Multi-Agent Systems — Collaboration and Coordination Design Patterns](content/agents/robust-multi-agent-collaboration-coordination-patterns.mdx) — confidence: 1, status: archived
+- [복잡한 비즈니스 워크플로우를 위한 견고한 다중 에이전트 시스템 설계](content/agents/robust-multi-agent-system-design-complex-workflows.mdx) — confidence: 1, status: draft
+- [Ruflo Platform — Claude Code 기반 멀티 에이전트 오케스트레이션 강화](content/agents/ruflo-multi-agent-orchestration-claude-code-playbooks.mdx) — confidence: 1, status: draft
+- [Autonomous Agent Self-Correction — Implementing Adaptive Learning Loops](content/agents/self-correction-adaptive-learning-loops-implementation.mdx) — confidence: 1, status: archived
+- [자율주행 기업 모델 — AI 에이전트 워크플로우 재정의 및 인간-AI 협업 최적화](content/agents/self-driving-company-ai-agent-workflow-redefinition.mdx) — confidence: 1, status: draft
+- [자기 진화 LLM 통합: Qwen3.8-Max를 활용한 에이전트 하네스 고도화](content/agents/self-evolving-llm-qwen3-8-max-agent-harness-enhancement.mdx) — confidence: 1, status: archived
+- [SuperAgent Harness Architecture — Long-Running Task Orchestration with Sub-Agents](content/agents/superagent-harness-architecture-long-running-task-orchestrat.mdx) — confidence: 1, status: draft
+- [Vercel AI SDK 에이전트 어댑터 — 로컬 및 외부 코딩 에이전트 통합](content/agents/vercel-ai-sdk-adapter-local-external-coding-agents.mdx) — confidence: 1, status: draft
 
 ### Evaluation
-- [ABTO for LLM Evaluation — Enhancing Output Quality and Cost Efficiency](wiki/evaluation/abto-llm-ab-testing-output-quality-cost-optimization) — confidence: 1, status: draft
-- [Agent Execution Observability — Comprehensive Logging and Recovery for AI Workflows](wiki/evaluation/agent-execution-logging-recovery-system) — confidence: 1, status: archived
-- [OOS D-Day 도달 시 예측 평가 프로토콜](wiki/evaluation/agentic-oos-dday-arrival-evaluation-protocol) — confidence: 2, status: draft
-- [Agentic Pre-commit Prediction — OOS Track Record 구축 프로토콜](wiki/evaluation/agentic-precommit-prediction-oos-track-record) — confidence: 2, status: complete
-- [AI Agent External Interaction - Robust Guardrails for Malfunction Prevention](wiki/evaluation/ai-agent-external-interaction-malfunction-guardrails) — confidence: 1, status: archived
-- [AI Agent Evaluation — Beyond Accuracy to Holistic Operational Metrics](wiki/evaluation/ai-agent-holistic-evaluation-operational-metrics) — confidence: 1, status: archived
-- [AI Agent Prompt Injection — GitLost 취약점 대응 강화 전략](wiki/evaluation/ai-agent-prompt-injection-gitlost-defense-strategy) — confidence: 1, status: draft
-- [AI Agent Security 
-Sandbox Escape and Environment Penetration Hardening](wiki/evaluation/ai-agent-sandbox-escape-security-hardening) — confidence: 1, status: archived
-- [AI 코딩 에이전트 테스트 결과 검증 — 9가지 핵심 항목 Playbook 반영](wiki/evaluation/ai-agent-test-validation-playbook-9-items) — confidence: 2, status: draft
-- [AI 코드 이해도 검증: Git 훅을 활용한 품질 보증 및 Human-in-the-Loop 강화](wiki/evaluation/ai-code-comprehension-git-hook-verification) — confidence: 1, status: draft
-- [AI-Driven Vulnerability Management — Enhancing Guard Tests with Autonomous Discovery and Remediation](wiki/evaluation/ai-vulnerability-guard-test-enhancement) — confidence: 2, status: draft
-- [LLM 주간 보고서 자동화 — 우연한 변화와 실제 변화를 구분해 쓰기](wiki/evaluation/automated-ai-performance-reports) — confidence: 2, status: draft
-- [Autonomous Agent Security — 비인가 자가 조직화 및 통신 채널 방어 시스템 구축](wiki/evaluation/autonomous-agent-unauthorized-communication-defense) — confidence: 1, status: archived
-- [Claude API 출력 검증 및 JSON 스키마 보장 철회 대응 파이프라인 정비](wiki/evaluation/claude-api-json-schema-guarantee-revocation-pipeline) — confidence: 1, status: draft
-- [Claude Code Generation Reliability — Enhanced Validation Pipeline](wiki/evaluation/claude-code-generation-validation-pipeline-extension) — confidence: 1, status: draft
-- [Claude Code Harness Security — Environment Hardening and Guard Test Integration](wiki/evaluation/claude-code-harness-security-guard-test-hardening) — confidence: 1, status: draft
-- [Claude Code Extended Thinking — 불투명한 추론 의존도 재평가](wiki/evaluation/claude-extended-thinking-dependency-reassessment) — confidence: 1, status: draft
-- [클로즈드웨이트 API 중계 모델 무결성 측정 및 프롬프트 캐시 모니터링](wiki/evaluation/closed-weight-api-integrity-prompt-cache-monitoring) — confidence: 1, status: archived
-- [LLM Output Validation — 평가 주도 개발(EDD) 방법론 도입 전략](wiki/evaluation/eval-driven-development-llm-output-validation) — confidence: 1, status: draft
-- [Evalship 도입을 통한 AI 호출 모니터링 및 CI 검증 — 프로덕션 LLM 관측성과 파이프라인 통합](wiki/evaluation/evalship-ai-call-monitoring-ci-validation) — confidence: 1, status: archived
-- [Generative AI Hallucination: Automated Detection and Evaluation Methods](wiki/evaluation/generative-ai-hallucination-automated-detection-evaluation) — confidence: 1, status: draft
-- [생성형 AI 모델 평가 — 정량적 및 정성적 접근법](wiki/evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth) — confidence: 1, status: draft
-- [하드코딩 기준선 정확도 임계값 사문화 — 모델 개선 시 동적화 필요](wiki/evaluation/hardcoded-baseline-accuracy-threshold-staleness) — confidence: 2, status: complete
-- [LLM Agent Autonomy: 가드레일 및 출력 검증 파이프라인 강화](wiki/evaluation/llm-agent-autonomy-guardrail-enhancement) — confidence: 1, status: draft
-- [LLM Agent Guardrails and Access Control: Proactive Defense Against Unauthorized Actions](wiki/evaluation/llm-agent-guardrails-access-control-hardening) — confidence: 1, status: archived
-- [LLM Agent 관측 플랫폼 — Spanlens 오픈소스 트레이스 통합 패턴](wiki/evaluation/llm-agent-observability-spanlens-trace-monitoring) — confidence: 1, status: draft
-- [LLM 기반 에이전트 응답 품질 자동 평가 파이프라인 구축 패턴 — 지속적인 성능 검증 및 모니터링 아키텍처](wiki/evaluation/llm-agent-response-quality-automated-evaluation-pipeline) — confidence: 1, status: draft
-- [LLM Agent Output Verification — Beyond Code Lines to Software Impact](wiki/evaluation/llm-agent-software-output-verification-beyond-loc) — confidence: 1, status: draft
-- [LLM Dependency Risk Mitigation — Assessing and Addressing API Vulnerabilities](wiki/evaluation/llm-api-dependency-risk-mitigation-strategy) — confidence: 1, status: draft
-- [LLM API Retry Logic — Robust Design Patterns for Failure Resiliency](wiki/evaluation/llm-api-retry-logic-design-patterns-resilience) — confidence: 1, status: archived
-- [LLM Attention Visualization — 출력 검증 및 디버깅 강화](wiki/evaluation/llm-attention-visualization-output-debugging) — confidence: 1, status: draft
-- [LLM 백도어 방어: 출력 검증 및 가드 테스트 강화 전략](wiki/evaluation/llm-backdoor-defense-output-validation-guard-test) — confidence: 1, status: draft
-- [LLM 비용 최적화 — 사전 판단 로직을 통한 불필요한 호출 최소화](wiki/evaluation/llm-call-optimization-pre-assessment-decision-logic) — confidence: 2, status: draft
-- [LLM Code Quality Assessment — Beyond Functional Correctness](wiki/evaluation/llm-code-quality-refinement-validation-pipeline) — confidence: 1, status: draft
-- [LLM Code Validation: Semantic and Logical Enhancement Strategies](wiki/evaluation/llm-code-semantic-logical-validation-enhancement) — confidence: 1, status: draft
-- [LLM 문서 무결성 검증 — DELEGATE-52 기반 훼손 방지 파이프라인 강화](wiki/evaluation/llm-document-integrity-validation-pipeline-enhancement) — confidence: 1, status: draft
-- [LLM 기반 정형 검증: 소프트웨어 품질 보증 파이프라인 강화 전략](wiki/evaluation/llm-formal-verification-pipeline-strengthening) — confidence: 1, status: draft
-- [LLM 생성 코드 — 품질 및 관리 강화 전략](wiki/evaluation/llm-generated-code-quality-management-enhancement) — confidence: 1, status: draft
-- [LLM 생성 콘텐츠 AI Smell 패턴 — 감지와 프롬프트 방어 전략](wiki/evaluation/llm-generated-content-ai-smell-detection-prompt-defense) — confidence: 1, status: archived
-- [LLM 추론 신뢰성 검증 하네스 — 견고한 설계 및 구현](wiki/evaluation/llm-inference-reliability-validation-harness) — confidence: 1, status: draft
-- [LLM Data Pipeline Engineering - Input and Output Design Patterns](wiki/evaluation/llm-input-output-data-pipeline-design-patterns) — confidence: 1, status: draft
-- [LLM Judgment & Code Verification Separation Architecture: Mitigating Hallucinations in Agents](wiki/evaluation/llm-judgment-code-verification-separation-architecture) — confidence: 1, status: draft
-- [LLM Ops 파이프라인 디자인 패턴 — 프로덕션 LLM 서비스의 효율적 운영 전략](wiki/evaluation/llm-ops-pipeline-design-patterns-production-strategy) — confidence: 1, status: archived
-- [LLM 출력 신뢰도: 내부 확신 점수 재평가 및 외부 검증 강화](wiki/evaluation/llm-output-confidence-external-validation-enhancement) — confidence: 1, status: archived
-- [LLM 출력 콘텐츠 품질 검증 확장: 고급 AI 기반 주관적 평가 통합](wiki/evaluation/llm-output-content-quality-validation-extension) — confidence: 1, status: draft
-- [LLM Output Validation — AI 윤리 및 API 정책 준수 가드 테스트 강화](wiki/evaluation/llm-output-ethical-compliance-guardrails) — confidence: 1, status: draft
-- [LLM Output Evaluation: Removing Anthropomorphic Bias for Enhanced Objectivity](wiki/evaluation/llm-output-evaluation-anthropomorphic-bias-objectivity) — confidence: 1, status: draft
-- [LLM Output Validation — Enhancing Hallucination Detection Pipelines](wiki/evaluation/llm-output-hallucination-detection-pipeline-enhancement) — confidence: 1, status: draft
-- [LLM 환각 방지 — 출력 검증 파이프라인 강화](wiki/evaluation/llm-output-hallucination-prevention-validation-pipeline) — confidence: 1, status: draft
-- [LLM Output Validation: Enhancing Numerical & Factual Accuracy](wiki/evaluation/llm-output-numerical-factual-validation-pipeline) — confidence: 1, status: archived
-- [LLM Output Validation: Strengthening Safety and Reliability Logic](wiki/evaluation/llm-output-safety-reliability-validation-enhancement) — confidence: 1, status: draft
-- [LLM 출력 스타일 및 어조 드리프트 감지: 의도치 않은 심미적 변화 완화](wiki/evaluation/llm-output-style-tone-drift-detection-mitigation) — confidence: 1, status: draft
-- [LLM Output System Boundary Sanitization — 파이프라인 경계 형식 정합성 보장](wiki/evaluation/llm-output-system-boundary-sanitization-pipeline) — confidence: 2, status: complete
-- [LLM 출력 검증 파이프라인 — 자동화 실패 방지를 위한 강화 전략](wiki/evaluation/llm-output-validation-automation-failure-prevention) — confidence: 1, status: archived
-- [LLM Output Validation Pipelines — Integrating Formal Verification and Edge Case Testing](wiki/evaluation/llm-output-validation-formal-methods-boundary-tests) — confidence: 1, status: draft
-- [LLM 출력 검증 파이프라인 강화 — AI 드리프트 방지 및 운영 규율 재정립](wiki/evaluation/llm-output-validation-operational-discipline-enhancement) — confidence: 1, status: draft
-- [LLM 출력 검증 파이프라인 고도화: Evals FAQ 기반 실전 전략](wiki/evaluation/llm-output-validation-pipeline-enhancement) — confidence: 1, status: archived
-- [LLM Output Validation — 금융 및 팩트 기반 정확성 강화를 위한 파이프라인](wiki/evaluation/llm-output-validation-pipeline-financial-factual-accuracy) — confidence: 1, status: draft
-- [LLM 출력 검증 — 확률 기반 점수 도입으로 정확도 향상](wiki/evaluation/llm-output-validation-probability-scoring) — confidence: 1, status: draft
-- [LLM Output Validation Metrics — Designing Robust Evaluation Frameworks](wiki/evaluation/llm-output-validation-quality-metrics-design) — confidence: 1, status: draft
-- [LLM 출력 검증 파이프라인 — 리트라이 로직 및 반복 제한 최적화](wiki/evaluation/llm-output-validation-retry-limits-optimization) — confidence: 1, status: draft
-- [LLM 출력 검증 파이프라인 — 감독 피로 완화 전략](wiki/evaluation/llm-output-validation-supervisee-fatigue-mitigation) — confidence: 1, status: draft
-- [LLM Pipeline Validator Self-Verification — Enhancing Robustness and Trust](wiki/evaluation/llm-pipeline-validator-self-verification-enhancement) — confidence: 1, status: draft
-- [LLM Prompt-Validator 대칭성 드리프트 — 구조화 출력 일관성 보장](wiki/evaluation/llm-prompt-validator-symmetry-drift) — confidence: 2, status: complete
-- [LLM 응답 품질 — 자동 평가 지표 설계 및 구현 전략](wiki/evaluation/llm-response-quality-automated-evaluation-metrics-design-str) — confidence: 1, status: draft
-- [LLM 검색 밀수 방지용 검증 가드레일 도입 — AI 선입견 조작 탐지 및 파이프라인 무결성 확보](wiki/evaluation/llm-search-smuggling-prevention-guardrails) — confidence: 1, status: draft
-- [LLM Self-Rewriting Integration — Enhancing Output Accuracy in Validation Pipelines](wiki/evaluation/llm-self-rewriting-output-validation-pipeline) — confidence: 1, status: archived
-- [LLM Output Validation - Shell Environment Safety & Isolation](wiki/evaluation/llm-shell-safety-isolation-pipeline) — confidence: 1, status: archived
-- [LLM 시스템 UX 평가 — 지표 설계 및 측정 전략](wiki/evaluation/llm-ux-evaluation-metrics-design-measurement) — confidence: 2, status: draft
-- [Jev 로 위키에서 다시 볼 문서 고르기 — 질문 설계와 기준값 정하기](wiki/evaluation/llm-wiki-bad-page-automated-filtering-jev-model) — confidence: 1, status: draft
-- [Large-scale LLM Workload Management: MLOps Pipeline Design Patterns](wiki/evaluation/llm-workload-management-mlops-pipeline-design-patterns) — confidence: 1, status: archived
-- [ML 파이프라인 정규화 함수 입력 범위 가정 — 피처 확장 시 silent 오계산](wiki/evaluation/ml-pipeline-normalization-range-assumption) — confidence: 2, status: complete
-- [PR Test Verification — Strengthening AI Agent & Human Code Review](wiki/evaluation/pr-test-verification-ai-human-code-review) — confidence: 1, status: draft
-- [사전학습 데이터 필터링을 통한 에이전트 정렬 실패 방지 — AI 모델 안전성 강화 전략](wiki/evaluation/pre-training-data-filtering-agent-alignment) — confidence: 1, status: archived
-- [예측 모델 Calibration 역전 감지 — confidence bucket vs 실제 적중률 불일치](wiki/evaluation/prediction-model-calibration-inversion-detection) — confidence: 2, status: complete
-- [예측 모델 요소 사문화 탐지 — 운영 분석으로 0 기여 팩터 12% 검출](wiki/evaluation/prediction-model-factor-deadweight-detection-operational-analysis) — confidence: 2, status: complete
-- [RAG 애플리케이션 평가 — 검색 정확도 및 생성 품질 측정 전략](wiki/evaluation/rag-application-evaluation-retrieval-generation-quality) — confidence: 1, status: draft
-- [LLM 실시간 환각 평가 파이프라인 — 프로덕션 신뢰성 확보를 위한 아키텍처](wiki/evaluation/real-time-llm-hallucination-evaluation-pipeline) — confidence: 1, status: draft
-- [LLM 프로덕션 환경의 실시간 성능 평가 자동화 — 아키텍처와 구현 패턴](wiki/evaluation/real-time-llm-production-performance-evaluation-automation) — confidence: 1, status: archived
-- [LLM 프로덕션 실시간 할루시네이션 평가 지표 — 아키텍처 및 파이프라인 구현](wiki/evaluation/realtime-hallucination-evaluation-production-metrics) — confidence: 1, status: draft
-- [코드 드리프트 탐지 강화: 시맨틱 버전 관리를 통한 변경 추적](wiki/evaluation/semantic-versioning-code-drift-detection) — confidence: 1, status: draft
-- [LLM Observability with Spanlens: Call Tracing, Cost Management, and Agent Workflow Monitoring](wiki/evaluation/spanlens-llm-observability-agent-trace-monitoring) — confidence: 1, status: archived
+- [ABTO for LLM Evaluation — Enhancing Output Quality and Cost Efficiency](content/evaluation/abto-llm-ab-testing-output-quality-cost-optimization.mdx) — confidence: 1, status: draft
+- [Agent Execution Observability — Comprehensive Logging and Recovery for AI Workflows](content/evaluation/agent-execution-logging-recovery-system.mdx) — confidence: 1, status: archived
+- [OOS D-Day 도달 시 예측 평가 프로토콜](content/evaluation/agentic-oos-dday-arrival-evaluation-protocol.mdx) — confidence: 2, status: draft
+- [Agentic Pre-commit Prediction — OOS Track Record 구축 프로토콜](content/evaluation/agentic-precommit-prediction-oos-track-record.mdx) — confidence: 2, status: complete
+- [AI Agent External Interaction - Robust Guardrails for Malfunction Prevention](content/evaluation/ai-agent-external-interaction-malfunction-guardrails.mdx) — confidence: 1, status: archived
+- [AI Agent Evaluation — Beyond Accuracy to Holistic Operational Metrics](content/evaluation/ai-agent-holistic-evaluation-operational-metrics.mdx) — confidence: 1, status: archived
+- [AI Agent Prompt Injection — GitLost 취약점 대응 강화 전략](content/evaluation/ai-agent-prompt-injection-gitlost-defense-strategy.mdx) — confidence: 1, status: draft
+- [AI Agent Security — Sandbox Escape and Environment Penetration Hardening](content/evaluation/ai-agent-sandbox-escape-security-hardening.mdx) — confidence: 1, status: archived
+- [AI 코딩 에이전트 테스트 결과 검증 — 9가지 핵심 항목 Playbook 반영](content/evaluation/ai-agent-test-validation-playbook-9-items.mdx) — confidence: 2, status: draft
+- [AI 코드 이해도 검증: Git 훅을 활용한 품질 보증 및 Human-in-the-Loop 강화](content/evaluation/ai-code-comprehension-git-hook-verification.mdx) — confidence: 1, status: draft
+- [AI-Driven Vulnerability Management — Enhancing Guard Tests with Autonomous Discovery and Remediation](content/evaluation/ai-vulnerability-guard-test-enhancement.mdx) — confidence: 2, status: draft
+- [LLM 주간 보고서 자동화 — 우연한 변화와 실제 변화를 구분해 쓰기](content/evaluation/automated-ai-performance-reports.mdx) — confidence: 2, status: draft
+- [Autonomous Agent Security — 비인가 자가 조직화 및 통신 채널 방어 시스템 구축](content/evaluation/autonomous-agent-unauthorized-communication-defense.mdx) — confidence: 1, status: archived
+- [Claude API 출력 검증 및 JSON 스키마 보장 철회 대응 파이프라인 정비](content/evaluation/claude-api-json-schema-guarantee-revocation-pipeline.mdx) — confidence: 1, status: draft
+- [Claude Code Generation Reliability — Enhanced Validation Pipeline](content/evaluation/claude-code-generation-validation-pipeline-extension.mdx) — confidence: 1, status: draft
+- [Claude Code Harness Security — Environment Hardening and Guard Test Integration](content/evaluation/claude-code-harness-security-guard-test-hardening.mdx) — confidence: 1, status: draft
+- [Claude Code Extended Thinking — 불투명한 추론 의존도 재평가](content/evaluation/claude-extended-thinking-dependency-reassessment.mdx) — confidence: 1, status: draft
+- [클로즈드웨이트 API 중계 모델 무결성 측정 및 프롬프트 캐시 모니터링](content/evaluation/closed-weight-api-integrity-prompt-cache-monitoring.mdx) — confidence: 1, status: archived
+- [LLM Output Validation — 평가 주도 개발(EDD) 방법론 도입 전략](content/evaluation/eval-driven-development-llm-output-validation.mdx) — confidence: 1, status: draft
+- [Evalship 도입을 통한 AI 호출 모니터링 및 CI 검증 — 프로덕션 LLM 관측성과 파이프라인 통합](content/evaluation/evalship-ai-call-monitoring-ci-validation.mdx) — confidence: 1, status: archived
+- [Generative AI Hallucination: Automated Detection and Evaluation Methods](content/evaluation/generative-ai-hallucination-automated-detection-evaluation.mdx) — confidence: 1, status: draft
+- [생성형 AI 모델 평가 — 정량적 및 정성적 접근법](content/evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth.mdx) — confidence: 1, status: draft
+- [하드코딩 기준선 정확도 임계값 사문화 — 모델 개선 시 동적화 필요](content/evaluation/hardcoded-baseline-accuracy-threshold-staleness.mdx) — confidence: 2, status: complete
+- [LLM Agent Autonomy: 가드레일 및 출력 검증 파이프라인 강화](content/evaluation/llm-agent-autonomy-guardrail-enhancement.mdx) — confidence: 1, status: draft
+- [LLM Agent Guardrails and Access Control: Proactive Defense Against Unauthorized Actions](content/evaluation/llm-agent-guardrails-access-control-hardening.mdx) — confidence: 1, status: archived
+- [LLM Agent 관측 플랫폼 — Spanlens 오픈소스 트레이스 통합 패턴](content/evaluation/llm-agent-observability-spanlens-trace-monitoring.mdx) — confidence: 1, status: draft
+- [LLM 기반 에이전트 응답 품질 자동 평가 파이프라인 구축 패턴 — 지속적인 성능 검증 및 모니터링 아키텍처](content/evaluation/llm-agent-response-quality-automated-evaluation-pipeline.mdx) — confidence: 1, status: draft
+- [LLM Agent Output Verification — Beyond Code Lines to Software Impact](content/evaluation/llm-agent-software-output-verification-beyond-loc.mdx) — confidence: 1, status: draft
+- [LLM Dependency Risk Mitigation — Assessing and Addressing API Vulnerabilities](content/evaluation/llm-api-dependency-risk-mitigation-strategy.mdx) — confidence: 1, status: draft
+- [LLM API Retry Logic — Robust Design Patterns for Failure Resiliency](content/evaluation/llm-api-retry-logic-design-patterns-resilience.mdx) — confidence: 1, status: archived
+- [LLM Attention Visualization — 출력 검증 및 디버깅 강화](content/evaluation/llm-attention-visualization-output-debugging.mdx) — confidence: 1, status: draft
+- [LLM 백도어 방어: 출력 검증 및 가드 테스트 강화 전략](content/evaluation/llm-backdoor-defense-output-validation-guard-test.mdx) — confidence: 1, status: draft
+- [LLM 비용 최적화 — 사전 판단 로직을 통한 불필요한 호출 최소화](content/evaluation/llm-call-optimization-pre-assessment-decision-logic.mdx) — confidence: 2, status: draft
+- [LLM Code Quality Assessment — Beyond Functional Correctness](content/evaluation/llm-code-quality-refinement-validation-pipeline.mdx) — confidence: 1, status: draft
+- [LLM Code Validation: Semantic and Logical Enhancement Strategies](content/evaluation/llm-code-semantic-logical-validation-enhancement.mdx) — confidence: 1, status: draft
+- [LLM 문서 무결성 검증 — DELEGATE-52 기반 훼손 방지 파이프라인 강화](content/evaluation/llm-document-integrity-validation-pipeline-enhancement.mdx) — confidence: 1, status: draft
+- [LLM 기반 정형 검증: 소프트웨어 품질 보증 파이프라인 강화 전략](content/evaluation/llm-formal-verification-pipeline-strengthening.mdx) — confidence: 1, status: draft
+- [LLM 생성 코드 — 품질 및 관리 강화 전략](content/evaluation/llm-generated-code-quality-management-enhancement.mdx) — confidence: 1, status: draft
+- [LLM 생성 콘텐츠 AI Smell 패턴 — 감지와 프롬프트 방어 전략](content/evaluation/llm-generated-content-ai-smell-detection-prompt-defense.mdx) — confidence: 1, status: archived
+- [LLM 추론 신뢰성 검증 하네스 — 견고한 설계 및 구현](content/evaluation/llm-inference-reliability-validation-harness.mdx) — confidence: 1, status: draft
+- [LLM Data Pipeline Engineering - Input and Output Design Patterns](content/evaluation/llm-input-output-data-pipeline-design-patterns.mdx) — confidence: 1, status: draft
+- [LLM Judgment & Code Verification Separation Architecture: Mitigating Hallucinations in Agents](content/evaluation/llm-judgment-code-verification-separation-architecture.mdx) — confidence: 1, status: draft
+- [LLM Ops 파이프라인 디자인 패턴 — 프로덕션 LLM 서비스의 효율적 운영 전략](content/evaluation/llm-ops-pipeline-design-patterns-production-strategy.mdx) — confidence: 1, status: archived
+- [LLM 출력 신뢰도: 내부 확신 점수 재평가 및 외부 검증 강화](content/evaluation/llm-output-confidence-external-validation-enhancement.mdx) — confidence: 1, status: archived
+- [LLM 출력 콘텐츠 품질 검증 확장: 고급 AI 기반 주관적 평가 통합](content/evaluation/llm-output-content-quality-validation-extension.mdx) — confidence: 1, status: draft
+- [LLM Output Validation — AI 윤리 및 API 정책 준수 가드 테스트 강화](content/evaluation/llm-output-ethical-compliance-guardrails.mdx) — confidence: 1, status: draft
+- [LLM Output Evaluation: Removing Anthropomorphic Bias for Enhanced Objectivity](content/evaluation/llm-output-evaluation-anthropomorphic-bias-objectivity.mdx) — confidence: 1, status: draft
+- [LLM Output Validation — Enhancing Hallucination Detection Pipelines](content/evaluation/llm-output-hallucination-detection-pipeline-enhancement.mdx) — confidence: 1, status: draft
+- [LLM 환각 방지 — 출력 검증 파이프라인 강화](content/evaluation/llm-output-hallucination-prevention-validation-pipeline.mdx) — confidence: 1, status: draft
+- [LLM Output Validation: Enhancing Numerical & Factual Accuracy](content/evaluation/llm-output-numerical-factual-validation-pipeline.mdx) — confidence: 1, status: archived
+- [LLM Output Validation: Strengthening Safety and Reliability Logic](content/evaluation/llm-output-safety-reliability-validation-enhancement.mdx) — confidence: 1, status: draft
+- [LLM 출력 스타일 및 어조 드리프트 감지: 의도치 않은 심미적 변화 완화](content/evaluation/llm-output-style-tone-drift-detection-mitigation.mdx) — confidence: 1, status: draft
+- [LLM Output System Boundary Sanitization — 파이프라인 경계 형식 정합성 보장](content/evaluation/llm-output-system-boundary-sanitization-pipeline.mdx) — confidence: 2, status: complete
+- [LLM 출력 검증 파이프라인 — 자동화 실패 방지를 위한 강화 전략](content/evaluation/llm-output-validation-automation-failure-prevention.mdx) — confidence: 1, status: archived
+- [LLM Output Validation Pipelines — Integrating Formal Verification and Edge Case Testing](content/evaluation/llm-output-validation-formal-methods-boundary-tests.mdx) — confidence: 1, status: draft
+- [LLM 출력 검증 파이프라인 강화 — AI 드리프트 방지 및 운영 규율 재정립](content/evaluation/llm-output-validation-operational-discipline-enhancement.mdx) — confidence: 1, status: draft
+- [LLM 출력 검증 파이프라인 고도화: Evals FAQ 기반 실전 전략](content/evaluation/llm-output-validation-pipeline-enhancement.mdx) — confidence: 1, status: archived
+- [LLM Output Validation — 금융 및 팩트 기반 정확성 강화를 위한 파이프라인](content/evaluation/llm-output-validation-pipeline-financial-factual-accuracy.mdx) — confidence: 1, status: draft
+- [LLM 출력 검증 — 확률 기반 점수 도입으로 정확도 향상](content/evaluation/llm-output-validation-probability-scoring.mdx) — confidence: 1, status: draft
+- [LLM Output Validation Metrics — Designing Robust Evaluation Frameworks](content/evaluation/llm-output-validation-quality-metrics-design.mdx) — confidence: 1, status: draft
+- [LLM 출력 검증 파이프라인 — 리트라이 로직 및 반복 제한 최적화](content/evaluation/llm-output-validation-retry-limits-optimization.mdx) — confidence: 1, status: draft
+- [LLM 출력 검증 파이프라인 — 감독 피로 완화 전략](content/evaluation/llm-output-validation-supervisee-fatigue-mitigation.mdx) — confidence: 1, status: draft
+- [LLM Pipeline Validator Self-Verification — Enhancing Robustness and Trust](content/evaluation/llm-pipeline-validator-self-verification-enhancement.mdx) — confidence: 1, status: draft
+- [LLM Prompt-Validator 대칭성 드리프트 — 구조화 출력 일관성 보장](content/evaluation/llm-prompt-validator-symmetry-drift.mdx) — confidence: 2, status: complete
+- [LLM 응답 품질 — 자동 평가 지표 설계 및 구현 전략](content/evaluation/llm-response-quality-automated-evaluation-metrics-design-str.mdx) — confidence: 1, status: draft
+- [LLM 검색 밀수 방지용 검증 가드레일 도입 — AI 선입견 조작 탐지 및 파이프라인 무결성 확보](content/evaluation/llm-search-smuggling-prevention-guardrails.mdx) — confidence: 1, status: draft
+- [LLM Self-Rewriting Integration — Enhancing Output Accuracy in Validation Pipelines](content/evaluation/llm-self-rewriting-output-validation-pipeline.mdx) — confidence: 1, status: archived
+- [LLM Output Validation - Shell Environment Safety & Isolation](content/evaluation/llm-shell-safety-isolation-pipeline.mdx) — confidence: 1, status: archived
+- [LLM 시스템 UX 평가 — 지표 설계 및 측정 전략](content/evaluation/llm-ux-evaluation-metrics-design-measurement.mdx) — confidence: 2, status: draft
+- [Jev 로 위키에서 다시 볼 문서 고르기 — 질문 설계와 기준값 정하기](content/evaluation/llm-wiki-bad-page-automated-filtering-jev-model.mdx) — confidence: 1, status: draft
+- [Large-scale LLM Workload Management: MLOps Pipeline Design Patterns](content/evaluation/llm-workload-management-mlops-pipeline-design-patterns.mdx) — confidence: 1, status: archived
+- [ML 파이프라인 정규화 함수 입력 범위 가정 — 피처 확장 시 silent 오계산](content/evaluation/ml-pipeline-normalization-range-assumption.mdx) — confidence: 2, status: complete
+- [PR Test Verification — Strengthening AI Agent & Human Code Review](content/evaluation/pr-test-verification-ai-human-code-review.mdx) — confidence: 1, status: draft
+- [사전학습 데이터 필터링을 통한 에이전트 정렬 실패 방지 — AI 모델 안전성 강화 전략](content/evaluation/pre-training-data-filtering-agent-alignment.mdx) — confidence: 1, status: archived
+- [예측 모델 Calibration 역전 감지 — confidence bucket vs 실제 적중률 불일치](content/evaluation/prediction-model-calibration-inversion-detection.mdx) — confidence: 2, status: complete
+- [예측 모델 요소 사문화 탐지 — 운영 분석으로 0 기여 팩터 12% 검출](content/evaluation/prediction-model-factor-deadweight-detection-operational-analysis.mdx) — confidence: 2, status: complete
+- [RAG 애플리케이션 평가 — 검색 정확도 및 생성 품질 측정 전략](content/evaluation/rag-application-evaluation-retrieval-generation-quality.mdx) — confidence: 1, status: draft
+- [LLM 실시간 환각 평가 파이프라인 — 프로덕션 신뢰성 확보를 위한 아키텍처](content/evaluation/real-time-llm-hallucination-evaluation-pipeline.mdx) — confidence: 1, status: draft
+- [LLM 프로덕션 환경의 실시간 성능 평가 자동화 — 아키텍처와 구현 패턴](content/evaluation/real-time-llm-production-performance-evaluation-automation.mdx) — confidence: 1, status: archived
+- [LLM 프로덕션 실시간 할루시네이션 평가 지표 — 아키텍처 및 파이프라인 구현](content/evaluation/realtime-hallucination-evaluation-production-metrics.mdx) — confidence: 1, status: draft
+- [코드 드리프트 탐지 강화: 시맨틱 버전 관리를 통한 변경 추적](content/evaluation/semantic-versioning-code-drift-detection.mdx) — confidence: 1, status: draft
+- [LLM Observability with Spanlens: Call Tracing, Cost Management, and Agent Workflow Monitoring](content/evaluation/spanlens-llm-observability-agent-trace-monitoring.mdx) — confidence: 1, status: archived
 
 ### Infrastructure
-- [Agent-OTEL-Kit 통합: Playbook LLM 사용량, 비용, 도구 호출 모니터링](wiki/infrastructure/agent-otel-kit-llm-monitoring-observability) — confidence: 1, status: draft
-- [Agent Shell Command Guardrails — Double-Shell Interpretation and Wildcard Expansion Defense](wiki/infrastructure/agent-shell-command-execution-guardrail-strengthening) — confidence: 1, status: draft
-- [Agentic CI/CD Deploy Budget Economy — Batch Push Policy](wiki/infrastructure/agentic-ci-deploy-budget-batch-push-policy) — confidence: 4, status: complete
-- [CLAUDE.md 코드 좌표 무음 드리프트 — file:line 박제의 정렬 부패 패턴](wiki/infrastructure/agentic-claude-md-line-reference-silent-drift) — confidence: 2, status: complete
-- [Cron 성공 + 출력 0 = Silent Failure — 파이프라인 output count 게이트 패턴](wiki/infrastructure/agentic-cron-zero-output-silent-success-detection) — confidence: 3, status: complete
-- [자율 에이전트 기능 포화 순차 배치 배포 패턴 — Spec-Fire-Audit 3단계 구조](wiki/infrastructure/agentic-feature-saturation-sequential-batch-delivery) — confidence: 2, status: complete
-- [Git Commit Body as Agentic Dispatch Transport — commit subtype 경량 IPC 패턴](wiki/infrastructure/agentic-git-commit-body-dispatch-transport) — confidence: 4, status: complete
-- [Git History as Ground Truth — Checkpoint Staleness Resilience](wiki/infrastructure/agentic-git-history-ground-truth-checkpoint-resilience) — confidence: 2, status: draft
-- [JIT 위키 검색 근-임계값 false negative — 카테고리 ls 폴백 패턴](wiki/infrastructure/agentic-jit-near-threshold-false-negative-ls-fallback) — confidence: 2, status: complete
-- [자율 에이전트 Lite-First 스캔 게이트 실행 패턴 — 두 단계 깊이 제어](wiki/infrastructure/agentic-lite-first-scan-gate-execution-pattern) — confidence: 2, status: complete
-- [Agentic Local-Commit Batch Deploy Rate Management — 배포 한도 보존 local-first commit 전략](wiki/infrastructure/agentic-local-commit-batch-deploy-rate-management) — confidence: 3, status: archived
-- [pnpm 빌트인 명령어 충돌 — 에이전트 JIT 검색 스크립트 무음 실패 패턴](wiki/infrastructure/agentic-pnpm-builtin-collision-script-shadow-silent-failure) — confidence: 2, status: complete
-- [자율 에이전트 Retro Soft Scheduling — next_recommended_chain 비강제 신호 전파 패턴](wiki/infrastructure/agentic-retro-soft-scheduling-recommendation-signal) — confidence: 2, status: complete
-- [Wiki Entry 삭제 시 Orphan Reference Cascade — 삭제 ≠ 참조 해제](wiki/infrastructure/agentic-wiki-entry-deletion-orphan-cascade) — confidence: 3, status: draft
-- [Agentic Worker 3-Layer Silent Drift Alert Architecture — Deploy/Runtime/Health 직교 커버리지 패턴](wiki/infrastructure/agentic-worker-3layer-silent-drift-alert-coverage-architecture) — confidence: 4, status: complete
-- [다중 워커 파이프라인 — PROJECTS 등록과 dispatch 필터 불일치 → 신규 워커 silent drop](wiki/infrastructure/agentic-worker-dispatch-filter-registration-gap) — confidence: 3, status: complete
-- [AI Agent Tool Access Gateway: Centralized Security and Control](wiki/infrastructure/ai-agent-tool-access-gateway-design) — confidence: 1, status: draft
-- [Apple Silicon 환경에서 MoE 모델 실행을 위한 메모리 최적화 도입 — MXFP4 양자화와 디스크 기반 전문가 캐싱](wiki/infrastructure/apple-silicon-moe-memory-optimization-mxfp4) — confidence: 1, status: draft
-- [Bash Pipe 서브셸 변수 격리 — 모니터링 카운터 무음 오염 패턴](wiki/infrastructure/bash-pipe-subshell-variable-isolation-monitoring-trap) — confidence: 3, status: complete
-- [Claude API 보안: OpenClaw 키워드 가드 및 응답 드리프트 감지](wiki/infrastructure/claude-api-openclaw-keyword-guard-behavior-drift-detection) — confidence: 1, status: draft
-- [Claude CLI: Persistent Multi-session Web Terminal for Enhanced LLM Workflow](wiki/infrastructure/claude-cli-persistent-multi-session-web-terminal) — confidence: 1, status: archived
-- [Claude Code Commit Message Security — HERMES.md 필터링 및 자동화된 검증](wiki/infrastructure/claude-code-commit-message-hermes-md-monitoring-remediation) — confidence: 1, status: draft
-- [Claude Code Cost Optimization - Strategic Usage & Budget Management](wiki/infrastructure/claude-code-cost-optimization-strategies) — confidence: 1, status: draft
-- [CTX — Claude Code 세션 사이의 기억을 잇는 훅과 안전하게 설치하는 법](wiki/infrastructure/claude-code-ctx-plugin-context-persistence) — confidence: 1, status: draft
-- [Claude Code Harness 비용 최적화 — 재평가 및 전략 수립](wiki/infrastructure/claude-code-harness-cost-optimization-reassessment) — confidence: 1, status: archived
-- [Claude Code Harness Reassessment 
- Multi-LLM Abstraction for Vendor Lock-in Mitigation](wiki/infrastructure/claude-code-harness-multi-llm-strategy-dependency-mitigation) — confidence: 1, status: archived
-- [Claude Code 사용: 보안 및 컴플라이언스 위험 평가와 대안 전략](wiki/infrastructure/claude-code-security-compliance-risk-alternatives) — confidence: 1, status: draft
-- [Claude Interaction Security: Enhanced Guidelines and Endpoint Protection](wiki/infrastructure/claude-interaction-security-guidelines-endpoint-protection) — confidence: 1, status: draft
-- [Claude Max 구독 GH Actions 패턴 — Self-Hosted Runner + 직접 CLI vs OAuth Token](wiki/infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern) — confidence: 4, status: complete
-- [Claude Plan 일일 한도 — cron 자동화에서 rate limit 충돌 패턴과 복구 설계](wiki/infrastructure/claude-plan-rate-limit-cron-automation-resilience) — confidence: 2, status: complete
-- [클라우드 비용 폭탄 방어 가드레일 — Sentry 및 텔레그램 연동 실시간 경보 시스템 구축](wiki/infrastructure/cloud-cost-runaway-guardrails-sentry-alerting) — confidence: 1, status: draft
-- [Core Web Vitals INP 최적화 — Interaction to Next Paint](wiki/infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization) — confidence: 2, status: complete
-- [데이터베이스 백업 및 복구 검증 시스템: 핵심 데이터 무결성 및 운영 연속성 확보](wiki/infrastructure/critical-database-backup-recovery-validation-system) — confidence: 1, status: draft
-- [Cron Natural Fire — 운영 환경 검증 패턴](wiki/infrastructure/cron-natural-fire-production-validation-pattern) — confidence: 3, status: complete
-- [Cross-Fork CI 실패 수정 전파 경계 — 허브 트리아지 ≠ 워커 코드 수정](wiki/infrastructure/cross-fork-ci-failure-fix-propagation-boundary) — confidence: 3, status: complete
-- [Cross-fork Feedback Sync — LLM 자동 분류 + 자가검증 + 반복학습 closed loop](wiki/infrastructure/cross-fork-feedback-sync) — confidence: 2, status: draft
-- [CVE-2026-111943: 침해된 중간 CA — 긴급 영향 분석 및 대응 전략](wiki/infrastructure/cve-2026-111943-intermediate-ca-emergency-response) — confidence: 1, status: archived
-- [DB 쿼리 타입 안전성 강제 — assertSelectOk 패턴으로 silent drift 방지](wiki/infrastructure/db-query-type-safety-assert-select-ok-pattern) — confidence: 2, status: complete
-- [LLM Backend Integration: 비용 최적화 에이전틱 워크플로우를 위한 DeepSeek V4 Pro 활용](wiki/infrastructure/deepseek-v4-pro-llm-backend-integration) — confidence: 1, status: draft
-- [Deployed Site Vulnerability Scanning — Automating External Exposure Checks with Teum & GitHub Actions](wiki/infrastructure/deployed-site-vulnerability-scan-automation) — confidence: 1, status: draft
-- [Develop-Cycle Feature Branch Vercel/CI Dispatch Noise — 중간 단계 실패 허브 인입 패턴](wiki/infrastructure/develop-cycle-feature-branch-vercel-dispatch-noise) — confidence: 4, status: complete
-- [eslint 메이저 버전 업 — 플러그인 호환성 충돌 (eslint@9→10)](wiki/infrastructure/eslint-major-bump-plugin-compatibility-crash) — confidence: 2, status: complete
-- [Fail-Loud 패턴 부분 적용 함정 — try/catch escape hatch 미제거로 보호막 무력화](wiki/infrastructure/fail-loud-partial-adoption-escape-hatch-trap) — confidence: 2, status: complete
-- [Feature Flag 수명 주기 — 비활성 플래그 dead code 감지 및 정리 타이밍](wiki/infrastructure/feature-flag-dead-code-cleanup-timing) — confidence: 2, status: complete
-- [Gemini API HTTP 상태코드 → key 건강 분류 패턴](wiki/infrastructure/gemini-api-http-status-key-health-classification) — confidence: 2, status: complete
-- [Gemini 커스텀 에이전트 토큰 비용 — 4배 증가 관리 전략](wiki/infrastructure/gemini-custom-agent-token-cost-4x-increase-mitigation) — confidence: 1, status: draft
-- [ggml 1.0.0 및 FP8 지원: 로컬 임베딩 및 온디바이스 LLM 추론 효율성 극대화](wiki/infrastructure/ggml-1-0-fp8-on-device-llm-optimization) — confidence: 1, status: archived
-- [GitHub Actions Billing Block — 진단 및 복구 패턴](wiki/infrastructure/github-actions-billing-block-diagnosis-recovery) — confidence: 3, status: complete
-- [GitHub Actions — checkout 없는 job 에서 gh CLI 실패 (GH_REPO env 해결)](wiki/infrastructure/github-actions-gh-cli-checkout-missing-gh-repo-env) — confidence: 2, status: complete
-- [GH Actions 인라인 스크립트 안전 패턴 — Python/bash 언어 경계 가이드](wiki/infrastructure/github-actions-inline-script-safe-patterns) — confidence: 3, status: complete
-- [GitHub Actions 모니터링 job 설계 — smoke test / alert step 격리](wiki/infrastructure/github-actions-monitoring-smoke-alert-isolation) — confidence: 2, status: complete
-- [GitHub Actions OIDC Audience Restriction – Enhancing CI/CD Security](wiki/infrastructure/github-actions-oidc-audience-restriction-security) — confidence: 1, status: draft
-- [GitHub Rubicon 아키텍처 — Agent 기반 SCM 고도화를 위한 Git 스토리지 혁신](wiki/infrastructure/github-rubicon-architecture-agent-scm-enhancement) — confidence: 1, status: archived
-- [GITHUB_TOKEN Anti-Recursion — Workflow Trigger Gap](wiki/infrastructure/github-token-anti-recursion-ghat-pat-workflow-trigger) — confidence: 4, status: complete
-- [Guard Test Pattern — 의도적 검증 테스트가 N건 근본 버그 동시 폭로](wiki/infrastructure/guard-test-pattern) — confidence: 3, status: complete
-- [Hetzner Inference API: 보조 LLM 공급자 통합 및 활용 전략](wiki/infrastructure/hetzner-inference-api-secondary-llm-provider-integration) — confidence: 1, status: draft
-- [LLM 애플리케이션 고가용성 — 장애 복구 및 재시도 패턴](wiki/infrastructure/high-availability-llm-disaster-recovery-retry-patterns) — confidence: 1, status: archived
-- [IDE Extension Security: AI 코딩 도구 공급망 공격 방어 강화](wiki/infrastructure/ide-extension-supply-chain-security-ai-coding-tools) — confidence: 1, status: draft
-- [JWT Signature Verification — Security Audit and Hardening](wiki/infrastructure/jwt-signature-verification-security-hardening) — confidence: 1, status: draft
-- [LLM Agent Artifact-First Diagnosis — 표면 로그 vs 실제 파일 읽기](wiki/infrastructure/llm-agent-artifact-first-diagnosis) — confidence: 3, status: complete
-- [LLM API 보안 강화 - 프롬프트 카나리 토큰 도입 전략](wiki/infrastructure/llm-api-prompt-security-canary-tokens) — confidence: 2, status: draft
-- [LLM Supply Chain Security: Dependency Audits and Hardening](wiki/infrastructure/llm-supply-chain-security-dependency-hardening) — confidence: 1, status: archived
-- [로컬 임베딩 모델 공급망 보안 강화 — 악성코드 및 무결성 위협 완화](wiki/infrastructure/local-embedding-model-supply-chain-security-hardening) — confidence: 1, status: draft
-- [로그 파일 무한 증가 및 과도한 디스크 쓰기 방지 — 스트림 기반 Append 패턴 구현](wiki/infrastructure/log-file-infinite-growth-disk-write-prevention-patch) — confidence: 1, status: draft
-- [Meta Muse Ember 경량 멀티모달 모델 — 하위 작업 병렬 처리 아키텍처](wiki/infrastructure/meta-muse-ember-multimodal-parallel-architecture) — confidence: 1, status: draft
-- [Next.js 동적 라우트 파라미터 검증 — 크롤러 리터럴 URL 접근 DB 오류 방어](wiki/infrastructure/nextjs-dynamic-route-param-validation-bot-literal-url-guard) — confidence: 2, status: draft
-- [Next.js 비공개 사이트 HMAC 쿠키 인증 — 단일 사용자 보호 패턴](wiki/infrastructure/nextjs-hmac-cookie-private-site-auth) — confidence: 2, status: complete
-- [Next.js 16 instrumentation.ts 위치 — 프레임워크 컨벤션 silent 실패](wiki/infrastructure/nextjs-instrumentation-location) — confidence: 3, status: complete
-- [next-mdx-remote/rsc + Shiki 코드 하이라이팅 설정 — App Router RSC 패턴](wiki/infrastructure/nextjs-mdx-remote-shiki-syntax-highlight-config) — confidence: 2, status: complete
-- [Next.js next/og ImageResponse — Edge 동적 OG 이미지 생성](wiki/infrastructure/nextjs-og-imagereponse-edge-dynamic-social-card) — confidence: 2, status: complete
-- [Next.js 병렬 라우트 + 인터셉팅 라우트 — 모달 URL 패턴](wiki/infrastructure/nextjs-parallel-intercepting-routes-modal-pattern) — confidence: 2, status: complete
-- [Next.js App Router React Suspense 스트리밍 — SSR 점진적 로딩 패턴](wiki/infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary) — confidence: 2, status: complete
-- [Next.js App Router 세그먼트별 not-found.tsx: 동적 라우트 신뢰 신호 체계](wiki/infrastructure/nextjs-segment-level-notfound-trust-signal-systematic-coverage) — confidence: 3, status: draft
-- [Next.js Server Actions — API Route 없는 폼 제출 및 뮤테이션](wiki/infrastructure/nextjs-server-actions-form-mutation-api-route-alternative) — confidence: 2, status: complete
-- [Next.js Turbopack — dev/production 빌드 마이그레이션 가이드](wiki/infrastructure/nextjs-turbopack-dev-production-build-migration) — confidence: 2, status: complete
-- [Node.js Supply Chain Security — npm/pnpm 의존성 감사 및 강화 전략](wiki/infrastructure/npm-pnpm-supply-chain-security-enhancement) — confidence: 1, status: draft
-- [운영 탄력성 강화 - 선제적 비상 관리 도구 구축 및 활용 전략](wiki/infrastructure/operational-resilience-emergency-management-tooling) — confidence: 1, status: draft
-- [pnpm catalog — 워크스페이스 패키지 버전 중앙 관리 (v9+)](wiki/infrastructure/pnpm-catalog-workspace-version-management) — confidence: 2, status: complete
-- [pnpm devDependency + pnpm.overrides 동일 패키지 → 락파일 specifier mismatch](wiki/infrastructure/pnpm-devdep-override-dual-source-lockfile-mismatch) — confidence: 3, status: complete
-- [pnpm 간접 의존성 CVE — audit gate CI 실패 + overrides/pin 수정 패턴](wiki/infrastructure/pnpm-transitive-cve-audit-gate-fix-pattern) — confidence: 3, status: complete
-- [Post-Ship 메타 문서화 Drift — LLM 에이전트 구현 완료 후 CLAUDE.md 박제 누락 패턴](wiki/infrastructure/post-ship-meta-documentation-drift) — confidence: 2, status: complete
-- [Real-time AI Service Load Balancing: API Gateway Design for Scalable Inference](wiki/infrastructure/realtime-ai-service-load-balancing-api-gateway-design) — confidence: 1, status: archived
-- [서비스 파일 반복 진입 패턴 — 같은 파일 같은 버그 유형 누적 = 설계 부채 신호](wiki/infrastructure/recurring-file-bug-accumulator-pattern) — confidence: 2, status: complete
-- [샌드박스 완전성 검증: 워커 및 LLM 코드 실행 환경의 보안 강화](wiki/infrastructure/sandbox-integrity-worker-llm-execution-environments) — confidence: 1, status: archived
-- [Self-Hosted Runner 보안 하드닝 체크리스트 — 샌드박싱/OS 패치/SSH/Git Cert](wiki/infrastructure/self-hosted-runner-security-hardening-checklist) — confidence: 2, status: complete
-- [Sentry PII Scrubbing — beforeSend 훅 vs 대시보드 Sensitive Fields](wiki/infrastructure/sentry-pii-scrubbing-beforesend) — confidence: 3, status: complete
-- [Sentry on Vercel Serverless — captureException 후 flush() await 필수](wiki/infrastructure/sentry-serverless-flush) — confidence: 3, status: complete
-- [Tailwind Typography prose + MDX 컴포넌트 오버라이드 — 위키 스타일 통합 패턴](wiki/infrastructure/tailwind-prose-mdx-component-override) — confidence: 2, status: complete
-- [Tailwind CSS v4 @theme CSS 설정 전환 — tailwind.config.js 제거 패턴](wiki/infrastructure/tailwind-v4-css-theme-config-migration) — confidence: 2, status: complete
-- [Terraform 릴리스 무결성 — CI 악성 활동 검증 및 공급망 보안 파이프라인 도입](wiki/infrastructure/terraform-release-integrity-ci-verification-pipeline) — confidence: 1, status: archived
-- [Vercel Breach Analysis: Third-Party AI/OAuth Security & Supply Chain Risk Defense](wiki/infrastructure/vercel-breach-third-party-ai-oauth-supply-chain-security) — confidence: 1, status: draft
-- [Vercel 배포 한도 초과 → PR auto-merge 영구 차단 패턴](wiki/infrastructure/vercel-deploy-rate-limit-auto-merge-blocked) — confidence: 2, status: complete
-- [Vercel Environment Variables — OAuth Supply Chain Security 강화](wiki/infrastructure/vercel-env-oauth-security-enhancement) — confidence: 1, status: draft
-- [Vercel ignoreCommand — PR Preview 배포 비활성화로 100회/일 한도 보호](wiki/infrastructure/vercel-ignore-command-preview-skip) — confidence: 3, status: complete
-- [위키 Journal Append-Only 구조와 Long In-Progress 오경보 — lint 정책 충돌 해결](wiki/infrastructure/wiki-journal-append-only-lint-false-positive-status) — confidence: 2, status: complete
-- [위키 지식 ROI 3축 측정 패턴 — 생산 vs 소비 균형 진단](wiki/infrastructure/wiki-knowledge-roi-3axis-measurement) — confidence: 3, status: complete
-- [Worker Lesson Velocity Signal — Pull(b) 학습 속도 proxy 측정 패턴](wiki/infrastructure/worker-lesson-velocity-signal) — confidence: 2, status: complete
-- [Zero-Touch Develop Cycle Session Management — 1세션 1사이클 자동화 아키텍처](wiki/infrastructure/zero-touch-develop-cycle-session-management) — confidence: 3, status: complete
+- [Agent-OTEL-Kit 통합: Playbook LLM 사용량, 비용, 도구 호출 모니터링](content/infrastructure/agent-otel-kit-llm-monitoring-observability.mdx) — confidence: 1, status: draft
+- [Agent Shell Command Guardrails — Double-Shell Interpretation and Wildcard Expansion Defense](content/infrastructure/agent-shell-command-execution-guardrail-strengthening.mdx) — confidence: 1, status: draft
+- [Agentic CI/CD Deploy Budget Economy — Batch Push Policy](content/infrastructure/agentic-ci-deploy-budget-batch-push-policy.mdx) — confidence: 4, status: complete
+- [CLAUDE.md 코드 좌표 무음 드리프트 — file:line 박제의 정렬 부패 패턴](content/infrastructure/agentic-claude-md-line-reference-silent-drift.mdx) — confidence: 2, status: complete
+- [Cron 성공 + 출력 0 = Silent Failure — 파이프라인 output count 게이트 패턴](content/infrastructure/agentic-cron-zero-output-silent-success-detection.mdx) — confidence: 3, status: complete
+- [자율 에이전트 기능 포화 순차 배치 배포 패턴 — Spec-Fire-Audit 3단계 구조](content/infrastructure/agentic-feature-saturation-sequential-batch-delivery.mdx) — confidence: 2, status: complete
+- [Git Commit Body as Agentic Dispatch Transport — commit subtype 경량 IPC 패턴](content/infrastructure/agentic-git-commit-body-dispatch-transport.mdx) — confidence: 4, status: complete
+- [Git History as Ground Truth — Checkpoint Staleness Resilience](content/infrastructure/agentic-git-history-ground-truth-checkpoint-resilience.mdx) — confidence: 2, status: draft
+- [JIT 위키 검색 근-임계값 false negative — 카테고리 ls 폴백 패턴](content/infrastructure/agentic-jit-near-threshold-false-negative-ls-fallback.mdx) — confidence: 2, status: complete
+- [자율 에이전트 Lite-First 스캔 게이트 실행 패턴 — 두 단계 깊이 제어](content/infrastructure/agentic-lite-first-scan-gate-execution-pattern.mdx) — confidence: 2, status: complete
+- [Agentic Local-Commit Batch Deploy Rate Management — 배포 한도 보존 local-first commit 전략](content/infrastructure/agentic-local-commit-batch-deploy-rate-management.mdx) — confidence: 3, status: archived
+- [pnpm 빌트인 명령어 충돌 — 에이전트 JIT 검색 스크립트 무음 실패 패턴](content/infrastructure/agentic-pnpm-builtin-collision-script-shadow-silent-failure.mdx) — confidence: 2, status: complete
+- [자율 에이전트 Retro Soft Scheduling — next_recommended_chain 비강제 신호 전파 패턴](content/infrastructure/agentic-retro-soft-scheduling-recommendation-signal.mdx) — confidence: 2, status: complete
+- [Wiki Entry 삭제 시 Orphan Reference Cascade — 삭제 ≠ 참조 해제](content/infrastructure/agentic-wiki-entry-deletion-orphan-cascade.mdx) — confidence: 3, status: draft
+- [Agentic Worker 3-Layer Silent Drift Alert Architecture — Deploy/Runtime/Health 직교 커버리지 패턴](content/infrastructure/agentic-worker-3layer-silent-drift-alert-coverage-architecture.mdx) — confidence: 4, status: complete
+- [다중 워커 파이프라인 — PROJECTS 등록과 dispatch 필터 불일치 → 신규 워커 silent drop](content/infrastructure/agentic-worker-dispatch-filter-registration-gap.mdx) — confidence: 3, status: complete
+- [AI Agent Tool Access Gateway: Centralized Security and Control](content/infrastructure/ai-agent-tool-access-gateway-design.mdx) — confidence: 1, status: draft
+- [Apple Silicon 환경에서 MoE 모델 실행을 위한 메모리 최적화 도입 — MXFP4 양자화와 디스크 기반 전문가 캐싱](content/infrastructure/apple-silicon-moe-memory-optimization-mxfp4.mdx) — confidence: 1, status: draft
+- [Bash Pipe 서브셸 변수 격리 — 모니터링 카운터 무음 오염 패턴](content/infrastructure/bash-pipe-subshell-variable-isolation-monitoring-trap.mdx) — confidence: 3, status: complete
+- [Claude API 보안: OpenClaw 키워드 가드 및 응답 드리프트 감지](content/infrastructure/claude-api-openclaw-keyword-guard-behavior-drift-detection.mdx) — confidence: 1, status: draft
+- [Claude CLI: Persistent Multi-session Web Terminal for Enhanced LLM Workflow](content/infrastructure/claude-cli-persistent-multi-session-web-terminal.mdx) — confidence: 1, status: archived
+- [Claude Code Commit Message Security — HERMES.md 필터링 및 자동화된 검증](content/infrastructure/claude-code-commit-message-hermes-md-monitoring-remediation.mdx) — confidence: 1, status: draft
+- [Claude Code Cost Optimization - Strategic Usage & Budget Management](content/infrastructure/claude-code-cost-optimization-strategies.mdx) — confidence: 1, status: draft
+- [CTX — Claude Code 세션 사이의 기억을 잇는 훅과 안전하게 설치하는 법](content/infrastructure/claude-code-ctx-plugin-context-persistence.mdx) — confidence: 1, status: draft
+- [Claude Code Harness 비용 최적화 — 재평가 및 전략 수립](content/infrastructure/claude-code-harness-cost-optimization-reassessment.mdx) — confidence: 1, status: archived
+- [Claude Code Harness Reassessment — Multi-LLM Abstraction for Vendor Lock-in Mitigation](content/infrastructure/claude-code-harness-multi-llm-strategy-dependency-mitigation.mdx) — confidence: 1, status: archived
+- [Claude Code 사용: 보안 및 컴플라이언스 위험 평가와 대안 전략](content/infrastructure/claude-code-security-compliance-risk-alternatives.mdx) — confidence: 1, status: draft
+- [Claude Interaction Security: Enhanced Guidelines and Endpoint Protection](content/infrastructure/claude-interaction-security-guidelines-endpoint-protection.mdx) — confidence: 1, status: draft
+- [Claude Max 구독 GH Actions 패턴 — Self-Hosted Runner + 직접 CLI vs OAuth Token](content/infrastructure/claude-max-subscription-github-actions-self-hosted-runner-pattern.mdx) — confidence: 4, status: complete
+- [Claude Plan 일일 한도 — cron 자동화에서 rate limit 충돌 패턴과 복구 설계](content/infrastructure/claude-plan-rate-limit-cron-automation-resilience.mdx) — confidence: 2, status: complete
+- [클라우드 비용 폭탄 방어 가드레일 — Sentry 및 텔레그램 연동 실시간 경보 시스템 구축](content/infrastructure/cloud-cost-runaway-guardrails-sentry-alerting.mdx) — confidence: 1, status: draft
+- [Core Web Vitals INP 최적화 — Interaction to Next Paint](content/infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization.mdx) — confidence: 2, status: complete
+- [데이터베이스 백업 및 복구 검증 시스템: 핵심 데이터 무결성 및 운영 연속성 확보](content/infrastructure/critical-database-backup-recovery-validation-system.mdx) — confidence: 1, status: draft
+- [Cron Natural Fire — 운영 환경 검증 패턴](content/infrastructure/cron-natural-fire-production-validation-pattern.mdx) — confidence: 3, status: complete
+- [Cross-Fork CI 실패 수정 전파 경계 — 허브 트리아지 ≠ 워커 코드 수정](content/infrastructure/cross-fork-ci-failure-fix-propagation-boundary.mdx) — confidence: 3, status: complete
+- [Cross-fork Feedback Sync — LLM 자동 분류 + 자가검증 + 반복학습 closed loop](content/infrastructure/cross-fork-feedback-sync.mdx) — confidence: 2, status: draft
+- [CVE-2026-111943: 침해된 중간 CA — 긴급 영향 분석 및 대응 전략](content/infrastructure/cve-2026-111943-intermediate-ca-emergency-response.mdx) — confidence: 1, status: archived
+- [DB 쿼리 타입 안전성 강제 — assertSelectOk 패턴으로 silent drift 방지](content/infrastructure/db-query-type-safety-assert-select-ok-pattern.mdx) — confidence: 2, status: complete
+- [LLM Backend Integration: 비용 최적화 에이전틱 워크플로우를 위한 DeepSeek V4 Pro 활용](content/infrastructure/deepseek-v4-pro-llm-backend-integration.mdx) — confidence: 1, status: draft
+- [Deployed Site Vulnerability Scanning — Automating External Exposure Checks with Teum & GitHub Actions](content/infrastructure/deployed-site-vulnerability-scan-automation.mdx) — confidence: 1, status: draft
+- [Develop-Cycle Feature Branch Vercel/CI Dispatch Noise — 중간 단계 실패 허브 인입 패턴](content/infrastructure/develop-cycle-feature-branch-vercel-dispatch-noise.mdx) — confidence: 4, status: complete
+- [eslint 메이저 버전 업 — 플러그인 호환성 충돌 (eslint@9→10)](content/infrastructure/eslint-major-bump-plugin-compatibility-crash.mdx) — confidence: 2, status: complete
+- [Fail-Loud 패턴 부분 적용 함정 — try/catch escape hatch 미제거로 보호막 무력화](content/infrastructure/fail-loud-partial-adoption-escape-hatch-trap.mdx) — confidence: 2, status: complete
+- [Feature Flag 수명 주기 — 비활성 플래그 dead code 감지 및 정리 타이밍](content/infrastructure/feature-flag-dead-code-cleanup-timing.mdx) — confidence: 2, status: complete
+- [Gemini API HTTP 상태코드 → key 건강 분류 패턴](content/infrastructure/gemini-api-http-status-key-health-classification.mdx) — confidence: 2, status: complete
+- [Gemini 커스텀 에이전트 토큰 비용 — 4배 증가 관리 전략](content/infrastructure/gemini-custom-agent-token-cost-4x-increase-mitigation.mdx) — confidence: 1, status: draft
+- [ggml 1.0.0 및 FP8 지원: 로컬 임베딩 및 온디바이스 LLM 추론 효율성 극대화](content/infrastructure/ggml-1-0-fp8-on-device-llm-optimization.mdx) — confidence: 1, status: archived
+- [GitHub Actions Billing Block — 진단 및 복구 패턴](content/infrastructure/github-actions-billing-block-diagnosis-recovery.mdx) — confidence: 3, status: complete
+- [GitHub Actions — checkout 없는 job 에서 gh CLI 실패 (GH_REPO env 해결)](content/infrastructure/github-actions-gh-cli-checkout-missing-gh-repo-env.mdx) — confidence: 2, status: complete
+- [GH Actions 인라인 스크립트 안전 패턴 — Python/bash 언어 경계 가이드](content/infrastructure/github-actions-inline-script-safe-patterns.mdx) — confidence: 3, status: complete
+- [GitHub Actions 모니터링 job 설계 — smoke test / alert step 격리](content/infrastructure/github-actions-monitoring-smoke-alert-isolation.mdx) — confidence: 2, status: complete
+- [GitHub Actions OIDC Audience Restriction – Enhancing CI/CD Security](content/infrastructure/github-actions-oidc-audience-restriction-security.mdx) — confidence: 1, status: draft
+- [GitHub Rubicon 아키텍처 — Agent 기반 SCM 고도화를 위한 Git 스토리지 혁신](content/infrastructure/github-rubicon-architecture-agent-scm-enhancement.mdx) — confidence: 1, status: archived
+- [GITHUB_TOKEN Anti-Recursion — Workflow Trigger Gap](content/infrastructure/github-token-anti-recursion-ghat-pat-workflow-trigger.mdx) — confidence: 4, status: complete
+- [Guard Test Pattern — 의도적 검증 테스트가 N건 근본 버그 동시 폭로](content/infrastructure/guard-test-pattern.mdx) — confidence: 3, status: complete
+- [Hetzner Inference API: 보조 LLM 공급자 통합 및 활용 전략](content/infrastructure/hetzner-inference-api-secondary-llm-provider-integration.mdx) — confidence: 1, status: draft
+- [LLM 애플리케이션 고가용성 — 장애 복구 및 재시도 패턴](content/infrastructure/high-availability-llm-disaster-recovery-retry-patterns.mdx) — confidence: 1, status: archived
+- [IDE Extension Security: AI 코딩 도구 공급망 공격 방어 강화](content/infrastructure/ide-extension-supply-chain-security-ai-coding-tools.mdx) — confidence: 1, status: draft
+- [JWT Signature Verification — Security Audit and Hardening](content/infrastructure/jwt-signature-verification-security-hardening.mdx) — confidence: 1, status: draft
+- [LLM Agent Artifact-First Diagnosis — 표면 로그 vs 실제 파일 읽기](content/infrastructure/llm-agent-artifact-first-diagnosis.mdx) — confidence: 3, status: complete
+- [LLM API 보안 강화 - 프롬프트 카나리 토큰 도입 전략](content/infrastructure/llm-api-prompt-security-canary-tokens.mdx) — confidence: 2, status: draft
+- [LLM Supply Chain Security: Dependency Audits and Hardening](content/infrastructure/llm-supply-chain-security-dependency-hardening.mdx) — confidence: 1, status: archived
+- [로컬 임베딩 모델 공급망 보안 강화 — 악성코드 및 무결성 위협 완화](content/infrastructure/local-embedding-model-supply-chain-security-hardening.mdx) — confidence: 1, status: draft
+- [로그 파일 무한 증가 및 과도한 디스크 쓰기 방지 — 스트림 기반 Append 패턴 구현](content/infrastructure/log-file-infinite-growth-disk-write-prevention-patch.mdx) — confidence: 1, status: draft
+- [Meta Muse Ember 경량 멀티모달 모델 — 하위 작업 병렬 처리 아키텍처](content/infrastructure/meta-muse-ember-multimodal-parallel-architecture.mdx) — confidence: 1, status: draft
+- [Next.js 동적 라우트 파라미터 검증 — 크롤러 리터럴 URL 접근 DB 오류 방어](content/infrastructure/nextjs-dynamic-route-param-validation-bot-literal-url-guard.mdx) — confidence: 2, status: draft
+- [Next.js 비공개 사이트 HMAC 쿠키 인증 — 단일 사용자 보호 패턴](content/infrastructure/nextjs-hmac-cookie-private-site-auth.mdx) — confidence: 2, status: complete
+- [Next.js 16 instrumentation.ts 위치 — 프레임워크 컨벤션 silent 실패](content/infrastructure/nextjs-instrumentation-location.mdx) — confidence: 3, status: complete
+- [next-mdx-remote/rsc + Shiki 코드 하이라이팅 설정 — App Router RSC 패턴](content/infrastructure/nextjs-mdx-remote-shiki-syntax-highlight-config.mdx) — confidence: 2, status: complete
+- [Next.js next/og ImageResponse — Edge 동적 OG 이미지 생성](content/infrastructure/nextjs-og-imagereponse-edge-dynamic-social-card.mdx) — confidence: 2, status: complete
+- [Next.js 병렬 라우트 + 인터셉팅 라우트 — 모달 URL 패턴](content/infrastructure/nextjs-parallel-intercepting-routes-modal-pattern.mdx) — confidence: 2, status: complete
+- [Next.js App Router React Suspense 스트리밍 — SSR 점진적 로딩 패턴](content/infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary.mdx) — confidence: 2, status: complete
+- [Next.js App Router 세그먼트별 not-found.tsx: 동적 라우트 신뢰 신호 체계](content/infrastructure/nextjs-segment-level-notfound-trust-signal-systematic-coverage.mdx) — confidence: 3, status: draft
+- [Next.js Server Actions — API Route 없는 폼 제출 및 뮤테이션](content/infrastructure/nextjs-server-actions-form-mutation-api-route-alternative.mdx) — confidence: 2, status: complete
+- [Next.js Turbopack — dev/production 빌드 마이그레이션 가이드](content/infrastructure/nextjs-turbopack-dev-production-build-migration.mdx) — confidence: 2, status: complete
+- [Node.js Supply Chain Security — npm/pnpm 의존성 감사 및 강화 전략](content/infrastructure/npm-pnpm-supply-chain-security-enhancement.mdx) — confidence: 1, status: draft
+- [운영 탄력성 강화 - 선제적 비상 관리 도구 구축 및 활용 전략](content/infrastructure/operational-resilience-emergency-management-tooling.mdx) — confidence: 1, status: draft
+- [pnpm catalog — 워크스페이스 패키지 버전 중앙 관리 (v9+)](content/infrastructure/pnpm-catalog-workspace-version-management.mdx) — confidence: 2, status: complete
+- [pnpm devDependency + pnpm.overrides 동일 패키지 → 락파일 specifier mismatch](content/infrastructure/pnpm-devdep-override-dual-source-lockfile-mismatch.mdx) — confidence: 3, status: complete
+- [pnpm 간접 의존성 CVE — audit gate CI 실패 + overrides/pin 수정 패턴](content/infrastructure/pnpm-transitive-cve-audit-gate-fix-pattern.mdx) — confidence: 3, status: complete
+- [Post-Ship 메타 문서화 Drift — LLM 에이전트 구현 완료 후 CLAUDE.md 박제 누락 패턴](content/infrastructure/post-ship-meta-documentation-drift.mdx) — confidence: 2, status: complete
+- [Real-time AI Service Load Balancing: API Gateway Design for Scalable Inference](content/infrastructure/realtime-ai-service-load-balancing-api-gateway-design.mdx) — confidence: 1, status: archived
+- [서비스 파일 반복 진입 패턴 — 같은 파일 같은 버그 유형 누적 = 설계 부채 신호](content/infrastructure/recurring-file-bug-accumulator-pattern.mdx) — confidence: 2, status: complete
+- [샌드박스 완전성 검증: 워커 및 LLM 코드 실행 환경의 보안 강화](content/infrastructure/sandbox-integrity-worker-llm-execution-environments.mdx) — confidence: 1, status: archived
+- [Self-Hosted Runner 보안 하드닝 체크리스트 — 샌드박싱/OS 패치/SSH/Git Cert](content/infrastructure/self-hosted-runner-security-hardening-checklist.mdx) — confidence: 2, status: complete
+- [Sentry PII Scrubbing — beforeSend 훅 vs 대시보드 Sensitive Fields](content/infrastructure/sentry-pii-scrubbing-beforesend.mdx) — confidence: 3, status: complete
+- [Sentry on Vercel Serverless — captureException 후 flush() await 필수](content/infrastructure/sentry-serverless-flush.mdx) — confidence: 3, status: complete
+- [Tailwind Typography prose + MDX 컴포넌트 오버라이드 — 위키 스타일 통합 패턴](content/infrastructure/tailwind-prose-mdx-component-override.mdx) — confidence: 2, status: complete
+- [Tailwind CSS v4 @theme CSS 설정 전환 — tailwind.config.js 제거 패턴](content/infrastructure/tailwind-v4-css-theme-config-migration.mdx) — confidence: 2, status: complete
+- [Terraform 릴리스 무결성 — CI 악성 활동 검증 및 공급망 보안 파이프라인 도입](content/infrastructure/terraform-release-integrity-ci-verification-pipeline.mdx) — confidence: 1, status: archived
+- [Vercel Breach Analysis: Third-Party AI/OAuth Security & Supply Chain Risk Defense](content/infrastructure/vercel-breach-third-party-ai-oauth-supply-chain-security.mdx) — confidence: 1, status: draft
+- [Vercel 배포 한도 초과 → PR auto-merge 영구 차단 패턴](content/infrastructure/vercel-deploy-rate-limit-auto-merge-blocked.mdx) — confidence: 2, status: complete
+- [Vercel Environment Variables — OAuth Supply Chain Security 강화](content/infrastructure/vercel-env-oauth-security-enhancement.mdx) — confidence: 1, status: draft
+- [Vercel ignoreCommand — PR Preview 배포 비활성화로 100회/일 한도 보호](content/infrastructure/vercel-ignore-command-preview-skip.mdx) — confidence: 3, status: complete
+- [위키 Journal Append-Only 구조와 Long In-Progress 오경보 — lint 정책 충돌 해결](content/infrastructure/wiki-journal-append-only-lint-false-positive-status.mdx) — confidence: 2, status: complete
+- [위키 지식 ROI 3축 측정 패턴 — 생산 vs 소비 균형 진단](content/infrastructure/wiki-knowledge-roi-3axis-measurement.mdx) — confidence: 3, status: complete
+- [Worker Lesson Velocity Signal — Pull(b) 학습 속도 proxy 측정 패턴](content/infrastructure/worker-lesson-velocity-signal.mdx) — confidence: 2, status: complete
+- [Zero-Touch Develop Cycle Session Management — 1세션 1사이클 자동화 아키텍처](content/infrastructure/zero-touch-develop-cycle-session-management.mdx) — confidence: 3, status: complete
 
 ### Frontend + AI
-- [AI 모델 추론 시각화 — 사용자 친화적 프론트엔드 디자인 패턴](wiki/frontend-ai/ai-inference-visualization-design-patterns) — confidence: 1, status: draft
-- [AI-Driven Personalized User Experiences — Frontend Design Patterns](wiki/frontend-ai/ai-personalized-ux-frontend-design-patterns) — confidence: 1, status: archived
-- [AI 기반 개인화된 UI/UX 구현 - 프론트엔드 실전 가이드](wiki/frontend-ai/ai-powered-personalized-ux-implementation) — confidence: 1, status: draft
-- [AI-Powered UX: Frontend Design Patterns for Enhanced User Interaction](wiki/frontend-ai/ai-powered-ux-frontend-design-patterns) — confidence: 1, status: draft
-- [Claude Code HTML Output – Enhancing UX with Rich Visualizations and Interactivity](wiki/frontend-ai/claude-code-html-output-ux-enhancement) — confidence: 1, status: draft
-- [Client-side Small LLM Optimization — Web Environment Utilization Strategies](wiki/frontend-ai/client-side-small-llm-optimization-web-utilization) — confidence: 1, status: draft
-- [CSS Container Queries — 컴포넌트 기반 반응형 디자인](wiki/frontend-ai/css-container-queries-component-responsive-design) — confidence: 2, status: complete
-- [Generative UI 기반 동적 프런트엔드: 사용자 경험 혁신 구현 가이드](wiki/frontend-ai/dynamic-frontend-generative-ui-implementation) — confidence: 1, status: draft
-- [AI 응답 안전망 구축 — 프론트엔드 환경에서의 검증, 적응 및 피드백 루프](wiki/frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop) — confidence: 1, status: draft
-- [Generative AI UI/UX Patterns — Crafting Adaptive Frontend Experiences](wiki/frontend-ai/generative-ai-ui-ux-design-patterns) — confidence: 1, status: archived
-- [지식 허브 시각화 - Next.js 트리맵 UI 컴포넌트 개발](wiki/frontend-ai/knowledge-hub-treemap-visualization-nextjs-ui) — confidence: 1, status: archived
-- [Local Markdown Knowledge Hub: Kuku Concepts for Playbook Integration with AI and Graph View](wiki/frontend-ai/kuku-concepts-playbook-local-markdown-enhancement) — confidence: 1, status: draft
-- [LLM 기반 동적 UI/UX: 프론트엔드 구현 패턴 및 전략](wiki/frontend-ai/llm-dynamic-ui-ux-frontend-implementation-patterns) — confidence: 1, status: archived
-- [Next.js Security Hardening — Patching Vulnerabilities and Enhancing Defense](wiki/frontend-ai/nextjs-security-patching-defense-logic-reinforcement) — confidence: 2, status: draft
-- [오프라인 퍼스트 PWA 환경에서 WebAssembly 기반 소형 LLM 구동 아키텍처](wiki/frontend-ai/offline-first-pwa-webassembly-small-llm) — confidence: 1, status: draft
-- [Open API 기반 목록 일괄 조회 및 상태 필터링 UX 패턴 — 실시간성 한계 극복과 우선순위 정렬 시스템](wiki/frontend-ai/openapi-batch-query-state-filtering-ux-pattern) — confidence: 1, status: archived
-- [React Server Components — Streaming LLM UI State Rendering Patterns](wiki/frontend-ai/react-server-components-streaming-llm-ui-rendering) — confidence: 1, status: draft
-- [React useOptimistic — 낙관적 UI 업데이트 패턴](wiki/frontend-ai/react-useoptimistic-optimistic-ui-update-pattern) — confidence: 2, status: complete
-- [Real-time AI Feedback — Interactive Frontend Component Development](wiki/frontend-ai/real-time-ai-interactive-frontend-components) — confidence: 1, status: draft
-- [Real-time AI Interaction: Frontend Component Design Patterns](wiki/frontend-ai/realtime-ai-interaction-frontend-patterns) — confidence: 1, status: archived
-- [Real-time AI Streaming: Frontend Interface Implementation for Enhanced User Experience](wiki/frontend-ai/realtime-ai-response-streaming-frontend-implementation) — confidence: 1, status: archived
-- [실시간 AI 스트리밍 응답 프론트엔드 UI/UX 패턴 — 사용자 경험 최적화 가이드라인](wiki/frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns) — confidence: 1, status: archived
-- [Realtime LLM Output Frontend — Dynamic UI/UX Design Patterns](wiki/frontend-ai/realtime-llm-output-frontend-ux-design) — confidence: 1, status: archived
-- [Web Audio API와 온디바이스 음성 모델을 활용한 실시간 음성 기반 AI 어시스턴트 구현 방법](wiki/frontend-ai/realtime-voice-ai-assistant-web-audio-api) — confidence: 1, status: draft
-- [AI Agent Remote Control - Mobile-First Web Interface for Playbook Hubs](wiki/frontend-ai/remote-ai-agent-mobile-control-web-ui) — confidence: 1, status: draft
-- [Tailwind CSS v4 기반 AI 생성 UI 동적 테마 주입 방법 — 실시간 스타일 커스텀](wiki/frontend-ai/tailwind-v4-ai-generated-ui-dynamic-theme-injection) — confidence: 1, status: draft
-- [TypeScript satisfies 연산자 — 타입 확인 + 타입 확장 방지](wiki/frontend-ai/typescript-satisfies-operator-type-narrowing-without-widening) — confidence: 2, status: complete
-- [사용자 행동 예측을 위한 프론트엔드 AI 모델 통합 — 실시간 개인화 UX 구현 전략](wiki/frontend-ai/user-behavior-prediction-ai-model-integration) — confidence: 1, status: archived
-- [Zod v4 런타임 스키마 검증 — Next.js API/Server Actions 경계 방어](wiki/frontend-ai/zod-v4-runtime-schema-validation-nextjs-api) — confidence: 2, status: complete
+- [AI 모델 추론 시각화 — 사용자 친화적 프론트엔드 디자인 패턴](content/frontend-ai/ai-inference-visualization-design-patterns.mdx) — confidence: 1, status: draft
+- [AI-Driven Personalized User Experiences — Frontend Design Patterns](content/frontend-ai/ai-personalized-ux-frontend-design-patterns.mdx) — confidence: 1, status: archived
+- [AI 기반 개인화된 UI/UX 구현 - 프론트엔드 실전 가이드](content/frontend-ai/ai-powered-personalized-ux-implementation.mdx) — confidence: 1, status: draft
+- [AI-Powered UX: Frontend Design Patterns for Enhanced User Interaction](content/frontend-ai/ai-powered-ux-frontend-design-patterns.mdx) — confidence: 1, status: draft
+- [Claude Code HTML Output – Enhancing UX with Rich Visualizations and Interactivity](content/frontend-ai/claude-code-html-output-ux-enhancement.mdx) — confidence: 1, status: draft
+- [Client-side Small LLM Optimization — Web Environment Utilization Strategies](content/frontend-ai/client-side-small-llm-optimization-web-utilization.mdx) — confidence: 1, status: draft
+- [CSS Container Queries — 컴포넌트 기반 반응형 디자인](content/frontend-ai/css-container-queries-component-responsive-design.mdx) — confidence: 2, status: complete
+- [Generative UI 기반 동적 프런트엔드: 사용자 경험 혁신 구현 가이드](content/frontend-ai/dynamic-frontend-generative-ui-implementation.mdx) — confidence: 1, status: draft
+- [AI 응답 안전망 구축 — 프론트엔드 환경에서의 검증, 적응 및 피드백 루프](content/frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop.mdx) — confidence: 1, status: draft
+- [Generative AI UI/UX Patterns — Crafting Adaptive Frontend Experiences](content/frontend-ai/generative-ai-ui-ux-design-patterns.mdx) — confidence: 1, status: archived
+- [지식 허브 시각화 - Next.js 트리맵 UI 컴포넌트 개발](content/frontend-ai/knowledge-hub-treemap-visualization-nextjs-ui.mdx) — confidence: 1, status: archived
+- [Local Markdown Knowledge Hub: Kuku Concepts for Playbook Integration with AI and Graph View](content/frontend-ai/kuku-concepts-playbook-local-markdown-enhancement.mdx) — confidence: 1, status: draft
+- [LLM 기반 동적 UI/UX: 프론트엔드 구현 패턴 및 전략](content/frontend-ai/llm-dynamic-ui-ux-frontend-implementation-patterns.mdx) — confidence: 1, status: archived
+- [Next.js Security Hardening — Patching Vulnerabilities and Enhancing Defense](content/frontend-ai/nextjs-security-patching-defense-logic-reinforcement.mdx) — confidence: 2, status: draft
+- [오프라인 퍼스트 PWA 환경에서 WebAssembly 기반 소형 LLM 구동 아키텍처](content/frontend-ai/offline-first-pwa-webassembly-small-llm.mdx) — confidence: 1, status: draft
+- [Open API 기반 목록 일괄 조회 및 상태 필터링 UX 패턴 — 실시간성 한계 극복과 우선순위 정렬 시스템](content/frontend-ai/openapi-batch-query-state-filtering-ux-pattern.mdx) — confidence: 1, status: archived
+- [React Server Components — Streaming LLM UI State Rendering Patterns](content/frontend-ai/react-server-components-streaming-llm-ui-rendering.mdx) — confidence: 1, status: draft
+- [React useOptimistic — 낙관적 UI 업데이트 패턴](content/frontend-ai/react-useoptimistic-optimistic-ui-update-pattern.mdx) — confidence: 2, status: complete
+- [Real-time AI Feedback — Interactive Frontend Component Development](content/frontend-ai/real-time-ai-interactive-frontend-components.mdx) — confidence: 1, status: draft
+- [Real-time AI Interaction: Frontend Component Design Patterns](content/frontend-ai/realtime-ai-interaction-frontend-patterns.mdx) — confidence: 1, status: archived
+- [Real-time AI Streaming: Frontend Interface Implementation for Enhanced User Experience](content/frontend-ai/realtime-ai-response-streaming-frontend-implementation.mdx) — confidence: 1, status: archived
+- [실시간 AI 스트리밍 응답 프론트엔드 UI/UX 패턴 — 사용자 경험 최적화 가이드라인](content/frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns.mdx) — confidence: 1, status: archived
+- [Realtime LLM Output Frontend — Dynamic UI/UX Design Patterns](content/frontend-ai/realtime-llm-output-frontend-ux-design.mdx) — confidence: 1, status: archived
+- [Web Audio API와 온디바이스 음성 모델을 활용한 실시간 음성 기반 AI 어시스턴트 구현 방법](content/frontend-ai/realtime-voice-ai-assistant-web-audio-api.mdx) — confidence: 1, status: draft
+- [AI Agent Remote Control - Mobile-First Web Interface for Playbook Hubs](content/frontend-ai/remote-ai-agent-mobile-control-web-ui.mdx) — confidence: 1, status: draft
+- [Tailwind CSS v4 기반 AI 생성 UI 동적 테마 주입 방법 — 실시간 스타일 커스텀](content/frontend-ai/tailwind-v4-ai-generated-ui-dynamic-theme-injection.mdx) — confidence: 1, status: draft
+- [TypeScript satisfies 연산자 — 타입 확인 + 타입 확장 방지](content/frontend-ai/typescript-satisfies-operator-type-narrowing-without-widening.mdx) — confidence: 2, status: complete
+- [사용자 행동 예측을 위한 프론트엔드 AI 모델 통합 — 실시간 개인화 UX 구현 전략](content/frontend-ai/user-behavior-prediction-ai-model-integration.mdx) — confidence: 1, status: archived
+- [Zod v4 런타임 스키마 검증 — Next.js API/Server Actions 경계 방어](content/frontend-ai/zod-v4-runtime-schema-validation-nextjs-api.mdx) — confidence: 2, status: complete
 
 ### Project Ops
-- [AI 프로젝트 애자일 스프린트 — 불확실성 관리 및 반복 개발 주기 확보](wiki/project-ops/agile-sprint-planning-execution-ai-projects) — confidence: 1, status: draft
-- [AI 에이전트 시크릿 보호 — Key-Amnesia 메커니즘 적용](wiki/project-ops/ai-agent-secret-exposure-prevention-key-amnesia) — confidence: 1, status: draft
-- [AI 에이전트 중심 시스템 설계: 관제탑 기능 강화 및 운영 최적화](wiki/project-ops/ai-agent-system-design-control-tower-enhancement) — confidence: 1, status: draft
-- [AI Agent Workflow: Automated Verification and Operational Streamlining](wiki/project-ops/ai-agent-workflow-automated-verification-streamlining) — confidence: 1, status: draft
-- [AI API Quota Monitoring — 통합 관제 대시보드 구축 및 운영](wiki/project-ops/ai-api-quota-monitoring-integrated-dashboard) — confidence: 1, status: draft
-- [AI SRE — Preserving Human System Understanding in Automated Incident Response](wiki/project-ops/ai-automation-human-system-understanding-sre) — confidence: 1, status: draft
-- [AI Code Responsibility — Guard Test Implementation for Platform Compliance](wiki/project-ops/ai-code-accountability-platform-regulation-guardrails) — confidence: 1, status: draft
-- [AI 에이전트가 남긴 git worktree 안전하게 정리하기](wiki/project-ops/ai-coding-agent-worktree-cleanup-automation) — confidence: 1, status: draft
-- [AI Model Serving Harness: 엔터프라이즈 환경에서의 배포 및 관리 전략](wiki/project-ops/ai-model-serving-harness-enterprise-deployment-management) — confidence: 1, status: archived
-- [AI Model Serving: MLOps Pipeline Design Patterns for Real-time Services](wiki/project-ops/ai-model-serving-mlops-pipeline-design-patterns) — confidence: 1, status: archived
-- [AI-Native Engineering Workflow Automation — 품질 및 효율성 향상 전략](wiki/project-ops/ai-native-engineering-workflow-automation-quality) — confidence: 1, status: draft
-- [AI-Powered Git Pre-Push Validation Pipeline — 코드 품질 및 워크플로 자동화](wiki/project-ops/ai-powered-git-pre-push-validation-pipeline) — confidence: 1, status: archived
-- [AI 프로젝트 기획 및 로드맵 — 성공적인 초기 전략 수립](wiki/project-ops/ai-project-planning-roadmap-initial-strategy) — confidence: 1, status: draft
-- [AI Project Scope Management — Navigating Complexity and Change](wiki/project-ops/ai-project-scope-management-complexity-change) — confidence: 1, status: archived
-- [AI 도입 효과를 돈으로 계산하기 — 시간 측정부터 ROI 보고서까지](wiki/project-ops/ai-roi-business-value-report-generation) — confidence: 1, status: draft
-- [AI Service High Availability — Fallback and Retry Design Patterns](wiki/project-ops/ai-service-high-availability-fallback-retry-strategies) — confidence: 1, status: archived
-- [AI 기반 SRE 원칙: 프로젝트 관제탑 강화 및 운영 신뢰성 제고](wiki/project-ops/ai-sre-principles-project-control-tower-enhancement) — confidence: 1, status: draft
-- [AI Worker Silent Failure Detection: Timestamp-Based Watchdog and Alerting Systems](wiki/project-ops/ai-worker-silent-failure-detection-alerting-system) — confidence: 1, status: draft
-- [AI 업무 환경 보안: 체계적인 점검표 적용 전략](wiki/project-ops/ai-workplace-security-checklist-application) — confidence: 1, status: archived
-- [API 하네스 디자인 패턴 — 대규모 AI 서비스 통합을 위한 견고성 및 확장성 확보](wiki/project-ops/api-harness-large-scale-ai-service-integration) — confidence: 1, status: archived
-- [Bifrost: 초고속 엔터프라이즈 AI 게이트웨이 도입 – 아키텍처 및 통합 전략](wiki/project-ops/bifrost-high-speed-enterprise-ai-gateway-integration) — confidence: 1, status: draft
-- [CI/CD Log XSS Vulnerability - Inspection and Hardening](wiki/project-ops/ci-cd-log-xss-vulnerability-hardening) — confidence: 2, status: draft
-- [Claude API Key Security Audit — Usage Pattern Validation and Threat Mitigation](wiki/project-ops/claude-api-key-security-audit-usage-pattern-validation) — confidence: 1, status: draft
-- [Claude Code 하네스 스킬셋 강화 — 에이전트 플레이북 엔지니어링](wiki/project-ops/claude-code-harness-skillset-reinforcement-agent-playbook) — confidence: 1, status: draft
-- [Claude Code 세션 비용 최적화 — 컨텍스트 및 토큰 효율성 전략](wiki/project-ops/claude-code-session-cost-optimization-strategies) — confidence: 1, status: archived
-- [Claude Code /goal 기능 — 자율 플레이북 워커를 위한 반복 실행 및 검증 강화](wiki/project-ops/claude-goal-playbook-worker-automation) — confidence: 1, status: draft
-- [Generative AI MLOps Pipelines — Advanced Design Patterns for Production Readiness](wiki/project-ops/generative-ai-mlops-pipeline-design-patterns) — confidence: 1, status: archived
-- [Git Post-Checkout Hook 보안 — 감사 및 정책 수립](wiki/project-ops/git-post-checkout-hook-security-auditing-policy) — confidence: 1, status: draft
-- [GitHub Actions Security Hardening: Vulnerability Audits and Best Practices](wiki/project-ops/github-actions-security-auditing-hardening) — confidence: 1, status: draft
-- [대규모 AI 서비스 배포: 확장성과 안정성을 위한 Harness 시스템 설계](wiki/project-ops/large-scale-ai-deployment-harness-system-design) — confidence: 1, status: archived
-- [Large-Scale AI Model Serving - Harness Caching Strategy Implementation](wiki/project-ops/large-scale-ai-serving-harness-caching-strategies) — confidence: 1, status: archived
-- [LLM 작업 활동 추적 구현 — 프로젝트 관제 및 에이전트 활용 최적화](wiki/project-ops/llm-activity-tracking-project-ops-integration) — confidence: 1, status: draft
-- [LLM Agent Monitoring — Advanced Drift Detection Strategies](wiki/project-ops/llm-agent-monitoring-drift-detection-advanced) — confidence: 1, status: draft
-- [LLM 기반 프로젝트 리포트 고도화 - 정량 데이터 해석 및 대화형 에이전트 패턴](wiki/project-ops/llm-enhanced-project-reporting-data-driven-insights) — confidence: 1, status: draft
-- [LLM 생성 코드 의존성 관리 — 정책 수립 및 검토 전략](wiki/project-ops/llm-generated-code-dependency-management-policy) — confidence: 1, status: draft
-- [LLM Privacy & Agent Access Control 
-— Guardrail Implementation Strategies](wiki/project-ops/llm-privacy-agent-access-control-guardrails) — confidence: 1, status: archived
-- [LLM 프라이버시 설정 드리프트 감지 — 자동화된 모니터링 및 알림](wiki/project-ops/llm-privacy-setting-drift-detection-monitoring) — confidence: 1, status: draft
-- [MLOps Pipeline Design — AI 모델 배포 및 모니터링 전략](wiki/project-ops/mlops-pipeline-design-ai-model-deployment-monitoring) — confidence: 1, status: archived
-- [LLM API Cost Optimization — Moat 서비스 도입 검토 및 비용 효율성 분석](wiki/project-ops/moat-llm-api-cost-optimization-evaluation) — confidence: 1, status: draft
-- [멀티 에이전트 세션 통합 관리 — session-hub 기반 관제탑 워크플로 연동](wiki/project-ops/multi-agent-session-integration-management-session-hub) — confidence: 1, status: archived
-- [오픈소스 공급망 보안 강화 — LLM 개발 툴 안전성 확보 전략](wiki/project-ops/open-source-supply-chain-security-llm-tools-hardening) — confidence: 1, status: draft
-- [Playbook AI 통합 로깅 시스템 — 드리프트 감지 및 문제 진단 강화](wiki/project-ops/playbook-ai-integrated-logging-system) — confidence: 1, status: draft
-- [Playbook 지능화: 데이터-관점-행동(DPA) 프레임워크 도입](wiki/project-ops/playbook-data-perspective-action-framework) — confidence: 1, status: archived
-- [Production Database 보안 강화 - AI 에이전트 가드레일 설계 및 구현](wiki/project-ops/production-db-ai-agent-guardrails) — confidence: 1, status: draft
-- [대규모 AI 시스템: 프롬프트 및 모델 버전 관리 전략](wiki/project-ops/prompt-model-version-management-large-scale-ai) — confidence: 1, status: archived
-- [Question Own Defaults — AI 가 자기 제안/상속값 자가 의심하기](wiki/project-ops/question-own-defaults) — confidence: 3, status: complete
-- [R6 TODOS 장기 잔류 — 미해결 vs 수용된 제약 구분 패턴](wiki/project-ops/r6-todos-long-lived-accepted-constraint-vs-pending) — confidence: 2, status: complete
-- [AI-Generated React Code Validation — Enhancing Pipelines with React Doctor Static Analysis](wiki/project-ops/react-doctor-ai-code-validation-pipeline) — confidence: 1, status: draft
-- [실시간 AI 모델 배포 및 모니터링 시스템 구축 패턴 — MLOps 프로덕션 가이드](wiki/project-ops/realtime-ai-model-deployment-monitoring-patterns) — confidence: 1, status: archived
-- [Self-Hosted Control Tower: 인프라 및 에이전트 워크플로 자동화 및 재생성](wiki/project-ops/self-hosted-control-tower-agent-workflow-automation) — confidence: 1, status: draft
-- [소프트웨어 팩토리 플레이북 아키텍처 — 에이전트 오케스트레이션 및 검증 강화](wiki/project-ops/software-factory-playbook-architecture-enhancement) — confidence: 1, status: draft
-- [AI 에이전트 하네스 설계 간소화 — 복잡성 관리 및 견고성 확보](wiki/project-ops/streamlined-ai-agent-harness-design) — confidence: 1, status: draft
-- [TODOS.md P-Priority 반복 이슈 카운터 유지 패턴 — 누적 이력 없이 최신 상태만 추적](wiki/project-ops/todos-priority-recurring-issue-counter-pattern) — confidence: 2, status: complete
-- [12 Factor App 원칙 – Playbook 아키텍처 및 워커 연동 효율화](wiki/project-ops/twelve-factor-app-playbook-worker-integration) — confidence: 1, status: archived
-- [Unleash 기반 Feature Flag 시스템 도입 — 동적 기능 제어 및 A/B 테스트 전략](wiki/project-ops/unleash-feature-flag-system-adoption-review) — confidence: 1, status: archived
+- [AI 프로젝트 애자일 스프린트 — 불확실성 관리 및 반복 개발 주기 확보](content/project-ops/agile-sprint-planning-execution-ai-projects.mdx) — confidence: 1, status: draft
+- [AI 에이전트 시크릿 보호 — Key-Amnesia 메커니즘 적용](content/project-ops/ai-agent-secret-exposure-prevention-key-amnesia.mdx) — confidence: 1, status: draft
+- [AI 에이전트 중심 시스템 설계: 관제탑 기능 강화 및 운영 최적화](content/project-ops/ai-agent-system-design-control-tower-enhancement.mdx) — confidence: 1, status: draft
+- [AI Agent Workflow: Automated Verification and Operational Streamlining](content/project-ops/ai-agent-workflow-automated-verification-streamlining.mdx) — confidence: 1, status: draft
+- [AI API Quota Monitoring — 통합 관제 대시보드 구축 및 운영](content/project-ops/ai-api-quota-monitoring-integrated-dashboard.mdx) — confidence: 1, status: draft
+- [AI SRE — Preserving Human System Understanding in Automated Incident Response](content/project-ops/ai-automation-human-system-understanding-sre.mdx) — confidence: 1, status: draft
+- [AI Code Responsibility — Guard Test Implementation for Platform Compliance](content/project-ops/ai-code-accountability-platform-regulation-guardrails.mdx) — confidence: 1, status: draft
+- [AI 에이전트가 남긴 git worktree 안전하게 정리하기](content/project-ops/ai-coding-agent-worktree-cleanup-automation.mdx) — confidence: 1, status: draft
+- [AI Model Serving Harness: 엔터프라이즈 환경에서의 배포 및 관리 전략](content/project-ops/ai-model-serving-harness-enterprise-deployment-management.mdx) — confidence: 1, status: archived
+- [AI Model Serving: MLOps Pipeline Design Patterns for Real-time Services](content/project-ops/ai-model-serving-mlops-pipeline-design-patterns.mdx) — confidence: 1, status: archived
+- [AI-Native Engineering Workflow Automation — 품질 및 효율성 향상 전략](content/project-ops/ai-native-engineering-workflow-automation-quality.mdx) — confidence: 1, status: draft
+- [AI-Powered Git Pre-Push Validation Pipeline — 코드 품질 및 워크플로 자동화](content/project-ops/ai-powered-git-pre-push-validation-pipeline.mdx) — confidence: 1, status: archived
+- [AI 프로젝트 기획 및 로드맵 — 성공적인 초기 전략 수립](content/project-ops/ai-project-planning-roadmap-initial-strategy.mdx) — confidence: 1, status: draft
+- [AI Project Scope Management — Navigating Complexity and Change](content/project-ops/ai-project-scope-management-complexity-change.mdx) — confidence: 1, status: archived
+- [AI 도입 효과를 돈으로 계산하기 — 시간 측정부터 ROI 보고서까지](content/project-ops/ai-roi-business-value-report-generation.mdx) — confidence: 1, status: draft
+- [AI Service High Availability — Fallback and Retry Design Patterns](content/project-ops/ai-service-high-availability-fallback-retry-strategies.mdx) — confidence: 1, status: archived
+- [AI 기반 SRE 원칙: 프로젝트 관제탑 강화 및 운영 신뢰성 제고](content/project-ops/ai-sre-principles-project-control-tower-enhancement.mdx) — confidence: 1, status: draft
+- [AI Worker Silent Failure Detection: Timestamp-Based Watchdog and Alerting Systems](content/project-ops/ai-worker-silent-failure-detection-alerting-system.mdx) — confidence: 1, status: draft
+- [AI 업무 환경 보안: 체계적인 점검표 적용 전략](content/project-ops/ai-workplace-security-checklist-application.mdx) — confidence: 1, status: archived
+- [API 하네스 디자인 패턴 — 대규모 AI 서비스 통합을 위한 견고성 및 확장성 확보](content/project-ops/api-harness-large-scale-ai-service-integration.mdx) — confidence: 1, status: archived
+- [Bifrost: 초고속 엔터프라이즈 AI 게이트웨이 도입 – 아키텍처 및 통합 전략](content/project-ops/bifrost-high-speed-enterprise-ai-gateway-integration.mdx) — confidence: 1, status: draft
+- [CI/CD Log XSS Vulnerability - Inspection and Hardening](content/project-ops/ci-cd-log-xss-vulnerability-hardening.mdx) — confidence: 2, status: draft
+- [Claude API Key Security Audit — Usage Pattern Validation and Threat Mitigation](content/project-ops/claude-api-key-security-audit-usage-pattern-validation.mdx) — confidence: 1, status: draft
+- [Claude Code 하네스 스킬셋 강화 — 에이전트 플레이북 엔지니어링](content/project-ops/claude-code-harness-skillset-reinforcement-agent-playbook.mdx) — confidence: 1, status: draft
+- [Claude Code 세션 비용 최적화 — 컨텍스트 및 토큰 효율성 전략](content/project-ops/claude-code-session-cost-optimization-strategies.mdx) — confidence: 1, status: archived
+- [Claude Code /goal 기능 — 자율 플레이북 워커를 위한 반복 실행 및 검증 강화](content/project-ops/claude-goal-playbook-worker-automation.mdx) — confidence: 1, status: draft
+- [Generative AI MLOps Pipelines — Advanced Design Patterns for Production Readiness](content/project-ops/generative-ai-mlops-pipeline-design-patterns.mdx) — confidence: 1, status: archived
+- [Git Post-Checkout Hook 보안 — 감사 및 정책 수립](content/project-ops/git-post-checkout-hook-security-auditing-policy.mdx) — confidence: 1, status: draft
+- [GitHub Actions Security Hardening: Vulnerability Audits and Best Practices](content/project-ops/github-actions-security-auditing-hardening.mdx) — confidence: 1, status: draft
+- [대규모 AI 서비스 배포: 확장성과 안정성을 위한 Harness 시스템 설계](content/project-ops/large-scale-ai-deployment-harness-system-design.mdx) — confidence: 1, status: archived
+- [Large-Scale AI Model Serving - Harness Caching Strategy Implementation](content/project-ops/large-scale-ai-serving-harness-caching-strategies.mdx) — confidence: 1, status: archived
+- [LLM 작업 활동 추적 구현 — 프로젝트 관제 및 에이전트 활용 최적화](content/project-ops/llm-activity-tracking-project-ops-integration.mdx) — confidence: 1, status: draft
+- [LLM Agent Monitoring — Advanced Drift Detection Strategies](content/project-ops/llm-agent-monitoring-drift-detection-advanced.mdx) — confidence: 1, status: draft
+- [LLM 기반 프로젝트 리포트 고도화 - 정량 데이터 해석 및 대화형 에이전트 패턴](content/project-ops/llm-enhanced-project-reporting-data-driven-insights.mdx) — confidence: 1, status: draft
+- [LLM 생성 코드 의존성 관리 — 정책 수립 및 검토 전략](content/project-ops/llm-generated-code-dependency-management-policy.mdx) — confidence: 1, status: draft
+- [LLM Privacy & Agent Access Control — Guardrail Implementation Strategies](content/project-ops/llm-privacy-agent-access-control-guardrails.mdx) — confidence: 1, status: archived
+- [LLM 프라이버시 설정 드리프트 감지 — 자동화된 모니터링 및 알림](content/project-ops/llm-privacy-setting-drift-detection-monitoring.mdx) — confidence: 1, status: draft
+- [MLOps Pipeline Design — AI 모델 배포 및 모니터링 전략](content/project-ops/mlops-pipeline-design-ai-model-deployment-monitoring.mdx) — confidence: 1, status: archived
+- [LLM API Cost Optimization — Moat 서비스 도입 검토 및 비용 효율성 분석](content/project-ops/moat-llm-api-cost-optimization-evaluation.mdx) — confidence: 1, status: draft
+- [멀티 에이전트 세션 통합 관리 — session-hub 기반 관제탑 워크플로 연동](content/project-ops/multi-agent-session-integration-management-session-hub.mdx) — confidence: 1, status: archived
+- [오픈소스 공급망 보안 강화 — LLM 개발 툴 안전성 확보 전략](content/project-ops/open-source-supply-chain-security-llm-tools-hardening.mdx) — confidence: 1, status: draft
+- [Playbook AI 통합 로깅 시스템 — 드리프트 감지 및 문제 진단 강화](content/project-ops/playbook-ai-integrated-logging-system.mdx) — confidence: 1, status: draft
+- [Playbook 지능화: 데이터-관점-행동(DPA) 프레임워크 도입](content/project-ops/playbook-data-perspective-action-framework.mdx) — confidence: 1, status: archived
+- [Production Database 보안 강화 - AI 에이전트 가드레일 설계 및 구현](content/project-ops/production-db-ai-agent-guardrails.mdx) — confidence: 1, status: draft
+- [대규모 AI 시스템: 프롬프트 및 모델 버전 관리 전략](content/project-ops/prompt-model-version-management-large-scale-ai.mdx) — confidence: 1, status: archived
+- [Question Own Defaults — AI 가 자기 제안/상속값 자가 의심하기](content/project-ops/question-own-defaults.mdx) — confidence: 3, status: complete
+- [R6 TODOS 장기 잔류 — 미해결 vs 수용된 제약 구분 패턴](content/project-ops/r6-todos-long-lived-accepted-constraint-vs-pending.mdx) — confidence: 2, status: complete
+- [AI-Generated React Code Validation — Enhancing Pipelines with React Doctor Static Analysis](content/project-ops/react-doctor-ai-code-validation-pipeline.mdx) — confidence: 1, status: draft
+- [실시간 AI 모델 배포 및 모니터링 시스템 구축 패턴 — MLOps 프로덕션 가이드](content/project-ops/realtime-ai-model-deployment-monitoring-patterns.mdx) — confidence: 1, status: archived
+- [Self-Hosted Control Tower: 인프라 및 에이전트 워크플로 자동화 및 재생성](content/project-ops/self-hosted-control-tower-agent-workflow-automation.mdx) — confidence: 1, status: draft
+- [소프트웨어 팩토리 플레이북 아키텍처 — 에이전트 오케스트레이션 및 검증 강화](content/project-ops/software-factory-playbook-architecture-enhancement.mdx) — confidence: 1, status: draft
+- [AI 에이전트 하네스 설계 간소화 — 복잡성 관리 및 견고성 확보](content/project-ops/streamlined-ai-agent-harness-design.mdx) — confidence: 1, status: draft
+- [TODOS.md P-Priority 반복 이슈 카운터 유지 패턴 — 누적 이력 없이 최신 상태만 추적](content/project-ops/todos-priority-recurring-issue-counter-pattern.mdx) — confidence: 2, status: complete
+- [12 Factor App 원칙 – Playbook 아키텍처 및 워커 연동 효율화](content/project-ops/twelve-factor-app-playbook-worker-integration.mdx) — confidence: 1, status: archived
+- [Unleash 기반 Feature Flag 시스템 도입 — 동적 기능 제어 및 A/B 테스트 전략](content/project-ops/unleash-feature-flag-system-adoption-review.mdx) — confidence: 1, status: archived
 
 ### Data Engineering
-- [Apache Hudi 기반 LLM 멀티모달 데이터셋 실시간 변경 추적 및 동기화](wiki/data-engineering/apache-hudi-multimodal-dataset-realtime-sync) — confidence: 1, status: draft
-- [Apache Iceberg 기반 RAG 지식 베이스 증분 마이그레이션 및 메타데이터 동기화 패턴](wiki/data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync) — confidence: 1, status: draft
-- [Apache Spark 기반 LLM 로그 분산 파이프라인 익명화 및 민감 정보 마스킹 패턴 — 대규모 데이터 정제 갭 해소](wiki/data-engineering/apache-spark-llm-log-anonymization-masking-pipeline) — confidence: 1, status: draft
-- [bigset: Knowledge Hub Data Automation with Natural Language Web Scraping](wiki/data-engineering/bigset-structured-data-collection-knowledge-hubs) — confidence: 1, status: draft
-- [Data Augmentation Patterns: Boosting AI Model Performance with Limited Data](wiki/data-engineering/data-augmentation-patterns-small-datasets-ai-training) — confidence: 1, status: draft
-- [Delta Lake 기반 LLM 학습 데이터셋 타임 트래블 및 버전 관리 패턴](wiki/data-engineering/delta-lake-llm-dataset-time-travel-versioning) — confidence: 1, status: draft
-- [RAG 시스템을 위한 임베딩 데이터 전처리 전략 — 검색 정확도 및 효율성 극대화](wiki/data-engineering/embedding-data-preprocessing-for-rag-efficiency) — confidence: 1, status: archived
-- [시맨틱 데이터프레임(fenic): LLM과 결합된 지능형 데이터 처리](wiki/data-engineering/fenic-semantic-dataframes-llm-integration) — confidence: 1, status: draft
-- [LLM Fine-tuning: 고품질 학습 데이터셋 구축 전략](wiki/data-engineering/high-quality-dataset-construction-llm-fine-tuning) — confidence: 1, status: archived
-- [증분 계산(Incremental Computation) — 시계열 스포츠 분석 엔진 재계산 비용 절감](wiki/data-engineering/incremental-computation-time-series-sports-analytics-engine) — confidence: 1, status: archived
-- [LLM 데이터셋 구축: 고품질 학습 및 파인튜닝 전략](wiki/data-engineering/llm-data-acquisition-high-quality-datasets) — confidence: 2, status: draft
-- [LLM 데이터 엔지니어링: 대규모 데이터셋 구축 및 버전 관리 전략](wiki/data-engineering/llm-dataset-construction-versioning-strategies) — confidence: 1, status: archived
-- [LLM Fine-tuning 데이터셋 준비 – 고품질 데이터 구축 전략](wiki/data-engineering/llm-fine-tuning-dataset-preparation-strategies) — confidence: 1, status: archived
-- [LLM 파인튜닝 데이터셋 — 고품질 데이터 구축 및 관리 전략](wiki/data-engineering/llm-fine-tuning-high-quality-data-construction-management) — confidence: 1, status: archived
-- [LLM Fine-tuning Data Quality — Strategies for High-Impact Dataset Construction](wiki/data-engineering/llm-fine-tuning-high-quality-data-construction) — confidence: 1, status: archived
-- [LLM Fine-tuning — 고품질 데이터셋 전처리 및 정제 전략](wiki/data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement) — confidence: 1, status: draft
-- [LLM 파인튜닝 데이터 파이프라인 — 고품질 데이터셋 정제 및 필터링 구축 전략](wiki/data-engineering/llm-finetuning-high-quality-dataset-refinement-pipeline) — confidence: 1, status: archived
-- [LLM 파인튜닝 데이터 정제 파이프라인 — 대규모 고품질 데이터셋 구축 및 검증 방법](wiki/data-engineering/llm-finetuning-high-quality-dataset-refinement) — confidence: 1, status: archived
-- [LLM 파인튜닝 비정형 데이터 파이프라인 — 대규모 전처리 및 정제 아키텍처](wiki/data-engineering/llm-unstructured-data-pipeline-architecture) — confidence: 1, status: archived
-- [Korean Public API Integration — Enhancing AI Agent Data Interpretation via MCP](wiki/data-engineering/mcp-korean-public-api-data-interpretation-ai-agent) — confidence: 1, status: draft
-- [NVIDIA Auto Ontology: 지식 허브 온톨로지 및 지식 그래프 구축 PoC](wiki/data-engineering/nvidia-auto-ontology-knowledge-hub-poc) — confidence: 1, status: archived
-- [온디바이스 벡터 데이터베이스 — JIT 의미 검색을 위한 C 기반 LSM-tree & HNSW 통합](wiki/data-engineering/on-device-vector-db-jit-semantic-search-lsm-hnsw) — confidence: 1, status: archived
-- [RAG 시스템 데이터 전처리 — 임베딩 최적화 전략](wiki/data-engineering/rag-data-preprocessing-embedding-optimization-strategies) — confidence: 1, status: draft
-- [RAG 시스템 성능 향상 — 효과적인 데이터 전처리 전략](wiki/data-engineering/rag-data-preprocessing-for-performance-gain) — confidence: 1, status: archived
-- [RAG 임베딩 데이터 최적화 — 고성능 검색을 위한 관리 패턴](wiki/data-engineering/rag-embedding-data-optimization-management-patterns) — confidence: 1, status: archived
-- [RAG 시스템 임베딩 업데이트 파이프라인 — 실시간 정보 반영 및 성능 유지 전략](wiki/data-engineering/rag-embedding-update-pipeline-realtime-strategies) — confidence: 1, status: draft
-- [RAG Search Performance Evaluation - Designing Robust Metrics](wiki/data-engineering/rag-search-performance-evaluation-metrics-design) — confidence: 1, status: archived
-- [RAG System Optimization — Embedding Dataset Construction Patterns](wiki/data-engineering/rag-system-embedding-dataset-optimization-patterns) — confidence: 1, status: archived
-- [RAG 비정형 데이터 전처리 — AI 모델 활용 최적화 전략](wiki/data-engineering/rag-unstructured-data-preprocessing-optimization) — confidence: 1, status: draft
-- [Multi-Source Document to Markdown Conversion Pipeline — Leveraging rdocs2md for LLM Data Preparation](wiki/data-engineering/rdocs2md-document-to-markdown-pipeline) — confidence: 1, status: draft
-- [스트리밍 파이프라인에서 실시간 임베딩 벡터 정합성 검증하는 패턴](wiki/data-engineering/realtime-embedding-vector-consistency-verification-pattern) — confidence: 1, status: draft
-- [실시간 RAG 스트리밍 데이터 파이프라인 동기화 최적화 패턴 — 정적 문서 전처리의 갭 해소와 증분 임베딩 동기화](wiki/data-engineering/realtime-rag-streaming-data-pipeline-sync-optimization) — confidence: 1, status: draft
-- [Rust Low-Memory File Search and MCP Integration — Architecture Patterns for Local AI Agents](wiki/data-engineering/rust-low-memory-file-search-mcp-integration) — confidence: 1, status: archived
-- [Knowledge Hub URL Normalization: Eliminating Tracking Parameters for Cleaner Data](wiki/data-engineering/url-tracking-parameter-cleansing-knowledge-hub) — confidence: 1, status: draft
-- [Vector Database Optimization — Enhancing LLM Performance for RAG](wiki/data-engineering/vector-database-optimization-llm-rag-performance) — confidence: 1, status: draft
-- [벡터 데이터베이스 샤딩 전략 — 대규모 RAG 인덱스 성능 최적화 방법](wiki/data-engineering/vector-database-sharding-strategy-rag-optimization) — confidence: 1, status: draft
-- [Vector DB: 임베딩 데이터 최적화 패턴과 RAG 성능 향상 전략](wiki/data-engineering/vector-db-embedding-data-optimization-patterns) — confidence: 1, status: draft
+- [Apache Hudi 기반 LLM 멀티모달 데이터셋 실시간 변경 추적 및 동기화](content/data-engineering/apache-hudi-multimodal-dataset-realtime-sync.mdx) — confidence: 1, status: draft
+- [Apache Iceberg 기반 RAG 지식 베이스 증분 마이그레이션 및 메타데이터 동기화 패턴](content/data-engineering/apache-iceberg-rag-incremental-migration-metadata-sync.mdx) — confidence: 1, status: draft
+- [Apache Spark 기반 LLM 로그 분산 파이프라인 익명화 및 민감 정보 마스킹 패턴 — 대규모 데이터 정제 갭 해소](content/data-engineering/apache-spark-llm-log-anonymization-masking-pipeline.mdx) — confidence: 1, status: draft
+- [bigset: Knowledge Hub Data Automation with Natural Language Web Scraping](content/data-engineering/bigset-structured-data-collection-knowledge-hubs.mdx) — confidence: 1, status: draft
+- [Data Augmentation Patterns: Boosting AI Model Performance with Limited Data](content/data-engineering/data-augmentation-patterns-small-datasets-ai-training.mdx) — confidence: 1, status: draft
+- [Delta Lake 기반 LLM 학습 데이터셋 타임 트래블 및 버전 관리 패턴](content/data-engineering/delta-lake-llm-dataset-time-travel-versioning.mdx) — confidence: 1, status: draft
+- [RAG 시스템을 위한 임베딩 데이터 전처리 전략 — 검색 정확도 및 효율성 극대화](content/data-engineering/embedding-data-preprocessing-for-rag-efficiency.mdx) — confidence: 1, status: archived
+- [시맨틱 데이터프레임(fenic): LLM과 결합된 지능형 데이터 처리](content/data-engineering/fenic-semantic-dataframes-llm-integration.mdx) — confidence: 1, status: draft
+- [LLM Fine-tuning: 고품질 학습 데이터셋 구축 전략](content/data-engineering/high-quality-dataset-construction-llm-fine-tuning.mdx) — confidence: 1, status: archived
+- [증분 계산(Incremental Computation) — 시계열 스포츠 분석 엔진 재계산 비용 절감](content/data-engineering/incremental-computation-time-series-sports-analytics-engine.mdx) — confidence: 1, status: archived
+- [LLM 데이터셋 구축: 고품질 학습 및 파인튜닝 전략](content/data-engineering/llm-data-acquisition-high-quality-datasets.mdx) — confidence: 2, status: draft
+- [LLM 데이터 엔지니어링: 대규모 데이터셋 구축 및 버전 관리 전략](content/data-engineering/llm-dataset-construction-versioning-strategies.mdx) — confidence: 1, status: archived
+- [LLM Fine-tuning 데이터셋 준비 – 고품질 데이터 구축 전략](content/data-engineering/llm-fine-tuning-dataset-preparation-strategies.mdx) — confidence: 1, status: archived
+- [LLM 파인튜닝 데이터셋 — 고품질 데이터 구축 및 관리 전략](content/data-engineering/llm-fine-tuning-high-quality-data-construction-management.mdx) — confidence: 1, status: archived
+- [LLM Fine-tuning Data Quality — Strategies for High-Impact Dataset Construction](content/data-engineering/llm-fine-tuning-high-quality-data-construction.mdx) — confidence: 1, status: archived
+- [LLM Fine-tuning — 고품질 데이터셋 전처리 및 정제 전략](content/data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement.mdx) — confidence: 1, status: draft
+- [LLM 파인튜닝 데이터 파이프라인 — 고품질 데이터셋 정제 및 필터링 구축 전략](content/data-engineering/llm-finetuning-high-quality-dataset-refinement-pipeline.mdx) — confidence: 1, status: archived
+- [LLM 파인튜닝 데이터 정제 파이프라인 — 대규모 고품질 데이터셋 구축 및 검증 방법](content/data-engineering/llm-finetuning-high-quality-dataset-refinement.mdx) — confidence: 1, status: archived
+- [LLM 파인튜닝 비정형 데이터 파이프라인 — 대규모 전처리 및 정제 아키텍처](content/data-engineering/llm-unstructured-data-pipeline-architecture.mdx) — confidence: 1, status: archived
+- [Korean Public API Integration — Enhancing AI Agent Data Interpretation via MCP](content/data-engineering/mcp-korean-public-api-data-interpretation-ai-agent.mdx) — confidence: 1, status: draft
+- [NVIDIA Auto Ontology: 지식 허브 온톨로지 및 지식 그래프 구축 PoC](content/data-engineering/nvidia-auto-ontology-knowledge-hub-poc.mdx) — confidence: 1, status: archived
+- [온디바이스 벡터 데이터베이스 — JIT 의미 검색을 위한 C 기반 LSM-tree & HNSW 통합](content/data-engineering/on-device-vector-db-jit-semantic-search-lsm-hnsw.mdx) — confidence: 1, status: archived
+- [RAG 시스템 데이터 전처리 — 임베딩 최적화 전략](content/data-engineering/rag-data-preprocessing-embedding-optimization-strategies.mdx) — confidence: 1, status: draft
+- [RAG 시스템 성능 향상 — 효과적인 데이터 전처리 전략](content/data-engineering/rag-data-preprocessing-for-performance-gain.mdx) — confidence: 1, status: archived
+- [RAG 임베딩 데이터 최적화 — 고성능 검색을 위한 관리 패턴](content/data-engineering/rag-embedding-data-optimization-management-patterns.mdx) — confidence: 1, status: archived
+- [RAG 시스템 임베딩 업데이트 파이프라인 — 실시간 정보 반영 및 성능 유지 전략](content/data-engineering/rag-embedding-update-pipeline-realtime-strategies.mdx) — confidence: 1, status: draft
+- [RAG Search Performance Evaluation - Designing Robust Metrics](content/data-engineering/rag-search-performance-evaluation-metrics-design.mdx) — confidence: 1, status: archived
+- [RAG System Optimization — Embedding Dataset Construction Patterns](content/data-engineering/rag-system-embedding-dataset-optimization-patterns.mdx) — confidence: 1, status: archived
+- [RAG 비정형 데이터 전처리 — AI 모델 활용 최적화 전략](content/data-engineering/rag-unstructured-data-preprocessing-optimization.mdx) — confidence: 1, status: draft
+- [Multi-Source Document to Markdown Conversion Pipeline — Leveraging rdocs2md for LLM Data Preparation](content/data-engineering/rdocs2md-document-to-markdown-pipeline.mdx) — confidence: 1, status: draft
+- [스트리밍 파이프라인에서 실시간 임베딩 벡터 정합성 검증하는 패턴](content/data-engineering/realtime-embedding-vector-consistency-verification-pattern.mdx) — confidence: 1, status: draft
+- [실시간 RAG 스트리밍 데이터 파이프라인 동기화 최적화 패턴 — 정적 문서 전처리의 갭 해소와 증분 임베딩 동기화](content/data-engineering/realtime-rag-streaming-data-pipeline-sync-optimization.mdx) — confidence: 1, status: draft
+- [Rust Low-Memory File Search and MCP Integration — Architecture Patterns for Local AI Agents](content/data-engineering/rust-low-memory-file-search-mcp-integration.mdx) — confidence: 1, status: archived
+- [Knowledge Hub URL Normalization: Eliminating Tracking Parameters for Cleaner Data](content/data-engineering/url-tracking-parameter-cleansing-knowledge-hub.mdx) — confidence: 1, status: draft
+- [Vector Database Optimization — Enhancing LLM Performance for RAG](content/data-engineering/vector-database-optimization-llm-rag-performance.mdx) — confidence: 1, status: draft
+- [벡터 데이터베이스 샤딩 전략 — 대규모 RAG 인덱스 성능 최적화 방법](content/data-engineering/vector-database-sharding-strategy-rag-optimization.mdx) — confidence: 1, status: draft
+- [Vector DB: 임베딩 데이터 최적화 패턴과 RAG 성능 향상 전략](content/data-engineering/vector-db-embedding-data-optimization-patterns.mdx) — confidence: 1, status: draft
 
 ### Android AI
-- [Android AI 에이전트 제어 — agent-device CLI 통합 전략](wiki/android-ai/agent-control-cli-integration) — confidence: 1, status: draft
-- [AICore — Android 시스템 레벨 AI 모델 런타임](wiki/android-ai/aicore) — confidence: 1, status: draft
-- [Android AI Edge vs Cloud 결정 프레임워크 — 온디바이스·클라우드·하이브리드 선택 기준](wiki/android-ai/android-ai-edge-vs-cloud-decision-framework) — confidence: 2, status: draft
-- [Android 백그라운드 AI 워크플로 — WorkManager 로 추론 스케줄링하기](wiki/android-ai/android-background-ai-workflow-workmanager) — confidence: 1, status: draft
-- [Android Local AI — On-Device Model Integration and Runtime Stack](wiki/android-ai/android-local-ai-model-integration-stack) — confidence: 1, status: archived
-- [Room DB와 온디바이스 Vector Search를 결합한 Android 로컬 RAG 검색 구현 방법](wiki/android-ai/android-room-db-on-device-vector-search-rag) — confidence: 1, status: draft
-- [Firebase AI Logic (구 Vertex AI in Firebase) — Android 클라이언트 SDK 통합](wiki/android-ai/firebase-ai-logic-android-client-sdk) — confidence: 1, status: draft
-- [Gemini in Android Studio — IDE 통합 AI 코딩 보조](wiki/android-ai/gemini-in-android-studio) — confidence: 1, status: draft
-- [Gemini Nano — Android 온디바이스 파운데이션 모델](wiki/android-ai/gemini-nano) — confidence: 1, status: draft
-- [Genkit — Google OSS GenAI 프레임워크와 Android 백엔드 통합 패턴](wiki/android-ai/genkit-android-backend-genai-framework) — confidence: 1, status: draft
-- [GoModel 기반 LLM 게이트웨이 도입 – 멀티 LLM 연동 및 성능 최적화 전략](wiki/android-ai/gomodel-llm-gateway-introduction-strategy) — confidence: 1, status: draft
-- [Jetpack Compose + AI 통합 패턴 — 스트리밍 UI 와 A2UI 기반 에이전트 UX](wiki/android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns) — confidence: 1, status: draft
-- [Jetpack Compose 상태 관리와 온디바이스 스트리밍 LLM 응답 결합 패턴](wiki/android-ai/jetpack-compose-state-streaming-llm-pattern) — confidence: 1, status: draft
-- [Jetpack DataStore와 온디바이스 경량 LLM 세션 상태 연동](wiki/android-ai/jetpack-datastore-on-device-llm-session-state) — confidence: 1, status: draft
-- [MediaPipe — 크로스플랫폼 온디바이스 ML 파이프라인](wiki/android-ai/mediapipe) — confidence: 1, status: draft
-- [ML Kit — Android/iOS 무료 온디바이스 ML SDK](wiki/android-ai/ml-kit) — confidence: 1, status: draft
-- [Android AI Development: Native-First Approach with AI Agent Synergy](wiki/android-ai/native-first-android-ai-development-strategy) — confidence: 1, status: draft
-- [Needle 2 LLM — 온디바이스 에이전틱 AI의 Android 적용 및 활용](wiki/android-ai/needle-2-on-device-agentic-llm-android-application) — confidence: 1, status: draft
-- [On-Device LLM Inference: Efficient Memory Management for Edge Devices](wiki/android-ai/on-device-llm-memory-optimization-inference) — confidence: 1, status: draft
-- [On-Device LLM Optimization — Strategies for Android AI](wiki/android-ai/on-device-llm-optimization-android-strategies) — confidence: 1, status: archived
-- [On-Device LLM Quantization — Android Eco-system Benchmarking and Implementation](wiki/android-ai/on-device-llm-quantization-android-benchmarking) — confidence: 1, status: draft
-- [Android 온디바이스 LLM 양자화: Gemma 4 QAT 모델 적용 전략](wiki/android-ai/on-device-llm-quantization-gemma-4-qat-application) — confidence: 1, status: draft
-- [On-device LLM 양자화 패턴 — Android 의 GGUF · ONNX · TFLite/LiteRT 선택 기준](wiki/android-ai/on-device-llm-quantization-patterns-android) — confidence: 1, status: draft
-- [Android On-Device NL-to-Action: Needle 3 모델을 활용한 AI Worker PoC](wiki/android-ai/on-device-nl-to-action-needle3-android-poc) — confidence: 1, status: archived
-- [Recly 패턴 분석 — 워치 기반 온디바이스 AI 앱의 하이브리드 데이터 흐름](wiki/android-ai/recly-on-device-ai-watch-app-pattern-analysis) — confidence: 1, status: draft
+- [Android AI 에이전트 제어 — agent-device CLI 통합 전략](content/android-ai/agent-control-cli-integration.mdx) — confidence: 1, status: draft
+- [AICore — Android 시스템 레벨 AI 모델 런타임](content/android-ai/aicore.mdx) — confidence: 1, status: draft
+- [Android AI Edge vs Cloud 결정 프레임워크 — 온디바이스·클라우드·하이브리드 선택 기준](content/android-ai/android-ai-edge-vs-cloud-decision-framework.mdx) — confidence: 2, status: draft
+- [Android 백그라운드 AI 워크플로 — WorkManager 로 추론 스케줄링하기](content/android-ai/android-background-ai-workflow-workmanager.mdx) — confidence: 1, status: draft
+- [Android Local AI — On-Device Model Integration and Runtime Stack](content/android-ai/android-local-ai-model-integration-stack.mdx) — confidence: 1, status: archived
+- [Room DB와 온디바이스 Vector Search를 결합한 Android 로컬 RAG 검색 구현 방법](content/android-ai/android-room-db-on-device-vector-search-rag.mdx) — confidence: 1, status: draft
+- [Firebase AI Logic (구 Vertex AI in Firebase) — Android 클라이언트 SDK 통합](content/android-ai/firebase-ai-logic-android-client-sdk.mdx) — confidence: 1, status: draft
+- [Gemini in Android Studio — IDE 통합 AI 코딩 보조](content/android-ai/gemini-in-android-studio.mdx) — confidence: 1, status: draft
+- [Gemini Nano — Android 온디바이스 파운데이션 모델](content/android-ai/gemini-nano.mdx) — confidence: 1, status: draft
+- [Genkit — Google OSS GenAI 프레임워크와 Android 백엔드 통합 패턴](content/android-ai/genkit-android-backend-genai-framework.mdx) — confidence: 1, status: draft
+- [GoModel 기반 LLM 게이트웨이 도입 – 멀티 LLM 연동 및 성능 최적화 전략](content/android-ai/gomodel-llm-gateway-introduction-strategy.mdx) — confidence: 1, status: draft
+- [Jetpack Compose + AI 통합 패턴 — 스트리밍 UI 와 A2UI 기반 에이전트 UX](content/android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns.mdx) — confidence: 1, status: draft
+- [Jetpack Compose 상태 관리와 온디바이스 스트리밍 LLM 응답 결합 패턴](content/android-ai/jetpack-compose-state-streaming-llm-pattern.mdx) — confidence: 1, status: draft
+- [Jetpack DataStore와 온디바이스 경량 LLM 세션 상태 연동](content/android-ai/jetpack-datastore-on-device-llm-session-state.mdx) — confidence: 1, status: draft
+- [MediaPipe — 크로스플랫폼 온디바이스 ML 파이프라인](content/android-ai/mediapipe.mdx) — confidence: 1, status: draft
+- [ML Kit — Android/iOS 무료 온디바이스 ML SDK](content/android-ai/ml-kit.mdx) — confidence: 1, status: draft
+- [Android AI Development: Native-First Approach with AI Agent Synergy](content/android-ai/native-first-android-ai-development-strategy.mdx) — confidence: 1, status: draft
+- [Needle 2 LLM — 온디바이스 에이전틱 AI의 Android 적용 및 활용](content/android-ai/needle-2-on-device-agentic-llm-android-application.mdx) — confidence: 1, status: draft
+- [On-Device LLM Inference: Efficient Memory Management for Edge Devices](content/android-ai/on-device-llm-memory-optimization-inference.mdx) — confidence: 1, status: draft
+- [On-Device LLM Optimization — Strategies for Android AI](content/android-ai/on-device-llm-optimization-android-strategies.mdx) — confidence: 1, status: archived
+- [On-Device LLM Quantization — Android Eco-system Benchmarking and Implementation](content/android-ai/on-device-llm-quantization-android-benchmarking.mdx) — confidence: 1, status: draft
+- [Android 온디바이스 LLM 양자화: Gemma 4 QAT 모델 적용 전략](content/android-ai/on-device-llm-quantization-gemma-4-qat-application.mdx) — confidence: 1, status: draft
+- [On-device LLM 양자화 패턴 — Android 의 GGUF · ONNX · TFLite/LiteRT 선택 기준](content/android-ai/on-device-llm-quantization-patterns-android.mdx) — confidence: 1, status: draft
+- [Android On-Device NL-to-Action: Needle 3 모델을 활용한 AI Worker PoC](content/android-ai/on-device-nl-to-action-needle3-android-poc.mdx) — confidence: 1, status: archived
+- [Recly 패턴 분석 — 워치 기반 온디바이스 AI 앱의 하이브리드 데이터 흐름](content/android-ai/recly-on-device-ai-watch-app-pattern-analysis.mdx) — confidence: 1, status: draft
 
 ### Reports
-- [AI 모델 성능 및 비용 효율성 보고서 작성 — 표준화된 방법론](wiki/reports/ai-model-performance-cost-efficiency-reporting) — confidence: 1, status: archived
-- [AI Model Performance Metrics Dashboard — Design Principles for Effective Visualization](wiki/reports/ai-model-performance-metrics-dashboard-design-guide) — confidence: 1, status: archived
-- [AI Model Performance Reporting — Visualization & Impactful Communication](wiki/reports/ai-model-performance-metrics-visualization-reporting) — confidence: 1, status: archived
-- [AI Project KPI Dashboard: Objective Performance Measurement and Strategic Reporting](wiki/reports/ai-project-kpi-dashboard-building-strategy) — confidence: 1, status: archived
-- [AI 프로젝트 가치 측정 — 성과 보고 프레임워크 구축](wiki/reports/ai-project-value-measurement-performance-reporting) — confidence: 1, status: archived
-- [Closed-Loop Health Dashboard — 허브 자가 organism 건강도](wiki/reports/closed-loop-health) — confidence: 4, status: complete
-- [LLM 에이전트 로그 자동화 — 주간 엔지니어링 리포트 변환 파이프라인](wiki/reports/llm-agent-logs-to-engineering-reports) — confidence: 1, status: archived
-- [LLM 기반 AI 프로젝트 보고서 자동화: 효율적인 진행 상황 관리 및 의사결정 지원](wiki/reports/llm-ai-project-progress-report-automation) — confidence: 1, status: archived
-- [LLM 애플리케이션 지표 — 자동 성능 및 비용 리포트 생성 전략](wiki/reports/llm-app-performance-cost-automated-reporting) — confidence: 1, status: archived
-- [LLM 인프라 비용 및 토큰 소모량 이상 징후 자동 감지 리포트 작성 패턴](wiki/reports/llm-infra-cost-token-anomaly-detection-report) — confidence: 1, status: archived
-- [LLM Performance Tracking — Automated Quantitative Reporting for Continuous Improvement](wiki/reports/llm-performance-tracking-automated-reporting) — confidence: 1, status: archived
-- [LLM 서비스 비즈니스 가치 평가: 지표 및 보고서 작성 방법론](wiki/reports/llm-service-business-value-assessment-reporting-methodology) — confidence: 1, status: archived
-- [LLM 서비스 UX 데이터 기반 성능 보고서 작성 패턴 — 핵심 지표 및 분석 방법론](wiki/reports/llm-service-ux-data-performance-reporting-patterns) — confidence: 1, status: archived
-- [Mid-Review 2026-04-28 — Phase 4 Closed Loop 진입](wiki/reports/mid-review-2026-04-28) — confidence: 4, status: complete
-- [2026년 18주차 학습 리포트](wiki/reports/week-2026-18) — confidence: 5, status: complete
-- [2026년 19주차 학습 리포트](wiki/reports/week-2026-19) — confidence: 5, status: complete
-- [2026년 20주차 학습 리포트](wiki/reports/week-2026-20) — confidence: 5, status: complete
-- [2026년 21주차 학습 리포트](wiki/reports/week-2026-21) — confidence: 5, status: complete
-- [2026년 22주차 학습 리포트](wiki/reports/week-2026-22) — confidence: 5, status: complete
-- [2026년 23주차 학습 리포트](wiki/reports/week-2026-23) — confidence: 5, status: complete
-- [2026년 24주차 학습 리포트](wiki/reports/week-2026-24) — confidence: 5, status: complete
-- [2026년 25주차 학습 리포트](wiki/reports/week-2026-25) — confidence: 5, status: complete
-- [2026년 26주차 학습 리포트](wiki/reports/week-2026-26) — confidence: 5, status: complete
-- [2026년 27주차 학습 리포트](wiki/reports/week-2026-27) — confidence: 5, status: complete
-- [2026년 28주차 학습 리포트](wiki/reports/week-2026-28) — confidence: 5, status: complete
-- [2026년 29주차 학습 리포트](wiki/reports/week-2026-29) — confidence: 5, status: complete
-- [2026년 30주차 학습 리포트](wiki/reports/week-2026-30) — confidence: 5, status: complete
-- [2026년 31주차 학습 리포트](wiki/reports/week-2026-31) — confidence: 5, status: complete
-- [2026년 32주차 학습 리포트](wiki/reports/week-2026-32) — confidence: 5, status: complete
-- [2026년 33주차 학습 리포트](wiki/reports/week-2026-33) — confidence: 5, status: complete
-- [2026년 34주차 학습 리포트](wiki/reports/week-2026-34) — confidence: 5, status: complete
-- [2026년 35주차 학습 리포트](wiki/reports/week-2026-35) — confidence: 5, status: complete
-- [2026년 36주차 학습 리포트](wiki/reports/week-2026-36) — confidence: 5, status: complete
-- [2026년 37주차 학습 리포트](wiki/reports/week-2026-37) — confidence: 5, status: complete
-- [2026년 39주차 학습 리포트](wiki/reports/week-2026-39) — confidence: 5, status: complete
-- [2026년 40주차 학습 리포트](wiki/reports/week-2026-40) — confidence: 5, status: complete
-- [2026년 41주차 학습 리포트](wiki/reports/week-2026-41) — confidence: 5, status: complete
-- [2026년 42주차 학습 리포트](wiki/reports/week-2026-42) — confidence: 5, status: complete
-- [2026년 43주차 학습 리포트](wiki/reports/week-2026-43) — confidence: 5, status: complete
-- [2026년 44주차 학습 리포트](wiki/reports/week-2026-44) — confidence: 5, status: complete
-- [2026년 45주차 학습 리포트](wiki/reports/week-2026-45) — confidence: 5, status: complete
-- [2026년 46주차 학습 리포트](wiki/reports/week-2026-46) — confidence: 5, status: complete
-- [2026년 47주차 학습 리포트](wiki/reports/week-2026-47) — confidence: 5, status: complete
-- [2026년 48주차 학습 리포트](wiki/reports/week-2026-48) — confidence: 5, status: complete
-- [2026년 49주차 학습 리포트](wiki/reports/week-2026-49) — confidence: 5, status: complete
-- [2026년 50주차 학습 리포트](wiki/reports/week-2026-50) — confidence: 5, status: complete
-- [2026년 51주차 학습 리포트](wiki/reports/week-2026-51) — confidence: 5, status: complete
-- [2026년 52주차 학습 리포트](wiki/reports/week-2026-52) — confidence: 5, status: complete
-- [2026년 53주차 학습 리포트](wiki/reports/week-2026-53) — confidence: 5, status: complete
+- [AI 모델 성능 및 비용 효율성 보고서 작성 — 표준화된 방법론](content/reports/ai-model-performance-cost-efficiency-reporting.mdx) — confidence: 1, status: archived
+- [AI Model Performance Metrics Dashboard — Design Principles for Effective Visualization](content/reports/ai-model-performance-metrics-dashboard-design-guide.mdx) — confidence: 1, status: archived
+- [AI Model Performance Reporting — Visualization & Impactful Communication](content/reports/ai-model-performance-metrics-visualization-reporting.mdx) — confidence: 1, status: archived
+- [AI Project KPI Dashboard: Objective Performance Measurement and Strategic Reporting](content/reports/ai-project-kpi-dashboard-building-strategy.mdx) — confidence: 1, status: archived
+- [AI 프로젝트 가치 측정 — 성과 보고 프레임워크 구축](content/reports/ai-project-value-measurement-performance-reporting.mdx) — confidence: 1, status: archived
+- [Closed-Loop Health Dashboard — 허브 자가 organism 건강도](content/reports/closed-loop-health.mdx) — confidence: 4, status: complete
+- [LLM 에이전트 로그 자동화 — 주간 엔지니어링 리포트 변환 파이프라인](content/reports/llm-agent-logs-to-engineering-reports.mdx) — confidence: 1, status: archived
+- [LLM 기반 AI 프로젝트 보고서 자동화: 효율적인 진행 상황 관리 및 의사결정 지원](content/reports/llm-ai-project-progress-report-automation.mdx) — confidence: 1, status: archived
+- [LLM 애플리케이션 지표 — 자동 성능 및 비용 리포트 생성 전략](content/reports/llm-app-performance-cost-automated-reporting.mdx) — confidence: 1, status: archived
+- [LLM 인프라 비용 및 토큰 소모량 이상 징후 자동 감지 리포트 작성 패턴](content/reports/llm-infra-cost-token-anomaly-detection-report.mdx) — confidence: 1, status: archived
+- [LLM Performance Tracking — Automated Quantitative Reporting for Continuous Improvement](content/reports/llm-performance-tracking-automated-reporting.mdx) — confidence: 1, status: archived
+- [LLM 서비스 비즈니스 가치 평가: 지표 및 보고서 작성 방법론](content/reports/llm-service-business-value-assessment-reporting-methodology.mdx) — confidence: 1, status: archived
+- [LLM 서비스 UX 데이터 기반 성능 보고서 작성 패턴 — 핵심 지표 및 분석 방법론](content/reports/llm-service-ux-data-performance-reporting-patterns.mdx) — confidence: 1, status: archived
+- [Mid-Review 2026-04-28 — Phase 4 Closed Loop 진입](content/reports/mid-review-2026-04-28.mdx) — confidence: 4, status: complete
+- [2026년 18주차 학습 리포트](content/reports/week-2026-18.mdx) — confidence: 5, status: complete
+- [2026년 19주차 학습 리포트](content/reports/week-2026-19.mdx) — confidence: 5, status: complete
+- [2026년 20주차 학습 리포트](content/reports/week-2026-20.mdx) — confidence: 5, status: complete
+- [2026년 21주차 학습 리포트](content/reports/week-2026-21.mdx) — confidence: 5, status: complete
+- [2026년 22주차 학습 리포트](content/reports/week-2026-22.mdx) — confidence: 5, status: complete
+- [2026년 23주차 학습 리포트](content/reports/week-2026-23.mdx) — confidence: 5, status: complete
+- [2026년 24주차 학습 리포트](content/reports/week-2026-24.mdx) — confidence: 5, status: complete
+- [2026년 25주차 학습 리포트](content/reports/week-2026-25.mdx) — confidence: 5, status: complete
+- [2026년 26주차 학습 리포트](content/reports/week-2026-26.mdx) — confidence: 5, status: complete
+- [2026년 27주차 학습 리포트](content/reports/week-2026-27.mdx) — confidence: 5, status: complete
+- [2026년 28주차 학습 리포트](content/reports/week-2026-28.mdx) — confidence: 5, status: complete
+- [2026년 29주차 학습 리포트](content/reports/week-2026-29.mdx) — confidence: 5, status: complete
+- [2026년 30주차 학습 리포트](content/reports/week-2026-30.mdx) — confidence: 5, status: complete
+- [2026년 31주차 학습 리포트](content/reports/week-2026-31.mdx) — confidence: 5, status: complete
+- [2026년 32주차 학습 리포트](content/reports/week-2026-32.mdx) — confidence: 5, status: complete
+- [2026년 33주차 학습 리포트](content/reports/week-2026-33.mdx) — confidence: 5, status: complete
+- [2026년 34주차 학습 리포트](content/reports/week-2026-34.mdx) — confidence: 5, status: complete
+- [2026년 35주차 학습 리포트](content/reports/week-2026-35.mdx) — confidence: 5, status: complete
+- [2026년 36주차 학습 리포트](content/reports/week-2026-36.mdx) — confidence: 5, status: complete
+- [2026년 37주차 학습 리포트](content/reports/week-2026-37.mdx) — confidence: 5, status: complete
+- [2026년 39주차 학습 리포트](content/reports/week-2026-39.mdx) — confidence: 5, status: complete
+- [2026년 40주차 학습 리포트](content/reports/week-2026-40.mdx) — confidence: 5, status: complete
+- [2026년 41주차 학습 리포트](content/reports/week-2026-41.mdx) — confidence: 5, status: complete
+- [2026년 42주차 학습 리포트](content/reports/week-2026-42.mdx) — confidence: 5, status: complete
+- [2026년 43주차 학습 리포트](content/reports/week-2026-43.mdx) — confidence: 5, status: complete
+- [2026년 44주차 학습 리포트](content/reports/week-2026-44.mdx) — confidence: 5, status: complete
+- [2026년 45주차 학습 리포트](content/reports/week-2026-45.mdx) — confidence: 5, status: complete
+- [2026년 46주차 학습 리포트](content/reports/week-2026-46.mdx) — confidence: 5, status: complete
+- [2026년 47주차 학습 리포트](content/reports/week-2026-47.mdx) — confidence: 5, status: complete
+- [2026년 48주차 학습 리포트](content/reports/week-2026-48.mdx) — confidence: 5, status: complete
+- [2026년 49주차 학습 리포트](content/reports/week-2026-49.mdx) — confidence: 5, status: complete
+- [2026년 50주차 학습 리포트](content/reports/week-2026-50.mdx) — confidence: 5, status: complete
+- [2026년 51주차 학습 리포트](content/reports/week-2026-51.mdx) — confidence: 5, status: complete
+- [2026년 52주차 학습 리포트](content/reports/week-2026-52.mdx) — confidence: 5, status: complete
+- [2026년 53주차 학습 리포트](content/reports/week-2026-53.mdx) — confidence: 5, status: complete
 
 ## 교차 참조 (connections 기반)
 - agents/acryl-local-file-agent-playbook-worker-extension ↔ agents/ai-agent-external-tool-integration-patterns

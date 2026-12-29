@@ -140,7 +140,10 @@ function main() {
     data.type = data.type || "entry";
     data.tags = data.tags || [];
 
-    entries.push({ slug, frontmatter: data });
+    // INDEX.md 링크용 저장소 기준 실제 파일 경로. 예전엔 `wiki/<slug>` (사이트 URL 꼴) 를 적어
+    // 저장소에 없는 경로가 됐다 — GitHub 에서 누르면 404, /ingest 가 INDEX 를 읽고 파일을 열면 실패 (cycle 2011).
+    const file = path.relative(process.cwd(), filePath).split(path.sep).join("/");
+    entries.push({ slug, frontmatter: data, file });
   }
 
   if (hasErrors) {
@@ -358,7 +361,7 @@ function generateIndex(entries, edges, byCategory) {
     for (const e of catEntries) {
       const conf = e.frontmatter.confidence || 1;
       const status = e.frontmatter.status || "draft";
-      lines.push(`- [${e.frontmatter.title}](wiki/${e.slug}) — confidence: ${conf}, status: ${status}`);
+      lines.push(`- [${e.frontmatter.title}](${e.file}) — confidence: ${conf}, status: ${status}`);
     }
     lines.push("");
   }

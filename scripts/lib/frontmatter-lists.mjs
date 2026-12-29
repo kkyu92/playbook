@@ -32,7 +32,12 @@ export function textFieldErrors(data) {
   for (const field of TEXT_FIELDS) {
     const v = data[field];
     if (v === undefined || v === null) continue;
-    if (typeof v === "string" && v.trim()) continue;
+    if (typeof v === "string" && v.trim()) {
+      // cycle 2011: 생성 응답의 제목에 줄바꿈이 섞인 글 9편이 YAML `|-` 블록으로 저장돼 통과했다.
+      // 한 줄 자리(목록·<title>·피드 항목·INDEX.md 목록 줄)에서 글이 두 줄로 쪼개진다.
+      if (/[\r\n]/.test(v)) errors.push(`${field} must be a single line, got: ${JSON.stringify(v)}`);
+      continue;
+    }
     const shown = typeof v === "string" ? "빈 문자열" : `${typeof v} ${JSON.stringify(v)}`;
     errors.push(`${field} must be a non-empty string, got: ${shown}`);
   }
