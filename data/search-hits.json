@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1581,
+  "totalInvocations": 1582,
   "skipped": 33,
-  "searched": 1548,
+  "searched": 1549,
   "hit": 860,
-  "noMatch": 688,
-  "lastUpdated": "2026-12-29T18:53:01.752Z",
+  "noMatch": 689,
+  "lastUpdated": "2026-12-29T19:10:52.725Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -1076,6 +1076,12 @@
       "timestamp": "2026-12-29T18:53:01.751Z",
       "topScore": 0.4415,
       "mode": "keyword"
+    },
+    {
+      "query": "fs.watch 예외 TDZ ReferenceError Promise executor 정리 순서",
+      "timestamp": "2026-12-29T19:10:52.725Z",
+      "topScore": 0.2158,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1162,8 +1168,9 @@
     "CRLF 줄 끝 정규식 manifest validate": 1,
     "워커 등록부 direction 낡음 휴면 워커 notify-workers": 1,
     "new-entry slug 규칙 관리자 발행 불일치": 1,
-    "키워드 검색 영어 복수형 활용형 stemming 재현율": 1
+    "키워드 검색 영어 복수형 활용형 stemming 재현율": 1,
+    "fs.watch 예외 TDZ ReferenceError Promise executor 정리 순서": 1
   },
-  "keywordSearched": 360,
-  "totalQueries": 1625
+  "keywordSearched": 361,
+  "totalQueries": 1626
 }
