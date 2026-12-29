@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1572,
+  "totalInvocations": 1573,
   "skipped": 33,
-  "searched": 1539,
+  "searched": 1540,
   "hit": 858,
-  "noMatch": 681,
-  "lastUpdated": "2026-12-29T18:21:33.195Z",
+  "noMatch": 682,
+  "lastUpdated": "2026-12-29T18:27:27.805Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -1033,6 +1033,12 @@
       "timestamp": "2026-12-29T18:21:33.194Z",
       "topScore": 0.3202,
       "mode": "keyword"
+    },
+    {
+      "query": "git pull ff-only Cannot fast-forward to multiple branches SessionStart 훅",
+      "timestamp": "2026-12-29T18:27:27.804Z",
+      "topScore": 0.2752,
+      "mode": "keyword"
     }
   ],
   "noMatchQueryCounts": {
@@ -1112,8 +1118,9 @@
     "예제 코드 패키지 이름 검사 scoped extras": 1,
     "코드 블록 언어 태그 별칭 shell console 셸 블록 검사 누락": 1,
     "quiz options choices 자동 교정 frontmatter 본문 코드 블록 덮어씀": 1,
-    "restoreFStringPlaceholders 코드 블록 되쓰기 줄 교체 인용 ~~~": 1
+    "restoreFStringPlaceholders 코드 블록 되쓰기 줄 교체 인용 ~~~": 1,
+    "git pull ff-only Cannot fast-forward to multiple branches SessionStart 훅": 1
   },
-  "keywordSearched": 351,
-  "totalQueries": 1616
+  "keywordSearched": 352,
+  "totalQueries": 1617
 }
