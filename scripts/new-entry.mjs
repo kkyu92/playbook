@@ -3,7 +3,7 @@ import path from "path";
 import readline from "readline";
 import { CATEGORIES } from "./lib/categories.mjs";
 import { isMain } from "./lib/is-main.mjs";
-import { fitSlugLength } from "./lib/slug-length.mjs";
+import { slugFromTitle } from "./lib/slug-length.mjs";
 
 // cycle 1881: 제목·설명을 따옴표 처리 없이 "${title}" 로 넣어, 제목에 " 나 \ 가 있으면 YAML 이 깨졌다.
 // 깨진 파일 하나가 validate-content·lint-content 전체를 멈춘다. JSON 문자열은 YAML 큰따옴표 스칼라로 그대로 유효하다.
@@ -14,14 +14,9 @@ export function kstToday(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(now);
 }
 
+// 관리자 '발행' 과 같은 규칙 (scripts/lib/slug-length.mjs slugFromTitle, cycle 2002)
 export function slugify(title) {
-  return fitSlugLength(title
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9가-힣\s-]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, ""));
+  return slugFromTitle(title);
 }
 
 export function buildEntry({ category, title, description, type, today }) {
@@ -72,13 +67,13 @@ async function main() {
 
   const slug = slugify(title);
   if (!slug) {
-    console.error("❌ 제목에서 파일 이름을 만들 수 없습니다 (영문·숫자·한글이 하나도 없음)");
+    console.error("❌ 제목에서 파일 이름을 만들 수 없습니다 (글자·숫자가 하나도 없음)");
     process.exit(1);
   }
 
-  const contentDir = type === "til"
-    ? path.join(process.cwd(), "content", "til")
-    : path.join(process.cwd(), "content", category);
+  // til 도 카테고리 폴더에 만든다 — 관리자 '발행' 과 같다. 예전엔 content/til/ 에 만들어 slug 는 til/...,
+  // category 는 다른 값인 글이 생겼다 (카테고리 목록에 없는 폴더, cycle 2002)
+  const contentDir = path.join(process.cwd(), "content", category);
 
   fs.mkdirSync(contentDir, { recursive: true });
 

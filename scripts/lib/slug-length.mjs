@@ -26,3 +26,21 @@ export function fitSlugLength(slug, max = MAX_SLUG_ENCODED_LENGTH) {
   }
   return out.replace(/-+$/, "");
 }
+
+/**
+ * 제목 → 파일 slug. 관리자 '발행'(src/lib/entry-slug.ts)과 `pnpm new-entry` 가 같이 쓴다.
+ *
+ * 규칙은 cycle 1906 에서 관리자 쪽만 고쳤고 new-entry 는 옛 규칙(`[^a-z0-9가-힣\s-]` 제거)이 남아
+ * `café` → `caf`, 자모·일본어 제목은 빈 slug 로 거부됐다 (cycle 2002). 한 벌로 묶는다.
+ * 글자·숫자는 문자 종류와 무관하게 남기고 나머지는 `-`, 앞뒤 `-` 제거. 남는 게 없으면 빈 문자열.
+ */
+export function slugFromTitle(title) {
+  return fitSlugLength(
+    title
+      .normalize("NFC")
+      .toLowerCase()
+      .replace(/['’]/g, "") // don't → dont (단어 중간 분리 방지)
+      .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
+      .replace(/^-+|-+$/g, ""),
+  );
+}

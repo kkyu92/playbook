@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import matter from "gray-matter";
 import { buildEntry, kstToday, slugify } from "../new-entry.mjs";
+import { slugFromTitle } from "../../src/lib/entry-slug";
 
 // cycle 1881: pnpm new-entry 가 제목의 " 를 그대로 넣어 YAML 이 깨졌고, 그 파일 하나로 validate/lint 전체가 멈췄다.
 describe("new-entry buildEntry", () => {
@@ -47,5 +48,23 @@ describe("slugify", () => {
     expect(encodeURIComponent(slug).length).toBeLessThanOrEqual(200);
     expect(Buffer.byteLength(`${slug}.mdx`)).toBeLessThan(255);
     expect(slug).not.toMatch(/-$/);
+  });
+});
+
+// cycle 2002: 관리자 '발행' 은 1906 에 규칙을 고쳤는데 new-entry 는 옛 규칙이라 café → caf, 자모·일본어는 거부됐다
+describe("slugify 와 관리자 발행 slug 는 같은 규칙", () => {
+  it.each([
+    ["café 가이드", "café-가이드"],
+    ["カタカナ 入門", "カタカナ-入門"],
+    ["ㅋㅋ 정리", "ㅋㅋ-정리"],
+    ["무엇인가 ?", "무엇인가"],
+    ["Don't Panic", "dont-panic"],
+  ])("%s → %s", (title, expected) => {
+    expect(slugify(title)).toBe(expected);
+    expect(slugFromTitle(title)).toBe(expected);
+  });
+  it("쓸 문자가 없으면 new-entry 는 빈 문자열, 발행은 null", () => {
+    expect(slugify("!!! ???")).toBe("");
+    expect(slugFromTitle("!!! ???")).toBeNull();
   });
 });
