@@ -14,6 +14,7 @@ status: draft
 description: 기존 WebAssembly 기반 구조의 한계를 극복하고 WebGPU Compute Shaders를 통해 브라우저 내 LLM 토큰 디코딩 지연을 줄이는 병렬 연산 가속화 방법
 type: entry
 source: gap-pull
+workers: []
 ---
 
 웹 브라우저 내부에서 대형 언어 모델(Large Language Models, LLMs)을 직접 구동하는 온디바이스(On-device) AI 환경에서는 텍스트 생성 중 토큰(Token) 디코딩 지연(Latency)을 최소화하는 것이 핵심 과제이다. 기존 웹 어셈블리(WebAssembly, Wasm) 중심의 인프라는 CPU 기반 스레드 제약과 벡터 연산의 한계로 인해 토큰 당 생성 속도가 크게 저하되는 병목 현상을 겪어왔다. 이를 해결하기 위해 GPU의 병렬 연산 능력을 브라우저에서 직접 활용하는 WebGPU Compute Shaders 기반의 텍스트 디코딩 가속화 아키텍처가 도입되고 있다.
