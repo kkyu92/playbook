@@ -1,11 +1,11 @@
 {
   "legacyQueries": 44,
-  "totalInvocations": 1586,
+  "totalInvocations": 1587,
   "skipped": 33,
-  "searched": 1553,
-  "hit": 862,
+  "searched": 1554,
+  "hit": 863,
   "noMatch": 691,
-  "lastUpdated": "2026-12-29T19:30:03.887Z",
+  "lastUpdated": "2026-12-29T19:33:06.889Z",
   "hits": {
     "context-engineering/hub-worker-compounding-pattern": 18,
     "context-engineering/ambient-knowledge-injection": 4,
@@ -482,7 +482,7 @@
     "agents/multi-agent-redundancy-detection-cost-optimization": 2,
     "solutions/mdx/2026-12-17-mermaid-regex-validator-missed-broken-diagrams": 2,
     "harness-engineering/llm-api-reliability-policy-retry-logic-implementation": 2,
-    "solutions/mdx/2026-12-17-code-examples-never-parsed": 6,
+    "solutions/mdx/2026-12-17-code-examples-never-parsed": 7,
     "prompt-engineering/llm-output-quality-agent-guidelines": 1,
     "harness-engineering/ai-agent-sandbox-evasion-data-exfiltration-prevention": 1,
     "agents/ai-agent-harness-security-sandboxing-external-control": 3,
@@ -1186,6 +1186,6 @@
     "Promise executor TDZ const 선언 전 참조 ReferenceError": 1,
     "mktemp trap 임시 폴더 정리 셸 스크립트": 1
   },
-  "keywordSearched": 365,
-  "totalQueries": 1630
+  "keywordSearched": 366,
+  "totalQueries": 1631
 }
