@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
 import matter from "gray-matter";
-import { findRetiredModelUsage } from "../lib/retired-models.mjs";
+import { findRetiredModelUsage, CURRENT_MODEL_IDS } from "../lib/retired-models.mjs";
 import { findMdxFiles } from "../lib/fs-helpers.mjs";
 
 const py = (code) => "본문\n\n```python\n" + code + "\n```\n";
@@ -23,6 +23,8 @@ describe("findRetiredModelUsage", () => {
     "anthropic.claude-3-5-sonnet-20240620-v1:0", "us.anthropic.claude-3-haiku-20240307-v1:0", "claude-3-5-sonnet-v2@20241022",
     "anthropic.claude-v2:1", "claude-v2", "gemini-2.0-flash-exp", "gemini-1.5-pro-exp-0827", "gemini-2.0-flash-thinking-exp-01-21",
     "gemini-2.0-flash-lite-preview-02-05", "gemini-pro-vision", "gpt-4-vision-preview",
+    // Gemini 임베딩 (cycle 2009) — embedContent 404 실측
+    "text-embedding-004", "models/text-embedding-004", "embedding-001", "models/embedding-001",
   ])("%s 는 잡는다", (id) => {
     expect(hits(`model = "${id}"`)).toHaveLength(1);
   });
@@ -31,8 +33,16 @@ describe("findRetiredModelUsage", () => {
     "claude-opus-5-5", "claude-opus-4-8", "claude-sonnet-4-6", "claude-haiku-4-5", "claude-opus-4-5",
     "gemini-pro-latest", "gemini-flash-latest", "gemini-2.5-flash", "gemini-3.8-flash", "gpt-4.1", "gpt-4o", "gpt-4o-mini", "gpt-5.6-sol", "gpt-6-luna", "gpt-6.2-sol", "foo-o3",
     "anthropic.claude-sonnet-4-6-v1:0", "us.anthropic.claude-haiku-4-5-20251001-v1:0", "claude-opus-5-5@20261101", "gemini-2.5-flash-preview-05-20",
+    "claude-opus-5-6", "claude-sonnet-5-6", "gemini-embedding-001", "models/gemini-embedding-001", "gemini-embedding-2", "text-embedding-005", "text-embedding-3-small",
   ])("%s 는 통과한다", (id) => {
     expect(hits(`model = "${id}"`)).toEqual([]);
+  });
+
+  it("대체 ID 는 공식 문서의 최신 세대를 가리킨다 (cycle 2009 — 손 목록이 한 세대 뒤처져 있었다)", () => {
+    expect(hits('model = "claude-3-opus-20240229"')[0].message).toContain("claude-opus-5-6");
+    expect(hits('model = "claude-sonnet-4-5-20250929"')[0].message).toContain("claude-sonnet-5-6");
+    expect(hits('model = "text-embedding-004"')[0].message).toContain("gemini-embedding-001");
+    expect(CURRENT_MODEL_IDS).toMatch(/claude-opus-5-6.*claude-sonnet-5-6/);
   });
 
   it("종료 예정 모델은 includeRetiring 일 때만 잡는다", () => {

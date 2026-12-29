@@ -76,11 +76,11 @@ class RealtimeRAGSyncPipeline:
 
         # 임베딩 생성 (현행 모델 사용)
         response = self.genai_client.models.embed_content(
-            model="text-embedding-004",
+            model="gemini-embedding-001",
             contents=content,
             config=types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT")
         )
-        embedding = response.embedding.values
+        embedding = response.embeddings[0].values
 
         # 벡터 DB Upsert 수행
         self.vector_client.upsert(
@@ -110,4 +110,4 @@ class RealtimeRAGSyncPipeline:
 - [ ] 대량의 이벤트 유입 시 API 레이트 리밋 초과를 방지하기 위한 백프레셔 및 재시도 정책이 마련되어 있는가?
 - [ ] 스트리밍 파이프라인의 지연 시간(Lag)을 모니터링하고 경보를 울릴 수 있는 메트릭이 수집되는가?
 - [ ] 삭제된 원본 문서의 벡터가 벡터 스토리지에서 누락 없이 제거되는지 검증 테스트가 존재하는가?
-- [ ] 현행 임베딩 모델(예: text-embedding-004)을 사용하여 버전 호환성 문제가 없는가?
+- [ ] 현행 임베딩 모델(예: gemini-embedding-001)을 쓰고, 모델을 바꿀 때 기존 벡터를 전부 다시 임베딩하는가? (모델이 다르면 벡터 차원·공간이 달라 섞어 쓸 수 없다)

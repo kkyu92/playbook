@@ -3,7 +3,7 @@
  *
  * 문법은 맞아서 code-syntax 검사를 통과한다. 생성 모델이 학습 시점의 옛 ID 를 쓰는 것이 원인이라 생성기에서도 거부한다.
  *
- * 출처 (2026-12-17 확인):
+ * 출처 (2026-12-17 확인, Claude 현행·임베딩은 2026-12-30 cycle 2009 재확인 — 손 목록이라 새 세대가 나오면 같이 고친다):
  * - Claude: https://platform.claude.com/docs/en/about-claude/model-deprecations
  * - Gemini: models.list 에 없음 + generateContent 404 실측
  * - OpenAI: https://developers.openai.com/api/docs/deprecations
@@ -21,8 +21,8 @@ const PROVIDER_SUFFIX = "(?:-v\\d+(?::\\d+)?)?";
 const rule = (body, replacement, shutdown) => ({ re: new RegExp(START + body + PROVIDER_SUFFIX + END, "g"), replacement, shutdown });
 
 export const RETIRED_MODELS = [
-  rule("claude-(?:3-opus|opus-4(?:-[01])?|2(?:\\.[01])?|v[12])(?:-\\d{8}|-latest)?", "claude-opus-5-5"),
-  rule("claude-(?:3(?:[-.][57])?-sonnet|sonnet-4(?:-[05])?)(?:-\\d{8}|-latest)?", "claude-sonnet-5-5"),
+  rule("claude-(?:3-opus|opus-4(?:-[01])?|2(?:\\.[01])?|v[12])(?:-\\d{8}|-latest)?", "claude-opus-5-6"),
+  rule("claude-(?:3(?:[-.][57])?-sonnet|sonnet-4(?:-[05])?)(?:-\\d{8}|-latest)?", "claude-sonnet-5-6"),
   rule("claude-(?:3(?:[-.]5)?-haiku|instant[\\w.-]*)(?:-\\d{8}|-latest)?", "claude-haiku-5-5"),
   // 지어낸 순서 (claude-5-fable, claude-3-fable-5-1-...) — 실제 ID 는 claude-fable-5-2 처럼 이름이 버전 앞에 온다
   rule("claude-\\d[\\d.-]*-(?:fable|mythos)[\\w.-]*", "claude-fable-5-2"),
@@ -30,6 +30,9 @@ export const RETIRED_MODELS = [
   // 1.0·1.5·2.0 세대는 -exp·-preview·-thinking 같은 변형도 전부 종료됐다 (cycle 1988) — 세대 뒤 조각을 모두 받는다
   rule("gemini-(?:1\\.[05]-pro(?:-[a-z0-9]+)*|pro(?:-\\d{3}|-vision)?)", "gemini-pro-latest"),
   rule("gemini-(?:1\\.5|2\\.0)-flash(?:-[a-z0-9]+)*", "gemini-flash-latest"),
+  // 임베딩 (cycle 2009): Gemini API models.list 에 없고 embedContent 404 실측. 앞의 (?<![\w-]) 덕에 gemini-embedding-001 은 안 걸린다.
+  // text-embedding-005·text-multilingual-embedding-002 는 Vertex 전용 ID 라 Gemini API 404 만으로 종료 판정하지 않는다
+  rule("(?:text-embedding-004|embedding-001)", "gemini-embedding-001"),
   rule("gpt-3\\.5-turbo(?:-instruct|-16k)?(?:-\\d{4})?", "gpt-5.6-terra"),
   rule("gpt-4(?:-turbo(?:-preview)?|-32k|-vision-preview)?(?:-\\d{4}(?:-\\d{2}-\\d{2})?)?(?:-preview)?", "gpt-5.6-sol"),
   rule("gpt-4o-2024-05-13", "gpt-5.6-sol"),
@@ -45,7 +48,7 @@ export const RETIRED_MODELS = [
 export const RETIRING_MODELS = [
   rule("gpt-4o(?:-mini)?(?:-2024-\\d{2}-\\d{2})?", "gpt-6-luna", "2027-01-14"),
   rule("gpt-4\\.1(?:-mini)?(?:-\\d{4}-\\d{2}-\\d{2})?", "gpt-6-luna", "2027-01-14"),
-  rule("claude-opus-4-5(?:-\\d{8})?", "claude-opus-5-5", "2027-01-22"),
+  rule("claude-opus-4-5(?:-\\d{8})?", "claude-opus-5-6", "2027-01-22"),
 ];
 
 /**
@@ -71,7 +74,7 @@ const V1BETA_ONLY = /["'`]gemini-(?:pro|flash|flash-lite)-latest["'`]|\bcaches\.
 
 /** 생성 프롬프트에 넣는 현행 ID */
 export const CURRENT_MODEL_IDS =
-  "Claude: claude-opus-5-5 / claude-sonnet-5-5 / claude-haiku-5-5, Gemini: gemini-pro-latest / gemini-flash-latest, OpenAI: gpt-6-luna / gpt-6.2-sol";
+  "Claude: claude-opus-5-6 / claude-sonnet-5-6 / claude-haiku-5-5, Gemini: gemini-pro-latest / gemini-flash-latest / gemini-embedding-001 (임베딩), OpenAI: gpt-6-luna / gpt-6.2-sol";
 
 /**
  * 현행 Claude 는 thinking 이 기본이라 content[0] 이 thinking 블록일 수 있다 → .text 접근이 실패한다.
