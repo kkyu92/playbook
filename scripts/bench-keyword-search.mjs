@@ -35,6 +35,10 @@ const RECALL = [
   ["Vercel 결제 필요로 배포 비활성화", "vercel-deployment-disabled-payment"],
   ["useEffect 안 setState eslint 경고", "navlinks-setstate-in-useeffect"],
   ["푸시 정책 때문에 의존 워크플로가 조용히 죽음", "push-policy-dependent-workflow-silent-death"],
+  // cycle 2003: 영문 어형 (복수형·-ing·-ed) 이 문서와 다른 질문 — stemEn 전엔 셋 다 0건
+  ["heredocs EOF", "notify-workers-heredoc-eof-gap"],
+  ["Mermaid rendering errors", "mermaid-regex-validator-missed"],
+  ["Vercel deployments disabled", "vercel-deployment-disabled-pa"],
 ];
 const ABSENT = [
   "축구 오프사이드 규칙 설명", "파스타 토마토 소스 레시피", "주식 배당금 세금 계산", "아파트 전세 계약 주의사항",

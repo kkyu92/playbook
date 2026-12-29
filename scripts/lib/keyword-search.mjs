@@ -38,8 +38,43 @@ const STOPWORDS = new Set([
 // 0.6 = cycle 1899 재측정 (솔루션·회고 제목을 파일명 → H1 로 바꾸고 파일명을 heading term 에 추가한 뒤):
 // 0.5 → 17/20·7/30, 0.55 → 17/20·6/30, 0.6 → 17/20·2/30, 0.65 → 15/20·2/30. 같은 규칙 (재현율이 안 깎이는
 // 데까지) 으로 한 칸 더 올라감 — 제목 신호가 늘어 진짜 주제 청크의 coverage 가 오른 만큼.
+// cycle 2003 stemEn 추가 후 재측정 (영문 어형 질문 3개 추가, 재현 23): 0.55 → 20/23·7/30, 0.6 → 20/23·2/30,
+// 0.65 → 18/23·2/30 — 같은 규칙으로 0.6 유지. 한국어 20개의 결과는 stemEn 전과 같음 (17/20·2/30).
 export const DEFAULT_MIN_COVERAGE = 0.6;
 const BM25_K1 = 1.2;
+
+/**
+ * 영문 어형 정규화 (cycle 2003) — 문서·쿼리 양쪽에 같은 함수를 써서 복수형·-ing·-ed 가 원형과 같은 term 이
+ * 되게 한다. 예전엔 "heredocs EOF" (문서는 heredoc)·"Mermaid rendering errors"·"OAuth tokens rotated" 가
+ * 0건이었다 — 영문 단어는 term 1개라 어형 하나만 달라도 그 단어가 통째로 안 맞은 것으로 쳐져 coverage 가 깎였다.
+ * 형태소 사전 없이 끝 몇 글자만 본다. 뜻이 다른 두 단어가 같은 stem 이 되는 경우 ("news" → "new") 는
+ * 감수 — 둘 다 같은 방향으로 접히니 놓치는 건 없고, 흔한 단어라 idf 가 낮다.
+ * 순수 영문 소문자만 — "v4"·"gpt-4o" 조각·"ss"/"us"/"is" 로 끝나는 단어 (class·status·analysis) 는 그대로.
+ */
+const ED_BASE = new Set(["embed", "shred", "hundred", "bed", "red", "shed"]);
+
+export function stemEn(w) {
+  if (!/^[a-z]+$/.test(w) || w.length <= 3) return w;
+  let s = w;
+  if (s.endsWith("ies") && s.length > 4) s = s.slice(0, -3) + "y";
+  else if (/(sses|xes|ches|shes|zes)$/.test(s)) s = s.slice(0, -2); // boxes·matches·fixes → box·match·fix
+  else if (s.endsWith("s") && !/(ss|us|is)$/.test(s)) s = s.slice(0, -1);
+  let suffixed = false;
+  for (const suf of ["ing", "ed"]) {
+    // 원형이 ed 로 끝나는 단어 (need·speed·embed) 는 자르지 않는다 — embed 가 emb, embedding 이 embed 로 갈라진다
+    if (suf === "ed" && (s.endsWith("eed") || ED_BASE.has(s))) continue;
+    if (s.endsWith(suf) && s.length - suf.length >= 3) {
+      s = s.slice(0, -suf.length);
+      suffixed = true;
+      break;
+    }
+  }
+  // skipped → skipp → skip, running → runn → run (l·s·z 겹자음은 원형에도 있음: falling → fall)
+  if (suffixed && /([b-df-hj-km-np-rtv-y])\1$/.test(s)) s = s.slice(0, -1);
+  // 끝 e 제거: rotate·rotated·rotating → rotat, cache·caching → cach (4글자 이하는 그대로 — wine → win 이 win 과 섞임)
+  if (s.endsWith("e") && s.length >= 5) s = s.slice(0, -1);
+  return s;
+}
 const BM25_B = 0.75;
 // 제목·H2 는 섹션 주제 시그널 — 임베딩 쪽 buildEmbeddingText 가 제목/H2 를 본문 앞에 붙이는 것과 같은 의도
 const HEADING_WEIGHT = 3;
@@ -77,11 +112,11 @@ export function tokenizeWords(text, { headUnigram = false } = {}) {
             out.push(grams);
           }
         } else if (run.length >= 2 && !STOPWORDS.has(run)) {
-          out.push([run]);
+          out.push([stemEn(run)]);
         }
       }
     } else if (w.length >= 2 && !STOPWORDS.has(w)) {
-      out.push([w]);
+      out.push([stemEn(w)]);
     }
   }
   return out;

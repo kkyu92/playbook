@@ -2,7 +2,7 @@
  * scripts/lib/keyword-search.mjs — 임베딩 불가 환경의 BM25 fallback.
  */
 import { describe, it, expect } from "vitest";
-import { tokenize, keywordSearch } from "../lib/keyword-search.mjs";
+import { tokenize, keywordSearch, stemEn } from "../lib/keyword-search.mjs";
 
 const chunk = (slug, title, h2, text) => ({ slug, title, h2_title: h2, chunk_text: text, source: "entry" });
 
@@ -129,5 +129,46 @@ describe("keywordSearch — 파일명도 제목 신호 (cycle 1899)", () => {
   it("파일명 앞 날짜는 term 이 아니다", () => {
     const chunks = [chunk("solutions/ci/2026-05-02-gap", "제목", "문제", "본문")];
     expect(keywordSearch("2026", chunks, { minCoverage: 0 }).results).toEqual([]);
+  });
+});
+
+describe("stemEn — 영문 어형 정규화 (cycle 2003)", () => {
+  it("복수형·-ing·-ed 가 원형과 같은 stem", () => {
+    const same = [
+      ["heredoc", "heredocs"],
+      ["error", "errors"],
+      ["render", "rendering", "rendered"],
+      ["rotate", "rotated", "rotating"],
+      ["skip", "skipped", "skipping"],
+      ["cache", "caching", "cached", "caches"],
+      ["embed", "embedding", "embeddings", "embedded"],
+      ["box", "boxes"],
+      ["policy", "policies"],
+    ];
+    for (const group of same) {
+      const stems = new Set(group.map(stemEn));
+      expect([...stems], group.join("/")).toHaveLength(1);
+    }
+  });
+
+  it("ss·us·is 끝·짧은 단어·숫자 섞인 조각·원형이 ed 로 끝나는 단어는 그대로", () => {
+    for (const w of ["class", "status", "analysis", "gas", "v4", "need", "speed", "wine"]) expect(stemEn(w)).toBe(w);
+  });
+});
+
+describe("keywordSearch — 영문 어형이 달라도 맞는다 (cycle 2003)", () => {
+  const chunks = [
+    chunk("solutions/ci/2026-05-01-notify-workers-heredoc-eof-gap", "notify-workers heredoc EOF 누락", "증상", "heredoc 이 닫히지 않음"),
+    chunk("entries/x/other", "무관한 글", "섹션", "파스타 레시피"),
+  ];
+
+  it("쿼리 복수형 ↔ 문서 단수형", () => {
+    const { results } = keywordSearch("heredocs EOF", chunks, { topK: 3 });
+    expect(results[0]?.slug).toContain("heredoc-eof-gap");
+  });
+
+  it("4글자 이하 e 단어는 접지 않아 wine 이 win 과 섞이지 않는다", () => {
+    const c = [chunk("entries/x/win", "win rate", "섹션", "win win wins")];
+    expect(keywordSearch("wine", c, { minCoverage: 0 }).results).toEqual([]);
   });
 });
