@@ -1,0 +1,110 @@
+---
+title: IndexedDB 기반 클라이언트 캐싱과 웹 워커 청크 파싱을 통한 프론트엔드 RAG 성능 최적화
+category: frontend-ai
+date: "2026-12-30"
+tags:
+  - indexeddb
+  - web-workers
+  - rag
+  - frontend-performance
+  - client-side-caching
+  - frontend-ai
+confidence: 1
+connections: [frontend-ai/offline-first-pwa-webassembly-small-llm, frontend-ai/client-side-small-llm-optimization-web-utilization, context-engineering/on-device-vector-db-jit-semantic-search, data-engineering/rag-unstructured-data-preprocessing-optimization, evaluation/rag-application-evaluation-retrieval-generation-quality]
+status: draft
+description: 브라우저 환경에서 대용량 문서를 효율적으로 전처리하고 캐싱하여 프론트엔드 RAG 성능을 극대화하는 아키텍처
+type: entry
+source: gap-pull
+---
+
+## 개요 및 핵심 개념
+
+브라우저 환경에서 RAG (Retrieval-Augmented Generation) 파이프라인을 직접 구동할 때, 대용량 컨텍스트 문서를 메인 스레드에서 파싱하고 메모리에 유지하는 방식은 UI 블로킹과 심각한 가비지 컬렉션(GC) 압박을 유발한다. 특히 WebAssembly 기반의 온디바이스 모델이나 클라이언트 사이드 임베딩 모델과 연동할 때, 수십 메가바이트 규모의 문서를 매번 네트워크로 내려받거나 메모리에서 파싱하는 것은 프론트엔드 성능 저하의 주원인이다.
+
+이러한 갭을 해소하기 위해 **IndexedDB 기반의 구조화된 바이너리 캐싱 레이어**와 **웹 워커(Web Workers)를 통한 백그라운드 청크(Chunk) 파싱**을 결합한 아키텍처가 필수적이다. 문서의 원본 텍스트를 작은 단위의 청크로 분할하고 메타데이터와 함께 IndexedDB에 영구 보존함으로써, 브라우저 세션 간 데이터 유지성을 확보하고 초기 구동 속도를 비약적으로 향상시킬 수 있다.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant UI as Main Thread (UI)
+  participant Worker as Web Worker
+  participant IDB as IndexedDB Store
+
+  UI->>Worker: 대용량 문서 스트림 전달 (postMessage)
+  Worker->>Worker: 스트림 청크 분할 및 파싱 (Text Splitter)
+  Worker->>IDB: 구조화된 청크 및 메타데이터 일괄 저장 (Batch Write)
+  IDB-->>Worker: 저장 완료 응답
+  Worker-->>UI: 인덱싱 완료 상태 및 메타데이터 통지
+  Note over UI,IDB: 이후 검색 시 메인 스레드 블로킹 없이 IDB에서 직접 조회
+```
+
+## 웹 워커 청크 파싱 및 IndexedDB 파이프라인 구현
+
+대용량 문서를 메인 스레드 인터럽트 없이 처리하기 위해, 웹 워커 내부에서 스트리밍 방식으로 텍스트를 읽고 일정한 크기의 청크로 분할하여 IndexedDB에 트랜잭션 단위로 기록하는 파이스크립트/타입스크립트 패턴을 적용한다.
+
+```typescript
+// worker.ts
+self.onmessage = async (event: MessageEvent) => {
+  const { id, content, chunkSize } = event.data;
+  
+  const chunks: string[] = [];
+  let index = 0;
+  
+  // 텍스트 청크 파싱 로직 (메인 스레드 블로킹 방지)
+  while (index < content.length) {
+    chunks.push(content.slice(index, index + chunkSize));
+    index += chunkSize;
+  }
+
+  const db = await openIndexedDB();
+  const tx = db.transaction("documents", "readwrite");
+  const store = tx.objectStore("documents");
+
+  for (let i = 0; i < chunks.length; i++) {
+    await store.put({
+      docId: id,
+      chunkIndex: i,
+      text: chunks[i],
+      createdAt: Date.now()
+    });
+  }
+
+  self.postMessage({ status: "success", docId: id, totalChunks: chunks.length });
+};
+
+function openIndexedDB(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.indexedDB?.open("RAGDocumentCache", 1) || indexedDB.open("RAGDocumentCache", 1);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => resolve(request.result);
+    request.onupgradeneeded = (event) => {
+      const db = (event.target as IDBOpenDBRequest).result;
+      if (!db.objectStoreNames.contains("documents")) {
+        const store = db.createObjectStore("documents", { keyPath: ["docId", "chunkIndex"] });
+        store.createIndex("docId", "docId", { unique: false });
+      }
+    };
+  });
+}
+```
+
+## 트레이드오프
+
+- **IndexedDB 비동기 오버헤드 vs 메모리 효율성**:
+  - *언제 좋고*: 수십 메가바이트 이상의 대용량 문서를 다루며 메인 스레드의 응답성을 유지해야 할 때, 브라우저 메모리 부족(OOM)을 방지하고 영구적인 캐싱을 제공하므로 유용하다.
+  - *언제 나쁜지*: 단순 텍스트 크기가 매우 작거나(수 킬로바이트 수준) 즉시 메모리 상주가 필요한 경우에는 트랜잭션 개방 및 직렬화 비용이 오히려 오버헤드로 작용한다.
+- **웹 워커 간 데이터 전송(Structured Clone) 제약**:
+  - *언제 좋고*: 대용량 문자열을 워커로 넘길 때 Transferable Objects를 활용하면 메모리 복사 비용을 최소화할 수 있다.
+  - *언제 나쁜지*: 대규모 객체 그래프를 빈번하게 교환하면 직렬화 지연이 발생하므로 원시 버퍼(ArrayBuffer) 기반의 스트리밍 설계가 강제된다.
+- **클라이언트 스토리지 할당량 제한**:
+  - *언제 좋고*: 대형 레퍼런스 문서를 로컬에 가두어 오프라인 환경에서도 RAG 조회가 가능해진다.
+  - *언제 나쁜지*: 브라우저의 디스크 용량 정책(Quota Management)에 따라 스토리지가 예기치 않게 eviction될 수 있으므로 별도의 LRU 캐시 정리 로직이 필수적이다.
+
+## 실전 체크리스트
+
+- [ ] 메인 스레드의 UI 렌더링을 방해하지 않도록 텍스트 분할 및 파싱 로직이 웹 워커 내부로 완전히 위임되어 있는가?
+- [ ] IndexedDB 트랜잭션이 대량의 청크 쓰기 작업 중 예외 발생 시 안전하게 롤백(Rollback)되도록 구현되었는가?
+- [ ] 문서 ID와 청크 인덱스를 복합 키(Compound Key)로 지정하여 고속 조회가 가능한 인덱스 구조가 설계되었는가?
+- [ ] 브라우저 스토리지 할당량 초과(QuotaExceededError) 상황을 감지하고 오래된 캐시를 정리하는 정비 루틴이 존재하는가?
+- [ ] 웹 워커와 메인 스레드 간 통신 시 Transferable Objects나 ArrayBuffer 기반의 메모리 최적화가 적용되었는가?
+- [ ] 오프라인 환경에서도 캐시된 문서 조회를 통해 임베딩 및 검색 파이프라인이 정상 동작하는지 검증되었는가?

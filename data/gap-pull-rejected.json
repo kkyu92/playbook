@@ -2,6 +2,16 @@
   "_comment": "gap-pull 이 본문 중복으로 버린 주제 — 다음 실행의 주제 추천 프롬프트에 넣어 같은 주제 재추천을 막는다 (generate-lesson.mjs auto, cycle 1919). 막은 글(duplicateOf)이 사라지면 자동 제거.",
   "rejected": [
     {
+      "date": "2026-12-30",
+      "topicText": "Apache Flink와 Vector DB를 결합한 실시간 스트리밍 RAG 임베딩 동기화 파이프라인 구축 방법",
+      "duplicateOf": "data-engineering/realtime-rag-streaming-data-pipeline-sync-optimization"
+    },
+    {
+      "date": "2026-12-30",
+      "topicText": "WebGPU Compute Shaders를 활용한 프런트엔드 실시간 LLM 토큰 디코딩 가속화 방법",
+      "duplicateOf": "frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration"
+    },
+    {
       "date": "2026-12-29",
       "topicText": "IndexedDB 기반 클라이언트 사이드 RAG 캐시 레이어 구현 방법",
       "duplicateOf": "frontend-ai/offline-first-pwa-webassembly-small-llm"
