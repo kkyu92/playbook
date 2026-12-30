@@ -1,7 +1,7 @@
 # Playbook Wiki Index
-Latest entry date: 2026-12-29
+Latest entry date: 2026-12-30
 
-## 엔트리 (1173개)
+## 엔트리 (1175개)
 
 ### Prompt Engineering
 - [Agent Autonomy Enhancement - Moving Beyond Plan Mode with Goal-Based Directives](content/prompt-engineering/agent-goal-based-directives-autonomy.mdx) — confidence: 1, status: draft
@@ -436,6 +436,7 @@ Latest entry date: 2026-12-29
 - [skill-evolution retro-only = SKILL 안정 확인 신호 — 거버넌스 레이어 자가 건강 검진](content/harness-engineering/skill-evolution-retro-only-stability-signal.mdx) — confidence: 2, status: complete
 - [SKILL skip 조건 mode 종속 결함 — zero-touch 회전 vs manual batch session](content/harness-engineering/skill-evolution-skip-condition-mode-dependency.mdx) — confidence: 3, status: complete
 - [AI 모델 실시간 배포: 안정적인 Canary 릴리즈 하네스 설계 원칙](content/harness-engineering/stable-ai-model-canary-deployment-harness.mdx) — confidence: 1, status: archived
+- [문자열 연산 및 명령행 인자 취약점 방어 — String Evil 대응 가이드](content/harness-engineering/string-evil-command-argument-vulnerability-defense.mdx) — confidence: 1, status: draft
 - [터미널 코딩 에이전트 대화 컨텍스트 압축 및 명령어 도구 패턴 — 하네스 세션 최적화 전략](content/harness-engineering/terminal-coding-agent-context-compaction-and-tool-pattern.mdx) — confidence: 1, status: draft
 - [Thrift-Mode Subagent Model Partitioning — Claude Code 토큰 비용 최적화 라우팅](content/harness-engineering/thrift-mode-subagent-model-partitioning.mdx) — confidence: 1, status: archived
 - [TLA+ 형식적 검증: LLM 출력 및 에이전트 하네스 로직의 완전성 확보](content/harness-engineering/tla-plus-formal-verification-llm-output-agent-harness.mdx) — confidence: 1, status: draft
@@ -1003,6 +1004,7 @@ Latest entry date: 2026-12-29
 - [Generative UI 기반 동적 프런트엔드: 사용자 경험 혁신 구현 가이드](content/frontend-ai/dynamic-frontend-generative-ui-implementation.mdx) — confidence: 1, status: draft
 - [AI 응답 안전망 구축 — 프론트엔드 환경에서의 검증, 적응 및 피드백 루프](content/frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop.mdx) — confidence: 1, status: draft
 - [Generative AI UI/UX Patterns — Crafting Adaptive Frontend Experiences](content/frontend-ai/generative-ai-ui-ux-design-patterns.mdx) — confidence: 1, status: archived
+- [IndexedDB 기반 클라이언트 캐싱과 웹 워커 청크 파싱을 통한 프론트엔드 RAG 성능 최적화](content/frontend-ai/indexeddb-web-worker-frontend-rag-optimization.mdx) — confidence: 1, status: draft
 - [지식 허브 시각화 - Next.js 트리맵 UI 컴포넌트 개발](content/frontend-ai/knowledge-hub-treemap-visualization-nextjs-ui.mdx) — confidence: 1, status: archived
 - [Local Markdown Knowledge Hub: Kuku Concepts for Playbook Integration with AI and Graph View](content/frontend-ai/kuku-concepts-playbook-local-markdown-enhancement.mdx) — confidence: 1, status: draft
 - [LLM 기반 동적 UI/UX: 프론트엔드 구현 패턴 및 전략](content/frontend-ai/llm-dynamic-ui-ux-frontend-implementation-patterns.mdx) — confidence: 1, status: archived
@@ -3389,7 +3391,6 @@ Latest entry date: 2026-12-29
 - context-engineering/local-meeting-transcription-decision-wiki-ai-integration ↔ agents/llm-agent-long-term-memory-tool-use-patterns
 - context-engineering/local-meeting-transcription-decision-wiki-ai-integration ↔ evaluation/llm-input-output-data-pipeline-design-patterns
 - context-engineering/local-meeting-transcription-decision-wiki-ai-integration ↔ prompt-engineering/rag-prompt-optimization-retrieval-augmented-generation
-- context-engineering/on-device-vector-db-jit-semantic-search ↔ android-ai/on-device-llm-quantization-patterns-android
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ context-engineering/ternlight-on-device-embedding-evaluation
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ data-engineering/vector-database-optimization-llm-rag-performance
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ frontend-ai/client-side-small-llm-optimization-web-utilization
@@ -3397,6 +3398,7 @@ Latest entry date: 2026-12-29
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ context-engineering/sovereign-ai-open-weight-models-strategy
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ context-engineering/weft-macos-semantic-search-index-agent-integration
 - context-engineering/on-device-vector-db-jit-semantic-search ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
+- context-engineering/on-device-vector-db-jit-semantic-search ↔ frontend-ai/indexeddb-web-worker-frontend-rag-optimization
 - context-engineering/qwen-3-8-omni-flash-performance-integration ↔ agents/multimodal-ai-agent-tool-usage-design
 - context-engineering/qwen-3-8-omni-flash-performance-integration ↔ harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration
 - context-engineering/qwen-3-8-omni-flash-performance-integration ↔ harness-engineering/multi-llm-api-standardization-harness-architecture
@@ -3645,6 +3647,7 @@ Latest entry date: 2026-12-29
 - data-engineering/rag-unstructured-data-preprocessing-optimization ↔ harness-engineering/claude-code-harness-data-analysis-pattern-discovery
 - data-engineering/rag-unstructured-data-preprocessing-optimization ↔ data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement
 - data-engineering/rag-unstructured-data-preprocessing-optimization ↔ data-engineering/rdocs2md-document-to-markdown-pipeline
+- data-engineering/rag-unstructured-data-preprocessing-optimization ↔ frontend-ai/indexeddb-web-worker-frontend-rag-optimization
 - data-engineering/rdocs2md-document-to-markdown-pipeline ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
 - data-engineering/rdocs2md-document-to-markdown-pipeline ↔ context-engineering/ai-agent-context-management-project-memory
 - data-engineering/rdocs2md-document-to-markdown-pipeline ↔ data-engineering/llm-fine-tuning-high-quality-data-preprocessing-refinement
@@ -3733,7 +3736,6 @@ Latest entry date: 2026-12-29
 - evaluation/ai-code-comprehension-git-hook-verification ↔ harness-engineering/forge-harness-ai-code-verification-gate-strategy
 - evaluation/ai-vulnerability-guard-test-enhancement ↔ prompt-engineering/llm-output-validation-prompt-constraints-robustness
 - evaluation/ai-vulnerability-guard-test-enhancement ↔ evaluation/generative-ai-hallucination-automated-detection-evaluation
-- evaluation/ai-vulnerability-guard-test-enhancement ↔ infrastructure/guard-test-pattern
 - evaluation/ai-vulnerability-guard-test-enhancement ↔ agents/ai-agent-safety-constraint-control-design-patterns
 - evaluation/ai-vulnerability-guard-test-enhancement ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - evaluation/ai-vulnerability-guard-test-enhancement ↔ agents/ai-agent-harness-security-sandboxing-external-control
@@ -3748,6 +3750,7 @@ Latest entry date: 2026-12-29
 - evaluation/ai-vulnerability-guard-test-enhancement ↔ prompt-engineering/llm-prompt-security-bias-guardrails-validation
 - evaluation/ai-vulnerability-guard-test-enhancement ↔ evaluation/llm-formal-verification-pipeline-strengthening
 - evaluation/ai-vulnerability-guard-test-enhancement ↔ harness-engineering/llm-attack-code-guard-test-hardening-strategies
+- evaluation/ai-vulnerability-guard-test-enhancement ↔ harness-engineering/string-evil-command-argument-vulnerability-defense
 - evaluation/automated-ai-performance-reports ↔ harness-engineering/llm-app-performance-monitoring-system
 - evaluation/automated-ai-performance-reports ↔ evaluation/llm-response-quality-automated-evaluation-metrics-design-str
 - evaluation/automated-ai-performance-reports ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
@@ -4172,6 +4175,7 @@ Latest entry date: 2026-12-29
 - evaluation/rag-application-evaluation-retrieval-generation-quality ↔ evaluation/realtime-hallucination-evaluation-production-metrics
 - evaluation/rag-application-evaluation-retrieval-generation-quality ↔ evaluation/real-time-llm-hallucination-evaluation-pipeline
 - evaluation/rag-application-evaluation-retrieval-generation-quality ↔ harness-engineering/llm-app-performance-monitoring-system
+- evaluation/rag-application-evaluation-retrieval-generation-quality ↔ frontend-ai/indexeddb-web-worker-frontend-rag-optimization
 - evaluation/real-time-llm-hallucination-evaluation-pipeline ↔ evaluation/realtime-hallucination-evaluation-production-metrics
 - evaluation/real-time-llm-hallucination-evaluation-pipeline ↔ harness-engineering/llm-app-performance-monitoring-system
 - evaluation/real-time-llm-production-performance-evaluation-automation ↔ harness-engineering/llm-app-performance-monitoring-system
@@ -4227,6 +4231,7 @@ Latest entry date: 2026-12-29
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ frontend-ai/offline-first-pwa-webassembly-small-llm
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ frontend-ai/realtime-voice-ai-assistant-web-audio-api
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration
+- frontend-ai/client-side-small-llm-optimization-web-utilization ↔ frontend-ai/indexeddb-web-worker-frontend-rag-optimization
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/nextjs-parallel-intercepting-routes-modal-pattern
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/nextjs-og-imagereponse-edge-dynamic-social-card
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization
@@ -4251,6 +4256,7 @@ Latest entry date: 2026-12-29
 - frontend-ai/generative-ai-ui-ux-design-patterns ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/generative-ai-ui-ux-design-patterns ↔ frontend-ai/llm-dynamic-ui-ux-frontend-implementation-patterns
 - frontend-ai/generative-ai-ui-ux-design-patterns ↔ frontend-ai/dynamic-frontend-generative-ui-implementation
+- frontend-ai/indexeddb-web-worker-frontend-rag-optimization ↔ frontend-ai/offline-first-pwa-webassembly-small-llm
 - frontend-ai/knowledge-hub-treemap-visualization-nextjs-ui ↔ frontend-ai/ai-inference-visualization-design-patterns
 - frontend-ai/knowledge-hub-treemap-visualization-nextjs-ui ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
 - frontend-ai/knowledge-hub-treemap-visualization-nextjs-ui ↔ frontend-ai/dynamic-frontend-generative-ui-implementation
@@ -4543,6 +4549,7 @@ Latest entry date: 2026-12-29
 - harness-engineering/ai-agent-harness-deterministic-control-enhancement ↔ harness-engineering/markdown-driven-ai-agent-goal-harness
 - harness-engineering/ai-agent-harness-deterministic-control-enhancement ↔ harness-engineering/ai-harness-deterministic-state-reproduction
 - harness-engineering/ai-agent-harness-deterministic-control-enhancement ↔ harness-engineering/rule-atomicity-jit-injection-system
+- harness-engineering/ai-agent-harness-deterministic-control-enhancement ↔ harness-engineering/string-evil-command-argument-vulnerability-defense
 - harness-engineering/ai-agent-harness-feedback-loop-architecture-reinforcement ↔ harness-engineering/ai-agent-harness-deterministic-control-enhancement
 - harness-engineering/ai-agent-harness-feedback-loop-architecture-reinforcement ↔ harness-engineering/claude-code-harness-self-improvement-feedback-loop
 - harness-engineering/ai-agent-harness-feedback-loop-architecture-reinforcement ↔ agents/ai-agent-control-validation-mechanisms
@@ -5208,6 +5215,7 @@ Latest entry date: 2026-12-29
 - harness-engineering/llm-app-automated-regression-testing ↔ harness-engineering/llm-response-quality-automated-harness-testing
 - harness-engineering/llm-app-automated-regression-testing ↔ harness-engineering/llm-application-testing-debugging-harness-patterns
 - harness-engineering/llm-app-automated-regression-testing ↔ harness-engineering/llm-app-performance-monitoring-system
+- harness-engineering/llm-app-automated-regression-testing ↔ harness-engineering/string-evil-command-argument-vulnerability-defense
 - harness-engineering/llm-app-ci-cd-pipeline-building-strategies ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - harness-engineering/llm-app-ci-cd-pipeline-building-strategies ↔ harness-engineering/llm-application-mlops-pipeline-build-strategy
 - harness-engineering/llm-app-ci-cd-pipeline-building-strategies ↔ evaluation/llm-ops-pipeline-design-patterns-production-strategy
@@ -5722,6 +5730,7 @@ Latest entry date: 2026-12-29
 - harness-engineering/skill-evolution-retro-only-stability-signal ↔ harness-engineering/agentic-hub-phase-lock-steady-state
 - harness-engineering/skill-evolution-skip-condition-mode-dependency ↔ infrastructure/cross-fork-ci-failure-fix-propagation-boundary
 - harness-engineering/stable-ai-model-canary-deployment-harness ↔ harness-engineering/ai-model-performance-monitoring-automated-rollback
+- harness-engineering/string-evil-command-argument-vulnerability-defense ↔ infrastructure/agent-shell-command-execution-guardrail-strengthening
 - harness-engineering/thrift-mode-subagent-model-partitioning ↔ harness-engineering/dynamic-ai-model-routing-cost-performance
 - harness-engineering/thrift-mode-subagent-model-partitioning ↔ harness-engineering/llm-cost-optimization-design-patterns
 - harness-engineering/thrift-mode-subagent-model-partitioning ↔ harness-engineering/claude-code-harness-token-efficiency-optimization
