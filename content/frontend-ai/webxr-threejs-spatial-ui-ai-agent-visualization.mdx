@@ -1,0 +1,126 @@
+---
+title: WebXR과 Three.js를 활용한 3차원 공간 UI 기반 AI 에이전트 인터랙션 시각화 방법
+category: frontend-ai
+date: "2026-12-31"
+tags:
+  - webxr
+  - threejs
+  - spatial-ui
+  - ai-agents
+  - immersive-ux
+  - frontend-ai
+confidence: 1
+connections: [frontend-ai/ai-inference-visualization-design-patterns, frontend-ai/real-time-ai-interactive-frontend-components, frontend-ai/dynamic-frontend-generative-ui-implementation, frontend-ai/offline-first-pwa-webassembly-small-llm, agents/multimodal-agent-situational-awareness-decision-logic]
+status: draft
+description: 기존 웹과 PWA 중심의 텍스트 UI 한계를 넘어, 몰입형 XR 환경에서 Three.js와 WebXR을 활용해 AI 에이전트 상호작용을 3차원 공간 UI로 시각화하는 방법
+type: entry
+source: gap-pull
+---
+
+기존의 웹 애플리케이션 및 점진적 웹 앱(PWA) 환경은 평면적인 텍스트 기반 UI와 2차원 위젯에 의존해 왔다. 그러나 복잡한 다중 에이전트 워크플로우나 실시간 추론 과정을 거치는 AI 시스템을 다룰 때, 2D 화면은 시각적 정보 과부하를 초래한다. 이를 극복하기 위해 WebXR API와 Three.js를 결합하여 몰입형 공간(Spatial) 환경에서 AI 에이전트의 상태, 의사결정 경로, 그리고 도구 호출 과정을 직관적으로 시각화하는 공간 UI 인터랙션 설계가 요구된다.
+
+## 3차원 공간 UI 아키텍처 개요
+
+WebXR 세션 내에서 AI 에이전트의 실시간 상태 변화는 3차원 오브젝트의 위치, 파티클 효과, 그리고 볼륨(Volume) 기반 UI 패널로 매핑된다. 사용자는 VR 헤드셋이나 AR 지원 디바이스를 통해 에이전트가 작업 중인 공간을 직접 바라보며 상호작용할 수 있다.
+
+```mermaid
+graph TD
+    A[WebXR Session / VR Device] --> B[Three.js Scene Manager]
+    B --> C[AI Agent State Stream]
+    C --> D[Spatial UI Components Panel]
+    C --> E[3D Agent Avatar & Particle Visualizer]
+    D --> F[Raycaster / Controller Interaction]
+    E --> F
+    F --> G[LLM Endpoint: claude-sonnet-5-6]
+```
+
+## Three.js 기반 공간 UI 구현 예제
+
+다음은 Three.js를 활용하여 WebXR 환경에서 AI 에이전트의 상태 노드와 실시간 텍스트 인터랙션을 렌더링하는 컴포넌트의 기본 구조이다. 이 구현은 세션 내에서 컨트롤러의 레이캐스터(Raycaster) 입력을 받아 에이전트 노드와 상호작용한다.
+
+```typescript
+import * as THREE from 'three';
+import { VRButton } from 'three/examples/jsm/webxr/VRButton.js';
+
+export class SpatialAgentScene {
+  private container: HTMLElement;
+  private scene: THREE.Scene;
+  private camera: THREE.PerspectiveCamera;
+  private renderer: THREE.WebGLRenderer;
+  private raycaster: THREE.Raycaster;
+  private intersectedObjects: THREE.Object3D[] = [];
+
+  constructor(container: HTMLElement) {
+    this.container = container;
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.01, 20);
+    this.camera.position.set(0, 1.6, 3);
+
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    this.renderer.setSize(window.innerWidth, window.innerHeight);
+    this.renderer.xr.enabled = true;
+    this.container.appendChild(this.renderer.domElement);
+    this.container.appendChild(VRButton.createButton(this.renderer));
+
+    this.raycaster = new THREE.Raycaster();
+    this.initScene();
+  }
+
+  private initScene(): void {
+    const light = new THREE.DirectionalLight(0xffffff, 2);
+    light.position.set(1, 4, 2);
+    this.scene.add(light);
+
+    this.scene.add(new THREE.AmbientLight(0x404040));
+
+    // AI 에이전트 상태를 나타내는 3D 노드 생성
+    const geometry = new THREE.SphereGeometry(0.2, 32, 32);
+    const material = new THREE.MeshStandardMaterial({ 
+      color: 0x4f46e5, 
+      roughness: 0.3,
+      metalness: 0.8 
+    });
+    const agentNode = new THREE.Mesh(geometry, material);
+    agentNode.position.set(0, 1.5, -1.5);
+    agentNode.name = "AIAgentNode";
+    this.scene.add(agentNode);
+    this.intersectedObjects.push(agentNode);
+
+    // 바닥 기준 그리드
+    const grid = new THREE.GridHelper(10, 10, 0x444444, 0x222222);
+    this.scene.add(grid);
+  }
+
+  public animate = (): void => {
+    this.renderer.setAnimationLoop(() => {
+      // 에이전트 노드 미세 애니메이션
+      const node = this.scene.getObjectByName("AIAgentNode");
+      if (node) {
+        node.rotation.y += 0.01;
+      }
+      this.renderer.render(this.scene, this.camera);
+    });
+  }
+}
+```
+
+## 트레이드오프
+
+- **몰입형 공간 가시성 vs 성능 비용 (Trade-off A)**
+  - 언제 좋고: 다중 에이전트의 복잡한 실행 흐름이나 실시간 RAG 검색 노드를 3차원 공간에 분산 배치해 직관적인 파악이 필요할 때 매우 유용하다.
+  - 언제 나쁜지: 모바일 XR 기기나 저사양 브라우저 환경에서 폴리곤 수와 셰이더 연산이 과도해지면 프레임 드랍이 발생하므로 적절한 레벨 오브 디테일(LOD) 관리가 필수적이다.
+- **공간 제스처/레이캐스트 인터랙션 vs 정밀 텍스트 입력 (Trade-off B)**
+  - 언제 좋고: 3D 오브젝트 선택, 에이전트 상태 토글, 대화 흐름 전환 등 직관적인 공간 제어에 적합하다.
+  - 언제 나쁜지: 방대한 프롬프트 수정이나 상세 코드 리뷰 같은 정밀 텍스트 편집 작업에는 가상 키보드 입력이 비효율적이다.
+- **WebGL 렌더링 컨텍스트 분리 vs DOM UI 통합 (Trade-off C)**
+  - 언제 좋고: Three.js 기반의 완벽한 3D 월드 표현력을 확보할 수 있다.
+  - 언제 나쁜지: 기존 웹 프레임워크(React 등)의 컴포넌트 생태계와 DOM 기반 UI를 3차원 공간에 투영할 때 추가적인 레이어 오버레이 구조 설계가 필요하다.
+
+## 실전 체크리스트
+
+- [ ] WebXR 세션 시작 및 종료 시 Three.js 렌더러와 XR 리소스가 메모리 누수 없이 해제되는가?
+- [ ] VR/AR 컨트롤러의 레이캐스터와 3D 에이전트 노드 간의 교차(Intersection) 판정이 90fps 이상의 프레임 레이트에서 안정적으로 유지되는가?
+- [ ] 공간 UI 패널의 텍스트와 아이콘이 3D 공간 내에서 카메라와의 거리에 관계없이 가독성을 유지하는가?
+- [ ] LLM 백엔드(예: claude-sonnet-5-6 또는 gemini-pro-latest)로부터 수신되는 스트리밍 응답 데이터가 3차원 파티클이나 상태 노드에 지연 없이 반영되는가?
+- [ ] 사용자 시선 중심(Gaze-based) 또는 컨트롤러 입력에 따른 시각적 피드백(하이라이트, 크기 변화)이 명확히 정의되어 있는가?
+- [ ] 모바일 브라우저와 독립형 VR 헤드셋 브라우저 환경 양쪽에서 WebXR API 지원 여부에 따른 폴백(Fallback) UI가 구현되어 있는가?
