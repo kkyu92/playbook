@@ -1,0 +1,86 @@
+---
+title: Terminal Graphics Kit(tgk) — Claude Code 하네스 대화형 그래픽 렌더링
+category: harness-engineering
+date: "2026-12-31"
+tags:
+  - terminal-graphics
+  - claude-code
+  - harness-engineering
+  - interactive-cli
+  - rust
+confidence: 1
+connections: [harness-engineering/claude-code-harness-maximization-strategy, harness-engineering/claude-code-harness-token-efficiency-optimization, context-engineering/claude-code-advanced-context-playbook-strategy, evaluation/llm-attention-visualization-output-debugging]
+status: draft
+description: Terminal Graphics Kit(tgk)를 활용해 터미널과 Claude Code 하네스 환경에서 차트와 웹 페이지 등 대화형 그래픽을 실시간으로 렌더링하는 엔지니어링 패턴
+type: entry
+source: scout
+source_url: https://news.hada.io/topic?id=40077&utm_source=geeknews&utm_medium=rss&utm_campaign=news
+---
+
+Terminal Graphics Kit(tgk)는 로컬 터미널 및 SSH 연결 환경에서 픽셀 기반의 대화형 그래픽을 셸 화면에 직접 전송하여 렌더링할 수 있는 오픈소스 툴킷이다. 코딩 에이전트 환경에서 텍스트 기반 출력의 한계를 극복하고, 복잡한 데이터 차트, 실시간 대시보드, WebGL 애플리케이션을 터미널 내부에서 직접 조작할 수 있는 레이어를 제공한다. 
+
+코딩 에이전트 하네스(Harness) 관점에서 [Claude Code](/wiki/harness-engineering/claude-code-harness-maximization-strategy)와 같은 자율 수행 에이전트가 생성하는 데이터 구조와 실행 상태를 시각화하여 운영 가시성을 극대화하는 데 핵심적인 역할을 수행한다.
+
+## 핵심 아키텍처 및 동작 원리
+
+tgk는 `tg` CLI, Claude Code 플러그인, 그리고 고성능 Rust 라이브러리의 3가지 구성 요소로 나뉘어 동작한다. 터미널의 에뮬레이터 규격에 맞춰 프레임 전송 속도를 동적으로 조절하며, 텍스트 스트림과 실시간 그래픽 레이어를 오버레이하여 글자 위, 아래 또는 옆에 그래픽 요소를 정밀하게 배치한다.
+
+```mermaid
+graph TD
+    A[Claude Code 에이전트] -->|실행 데이터 스트림| B(tgk Rust Core)
+    B -->|프레임 전송 속도 조절| C{터미널 디스플레이}
+    C -->|텍스트 출력| D[텍스트 레이어]
+    C -->|픽셀 스트림| E[그래픽 레이어: 차트/WebGL]
+    D --> F[사용자 시각 피드백]
+    E --> F
+```
+
+에이전트가 새로운 데이터를 수신하면 전체 화면을 지우고 다시 그리는 방식이 아니라, 기존에 렌더링된 그래픽 영역에 새로운 데이터 패킷을 실시간으로 갱신하는 Delta 렌더링 방식을 채택하고 있다. 이를 통해 SSH 원격 세션 환경에서도 네트워크 대역폭 소모를 최소화하면서 매끄러운 시각화를 유지한다.
+
+## 통합 활용 예제
+
+Rust 기반의 tgk 코어 라이브러리를 사용하여 터미널 하네스 내부에서 실시간으로 데이터 차트 스트림을 구성하는 패턴의 예시다.
+
+```rust
+use tgk::graphics::{Canvas, PixelBuffer, FrameRateController};
+use tgk::agent::HarnessStream;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut canvas = Canvas::new(80, 24);
+    let mut fps_controller = FrameRateController::target(60);
+    let mut stream = HarnessStream::connect("local-agent-socket")?;
+
+    canvas.enable_overlay_mode(true);
+
+    while let Some(packet) = stream.next_packet()? {
+        canvas.clear_region(0, 0, 80, 10);
+        canvas.draw_line_chart(0, 0, 80, 10, &packet.metrics);
+        canvas.flush_to_terminal()?;
+        fps_controller.tick();
+    }
+
+    Ok(())
+}
+```
+
+## 트레이드오프
+
+### 장점
+- **향상된 실시간 가시성**: 복잡한 메트릭과 에이전트 상태를 텍스트 로그 형태로만 확인하는 대신, 대화형 차트와 웹 뷰로 즉시 파악할 수 있어 디버깅 효율이 높아진다 (적합한 경우: 복잡한 [Claude Code](/wiki/harness-engineering/claude-code-harness-maximization-strategy) 실행 흐름 모니터링).
+- **네트워크 효율성**: SSH를 통한 원격 개발 환경에서도 픽셀 전송 압축과 프레임 조절을 통해 지연 시간을 최소화한다 (적합한 경우: 원격 서버 기반 에이전트 하네스 운영).
+- **텍스트-그래픽 혼합 배치**: 텍스트 출력 유실 없이 기존 셸 출력물과 그래픽 레이어를 자유롭게 결합할 수 있다.
+
+### 단점 및 제약
+- **터미널 에뮬레이터 의존성**: Kitty, WezTerm, iTerm2 등 고급 그래픽 프로토콜을 지원하는 터미널 에뮬레이터가 필수적이며, 기본형 구형 셸 환경에서는 대체 렌더링으로 폴백된다 (부적합한 경우: 기본 POSIX 레거시 콘솔 환경).
+- **토큰 및 자원 오버헤드**: 에이전트가 그래픽 상태를 지속적으로 계산하고 갱신해야 하므로 추가적인 CPU 및 메모리 자원을 소모한다 (부적합한 경우: 극도로 자원이 제한된 경량 컨테이너 환경).
+
+## 실전 체크리스트
+
+프로젝트에 tgk 기반 시각화 하네스를 도입할 때 아래 항목들을 검증해야 한다.
+
+- [ ] 타겟 터미널 에뮬레이터가 픽셀 직접 전송 및 이미지 프로토콜을 지원하는지 확인했는가?
+- [ ] SSH 원격 세션 연결 시 프레임 전송 속도가 네트워크 지연을 유발하지 않도록 조절되어 있는가?
+- [ ] [Claude Code](/wiki/harness-engineering/claude-code-harness-maximization-strategy) 에이전트의 데이터 갱신 주기에 맞춰 Delta 렌더링이 정상 작동하는가?
+- [ ] 텍스트 레이어와 그래픽 오버레이 레이어 간의 충돌로 인한 렌더링 깨짐 현상이 없는가?
+- [ ] 자원 부족 환경에서 그래픽 렌더링 실패 시 텍스트 전용 모드로 원활하게 폴백되는가?
+- [ ] [터미널 에이전트 컨텍스트 압축](/wiki/harness-engineering/terminal-coding-agent-context-compaction-and-tool-pattern) 메커니즘과 시각화 버퍼가 상호 간섭을 일으키지 않는가?

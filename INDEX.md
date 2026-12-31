@@ -1,7 +1,7 @@
 # Playbook Wiki Index
-Latest entry date: 2026-12-30
+Latest entry date: 2026-12-31
 
-## 엔트리 (1175개)
+## 엔트리 (1178개)
 
 ### Prompt Engineering
 - [Agent Autonomy Enhancement - Moving Beyond Plan Mode with Goal-Based Directives](content/prompt-engineering/agent-goal-based-directives-autonomy.mdx) — confidence: 1, status: draft
@@ -438,6 +438,7 @@ Latest entry date: 2026-12-30
 - [AI 모델 실시간 배포: 안정적인 Canary 릴리즈 하네스 설계 원칙](content/harness-engineering/stable-ai-model-canary-deployment-harness.mdx) — confidence: 1, status: archived
 - [문자열 연산 및 명령행 인자 취약점 방어 — String Evil 대응 가이드](content/harness-engineering/string-evil-command-argument-vulnerability-defense.mdx) — confidence: 1, status: draft
 - [터미널 코딩 에이전트 대화 컨텍스트 압축 및 명령어 도구 패턴 — 하네스 세션 최적화 전략](content/harness-engineering/terminal-coding-agent-context-compaction-and-tool-pattern.mdx) — confidence: 1, status: draft
+- [Terminal Graphics Kit(tgk) — Claude Code 하네스 대화형 그래픽 렌더링](content/harness-engineering/terminal-graphics-kit-claude-code-harness-visualization.mdx) — confidence: 1, status: draft
 - [Thrift-Mode Subagent Model Partitioning — Claude Code 토큰 비용 최적화 라우팅](content/harness-engineering/thrift-mode-subagent-model-partitioning.mdx) — confidence: 1, status: archived
 - [TLA+ 형식적 검증: LLM 출력 및 에이전트 하네스 로직의 완전성 확보](content/harness-engineering/tla-plus-formal-verification-llm-output-agent-harness.mdx) — confidence: 1, status: draft
 - [TrueForge — 직접 띄우는 에이전트 서버와 도구 승인 설정](content/harness-engineering/trueforge-llm-agent-harness-evaluation-integration.mdx) — confidence: 1, status: draft
@@ -1024,6 +1025,7 @@ Latest entry date: 2026-12-30
 - [TypeScript satisfies 연산자 — 타입 확인 + 타입 확장 방지](content/frontend-ai/typescript-satisfies-operator-type-narrowing-without-widening.mdx) — confidence: 2, status: complete
 - [사용자 행동 예측을 위한 프론트엔드 AI 모델 통합 — 실시간 개인화 UX 구현 전략](content/frontend-ai/user-behavior-prediction-ai-model-integration.mdx) — confidence: 1, status: archived
 - [WebGPU Compute Shaders를 활용한 프런트엔드 실시간 LLM 토큰 디코딩 가속화](content/frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration.mdx) — confidence: 1, status: draft
+- [WebXR과 Three.js를 활용한 3차원 공간 UI 기반 AI 에이전트 인터랙션 시각화 방법](content/frontend-ai/webxr-threejs-spatial-ui-ai-agent-visualization.mdx) — confidence: 1, status: draft
 - [Zod v4 런타임 스키마 검증 — Next.js API/Server Actions 경계 방어](content/frontend-ai/zod-v4-runtime-schema-validation-nextjs-api.mdx) — confidence: 2, status: complete
 
 ### Project Ops
@@ -1089,6 +1091,7 @@ Latest entry date: 2026-12-30
 - [Apache Spark 기반 LLM 로그 분산 파이프라인 익명화 및 민감 정보 마스킹 패턴 — 대규모 데이터 정제 갭 해소](content/data-engineering/apache-spark-llm-log-anonymization-masking-pipeline.mdx) — confidence: 1, status: draft
 - [bigset: Knowledge Hub Data Automation with Natural Language Web Scraping](content/data-engineering/bigset-structured-data-collection-knowledge-hubs.mdx) — confidence: 1, status: draft
 - [Data Augmentation Patterns: Boosting AI Model Performance with Limited Data](content/data-engineering/data-augmentation-patterns-small-datasets-ai-training.mdx) — confidence: 1, status: draft
+- [Debezium과 CDC를 활용한 실시간 지식 그래프 동기화 패턴 — 분산 데이터베이스 연계](content/data-engineering/debezium-cdc-realtime-knowledge-graph-sync.mdx) — confidence: 1, status: draft
 - [Delta Lake 기반 LLM 학습 데이터셋 타임 트래블 및 버전 관리 패턴](content/data-engineering/delta-lake-llm-dataset-time-travel-versioning.mdx) — confidence: 1, status: draft
 - [RAG 시스템을 위한 임베딩 데이터 전처리 전략 — 검색 정확도 및 효율성 극대화](content/data-engineering/embedding-data-preprocessing-for-rag-efficiency.mdx) — confidence: 1, status: archived
 - [시맨틱 데이터프레임(fenic): LLM과 결합된 지능형 데이터 처리](content/data-engineering/fenic-semantic-dataframes-llm-integration.mdx) — confidence: 1, status: draft
@@ -2598,6 +2601,7 @@ Latest entry date: 2026-12-30
 - agents/multimodal-agent-situational-awareness-decision-logic ↔ agents/multimodal-ai-agent-realtime-decision-logic
 - agents/multimodal-agent-situational-awareness-decision-logic ↔ agents/multi-stage-agent-task-planning-execution-patterns
 - agents/multimodal-agent-situational-awareness-decision-logic ↔ context-engineering/ai-agent-context-management-project-memory
+- agents/multimodal-agent-situational-awareness-decision-logic ↔ frontend-ai/webxr-threejs-spatial-ui-ai-agent-visualization
 - agents/multimodal-agent-vision-language-reasoning-patterns ↔ agents/designing-multimodal-agent-systems
 - agents/multimodal-agent-vision-language-reasoning-patterns ↔ agents/multimodal-prompt-design-patterns-agent-reasoning
 - agents/multimodal-agent-vision-language-reasoning-patterns ↔ agents/autonomous-agent-behavioral-planning-reasoning-system-design
@@ -3210,7 +3214,6 @@ Latest entry date: 2026-12-30
 - context-engineering/claude-5-fable-llm-worker-harness-compounding-automation ↔ evaluation/llm-output-validation-quality-metrics-design
 - context-engineering/claude-5-fable-llm-worker-harness-compounding-automation ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - context-engineering/claude-code-advanced-context-playbook-strategy ↔ prompt-engineering/cot-prompting-complex-reasoning-patterns
-- context-engineering/claude-code-advanced-context-playbook-strategy ↔ project-ops/claude-goal-playbook-worker-automation
 - context-engineering/claude-code-advanced-context-playbook-strategy ↔ evaluation/llm-output-safety-reliability-validation-enhancement
 - context-engineering/claude-code-advanced-context-playbook-strategy ↔ harness-engineering/developer-role-redefinition-llm-workflow-design
 - context-engineering/claude-code-advanced-context-playbook-strategy ↔ prompt-engineering/llm-code-gen-comparison-model-selection-prompt-refinement
@@ -3222,6 +3225,7 @@ Latest entry date: 2026-12-30
 - context-engineering/claude-code-advanced-context-playbook-strategy ↔ harness-engineering/claude-code-skill-pattern-optimization-triggering
 - context-engineering/claude-code-advanced-context-playbook-strategy ↔ harness-engineering/claude-code-harness-data-analysis-pattern-discovery
 - context-engineering/claude-code-advanced-context-playbook-strategy ↔ harness-engineering/mcp-lazy-loading-token-budget-optimization
+- context-engineering/claude-code-advanced-context-playbook-strategy ↔ harness-engineering/terminal-graphics-kit-claude-code-harness-visualization
 - context-engineering/claude-code-agent-persistent-memory-ctx-integration ↔ infrastructure/claude-code-ctx-plugin-context-persistence
 - context-engineering/claude-code-agent-persistent-memory-ctx-integration ↔ agents/ai-agent-persistent-memory-automated-context-management
 - context-engineering/claude-code-agent-persistent-memory-ctx-integration ↔ agents/llm-autonomous-agents-long-term-memory-learning-system
@@ -3369,6 +3373,7 @@ Latest entry date: 2026-12-30
 - context-engineering/llm-knowledge-graph-automation-unstructured-text ↔ context-engineering/llm-knowledge-propagation-connection-mechanisms
 - context-engineering/llm-knowledge-graph-automation-unstructured-text ↔ harness-engineering/claude-code-harness-data-analysis-pattern-discovery
 - context-engineering/llm-knowledge-graph-automation-unstructured-text ↔ data-engineering/url-tracking-parameter-cleansing-knowledge-hub
+- context-engineering/llm-knowledge-graph-automation-unstructured-text ↔ data-engineering/debezium-cdc-realtime-knowledge-graph-sync
 - context-engineering/llm-knowledge-propagation-connection-mechanisms ↔ data-engineering/vector-database-optimization-llm-rag-performance
 - context-engineering/llm-output-validation-drift-jit-semantic-search ↔ evaluation/generative-ai-hallucination-automated-detection-evaluation
 - context-engineering/llm-output-validation-drift-jit-semantic-search ↔ data-engineering/rag-embedding-update-pipeline-realtime-strategies
@@ -3476,6 +3481,8 @@ Latest entry date: 2026-12-30
 - data-engineering/data-augmentation-patterns-small-datasets-ai-training ↔ evaluation/generative-ai-model-evaluation-quantitative-qualitative-meth
 - data-engineering/data-augmentation-patterns-small-datasets-ai-training ↔ evaluation/ml-pipeline-normalization-range-assumption
 - data-engineering/data-augmentation-patterns-small-datasets-ai-training ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
+- data-engineering/debezium-cdc-realtime-knowledge-graph-sync ↔ data-engineering/realtime-embedding-vector-consistency-verification-pattern
+- data-engineering/debezium-cdc-realtime-knowledge-graph-sync ↔ infrastructure/critical-database-backup-recovery-validation-system
 - data-engineering/delta-lake-llm-dataset-time-travel-versioning ↔ evaluation/llm-input-output-data-pipeline-design-patterns
 - data-engineering/delta-lake-llm-dataset-time-travel-versioning ↔ harness-engineering/large-scale-llm-harness-deployment-operation-patterns
 - data-engineering/embedding-data-preprocessing-for-rag-efficiency ↔ data-engineering/rag-data-preprocessing-embedding-optimization-strategies
@@ -3899,6 +3906,7 @@ Latest entry date: 2026-12-30
 - evaluation/llm-api-retry-logic-design-patterns-resilience ↔ harness-engineering/llm-prompt-routing-fallback-strategies
 - evaluation/llm-attention-visualization-output-debugging ↔ frontend-ai/ai-inference-visualization-design-patterns
 - evaluation/llm-attention-visualization-output-debugging ↔ prompt-engineering/llm-output-validation-prompt-constraints-robustness
+- evaluation/llm-attention-visualization-output-debugging ↔ harness-engineering/terminal-graphics-kit-claude-code-harness-visualization
 - evaluation/llm-backdoor-defense-output-validation-guard-test ↔ evaluation/llm-output-safety-reliability-validation-enhancement
 - evaluation/llm-backdoor-defense-output-validation-guard-test ↔ harness-engineering/llm-production-safety-security-harness-patterns
 - evaluation/llm-backdoor-defense-output-validation-guard-test ↔ agents/ai-agent-harness-security-sandboxing-external-control
@@ -4201,6 +4209,7 @@ Latest entry date: 2026-12-30
 - frontend-ai/ai-inference-visualization-design-patterns ↔ frontend-ai/client-side-small-llm-optimization-web-utilization
 - frontend-ai/ai-inference-visualization-design-patterns ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - frontend-ai/ai-inference-visualization-design-patterns ↔ frontend-ai/dynamic-frontend-generative-ui-implementation
+- frontend-ai/ai-inference-visualization-design-patterns ↔ frontend-ai/webxr-threejs-spatial-ui-ai-agent-visualization
 - frontend-ai/ai-personalized-ux-frontend-design-patterns ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/ai-personalized-ux-frontend-design-patterns ↔ evaluation/llm-ux-evaluation-metrics-design-measurement
 - frontend-ai/ai-personalized-ux-frontend-design-patterns ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
@@ -4239,6 +4248,7 @@ Latest entry date: 2026-12-30
 - frontend-ai/dynamic-frontend-generative-ui-implementation ↔ harness-engineering/llm-app-deployment-scaling-design-patterns
 - frontend-ai/dynamic-frontend-generative-ui-implementation ↔ frontend-ai/react-server-components-streaming-llm-ui-rendering
 - frontend-ai/dynamic-frontend-generative-ui-implementation ↔ frontend-ai/tailwind-v4-ai-generated-ui-dynamic-theme-injection
+- frontend-ai/dynamic-frontend-generative-ui-implementation ↔ frontend-ai/webxr-threejs-spatial-ui-ai-agent-visualization
 - frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop ↔ project-ops/react-doctor-ai-code-validation-pipeline
 - frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop ↔ reports/closed-loop-health
 - frontend-ai/generative-ai-ui-ux-design-patterns ↔ prompt-engineering/multimodal-prompt-engineering-complex-problem-solving
@@ -4286,6 +4296,7 @@ Latest entry date: 2026-12-30
 - frontend-ai/offline-first-pwa-webassembly-small-llm ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - frontend-ai/offline-first-pwa-webassembly-small-llm ↔ frontend-ai/realtime-voice-ai-assistant-web-audio-api
 - frontend-ai/offline-first-pwa-webassembly-small-llm ↔ frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration
+- frontend-ai/offline-first-pwa-webassembly-small-llm ↔ frontend-ai/webxr-threejs-spatial-ui-ai-agent-visualization
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ frontend-ai/ai-powered-personalized-ux-implementation
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ frontend-ai/realtime-ai-response-streaming-frontend-implementation
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ data-engineering/mcp-korean-public-api-data-interpretation-ai-agent
@@ -4304,6 +4315,7 @@ Latest entry date: 2026-12-30
 - frontend-ai/real-time-ai-interactive-frontend-components ↔ harness-engineering/realtime-llm-latency-optimization-patterns
 - frontend-ai/real-time-ai-interactive-frontend-components ↔ infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary
 - frontend-ai/real-time-ai-interactive-frontend-components ↔ frontend-ai/realtime-voice-ai-assistant-web-audio-api
+- frontend-ai/real-time-ai-interactive-frontend-components ↔ frontend-ai/webxr-threejs-spatial-ui-ai-agent-visualization
 - frontend-ai/realtime-ai-interaction-frontend-patterns ↔ frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns
 - frontend-ai/realtime-ai-interaction-frontend-patterns ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
 - frontend-ai/realtime-ai-interaction-frontend-patterns ↔ frontend-ai/generative-ai-ui-ux-design-patterns
@@ -4749,6 +4761,7 @@ Latest entry date: 2026-12-30
 - harness-engineering/claude-code-harness-maximization-strategy ↔ context-engineering/claude-code-harness-large-codebase-architecture-patterns
 - harness-engineering/claude-code-harness-maximization-strategy ↔ harness-engineering/llm-agent-full-automation-development-pipeline-expansion
 - harness-engineering/claude-code-harness-maximization-strategy ↔ harness-engineering/claude-code-harness-cost-optimization-via-pxpipe
+- harness-engineering/claude-code-harness-maximization-strategy ↔ harness-engineering/terminal-graphics-kit-claude-code-harness-visualization
 - harness-engineering/claude-code-harness-performance-optimization-info-seeking ↔ context-engineering/agent-parallel-execution-isolation-git-worktree-patterns
 - harness-engineering/claude-code-harness-performance-optimization-info-seeking ↔ prompt-engineering/claude-code-session-context-optimization
 - harness-engineering/claude-code-harness-performance-optimization-info-seeking ↔ harness-engineering/llm-api-performance-optimization-patterns
@@ -4782,13 +4795,13 @@ Latest entry date: 2026-12-30
 - harness-engineering/claude-code-harness-token-efficiency-optimization ↔ prompt-engineering/claude-api-cost-optimization-context-hub
 - harness-engineering/claude-code-harness-token-efficiency-optimization ↔ prompt-engineering/claude-code-session-context-optimization
 - harness-engineering/claude-code-harness-token-efficiency-optimization ↔ harness-engineering/llm-token-usage-monitoring-cost-efficiency-patterns
-- harness-engineering/claude-code-harness-token-efficiency-optimization ↔ infrastructure/claude-code-cost-optimization-strategies
 - harness-engineering/claude-code-harness-token-efficiency-optimization ↔ harness-engineering/claude-sonnet-5-5-performance-efficiency-transition
 - harness-engineering/claude-code-harness-token-efficiency-optimization ↔ prompt-engineering/claude-opus-5-5-prompt-effort-deliberation-optimization
 - harness-engineering/claude-code-harness-token-efficiency-optimization ↔ harness-engineering/llm-harness-token-cost-optimization
 - harness-engineering/claude-code-harness-token-efficiency-optimization ↔ harness-engineering/mcp-lazy-loading-token-budget-optimization
 - harness-engineering/claude-code-harness-token-efficiency-optimization ↔ harness-engineering/codex-responses-api-persistent-mode-review
 - harness-engineering/claude-code-harness-token-efficiency-optimization ↔ harness-engineering/terminal-coding-agent-context-compaction-and-tool-pattern
+- harness-engineering/claude-code-harness-token-efficiency-optimization ↔ harness-engineering/terminal-graphics-kit-claude-code-harness-visualization
 - harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees ↔ context-engineering/agent-parallel-execution-isolation-git-worktree-patterns
 - harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees ↔ context-engineering/agentic-coding-claude-harness-playbook-strategy
 - harness-engineering/claude-code-harness-workflow-optimization-with-git-worktrees ↔ project-ops/claude-code-harness-skillset-reinforcement-agent-playbook
