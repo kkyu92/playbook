@@ -14,6 +14,7 @@ status: draft
 description: 정적 문서 전처리 중심의 파이프라인 한계를 극복하고, 관계형 데이터베이스 변경 사항을 Debezium CDC와 스트리밍 파이프라인을 통해 지식 그래프에 실시간 반영하는 구조
 type: entry
 source: gap-pull
+workers: [moneyball]
 ---
 
 정적 문서 전처리 중심의 기존 지식 파이프라인은 관계형 데이터베이스(RDBMS)의 잦은 스키마 변경과 데이터 갱신 주기를 따라잡지 못하는 갭을 지니고 있다. 분산 관계형 데이터베이스에서 발생하는 트랜잭션 로그를 기반으로 변경 데이터 캡처(Change Data Capture, CDC)를 수행하고, 이를 스트리밍 방식으로 지식 그래프(Knowledge Graph)에 동기화하는 패턴은 대규모 실시간 에이전트 시스템과 RAG 아키텍처에서 필수적인 요소로 자리 잡고 있다.
