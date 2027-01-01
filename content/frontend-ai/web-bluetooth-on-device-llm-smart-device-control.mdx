@@ -1,0 +1,114 @@
+---
+title: Web Bluetooth API와 온디바이스 LLM 결합 — 스마트 디바이스 제어 웹 인터페이스
+category: frontend-ai
+date: "2027-01-01"
+tags:
+  - web-bluetooth
+  - on-device-llm
+  - iot
+  - browser-ai
+  - client-side-inference
+  - frontend-ai
+confidence: 1
+connections: [frontend-ai/client-side-small-llm-optimization-web-utilization, frontend-ai/offline-first-pwa-webassembly-small-llm, frontend-ai/real-time-ai-interactive-frontend-components, frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration, infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization]
+status: draft
+description: 브라우저 환경에서 Web Bluetooth API와 온디바이스 LLM을 연동하여 클라우드 서버 없이 직접 IoT 기기를 제어하는 아키텍처 구현 방법
+type: entry
+source: gap-pull
+---
+
+## 개요 및 중요성
+
+브라우저 환경에서 하드웨어 장치를 제어하는 것은 오랜 기간 브라우저 샌드박스 보안 모델로 인해 제한적이거나 별도의 네이티브 브릿지가 요구되는 영역이었다. Web Bluetooth API의 표준화로 인해 프론트엔드 애플리케이션이 사용자 승인 하에 저에너지 블루투스(BLE, Bluetooth Low Energy) 주변 기기와 직접 통신할 수 있게 되었다. 
+
+여기에 WebGPU 및 WebAssembly 기반의 온디바이스 LLM(On-Device Large Language Model) 구동 기술이 성숙하면서, 클라우드 API를 거치지 않고 브라우저 내부에서 사용자 자연어 명령을 기기 제어 프로토콜로 변환하는 에이전트 구조가 실현 가능해졌다. 이 패턴은 네트워크 지연을 제거하고, 민감한 IoT 제어 데이터를 로컬에 유지하며, 오프라인 환경에서도 동작하는 탄력적인 스마트 디바이스 제어 인터페이스를 구축하는 핵심 수단이다.
+
+```mermaid
+graph TD
+    User["사용자 자연어 입력"] --> LLM["온디바이스 LLM (WebAssembly/WebGPU)"]
+    LLM --> JSON["구조화된 제어 명령 (JSON)"]
+    JSON --> Bluetooth["Web Bluetooth API 레이어"]
+    Bluetooth --> BLE["BLE 스마트 디바이스"]
+    BLE --> Feedback["상태 및 센서 데이터 피드백"]
+    Feedback --> User
+```
+
+## 웹 블루투스 기반 제어 아키텍처
+
+브라우저 내에서 BLE 장치와 통신하려면 보안 컨텍스트(HTTPS)가 필수적이며, 사용자의 명시적 제스처(버튼 클릭 등)를 통한 디바이스 스캔(`navigator.bluetooth.requestDevice`)이 선행되어야 한다. 온디바이스 LLM은 사용자의 모호한 요청(예: "방 분위기를 좀 아늑하게 만들어줘")을 분석하여 장치가 이해할 수 있는 GATT(Generic Attribute Profile) 특성(Characteristic) 쓰기 명령으로 변환한다.
+
+### 핵심 구현 코드
+
+```typescript
+// Web Bluetooth 및 온디바이스 LLM 연동 인터페이스 구현 예시
+interface DeviceCommand {
+  serviceUuid: string;
+  characteristicUuid: string;
+  value: number[];
+}
+
+class SmartDeviceAgent {
+  private device: BluetoothDevice | null = null;
+  private characteristic: BluetoothRemoteGATTCharacteristic | null = null;
+
+  async connect(): Promise<void> {
+    try {
+      this.device = await navigator.bluetooth.requestDevice({
+        acceptAllDevices: true,
+        optionalServices: ['0000ffe0-0000-1000-8000-00805f9b34fb']
+      });
+
+      const server = await this.device.gatt?.connect();
+      const service = await server?.getPrimaryService('0000ffe0-0000-1000-8000-00805f9b34fb');
+      this.characteristic = await service?.getCharacteristic('0000ffe1-0000-1000-8000-00805f9b34fb') || null;
+    } catch (error) {
+      console.error('Bluetooth connection failed:', error);
+      throw error;
+    }
+  }
+
+  async executeAICommand(naturalLanguageInput: string): Promise<void> {
+    // 온디바이스 LLM을 통해 자연어를 명령 구조체로 변환 (추상화된 인퍼런스 호출)
+    const prompt = `Convert this user request into a BLE command array: "${naturalLanguageInput}". Output format: JSON with serviceUuid, characteristicUuid, value (array of numbers).`;
+    
+    // 로컬 인퍼런스 엔진 실행 (예: WebLLM / Transformers.js 등 활용)
+    const aiResponseJson = await this.runLocalInference(prompt);
+    const command: DeviceCommand = JSON.parse(aiResponseJson);
+
+    if (!this.characteristic) {
+      throw new Error('Device characteristic not connected');
+    }
+
+    const byteArray = new Uint8Array(command.value);
+    await this.characteristic.writeValue(byteArray);
+  }
+
+  private async runLocalInference(prompt: string): Promise<string> {
+    // 클라이언트 사이드 LLM 모델 실행부
+    // 실제 구현시 WebLLM 엔진 등을 통해 텍스트 생성 수행
+    return '{"serviceUuid": "0000ffe0-0000-1000-8000-00805f9b34fb", "characteristicUuid": "0000ffe1-0000-1000-8000-00805f9b34fb", "value": [255, 128, 0]}';
+  }
+}
+```
+
+## 트레이드오프
+
+- **보안 및 프라이버시 (Local Privacy)**
+  - **좋은 점**: 클라우드로 제어 명령이나 장치 상태가 전송되지 않아 사용자 프라이버시가 완벽히 보호되며 네트워크 도청 위험이 없다.
+  - **나쁜 점**: 사용자의 브라우저 기기 성능(GPU/RAM)에 따라 LLM 추론 속도와 안정성이 크게 좌우된다.
+- **오프라인 가용성 (Offline Resilience)**
+  - **좋은 점**: 인터넷 연결이 끊긴 로컬 네트워크나 고립된 환경에서도 원활하게 동작한다.
+  - **나쁜 점**: 초기 모델 가중치(Weights) 다운로드 시 대용량 파일 로딩으로 인해 첫 실행 전까지 상당한 대역폭과 시간이 소모된다.
+- **브라우저 호환성 및 제약 (Browser Constraints)**
+  - **좋은 점**: 별도의 앱 설치 없이 크롬, 엣지 등 지원 브라우저만 있으면 즉시 실행 가능하다.
+  - **나쁜 점**: iOS Safari 등 일부 환경에서는 Web Bluetooth API 지원이 제한적이거나 플랫폼 정책에 따른 제약이 존재한다.
+
+## 실전 체크리스트
+
+- [ ] HTTPS 환경 또는 `localhost`에서 Web Bluetooth API 호출 코드가 검증되었는가?
+- [ ] 사용자 제스처(클릭 이벤트 등) 내부에서 `requestDevice`가 호출되도록 설계되었는가?
+- [ ] 온디바이스 LLM이 반환하는 JSON 출력이 엄격한 스키마 검증을 거쳐 잘못된 바이트 배열 쓰기를 방지하는가?
+- [ ] BLE 연결 끊김(Disconnection) 이벤트 핸들러가 구현되어 UI 상태를 동기화하는가?
+- [ ] 대용량 모델 가중치 로딩 시 사용자에게 명확한 진행률(Progress) 인디케이터가 제공되는가?
+- [ ] 모바일 및 데스크톱 브라우저 환경에서 WebGPU 가속 활성화 여부가 확인되었는가?
+- [ ] GATT 연산 실패 시 예외 처리 및 재시도 로직이 안정적으로 동작하는가?

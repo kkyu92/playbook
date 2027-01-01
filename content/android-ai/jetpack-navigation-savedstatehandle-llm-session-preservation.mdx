@@ -1,0 +1,107 @@
+---
+title: Jetpack Navigation 및 SavedStateHandle 기반 온디바이스 LLM 세션 상태 보존 패턴
+category: android-ai
+date: "2027-01-01"
+tags:
+  - jetpack-navigation
+  - saved-state-handle
+  - on-device-llm
+  - android-architecture
+  - state-persistence
+  - android-ai
+confidence: 1
+connections: [android-ai/gemini-nano, android-ai/on-device-llm-memory-optimization-inference, agents/ai-agent-context-window-optimization-session-longevity, harness-engineering/ai-agent-local-memory-module-session-context, context-engineering/agentic-multi-layer-state-persistence-decision-framework]
+status: draft
+description: 온디바이스 LLM 에이전트 대화 맥락을 Jetpack Navigation과 SavedStateHandle로 프로세스 종료와 화면 회전 상황에서 안전하게 보존하는 모바일 아키텍처 패턴.
+type: entry
+source: gap-pull
+---
+
+온디바이스 LLM(On-Device LLM) 에이전트를 모바일 애플리케이션에 통합할 때 가장 풀기 까다로운 아키텍처 과제 중 하나는 사용자가 화면을 회전하거나 시스템이 메모리 부족(Low Memory)으로 인해 프로세스를 강제 종료(Process Death)했을 때 대화 맥락과 세션 상태(Session State)가 유실되는 현상을 막는 것이다. 기존의 백그라운드 스케줄링이나 로컬 데이터베이스(Database) 연동 방식은 무거운 I/O 대기 시간을 유발하여 실시간 인터랙션 성능을 저하시키므로, 화면 단위의 네비게이션 생명주기 안에서 원활하게 동작하는 메모리 및 상태 관리 메커니즘이 필수적이다.
+
+Jetpack Navigation 컴포넌트와 `SavedStateHandle`을 결합한 패턴은 안드로이드 시스템이 프로세스를 거두어갈 때 백스택(BackStack) 엔트리와 함께 에이전트의 대화 히스토리 및 추론 컨텍스트를 디스크에 직렬화하여 저장하고, 화면이 복원될 때 즉시 재수화(Rehydration)할 수 있는 아키텍처적 기반을 제공한다. 이를 통해 에이전트 세션의 연속성을 완벽하게 보존하면서도 무거운 디스크 I/O를 최소화할 수 있다.
+
+## 아키텍처 흐름
+
+아래 다이어그램은 Jetpack Navigation의 백스택과 `SavedStateHandle`이 온디바이스 LLM의 세션 상태를 프로세스 강제 종료 및 화면 회전 시 어떻게 보존하고 복원하는지 보여준다.
+
+```mermaid
+sequenceDiagram
+    participant User as 사용자
+    participant Nav as Jetpack Navigation
+    participant VM as ViewModel + SavedStateHandle
+    participant LLM as 온디바이스 LLM 엔진
+
+    User->>Nav: 에이전트 화면 진입 (Arguments 전달)
+    Nav->>VM: SavedStateHandle 초기화 (대화 맥락 로드)
+    VM->>LLM: 세션 초기화 및 가중치 바인딩
+    Note over VM,LLM: 화면 회전 또는 시스템 프로세스 회수 발생
+    VM->>Nav: SavedStateHandle에 현재 토큰 및 히스토리 스냅샷 저장
+    User->>Nav: 화면 복원 (Process Death 복구)
+    Nav->>VM: SavedStateHandle 인스턴스 재생성
+    VM->>LLM: 저장된 히스토리로 세션 재수화 (Rehydration)
+    LLM-->>User: 중단점 없는 대화 세션 재개
+```
+
+## 구현 예제
+
+`SavedStateHandle`을 이용해 온디바이스 LLM 에이전트의 상태를 관리하는 `ViewModel` 구현 예시다.
+
+```kotlin
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+
+data class Message(val role: String, val content: String)
+
+class AgentSessionViewModel(
+    private val savedStateHandle: SavedStateHandle
+) : ViewModel() {
+
+    companion object {
+        private const val KEY_CONVERSATION_HISTORY = "key_conversation_history"
+    }
+
+    // SavedStateHandle을 통해 프로세스 강제 종료 시에도 상태 유지
+    private val _history = savedStateHandle.getStateFlow<List<Message>>(
+        KEY_CONVERSATION_HISTORY, 
+        emptyList()
+    )
+    val history: StateFlow<List<Message>> = _history
+
+    fun appendMessage(role: String, content: String) {
+        val currentList = _history.value.toMutableList()
+        currentList.add(Message(role, content))
+        savedStateHandle[KEY_CONVERSATION_HISTORY] = currentList
+    }
+
+    fun clearSession() {
+        savedStateHandle[KEY_CONVERSATION_HISTORY] = emptyList()
+    }
+}
+```
+
+## 트레이드오프
+
+이 패턴을 도입할 때 고려해야 할 장단점과 적용 기준은 다음과 같다.
+
+- **장점 1: 가벼운 상태 보존**
+  - 언제 좋고: 화면 회전이나 가벼운 프로세스 백그라운드 전환 등 짧은 주기의 상태 유지가 필요할 때 적합하다. Room DB나 파일 시스템을 거치지 않아 지연 시간이 없다.
+  - 언제 나쁘고: 대화 히스토리가 지나치게 길어져 수 메가바이트를 초과하면 안드로이드 시스템의 트랜잭션 버퍼(Transaction Binder) 용량 제한에 걸려 예외를 유발할 수 있다.
+- **장점 2: Jetpack Navigation과의 자연스러운 통합**
+  - 언제 좋고: 단일 액티비티 다중 프래그먼트 구조에서 네비게이션 그래프의 목적지(Destination) 생명주기와 정확히 일치시켜 에이전트 세션을 독립적으로 관리할 수 있다.
+  - 언제 나쁘고: 네비게이션 구조가 너무 복잡하게 중첩되거나 딥 링크(Deep Link)를 통한 비정상적 진입이 빈번한 경우 인자가 유실될 위험이 있다.
+- **단점 1: 용량 한계 (Bundle Size Limit)**
+  - 언제 좋고: 단기 대화 세션 관리에는 문제가 없다.
+  - 언제 나쁘고: 장기 실행 에이전트(Long-running Agent)의 대규모 컨텍스트를 통째로 저장하려 할 때는 이 패턴만으로는 부족하며 [agents/ai-agent-context-window-optimization-session-longevity](/agents/ai-agent-context-window-optimization-session-longevity) 등의 맥락 압축 기법을 병행해야 한다.
+
+## 실전 체크리스트
+
+프로젝트에 이 패턴을 적용하고 검증할 때 확인해야 할 항목들이다.
+
+- [ ] `SavedStateHandle`에 저장되는 대화 히스토리 객체가 올바르게 직렬화(Serializable 또는 Parcelable) 가능한가?
+- [ ] 시스템 설정에서 "활동 유지 안 함(Don't keep activities)" 옵션을 켠 상태에서 프로세스 강제 종료 후 앱 복원 시 에이전트 대화 목록이 유실되지 않는가?
+- [ ] 화면 회전 시 뷰모델(ViewModel) 내부의 LLM 세션 핸들이 불필요하게 재초기화되거나 메모리 누수를 유발하지 않는가?
+- [ ] 대화 내용이 지나치게 길어졌을 때 트랜잭션 번퍼 한계를 초과하여 `TransactionTooLargeException`이 발생하지 않도록 상위 토큰 제한 가이드라인이 적용되어 있는가?
+- [ ] 네비게이션 백스택에서 에이전트 화면이 완전히 팝(Pop)될 때 `SavedStateHandle`의 세션 키가 적절히 정리(Cleanup)되는가?
