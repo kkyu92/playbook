@@ -1,7 +1,7 @@
 # Playbook Wiki Index
-Latest entry date: 2026-12-31
+Latest entry date: 2027-01-01
 
-## 엔트리 (1178개)
+## 엔트리 (1180개)
 
 ### Prompt Engineering
 - [Agent Autonomy Enhancement - Moving Beyond Plan Mode with Goal-Based Directives](content/prompt-engineering/agent-goal-based-directives-autonomy.mdx) — confidence: 1, status: draft
@@ -1024,6 +1024,7 @@ Latest entry date: 2026-12-31
 - [Tailwind CSS v4 기반 AI 생성 UI 동적 테마 주입 방법 — 실시간 스타일 커스텀](content/frontend-ai/tailwind-v4-ai-generated-ui-dynamic-theme-injection.mdx) — confidence: 1, status: draft
 - [TypeScript satisfies 연산자 — 타입 확인 + 타입 확장 방지](content/frontend-ai/typescript-satisfies-operator-type-narrowing-without-widening.mdx) — confidence: 2, status: complete
 - [사용자 행동 예측을 위한 프론트엔드 AI 모델 통합 — 실시간 개인화 UX 구현 전략](content/frontend-ai/user-behavior-prediction-ai-model-integration.mdx) — confidence: 1, status: archived
+- [Web Bluetooth API와 온디바이스 LLM 결합 — 스마트 디바이스 제어 웹 인터페이스](content/frontend-ai/web-bluetooth-on-device-llm-smart-device-control.mdx) — confidence: 1, status: draft
 - [WebGPU Compute Shaders를 활용한 프런트엔드 실시간 LLM 토큰 디코딩 가속화](content/frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration.mdx) — confidence: 1, status: draft
 - [WebXR과 Three.js를 활용한 3차원 공간 UI 기반 AI 에이전트 인터랙션 시각화 방법](content/frontend-ai/webxr-threejs-spatial-ui-ai-agent-visualization.mdx) — confidence: 1, status: draft
 - [Zod v4 런타임 스키마 검증 — Next.js API/Server Actions 경계 방어](content/frontend-ai/zod-v4-runtime-schema-validation-nextjs-api.mdx) — confidence: 2, status: complete
@@ -1140,6 +1141,7 @@ Latest entry date: 2026-12-31
 - [Jetpack Compose + AI 통합 패턴 — 스트리밍 UI 와 A2UI 기반 에이전트 UX](content/android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns.mdx) — confidence: 1, status: draft
 - [Jetpack Compose 상태 관리와 온디바이스 스트리밍 LLM 응답 결합 패턴](content/android-ai/jetpack-compose-state-streaming-llm-pattern.mdx) — confidence: 1, status: draft
 - [Jetpack DataStore와 온디바이스 경량 LLM 세션 상태 연동](content/android-ai/jetpack-datastore-on-device-llm-session-state.mdx) — confidence: 1, status: draft
+- [Jetpack Navigation 및 SavedStateHandle 기반 온디바이스 LLM 세션 상태 보존 패턴](content/android-ai/jetpack-navigation-savedstatehandle-llm-session-preservation.mdx) — confidence: 1, status: draft
 - [MediaPipe — 크로스플랫폼 온디바이스 ML 파이프라인](content/android-ai/mediapipe.mdx) — confidence: 1, status: draft
 - [ML Kit — Android/iOS 무료 온디바이스 ML SDK](content/android-ai/ml-kit.mdx) — confidence: 1, status: draft
 - [Android AI Development: Native-First Approach with AI Agent Synergy](content/android-ai/native-first-android-ai-development-strategy.mdx) — confidence: 1, status: draft
@@ -1330,12 +1332,12 @@ Latest entry date: 2026-12-31
 - agents/ai-agent-context-window-optimization-session-longevity ↔ harness-engineering/agent-harness-async-tool-user-intervention-patterns
 - agents/ai-agent-context-window-optimization-session-longevity ↔ context-engineering/context-language-models-autonomous-agent-context-management
 - agents/ai-agent-context-window-optimization-session-longevity ↔ agents/ai-agent-control-tower-credential-session-management
-- agents/ai-agent-context-window-optimization-session-longevity ↔ harness-engineering/kimi-k3-1m-context-model-playbook-harness-integration
 - agents/ai-agent-context-window-optimization-session-longevity ↔ context-engineering/llm-context-engineering-drift-detection-optimization
 - agents/ai-agent-context-window-optimization-session-longevity ↔ harness-engineering/mcp-lazy-loading-token-budget-optimization
 - agents/ai-agent-context-window-optimization-session-longevity ↔ harness-engineering/codex-responses-api-persistent-mode-review
 - agents/ai-agent-context-window-optimization-session-longevity ↔ harness-engineering/terminal-coding-agent-context-compaction-and-tool-pattern
 - agents/ai-agent-context-window-optimization-session-longevity ↔ android-ai/jetpack-datastore-on-device-llm-session-state
+- agents/ai-agent-context-window-optimization-session-longevity ↔ android-ai/jetpack-navigation-savedstatehandle-llm-session-preservation
 - agents/ai-agent-control-accountability-guardrails ↔ agents/ai-agent-safety-constraint-control-design-patterns
 - agents/ai-agent-control-accountability-guardrails ↔ agents/autonomous-ai-agent-safety-control-mechanisms-design
 - agents/ai-agent-control-accountability-guardrails ↔ harness-engineering/llm-production-safety-security-harness-patterns
@@ -2852,7 +2854,6 @@ Latest entry date: 2026-12-31
 - android-ai/gemini-in-android-studio ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
 - android-ai/gemini-in-android-studio ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - android-ai/gemini-in-android-studio ↔ reports/week-2026-18
-- android-ai/gemini-nano ↔ android-ai/gomodel-llm-gateway-introduction-strategy
 - android-ai/gemini-nano ↔ frontend-ai/ai-powered-personalized-ux-implementation
 - android-ai/gemini-nano ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - android-ai/gemini-nano ↔ context-engineering/ai-agent-remote-management-ux-persistent-web-terminals
@@ -2864,6 +2865,7 @@ Latest entry date: 2026-12-31
 - android-ai/gemini-nano ↔ android-ai/recly-on-device-ai-watch-app-pattern-analysis
 - android-ai/gemini-nano ↔ android-ai/jetpack-compose-state-streaming-llm-pattern
 - android-ai/gemini-nano ↔ android-ai/jetpack-datastore-on-device-llm-session-state
+- android-ai/gemini-nano ↔ android-ai/jetpack-navigation-savedstatehandle-llm-session-preservation
 - android-ai/genkit-android-backend-genai-framework ↔ frontend-ai/ai-powered-personalized-ux-implementation
 - android-ai/genkit-android-backend-genai-framework ↔ android-ai/gomodel-llm-gateway-introduction-strategy
 - android-ai/genkit-android-backend-genai-framework ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
@@ -2887,6 +2889,9 @@ Latest entry date: 2026-12-31
 - android-ai/jetpack-compose-ai-streaming-agentic-ux-patterns ↔ frontend-ai/remote-ai-agent-mobile-control-web-ui
 - android-ai/jetpack-compose-state-streaming-llm-pattern ↔ frontend-ai/react-server-components-streaming-llm-ui-rendering
 - android-ai/jetpack-datastore-on-device-llm-session-state ↔ harness-engineering/ai-agent-local-memory-module-session-context
+- android-ai/jetpack-navigation-savedstatehandle-llm-session-preservation ↔ android-ai/on-device-llm-memory-optimization-inference
+- android-ai/jetpack-navigation-savedstatehandle-llm-session-preservation ↔ harness-engineering/ai-agent-local-memory-module-session-context
+- android-ai/jetpack-navigation-savedstatehandle-llm-session-preservation ↔ context-engineering/agentic-multi-layer-state-persistence-decision-framework
 - android-ai/mediapipe ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - android-ai/mediapipe ↔ harness-engineering/efficient-large-scale-llm-deployment-mlops
 - android-ai/mediapipe ↔ frontend-ai/frontend-ai-response-safety-net-validation-adaptation-feedback-loop
@@ -4206,7 +4211,6 @@ Latest entry date: 2026-12-31
 - frontend-ai/ai-inference-visualization-design-patterns ↔ project-ops/bifrost-high-speed-enterprise-ai-gateway-integration
 - frontend-ai/ai-inference-visualization-design-patterns ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/ai-inference-visualization-design-patterns ↔ evaluation/automated-ai-performance-reports
-- frontend-ai/ai-inference-visualization-design-patterns ↔ frontend-ai/client-side-small-llm-optimization-web-utilization
 - frontend-ai/ai-inference-visualization-design-patterns ↔ harness-engineering/llm-workflow-orchestration-patterns-complex-ai-applications
 - frontend-ai/ai-inference-visualization-design-patterns ↔ frontend-ai/dynamic-frontend-generative-ui-implementation
 - frontend-ai/ai-inference-visualization-design-patterns ↔ frontend-ai/webxr-threejs-spatial-ui-ai-agent-visualization
@@ -4241,6 +4245,7 @@ Latest entry date: 2026-12-31
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ frontend-ai/realtime-voice-ai-assistant-web-audio-api
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration
 - frontend-ai/client-side-small-llm-optimization-web-utilization ↔ frontend-ai/indexeddb-web-worker-frontend-rag-optimization
+- frontend-ai/client-side-small-llm-optimization-web-utilization ↔ frontend-ai/web-bluetooth-on-device-llm-smart-device-control
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/nextjs-parallel-intercepting-routes-modal-pattern
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/nextjs-og-imagereponse-edge-dynamic-social-card
 - frontend-ai/css-container-queries-component-responsive-design ↔ infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization
@@ -4297,6 +4302,7 @@ Latest entry date: 2026-12-31
 - frontend-ai/offline-first-pwa-webassembly-small-llm ↔ frontend-ai/realtime-voice-ai-assistant-web-audio-api
 - frontend-ai/offline-first-pwa-webassembly-small-llm ↔ frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration
 - frontend-ai/offline-first-pwa-webassembly-small-llm ↔ frontend-ai/webxr-threejs-spatial-ui-ai-agent-visualization
+- frontend-ai/offline-first-pwa-webassembly-small-llm ↔ frontend-ai/web-bluetooth-on-device-llm-smart-device-control
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ frontend-ai/ai-powered-personalized-ux-implementation
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ frontend-ai/realtime-ai-response-streaming-frontend-implementation
 - frontend-ai/openapi-batch-query-state-filtering-ux-pattern ↔ data-engineering/mcp-korean-public-api-data-interpretation-ai-agent
@@ -4316,6 +4322,7 @@ Latest entry date: 2026-12-31
 - frontend-ai/real-time-ai-interactive-frontend-components ↔ infrastructure/nextjs-react-suspense-streaming-ssr-loading-boundary
 - frontend-ai/real-time-ai-interactive-frontend-components ↔ frontend-ai/realtime-voice-ai-assistant-web-audio-api
 - frontend-ai/real-time-ai-interactive-frontend-components ↔ frontend-ai/webxr-threejs-spatial-ui-ai-agent-visualization
+- frontend-ai/real-time-ai-interactive-frontend-components ↔ frontend-ai/web-bluetooth-on-device-llm-smart-device-control
 - frontend-ai/realtime-ai-interaction-frontend-patterns ↔ frontend-ai/realtime-ai-streaming-frontend-ux-design-patterns
 - frontend-ai/realtime-ai-interaction-frontend-patterns ↔ frontend-ai/ai-powered-ux-frontend-design-patterns
 - frontend-ai/realtime-ai-interaction-frontend-patterns ↔ frontend-ai/generative-ai-ui-ux-design-patterns
@@ -4372,6 +4379,8 @@ Latest entry date: 2026-12-31
 - frontend-ai/user-behavior-prediction-ai-model-integration ↔ android-ai/genkit-android-backend-genai-framework
 - frontend-ai/user-behavior-prediction-ai-model-integration ↔ frontend-ai/real-time-ai-interactive-frontend-components
 - frontend-ai/user-behavior-prediction-ai-model-integration ↔ frontend-ai/ai-powered-personalized-ux-implementation
+- frontend-ai/web-bluetooth-on-device-llm-smart-device-control ↔ frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration
+- frontend-ai/web-bluetooth-on-device-llm-smart-device-control ↔ infrastructure/core-web-vitals-inp-interaction-to-next-paint-optimization
 - frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration ↔ infrastructure/apple-silicon-moe-memory-optimization-mxfp4
 - frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration ↔ prompt-engineering/on-device-llm-inference-efficiency-patterns
 - frontend-ai/webgpu-compute-shaders-frontend-llm-decoding-acceleration ↔ harness-engineering/llm-cost-optimization-token-streaming-caching-systems

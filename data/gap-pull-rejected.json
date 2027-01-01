@@ -2,6 +2,11 @@
   "_comment": "gap-pull 이 본문 중복으로 버린 주제 — 다음 실행의 주제 추천 프롬프트에 넣어 같은 주제 재추천을 막는다 (generate-lesson.mjs auto, cycle 1919). 막은 글(duplicateOf)이 사라지면 자동 제거.",
   "rejected": [
     {
+      "date": "2027-01-01",
+      "topicText": "브라우저 메모리 제한 우회를 위한 클라이언트 사이드 RAG 인덱스 샤딩 및 가비지 컬렉션 패턴",
+      "duplicateOf": "frontend-ai/indexeddb-web-worker-frontend-rag-optimization"
+    },
+    {
       "date": "2026-12-30",
       "topicText": "Apache Flink와 Vector DB를 결합한 실시간 스트리밍 RAG 임베딩 동기화 파이프라인 구축 방법",
       "duplicateOf": "data-engineering/realtime-rag-streaming-data-pipeline-sync-optimization"
